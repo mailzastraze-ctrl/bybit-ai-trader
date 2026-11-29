@@ -39,8 +39,9 @@ def guard(client) -> bool:
         return False
     native = client.sign
 
-    def sign(path, api="public", method="GET", params=None, headers=None, body=None):
-        req = native(path, api, method, {} if params is None else params, headers, body)
+    def sign(*args, **kwargs):  # exactly the client's own signature (ccxt versions differ)
+        req = native(*args, **kwargs)
+        api = args[1] if len(args) > 1 else kwargs.get("api", "public")
         check((req or {}).get("url", ""), api)
         return req
 
