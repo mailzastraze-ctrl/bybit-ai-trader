@@ -21,7 +21,7 @@
    "symbol": "10000SATSUSDT",
    "base": "10000SATS",
    "launch": 1700127695000,
-   "age_days": 1109.1,
+   "age_days": 1109.0,
    "shard": 1
   },
   {
@@ -53,7 +53,7 @@
    "symbol": "1000LUNCUSDT",
    "base": "1000LUNC",
    "launch": 1662681601000,
-   "age_days": 1542.5,
+   "age_days": 1542.4,
    "shard": 0
   },
   {
@@ -93,7 +93,7 @@
    "symbol": "1INCHUSDT",
    "base": "1INCH",
    "launch": 1638748800000,
-   "age_days": 1819.5,
+   "age_days": 1819.4,
    "shard": 10
   },
   {
@@ -125,7 +125,7 @@
    "symbol": "ADAUSDT",
    "base": "ADA",
    "launch": 1610668800000,
-   "age_days": 2144.5,
+   "age_days": 2144.4,
    "shard": 5
   },
   {
@@ -149,7 +149,7 @@
    "symbol": "ALGOUSDT",
    "base": "ALGO",
    "launch": 1632355200000,
-   "age_days": 1893.5,
+   "age_days": 1893.4,
    "shard": 6
   },
   {
@@ -157,7 +157,7 @@
    "symbol": "ALICEUSDT",
    "base": "ALICE",
    "launch": 1635120000000,
-   "age_days": 1861.5,
+   "age_days": 1861.4,
    "shard": 0
   },
   {
@@ -173,7 +173,7 @@
    "symbol": "ANKRUSDT",
    "base": "ANKR",
    "launch": 1637712000000,
-   "age_days": 1831.5,
+   "age_days": 1831.4,
    "shard": 7
   },
   {
@@ -205,7 +205,7 @@
    "symbol": "ARBUSDT",
    "base": "ARB",
    "launch": 1679563660000,
-   "age_days": 1347.1,
+   "age_days": 1347.0,
    "shard": 7
   },
   {
@@ -229,7 +229,7 @@
    "symbol": "ARPAUSDT",
    "base": "ARPA",
    "launch": 1650369703000,
-   "age_days": 1685.0,
+   "age_days": 1684.9,
    "shard": 7
   },
   {
@@ -253,7 +253,7 @@
    "symbol": "ATOMUSDT",
    "base": "ATOM",
    "launch": 1633910400000,
-   "age_days": 1875.5,
+   "age_days": 1875.4,
    "shard": 10
   },
   {
@@ -269,7 +269,7 @@
    "symbol": "AVAXUSDT",
    "base": "AVAX",
    "launch": 1631664000000,
-   "age_days": 1901.5,
+   "age_days": 1901.4,
    "shard": 5
   },
   {
@@ -277,7 +277,7 @@
    "symbol": "AXLUSDT",
    "base": "AXL",
    "launch": 1701941550000,
-   "age_days": 1088.1,
+   "age_days": 1088.0,
    "shard": 8
   },
   {
@@ -285,7 +285,7 @@
    "symbol": "AXSUSDT",
    "base": "AXS",
    "launch": 1628726400000,
-   "age_days": 1935.5,
+   "age_days": 1935.4,
    "shard": 11
   },
   {
@@ -301,7 +301,7 @@
    "symbol": "BATUSDT",
    "base": "BAT",
    "launch": 1637712000000,
-   "age_days": 1831.5,
+   "age_days": 1831.4,
    "shard": 5
   },
   {
@@ -317,7 +317,7 @@
    "symbol": "BCHUSDT",
    "base": "BCH",
    "launch": 1514764800000,
-   "age_days": 3254.5,
+   "age_days": 3254.4,
    "shard": 1
   },
   {
@@ -325,7 +325,7 @@
    "symbol": "BEAMUSDT",
    "base": "BEAM",
    "launch": 1699955296000,
-   "age_days": 1111.1,
+   "age_days": 1111.0,
    "shard": 7
   },
   {
@@ -357,7 +357,7 @@
    "symbol": "BLURUSDT",
    "base": "BLUR",
    "launch": 1676428387000,
-   "age_days": 1383.4,
+   "age_days": 1383.3,
    "shard": 10
   },
   {
@@ -365,7 +365,7 @@
    "symbol": "BNBUSDT",
    "base": "BNB",
    "launch": 1624951080000,
-   "age_days": 1979.2,
+   "age_days": 1979.1,
    "shard": 2
   },
   {
@@ -413,7 +413,7 @@
    "symbol": "BTCUSDT",
    "base": "BTC",
    "launch": 1584230400000,
-   "age_days": 2450.5,
+   "age_days": 2450.4,
    "shard": 3
   },
   {
@@ -421,7 +421,7 @@
    "symbol": "C98USDT",
    "base": "C98",
    "launch": 1635120000000,
-   "age_days": 1861.5,
+   "age_days": 1861.4,
    "shard": 9
   },
   {
@@ -437,7 +437,7 @@
    "symbol": "CELOUSDT",
    "base": "CELO",
    "launch": 1641367582000,
-   "age_days": 1789.2,
+   "age_days": 1789.1,
    "shard": 7
   },
   {
@@ -461,7 +461,7 @@
    "symbol": "CHRUSDT",
    "base": "CHR",
    "launch": 1637193600000,
-   "age_days": 1837.5,
+   "age_days": 1837.4,
    "shard": 5
   },
   {
@@ -469,7 +469,7 @@
    "symbol": "CHZUSDT",
    "base": "CHZ",
    "launch": 1633996800000,
-   "age_days": 1874.5,
+   "age_days": 1874.4,
    "shard": 4
   },
   {
@@ -477,7 +477,7 @@
    "symbol": "CKBUSDT",
    "base": "CKB",
    "launch": 1644901148000,
-   "age_days": 1748.3,
+   "age_days": 1748.2,
    "shard": 9
   },
   {
@@ -485,7 +485,7 @@
    "symbol": "COMPUSDT",
    "base": "COMP",
    "launch": 1628726400000,
-   "age_days": 1935.5,
+   "age_days": 1935.4,
    "shard": 3
   },
   {
@@ -493,7 +493,7 @@
    "symbol": "COREUSDT",
    "base": "CORE",
    "launch": 1675927514000,
-   "age_days": 1389.2,
+   "age_days": 1389.1,
    "shard": 7
   },
   {
@@ -509,7 +509,7 @@
    "symbol": "CROUSDT",
    "base": "CRO",
    "launch": 1637625600000,
-   "age_days": 1832.5,
+   "age_days": 1832.4,
    "shard": 3
   },
   {
@@ -517,7 +517,7 @@
    "symbol": "CRVUSDT",
    "base": "CRV",
    "launch": 1635120000000,
-   "age_days": 1861.5,
+   "age_days": 1861.4,
    "shard": 4
   },
   {
@@ -557,7 +557,7 @@
    "symbol": "DASHUSDT",
    "base": "DASH",
    "launch": 1633996800000,
-   "age_days": 1874.5,
+   "age_days": 1874.4,
    "shard": 3
   },
   {
@@ -573,7 +573,7 @@
    "symbol": "DOTUSDT",
    "base": "DOT",
    "launch": 1616060040000,
-   "age_days": 2082.1,
+   "age_days": 2082.0,
    "shard": 3
   },
   {
@@ -581,7 +581,7 @@
    "symbol": "DRIFTUSDT",
    "base": "DRIFT",
    "launch": 1716283968000,
-   "age_days": 922.1,
+   "age_days": 922.0,
    "shard": 7
   },
   {
@@ -589,7 +589,7 @@
    "symbol": "DUSKUSDT",
    "base": "DUSK",
    "launch": 1639673130000,
-   "age_days": 1808.8,
+   "age_days": 1808.7,
    "shard": 10
   },
   {
@@ -597,7 +597,7 @@
    "symbol": "DYDXUSDT",
    "base": "DYDX",
    "launch": 1633910400000,
-   "age_days": 1875.5,
+   "age_days": 1875.4,
    "shard": 11
   },
   {
@@ -605,7 +605,7 @@
    "symbol": "DYMUSDT",
    "base": "DYM",
    "launch": 1707273410000,
-   "age_days": 1026.4,
+   "age_days": 1026.3,
    "shard": 6
   },
   {
@@ -629,7 +629,7 @@
    "symbol": "ENAUSDT",
    "base": "ENA",
    "launch": 1712050966000,
-   "age_days": 971.1,
+   "age_days": 971.0,
    "shard": 8
   },
   {
@@ -645,7 +645,7 @@
    "symbol": "ENSUSDT",
    "base": "ENS",
    "launch": 1636675200000,
-   "age_days": 1843.5,
+   "age_days": 1843.4,
    "shard": 6
   },
   {
@@ -653,7 +653,7 @@
    "symbol": "ETCUSDT",
    "base": "ETC",
    "launch": 1624950240000,
-   "age_days": 1979.2,
+   "age_days": 1979.1,
    "shard": 5
   },
   {
@@ -677,7 +677,7 @@
    "symbol": "ETHUSDT",
    "base": "ETH",
    "launch": 1615766400000,
-   "age_days": 2085.5,
+   "age_days": 2085.4,
    "shard": 0
   },
   {
@@ -685,7 +685,7 @@
    "symbol": "FILUSDT",
    "base": "FIL",
    "launch": 1624950900000,
-   "age_days": 1979.2,
+   "age_days": 1979.1,
    "shard": 0
   },
   {
@@ -709,7 +709,7 @@
    "symbol": "GALAUSDT",
    "base": "GALA",
    "launch": 1636416000000,
-   "age_days": 1846.5,
+   "age_days": 1846.4,
    "shard": 3
   },
   {
@@ -717,7 +717,7 @@
    "symbol": "GASUSDT",
    "base": "GAS",
    "launch": 1698044952000,
-   "age_days": 1133.2,
+   "age_days": 1133.1,
    "shard": 6
   },
   {
@@ -725,7 +725,7 @@
    "symbol": "GLMUSDT",
    "base": "GLM",
    "launch": 1691643479000,
-   "age_days": 1207.3,
+   "age_days": 1207.2,
    "shard": 7
   },
   {
@@ -741,7 +741,7 @@
    "symbol": "GMXUSDT",
    "base": "GMX",
    "launch": 1665385570000,
-   "age_days": 1511.2,
+   "age_days": 1511.1,
    "shard": 0
   },
   {
@@ -749,7 +749,7 @@
    "symbol": "GRTUSDT",
    "base": "GRT",
    "launch": 1638748800000,
-   "age_days": 1819.5,
+   "age_days": 1819.4,
    "shard": 7
   },
   {
@@ -757,7 +757,7 @@
    "symbol": "HBARUSDT",
    "base": "HBAR",
    "launch": 1635120000000,
-   "age_days": 1861.5,
+   "age_days": 1861.4,
    "shard": 6
   },
   {
@@ -773,7 +773,7 @@
    "symbol": "ICPUSDT",
    "base": "ICP",
    "launch": 1631664000000,
-   "age_days": 1901.5,
+   "age_days": 1901.4,
    "shard": 4
   },
   {
@@ -789,7 +789,7 @@
    "symbol": "ILVUSDT",
    "base": "ILV",
    "launch": 1637884800000,
-   "age_days": 1829.5,
+   "age_days": 1829.4,
    "shard": 9
   },
   {
@@ -797,7 +797,7 @@
    "symbol": "IMXUSDT",
    "base": "IMX",
    "launch": 1637712000000,
-   "age_days": 1831.5,
+   "age_days": 1831.4,
    "shard": 9
   },
   {
@@ -805,7 +805,7 @@
    "symbol": "INJUSDT",
    "base": "INJ",
    "launch": 1660694400000,
-   "age_days": 1565.5,
+   "age_days": 1565.4,
    "shard": 1
   },
   {
@@ -813,7 +813,7 @@
    "symbol": "IOSTUSDT",
    "base": "IOST",
    "launch": 1633996800000,
-   "age_days": 1874.5,
+   "age_days": 1874.4,
    "shard": 8
   },
   {
@@ -829,7 +829,7 @@
    "symbol": "IOTXUSDT",
    "base": "IOTX",
    "launch": 1636675200000,
-   "age_days": 1843.5,
+   "age_days": 1843.4,
    "shard": 9
   },
   {
@@ -901,7 +901,7 @@
    "symbol": "KSMUSDT",
    "base": "KSM",
    "launch": 1633996800000,
-   "age_days": 1874.5,
+   "age_days": 1874.4,
    "shard": 9
   },
   {
@@ -917,7 +917,7 @@
    "symbol": "LINKUSDT",
    "base": "LINK",
    "launch": 1514764800000,
-   "age_days": 3254.5,
+   "age_days": 3254.4,
    "shard": 0
   },
   {
@@ -941,7 +941,7 @@
    "symbol": "LRCUSDT",
    "base": "LRC",
    "launch": 1636588800000,
-   "age_days": 1844.5,
+   "age_days": 1844.4,
    "shard": 11
   },
   {
@@ -957,7 +957,7 @@
    "symbol": "LTCUSDT",
    "base": "LTC",
    "launch": 1514764800000,
-   "age_days": 3254.5,
+   "age_days": 3254.4,
    "shard": 2
   },
   {
@@ -973,7 +973,7 @@
    "symbol": "MAGICUSDT",
    "base": "MAGIC",
    "launch": 1670897921000,
-   "age_days": 1447.4,
+   "age_days": 1447.3,
    "shard": 6
   },
   {
@@ -981,7 +981,7 @@
    "symbol": "MANAUSDT",
    "base": "MANA",
    "launch": 1636329600000,
-   "age_days": 1847.5,
+   "age_days": 1847.4,
    "shard": 0
   },
   {
@@ -1013,7 +1013,7 @@
    "symbol": "MAVUSDT",
    "base": "MAV",
    "launch": 1687945209000,
-   "age_days": 1250.1,
+   "age_days": 1250.0,
    "shard": 8
   },
   {
@@ -1053,7 +1053,7 @@
    "symbol": "MINAUSDT",
    "base": "MINA",
    "launch": 1649228613000,
-   "age_days": 1698.2,
+   "age_days": 1698.1,
    "shard": 3
   },
   {
@@ -1085,7 +1085,7 @@
    "symbol": "NEARUSDT",
    "base": "NEAR",
    "launch": 1633910400000,
-   "age_days": 1875.5,
+   "age_days": 1875.4,
    "shard": 11
   },
   {
@@ -1093,7 +1093,7 @@
    "symbol": "NEOUSDT",
    "base": "NEO",
    "launch": 1643509229000,
-   "age_days": 1764.4,
+   "age_days": 1764.3,
    "shard": 0
   },
   {
@@ -1141,7 +1141,7 @@
    "symbol": "ONGUSDT",
    "base": "ONG",
    "launch": 1701155663000,
-   "age_days": 1097.2,
+   "age_days": 1097.1,
    "shard": 10
   },
   {
@@ -1157,7 +1157,7 @@
    "symbol": "OPUSDT",
    "base": "OP",
    "launch": 1654059063000,
-   "age_days": 1642.3,
+   "age_days": 1642.2,
    "shard": 0
   },
   {
@@ -1173,7 +1173,7 @@
    "symbol": "ORDIUSDT",
    "base": "ORDI",
    "launch": 1684739410000,
-   "age_days": 1287.2,
+   "age_days": 1287.1,
    "shard": 5
   },
   {
@@ -1189,7 +1189,7 @@
    "symbol": "PENDLEUSDT",
    "base": "PENDLE",
    "launch": 1688542002000,
-   "age_days": 1243.2,
+   "age_days": 1243.1,
    "shard": 8
   },
   {
@@ -1229,7 +1229,7 @@
    "symbol": "POPCATUSDT",
    "base": "POPCAT",
    "launch": 1711609319000,
-   "age_days": 976.2,
+   "age_days": 976.1,
    "shard": 9
   },
   {
@@ -1301,7 +1301,7 @@
    "symbol": "RLCUSDT",
    "base": "RLC",
    "launch": 1679468899000,
-   "age_days": 1348.2,
+   "age_days": 1348.1,
    "shard": 7
   },
   {
@@ -1333,7 +1333,7 @@
    "symbol": "RUNEUSDT",
    "base": "RUNE",
    "launch": 1638144000000,
-   "age_days": 1826.5,
+   "age_days": 1826.4,
    "shard": 6
   },
   {
@@ -1341,7 +1341,7 @@
    "symbol": "RVNUSDT",
    "base": "RVN",
    "launch": 1641454067000,
-   "age_days": 1788.2,
+   "age_days": 1788.1,
    "shard": 11
   },
   {
@@ -1365,7 +1365,7 @@
    "symbol": "SANDUSDT",
    "base": "SAND",
    "launch": 1635724800000,
-   "age_days": 1854.5,
+   "age_days": 1854.4,
    "shard": 1
   },
   {
@@ -1381,7 +1381,7 @@
    "symbol": "SHIB1000USDT",
    "base": "SHIB1000",
    "launch": 1634688000000,
-   "age_days": 1866.5,
+   "age_days": 1866.4,
    "shard": 5
   },
   {
@@ -1421,7 +1421,7 @@
    "symbol": "SOLUSDT",
    "base": "SOL",
    "launch": 1634256000000,
-   "age_days": 1871.5,
+   "age_days": 1871.4,
    "shard": 8
   },
   {
@@ -1429,7 +1429,7 @@
    "symbol": "SSVUSDT",
    "base": "SSV",
    "launch": 1677655670000,
-   "age_days": 1369.2,
+   "age_days": 1369.1,
    "shard": 11
   },
   {
@@ -1461,7 +1461,7 @@
    "symbol": "SUIUSDT",
    "base": "SUI",
    "launch": 1683029724000,
-   "age_days": 1307.0,
+   "age_days": 1306.9,
    "shard": 1
   },
   {
@@ -1485,7 +1485,7 @@
    "symbol": "SUSHIUSDT",
    "base": "SUSHI",
    "launch": 1638230400000,
-   "age_days": 1825.5,
+   "age_days": 1825.4,
    "shard": 9
   },
   {
@@ -1493,7 +1493,7 @@
    "symbol": "TAIKOUSDT",
    "base": "TAIKO",
    "launch": 1717597055000,
-   "age_days": 906.9,
+   "age_days": 906.8,
    "shard": 7
   },
   {
@@ -1509,7 +1509,7 @@
    "symbol": "THETAUSDT",
    "base": "THETA",
    "launch": 1628726400000,
-   "age_days": 1935.5,
+   "age_days": 1935.4,
    "shard": 3
   },
   {
@@ -1525,7 +1525,7 @@
    "symbol": "TLMUSDT",
    "base": "TLM",
    "launch": 1637539200000,
-   "age_days": 1833.5,
+   "age_days": 1833.4,
    "shard": 0
   },
   {
@@ -1541,7 +1541,7 @@
    "symbol": "TRBUSDT",
    "base": "TRB",
    "launch": 1654828244000,
-   "age_days": 1633.4,
+   "age_days": 1633.3,
    "shard": 10
   },
   {
@@ -1549,7 +1549,7 @@
    "symbol": "TRXUSDT",
    "base": "TRX",
    "launch": 1628726400000,
-   "age_days": 1935.5,
+   "age_days": 1935.4,
    "shard": 5
   },
   {
@@ -1557,7 +1557,7 @@
    "symbol": "TUSDT",
    "base": "T",
    "launch": 1678087595000,
-   "age_days": 1364.2,
+   "age_days": 1364.1,
    "shard": 11
   },
   {
@@ -1581,7 +1581,7 @@
    "symbol": "UNIUSDT",
    "base": "UNI",
    "launch": 1638230400000,
-   "age_days": 1825.5,
+   "age_days": 1825.4,
    "shard": 3
   },
   {
@@ -1605,7 +1605,7 @@
    "symbol": "VETUSDT",
    "base": "VET",
    "launch": 1635120000000,
-   "age_days": 1861.5,
+   "age_days": 1861.4,
    "shard": 6
   },
   {
@@ -1629,7 +1629,7 @@
    "symbol": "WIFUSDT",
    "base": "WIF",
    "launch": 1704965504000,
-   "age_days": 1053.1,
+   "age_days": 1053.0,
    "shard": 11
   },
   {
@@ -1645,7 +1645,7 @@
    "symbol": "WOOUSDT",
    "base": "WOO",
    "launch": 1636416000000,
-   "age_days": 1846.5,
+   "age_days": 1846.4,
    "shard": 7
   },
   {
@@ -1661,7 +1661,7 @@
    "symbol": "XAIUSDT",
    "base": "XAI",
    "launch": 1704879965000,
-   "age_days": 1054.1,
+   "age_days": 1054.0,
    "shard": 10
   },
   {
@@ -1677,7 +1677,7 @@
    "symbol": "XLMUSDT",
    "base": "XLM",
    "launch": 1628726400000,
-   "age_days": 1935.5,
+   "age_days": 1935.4,
    "shard": 8
   },
   {
@@ -1693,7 +1693,7 @@
    "symbol": "XRPUSDT",
    "base": "XRP",
    "launch": 1620898440000,
-   "age_days": 2026.1,
+   "age_days": 2026.0,
    "shard": 4
   },
   {
@@ -1701,7 +1701,7 @@
    "symbol": "XTZUSDT",
    "base": "XTZ",
    "launch": 1514764800000,
-   "age_days": 3254.5,
+   "age_days": 3254.4,
    "shard": 4
   },
   {
@@ -1709,7 +1709,7 @@
    "symbol": "XVGUSDT",
    "base": "XVG",
    "launch": 1688541486000,
-   "age_days": 1243.2,
+   "age_days": 1243.1,
    "shard": 0
   },
   {
@@ -1725,7 +1725,7 @@
    "symbol": "YFIUSDT",
    "base": "YFI",
    "launch": 1638930769000,
-   "age_days": 1817.4,
+   "age_days": 1817.3,
    "shard": 2
   },
   {
@@ -1733,7 +1733,7 @@
    "symbol": "YGGUSDT",
    "base": "YGG",
    "launch": 1637625600000,
-   "age_days": 1832.5,
+   "age_days": 1832.4,
    "shard": 6
   },
   {
@@ -1749,7 +1749,7 @@
    "symbol": "ZECUSDT",
    "base": "ZEC",
    "launch": 1637712000000,
-   "age_days": 1831.5,
+   "age_days": 1831.4,
    "shard": 0
   },
   {
@@ -1757,7 +1757,7 @@
    "symbol": "ZENUSDT",
    "base": "ZEN",
    "launch": 1637884800000,
-   "age_days": 1829.5,
+   "age_days": 1829.4,
    "shard": 1
   },
   {
@@ -1791,7 +1791,7 @@
    "symbol": "AALUSDT",
    "base": "AAL",
    "launch": 1784799594000,
-   "age_days": 129.1,
+   "age_days": 129.0,
    "kind": "stock",
    "region": "US",
    "underlying": "AAL",
@@ -2022,7 +2022,7 @@
    "symbol": "ANTUSDT",
    "base": "ANT",
    "launch": 1783934824000,
-   "age_days": 139.1,
+   "age_days": 139.0,
    "kind": "stock",
    "region": "US",
    "underlying": "ANT",
@@ -2242,7 +2242,7 @@
    "symbol": "BMNUUSDT",
    "base": "BMNU",
    "launch": 1791537977000,
-   "age_days": 51.1,
+   "age_days": 51.0,
    "kind": "stock",
    "region": "US",
    "underlying": "BMNU",
@@ -2275,7 +2275,7 @@
    "symbol": "BRKBUSDT",
    "base": "BRKB",
    "launch": 1785405218000,
-   "age_days": 122.1,
+   "age_days": 122.0,
    "kind": "stock",
    "region": "US",
    "underlying": "BRK.B",
@@ -2341,7 +2341,7 @@
    "symbol": "CATSTOCKUSDT",
    "base": "CATSTOCK",
    "launch": 1782986123000,
-   "age_days": 150.1,
+   "age_days": 150.0,
    "kind": "stock",
    "region": "US",
    "underlying": "CAT",
@@ -2429,7 +2429,7 @@
    "symbol": "COHRUSDT",
    "base": "COHR",
    "launch": 1781603709000,
-   "age_days": 166.1,
+   "age_days": 166.0,
    "kind": "stock",
    "region": "US",
    "underlying": "COHR",
@@ -2517,7 +2517,7 @@
    "symbol": "CRMUSDT",
    "base": "CRM",
    "launch": 1784799756000,
-   "age_days": 129.1,
+   "age_days": 129.0,
    "kind": "stock",
    "region": "US",
    "underlying": "CRM",
@@ -2627,7 +2627,7 @@
    "symbol": "CYPHUSDT",
    "base": "CYPH",
    "launch": 1789983424000,
-   "age_days": 69.1,
+   "age_days": 69.0,
    "kind": "stock",
    "region": "US",
    "underlying": "CYPH",
@@ -2726,7 +2726,7 @@
    "symbol": "EIDOUSDT",
    "base": "EIDO",
    "launch": 1793093217000,
-   "age_days": 33.1,
+   "age_days": 33.0,
    "kind": "stock",
    "region": "US",
    "underlying": "EIDO",
@@ -2737,7 +2737,7 @@
    "symbol": "EQTUSDT",
    "base": "EQT",
    "launch": 1793093263000,
-   "age_days": 33.1,
+   "age_days": 33.0,
    "kind": "stock",
    "region": "US",
    "underlying": "EQT",
@@ -2803,7 +2803,7 @@
    "symbol": "EWZUSDT",
    "base": "EWZ",
    "launch": 1788168997000,
-   "age_days": 90.1,
+   "age_days": 90.0,
    "kind": "stock",
    "region": "US",
    "underlying": "EWZ",
@@ -2836,7 +2836,7 @@
    "symbol": "FLNCUSDT",
    "base": "FLNC",
    "launch": 1781603229000,
-   "age_days": 166.1,
+   "age_days": 166.0,
    "kind": "stock",
    "region": "US",
    "underlying": "FLNC",
@@ -2924,7 +2924,7 @@
    "symbol": "GEVUSDT",
    "base": "GEV",
    "launch": 1783677021000,
-   "age_days": 142.1,
+   "age_days": 142.0,
    "kind": "stock",
    "region": "US",
    "underlying": "GEV",
@@ -3023,7 +3023,7 @@
    "symbol": "GSUSDT",
    "base": "GS",
    "launch": 1784799879000,
-   "age_days": 129.1,
+   "age_days": 129.0,
    "kind": "stock",
    "region": "US",
    "underlying": "GS",
@@ -3034,7 +3034,7 @@
    "symbol": "GTLBUSDT",
    "base": "GTLB",
    "launch": 1789723691000,
-   "age_days": 72.1,
+   "age_days": 72.0,
    "kind": "stock",
    "region": "US",
    "underlying": "GTLB",
@@ -3122,7 +3122,7 @@
    "symbol": "HUTUSDT",
    "base": "HUT",
    "launch": 1789983505000,
-   "age_days": 69.1,
+   "age_days": 69.0,
    "kind": "stock",
    "region": "US",
    "underlying": "HUT",
@@ -3188,7 +3188,7 @@
    "symbol": "INFQUSDT",
    "base": "INFQ",
    "launch": 1787738091000,
-   "age_days": 95.1,
+   "age_days": 95.0,
    "kind": "stock",
    "region": "US",
    "underlying": "INFQ",
@@ -3276,7 +3276,7 @@
    "symbol": "JDUSDT",
    "base": "JD",
    "launch": 1787296650000,
-   "age_days": 100.2,
+   "age_days": 100.1,
    "kind": "stock",
    "region": "US",
    "underlying": "JD",
@@ -3573,7 +3573,7 @@
    "symbol": "MEITUUSDT",
    "base": "MEITU",
    "launch": 1789111809000,
-   "age_days": 79.2,
+   "age_days": 79.1,
    "kind": "stock",
    "region": "HK",
    "underlying": "1357HK",
@@ -3584,7 +3584,7 @@
    "symbol": "MELIUSDT",
    "base": "MELI",
    "launch": 1791797928000,
-   "age_days": 48.1,
+   "age_days": 48.0,
    "kind": "stock",
    "region": "US",
    "underlying": "MELI",
@@ -3661,7 +3661,7 @@
    "symbol": "MRKUSDT",
    "base": "MRK",
    "launch": 1787296845000,
-   "age_days": 100.2,
+   "age_days": 100.1,
    "kind": "stock",
    "region": "US",
    "underlying": "MRK",
@@ -3760,7 +3760,7 @@
    "symbol": "MVLLUSDT",
    "base": "MVLL",
    "launch": 1782813159000,
-   "age_days": 152.1,
+   "age_days": 152.0,
    "kind": "stock",
    "region": "US",
    "underlying": "MVLL",
@@ -3815,7 +3815,7 @@
    "symbol": "NETUSDT",
    "base": "NET",
    "launch": 1786008986000,
-   "age_days": 115.1,
+   "age_days": 115.0,
    "kind": "stock",
    "region": "US",
    "underlying": "NET",
@@ -3881,7 +3881,7 @@
    "symbol": "NUSTOCKUSDT",
    "base": "NUSTOCK",
    "launch": 1791798275000,
-   "age_days": 48.1,
+   "age_days": 48.0,
    "kind": "stock",
    "region": "US",
    "underlying": "NU",
@@ -3903,7 +3903,7 @@
    "symbol": "NVDLUSDT",
    "base": "NVDL",
    "launch": 1784626359000,
-   "age_days": 131.1,
+   "age_days": 131.0,
    "kind": "stock",
    "region": "US",
    "underlying": "NVDL",
@@ -3925,7 +3925,7 @@
    "symbol": "NVOUSDT",
    "base": "NVO",
    "launch": 1786009451000,
-   "age_days": 115.1,
+   "age_days": 115.0,
    "kind": "stock",
    "region": "US",
    "underlying": "NVO",
@@ -3947,7 +3947,7 @@
    "symbol": "OKLOUSDT",
    "base": "OKLO",
    "launch": 1790078659000,
-   "age_days": 68.0,
+   "age_days": 67.9,
    "kind": "stock",
    "region": "US",
    "underlying": "OKLO",
@@ -3958,7 +3958,7 @@
    "symbol": "OKTAUSDT",
    "base": "OKTA",
    "launch": 1788168915000,
-   "age_days": 90.1,
+   "age_days": 90.0,
    "kind": "stock",
    "region": "US",
    "underlying": "OKTA",
@@ -3980,7 +3980,7 @@
    "symbol": "ONUSDT",
    "base": "ON",
    "launch": 1784626218000,
-   "age_days": 131.1,
+   "age_days": 131.0,
    "kind": "stock",
    "region": "US",
    "underlying": "ON",
@@ -4002,7 +4002,7 @@
    "symbol": "OUSTUSDT",
    "base": "OUST",
    "launch": 1786355654000,
-   "age_days": 111.1,
+   "age_days": 111.0,
    "kind": "stock",
    "region": "US",
    "underlying": "OUST",
@@ -4035,7 +4035,7 @@
    "symbol": "PATHUSDT",
    "base": "PATH",
    "launch": 1789983123000,
-   "age_days": 69.1,
+   "age_days": 69.0,
    "kind": "stock",
    "region": "US",
    "underlying": "PATH",
@@ -4046,7 +4046,7 @@
    "symbol": "PBRUSDT",
    "base": "PBR",
    "launch": 1791798044000,
-   "age_days": 48.1,
+   "age_days": 48.0,
    "kind": "stock",
    "region": "US",
    "underlying": "PBR",
@@ -4057,7 +4057,7 @@
    "symbol": "PDDUSDT",
    "base": "PDD",
    "launch": 1787296301000,
-   "age_days": 100.2,
+   "age_days": 100.1,
    "kind": "stock",
    "region": "US",
    "underlying": "PDD",
@@ -4145,7 +4145,7 @@
    "symbol": "PURRUSDT",
    "base": "PURR",
    "launch": 1783676933000,
-   "age_days": 142.1,
+   "age_days": 142.0,
    "kind": "stock",
    "region": "US",
    "underlying": "PURR",
@@ -4299,7 +4299,7 @@
    "symbol": "SAMSUNGUSDT",
    "base": "SAMSUNG",
    "launch": 1780540679000,
-   "age_days": 178.4,
+   "age_days": 178.3,
    "kind": "stock",
    "region": "KR",
    "underlying": "005930",
@@ -4310,7 +4310,7 @@
    "symbol": "SDGRUSDT",
    "base": "SDGR",
    "launch": 1790078559000,
-   "age_days": 68.0,
+   "age_days": 67.9,
    "kind": "stock",
    "region": "US",
    "underlying": "SDGR",
@@ -4332,7 +4332,7 @@
    "symbol": "SENSETIMEUSDT",
    "base": "SENSETIME",
    "launch": 1789111621000,
-   "age_days": 79.2,
+   "age_days": 79.1,
    "kind": "stock",
    "region": "HK",
    "underlying": "20HK",
@@ -4376,7 +4376,7 @@
    "symbol": "SKDDUSDT",
    "base": "SKDD",
    "launch": 1786355591000,
-   "age_days": 111.1,
+   "age_days": 111.0,
    "kind": "stock",
    "region": "US",
    "underlying": "SKDD",
@@ -4387,7 +4387,7 @@
    "symbol": "SKHYNIXUSDT",
    "base": "SKHYNIX",
    "launch": 1780540536000,
-   "age_days": 178.4,
+   "age_days": 178.3,
    "kind": "stock",
    "region": "KR",
    "underlying": "000660",
@@ -4398,7 +4398,7 @@
    "symbol": "SKHYUSDT",
    "base": "SKHY",
    "launch": 1783737596000,
-   "age_days": 141.4,
+   "age_days": 141.3,
    "kind": "stock",
    "region": "US",
    "underlying": "SKHY",
@@ -4409,7 +4409,7 @@
    "symbol": "SKUUUSDT",
    "base": "SKUU",
    "launch": 1786355301000,
-   "age_days": 111.1,
+   "age_days": 111.0,
    "kind": "stock",
    "region": "US",
    "underlying": "SKUU",
@@ -4497,7 +4497,7 @@
    "symbol": "SNOWUSDT",
    "base": "SNOW",
    "launch": 1783677139000,
-   "age_days": 142.1,
+   "age_days": 142.0,
    "kind": "stock",
    "region": "US",
    "underlying": "SNOW",
@@ -4574,7 +4574,7 @@
    "symbol": "SOXXUSDT",
    "base": "SOXX",
    "launch": 1784626286000,
-   "age_days": 131.1,
+   "age_days": 131.0,
    "kind": "stock",
    "region": "US",
    "underlying": "SOXX",
@@ -4618,7 +4618,7 @@
    "symbol": "SPXLUSDT",
    "base": "SPXL",
    "launch": 1787737283000,
-   "age_days": 95.1,
+   "age_days": 95.0,
    "kind": "stock",
    "region": "US",
    "underlying": "SPXL",
@@ -4640,7 +4640,7 @@
    "symbol": "SQQQUSDT",
    "base": "SQQQ",
    "launch": 1782813258000,
-   "age_days": 152.1,
+   "age_days": 152.0,
    "kind": "stock",
    "region": "US",
    "underlying": "SQQQ",
@@ -4651,7 +4651,7 @@
    "symbol": "SSPCUSDT",
    "base": "SSPC",
    "launch": 1785317839000,
-   "age_days": 123.1,
+   "age_days": 123.0,
    "kind": "stock",
    "region": "US",
    "underlying": "SSPC",
@@ -4662,7 +4662,7 @@
    "symbol": "STMUSDT",
    "base": "STM",
    "launch": 1793093308000,
-   "age_days": 33.1,
+   "age_days": 33.0,
    "kind": "stock",
    "region": "US",
    "underlying": "STM",
@@ -4684,7 +4684,7 @@
    "symbol": "TBTUSDT",
    "base": "TBT",
    "launch": 1785317952000,
-   "age_days": 123.1,
+   "age_days": 123.0,
    "kind": "stock",
    "region": "US",
    "underlying": "TBT",
@@ -4706,7 +4706,7 @@
    "symbol": "TEMUSDT",
    "base": "TEM",
    "launch": 1788168828000,
-   "age_days": 90.1,
+   "age_days": 90.0,
    "kind": "stock",
    "region": "US",
    "underlying": "TEM",
@@ -4772,7 +4772,7 @@
    "symbol": "TMFUSDT",
    "base": "TMF",
    "launch": 1785317895000,
-   "age_days": 123.1,
+   "age_days": 123.0,
    "kind": "stock",
    "region": "US",
    "underlying": "TMF",
@@ -4816,7 +4816,7 @@
    "symbol": "TSLAUSDT",
    "base": "TSLA",
    "launch": 1776772618000,
-   "age_days": 222.0,
+   "age_days": 221.9,
    "kind": "stock",
    "region": "US",
    "underlying": "TSLA",
@@ -4904,7 +4904,7 @@
    "symbol": "UBERUSDT",
    "base": "UBER",
    "launch": 1786009537000,
-   "age_days": 115.1,
+   "age_days": 115.0,
    "kind": "stock",
    "region": "US",
    "underlying": "UBER",
@@ -4948,7 +4948,7 @@
    "symbol": "URNMUSDT",
    "base": "URNM",
    "launch": 1790078751000,
-   "age_days": 68.0,
+   "age_days": 67.9,
    "kind": "stock",
    "region": "US",
    "underlying": "URNM",
@@ -4992,7 +4992,7 @@
    "symbol": "VISTUSDT",
    "base": "VIST",
    "launch": 1791798541000,
-   "age_days": 48.1,
+   "age_days": 48.0,
    "kind": "stock",
    "region": "US",
    "underlying": "VIST",
@@ -5003,7 +5003,7 @@
    "symbol": "VKTXUSDT",
    "base": "VKTX",
    "launch": 1791538042000,
-   "age_days": 51.1,
+   "age_days": 51.0,
    "kind": "stock",
    "region": "US",
    "underlying": "VKTX",
@@ -5014,7 +5014,7 @@
    "symbol": "VRTUSDT",
    "base": "VRT",
    "launch": 1783677222000,
-   "age_days": 142.1,
+   "age_days": 142.0,
    "kind": "stock",
    "region": "US",
    "underlying": "VRT",
@@ -5102,7 +5102,7 @@
    "symbol": "XAUUSDT",
    "base": "XAU",
    "launch": 1773022440000,
-   "age_days": 265.4,
+   "age_days": 265.3,
    "kind": "metal",
    "region": "",
    "underlying": "",
@@ -5146,7 +5146,7 @@
    "symbol": "XLFUSDT",
    "base": "XLF",
    "launch": 1784625978000,
-   "age_days": 131.1,
+   "age_days": 131.0,
    "kind": "stock",
    "region": "US",
    "underlying": "XLF",
@@ -5168,7 +5168,7 @@
    "symbol": "XLKUSDT",
    "base": "XLK",
    "launch": 1784626046000,
-   "age_days": 131.1,
+   "age_days": 131.0,
    "kind": "stock",
    "region": "US",
    "underlying": "XLK",
@@ -5201,7 +5201,7 @@
    "symbol": "XLVUSDT",
    "base": "XLV",
    "launch": 1784626153000,
-   "age_days": 131.1,
+   "age_days": 131.0,
    "kind": "stock",
    "region": "US",
    "underlying": "XLV",
@@ -5245,7 +5245,7 @@
    "symbol": "YPFUSDT",
    "base": "YPF",
    "launch": 1791798406000,
-   "age_days": 48.1,
+   "age_days": 48.0,
    "kind": "stock",
    "region": "US",
    "underlying": "YPF",
@@ -5313,5 +5313,5 @@
   "other": 108
  },
  "shards": 12,
- "created": "2026-11-29T11:07:27.573040Z"
+ "created": "2026-11-29T10:38:12.823869Z"
 }
