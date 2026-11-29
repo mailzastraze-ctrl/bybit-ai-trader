@@ -101,6 +101,9 @@ class Lifecycle:
     # (red flag), and the lab's Bybit candles for these contracts are unproven – switch on after the
     # observation period, once the lane has traded on demo.
     tradfi_forward_book: bool = False
+    # TradFi perpetuals the bot follows at most (owner 29.11: every one Bybit lists – ~320 on that day;
+    # memory ≈ 8–10 MB per pair). Env TRADFI_MAX.
+    tradfi_max: int = 60
     # What trades on demo (owner, 2026-11-23): "desks" – top coins, on each coin the one strategy that
     # is best on that coin, frozen for the whole experiment (aitrader.desks); "lanes" – the earlier
     # exploration lanes with queue and rotation. Env DEMO_MODE.
@@ -195,6 +198,7 @@ class Settings:
         lc.desk_source = _env("DESK_SOURCE", lc.desk_source).strip().lower()
         lc.desk_start_flat = _on("DESK_START_FLAT", lc.desk_start_flat)
         lc.max_whitelist = _i("MAX_WHITELIST", lc.max_whitelist)
+        lc.tradfi_max = _i("TRADFI_MAX", lc.tradfi_max)
         lc.desk_max_per_coin = _i("DESK_MAX_PER_COIN", lc.desk_max_per_coin)
         lc.demo_core = _on("DEMO_CORE", lc.demo_core)
 

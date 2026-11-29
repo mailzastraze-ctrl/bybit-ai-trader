@@ -109,7 +109,7 @@ def instrument_rows(rows: list[dict]) -> dict[str, dict]:
             continue
         out[pair] = {"key": str(r.get("underlying") or r.get("base") or pair).lower(), "symbol": r.get("symbol") or pair,
                      "name": r.get("name") or r.get("base") or pair, "session": sess, "kind": r.get("kind"),
-                     "region": r.get("region") or "", "peer": None, "dynamic": True}
+                     "region": r.get("region") or "", "peer": None, "dynamic": True, "launch": int(r.get("launch") or 0)}
     return out
 
 
@@ -163,6 +163,20 @@ def all_pairs() -> list[str]:
     """Every TradFi instrument known (the two fixed ones + those Bybit lists)."""
     refresh_instruments()
     return sorted(INSTRUMENTS)
+
+
+def priority(pair: str) -> tuple:
+    """Which TradFi instruments the bot follows first when they are capped: the fixed two, then US
+    stocks/ETFs and commodities (exact NYSE / Globex calendars), then Asian stocks; older listings
+    (more history for the trend rule) first."""
+    v = INSTRUMENTS.get(pair) or {}
+    if not v.get("dynamic"):
+        rank = 0
+    elif v.get("kind") in ("metal", "energy") or str(v.get("region") or "").upper() == "US":
+        rank = 1
+    else:
+        rank = 2
+    return (rank, int(v.get("launch") or 0) or 1 << 62, pair)
 
 
 # ---------------------------------------------------------------------------- instruments
