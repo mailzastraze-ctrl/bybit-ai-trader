@@ -1,0 +1,376 @@
+{
+ "created": "2026-11-29T22:56:10Z",
+ "data": {
+  "coins": 733,
+  "hours": 17520,
+  "from": 1732917600000,
+  "to": 1795986000000,
+  "periods": {
+   "search": [
+    1732917600000,
+    1775253600000
+   ],
+   "validation": [
+    1775253600000,
+    1785621600000
+   ],
+   "sealed": [
+    1785621600000,
+    1795986000000
+   ]
+  },
+  "buckets_usd_day": {
+   "A": 50000000.0,
+   "B": 10000000.0,
+   "C": 2000000.0
+  }
+ },
+ "search": {
+  "tests": 504,
+  "configs": 126,
+  "best_t": 1.81
+ },
+ "null": {
+  "sr_mean": -0.0964,
+  "sr_var": 0.00854,
+  "sr_max_mean": 0.0712,
+  "markets": 200,
+  "q95_best_t": 2.373,
+  "median_best_t": 1.514,
+  "real_beats_share": 0.73
+ },
+ "calibration": {
+  "planted": "REV|hold_h=2,regime=none,window_h=720,z0=3.0",
+  "power_by_bp": {
+   "10.0": 0.1,
+   "20.0": 0.1,
+   "30.0": 0.1
+  },
+  "markets_each": 10
+ },
+ "hypotheses": {
+  "REV": {
+   "title": "Hourly residual reversal: a coin that moved far more than BTC explains in the last hour tends to come back",
+   "tests": 192,
+   "chosen": null,
+   "gates": {
+    "G1": false
+   },
+   "confirmed": false
+  },
+  "MOM": {
+   "title": "Hourly residual continuation (the opposite branch, its own hypothesis)",
+   "tests": 192,
+   "chosen": {
+    "config": {
+     "hold_h": 4,
+     "regime": "none",
+     "window_h": 168,
+     "z0": 4.0
+    },
+    "key": "MOM|hold_h=4,regime=none,window_h=168,z0=4.0",
+    "group": "A"
+   },
+   "search": {
+    "n": 1628,
+    "mean_bp": 22.33,
+    "gross_bp": 38.9,
+    "t": 1.036,
+    "per_day": 3.32,
+    "coins": 103,
+    "win": 0.496
+   },
+   "search_stress": {
+    "n": 1628,
+    "mean_bp": 14.83,
+    "gross_bp": 38.9,
+    "t": 0.696,
+    "per_day": 3.32,
+    "coins": 103,
+    "win": 0.486
+   },
+   "validation": {
+    "n": 238,
+    "mean_bp": -26.82,
+    "gross_bp": -4.31,
+    "t": -0.596,
+    "per_day": 1.98,
+    "coins": 25,
+    "win": 0.412
+   },
+   "validation_stress": {
+    "n": 238,
+    "mean_bp": -34.32,
+    "gross_bp": -4.31,
+    "t": -0.762,
+    "per_day": 1.98,
+    "coins": 25,
+    "win": 0.403
+   },
+   "spa": {
+    "p": 0.8695,
+    "p_c": 0.828,
+    "p_u": 0.8695,
+    "stat": 1.0285294110984136,
+    "block": 1.9636431169036648
+   },
+   "dsr": 0.0,
+   "dsr_boot": 0.1371,
+   "coins": 107,
+   "top_coin_share": 0.579,
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false,
+    "G6": false
+   },
+   "sealed": {
+    "n": 217,
+    "mean_bp": -97.85,
+    "gross_bp": -82.74,
+    "t": -3.82,
+    "per_day": 1.81,
+    "coins": 20,
+    "win": 0.313
+   },
+   "confirmed": false
+  },
+  "PREM": {
+   "title": "Premium-index extreme: a perpetual far above / below its index tends to converge",
+   "tests": 72,
+   "chosen": {
+    "config": {
+     "hold_h": 4,
+     "regime": "btc_calm",
+     "z0": 3.0
+    },
+    "key": "PREM|hold_h=4,regime=btc_calm,z0=3.0",
+    "group": "A"
+   },
+   "search": {
+    "n": 2201,
+    "mean_bp": 14.27,
+    "gross_bp": 21.18,
+    "t": 1.014,
+    "per_day": 4.49,
+    "coins": 111,
+    "win": 0.485
+   },
+   "search_stress": {
+    "n": 2201,
+    "mean_bp": 6.77,
+    "gross_bp": 21.18,
+    "t": 0.483,
+    "per_day": 4.49,
+    "coins": 111,
+    "win": 0.472
+   },
+   "validation": {
+    "n": 213,
+    "mean_bp": -37.08,
+    "gross_bp": -41.93,
+    "t": -0.876,
+    "per_day": 1.77,
+    "coins": 26,
+    "win": 0.437
+   },
+   "validation_stress": {
+    "n": 213,
+    "mean_bp": -44.58,
+    "gross_bp": -41.93,
+    "t": -1.053,
+    "per_day": 1.77,
+    "coins": 26,
+    "win": 0.399
+   },
+   "spa": {
+    "p": 0.756,
+    "p_c": 0.669,
+    "p_u": 0.756,
+    "stat": 0.9692848052283496,
+    "block": 2.257639293285327
+   },
+   "dsr": 0.0,
+   "dsr_boot": 0.1369,
+   "coins": 115,
+   "top_coin_share": 0.709,
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false,
+    "G6": false
+   },
+   "sealed": {
+    "n": 155,
+    "mean_bp": -35.03,
+    "gross_bp": -20.49,
+    "t": -1.054,
+    "per_day": 1.29,
+    "coins": 19,
+    "win": 0.419
+   },
+   "confirmed": false
+  },
+  "FUND": {
+   "title": "Funding extreme against the crowd, only after the price turns",
+   "tests": 16,
+   "chosen": {
+    "config": {
+     "hold_h": 8,
+     "pct": 99
+    },
+    "key": "FUND|hold_h=8,pct=99",
+    "group": "A"
+   },
+   "search": {
+    "n": 1488,
+    "mean_bp": 55.74,
+    "gross_bp": 57.97,
+    "t": 1.81,
+    "per_day": 3.04,
+    "coins": 104,
+    "win": 0.502
+   },
+   "search_stress": {
+    "n": 1488,
+    "mean_bp": 48.24,
+    "gross_bp": 57.97,
+    "t": 1.576,
+    "per_day": 3.04,
+    "coins": 104,
+    "win": 0.492
+   },
+   "validation": {
+    "n": 181,
+    "mean_bp": 27.11,
+    "gross_bp": 21.85,
+    "t": 0.442,
+    "per_day": 1.51,
+    "coins": 25,
+    "win": 0.564
+   },
+   "validation_stress": {
+    "n": 181,
+    "mean_bp": 19.61,
+    "gross_bp": 21.85,
+    "t": 0.32,
+    "per_day": 1.51,
+    "coins": 25,
+    "win": 0.552
+   },
+   "spa": {
+    "p": 0.1125,
+    "p_c": 0.0915,
+    "p_u": 0.1125,
+    "stat": 2.1021092447870595,
+    "block": 5.645580904016867
+   },
+   "dsr": 0.0001,
+   "dsr_boot": 0.5587,
+   "coins": 108,
+   "top_coin_share": 0.319,
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false,
+    "G6": true
+   },
+   "sealed": {
+    "n": 125,
+    "mean_bp": 20.9,
+    "gross_bp": 35.28,
+    "t": 0.69,
+    "per_day": 1.04,
+    "coins": 21,
+    "win": 0.52
+   },
+   "confirmed": false
+  },
+  "OI": {
+   "title": "Price \u00d7 open interest: a move carried by new positions continues; a move with falling OI reverses",
+   "tests": 32,
+   "chosen": {
+    "config": {
+     "branch": "momentum",
+     "hold_h": 4,
+     "z0": 2.5
+    },
+    "key": "OI|branch=momentum,hold_h=4,z0=2.5",
+    "group": "B"
+   },
+   "search": {
+    "n": 1876,
+    "mean_bp": 27.97,
+    "gross_bp": 45.23,
+    "t": 1.03,
+    "per_day": 3.83,
+    "coins": 213,
+    "win": 0.454
+   },
+   "search_stress": {
+    "n": 1876,
+    "mean_bp": 17.47,
+    "gross_bp": 45.23,
+    "t": 0.647,
+    "per_day": 3.83,
+    "coins": 213,
+    "win": 0.444
+   },
+   "validation": {
+    "n": 360,
+    "mean_bp": 34.99,
+    "gross_bp": 58.9,
+    "t": 0.747,
+    "per_day": 3.0,
+    "coins": 66,
+    "win": 0.372
+   },
+   "validation_stress": {
+    "n": 360,
+    "mean_bp": 24.49,
+    "gross_bp": 58.9,
+    "t": 0.521,
+    "per_day": 3.0,
+    "coins": 66,
+    "win": 0.353
+   },
+   "spa": {
+    "p": 0.732,
+    "p_c": 0.6745,
+    "p_u": 0.732,
+    "stat": 1.0259222655472826,
+    "block": 2.2693291798348105
+   },
+   "dsr": 0.0,
+   "dsr_boot": 0.2557,
+   "coins": 224,
+   "top_coin_share": 0.284,
+   "gates": {
+    "G1": false,
+    "G2": false,
+    "G3": false,
+    "G4": false,
+    "G5": false,
+    "G6": true
+   },
+   "sealed": {
+    "n": 375,
+    "mean_bp": 10.23,
+    "gross_bp": 31.68,
+    "t": 0.307,
+    "per_day": 3.12,
+    "coins": 58,
+    "win": 0.448
+   },
+   "confirmed": false
+  }
+ },
+ "confirmed": [],
+ "seconds": 1068
+}

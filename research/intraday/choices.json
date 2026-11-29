@@ -1,0 +1,42 @@
+{
+ "frozen": "2026-11-29T22:56:10Z",
+ "choices": {
+  "REV": null,
+  "MOM": {
+   "config": {
+    "hold_h": 4,
+    "regime": "none",
+    "window_h": 168,
+    "z0": 4.0
+   },
+   "key": "MOM|hold_h=4,regime=none,window_h=168,z0=4.0",
+   "group": "A"
+  },
+  "PREM": {
+   "config": {
+    "hold_h": 4,
+    "regime": "btc_calm",
+    "z0": 3.0
+   },
+   "key": "PREM|hold_h=4,regime=btc_calm,z0=3.0",
+   "group": "A"
+  },
+  "FUND": {
+   "config": {
+    "hold_h": 8,
+    "pct": 99
+   },
+   "key": "FUND|hold_h=8,pct=99",
+   "group": "A"
+  },
+  "OI": {
+   "config": {
+    "branch": "momentum",
+    "hold_h": 4,
+    "z0": 2.5
+   },
+   "key": "OI|branch=momentum,hold_h=4,z0=2.5",
+   "group": "B"
+  }
+ }
+}
