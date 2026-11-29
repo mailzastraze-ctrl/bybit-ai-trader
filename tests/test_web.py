@@ -164,3 +164,28 @@ def test_backtest_endpoint_and_page_scripts(client):
     d = client.get("/api/backtest", params={"sid": "uni-a", "pair": "BTC/USDT:USDT"}, auth=a).json()
     assert d["source"] == "engine" and d["trades"][0]["ret"] == 0.1 and d["stats"]["net"] == 10.0
     assert "TBacktest" in client.get("/static/backtest.js").text and "/static/backtest.js" in client.get("/", auth=a).text
+
+
+def test_event_lab_page_api_and_chart(client):
+    """Owner, 29.11: every result of the market-wide event lab in the control room – hypotheses,
+    every variant, a variant's curve, coins and trades, and its trades on the coin's candle chart."""
+    import aitrader.web.app as webapp
+    from aitrader import eventlab
+    from aitrader.registry import Registry
+    a = ("admin", "pw")
+    assert client.get("/api/eventlab", auth=a).json() == {"status": {}, "report": {}}
+    reg = Registry(webapp.S.registry_path)
+    trade = [1_000_000, 4_600_000, 0, 1, 10.0, 10.2, 200.0, 15.0, 0.0, 185.0, True]
+    eventlab.store_report(reg, {"created": "2026-11-30T00:00:00Z", "confirmed": [],
+                                "variants": [{"vid": "ev-1", "hyp": "REV", "group": "all", "label": "Разворот · x", "detail": True}],
+                                "details": {"ev-1": {"pairs": ["SOL/USDT:USDT"], "trades": [trade], "curve": [[0, 1.0]]}}})
+    ov = client.get("/api/eventlab", auth=a).json()
+    assert ov["report"]["variants"][0]["vid"] == "ev-1" and "details" not in ov["report"]
+    v = client.get("/api/eventlab/variant", params={"vid": "ev-1"}, auth=a).json()
+    assert v["detail"]["trades"][0][9] == 185.0
+    assert client.get("/api/eventlab/variant", params={"vid": "ev-x"}, auth=a).status_code == 404
+    ch = client.get("/api/chart/trades", params={"pair": "SOL/USDT:USDT", "sid": "ev-1"}, auth=a).json()
+    assert ch["history"]["ev-1"]["trades"][0]["why"] == "sl" and ch["labels"]["ev-1"]["method"] == "Разворот · x"
+    html = client.get("/", auth=a).text
+    assert 'id="evLab"' in html and "/static/eventlab.js" in html
+    assert "openVariant" in client.get("/static/eventlab.js").text

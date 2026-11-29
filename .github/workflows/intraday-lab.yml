@@ -7,7 +7,8 @@ name: intraday-lab
 #            incremental cache per shard; closed contracts are fetched once)
 #   lab    – the market-wide event lab on every coin (research/intraday/hypotheses.json): registered
 #            hypotheses, 200 null markets, calibration with a planted edge, gates G1–G6
-#            → research/intraday/REPORT.md, report.json, choices.json (commit to main, no redeploy)
+#            → research/intraday/REPORT.md, report.json, choices.json (commit to main, no redeploy) and
+#            the control room («Лаборатория»: every variant, the best ones' trades on the coin charts)
 on:
   schedule:
     - cron: "41 6 * * *"          # after the universe screen (03:23) and the portfolio lab (05:17)
@@ -35,6 +36,9 @@ jobs:
         with: {python-version: "3.13"}
       - run: pip install -q requests
       - run: python -m intraday list --out work/intra
+      - name: Progress → control room
+        continue-on-error: true
+        run: python -m intraday status --out work/intra --stage list
       - uses: actions/upload-artifact@v4
         with:
           name: intra-listing
@@ -70,6 +74,10 @@ jobs:
         with:
           path: work/intra/cache
           key: intra-data-${{ matrix.shard }}-${{ github.run_id }}
+      - name: Progress → control room
+        if: always()
+        continue-on-error: true
+        run: python -m intraday status --out work/intra --stage fetch --shard ${{ matrix.shard }}
       - uses: actions/upload-artifact@v4
         with:
           name: intra-cache-${{ matrix.shard }}
@@ -107,8 +115,11 @@ jobs:
           pattern: intra-cache-*
           path: work/intra/all
           merge-multiple: true
-      - name: Event lab (registered hypotheses, null markets, gates)
-        run: python -m intraday lab --cache work/intra/all --listing work/intra/listing.json --out research/intraday --nulls 200 --workers 4
+      - name: Progress → control room
+        continue-on-error: true
+        run: python -m intraday status --out work/intra --stage lab
+      - name: Event lab (registered hypotheses, null markets, gates) → control room
+        run: python -m intraday lab --cache work/intra/all --listing work/intra/listing.json --out research/intraday --nulls 200 --workers 4 --import
       - name: Commit the report
         run: |
           cat research/intraday/REPORT.md >> "$GITHUB_STEP_SUMMARY"

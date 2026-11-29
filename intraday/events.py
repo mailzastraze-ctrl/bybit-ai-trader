@@ -220,6 +220,9 @@ def lock(s: np.ndarray, hold: int, a: int = 0) -> tuple[np.ndarray, np.ndarray, 
     return tt[keep] + a, jj[keep], side[keep]
 
 
+FIELDS = ("t", "j", "side", "gross", "cost", "fund", "bucket", "exit_t", "p0", "p1", "stopped")
+
+
 @dataclass
 class Trades:
     t: np.ndarray            # signal hour
@@ -230,6 +233,9 @@ class Trades:
     fund: np.ndarray         # bp paid (+) or received (−)
     bucket: np.ndarray
     exit_t: np.ndarray       # hour of the exit
+    p0: np.ndarray           # entry price
+    p1: np.ndarray           # exit price
+    stopped: np.ndarray      # left at the stop (else at the time exit)
 
     @property
     def net(self) -> np.ndarray:
@@ -239,7 +245,7 @@ class Trades:
         return self.gross - stress * self.cost - self.fund
 
     def take(self, m: np.ndarray) -> Trades:
-        return Trades(*(getattr(self, k)[m] for k in ("t", "j", "side", "gross", "cost", "fund", "bucket", "exit_t")))
+        return Trades(*(getattr(self, k)[m] for k in FIELDS))
 
     def __len__(self) -> int:
         return len(self.t)
@@ -267,10 +273,10 @@ def simulate(cfg: Config, f: dict, p: Panel, rows: tuple[int, int], plant_bp: fl
         exit_t = np.where(gap | hit, tt + k, exit_t)
         done |= gap | hit
     good = np.isfinite(entry) & np.isfinite(exit_px) & np.isfinite(stop) & (entry > 0)
-    tt, jj, side, entry, exit_px, exit_t = tt[good], jj[good], side[good], entry[good], exit_px[good], exit_t[good]
+    tt, jj, side, entry, exit_px, exit_t, done = tt[good], jj[good], side[good], entry[good], exit_px[good], exit_t[good], done[good]
     gross = side * (exit_px / entry - 1.0) * 1e4 + plant_bp
     b = p.bucket[tt, jj].astype(int)
     cost = 2 * (FEE_BP + SLIP_BP[np.clip(b, 0, 3)])
     cf = f["cf"]
     fund = side * (cf[exit_t, jj] - cf[tt + 1, jj]) * 1e4
-    return Trades(tt, jj, side.astype(np.int8), gross, cost, fund, b.astype(np.int8), exit_t)
+    return Trades(tt, jj, side.astype(np.int8), gross, cost, fund, b.astype(np.int8), exit_t, entry, exit_px, done)

@@ -223,9 +223,113 @@ def run(p: Panel, out: Path, nulls: int = 200, workers: int = 0, cfgs: list[E.Co
         "calibration": {"planted": PLANT.key, "power_by_bp": {str(k): round(v, 2) for k, v in power.items()}, "markets_each": PLANT_EACH},
         "hypotheses": hyps, "confirmed": confirmed, "seconds": round(time.time() - t0),
     }
+    rep["data"]["coverage"] = {"premium": int(np.isfinite(p.prem).any(axis=0).sum()), "oi": int(np.isfinite(p.oi).any(axis=0).sum()),
+                               "funding": int((p.fund != 0).any(axis=0).sum())}
     (out / "report.json").write_text(json.dumps(rep, indent=1, default=float))
     (out / "REPORT.md").write_text(markdown(rep))
+    (out / "export.json").write_text(json.dumps(export(p, cfgs, all_tr, tests, per, rep), separators=(",", ":"), default=float))
     return rep
+
+
+# --------------------------------------------------------------------------- control room export
+HYP_RU = {"REV": "Разворот после движения сильнее BTC", "MOM": "Продолжение движения сильнее BTC",
+          "PREM": "Крайняя премия к индексу", "FUND": "Фандинг против толпы после разворота цены",
+          "OI": "Цена × открытый интерес"}
+GROUP_RU = {"all": "все монеты", "A": "A · ≥ $50 млн/день", "B": "B · $10–50 млн", "C": "C · $2–10 млн"}
+DETAIL_TOP = 5
+TRADES_MAX = 3000
+
+
+def vid_of(key: str, g: str) -> str:
+    import hashlib
+    return "ev-" + hashlib.sha1(f"{key}|{g}".encode()).hexdigest()[:10]
+
+
+def label(cfg: E.Config, g: str) -> str:
+    q, parts = cfg.p, [HYP_RU.get(cfg.hyp, cfg.hyp)]
+    if "z0" in q:
+        parts.append(f"порог {q['z0']}σ")
+    if "pct" in q:
+        parts.append(f"фандинг выше {q['pct']}-го процентиля")
+    if "branch" in q:
+        parts.append("продолжение" if q["branch"] == "momentum" else "исчерпание")
+    if "window_h" in q:
+        parts.append(f"окно {q['window_h'] // 24} дн")
+    parts.append(f"держать {q['hold_h']} ч")
+    if q.get("regime") == "btc_calm":
+        parts.append("BTC спокоен")
+    return " · ".join(parts) + f" · {GROUP_RU.get(g, g)}"
+
+
+def export(p: Panel, cfgs: list[E.Config], all_tr: dict, tests: list[dict], per: dict, rep: dict) -> dict:
+    """Everything the control room shows: every variant (search + validation figures) and the details
+    (daily curve, per-coin figures, trades) of the chosen and the best variants of each hypothesis."""
+    by_key = {c.key: c for c in cfgs}
+    S_rows, V_rows = per["search"], per["validation"]
+    chosen = {(h.get("chosen") or {}).get("key", "") + "|" + (h.get("chosen") or {}).get("group", "")
+              for h in rep["hypotheses"].values() if h.get("chosen")}
+    variants = []
+    for x in tests:
+        cfg = by_key[x["key"]]
+        tr = group(all_tr[cfg.key], x["group"])
+        sS, sV = summary(in_rows(tr, S_rows), S_rows), summary(in_rows(tr, V_rows), V_rows)
+        sVs = summary(in_rows(tr, V_rows), V_rows, stress=1.5)
+        variants.append({"vid": vid_of(cfg.key, x["group"]), "hyp": cfg.hyp, "group": x["group"], "params": cfg.p, "key": cfg.key,
+                         "label": label(cfg, x["group"]), "search": sS, "validation": sV, "validation_stress_bp": sVs["mean_bp"],
+                         "chosen": f"{cfg.key}|{x['group']}" in chosen})
+    pick = set()
+    for hyp in rep["hypotheses"]:
+        mine = [v for v in variants if v["hyp"] == hyp and v["search"]["n"] >= 20]
+        mine.sort(key=lambda v: (v["search"]["t"], v["search"]["mean_bp"]), reverse=True)
+        pick |= {v["vid"] for v in mine[:DETAIL_TOP]}
+    pick |= {v["vid"] for v in variants if v["chosen"]}
+    details = {}
+    for v in variants:
+        if v["vid"] not in pick:
+            continue
+        v["detail"] = True
+        tr = group(all_tr[v["key"]], v["group"])
+        details[v["vid"]] = detail(p, tr, per)
+    hyps = {k: {kk: vv for kk, vv in h.items() if kk != "spa"} | {"spa_p": (h.get("spa") or {}).get("p"),
+            "title_ru": HYP_RU.get(k, k), "vid": vid_of(h["chosen"]["key"], h["chosen"]["group"]) if h.get("chosen") else None}
+            for k, h in rep["hypotheses"].items()}
+    return {"created": rep["created"], "run_id": os.environ.get("GITHUB_RUN_ID", ""), "data": rep["data"], "search": rep["search"],
+            "null": rep["null"], "calibration": rep["calibration"], "confirmed": rep["confirmed"], "hypotheses": hyps,
+            "variants": variants, "details": details,
+            "costs": {"fee_bp_side": E.FEE_BP, "slippage_bp_side": dict(zip("ABC", E.SLIP_BP[:3].tolist(), strict=True)), "stress": 1.5}}
+
+
+def detail(p: Panel, tr: E.Trades, per: dict) -> dict:
+    T = len(p.t)
+    d = S.daily(tr.net, tr.t, (0, T))
+    cum = np.cumsum(d)
+    day0 = int(p.t[0])
+    curve = [[day0 + i * 86_400_000, round(float(v), 1)] for i, v in enumerate(cum)]
+    periods = {k: summary(in_rows(tr, rows), rows) | {"stress_bp": summary(in_rows(tr, rows), rows, 1.5)["mean_bp"]}
+               for k, rows in per.items()}
+    coins = []
+    js = np.unique(tr.j)
+    ys, s2 = [], []
+    for j in js:
+        m = tr.j == j
+        net = tr.net[m]
+        ys.append(float(net.mean()))
+        s2.append(float(net.var(ddof=1) / len(net)) if len(net) > 1 else 1e6)
+        coins.append([p.pairs[int(j)], int(m.sum()), round(float(net.mean()), 1), round(float(net.sum()), 1), round(float((net > 0).mean()), 3)])
+    if coins:
+        post, _, _ = S.shrink(np.array(ys), np.array(s2))
+        for row, v in zip(coins, post.tolist(), strict=True):
+            row.append(round(float(v), 1))
+    coins.sort(key=lambda r: -r[3])
+    order = np.argsort(-tr.t)[:TRADES_MAX]
+    sub = tr.take(np.sort(order))
+    local = {int(j): i for i, j in enumerate(np.unique(sub.j))}
+    trades = [[int(p.t[t + 1]), int(p.t[min(e, T - 1)]), local[int(j)], int(sd), round(float(a), 8), round(float(b), 8), round(float(g), 1),
+               round(float(c), 1), round(float(fu), 1), round(float(g - c - fu), 1), bool(st)]
+              for t, e, j, sd, a, b, g, c, fu, st in zip(sub.t, sub.exit_t, sub.j, sub.side, sub.p0, sub.p1, sub.gross, sub.cost, sub.fund,
+                                                         sub.stopped, strict=True)]
+    return {"curve": curve, "periods": periods, "coins": coins, "pairs": [p.pairs[j] for j in sorted(local, key=local.get)],
+            "trades": trades, "n_trades": int(len(tr)), "shown": len(trades), "from": int(p.t[0]), "to": int(p.t[-1])}
 
 
 def _fmt(s: dict | None) -> str:

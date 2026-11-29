@@ -40,6 +40,7 @@ function setTab(t) {
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
   try { history.replaceState(null, "", "#" + t); } catch (e) { /* ignore */ }
   if (t === "strategies") api("/api/desks").then((d) => { S.desks = d; safe(renderDesks); }).catch(() => {});
+  if ((t === "lab" || t === "overview") && window.EventLab) EventLab.load(true);
   renderAll();
 }
 document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => setTab(b.dataset.t));
@@ -394,12 +395,12 @@ function openChart(pairName, o = {}) {
   if (S.chart) { S.chart.destroy(); S.chart = null; }
   if (S.bt) { S.bt.destroy(); S.bt = null; }
   $("#dbody").innerHTML = `<h3>${esc(pair(pairName))}${o.title ? ` · ${esc(o.title)}` : ""}</h3><div class="dim" style="margin:2px 0 10px">${o.sub || ""}</div><div id="coinChart"></div>` +
-    (o.sid ? `<h2 style="margin:18px 0 0">Бэктест стратегии на ${esc(pair(pairName))}</h2><div id="coinBt"></div>` : "") + (o.below || "");
+    (o.sid && !o.noBt ? `<h2 style="margin:18px 0 0">Бэктест стратегии на ${esc(pair(pairName))}</h2><div id="coinBt"></div>` : "") + (o.below || "");
   $("#drawer").classList.add("open", "wide");
   $("#drawer").scrollTop = 0;
   S.chart = TChart.mount($("#coinChart"), {pair: pairName, tf: o.tf || "1h", sid: o.sid, focus: o.focus, height: Math.max(340, Math.min(520, innerHeight - 300))});
   // every trade of the strategy's backtest under the chart; a click on one shows it on the chart (static/backtest.js)
-  if (o.sid && window.TBacktest) S.bt = TBacktest.mount($("#coinBt"), {sid: o.sid, pair: pairName, onTrade: (t) => S.chart && S.chart.goto(t)});
+  if (o.sid && !o.noBt && window.TBacktest) S.bt = TBacktest.mount($("#coinBt"), {sid: o.sid, pair: pairName, onTrade: (t) => S.chart && S.chart.goto(t)});
 }
 
 // ---------------------------------------------------------------------------- лаборатория
@@ -709,7 +710,8 @@ function renderTrades() {
 
 // ---------------------------------------------------------------------------- опрос данных
 function safe(fn) { try { fn(); } catch (e) { console.warn(fn.name, e); } }
-function renderAll() { [renderHeader, renderKpis, renderCompany, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderTrades].forEach(safe); }
+function renderEventLab() { if (window.EventLab) EventLab.render(); }
+function renderAll() { [renderHeader, renderKpis, renderCompany, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderEventLab, renderTrades].forEach(safe); }
 async function fast() {
   try {
     const [ov, rs, desks] = await Promise.all([api("/api/overview"), api("/api/research"),
@@ -727,6 +729,7 @@ async function slow() {
   const [goals, ready, strats, trades, ln, fw, ev, scr, cards, ctx] = await Promise.all([get("/api/goals"), get("/api/readiness"), get("/api/strategies"), get("/api/trades?limit=200"),
     get("/api/learnings"), get("/api/forward"), get("/api/events?limit=60"), get("/api/screen"), get("/api/cards"), get("/api/context")]);
   Object.assign(S, Object.fromEntries(Object.entries({goals, ready, strats, trades, ln, fw, ev, scr, cards, ctx}).filter(([, v]) => v)));
+  if (window.EventLab) await EventLab.load();
   renderAll();
 }
 // a hidden tab (another tab in front, minimised window, phone screen off) does not poll:

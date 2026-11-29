@@ -400,6 +400,16 @@ def apply_import(s: Settings, reg: Registry, data: dict) -> dict:
                       f"{sc.get('swing_survivors', 0)} beat the shuffled-history decoys "
                       f"(decoys alone pass {sc.get('swing_decoy_survivors', 0)}), covering {sc.get('swing_coins_covered', 0)} coins "
                       "→ walk-forward", data={"lab": True})
+    if data.get("event_lab_status"):
+        from aitrader import eventlab
+        eventlab.store_status(reg, data["event_lab_status"])
+    if data.get("event_lab"):
+        from aitrader import eventlab
+        n_ev = eventlab.store_report(reg, data["event_lab"])
+        conf = data["event_lab"].get("confirmed") or []
+        reg.event("research", f"event lab: {len(data['event_lab'].get('variants') or [])} variants on "
+                  f"{(data['event_lab'].get('data') or {}).get('coins', '?')} coins, {n_ev} with details; confirmed: "
+                  f"{', '.join(conf) if conf else 'none'}", data={"lab": True})
     uni = apply_universe(s, reg, data["universe_screen"]) if data.get("universe_screen") else None
     if not data.get("experiments_full") and not data.get("candidates"):
         return {"experiments": 0, "candidates": 0, "forward": fw, **({"universe": uni} if uni else {})}

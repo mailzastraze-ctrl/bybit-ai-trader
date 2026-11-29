@@ -131,6 +131,10 @@ def history_trades(reg: Registry, pair: str, sids: list[str]) -> dict:
     eng = (reg.kv_get(EH_INDEX) or {}).get("configs") or {}
     out = {}
     for sid in sids:
+        if sid.startswith("ev-"):          # a variant of the market-wide event lab (aitrader.eventlab)
+            from aitrader import eventlab
+            out[sid] = eventlab.chart_trades(reg, sid, pair)
+            continue
         m = eng.get(sid)
         if m and m.get("pair") == pair:
             rec = engine_record(reg, sid) or {}
@@ -291,8 +295,11 @@ def coin_trades(reg: Registry, pair: str, status: list[dict] | None, sleeve_pair
     demo = demo_trades(reg, pair, status, since)
     nm = names.names(reg)
     every = sorted(set(sids) | {t["sid"] for t in demo if t.get("sid")})
+    from aitrader import eventlab
+    labels = {s: {"code": (nm.get(s) or {}).get("code"), "method": (nm.get(s) or {}).get("method") or s} for s in every}
+    labels.update({s: eventlab.label(reg, s) for s in every if eventlab.is_variant(s)})
     return {"pair": pair, "experiment_since": since, "strategies": sids,
-            "labels": {s: {"code": (nm.get(s) or {}).get("code"), "method": (nm.get(s) or {}).get("method") or s} for s in every},
+            "labels": labels,
             "demo": demo, "history": history_trades(reg, pair, sids)}
 
 
