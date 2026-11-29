@@ -72,11 +72,14 @@ jobs:
         with:
           path: work/uni/candles
           key: uni-candles-${{ matrix.shard }}-${{ github.run_id }}
-      - name: Autopilot on the shard (seven checks, own coin only, 3 decoy copies)
+      - name: Autopilot on the shard (seven checks incl. the other coins of the shard, 3 decoy copies)
+        # check 7 as in the lab's autopilot: a configuration that also holds on other coins scores higher
+        # (decoys run the same check). Own coin only (--coins 0) on 29.11: decoys passed 414 per copy
+        # against 569 real → 6 accepted on 3 coins – single-coin "stability" is mostly luck.
         run: |
           mkdir -p work/uni/candles
           node screener/screen.js --mode swing --data work/uni/candles --out work/uni/raw-${{ matrix.shard }}.json \
-            --top 5 --workers $(nproc) --decoys 3 --coins 0 --raw 1 2>&1 | tail -n 20
+            --top 5 --workers $(nproc) --decoys 3 --raw 1 2>&1 | tail -n 20
       - uses: actions/upload-artifact@v4
         with:
           name: uni-raw-${{ matrix.shard }}
