@@ -1,0 +1,83 @@
+name: luck-recheck
+# Luck recheck of the coin desks with null markets (owner, 30.11.2026; research/recheck/protocol.json).
+# Per coin, the universe screen's whole swing search on the real history and on up to 200 null histories
+# of the same coin (screener/recheck.js). Research only: nothing trades, no redeploy.
+on:
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: "Coins (MEW,MNT,UMA) or all (every coin with a desk from the universe screen)"
+        default: "MEW,MNT,UMA"
+      nulls:
+        description: "Null histories per coin (max)"
+        default: "200"
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: luck-recheck
+  cancel-in-progress: false
+
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests
+      - name: 2h candles + funding of this shard's coins
+        run: python -m intraday recheck-data --pairs "${{ inputs.pairs }}" --shard ${{ matrix.shard }} --shards 16 --out work/rc
+      - name: Real search vs null searches
+        run: |
+          if [ -s work/rc/pairs.txt ]; then
+            node screener/recheck.js --data work/rc/candles --pairs-file work/rc/pairs.txt --nulls ${{ inputs.nulls }} \
+              --workers $(nproc) --out work/rc/rc-${{ matrix.shard }}.json
+          else
+            echo '{"coins":{}}' > work/rc/rc-${{ matrix.shard }}.json
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rc-${{ matrix.shard }}
+          path: work/rc/rc-${{ matrix.shard }}.json
+          retention-days: 7
+
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: rc-*
+          path: work/rc
+          merge-multiple: true
+      - name: p-values, multiplicity, report
+        run: |
+          mkdir -p research/recheck
+          python -m intraday recheck-merge --raw work/rc --out research/recheck
+          cat research/recheck/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the report
+        run: |
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/recheck/REPORT.md research/recheck/report.json
+          git commit -q -m "luck-recheck: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
