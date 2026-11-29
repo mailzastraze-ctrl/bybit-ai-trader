@@ -379,7 +379,7 @@ function openCard(c) {
   $("#drawer").classList.add("open");
   lineChart($("#dChart"), curvePts(c.curve), (v) => pct(v - 1, 1), fmtDate, "График появится после строгой проверки этой стратегии.");
 }
-function closeDrawer() { $("#drawer").classList.remove("open", "wide"); if (S.chart) { S.chart.destroy(); S.chart = null; } }
+function closeDrawer() { $("#drawer").classList.remove("open", "wide"); if (S.chart) { S.chart.destroy(); S.chart = null; } if (S.bt) { S.bt.destroy(); S.bt = null; } }
 $("#dx").onclick = closeDrawer;
 addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
 // one candle chart for a coin: demo trades + each strategy's backtest on history (static/chart.js)
@@ -392,9 +392,14 @@ function bindCharts(root) {  // rows with data-chart open the coin's chart focus
 }
 function openChart(pairName, o = {}) {
   if (S.chart) { S.chart.destroy(); S.chart = null; }
-  $("#dbody").innerHTML = `<h3>${esc(pair(pairName))}${o.title ? ` · ${esc(o.title)}` : ""}</h3><div class="dim" style="margin:2px 0 10px">${o.sub || ""}</div><div id="coinChart"></div>${o.below || ""}`;
+  if (S.bt) { S.bt.destroy(); S.bt = null; }
+  $("#dbody").innerHTML = `<h3>${esc(pair(pairName))}${o.title ? ` · ${esc(o.title)}` : ""}</h3><div class="dim" style="margin:2px 0 10px">${o.sub || ""}</div><div id="coinChart"></div>` +
+    (o.sid ? `<h2 style="margin:18px 0 0">Бэктест стратегии на ${esc(pair(pairName))}</h2><div id="coinBt"></div>` : "") + (o.below || "");
   $("#drawer").classList.add("open", "wide");
-  S.chart = TChart.mount($("#coinChart"), {pair: pairName, tf: o.tf || "1h", sid: o.sid, focus: o.focus, height: Math.max(340, Math.min(560, innerHeight - 260))});
+  $("#drawer").scrollTop = 0;
+  S.chart = TChart.mount($("#coinChart"), {pair: pairName, tf: o.tf || "1h", sid: o.sid, focus: o.focus, height: Math.max(340, Math.min(520, innerHeight - 300))});
+  // every trade of the strategy's backtest under the chart; a click on one shows it on the chart (static/backtest.js)
+  if (o.sid && window.TBacktest) S.bt = TBacktest.mount($("#coinBt"), {sid: o.sid, pair: pairName, onTrade: (t) => S.chart && S.chart.goto(t)});
 }
 
 // ---------------------------------------------------------------------------- лаборатория
@@ -556,6 +561,7 @@ function renderDesks() {
   $("#deskSub").textContent = `${all.length} монет · ${nLuck} прошли проверку на везение · в позиции ${nPos} · сделок на демо ${nDemo}` +
     (d.created ? ` · эксперимент №${d.epoch} с ${new Date(d.created).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})}` : "");
   const q = (S.deskQ || "").trim().toUpperCase(), f = S.deskF || "all";
+  safe(() => renderTradfi(d.tradfi || [], q, f));
   const keep = (k) => (!q || k.coin.toUpperCase().includes(q)) && (f === "all" || (f === "pos" && k.position) ||
     (f === "luck" && (k.picks || []).some((p) => p.luck)) || (f === "demo" && (k.picks || []).some((p) => p.demo?.trades)));
   const rows = [];
@@ -591,9 +597,36 @@ function renderDesks() {
   document.querySelectorAll("#desks a").forEach((a) => a.onclick = (e) => e.stopPropagation());
   document.querySelectorAll("#desks tr[data-chart]").forEach((tr) => tr.onclick = () => {
     const k = all.find((x) => x.pair === tr.dataset.chart), p = (k?.picks || []).find((x) => x.id === tr.dataset.sid);
-    openChart(tr.dataset.chart, {tf: tr.dataset.tf, title: p ? `${p.code != null ? "#" + p.code + " " : ""}${p.method}` : "",
+    openChart(tr.dataset.chart, {tf: tr.dataset.tf, sid: tr.dataset.sid || null, title: p ? `${p.code != null ? "#" + p.code + " " : ""}${p.method}` : "",
       sub: p ? `На этой монете по истории: PF ${p.pf != null ? nf(p.pf, 2) : "—"}, ${p.ret_year != null ? nf(p.ret_year, 1) + "% в год" : "—"}, ${p.per_month != null ? nf(p.per_month, 1) : "—"} сделок в месяц, просадка ${p.max_dd != null ? nf(p.max_dd * 100, 1) + "%" : "—"}.` : ""});
   });
+}
+// the TradFi lane: one row per instrument, its strategy's backtest year and demo record there
+function renderTradfi(all, q, f) {
+  const el = $("#tradfiDesks"); if (!el) return;
+  const keep = (r) => (!q || r.coin.toUpperCase().includes(q) || String(r.name || "").toUpperCase().includes(q)) &&
+    (f === "all" || (f === "pos" && r.position) || (f === "demo" && r.demo?.trades));
+  const rows = all.filter(keep);
+  $("#tradfiH").style.display = all.length ? "" : "none";
+  if (!rows.length) { el.innerHTML = all.length ? `<div class="empty">Ничего не найдено.</div>` : ""; return; }
+  const kind = {stock: "акция / ETF", metal: "металл", energy: "нефть / газ"};
+  el.innerHTML = `<div class="scroll"><table id="tradfiTable"><thead><tr><th>Инструмент</th><th>Стратегия</th>
+    <th class="r">Сделок<br><span class="dim">бэктест</span></th><th class="r">PF<br><span class="dim">бэктест</span></th>
+    <th class="r">Прибыльных<br><span class="dim">бэктест</span></th><th class="r">Доходность<br><span class="dim">бэктест</span></th>
+    <th class="r">Просадка<br><span class="dim">бэктест</span></th><th class="r">Демо<br><span class="dim">сделок · P&L</span></th><th>Сейчас</th></tr></thead><tbody>${rows.map((r) => {
+      const b = r.bt, dm = r.demo || {};
+      const now = r.position ? `${pill(r.position.side === "short" ? "шорт" : "лонг", r.position.side === "short" ? "crit" : "good")} <span class="${cls(r.position.profit_abs)}">${sgnUsd(+r.position.profit_abs || 0)}</span>` : `<span class="dim">ждёт вход</span>`;
+      return `<tr class="click" data-chart="${esc(r.pair)}" data-tf="${esc(r.timeframe || "4h")}" data-sid="${esc(r.id)}" data-t="${esc((r.code != null ? "#" + r.code + " " : "") + r.method)}">
+        <td data-v="${esc(r.coin)}"><b>${esc(r.coin)}</b> <span class="dim">${esc(r.name && r.name !== r.coin ? r.name : "")}${r.kind ? " · " + esc(kind[r.kind] || r.kind) : ""}</span></td>
+        <td>${r.code != null ? `<span class="mono">#${esc(r.code)}</span> ` : ""}${esc(r.method)}</td>
+        <td class="r num">${b ? b.trades : `<span class="dim" title="Лаборатория посчитает бэктест в ближайших прогонах">ждёт</span>`}</td>
+        <td class="r num">${b && b.pf != null ? nf(b.pf, 2) : "—"}</td><td class="r num">${b && b.trades ? Math.round(b.win) + "%" : "—"}</td>
+        <td class="r num ${cls(b?.net)}">${b && b.trades ? (b.net > 0 ? "+" : "") + nf(b.net, 1) + "%" : "—"}</td>
+        <td class="r num">${b && b.trades ? nf(b.dd, 1) + "%" : "—"}</td>
+        <td class="r num" data-v="${dm.pnl ?? 0}">${dm.trades ? `${dm.trades} · <span class="${cls(dm.pnl)}">${sgnUsd(dm.pnl)}</span>` : `<span class="dim">0</span>`}</td><td>${now}</td></tr>`;
+    }).join("")}</tbody></table></div>`;
+  el.querySelectorAll("tr[data-chart]").forEach((tr) => tr.onclick = () =>
+    openChart(tr.dataset.chart, {tf: tr.dataset.tf, sid: tr.dataset.sid, title: tr.dataset.t}));
 }
 if ($("#deskQ")) $("#deskQ").oninput = (e) => { S.deskQ = e.target.value; safe(renderDesks); };
 document.querySelectorAll("#deskF button").forEach((b) => b.onclick = () => {
@@ -610,13 +643,20 @@ async function openDeskChooser(pairName) {
       Отметьте любые (можно несколько: первая, давшая сигнал, займёт монету; можно ни одной — монета перестанет входить). Бот подхватит выбор в течение ~2 минут.
       Сортировка — по клику на заголовок.</div>
     ${opts.length ? `<div class="scroll" id="optTable"><table><thead><tr><th class="nosort">✓</th><th class="r">Место</th><th>Код</th><th>Метод</th><th class="r">Сделок в месяц</th>
-      <th class="r">Прибыль в месяц</th><th class="r">Просадка</th><th class="r">Сделок в проверке</th><th>Где сейчас</th></tr></thead><tbody>${opts.map((x) => `<tr class="opt">
+      <th class="r">Прибыль в месяц</th><th class="r">Просадка</th><th class="r">Сделок в проверке</th><th>Где сейчас</th><th class="nosort"></th></tr></thead><tbody>${opts.map((x) => `<tr class="opt">
         <td><input type="checkbox" data-id="${esc(x.id)}" ${x.chosen ? "checked" : ""}></td><td class="r num">${x.rank}</td><td class="mono">#${esc(x.code ?? "—")}</td><td>${esc(x.method)}</td>
         <td class="r num">${nf(x.per_month, 1)}</td><td class="r num">${usd(x.pnl_month, 0)}</td><td class="r num">${nf(x.max_dd * 100, 1)}%</td>
-        <td class="r num">${x.oos_trades}</td><td>${x.chosen ? pill("на этой монете", "good") : x.elsewhere ? esc("на " + x.elsewhere) : "—"}</td></tr>`).join("")}</tbody></table></div>
+        <td class="r num">${x.oos_trades}</td><td>${x.chosen ? pill("на этой монете", "good") : x.elsewhere ? esc("на " + x.elsewhere) : "—"}</td>
+        <td><button class="btn" data-bt="${esc(x.id)}" data-tf="${esc(x.timeframe || "1h")}" data-t="${esc((x.code != null ? "#" + x.code + " " : "") + (x.method || ""))}">Бэктест</button></td></tr>`).join("")}</tbody></table></div>
       <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><button class="btn on" id="optSave">Сохранить выбор</button><span class="dim" id="optMsg"></span></div>`
     : `<div class="empty">Для этой монеты нет стратегий, прошедших проверки (нужно ≥ 3 сделок на ней и прибыль на истории).</div>`}`;
   if (!opts.length) return;
+  document.querySelectorAll("#optTable [data-bt]").forEach((b) => b.onclick = (e) => {
+    e.preventDefault(); e.stopPropagation();
+    openChart(pairName, {sid: b.dataset.bt, tf: b.dataset.tf, title: b.dataset.t,
+      below: `<div style="margin-top:14px"><button class="btn" id="btBack">← к выбору стратегий ${esc(o.coin)}</button></div>`});
+    $("#btBack").onclick = () => openDeskChooser(pairName);
+  });
   $("#optSave").onclick = async () => {
     const ids = [...document.querySelectorAll("#optTable input:checked")].map((i) => i.dataset.id);
     if (!ids.length && !confirm(`Ни одной стратегии — ${o.coin} перестанет входить в сделки. Продолжить?`)) return;

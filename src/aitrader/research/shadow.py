@@ -69,8 +69,9 @@ def test_one(s: Settings, ft: FreqtradeRunner, root, e: dict) -> dict:
         return base | {"ok": True, "trades": []}
     job = Job(root / e["id"])
     try:
-        cfg = ft.write_config(job, "config.json", research_config(s, e["pairs"], timeframe=e.get("timeframe"),
-                                                                  sides=e.get("sides")))
+        conf = research_config(s, e["pairs"], timeframe=e.get("timeframe"), sides=e.get("sides"))
+        conf["max_open_trades"] = max(int(conf["max_open_trades"]), len(e["pairs"]))  # every coin its own trades
+        cfg = ft.write_config(job, "config.json", conf)
         man = Manifest(sleeves=[Sleeve(id=f"fw-{e['id']}", family=e["family"], params=e["params"], pairs=e["pairs"],
                                        stage="production", risk=0.01, leverage=s.lifecycle.leverage,
                                        sides=e.get("sides") or ["long", "short"])])
@@ -158,8 +159,9 @@ def history_one(s: Settings, ft: FreqtradeRunner, root, e: dict, start) -> dict:
     base = {"id": e["id"], "params_key": e.get("params_key"), "from": iso(start), "to": iso(utcnow())}
     job = Job(root / f"h-{e['id']}")
     try:
-        cfg = ft.write_config(job, "config.json", research_config(s, e["pairs"], timeframe=e.get("timeframe"),
-                                                                  sides=e.get("sides")))
+        conf = research_config(s, e["pairs"], timeframe=e.get("timeframe"), sides=e.get("sides"))
+        conf["max_open_trades"] = max(int(conf["max_open_trades"]), len(e["pairs"]))  # every coin its own trades
+        cfg = ft.write_config(job, "config.json", conf)
         man = Manifest(sleeves=[Sleeve(id=e["id"], family=e["family"], params=e["params"], pairs=e["pairs"],
                                        stage="production", risk=0.01, leverage=s.lifecycle.leverage,
                                        sides=e.get("sides") or ["long", "short"])])  # the bot runs on the strategy's own timeframe here
@@ -187,13 +189,20 @@ def history(s: Settings, entries: list[dict], out, workers: int = 4, ft: Freqtra
     from aitrader.research.screen import warmup_days
     for tf in sorted({e.get("timeframe") or "1h" for e in entries}):
         group = [e for e in entries if (e.get("timeframe") or "1h") == tf]
-        pairs = sorted({p for e in group for p in e["pairs"] if not tradfi.is_tradfi(p)} | {MARKET_PAIR})
+        every = {p for e in group for p in e["pairs"]}
+        since = f"{start - timedelta(days=warmup_days(tf)):%Y%m%d}-"
         dl = Job(root / f"_download-{tf}")
-        try:
-            cfg = ft.write_config(dl, "config.json", research_config(s, pairs, timeframe=tf))
-            ft.download(dl, cfg, pairs, f"{start - timedelta(days=warmup_days(tf)):%Y%m%d}-", timeframe=tf, prepend=True)
-        except Exception as ex:  # noqa: BLE001 – those strategies then fail alone, visibly
-            log.warning("history candles %s not downloaded: %s", tf, str(ex)[:200])
+        # TradFi instruments in their own call (as the forward test): a problem with them never costs
+        # the crypto desks their candles
+        for name, pairs in (("config.json", sorted({p for p in every if not tradfi.is_tradfi(p)} | {MARKET_PAIR})),
+                            ("config-tradfi.json", sorted(p for p in every if tradfi.is_tradfi(p)))):
+            if not pairs:
+                continue
+            try:
+                cfg = ft.write_config(dl, name, research_config(s, pairs, timeframe=tf))
+                ft.download(dl, cfg, pairs, since, timeframe=tf, prepend=True)
+            except Exception as ex:  # noqa: BLE001 – those strategies then fail alone, visibly
+                log.warning("history candles %s (%s) not downloaded: %s", tf, name, str(ex)[:200])
     with ThreadPoolExecutor(max_workers=workers) as pool:
         results = list(pool.map(lambda e: history_one(s, ft, root, e, start), entries))
     write_json_atomic(out / "history-results.json", {"results": results})

@@ -105,6 +105,7 @@
 
 <script src="/static/ui.js"></script>
 <script src="/static/chart.js"></script>
+<script src="/static/backtest.js"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
@@ -242,6 +243,7 @@ function renderDetail(pairs) {
     <div class="card"><h3>График монеты: сделки на демо и бэктест на истории</h3>
       <div class="chips" id="pairChips">${pairs.map((p) => `<button data-p="${esc(p)}" class="${p === PAIR ? "on" : ""}">${esc(coin(p))}${tr.some((t) => t.pair === p) ? ` · ${tr.filter((t) => t.pair === p).length}` : ""}</button>`).join("") || `<span class="dim">Монет нет.</span>`}</div>
       <div id="chart" style="margin-top:10px"></div>
+      <div id="bt"></div>
     </div>
     <div class="card"><h3>Все сделки на демо-счёте (${tr.length}${tr.length - closed.length ? `, из них открыто ${tr.length - closed.length}` : ""})</h3>${tr.length ? `<div class="wrap"><table>
       <thead><tr><th>Монета</th><th>Сторона</th><th>Вход</th><th class="r">цена</th><th>Выход</th><th class="r">цена</th><th class="r">результат</th><th>Причина</th><th>Что было после</th></tr></thead>
@@ -263,13 +265,16 @@ function renderDetail(pairs) {
   for (const b of document.querySelectorAll("#pairChips button")) b.onclick = () => { PAIR = b.dataset.p; renderDetail(pairs); loadCandles(); };
   for (const row of document.querySelectorAll("#dBody tbody tr[data-p]")) row.onclick = () => { PAIR = row.dataset.p; renderDetail(pairs); loadCandles(); };
 }
-let CHART = null;
+let CHART = null, BT = null;
 function loadCandles() {  // the shared chart (static/chart.js): demo trades + this strategy's backtest on history
   if (CHART) { CHART.destroy(); CHART = null; }
+  if (BT) { BT.destroy(); BT = null; }
   const el = $("#chart"); if (!el || !PAIR) return;
   CHART = TChart.mount(el, {pair: PAIR, tf: DET.row.timeframe || "1h", sid: DET.row.id, height: innerWidth < 800 ? 300 : 400});
+  // every trade of the backtest on this coin (static/backtest.js); a click shows it on the chart
+  if ($("#bt") && window.TBacktest) BT = TBacktest.mount($("#bt"), {sid: DET.row.id, pair: PAIR, onTrade: (t) => CHART && CHART.goto(t)});
 }
-function closeDrawer() { document.body.classList.remove("open"); SEL = null; if (CHART) { CHART.destroy(); CHART = null; } try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignore */ } }
+function closeDrawer() { document.body.classList.remove("open"); SEL = null; if (CHART) { CHART.destroy(); CHART = null; } if (BT) { BT.destroy(); BT = null; } try { history.replaceState(null, "", location.pathname); } catch (e) { /* ignore */ } }
 
 // ------------------------------------------------------------------ wiring
 $("#q").oninput = renderList; $("#sort").onchange = renderList; $("#view").onchange = renderList;

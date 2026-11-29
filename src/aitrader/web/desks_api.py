@@ -107,7 +107,36 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
                          **_label(nm, t.get("enter_tag") or ""), "profit_abs": t.get("profit_abs"),
                          "profit_ratio": t.get("profit_ratio"), "open_date": t.get("open_date")}})
     return {"epoch": st.get("epoch"), "created": st.get("created"), "summary": D.summary(st.get("coins") or {}),
-            "desks": rows}
+            "desks": rows, "tradfi": tradfi_rows(reg, sleeve_pairs, pos, demo)}
+
+
+def tradfi_rows(reg: Registry, sleeve_pairs: dict[str, list[str]], pos: dict, demo) -> list[dict]:
+    """The TradFi lane (stocks, ETFs, metals, oil): each instrument the bot follows, its strategy, the
+    strategy's backtest on that instrument (the lab's Freqtrade year) and its demo record there."""
+    from aitrader import tradfi
+    from aitrader.web import chart
+    cfg = reg.kv_get("tradfi_cfg") or {}
+    store = reg.kv_get(chart.HISTORY_KEY) or {}
+    nm = N.names(reg)
+    out = []
+    for sid, c in cfg.items():
+        h = store.get(sid) or {}
+        t0, t1 = chart._ms(h.get("from")), chart._ms(h.get("to"))
+        days = (t1 - t0) / 86_400_000 if t0 and t1 else None
+        for pair in sorted(sleeve_pairs.get(sid) or []):
+            if not tradfi.is_tradfi(pair):
+                continue
+            rows = (h.get("pairs") or {}).get(pair)
+            bt = chart.stats([float(r[5] or 0.0) for r in rows], days) if rows is not None else None
+            inst = tradfi.INSTRUMENTS.get(pair) or {}
+            t = pos.get(pair)
+            out.append({"pair": pair, "coin": D.coin_name(pair), "name": inst.get("name"), "kind": inst.get("kind"),
+                        "region": inst.get("region"), "id": sid, **_label(nm, sid), "timeframe": c.get("timeframe") or "4h",
+                        "bt": bt, "demo": demo(sid, pair),
+                        "position": None if not t else {"side": "short" if t.get("is_short") else "long",
+                                                        "profit_abs": t.get("profit_abs")}})
+    out.sort(key=lambda r: tradfi.priority(r["pair"]))
+    return out
 
 
 def options(life: Lifecycle, pair: str) -> dict:

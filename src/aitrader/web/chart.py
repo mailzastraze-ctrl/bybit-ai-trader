@@ -8,6 +8,7 @@ bot, which keeps only ~10 days of its own 15m candles."""
 
 from __future__ import annotations
 
+import json
 import threading
 import time
 from datetime import UTC, datetime
@@ -25,6 +26,8 @@ LIVE_TTL_S = 30           # the newest page changes with every candle
 HIST_TTL_S = 6 * 3600     # closed history never changes
 CACHE_MAX = 400
 HISTORY_KEY = "history_trades"  # kv: strategy id → the lab's backtest trades per coin (lab.apply_import)
+EH_INDEX = "engine_history"     # kv: universe configuration → its engine backtest (meta; desk-history.yml)
+EH_PREFIX = "eh:"               # kv: one configuration's trades and equity curve
 
 _cache: dict[tuple, tuple[float, list]] = {}
 _lock = threading.Lock()
@@ -121,17 +124,151 @@ def demo_trades(reg: Registry, pair: str, status: list[dict] | None = None, sinc
 
 
 def history_trades(reg: Registry, pair: str, sids: list[str]) -> dict:
-    """The lab's backtest trades of these strategies on the coin (`history_trades`): what each
-    strategy, with its frozen parameters, would have done on this coin's history."""
+    """The backtest trades of these strategies on the coin: a universe configuration's engine run
+    over its whole record (`engine_history`, the same run as the figures in «Монеты»), otherwise the
+    lab's Freqtrade year (`history_trades`)."""
     store = reg.kv_get(HISTORY_KEY) or {}
+    eng = (reg.kv_get(EH_INDEX) or {}).get("configs") or {}
     out = {}
     for sid in sids:
+        m = eng.get(sid)
+        if m and m.get("pair") == pair:
+            rec = engine_record(reg, sid) or {}
+            out[sid] = {"source": "engine", "from": m.get("from"), "to": m.get("to"), "ts": m.get("ts"),
+                        "holdout_from": m.get("holdout_from"), "screen_at": m.get("screen_at"),
+                        "trades": [_engine_trade(sid, r) for r in rec.get("trades") or []]}
+            continue
         h = store.get(sid) or {}
         rows = (h.get("pairs") or {}).get(pair) or []
-        out[sid] = {"from": h.get("from"), "to": h.get("to"), "ts": h.get("ts"),
+        out[sid] = {"source": "freqtrade" if h else None, "from": h.get("from"), "to": h.get("to"), "ts": h.get("ts"),
                     "trades": [{"sid": sid, "short": bool(r[2]), "t0": r[0], "t1": r[1], "p0": r[3], "p1": r[4],
                                 "ret": r[5], "why": r[6] if len(r) > 6 else None, "hist": True} for r in rows]}
     return out
+
+
+def _engine_trade(sid: str, r: list) -> dict:
+    """history.js row [entry ms, exit ms, short, entry, exit, return %, reason, fees %, funding %, bars]."""
+    return {"sid": sid, "short": bool(r[2]), "t0": r[0], "t1": r[1], "p0": r[3], "p1": r[4],
+            "ret": round(float(r[5] or 0.0) / 100.0, 6), "why": r[6], "hist": True,
+            "fees": r[7] if len(r) > 7 else None, "funding": r[8] if len(r) > 8 else None, "bars": r[9] if len(r) > 9 else None}
+
+
+def engine_record(reg: Registry, sid: str) -> dict | None:
+    return reg.kv_get(EH_PREFIX + sid)
+
+
+META = ("pair", "timeframe", "strategy", "name", "params", "exits", "from", "to", "bars", "holdout_from", "screen_at",
+        "metrics", "run_id")
+
+
+def store_engine_history(reg: Registry, doc: dict | None) -> int:
+    """Lab import (desk-history.yml): every universe configuration's engine backtest – trades and
+    equity curve per configuration (`eh:<id>`), an index with each one's figures (`engine_history`).
+    A configuration missing from a run keeps its last record (a desk may trade a configuration a later
+    screen dropped; its candles may be missing for a day)."""
+    rows = [r for r in (doc or {}).get("results") or [] if isinstance(r, dict) and r.get("id") and r.get("ok")]
+    if not rows:
+        return 0
+    ts = iso(datetime.now(UTC))
+    idx = reg.kv_get(EH_INDEX) or {}
+    configs = idx.get("configs") or {}
+    with reg.conn() as c:
+        for r in rows:
+            c.execute("INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                      (EH_PREFIX + r["id"], json.dumps({"trades": r.get("trades") or [], "curve": r.get("curve") or []},
+                                                        separators=(",", ":"))))
+            configs[r["id"]] = {k: r.get(k) for k in META} | {"ts": ts, "n": len(r.get("trades") or [])}
+    reg.kv_set(EH_INDEX, {"ts": ts, "created": (doc or {}).get("created"), "best_created": (doc or {}).get("best_created"),
+                          "configs": configs})
+    return len(rows)
+
+
+# ---------------------------------------------------------------------------- a strategy's backtest
+REASONS = {"sl": "стоп", "trail": "трейлинг-стоп", "tp": "тейк-профит", "signal": "сигнал выхода", "time": "по времени",
+           "end": "открыта на конец данных", "liq": "ликвидация", "stop_loss": "стоп", "stoploss_on_exchange": "стоп",
+           "managed_stop": "защитный стоп", "take_profit": "тейк-профит", "exit_signal": "сигнал выхода",
+           "time_exit": "по времени", "custom_exit": "фиксация прибыли", "force_exit": "открыта на конец данных",
+           "roi": "тейк-профит", "trailing_stop_loss": "трейлинг-стоп"}
+
+
+def stats(rets: list[float], days: float | None = None) -> dict:
+    """Figures of a list of trade returns (fractions of capital, compounded in order, as the engine
+    trades 100 % of capital): trades, wins, PF, total and average return, max drawdown of the closed
+    trades, trades per month."""
+    n = len(rets)
+    if not n:
+        return {"trades": 0}
+    gp = sum(r for r in rets if r > 0)
+    gl = -sum(r for r in rets if r < 0)
+    eq, peak, dd = 1.0, 1.0, 0.0
+    for r in rets:
+        eq *= 1 + r
+        peak = max(peak, eq)
+        dd = max(dd, 1 - eq / peak)
+    out = {"trades": n, "wins": sum(1 for r in rets if r > 0), "win": round(100 * sum(1 for r in rets if r > 0) / n, 1),
+           "pf": round(gp / gl, 3) if gl > 0 else (99.0 if gp > 0 else None), "net": round((eq - 1) * 100, 2),
+           "avg": round(100 * sum(rets) / n, 3), "best": round(100 * max(rets), 2), "worst": round(100 * min(rets), 2),
+           "dd": round(dd * 100, 2)}
+    if days and days > 0:
+        out["tpm"] = round(n / days * 30.44, 2)
+        years = days / 365.25
+        out["cagr"] = round(((eq ** (1 / years)) - 1) * 100, 2) if eq > 0 and years >= 0.25 else None
+    return out
+
+
+def _segments(trades: list[dict], t_from: int | None, t_to: int | None, holdout: int | None, screen: int | None) -> list[dict]:
+    """The record split by what the search saw: the search period, the screen's last-3-months check,
+    and the time after the screen (never seen by it – out of sample)."""
+    cuts = [("search", "в подборе (поиск видел)", t_from, holdout or screen),
+            ("check", "проверка: последние 3 месяца до отбора", holdout, screen),
+            ("after", "после отбора (вне выборки)", screen, None)]
+    out = []
+    for key, label, a, b in cuts:
+        if a is None:
+            continue
+        xs = [t for t in trades if t["t0"] is not None and t["t0"] >= a and (b is None or t["t0"] < b)]
+        end = b or t_to
+        days = (end - a) / 86_400_000 if end and end > a else None
+        out.append({"key": key, "label": label, "from": a, "to": end, **stats([t["ret"] for t in xs], days)})
+    return out
+
+
+def backtest(reg: Registry, sid: str, pair: str | None = None) -> dict:
+    """One strategy's backtest for the owner: every trade, the equity curve, the figures over the whole
+    record and per segment (seen by the search / the screen's check / after the screen). A universe
+    configuration: the engine's run over its whole record; otherwise the lab's Freqtrade year."""
+    nm = names.names(reg).get(sid) or {}
+    head = {"id": sid, "code": nm.get("code"), "method": nm.get("method") or sid}
+    m = ((reg.kv_get(EH_INDEX) or {}).get("configs") or {}).get(sid)
+    if m and (pair is None or m.get("pair") == pair):
+        rec = engine_record(reg, sid) or {}
+        trades = [_engine_trade(sid, r) for r in rec.get("trades") or []]
+        curve = [[int(t), float(v) / 100.0] for t, v in rec.get("curve") or []]
+        days = (m["to"] - m["from"]) / 86_400_000 if m.get("to") and m.get("from") else None
+        return head | {"pair": m.get("pair"), "timeframe": m.get("timeframe"), "source": "engine", "ts": m.get("ts"),
+                       "from": m.get("from"), "to": m.get("to"), "holdout_from": m.get("holdout_from"),
+                       "screen_at": m.get("screen_at"), "params": m.get("params"), "exits": m.get("exits"),
+                       "engine": m.get("metrics") or {}, "stats": stats([t["ret"] for t in trades], days),
+                       "segments": _segments(trades, m.get("from"), m.get("to"), m.get("holdout_from"), m.get("screen_at")),
+                       "trades": trades, "curve": curve, "reasons": REASONS}
+    h = (reg.kv_get(HISTORY_KEY) or {}).get(sid) or {}
+    pairs = h.get("pairs") or {}
+    pick = [pair] if pair else sorted(pairs)
+    trades = sorted((_ft_trade(sid, p, r) for p in pick for r in pairs.get(p) or []), key=lambda t: t["t0"] or 0)
+    t_from, t_to = _ms(h.get("from")), _ms(h.get("to"))
+    days = (t_to - t_from) / 86_400_000 if t_from and t_to else None
+    eq, curve = 1.0, ([[t_from, 0.0]] if t_from else [])
+    for t in trades:
+        eq *= 1 + float(t["ret"] or 0.0)
+        curve.append([t["t1"] or t["t0"], round(eq - 1, 6)])
+    return head | {"pair": pair, "pairs": sorted(pairs), "timeframe": None, "source": "freqtrade" if h else None, "ts": h.get("ts"),
+                   "from": t_from, "to": t_to, "stats": stats([t["ret"] for t in trades], days), "segments": [],
+                   "trades": trades, "curve": curve, "reasons": REASONS}
+
+
+def _ft_trade(sid: str, pair: str, r: list) -> dict:
+    return {"sid": sid, "pair": pair, "short": bool(r[2]), "t0": r[0], "t1": r[1], "p0": r[3], "p1": r[4],
+            "ret": float(r[5] or 0.0), "why": r[6] if len(r) > 6 else None, "hist": True}
 
 
 def coin_strategies(reg: Registry, pair: str, sleeve_pairs: dict[str, list[str]] | None = None) -> list[str]:

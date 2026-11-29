@@ -255,6 +255,9 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--card2)}
       <span class="seg" id="deskF"><button data-f="all" class="on">Все</button><button data-f="pos">В позиции</button><button data-f="luck">Прошли проверку</button><button data-f="demo">С демо-сделками</button></span>
       <span style="flex:1"></span><button class="btn" id="addCoin">+ Добавить монету</button><a class="btn" href="/explorer">Вся база стратегий ↗</a></div>
     <div id="desks"></div>
+    <h2 style="margin:22px 0 4px" id="tradfiH">TradFi — акции, ETF, металлы, нефть</h2>
+    <div class="dim" style="margin-bottom:8px">Правило тренда без подгонки (история Bybit по ним с апреля 2026 — мала для отбора). Бэктест — год на Bybit тем же кодом, что торгует на демо. Нажмите на строку — график и все сделки бэктеста.</div>
+    <div id="tradfiDesks"></div>
   </section>
 
   <!-- ======================= ЛАБОРАТОРИЯ ======================= -->
@@ -311,6 +314,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--card2)}
 <div class="tip" id="tip"></div>
 <script src="/static/ui.js"></script>
 <script src="/static/chart.js"></script>
+<script src="/static/backtest.js"></script>
 <script src="/static/control.js"></script>
 </body>
 </html>

@@ -3,11 +3,13 @@
 // drag = scroll back in time (older candles load on their own), hover or tap a trade = details.
 (() => {
   "use strict";
-  const TFS = ["15m", "1h", "2h", "4h", "6h", "1d"];
+  const TFS = ["15m", "1h", "2h", "4h", "6h", "12h", "1d"];
   const TF_MS = {"15m": 9e5, "30m": 18e5, "1h": 36e5, "2h": 72e5, "4h": 144e5, "6h": 216e5, "12h": 432e5, "1d": 864e5};
   const C = {bg: "#13171c", grid: "#20262e", text: "#8b95a1", up: "#2fbf71", down: "#ef5350", open: "#f0b429", cross: "#5b6573", hist: "#7aa7ff"};
   const RS = {stop_loss: "стоп", stoploss_on_exchange: "стоп на бирже", managed_stop: "защитный стоп", take_profit: "тейк-профит",
-              exit_signal: "сигнал выхода", time_exit: "по времени", custom_exit: "фиксация прибыли", force_exit: "конец данных / вручную"};
+              exit_signal: "сигнал выхода", time_exit: "по времени", custom_exit: "фиксация прибыли", force_exit: "конец данных / вручную",
+              sl: "стоп", trail: "трейлинг-стоп", tp: "тейк-профит", signal: "сигнал выхода", time: "по времени",
+              end: "открыта на конец данных", liq: "ликвидация", roi: "тейк-профит", trailing_stop_loss: "трейлинг-стоп"};
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const api = (u) => fetch(u, {credentials: "same-origin"}).then(async (r) => {
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.status); return r.json(); });
@@ -24,8 +26,9 @@
     el.innerHTML = `<div class="tc">
       <div class="tc-bar"></div>
       <div class="tc-wrap"><canvas></canvas><div class="tc-tip"></div><div class="tc-ohlc"></div><div class="tc-msg">Загрузка свечей…</div></div>
-      <div class="tc-legend">▲ вход в лонг · ▼ вход в шорт · ● выход (зелёный — прибыль, красный — убыток) · <b>сплошные</b> — сделки на демо,
-        <span style="color:${C.hist}">пунктир с пустыми значками</span> — бэктест этой стратегии на истории (иллюстрация: часть года стратегия видела при подборе; доказательство — проверка вне выборки и форвард) ·
+      <div class="tc-legend">▲ вход в лонг · ▼ вход в шорт · ● выход · линия и выход: <span style="color:${C.up}">зелёные — прибыль</span>, <span style="color:${C.down}">красные — убыток</span> ·
+        <b>с белой обводкой</b> — сделки на демо, без обводки — <b>бэктест</b> стратегии на истории ·
+        вертикальные линии: начало проверки последних 3 месяцев и день отбора (после него — вне выборки) ·
         колесо — масштаб, тянуть — назад во времени, наведите на сделку — подробности.</div></div>`;
     const bar = el.querySelector(".tc-bar"), cv = el.querySelector("canvas"), tip = el.querySelector(".tc-tip"),
           ohlc = el.querySelector(".tc-ohlc"), msg = el.querySelector(".tc-msg"), wrap = el.querySelector(".tc-wrap");
@@ -87,11 +90,11 @@
       const sids = [...new Set([...(T.strategies || []), ...(T.demo || []).map((t) => t.sid).filter(Boolean)])];
       const lab = (s) => L[s]?.code ? `#${L[s].code}` : (L[s]?.method || s);
       bar.innerHTML = strip("Свечи", TFS.map((t) => `<button data-tf="${t}" class="${t === st.tf ? "on" : ""}">${t}</button>`).join("")) +
-        strip("Сделки", `<button data-k="demo" class="${st.show.demo ? "on" : ""}">Демо · ${nDemo}</button><button data-k="hist" class="${st.show.hist ? "on" : ""}">История теста · ${nHist}</button>`) +
+        strip("Сделки", `<button data-k="demo" class="${st.show.demo ? "on" : ""}">Демо · ${nDemo}</button><button data-k="hist" class="${st.show.hist ? "on" : ""}">Бэктест · ${nHist}</button>`) +
         (sids.length > 1 ? strip("Стратегии", `<button data-s="" class="${!st.only ? "on" : ""}">все</button>` +
           sids.map((s) => `<button data-s="${esc(s)}" title="${esc(L[s]?.method || s)}" class="${st.only && st.only.has(s) ? "on" : ""}">${esc(lab(s))}</button>`).join("")) : "") +
         `<span class="tc-grp"><button data-k="now">→ сейчас</button></span>` +
-        (nHist === 0 && T.strategies && T.strategies.length ? `<span class="tc-note">история теста появится после ближайшего прогона лаборатории</span>` : "");
+        (nHist === 0 && T.strategies && T.strategies.length ? `<span class="tc-note">бэктест появится после ближайшего прогона лаборатории</span>` : "");
       bar.querySelectorAll("[data-tf]").forEach((b) => b.onclick = () => { st.tf = b.dataset.tf; st.candles = []; st.more = true; msg.style.display = "flex"; msg.textContent = "Загрузка свечей…"; renderBar(); loadCandles(true); });
       bar.querySelectorAll("[data-k=demo],[data-k=hist]").forEach((b) => b.onclick = () => { st.show[b.dataset.k] = !st.show[b.dataset.k]; renderBar(); draw(); });
       bar.querySelectorAll("[data-s]").forEach((b) => b.onclick = () => {
@@ -149,6 +152,21 @@
         const y0 = Y(Math.max(o, c)), y1 = Y(Math.min(o, c));
         ctx.fillRect(x - cw / 2, y0, cw, Math.max(1, y1 - y0));
       }
+      // segment lines of the backtests shown: start of the screen's 3-month check, the day of the screen
+      if (st.show.hist) {
+        const seen = new Set();
+        for (const [s, h] of Object.entries((st.trades || {}).history || {})) {
+          if (st.only && !st.only.has(s)) continue;
+          for (const [ms, label] of [[h.holdout_from, "проверка 3 мес"], [h.screen_at, "отбор"]]) {
+            if (!ms || seen.has(ms)) continue; seen.add(ms);
+            const xi = idx(ms); if (xi < st.i0 || xi > st.i1) continue;
+            const x = Math.round(X(xi)) + 0.5;
+            ctx.strokeStyle = label === "отбор" ? "#f0b429" : "#5b6573"; ctx.setLineDash([6, 4]); ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, ph); ctx.stroke(); ctx.setLineDash([]);
+            ctx.fillStyle = label === "отбор" ? "#f0b429" : "#8b95a1"; ctx.fillText(label, x + 4, label === "отбор" ? 24 : 38);
+          }
+        }
+      }
       // last price
       const last = cs[cs.length - 1][4], yl = Y(last);
       if (yl > 0 && yl < ph) { ctx.setLineDash([2, 3]); ctx.strokeStyle = C.cross; ctx.beginPath(); ctx.moveTo(0, yl); ctx.lineTo(pw, yl); ctx.stroke(); ctx.setLineDash([]);
@@ -174,30 +192,34 @@
     function drawTrade(t, X, Y, n) {
       const hist = !!t.hist, x0 = X(idx(t.t0)), y0 = Y(+t.p0);
       const win = t.open ? +t.pnl >= 0 : (t.ret != null ? +t.ret >= 0 : +t.pnl >= 0);
-      const col = t.open ? C.open : win ? C.up : C.down, a = hist ? 0.75 : 1;
-      ctx.globalAlpha = a;
+      const col = t.open ? C.open : win ? C.up : C.down;
       let x1 = null, y1 = null;
       if (t.t1 && t.p1 != null) { x1 = X(idx(t.t1)); y1 = Y(+t.p1); }
       else if (t.open) { x1 = X(n - 1); y1 = Y(+t.p1 || +t.p0); }
-      if (x1 != null) {
-        ctx.strokeStyle = hist ? C.hist : col; ctx.lineWidth = hist ? 1.2 : 2; ctx.setLineDash(hist || t.open ? [5, 4] : []);
+      if (x1 != null) {  // the holding period: a light band and the entry → exit line in the result's colour
+        ctx.globalAlpha = hist ? 0.10 : 0.14; ctx.fillStyle = col;
+        ctx.fillRect(Math.min(x0, x1), Math.min(y0, y1), Math.max(1, Math.abs(x1 - x0)), Math.max(1, Math.abs(y1 - y0)));
+        ctx.globalAlpha = hist ? 0.85 : 1;
+        ctx.strokeStyle = col; ctx.lineWidth = hist ? 1.6 : 2.2; ctx.setLineDash(t.open ? [5, 4] : []);
         ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke(); ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
       }
       if (t.open && t.stop) { const ys = Y(+t.stop); ctx.strokeStyle = C.down; ctx.setLineDash([2, 4]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, ys); ctx.lineTo(X(n - 1), ys); ctx.stroke(); ctx.setLineDash([]); }
-      // entry triangle
-      const s = hist ? 6 : 8, up = !t.short;
+      // entry triangle: filled in the side's colour (demo: white outline)
+      const s = hist ? 7 : 8, up = !t.short;
       ctx.beginPath();
-      if (up) { ctx.moveTo(x0, y0); ctx.lineTo(x0 - s, y0 + s * 1.3); ctx.lineTo(x0 + s, y0 + s * 1.3); }
-      else { ctx.moveTo(x0, y0); ctx.lineTo(x0 - s, y0 - s * 1.3); ctx.lineTo(x0 + s, y0 - s * 1.3); }
+      if (up) { ctx.moveTo(x0, y0); ctx.lineTo(x0 - s, y0 + s * 1.4); ctx.lineTo(x0 + s, y0 + s * 1.4); }
+      else { ctx.moveTo(x0, y0); ctx.lineTo(x0 - s, y0 - s * 1.4); ctx.lineTo(x0 + s, y0 - s * 1.4); }
       ctx.closePath();
-      if (hist) { ctx.lineWidth = 1.5; ctx.strokeStyle = up ? C.up : C.down; ctx.fillStyle = C.bg; ctx.fill(); ctx.stroke(); }
-      else { ctx.fillStyle = up ? C.up : C.down; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = "#fff"; ctx.stroke(); }
-      if (t.t1 && t.p1 != null) {
-        ctx.beginPath(); ctx.arc(x1, y1, hist ? 3.5 : 5, 0, Math.PI * 2);
-        if (hist) { ctx.lineWidth = 1.5; ctx.strokeStyle = col; ctx.fillStyle = C.bg; ctx.fill(); ctx.stroke(); }
-        else { ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = C.bg; ctx.stroke(); }
+      ctx.fillStyle = up ? C.up : C.down; ctx.fill();
+      ctx.lineWidth = hist ? 1 : 1.6; ctx.strokeStyle = hist ? C.bg : "#fff"; ctx.stroke();
+      if (x1 != null && t.t1 && t.p1 != null) {
+        ctx.beginPath(); ctx.arc(x1, y1, hist ? 4.5 : 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = hist ? 1 : 1.6; ctx.strokeStyle = hist ? C.bg : "#fff"; ctx.stroke();
       }
-      ctx.globalAlpha = 1;
+      if (st.sel && st.sel.t0 === t.t0 && st.sel.sid === t.sid) {  // the trade picked in the table
+        ctx.strokeStyle = "#f0b429"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x0, y0, 12, 0, Math.PI * 2); ctx.stroke();
+      }
       geo.marks.push({t, x: x0, y: y0}); if (x1 != null) geo.marks.push({t, x: x1, y: y1});
     }
     function niceStep(raw) { const p = Math.pow(10, Math.floor(Math.log10(raw || 1))), f = raw / p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; }
@@ -207,7 +229,7 @@
       const L = (st.trades || {}).labels || {}, lb = L[t.sid] || {};
       const who = `${lb.code ? "#" + lb.code + " · " : ""}${esc(lb.method || t.sid || "")}`;
       const kind = t.hist ? "бэктест на истории" : t.open ? "демо · позиция открыта" : "демо";
-      const res = t.hist ? (t.ret != null ? `${(t.ret * 100).toFixed(2)}%` : "—")
+      const res = t.hist ? (t.ret != null ? `${t.ret >= 0 ? "+" : ""}${(t.ret * 100).toFixed(2)}%` : "—")
                          : `${t.pnl != null ? (+t.pnl >= 0 ? "+" : "") + (+t.pnl).toFixed(2) + " $" : "—"}${t.ret != null ? ` (${(t.ret * 100).toFixed(2)}%)` : ""}`;
       return `<b>${t.short ? "Шорт" : "Лонг"} ${esc(coin(st.pair))}</b> · ${kind}<br>${who}<br>
         Вход: ${fmtT(t.t0, "1h")} по <b>${fmtP(t.p0)}</b><br>` +
@@ -269,8 +291,20 @@
     cv.style.cursor = "crosshair";
 
     renderBar(); loadCandles(true); loadTrades();
+    // jump to a trade (the backtest table): centre it, loading older candles when it lies before them
+    function goto(t) {
+      st.sel = t ? {t0: t.t0, sid: t.sid} : null;
+      if (!t || !t.t0) { draw(); return; }
+      st.focus = {t0: t.t0, t1: t.t1 || t.t0};
+      if (t.sid && st.only && !st.only.has(t.sid)) { st.only = new Set([...st.only, t.sid]); renderBar(); }
+      st.show.hist = st.show.hist || !!t.hist;
+      if (!st.candles.length || t.t0 < st.candles[0][0] || (t.t1 || t.t0) > st.candles[st.candles.length - 1][0] + TF_MS[st.tf]) {
+        st.candles = []; st.more = true; loadCandles(true);
+      } else { fitView(); draw(); }
+      wrap.scrollIntoView({block: "nearest", behavior: "smooth"});
+    }
     return {destroy() { alive = false; ro.disconnect(); el.innerHTML = ""; },
-            refresh() { loadTrades(); }};
+            refresh() { loadTrades(); }, goto};
   }
 
   // shared styles, injected once

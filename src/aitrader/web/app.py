@@ -261,6 +261,14 @@ def chart_trades(pair: str, sid: str | None = None) -> dict:
                              {sl.id: sl.pairs for sl in man.sleeves if sl.stage != "closing"}, extra=[sid] if sid else None)
 
 
+@app.get("/api/backtest", dependencies=[Depends(auth)])
+def strategy_backtest(sid: str, pair: str | None = None) -> dict:
+    """One strategy's backtest: every trade, the equity curve and its figures (whole record and per
+    segment: seen by the search / the screen's check / after the screen)."""
+    from aitrader.web import chart
+    return chart.backtest(reg(), sid, pair)
+
+
 @app.get("/api/desks/options", dependencies=[Depends(auth)])
 def desk_options(pair: str) -> dict:
     from aitrader.web import desks_api
