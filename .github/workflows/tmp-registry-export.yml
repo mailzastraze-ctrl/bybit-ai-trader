@@ -1,0 +1,38 @@
+name: tmp-registry-export
+# one-off (29.11): the owner's request to rebuild the experiment's statistics from the system's own
+# trades; prints the registry backup's trade tables (demo data) compressed into the job log
+on:
+  push:
+    branches: [tmp-registry-export]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: registry-backup
+          run-id: 46235255996
+          github-token: ${{ github.token }}
+          path: b
+      - name: Export
+        run: |
+          gunzip -f b/registry.sqlite.gz
+          python3 - <<'PY'
+          import sqlite3, json, gzip, base64
+          c = sqlite3.connect("b/registry.sqlite"); c.row_factory = sqlite3.Row
+          q = lambda s: [dict(r) for r in c.execute(s)]
+          keys = ("desks", "postmortem", "sigcheck", "history_trades", "desk_flat_epoch", "exposure", "tradfi", "tradfi_cfg", "btc_daily")
+          out = {"live_trades": q("SELECT * FROM live_trades"),
+                 "equity": q("SELECT * FROM equity WHERE ts >= '2026-11-22'"),
+                 "strategies": q("SELECT id, family, params, pairs, stage, oos, live, history, note FROM strategies WHERE stage IN ('exploration','exploratory','validated','retired','rejected') AND (live IS NOT NULL AND live != '{}')"),
+                 "kv": {r["key"]: r["value"] for r in q("SELECT key, value FROM kv") if r["key"] in keys},
+                 "events": q("SELECT ts, level, source, message FROM events WHERE ts >= '2026-11-23T15:00' AND (source IN ('lifecycle','trade','tradfi','killswitch','selftest') OR message LIKE '%desk%')")}
+          raw = base64.b64encode(gzip.compress(json.dumps(out, default=str).encode())).decode()
+          print("EXPORT-BEGIN", len(raw))
+          for i in range(0, len(raw), 2000):
+              print("X:" + raw[i:i+2000])
+          print("EXPORT-END")
+          PY
