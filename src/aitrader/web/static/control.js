@@ -86,6 +86,39 @@ const plural = (n, a, b, c) => { const m = Math.abs(n) % 100, k = m % 10; return
 const span = (ms) => { const m = Math.max(0, Math.round(ms / 60000)); if (m < 60) return `${m} мин`; const h = Math.floor(m / 60); if (h < 24) return `${h} ч ${m % 60 ? (m % 60) + " мин" : ""}`.trim(); return `${Math.floor(h / 24)} дн ${h % 24 ? (h % 24) + " ч" : ""}`.trim(); };
 const whenRu = (iso) => new Date(iso).toLocaleString("ru-RU", {weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
 
+// ---------------------------------------------------------------------------- компания в целом
+// Owner, 29.11: the averages the system promises (trades a month, PF, return, drawdown) for the
+// strategies that trade, taken together – next to what the demo has actually delivered.
+function renderCompany() {
+  if (!$("#company") || !["overview", "strategies"].includes(S.tab)) return;
+  const co = S.ov?.company;
+  if (!co || (!co.all && !co.demo)) { $("#company").innerHTML = `<div class="empty">Считаю…</div>`; return; }
+  const P = (v, d = 1) => v == null ? "—" : pct(v, d);
+  const money = (u, p) => u == null ? "—" : `<span class="big ${cls(u)}">${sgnUsd(u).replace(/,\d\d \$/, " $")}</span><span class="s">${P(p, 2)} капитала</span>`;
+  const promiseRow = (label, sub, x) => !x ? "" : `<tr><td class="lbl"><b>${label}</b><span class="s">${sub}</span></td>
+    <td><span class="big">${nf(x.trades_month, 0)}</span><span class="s">в месяц</span></td>
+    <td><span class="big">${nf(x.pf_median, 2)}</span><span class="s">медиана · среднее ${nf(x.pf_avg, 2)}</span></td>
+    <td><span class="big">${Math.round(x.win_rate * 100)}%</span><span class="s">${nf(x.r_per_trade, 2)} R на сделку</span></td>
+    <td>${money(x.month_usdt, x.month_pct)}</td>
+    <td><span class="big ${cls(x.year_pct)}">${P(x.year_pct, 0)}</span><span class="s">за год</span></td>
+    <td><span class="big neg">−${nf(x.dd_median_usdt, 0)} $</span><span class="s">в плохой год до −${nf(x.dd95_usdt, 0)} $ (${P(-x.dd95_pct, 1)})</span></td></tr>`;
+  const d = co.demo;
+  const fact = !d ? "" : `<tr class="fact"><td class="lbl"><b>Демо — факт</b><span class="s">${d.closed} закрытых сделок за ${nf(d.days, 1)} дн. с запуска эксперимента</span></td>
+    <td><span class="big">${nf(d.trades_month, 0)}</span><span class="s">в месяц</span></td>
+    <td><span class="big ${d.pf != null && d.pf >= 1 ? "pos" : "neg"}">${d.pf != null ? nf(d.pf, 2) : "—"}</span><span class="s">ср. плюс ${d.avg_win != null ? usd(d.avg_win, 0) : "—"} · минус ${d.avg_loss != null ? usd(d.avg_loss, 0) : "—"}</span></td>
+    <td><span class="big">${d.win_rate != null ? Math.round(d.win_rate * 100) + "%" : "—"}</span><span class="s">прибыльных</span></td>
+    <td>${money(d.month_usdt, d.month_pct)}</td>
+    <td><span class="big ${cls(d.total)}">${sgnUsd(d.total).replace(/,\d\d \$/, " $")}</span><span class="s">итого с запуска</span></td>
+    <td><span class="big neg">${d.max_dd_usdt ? "−" + nf(d.max_dd_usdt, 0) + " $" : "—"}</span><span class="s">${d.max_dd_pct != null ? P(-d.max_dd_pct, 2) + " капитала" : "максимальная"}</span></td></tr>`;
+  $("#company").innerHTML = `<div class="scroll"><table class="co"><thead><tr><th></th><th>Сделок</th><th>PF</th><th>Прибыльных</th><th>Доход в месяц</th><th>Доход</th><th>Просадка</th></tr></thead><tbody>
+    ${promiseRow("Обещание истории — все стратегии", `${co.all?.strategies ?? 0} стратегий на ${co.coins} монетах: как они торговали на истории`, co.all)}
+    ${promiseRow("Обещание — только прошедшие проверку на везение", `${co.lucky?.strategies ?? 0} — их результат на истории лучше, чем у стратегий, найденных на перемешанной истории`, co.lucky)}
+    ${fact}</tbody></table></div>
+    <div class="conote">Риск ${nf(co.risk * 100, 1)}% капитала на сделку (≈ ${usd(co.all?.risk_usdt, 0)} до стопа), убыток — полный стоп (на демо в среднем −1,06 R). Просадка — моделирование года сделок при независимых стратегиях; реальная больше: монеты часто входят в одну сторону одновременно.
+      <b>История завышает:</b> лучшую из ~1,5 млн вариантов видно задним числом — у ${co.coins - co.luck_ok} из ${co.coins} монет она не лучше случайности. Ориентир — строка «Демо — факт».</div>`;
+  if ($("#coSub")) $("#coSub").textContent = co.equity ? `капитал ${usd(co.equity, 0)}` : "";
+}
+
 // ---------------------------------------------------------------------------- сводка + внимание
 function renderBrief() {
   if (S.tab !== "overview") return;
@@ -517,41 +550,55 @@ function renderDesks() {
   if (S.tab !== "strategies" || !$("#desks")) return;
   const d = S.desks;
   if (!d) { $("#desks").innerHTML = `<div class="empty">Загрузка…</div>`; return; }
-  const sm = d.summary || {};
-  $("#deskSub").textContent = `${sm.coins || 0} монет` +
+  const all = d.desks || [];
+  const nPos = all.filter((k) => k.position).length, nLuck = all.filter((k) => (k.picks || []).some((p) => p.luck)).length;
+  const nDemo = all.reduce((a, k) => a + (k.picks || []).reduce((b, p) => b + (p.demo?.trades || 0), 0), 0);
+  $("#deskSub").textContent = `${all.length} монет · ${nLuck} прошли проверку на везение · в позиции ${nPos} · сделок на демо ${nDemo}` +
     (d.created ? ` · эксперимент №${d.epoch} с ${new Date(d.created).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})}` : "");
+  const q = (S.deskQ || "").trim().toUpperCase(), f = S.deskF || "all";
+  const keep = (k) => (!q || k.coin.toUpperCase().includes(q)) && (f === "all" || (f === "pos" && k.position) ||
+    (f === "luck" && (k.picks || []).some((p) => p.luck)) || (f === "demo" && (k.picks || []).some((p) => p.demo?.trades)));
   const rows = [];
-  for (const k of d.desks || []) (k.picks.length ? k.picks : [null]).forEach((p, i) => rows.push({k, p, first: i === 0}));
-  if (!rows.length) { $("#desks").innerHTML = `<div class="empty">Столы ещё не назначены.</div>`; return; }
+  for (const k of all.filter(keep)) (k.picks.length ? k.picks : [null]).forEach((p, i) => rows.push({k, p, first: i === 0}));
+  if (!rows.length) { $("#desks").innerHTML = `<div class="empty">${all.length ? "Ничего не найдено." : "Столы ещё не назначены."}</div>`; return; }
   const code = (x) => x.code != null ? `#${esc(x.code)}` : "";
   const demoTxt = (dm) => dm && dm.trades ? `${dm.trades} · <span class="${cls(dm.pnl)}">${sgnUsd(dm.pnl)}</span>` : `<span class="dim">0</span>`;
+  const luckTxt = (p) => p.luck ? `<span class="luck" title="Результат на истории лучше, чем у стратегий, найденных на перемешанной истории (≤ 20% везения)">✓ прошла</span>`
+    : p.source === "screen" ? `<span class="dim" title="Такой же результат находится и на перемешанной истории (≈ ${p.luck_x ?? "—"} совпадений на копию)">не лучше случая</span>` : `<span class="dim" title="Стратегия из прежней базы (проверка вперёд по году)">прежняя база</span>`;
   $("#desks").innerHTML = `<table><thead><tr><th>Монета</th><th>Стратегия</th>
-    <th class="r">Сделок в месяц<br><span class="dim">на монете, история</span></th><th class="r">Прибыль в месяц<br><span class="dim">на монете, история</span></th>
-    <th class="r">Просадка<br><span class="dim">история</span></th><th class="r">Демо<br><span class="dim">сделок · P&L</span></th><th>Сейчас</th><th class="nosort"></th></tr></thead><tbody>${rows.map(({k, p, first}) => {
+    <th class="r">PF<br><span class="dim">история</span></th><th class="r">Доход в год<br><span class="dim">история</span></th>
+    <th class="r">Прибыльных<br><span class="dim">история</span></th><th class="r">Просадка<br><span class="dim">история</span></th>
+    <th class="r">Сделок в месяц<br><span class="dim">на монете</span></th><th>Проверка<br><span class="dim">на везение</span></th>
+    <th class="r">Демо<br><span class="dim">сделок · P&L</span></th><th>Сейчас</th><th class="nosort"></th></tr></thead><tbody>${rows.map(({k, p, first}) => {
       const pos = k.position;
       const now = pos ? `${pill(pos.side === "short" ? "шорт" : "лонг", pos.side === "short" ? "crit" : "good")} <span class="${cls(pos.profit_abs)}">${sgnUsd(+pos.profit_abs || 0)}</span>` +
         (pos.tag && p && pos.tag !== p.id ? `<div class="dim">${pos.guest ? "гость" : "позиция"} ${esc(pos.code ? "#" + pos.code : pos.method || pos.tag)}</div>` : "") : `<span class="dim">ждёт вход</span>`;
-      const guests = first && (k.guests || []).length ? `<div class="guests">гости: ${k.guests.map((g) => {
-        const tip = `${g.method}: на ${k.coin} ${g.per_month != null ? nf(g.per_month, 1) + " сделок/мес" : "—"}, ${g.pnl_month != null ? usd(g.pnl_month, 0) + "/мес" : "—"} по истории` +
-          (g.demo?.trades ? `; демо ${g.demo.trades} сделок, ${sgnUsd(g.demo.pnl)}` : "");
-        return `<span class="g" title="${esc(tip)}">${code(g)}${g.demo?.trades ? ` <span class="${cls(g.demo.pnl)}">${sgnUsd(g.demo.pnl)}</span>` : ""}</span>`; }).join("")}</div>` : "";
       const tf = p?.timeframe || "1h";
-      if (!p) return `<tr class="click" data-chart="${esc(k.pair)}" data-tf="1h"><td><b>${esc(k.coin)}</b></td><td class="dim">не торгует (выбрано: ничего)${guests}</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td>${now}</td>
+      if (!p) return `<tr class="click" data-chart="${esc(k.pair)}" data-tf="1h"><td><b>${esc(k.coin)}</b></td><td class="dim">не торгует (выбрано: ничего)</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td>—</td><td class="r">—</td><td>${now}</td>
         <td><button class="btn" data-pick="${esc(k.pair)}">Выбрать</button></td></tr>`;
       return `<tr class="click" data-chart="${esc(k.pair)}" data-tf="${esc(tf)}" data-sid="${esc(p.id)}"><td data-v="${esc(k.coin)}"><b>${esc(k.coin)}</b>${p.manual ? ` ${pill("ваш выбор", "good")}` : ""}</td>
-        <td data-v="${esc(p.code ?? "")}"><a class="mono" href="/explorer#${esc(p.id)}">${code(p) || "—"}</a> ${esc(p.method)}${guests}</td>
-        <td class="r num">${p.per_month != null ? nf(p.per_month, 1) : "—"}</td><td class="r num">${p.pnl_month != null ? usd(p.pnl_month, 0) : "—"}</td>
-        <td class="r num">${p.max_dd != null ? nf(p.max_dd * 100, 1) + "%" : "—"}</td><td class="r num" data-v="${p.demo?.pnl ?? 0}">${demoTxt(p.demo)}</td><td>${now}</td>
+        <td data-v="${esc(p.code ?? "")}"><a class="mono" href="/explorer#${esc(p.id)}">${code(p) || "—"}</a> ${esc(p.method)}</td>
+        <td class="r num ${p.pf != null && p.pf >= 1 ? "" : "neg"}" data-v="${p.pf ?? -1}">${p.pf != null ? nf(p.pf, 2) : "—"}</td>
+        <td class="r num ${cls(p.ret_year)}" data-v="${p.ret_year ?? -1e9}">${p.ret_year != null ? (p.ret_year > 0 ? "+" : "") + nf(p.ret_year, 1) + "%" : "—"}</td>
+        <td class="r num" data-v="${p.win ?? -1}">${p.win != null ? Math.round(p.win) + "%" : "—"}</td>
+        <td class="r num" data-v="${p.max_dd ?? 9}">${p.max_dd != null ? nf(p.max_dd * 100, 1) + "%" : "—"}</td>
+        <td class="r num" data-v="${p.per_month ?? -1}">${p.per_month != null ? nf(p.per_month, 1) : "—"}</td>
+        <td data-v="${p.luck ? 1 : 0}">${luckTxt(p)}</td>
+        <td class="r num" data-v="${p.demo?.pnl ?? 0}">${demoTxt(p.demo)}</td><td>${now}</td>
         <td><button class="btn" data-pick="${esc(k.pair)}">Выбрать</button></td></tr>`;
     }).join("")}</tbody></table>`;
   document.querySelectorAll("#desks [data-pick]").forEach((b) => b.onclick = (e) => { e.stopPropagation(); openDeskChooser(b.dataset.pick); });
   document.querySelectorAll("#desks a").forEach((a) => a.onclick = (e) => e.stopPropagation());
   document.querySelectorAll("#desks tr[data-chart]").forEach((tr) => tr.onclick = () => {
-    const k = (d.desks || []).find((x) => x.pair === tr.dataset.chart), p = (k?.picks || []).find((x) => x.id === tr.dataset.sid);
+    const k = all.find((x) => x.pair === tr.dataset.chart), p = (k?.picks || []).find((x) => x.id === tr.dataset.sid);
     openChart(tr.dataset.chart, {tf: tr.dataset.tf, title: p ? `${p.code != null ? "#" + p.code + " " : ""}${p.method}` : "",
-      sub: p ? `На этой монете по истории: ${p.per_month != null ? nf(p.per_month, 1) : "—"} сделок в месяц, ${p.pnl_month != null ? usd(p.pnl_month, 0) : "—"} в месяц, просадка ${p.max_dd != null ? nf(p.max_dd * 100, 1) + "%" : "—"}.` : ""});
+      sub: p ? `На этой монете по истории: PF ${p.pf != null ? nf(p.pf, 2) : "—"}, ${p.ret_year != null ? nf(p.ret_year, 1) + "% в год" : "—"}, ${p.per_month != null ? nf(p.per_month, 1) : "—"} сделок в месяц, просадка ${p.max_dd != null ? nf(p.max_dd * 100, 1) + "%" : "—"}.` : ""});
   });
 }
+if ($("#deskQ")) $("#deskQ").oninput = (e) => { S.deskQ = e.target.value; safe(renderDesks); };
+document.querySelectorAll("#deskF button").forEach((b) => b.onclick = () => {
+  document.querySelectorAll("#deskF button").forEach((x) => x.classList.toggle("on", x === b)); S.deskF = b.dataset.f; safe(renderDesks);
+});
 async function openDeskChooser(pairName) {
   $("#dbody").innerHTML = `<h3>${esc(pair(pairName))}: выбор стратегий</h3><div class="dim">Загрузка списка лучших стратегий для этой монеты…</div>`;
   $("#drawer").classList.add("open", "wide");
@@ -622,7 +669,7 @@ function renderTrades() {
 
 // ---------------------------------------------------------------------------- опрос данных
 function safe(fn) { try { fn(); } catch (e) { console.warn(fn.name, e); } }
-function renderAll() { [renderHeader, renderKpis, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderTrades].forEach(safe); }
+function renderAll() { [renderHeader, renderKpis, renderCompany, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderTrades].forEach(safe); }
 async function fast() {
   try {
     const [ov, rs, desks] = await Promise.all([api("/api/overview"), api("/api/research"),

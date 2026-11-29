@@ -106,3 +106,108 @@ def overview(reg, open_trades: list[dict] | None = None) -> dict:
     n_all = (reg.one("SELECT COUNT(*) n FROM live_trades") or {}).get("n") or 0
     out["excluded"] = int(n_all) - len(trades)
     return out
+
+
+# ---------------------------------------------------------------------------- the company as a whole
+# Owner, 29.11: "a small panel with the average PF, return and drawdowns of the strategies that trade,
+# taken together as a company – trades per month and so on: the averages I can supposedly count on".
+# What history promises for today's desks, next to what the demo has delivered.
+_company_cache: dict = {}
+
+
+def _desk_inputs(reg) -> list[dict]:
+    """Per traded strategy: trades a month on its coin, PF and hit rate on history, whether it beat
+    the shuffled-history decoys (universe screen) – from the desks of the current experiment."""
+    from aitrader import desks as D
+    st = reg.kv_get("desks") or {}
+    uni = {c["id"]: c for xs in ((reg.kv_get("universe_screen") or {}).get("coins") or {}).values()
+           for c in xs or [] if isinstance(c, dict) and c.get("id")}
+    out = []
+    for pair, d in (st.get("coins") or {}).items():
+        for x in D.picks(d):
+            sid = x.get("strategy")
+            c = uni.get(sid)
+            if c:
+                a = c.get("A") or {}
+                out.append({"pair": pair, "id": sid, "tpm": float(a.get("tpm") or x.get("per_month") or 0),
+                            "pf": float(a.get("pf") or 0), "win": float(a.get("win") or 0) / 100.0,
+                            "dd": float(a.get("dd") or 0) / 100.0, "ret_year": c.get("cagr"),
+                            "luck": bool(c.get("beats_luck")), "source": "screen"})
+                continue
+            r = reg.one("SELECT oos FROM strategies WHERE id=?", (sid,)) or {}
+            o = r.get("oos") or {}
+            out.append({"pair": pair, "id": sid, "tpm": float(x.get("per_month") or 0), "pf": float(o.get("profit_factor") or 0),
+                        "win": float(o.get("win_rate") or 0), "dd": float(x.get("max_dd") or o.get("max_drawdown") or 0),
+                        "ret_year": None, "luck": False, "source": "walkforward"})
+    return [x for x in out if x["tpm"] > 0 and x["pf"] > 0 and 0 < x["win"] < 1]
+
+
+def promise(inputs: list[dict], risk_usdt: float, equity: float | None, sims: int = 400, seed: int = 7) -> dict | None:
+    """What history promises at the bot's sizing (every trade risks `risk_usdt` at its stop):
+    a loss is taken as the full stop (−1 R, as on the demo: −1.06 R on average), a win then follows
+    from PF and hit rate (W = PF·(1−p)/p R). Expected R per trade (1−p)(PF−1). The drawdown is a
+    Monte Carlo over a year of the company's trades, strategies independent – real trades are
+    correlated (several coins enter the same direction together), so the real drawdown is larger."""
+    import numpy as np
+    if not inputs:
+        return None
+    tpm = np.array([x["tpm"] for x in inputs])
+    p = np.array([x["win"] for x in inputs])
+    pf = np.array([x["pf"] for x in inputs])
+    w = pf * (1 - p) / p
+    e_r = (1 - p) * (pf - 1)
+    lam = float(tpm.sum())
+    month_r = float((tpm * e_r).sum())
+    rng = np.random.default_rng(seed)
+    n = min(int(lam * 12) + 1, 30_000)
+    probs = tpm / lam
+    dds = []
+    for _ in range(sims):
+        k = rng.choice(len(inputs), size=n, p=probs)
+        r = np.where(rng.random(n) < p[k], w[k], -1.0)
+        cum = np.cumsum(r)
+        dds.append(float((np.maximum.accumulate(np.maximum(cum, 0)) - cum).max()))
+    dd_med, dd95 = float(np.median(dds)), float(np.percentile(dds, 95))
+    pct = (lambda v: round(v / equity, 4)) if equity else (lambda v: None)
+    return {"strategies": len(inputs), "trades_month": round(lam, 1), "pf_avg": round(float(pf.mean()), 2),
+            "pf_median": round(float(np.median(pf)), 2), "win_rate": round(float((p * tpm).sum() / lam), 3),
+            "r_per_trade": round(month_r / lam, 3), "month_usdt": round(month_r * risk_usdt, 0),
+            "month_pct": pct(month_r * risk_usdt), "year_pct": pct(month_r * risk_usdt * 12),
+            "dd_avg_strategy": round(float(np.mean([x["dd"] for x in inputs])), 4),
+            "dd_median_usdt": round(dd_med * risk_usdt, 0), "dd95_usdt": round(dd95 * risk_usdt, 0),
+            "dd95_pct": pct(dd95 * risk_usdt), "risk_usdt": round(risk_usdt, 2)}
+
+
+def actual(system: dict | None, equity: float | None) -> dict | None:
+    """The demo so far, in the same terms."""
+    if not system or not system.get("since"):
+        return None
+    days = max((datetime.now(UTC) - parse_dt(system["since"])).total_seconds() / 86400, 1.0)
+    m = 30.44 / days
+    total = float(system.get("total") or 0)
+    return {"days": round(days, 1), "trades_month": round((system.get("closed") or 0) * m, 1), "pf": system.get("pf"),
+            "win_rate": system.get("win_rate"), "month_usdt": round(total * m, 0),
+            "month_pct": round(total * m / equity, 4) if equity else None, "total": total,
+            "max_dd_usdt": system.get("max_dd"), "max_dd_pct": round(system["max_dd"] / equity, 4) if equity and system.get("max_dd") else None,
+            "avg_win": system.get("avg_win"), "avg_loss": system.get("avg_loss"), "closed": system.get("closed")}
+
+
+def company(reg, system: dict | None = None, risk: float = 0.001) -> dict:
+    """The panel: history's promise for all traded strategies, for those that beat luck, and the demo."""
+    st = reg.kv_get("desks") or {}
+    uni = reg.kv_get("universe_screen") or {}
+    row = reg.one("SELECT equity FROM equity ORDER BY ts DESC LIMIT 1")
+    equity = float(row["equity"]) if row and row.get("equity") else None
+    key = (st.get("updated"), uni.get("ts"), round(equity or 0, -2))
+    hit = _company_cache.get("v")
+    if hit and hit[0] == key and (datetime.now(UTC) - hit[1]).total_seconds() < 600:
+        res = dict(hit[2])
+    else:
+        inputs = _desk_inputs(reg)
+        risk_usdt = (equity or 50_000.0) * risk
+        res = {"all": promise(inputs, risk_usdt, equity), "lucky": promise([x for x in inputs if x["luck"]], risk_usdt, equity),
+               "coins": len({x["pair"] for x in inputs}), "luck_ok": len({x["pair"] for x in inputs if x["luck"]}),
+               "equity": equity, "risk": risk}
+        _company_cache["v"] = (key, datetime.now(UTC), res)
+    res["demo"] = actual(system, equity)
+    return res

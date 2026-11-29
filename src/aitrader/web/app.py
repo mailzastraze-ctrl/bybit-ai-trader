@@ -133,7 +133,9 @@ def overview() -> dict:
                        "closed_pnl": round(sum(float(r["profit_abs"] or 0) for r in exp), 2)},
         # the system's own result since the clean start (aitrader.perf): its own trades only, never the
         # account balance – other projects on the same demo key move that one too
-        "system": _safe(lambda: perf.overview(reg(), open_trades), None),
+        "system": (system := _safe(lambda: perf.overview(reg(), open_trades), None)),
+        # the company as a whole: what history promises for today's strategies vs the demo (perf.company)
+        "company": _safe(lambda: perf.company(reg(), system, S.lifecycle.risk_exploration), None),
         "bot_up": up,
         "balance": _safe(c.balance) if up else None,
         "profit": _safe(c.profit) if up else None,

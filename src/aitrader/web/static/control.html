@@ -44,6 +44,21 @@ body{overflow-x:hidden}
 @media (max-width:1200px){.c8,.c7,.c6,.c5,.c4{grid-column:span 12}.c3{grid-column:span 6}}
 @media (max-width:640px){.c3{grid-column:span 12}header{flex-wrap:wrap}}
 .mission{display:flex;gap:18px;align-items:center}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.search{background:var(--card2);border:1px solid var(--line);border-radius:7px;color:var(--text);font:inherit;font-size:12.5px;padding:5px 10px;min-width:190px}
+.search:focus{outline:none;border-color:var(--blue)}
+.co{width:100%;border-collapse:separate;border-spacing:0}
+.co th{font-size:11px;font-weight:500;color:var(--muted);text-align:right;padding:4px 10px;white-space:nowrap}
+.co th:first-child{text-align:left}
+.co td{padding:9px 10px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+.co td:first-child{text-align:left;white-space:normal}
+.co td .big{font-size:16px;font-weight:650;letter-spacing:-.2px}
+.co td .s{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+.co tr.fact td{background:rgba(57,135,229,.07)}
+.co tr.fact td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
+.co .lbl b{font-weight:600}.co .lbl .s{max-width:360px}
+.conote{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:8px}
+.luck{color:var(--good-t);font-weight:600}
 .mission p{margin:0;color:var(--text2);font-size:13.5px;flex:1}
 .mission .done{font-size:12px;color:var(--muted)}
 .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
@@ -217,6 +232,10 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--card2)}
   <!-- ======================= ОБЗОР ======================= -->
   <section class="card c12" data-tab="overview"><div class="brief"><div id="brief">Загрузка…</div><div class="att" id="attention"></div></div></section>
   <section class="c12 kpis" id="kpis" data-tab="overview"></section>
+  <section class="card c12 company" data-tab="overview strategies">
+    <h2>Компания в целом — чего ждать и что есть <span class="sub" id="coSub"></span></h2>
+    <div id="company"><div class="empty">Считаю…</div></div>
+  </section>
   <section class="card c12" data-tab="overview">
     <h2>Доходность системы (USDT, только её сделки) <span class="sub"><span id="eqSub"></span> <span class="seg" id="eqRange"><button data-h="24">24ч</button><button data-h="168" class="on">7д</button><button data-h="0">Всё</button></span></span></h2>
     <div id="eqChart" style="height:250px"></div>
@@ -232,7 +251,9 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--card2)}
   <section class="card c12" data-tab="strategies">
     <h2>Монеты и их стратегии <span class="sub" id="deskSub"></span></h2>
     <p class="dim" style="margin:0 0 10px;font-size:12.5px">Все цифры — на этой монете. Нажмите на строку — график монеты со сделками демо и бэктеста на истории.</p>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button class="btn" id="addCoin">+ Добавить монету</button><a class="btn" href="/explorer">Вся база стратегий ↗</a></div>
+    <div class="toolbar"><input id="deskQ" class="search" placeholder="Поиск монеты…" autocomplete="off">
+      <span class="seg" id="deskF"><button data-f="all" class="on">Все</button><button data-f="pos">В позиции</button><button data-f="luck">Прошли проверку</button><button data-f="demo">С демо-сделками</button></span>
+      <span style="flex:1"></span><button class="btn" id="addCoin">+ Добавить монету</button><a class="btn" href="/explorer">Вся база стратегий ↗</a></div>
     <div id="desks"></div>
   </section>
 
