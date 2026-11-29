@@ -20,6 +20,10 @@ The owner runs several Claude sessions on this project (trading system, 3D offic
   (Owner's exception, 29.11.2026, given in the chat that made the patch: the portfolio lab – pre-registered
   hypotheses H1p/H4/H5/H8, `docs/PORTFOLIO.md`; shadow only, outside the lab's search and outside `src/**`;
   they never trade on demo without his decision.)
+  (Owner's exception, 29.11.2026, in the chat that ran his Ross Cameron plan: «Выполни план из проектного
+  документа claude/prompts/ROSS_CAMERON_PLAN.md — проверка принципов Росса Камерона на Bybit»: the Cameron
+  event lab – pre-registered hypotheses H9–H11, `docs/ROSS_CAMERON.md`; history and shadow only, outside the
+  lab's search and outside `src/**`; a demo sleeve «cameron» only after his explicit OK in that chat.)
 
 ## Before merging
 - `ruff check src ft tests` and `pytest -q` locally.

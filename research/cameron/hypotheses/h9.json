@@ -1,0 +1,98 @@
+{
+ "id": "H9",
+ "title": "Cameron micro pullback (1m) on crypto gappers",
+ "construction": "pullback",
+ "params": {
+  "timeframe_min": 1,
+  "pullback_bars": [
+   1,
+   3
+  ],
+  "min_red": 1,
+  "hold_vwap": true
+ },
+ "event": {
+  "bars": "1h, closed only; detection at the close of the event hour",
+  "ret_hours": 24,
+  "min_ret": 0.1,
+  "rvol_hours": 24,
+  "rvol_base_days": 30,
+  "min_rvol": 5.0,
+  "min_base_coverage": 0.95,
+  "cooldown_hours": 24
+ },
+ "session": {
+  "warmup_minutes": 60,
+  "minutes": 120,
+  "min_bar_coverage": 0.95,
+  "vwap_anchor_hours": 24,
+  "hod_hours": 24
+ },
+ "exits": {
+  "first_target_r": 2.0,
+  "first_part": 0.5,
+  "breakeven_after_first": true,
+  "trail": "after the first target: stop = max(entry, low of the last completed setup-timeframe bar)",
+  "session_end": "close the rest at the last minute's close",
+  "same_bar": "stop before target; on the entry bar a stop counts only if the bar closes below the fill, a target only if it closes above it"
+ },
+ "risk_bounds": {
+  "min": 0.0025,
+  "max": 0.05
+ },
+ "costs": {
+  "taker_per_side": 0.00055,
+  "slippage_per_side": {
+   "≥ $50M": 0.0003,
+   "$10–50M": 0.0006,
+   "$2–10M": 0.0012,
+   "< $2M": 0.0025
+  },
+  "bucket_by": "median daily quote turnover of the 30 days before the event's 24 h window",
+  "funding": "charged on the open part of the position at every funding time inside the trade (a long pays a positive rate)",
+  "stress": "the same report with slippage × 2"
+ },
+ "nulls": {
+  "random_entry": {
+   "replicas": 200,
+   "seed": 20261129,
+   "rule": "for each real trade: a long at the open of a uniformly random minute of the same event's session, the same risk fraction, the same exits",
+   "beat": "history mean R above the 95th percentile of the replicas' history mean R"
+  },
+  "fade": {
+   "rule": "for each real trade: a short at the same moment and price, the same risk fraction mirrored above, the same exits mirrored (trail on highs)",
+   "beat": "history mean R above the fade's history mean R"
+  }
+ },
+ "split": {
+  "sealed_start": "2025-11-29",
+  "sealed_end": "2026-11-29",
+  "history": "every event before the sealed start (up to ~3.3 years incl. closed contracts)"
+ },
+ "criteria": {
+  "works_on_history": [
+   "history trades >= 300",
+   "history mean R after costs > 0",
+   "daily t of the history (R summed per UTC day, every calendar day of the period, days without a trade = 0) >= 2.5, and the Newey-West t >= 2.5 as well",
+   "beats both null models on the history",
+   "sealed year: total R after costs > 0 (opened once)"
+  ],
+  "then": "shadow (signal journal, >= 7 days, bot signals = engine signals), demo sleeve 'cameron' only with the owner's explicit OK, judged by forward v2 after >= 90 days",
+  "otherwise": "does not work: a statement about his PUBLISHED rules in mechanical form on Bybit, not about his personal discretionary skill"
+ },
+ "idea": "After a coin 'gaps' (≥ 10 % in 24 h on ≥ 5× its usual 24 h turnover), buy the first 1-minute candle that breaks the previous candle's high after a 1–3 candle pause that started at a new high of day and held above VWAP; stop just under the pause's low; half off at 2R, stop to entry, the rest trails the last 1-minute low; flat after 2 hours.",
+ "source": "Ross Cameron / Warrior Trading: five pillars (relative volume >= 5x, up >= 10 % on the day, news, price $2–20, low float; warriortrading.com, FTC complaint ¶42: 'almost 98 %' of $3.3M from RVOL >= 5); bull flag / pullback pages (entry = first candle to make a new high, stop = low of the pullback, target = high of day / 2:1, sell 1/2 at the first target and move the stop to entry, raise the stop to the low of the last 5-minute candle); 'focus on those two hours' (Benzinga). Full list with links: docs/ROSS_CAMERON.md; micro pullback: warriortrading.com micro pullback pages ('a stock pauses for 1–3 candles', 'I enter when the first 1-minute candle breaks its own high after the pullback', 'my stop always goes just under the pullback low')",
+ "provenance": {
+  "how_chosen": "his published rules, translated to Bybit before any computation (docs/ROSS_CAMERON.md §5); no parameter was fitted; the risk bounds and the slippage table are the lab's own cost assumptions, fixed here",
+  "seen_periods": "no event, window or trade of this construction was ever computed; the lab never searched intraday momentum after volume shocks",
+  "sealed_is": "a genuine one-time hold-out (the 365 days before registration)",
+  "clean": "sealed year (once) + shadow/forward"
+ },
+ "registered": "2026-11-29",
+ "shadow_only": true,
+ "universe": {
+  "crypto": "every Bybit USDT perpetual incl. closed contracts (portfolio.data.list_all)",
+  "stock": "Bybit US-stock perpetuals, reported separately as 'few data' (no verdict)"
+ },
+ "decision_rule": "History and sealed year computed once on a healthy download (coverage >= 95 % of coins and events); a changed spec is never re-registered (spec_changed). Criteria in 'criteria', all of them; three hypotheses are judged separately and none is picked after the fact. Before any trading: shadow >= 7 days and the owner's explicit OK. 1x, 0.1 % risk per trade, exchange stops, the company's limits."
+}
