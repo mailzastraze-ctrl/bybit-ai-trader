@@ -68,6 +68,10 @@ def env(tmp_path, monkeypatch):
     s = Settings(data_dir=tmp_path, app_dir=Path(__file__).resolve().parents[1])
     s.ensure_dirs()
     assert s.lifecycle.demo_mode == "desks" and not s.lifecycle.demo_core  # production defaults
+    assert s.lifecycle.desk_source == "universe" and s.lifecycle.desk_epoch == 2 and not s.lifecycle.desk_all_coins
+    # these tests cover experiment 1 (23.11: walk-forward evidence, frequency mix, guests)
+    lc = s.lifecycle
+    lc.desk_source, lc.desk_epoch, lc.desk_coins, lc.desk_all_coins = "walkforward", 1, 30, True
     return s, Registry(s.registry_path)
 
 
@@ -187,7 +191,7 @@ def test_a_new_experiment_starts_flat_once(env):
         def forceexit(self, tid):
             raise RuntimeError("bot busy")
 
-    s.lifecycle.desk_epoch = 2
+    s.lifecycle.desk_epoch, s.lifecycle.desk_start_flat = 2, True  # a later epoch starts flat only when asked
     life.build_manifest([], set(), False)
     assert life.flatten_for_experiment(Broken(), trades) == []
     ft = FT()

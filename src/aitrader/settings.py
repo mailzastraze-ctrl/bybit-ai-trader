@@ -73,7 +73,9 @@ class Lifecycle:
     rotate_idle_days: float = 7.0  # an exploration sleeve with < 3 trades after this long can be rotated out
     max_pairs_per_sleeve: int = 15  # an autopilot strategy trades every top coin it passed on
     max_sleeves_per_pair: int = 4  # independent strategies that may trade the same pair
-    max_whitelist: int = 45        # pairs the bot follows (Hobby plan memory)
+    # pairs the bot follows for crypto desks (owner 29.11: every Bybit asset; ≈ 8–10 MB of RAM per pair,
+    # Hobby plan limit 8 GB); TradFi perpetuals come on top. Env MAX_WHITELIST.
+    max_whitelist: int = 220
     leverage: float = 1.0  # owner's rule: no leverage (fees scale with position size, not leverage)
     incubation_min_trades: int = 15
     incubation_min_days: float = 7.0
@@ -103,9 +105,13 @@ class Lifecycle:
     # is best on that coin, frozen for the whole experiment (aitrader.desks); "lanes" – the earlier
     # exploration lanes with queue and rotation. Env DEMO_MODE.
     demo_mode: str = "desks"
-    desk_coins: int = 30   # env DESK_COINS (owner: top 25–30 coins)
-    desk_epoch: int = 1    # env DESK_EPOCH: a new number starts a new experiment with a fresh choice
-    desk_all_coins: bool = True  # a desk strategy also trades its other proven coins as a guest (env DESK_ALL_COINS)
+    # Epoch 2 (owner, 29.11.2026): every Bybit perpetual, on each coin only its best strategy by stability ×
+    # return from the universe screen (research/universe.py), no frequency mix, no guests.
+    desk_coins: int = 0    # env DESK_COINS: 0 = every coin with an accepted strategy (up to max_whitelist)
+    desk_epoch: int = 2    # env DESK_EPOCH: a new number starts a new experiment with a fresh choice
+    desk_source: str = "universe"  # "universe" (screen of every coin) or "walkforward" (epoch 1); env DESK_SOURCE
+    desk_start_flat: bool = False  # close other open trades at a new epoch (epoch 1 did); env DESK_START_FLAT
+    desk_all_coins: bool = False  # guests: a desk strategy also trades its other proven coins (env DESK_ALL_COINS)
     desk_max_per_coin: int = 6   # strategies per coin with guests (desk owner first); env DESK_MAX_PER_COIN
     # the monthly TSMOM set as an always-on demo core (22.11). Off since 23.11 (owner: "месячные тренды –
     # бред" for an active demo); it stays the forward book's benchmark. Env DEMO_CORE=1 turns it back on.
@@ -186,6 +192,9 @@ class Settings:
         lc.desk_coins = _i("DESK_COINS", lc.desk_coins)
         lc.desk_epoch = _i("DESK_EPOCH", lc.desk_epoch)
         lc.desk_all_coins = _on("DESK_ALL_COINS", lc.desk_all_coins)
+        lc.desk_source = _env("DESK_SOURCE", lc.desk_source).strip().lower()
+        lc.desk_start_flat = _on("DESK_START_FLAT", lc.desk_start_flat)
+        lc.max_whitelist = _i("MAX_WHITELIST", lc.max_whitelist)
         lc.desk_max_per_coin = _i("DESK_MAX_PER_COIN", lc.desk_max_per_coin)
         lc.demo_core = _on("DEMO_CORE", lc.demo_core)
 

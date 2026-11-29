@@ -1,0 +1,273 @@
+"""Every Bybit asset with its own best strategy (owner, 29.11.2026): the universe screen, the
+coin desks of experiment 2, every TradFi perpetual in the lane, and the demo-host guard."""
+
+import json
+import shutil
+import subprocess
+from datetime import timedelta
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+from aitrader import demoguard, observe, tradfi
+from aitrader import desks as D
+from aitrader.lab import apply_universe
+from aitrader.lifecycle import Lifecycle
+from aitrader.registry import Registry
+from aitrader.research import universe as U
+from aitrader.settings import Settings
+from aitrader.util import iso, utcnow
+
+ROOT = Path(__file__).resolve().parents[1]
+DAY = 86_400_000
+NOW = 1_800_000_000_000
+
+
+def inst(sym, base, days, **kw):
+    return {"symbol": sym, "baseCoin": base, "quoteCoin": "USDT", "settleCoin": "USDT", "contractType": "LinearPerpetual",
+            "status": "Trading", "launchTime": str(NOW - days * DAY), **kw}
+
+
+def test_instruments_split_into_screened_crypto_and_tradfi():
+    doc = U.classify([inst("BTCUSDT", "BTC", 2400), inst("NEWUSDT", "NEW", 200), inst("USDCUSDT", "USDC", 2000),
+                      inst("NVDAUSDT", "NVDA", 200, marketRegion="US", underlyingTicker="NVDA", fullName="Nvidia Corp"),
+                      inst("XAUUSDT", "XAU", 250), inst("SPXUSDT", "SPX", 1000),  # SPX6900: a memecoin, screened as crypto
+                      inst("BTCPERP", "BTC", 2400, quoteCoin="USDC", settleCoin="USDC"),
+                      inst("ETHUSDT-26DEC", "ETH", 2400, contractType="LinearFutures")], NOW, shards=4)
+    assert [c["pair"] for c in doc["crypto"]] == ["BTC/USDT:USDT", "SPX/USDT:USDT"]
+    assert all(0 <= c["shard"] < 4 and c["shard"] == U.shard_of(c["symbol"], 4) for c in doc["crypto"])
+    assert {t["pair"]: (t["kind"], t["region"]) for t in doc["tradfi"]} == {
+        "NVDA/USDT:USDT": ("stock", "US"), "XAU/USDT:USDT": ("metal", "")}
+    assert doc["skipped"] == {"stable": 1, "young": 1, "other": 2}
+
+
+def test_candles_merge_incrementally_sorted_unique_and_trimmed():
+    old = {"t": [1, 2, 3], "o": [1, 1, 1], "h": [2, 2, 2], "l": [0, 0, 0], "c": [1, 1, 1], "v": [5, 5, 5]}
+    d = U.merge_rows(old, [["4", "2", "3", "1", "2.5", "7", "x"], ["3", "9", "9", "9", "9", "9"], ["bad"]], since_ms=2)
+    assert d["t"] == [2, 3, 4] and d["c"] == [1, 9.0, 2.5] and len(d["o"]) == len(d["v"]) == 3
+
+
+def test_target_decoy_acceptance_over_all_shards():
+    real = [{"pair": f"C{i}", "score": float(s)} for i, s in enumerate([10, 9, 8, 7, 6, 5, 4, 3, 2, 1])]
+    # 2 decoy copies: luck share at k accepted = (#decoys ≥ score / 2) / k
+    acc = U.accept(real, [9.5, 6.5, 6.2, 4.5, 4.2, 3.1, 2.2, 2.1], decoys=2, q=0.2)
+    # k=4 (score 7): 1 decoy ≥ 7 over 2 copies → 0.5 / 4 = 0.125 ≤ 0.2; from k=5 on the share stays above 0.2
+    assert [x["score"] for x in acc] == [10, 9, 8, 7] and acc[-1]["luck_share"] == 0.125
+    assert U.accept(real, [99.0] * 20, decoys=2) == []  # decoys beat everything: nothing is accepted
+
+
+def sv(pair, score, net, dd, r2, years=2.7, tf="12h", strategy="macd", family="macd_cross", **kw):
+    return {"strategy": strategy, "family": family, "name": strategy, "pair": pair, "timeframe": tf, "score": score,
+            "params": {"fast": 12, "slow": 26, "signal": 9, "zero": 1}, "exits": {"sl": 2, "tp": 3, "tr": 0},
+            "A": {"trades": 40, "pf": 2.0, "net": net, "dd": dd, "sharpe": 1.5, "win": 50, "tpm": 1.2, "years": years},
+            "B": {"trades": 3, "net": 2.0}, "r2": r2, "robust": 0.8, "wf": {"net": 5}, "mc": {"dd95": 12}, "p": 0.05, **kw}
+
+
+def test_best_per_coin_is_stability_times_return_not_trade_count():
+    a = sv("BTC/USDT:USDT", 3.0, net=60, dd=10, r2=0.9)                     # ~19 %/yr, DD 10 → 1.71
+    b = sv("BTC/USDT:USDT", 5.0, net=200, dd=40, r2=0.8, strategy="ema_cross", family="ema_cross")  # higher return, deep DD
+    c = sv("BTC/USDT:USDT", 2.5, net=30, dd=3, r2=0.95, tf="4h", strategy="rsi_revert", family="rsi_revert")  # small return, tiny DD → best
+    e = sv("ETH/USDT:USDT", 2.8, net=40, dd=8, r2=0.85)
+    doc = U.merge([{"survivors": [a, b, c, e], "decoy_scores": [], "decoys": 3, "evaluated": 100, "series": 8}],
+                  {"crypto": [{"pair": "BTC/USDT:USDT"}, {"pair": "ETH/USDT:USDT"}], "tradfi": [{"pair": "NVDA/USDT:USDT"}]})
+    btc = doc["coins"]["BTC/USDT:USDT"]
+    assert [x["strategy"] for x in btc] == ["rsi_revert", "macd", "ema_cross"]
+    assert btc[0]["desk_score"] == pytest.approx(btc[0]["cagr"] / 3 * 0.95, abs=0.01) and btc[0]["id"].startswith("uni-")
+    assert doc["order"][0] == "BTC/USDT:USDT" and doc["stats"]["accepted"] == 4 and doc["stats"]["tradfi"] == 1
+    assert U.uni_id(a) != U.uni_id(e) and U.uni_id(a) == U.uni_id(dict(a))
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_screen_shard_raw_output_feeds_the_merge(tmp_path):
+    from test_screen import _swing_series
+    data = tmp_path / "candles"
+    data.mkdir()
+    _swing_series(data, 4, 720, 1200, 9, trend=1.0)
+    out = tmp_path / "raw-0.json"
+    subprocess.run(["node", str(ROOT / "screener" / "screen.js"), "--mode", "swing", "--data", str(data), "--out", str(out),
+                    "--swing-combos", "150", "--top", "3", "--workers", "2", "--coins", "0", "--raw", "1"],
+                   check=True, timeout=600)
+    raw = json.loads(out.read_text())
+    assert raw["raw"] and raw["survivors"] and raw["decoys"] == 2 and isinstance(raw["decoy_scores"], list)
+    assert all(x["pairs"] == [x["pair"]] for x in raw["survivors"])  # own coin only
+    doc = U.merge([raw])
+    assert doc["coins"] and all(xs[0]["desk_score"] >= xs[-1]["desk_score"] for xs in doc["coins"].values())
+
+
+# ------------------------------------------------------------------ server + desks of experiment 2
+@pytest.fixture
+def env(tmp_path, monkeypatch):
+    monkeypatch.delenv("DEMO_MODE", raising=False)  # the test suite runs the lanes by default (conftest)
+    monkeypatch.delenv("DEMO_CORE", raising=False)
+    monkeypatch.setenv("AITRADER_TRADFI_FILE", str(tmp_path / "aitrader" / "tradfi_instruments.json"))
+    s = Settings(data_dir=tmp_path, app_dir=ROOT)
+    s.ensure_dirs()
+    yield s, Registry(s.registry_path)
+    tradfi._apply({})  # forget dynamic instruments between tests
+
+
+def universe_doc(**coins):
+    return {"created": iso(), "stats": {"crypto_screened": 3, "passed_seven": 9, "accepted": 4},
+            "coins": coins, "order": list(coins),
+            "tradfi": [{"pair": "NVDA/USDT:USDT", "symbol": "NVDAUSDT", "base": "NVDA", "kind": "stock", "region": "US",
+                        "underlying": "NVDA", "name": "Nvidia"},
+                       {"pair": "0700/USDT:USDT", "symbol": "0700USDT", "base": "0700", "kind": "stock", "region": "HK",
+                        "underlying": "0700", "name": "Tencent"},
+                       {"pair": "XAG/USDT:USDT", "symbol": "XAGUSDT", "base": "XAG", "kind": "metal", "region": ""},
+                       {"pair": "ZZZ/USDT:USDT", "symbol": "ZZZUSDT", "base": "ZZZ", "kind": "stock", "region": "XX"}]}
+
+
+def merged(*svs):
+    return U.merge([{"survivors": list(svs), "decoy_scores": [], "decoys": 3}])["coins"]
+
+
+def test_experiment_two_every_coin_gets_only_its_best_strategy(env):
+    s, reg = env
+    lc = s.lifecycle
+    assert (lc.desk_source, lc.desk_epoch, lc.desk_coins, lc.desk_all_coins, lc.desk_start_flat) == \
+        ("universe", 2, 0, False, False)
+    life = Lifecycle(s, reg)
+    reg.kv_set("desks", {"epoch": 1, "created": iso(), "coins": {"ETH/USDT:USDT": {"pair": "ETH/USDT:USDT", "strategy": "old"}}})
+    # no universe screen yet: experiment 1 keeps its desks
+    assert life.ensure_desks(set())["epoch"] == 1
+    coins = merged(sv("BTC/USDT:USDT", 3.0, 60, 10, 0.9), sv("BTC/USDT:USDT", 2.0, 30, 3, 0.95, tf="4h",
+                                                              strategy="rsi_revert", family="rsi_revert"),
+                   sv("SOL/USDT:USDT", 2.0, 50, 12, 0.8, tf="6h", strategy="ema_cross", family="ema_cross"),
+                   sv("DOGE/USDT:USDT", 2.0, 50, 12, 0.8, tf="1d"))  # a timeframe the bot cannot host: skipped
+    res = apply_universe(s, reg, universe_doc(**coins))
+    assert res == {"coins": 3, "tradfi": 5}
+    man = life.build_manifest([], set(), False)
+    crypto = [x for x in man.sleeves if x.note != "tradfi"]
+    by = {x.pairs[0]: x for x in crypto}
+    assert set(by) == {"BTC/USDT:USDT", "SOL/USDT:USDT"} and all(len(x.pairs) == 1 for x in crypto)  # no guests
+    btc = by["BTC/USDT:USDT"]
+    assert btc.timeframe == "4h" and btc.family == "rsi_revert" and btc.params["exit_mode"] == 1  # engine's exits
+    assert btc.id == coins["BTC/USDT:USDT"][0]["id"] and btc.stage == "exploration"
+    row = reg.one("SELECT * FROM strategies WHERE id=?", (btc.id,))
+    assert row["stage"] == "exploration" and row["oos"]["universe"] and row["oos"]["autopilot"]
+    st = reg.kv_get("desks")
+    assert st["epoch"] == 2 and st["coins"]["BTC/USDT:USDT"]["assigned"] and st["coins"]["BTC/USDT:USDT"]["coin_scores"] == {}
+    # frozen: a later screen with a better BTC strategy fills only open coins
+    coins2 = merged(sv("BTC/USDT:USDT", 9.0, 300, 2, 0.99, strategy="donchian", family="turtle"),
+                    sv("ADA/USDT:USDT", 2.0, 40, 9, 0.8))
+    apply_universe(s, reg, universe_doc(**coins2) | {"created": "later"})
+    reg.kv_set("universe_screen", reg.kv_get("universe_screen") | {"ts": "t2"})
+    man = life.build_manifest([], set(), False)
+    by = {x.pairs[0]: x.id for x in man.sleeves if x.note != "tradfi"}
+    assert by["BTC/USDT:USDT"] == btc.id and "ADA/USDT:USDT" in by
+    # the owner may pick another accepted configuration of the coin
+    opts = life.desk_options("BTC/USDT:USDT")
+    assert opts[0]["strategy"] == coins2["BTC/USDT:USDT"][0]["id"]
+    life.set_desk("BTC/USDT:USDT", [opts[0]["strategy"]])
+    man = life.build_manifest([], set(), False)
+    assert {x.pairs[0]: x.id for x in man.sleeves if x.note != "tradfi"}["BTC/USDT:USDT"] == opts[0]["strategy"]
+    # epoch 2 never closes other open trades: they end on their own strategy's rules
+    assert life.flatten_for_experiment(None, [{"trade_id": 1, "enter_tag": "old", "pair": "ETH/USDT:USDT"}]) == []
+
+
+def test_every_tradfi_perpetual_trades_the_unfitted_trend_rule(env):
+    s, reg = env
+    life = Lifecycle(s, reg)
+    life.import_tradfi(ROOT / "research" / "tradfi")
+    apply_universe(s, reg, universe_doc())
+    assert tradfi.is_tradfi("NVDA/USDT:USDT") and tradfi.is_tradfi("0700/USDT:USDT") and tradfi.is_tradfi("XAG/USDT:USDT")
+    assert not tradfi.is_tradfi("ZZZ/USDT:USDT") and not tradfi.is_tradfi("SPX/USDT:USDT")  # unknown region; memecoin
+    pairs = life.tradfi_pairs()
+    assert {"NVDA/USDT:USDT", "0700/USDT:USDT", "XAG/USDT:USDT", "SPY/USDT:USDT", "XAU/USDT:USDT"} <= set(pairs)
+    reg.kv_set(tradfi.K_STATE, {"available": {p: True for p in pairs}})
+    by = {x.id: x for x in life.tradfi_sleeves(set())}
+    assert "XAU/USDT:USDT" not in by["tf-trend-4h-30d"].pairs and "NVDA/USDT:USDT" in by["tf-trend-4h-30d"].pairs
+    assert by["xau-macd-12h"].pairs == ["XAU/USDT:USDT"]  # gold keeps the autopilot's strategy
+    # sessions: NYSE for US stocks, Hong Kong hours (with the lunch break) for HK, Globex for silver
+    t = pd.Series(pd.to_datetime(["2026-12-01 02:00", "2026-12-01 04:30", "2026-12-01 15:00", "2026-12-05 15:00"], utc=True))
+    assert tradfi.session_open(t, "0700/USDT:USDT").tolist() == [True, False, False, False]  # 10:00 / 12:30 HKT, Sat
+    assert tradfi.session_open(t, "NVDA/USDT:USDT").tolist() == [False, False, True, False]
+    assert tradfi.session_open(t, "XAG/USDT:USDT").tolist()[2] is True
+    # the bot (another process) reads the same file
+    tradfi._apply({})
+    tradfi.refresh_instruments(force=True)
+    assert tradfi.is_tradfi("NVDA/USDT:USDT")
+
+
+def test_signal_check_ignores_signals_from_before_a_strategy_traded_the_coin(env):
+    s, reg = env
+    now = utcnow().replace(second=0, microsecond=0)
+    cols = ["date", "enter_long", "enter_short", "enter_tag"]
+
+    def row(minutes_ago, tag):
+        return [(now - timedelta(minutes=minutes_ago)).strftime("%Y-%m-%d %H:%M:%S"), 1, 0, tag]
+
+    candles = {"XRP/USDT:USDT": {"columns": cols, "data": [row(300, "new"), row(240, "new"), row(60, "new")]}}
+    reg.kv_set("desks", {"created": iso(now - timedelta(hours=8)),
+                         "coins": {"XRP/USDT:USDT": {"pair": "XRP/USDT:USDT", "manual": True, "updated": iso(now),
+                                                     "picks": [{"strategy": "new", "assigned": iso(now - timedelta(hours=2))}]}}})
+    out = observe.signal_check(candles, [], iso(now - timedelta(hours=8)), now, active_since=observe.desk_starts(reg))
+    assert (out["signals"], out["missed"]) == (1, 1)  # only the signal after the owner's choice counts
+
+
+def test_signed_requests_only_go_to_the_demo_host():
+    class Client:
+        def __init__(self, host):
+            self.host = host
+
+        def sign(self, path, api="public", method="GET", params=None, headers=None, body=None):
+            return {"url": f"https://{self.host}/v5/{path}", "method": method}
+
+    real, demo = Client("api.bybit.com"), Client("api-demo.bybit.com")
+    assert demoguard.guard(real) and not demoguard.guard(real)  # wrapped once
+    assert real.sign("market/kline", "public")["url"].startswith("https://api.bybit.com")  # market data untouched
+    with pytest.raises(demoguard.RealMoneyBlocked):
+        real.sign("order/create", ["v5", "private"], "POST", {})
+    demoguard.guard(demo)
+    assert demo.sign("order/create", "private", "POST", {})["url"].startswith("https://api-demo.bybit.com")
+
+
+def test_ccxt_bybit_demo_private_requests_pass_and_mainnet_ones_are_refused():
+    """Through ccxt's own request path (generated endpoint → sign → fetch), the HTTP layer stubbed."""
+    ccxt = pytest.importorskip("ccxt")
+    sent = []
+
+    def client(demo):
+        ex = ccxt.bybit({"apiKey": "k", "secret": "s", "enableRateLimit": False})
+        if demo:
+            ex.enable_demo_trading(True)
+        ex.fetch = lambda url, method="GET", headers=None, body=None: sent.append(url) or {"retCode": 0, "result": {}}
+        assert demoguard.guard(ex)
+        return ex
+
+    with pytest.raises(demoguard.RealMoneyBlocked):
+        client(False).privatePostV5OrderCreate({"category": "linear", "symbol": "BTCUSDT", "side": "Buy",
+                                                "orderType": "Market", "qty": "0.001"})
+    assert sent == []  # never left the process
+    client(True).privatePostV5OrderCreate({"category": "linear", "symbol": "BTCUSDT", "side": "Buy",
+                                           "orderType": "Market", "qty": "0.001"})
+    assert len(sent) == 1 and "api-demo." in sent[0]
+    client(False).publicGetV5MarketTime()  # public market data is never touched
+    assert len(sent) == 2
+
+
+def test_desk_frequency_label_is_display_only():
+    ev = {"A": [D.Option("slow", "f", "12h", 100, 20, 900, 0.05, fixed_score=5.0),
+                D.Option("fast", "f", "2h", 100, 300, 900, 0.05, fixed_score=1.0)]}
+    d = D.assign_best(ev, 0)
+    assert d["A"]["strategy"] == "slow" and d["A"]["bucket"] == "rare"  # 20 trades in ~30 months: rare, still best
+
+
+def test_funding_history_is_merged_and_charged_by_the_engine(tmp_path):
+    d = U.merge_funding({"t": [1, 2], "r": [0.0001, 0.0002]},
+                        [{"fundingRateTimestamp": "3", "fundingRate": "-0.003"}, {"fundingRateTimestamp": "2", "fundingRate": "0.0002"},
+                         {"bad": 1}], since_ms=2)
+    assert d == {"t": [2, 3], "r": [0.0002, -0.003]}
+    if shutil.which("node") is None:
+        return
+    n, step = 50, 7_200_000
+    (tmp_path / "C_USDT_USDT__2h.json").write_text(json.dumps({"t": [i * step for i in range(n)], "o": [1] * n, "h": [1] * n,
+                                                                "l": [1] * n, "c": [1] * n, "v": [1] * n}))
+    (tmp_path / "C_USDT_USDT__funding.json").write_text(json.dumps({"t": [step * 10 + 1, step * 20 + 5], "r": [0.01, -0.02]}))
+    out = subprocess.run(["node", "-e", "const S=require(process.argv[1]);const fs=require('fs');const f=process.argv[2];"
+                          "const d=S.withFunding(JSON.parse(fs.readFileSync(f)),f,'120');"
+                          "console.log(JSON.stringify([d._fund.length,d._fund[10],d._fund[20]]))",
+                          str(ROOT / "screener" / "screen.js"), str(tmp_path / "C_USDT_USDT__2h.json")],
+                         check=True, capture_output=True, text=True).stdout
+    assert json.loads(out) == [n, 0.01, -0.02]

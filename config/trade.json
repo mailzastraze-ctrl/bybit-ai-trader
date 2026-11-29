@@ -5,7 +5,7 @@
   "trading_mode": "futures",
   "margin_mode": "isolated",
   "dry_run": false,
-  "max_open_trades": 40,
+  "max_open_trades": 80,
   "stake_currency": "USDT",
   "stake_amount": "unlimited",
   "tradable_balance_ratio": 0.9,
@@ -36,7 +36,7 @@
   "pairlists": [
     {"method": "RemotePairList", "pairlist_url": "file:////data/aitrader/pairlist.json",
      "mode": "whitelist", "processing_mode": "filter", "refresh_period": 300,
-     "keep_pairlist_on_failure": true, "number_assets": 60}
+     "keep_pairlist_on_failure": true, "number_assets": 400}
   ],
   "api_server": {
     "enabled": true,
@@ -51,5 +51,5 @@
     "password": ""
   },
   "internals": {"process_throttle_secs": 5, "heartbeat_interval": 300},
-  "aitrader": {"manifest_path": "/data/aitrader/manifest.json", "max_open_risk": 0.08, "max_side_risk": 0.04, "max_same_side": 25, "max_leverage": 1, "max_explore_trades": 30, "max_explore_risk": 0.035, "max_tradfi_trades": 2, "max_tradfi_risk": 0.005}
+  "aitrader": {"manifest_path": "/data/aitrader/manifest.json", "max_open_risk": 0.08, "max_side_risk": 0.04, "max_same_side": 40, "max_leverage": 1, "max_explore_trades": 80, "max_explore_risk": 0.075, "max_tradfi_trades": 12, "max_tradfi_risk": 0.012}
 }

@@ -83,10 +83,12 @@ def test_explorer_page_and_api(client):
 
 def test_coin_desks_api_lists_best_and_takes_the_owners_choice(client):
     """Control room → Монеты: each coin's strategies with their live record in this experiment,
-    the coin's list of best tested strategies, and the owner's choice from that list."""
+    the coin's list of best tested strategies, and the owner's choice from that list (experiment 1:
+    walk-forward evidence; experiment 2's universe options: tests/test_universe.py)."""
     import aitrader.web.app as webapp
     from aitrader.registry import Registry
     from aitrader.util import iso
+    webapp.S.lifecycle.desk_source = "walkforward"
     reg = Registry(webapp.S.registry_path)
     a = ("admin", "pw")
     for sid, pnl, trades, dd in (("good", 300, 20, 0.03), ("ok", 200, 12, 0.05), ("thin", 900, 2, 0.01)):

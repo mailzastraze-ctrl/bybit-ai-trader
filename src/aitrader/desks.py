@@ -18,6 +18,13 @@ every coin has the real statistics of one strategy that passed all the tests on 
   rotation, no retirement. A coin without a qualifying strategy stays open and is filled when a
   later lab import brings one. `DESK_EPOCH` (env) starts a new experiment with a fresh choice.
 
+**Epoch 2 (owner, 29.11.2026): every Bybit perpetual, only the best strategy.** "Give each coin only
+its best strategy, regardless of how many trades a month – by stability and return alone." The
+evidence is the universe screen (`research/universe.py`: the autopilot's seven checks and the
+target–decoy control on every coin with ≥ 2.5 years of history); per coin the accepted
+configuration with the highest stability × return wins (`assign_best`): yearly return ÷ maximum
+drawdown × equity R². No frequency buckets, no near-best swaps, no guests. Still frozen per epoch.
+
 Pure selection here; persistence and the manifest are in `lifecycle`."""
 
 from __future__ import annotations
@@ -43,6 +50,8 @@ class Option:
     days: float         # length of that out-of-sample record
     dd: float = 0.0     # the strategy's out-of-sample max drawdown (fraction)
     rank: tuple = ()    # evidence class, research score (tie-break)
+    fixed_score: float | None = None  # universe screen: stability × return (`desk_score`) decides
+    meta: dict | None = None          # universe screen: the configuration as the screen reported it
 
     @property
     def months(self) -> float:
@@ -58,7 +67,10 @@ class Option:
 
     @property
     def score(self) -> float:
-        """Return with a stability discount: profit per month on the coin × (1 − drawdown / MAX_DD)."""
+        """Return with a stability discount: profit per month on the coin × (1 − drawdown / MAX_DD);
+        universe-screen options carry their own stability × return (`fixed_score`)."""
+        if self.fixed_score is not None:
+            return self.fixed_score
         return self.pnl_month * max(0.0, 1.0 - self.dd / MAX_DD)
 
     def qualifies(self) -> bool:
@@ -137,6 +149,35 @@ def assign(evidence: dict[str, list[Option]], coin_order: list[str], n_desks: in
         counts[b] += 1
         families[pick.family] += 1
     return desks, cuts
+
+
+def freq_label(per_month: float) -> str:
+    """For display only (epoch 2 never selects by frequency): ≥ 3 trades a month active, ≥ 1 medium."""
+    return "active" if per_month >= 3 else ("medium" if per_month >= 1 else "rare")
+
+
+def assign_best(evidence: dict[str, list[Option]], n_desks: int, frozen: dict[str, dict] | None = None,
+                excluded: set[str] | None = None) -> dict[str, dict]:
+    """Epoch 2: every coin with evidence gets its single best option (highest `score`); coins by
+    that score, at most `n_desks` (0 = all). Frozen desks are kept as they are."""
+    desks = dict(frozen or {})
+    excluded = excluded or set()
+    best = {}
+    for coin, xs in evidence.items():
+        q = [o for o in xs if o.qualifies()] if coin not in excluded else []
+        if q:
+            best[coin] = max(q, key=lambda o: (o.score, tuple(o.rank)))
+    for coin in sorted(best, key=lambda c: -best[c].score):
+        if n_desks and len(desks) >= n_desks:
+            break
+        if coin in desks:
+            continue
+        o = best[coin]
+        desks[coin] = {"pair": coin, "strategy": o.strategy, "family": o.family, "timeframe": o.timeframe,
+                       "bucket": freq_label(o.per_month), "per_month": round(o.per_month, 2), "pnl_month": round(o.pnl_month, 2),
+                       "max_dd": round(o.dd, 4), "score": round(o.score, 3), "oos_trades": o.trades,
+                       "oos_days": round(o.days), "best_on_coin": True, "source": "universe", "coin_scores": {}}
+    return desks
 
 
 def summary(desks: dict[str, dict]) -> dict:

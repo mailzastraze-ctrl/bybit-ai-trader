@@ -22,8 +22,12 @@ exchange stop work around the clock.
 
 from __future__ import annotations
 
+import json
 import logging
+import os
+import time
 from datetime import UTC, date, datetime
+from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import numpy as np
@@ -40,6 +44,7 @@ INSTRUMENTS: dict[str, dict] = {
                       "session": "nyse", "peer": "XAU/USDT:USDT"},
 }
 TRADFI_PAIRS: tuple[str, ...] = tuple(INSTRUMENTS)
+_STATIC = frozenset(INSTRUMENTS)
 # look-alikes that must never be treated as TradFi
 NOT_TRADFI: dict[str, str] = {"SPX/USDT:USDT": "SPX6900 – memecoin, not the S&P 500 index"}
 
@@ -64,9 +69,110 @@ GOLD_HOLIDAYS = frozenset(date.fromisoformat(d) for d in (
 ))
 
 
+# ---------------------------------------------------------------------------- every TradFi perpetual
+# Owner, 29.11.2026: "all Bybit assets that trade on demo – crypto and stocks". Bybit lists dozens of
+# TradFi perpetuals (US stocks and ETFs since April 2026, Asian stocks, metals, oil). The lab's
+# universe screen reads them from instruments-info (`marketRegion` / `underlyingTicker`) and the
+# server writes them to `tradfi_instruments.json` next to the manifest, where the manager and the
+# bot (a separate process) both read them. The two instruments above stay as they are.
+EXTRA_FILE = "tradfi_instruments.json"
+SESSION_BY_REGION = {"US": "nyse", "HK": "hkex", "CN": "sse", "KR": "krx"}
+_extra = {"path": None, "mtime": None, "checked": 0.0, "pairs": set()}
+
+
+def instruments_file() -> Path:
+    env = os.environ.get("AITRADER_TRADFI_FILE")
+    if env:
+        return Path(env)
+    man = os.environ.get("AITRADER_MANIFEST")
+    if man:
+        return Path(man).parent / EXTRA_FILE
+    return Path(os.environ.get("AITRADER_DATA", "/data")) / "aitrader" / EXTRA_FILE
+
+
+def session_for(row: dict) -> str | None:
+    """The market whose hours gate a TradFi instrument's entries; None = not tradable here."""
+    kind = row.get("kind")
+    if kind in ("metal", "energy"):
+        return "gold"                       # CME Globex hours (metals and energy share them)
+    return SESSION_BY_REGION.get(str(row.get("region") or "").upper())
+
+
+def instrument_rows(rows: list[dict]) -> dict[str, dict]:
+    out = {}
+    for r in rows or []:
+        pair = r.get("pair")
+        if not pair or pair in NOT_TRADFI or pair in _STATIC:
+            continue
+        sess = session_for(r)
+        if sess is None:
+            continue
+        out[pair] = {"key": str(r.get("underlying") or r.get("base") or pair).lower(), "symbol": r.get("symbol") or pair,
+                     "name": r.get("name") or r.get("base") or pair, "session": sess, "kind": r.get("kind"),
+                     "region": r.get("region") or "", "peer": None, "dynamic": True}
+    return out
+
+
+def _apply(extra: dict[str, dict]) -> None:
+    for p in list(_extra["pairs"]):
+        if p not in extra and p not in _STATIC:
+            INSTRUMENTS.pop(p, None)
+    INSTRUMENTS.update(extra)
+    _extra["pairs"] = set(extra)
+
+
+def refresh_instruments(force: bool = False, path: Path | None = None) -> None:
+    """Load the dynamic instruments when their file changed (checked at most once a minute)."""
+    now = time.time()
+    if not force and now - _extra["checked"] < 60:
+        return
+    _extra["checked"] = now
+    f = path or instruments_file()
+    try:
+        mt = f.stat().st_mtime
+    except OSError:
+        return
+    if not force and _extra["path"] == str(f) and _extra["mtime"] == mt:
+        return
+    try:
+        rows = json.loads(f.read_text()).get("instruments") or []
+    except (OSError, ValueError) as e:
+        log.warning("tradfi instruments %s unreadable: %s", f, e)
+        return
+    _apply(instrument_rows(rows))
+    _extra.update(path=str(f), mtime=mt)
+
+
+def save_instruments(folder: Path, rows: list[dict], reg=None) -> int:
+    """Store the TradFi perpetuals the lab found (server side) and use them at once."""
+    from aitrader.util import write_json_atomic
+    extra = instrument_rows(rows)
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    write_json_atomic(folder / EXTRA_FILE, {"ts": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+                                            "instruments": rows})
+    _apply(extra)
+    _extra.update(path=str(folder / EXTRA_FILE), mtime=(folder / EXTRA_FILE).stat().st_mtime, checked=time.time())
+    if reg is not None:
+        reg.kv_set("tradfi_instruments", {"ts": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+                                          "count": len(extra), "pairs": sorted(extra)})
+    return len(extra) + len(_STATIC)
+
+
+def all_pairs() -> list[str]:
+    """Every TradFi instrument known (the two fixed ones + those Bybit lists)."""
+    refresh_instruments()
+    return sorted(INSTRUMENTS)
+
+
 # ---------------------------------------------------------------------------- instruments
 def is_tradfi(pair: str | None) -> bool:
-    return bool(pair) and pair in INSTRUMENTS
+    if not pair:
+        return False
+    if pair in INSTRUMENTS:
+        return True
+    refresh_instruments()
+    return pair in INSTRUMENTS
 
 
 def peer_of(pair: str, pairs: list[str] | None = None) -> str | None:
@@ -93,9 +199,13 @@ def session_open(times, pair: str) -> pd.Series:
       17:00–18:00, closed on Good Friday, Christmas and New Year's Day.
     Crypto pairs: always open."""
     s = pd.Series(times)
+    if pair not in INSTRUMENTS:
+        refresh_instruments()
     kind = (INSTRUMENTS.get(pair) or {}).get("session")
     if kind is None:
         return pd.Series(True, index=s.index)
+    if kind in ASIA:
+        return _asia_open(s, kind)
     loc = _ny(s)
     wd = loc.dt.weekday.to_numpy()
     minutes = (loc.dt.hour * 60 + loc.dt.minute).to_numpy()
@@ -113,6 +223,26 @@ def session_open(times, pair: str) -> pd.Series:
     else:
         ok = np.ones(len(s), dtype=bool)
     return pd.Series(ok, index=s.index)
+
+
+# Asian exchanges: regular weekday sessions in local time, lunch break included. Their holidays are
+# not modelled (entries on such a day see a stale index; exits and exchange stops are unaffected).
+ASIA = {
+    "hkex": ("Asia/Hong_Kong", ((9 * 60 + 30, 12 * 60), (13 * 60, 16 * 60))),
+    "sse": ("Asia/Shanghai", ((9 * 60 + 30, 11 * 60 + 30), (13 * 60, 15 * 60))),
+    "krx": ("Asia/Seoul", ((9 * 60, 15 * 60 + 30),)),
+}
+
+
+def _asia_open(s: pd.Series, kind: str) -> pd.Series:
+    tz, spans = ASIA[kind]
+    loc = pd.to_datetime(s, utc=True).dt.tz_convert(ZoneInfo(tz))
+    wd = loc.dt.weekday.to_numpy()
+    minutes = (loc.dt.hour * 60 + loc.dt.minute).to_numpy()
+    ok = np.zeros(len(s), dtype=bool)
+    for a, b in spans:
+        ok |= (minutes >= a) & (minutes < b)
+    return pd.Series(ok & (wd < 5), index=s.index)
 
 
 def is_open_now(pair: str, now: datetime | None = None) -> bool:
@@ -182,7 +312,7 @@ def corr_scale(rho: float | None) -> float:
 
 def correlations(rets: dict[str, list[float]], market: str = "BTC/USDT:USDT") -> dict:
     out: dict = {"vs_btc": {}, "pairwise": None}
-    for p in TRADFI_PAIRS:
+    for p in sorted(INSTRUMENTS):
         if p in rets and market in rets:
             out["vs_btc"][p] = _corr(rets[p], rets[market])
     a, b = TRADFI_PAIRS[0], TRADFI_PAIRS[1]
@@ -254,7 +384,8 @@ def refresh(reg, ft, pairs: list[str], enabled: bool, now: datetime | None = Non
     changed = {p: v for p, v in avail.items() if v is not None and (old.get("available") or {}).get(p) != v}
     reg.kv_set(K_STATE, state)
     if changed:
-        txt = ", ".join(f"{INSTRUMENTS[p]['symbol']} {'доступен' if v else 'НЕ доступен'}" for p, v in changed.items())
+        txt = ", ".join(f"{(INSTRUMENTS.get(p) or {}).get('symbol', p)} {'доступен' if v else 'НЕ доступен'}"
+                        for p, v in changed.items())
         reg.event("tradfi", f"TradFi на демо-счёте: {txt}", "info" if all(changed.values()) else "warning",
                   data={"available": avail})
     return state

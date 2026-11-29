@@ -65,14 +65,20 @@ function renderKpis() {
   const fwLabel = {works: "Работает", not_working: "Не работает", inconclusive: "Неясно", early_positive: "Скорее +", early_negative: "Скорее −", too_early: "Сбор данных"}[fw.verdict] || "Сбор данных";
   const coins = new Set((ov.manifest?.sleeves || []).filter((s) => s.stage !== "closing").flatMap((s) => s.pairs)).size;
   const tr = S.trades?.closed || [], wins = tr.filter((t) => +t.profit_abs > 0).length;
+  const sy = ov.system;
+  const dShort = (iso) => new Date(iso).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
   $("#kpis").innerHTML = [
-    kpi("Торговый капитал", usd(now, 0), ch == null ? "копим снимки" : `<span class="${cls(ch)}">${pct(ch)}</span> за 24ч`),
-    ov.experiment?.since
+    sy ? kpi("Результат системы", `<span class="${cls(sy.total)}">${sgnUsd(sy.total)}</span>${sy.pct != null ? ` <span class="dim" style="font-size:.6em">${pct(sy.pct, 2)}</span>` : ""}`,
+             `${sy.closed} ${plural(sy.closed, "сделка", "сделки", "сделок")} с ${dShort(sy.since)} · ${sy.win_rate != null ? Math.round(sy.win_rate * 100) + "% в плюс · " : ""}PF ${sy.pf ?? "—"}` +
+             `${sy.open ? ` · открыто ${sy.open} (${sgnUsd(sy.open_pnl)})` : ""}<br><span class="dim">только сделки системы: без сделок до правок, тестов и чужих проектов на демо-счёте</span>`)
+       : kpi("Торговый капитал", usd(now, 0), ch == null ? "копим снимки" : `<span class="${cls(ch)}">${pct(ch)}</span> за 24ч`),
+    sy ? kpi("Демо-счёт целиком", usd(now, 0), "баланс всего счёта: в него входят и другие проекты на том же ключе — это не результат системы") : "",
+    sy ? "" : ov.experiment?.since
       ? kpi("Эксперимент «монеты»", `<span class="${cls(ov.experiment.closed_pnl)}">${sgnUsd(ov.experiment.closed_pnl)}</span>`,
             `${ov.experiment.closed_count} закрытых сделок с ${new Date(ov.experiment.since).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})} · за всё время ${sgnUsd(ov.closed_pnl)}`)
       : kpi("Результат на демо", `<span class="${cls(ov.closed_pnl)}">${sgnUsd(ov.closed_pnl)}</span>`, `${ov.closed_count ?? 0} закрытых сделок${tr.length ? ` · ${Math.round(wins / tr.length * 100)}% в плюс` : ""}`),
     kpi("Сейчас в рынке", `${open.length} ${plural(open.length, "позиция", "позиции", "позиций")}`, `<span class="${cls(upnl)}">${sgnUsd(upnl)}</span> · ${nTrading} стратегий на ${coins} монетах`),
-  ].join("");
+  ].filter(Boolean).join("");
   const gs = G.goals || [];
   if ($("#mission")) $("#mission").textContent = `Миссия: найти, доказать и масштабировать реальные торговые преимущества на Bybit Demo — без подгонки и без выдуманных результатов.${gs.length ? ` Целей достигнуто: ${gs.filter((g) => g.progress >= 1).length} из ${gs.length}.` : ""}`;
 }
@@ -191,7 +197,15 @@ function lineChart(el, pts, fmtV, fmtT, label) {
 const fmtDate = (t, span) => { const d = new Date(t); return span > 2 * 864e5 ? d.toLocaleDateString("ru-RU", {day: "numeric", month: "short"}) : d.toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit"}); };
 function renderEquity() {
   if (S.tab !== "overview") return;
-  const all = (S.ov?.equity || []).filter((r) => r.equity > 0), since = S.eqHours ? Date.now() - S.eqHours * 3600e3 : 0;
+  const since = S.eqHours ? Date.now() - S.eqHours * 3600e3 : 0, sy = S.ov?.system;
+  if (sy?.curve?.length) {  // the system's own trades, cumulative (never the account balance)
+    const pts = sy.curve.map(([t, v]) => ({t: new Date(t).getTime(), v: +v})).filter((p) => p.t >= since || !S.eqHours);
+    lineChart($("#eqChart"), pts.length > 1 ? pts : sy.curve.map(([t, v]) => ({t: new Date(t).getTime(), v: +v})), (v) => sgnUsd(v), fmtDate,
+              "Сделок системы пока нет.");
+    if ($("#eqSub")) $("#eqSub").textContent = `с ${new Date(sy.since).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})} · просадка ${sgnUsd(-sy.max_dd)} · средняя прибыль ${sy.avg_win != null ? sgnUsd(sy.avg_win) : "—"}, средний убыток ${sy.avg_loss != null ? sgnUsd(sy.avg_loss) : "—"}`;
+    return;
+  }
+  const all = (S.ov?.equity || []).filter((r) => r.equity > 0);
   const pts = all.filter((r) => new Date(r.ts).getTime() >= since).map((r) => ({t: new Date(r.ts).getTime(), v: +r.equity}));
   lineChart($("#eqChart"), pts, (v) => nf(v, 0), fmtDate, "Копим снимки капитала (каждые 10 минут).");
 }
@@ -594,7 +608,9 @@ function renderTrades() {
   const tr = S.trades?.closed || [];
   const tot = tr.reduce((a, t) => a + (+t.profit_abs || 0), 0), wins = tr.filter((t) => +t.profit_abs > 0).length;
   const RS = {stop_loss: "стоп", stoploss_on_exchange: "стоп на бирже", managed_stop: "защитный стоп", take_profit: "тейк", exit_signal: "сигнал выхода", time_exit: "по времени", custom_exit: "фиксация прибыли", force_exit: "вручную"};
-  $("#closedSub").textContent = tr.length ? `${tr.length} сделок · ${Math.round(wins / tr.length * 100)}% прибыльных · ${sgnUsd(tot)} на демо` : "";
+  const hid = S.trades?.hidden || 0;
+  $("#closedSub").textContent = (tr.length ? `${tr.length} сделок системы · ${Math.round(wins / tr.length * 100)}% прибыльных · ${sgnUsd(tot)}` : "") +
+    (hid ? ` · скрыто ${hid} (до правок 23.11 19:31, прошлые этапы, тесты)` : "");
   $("#closed").innerHTML = tr.length ? `<table><thead><tr><th>Закрыта</th><th>Монета</th><th>Стратегия</th><th class="r nosort">Вход → выход</th><th>Причина</th><th class="r">P&L</th><th class="r">%</th></tr></thead><tbody>${tr.slice(0, 60).map((t) => {
     const s = sleeveOf(t.sleeve_id);
     return `<tr class="click" data-chart="${esc(t.pair)}" data-sid="${esc(t.sleeve_id || "")}" data-tf="${esc(s?.timeframe || "1h")}" data-t0="${new Date(t.open_date || 0).getTime() || ""}" data-t1="${new Date(t.close_date || 0).getTime() || ""}"><td class="num" data-v="${esc(t.close_date || "")}">${esc((t.close_date || "").slice(5, 16).replace("T", " "))}</td><td><b>${esc(pair(t.pair))}</b> ${pill(t.is_short ? "шорт" : "лонг", t.is_short ? "crit" : "good")}</td>

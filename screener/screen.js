@@ -26,12 +26,12 @@ const FAMILY = {
 const EXITS = [];
 for (const sl of [1.5, 2, 2.5, 3, 4]) for (const tp of [0, 1.5, 2, 3, 4]) for (const tr of [0, 2, 3]) EXITS.push({ sl, tp, tr });
 
-function settings(x) {
+function settings(x, d) {
   return {
     category: 'linear', capital: 10000, sizing: 'pct', sizeValue: 100, leverage: 1, direction: 'both', marginMode: 'isolated',
     execOn: 'open', reverse: false, takerFee: 0.055, makerFee: 0.02, tpMaker: true, slippage: 0.02,
     slType: 'atr', slValue: x.sl, tpType: x.tp > 0 ? 'rr' : 'none', tpValue: x.tp, trailType: x.tr > 0 ? 'atr' : 'none',
-    trailValue: x.tr || 2, atrLen: 14, maxBars: 0, funding: false, liquidation: false,
+    trailValue: x.tr || 2, atrLen: 14, maxBars: 0, funding: !!(d && d._fund), liquidation: false,
   };
 }
 
@@ -225,10 +225,10 @@ function blocksOk(eq, parts) { // every block of the period ends above where it 
 }
 
 function stableOn(d, strat, p, x, from, to, iv, opt, parts) { // checks 1–2 on [from, to]
-  const m = E.evaluate(d, strat, p, settings(x), { from, to, iv });
+  const m = E.evaluate(d, strat, p, settings(x, d), { from, to, iv, fundBar: d._fund });
   if (!m || m.trades < opt.swingMinTrades || m.tradesPerMonth < 0.5 || m.tradesPerMonth > 12 || m.pf < 1.4
       || m.netPct <= 0 || m.maxDD > 25) return null;
-  const r = E.run(d, strat, p, settings(x), { from, to, iv });
+  const r = E.run(d, strat, p, settings(x, d), { from, to, iv, fundBar: d._fund });
   const st = steadiness(r.bt.eq, 0);
   if (st.r2 < 0.75 || !blocksOk(r.bt.eq, parts)) return null;
   return { m, r, r2: st.r2 };
@@ -288,15 +288,30 @@ function permutation(m, seed) {
 }
 function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
+// Funding (29.11.2026): a short on a squeezed coin pays the longs every 8 h (ACE 28.11: −16.9 USDT of
+// funding in 11 h on a 210 USDT position – a third of the loss). When the universe screen saved the
+// coin's funding history (`PAIR__funding.json`: t, r) the engine charges it (settings.funding).
+function withFunding(d, file, iv) {
+  const f = file.replace(/__(15m|1h|2h|4h|6h|12h)\.json$/, '__funding.json');
+  if (f !== file && fs.existsSync(f)) {
+    try {
+      const fr = JSON.parse(fs.readFileSync(f, 'utf8'));
+      if (fr.t && fr.t.length) d._fund = E.prepare(d, fr.t, fr.r, iv).fundBar;
+    } catch (e) { /* no funding: the cost is left out, as before */ }
+  }
+  return d;
+}
+
 function swingTask(job, opt) {
   const tfMin = SWING_TF[job.tf], iv = String(tfMin);
   const strat = E.STRATEGIES.find((x) => x.id === job.strategy);
-  let series = job.files.map((f) => ({ pair: f.pair, d: JSON.parse(fs.readFileSync(f.file, 'utf8')) }))
+  let series = job.files.map((f) => ({ pair: f.pair, d: withFunding(JSON.parse(fs.readFileSync(f.file, 'utf8')), f.file, iv) }))
     .filter((x) => x.d.c.length > 400 && x.d.t[x.d.t.length - 1] - x.d.t[0] >= opt.swingMinDays * DAY);
   if (job.decoy) {
     const block = Math.round(1440 / tfMin), maxM = Math.max(1, ...series.map((x) => Math.floor(x.d.c.length / block)));
     const perm = permutation(maxM, 7777 + job.decoy * 131 + tfMin);
-    series = series.map((x) => ({ pair: x.pair, d: decoySeries(x.d, perm, block) }));
+    // decoys keep the funding of their bars' times: the cost stays, the predictability goes
+    series = series.map((x) => ({ pair: x.pair, d: Object.assign(decoySeries(x.d, perm, block), { _fund: x.d._fund }) }));
   }
   const out = [], pvals = [];
   let evaluated = 0;
@@ -319,7 +334,7 @@ function swingTask(job, opt) {
     const s2 = searchBest(d, strat, ranges, opt, seed + 31, warm, c.wf - 1, iv, 2, 1);
     evaluated += s2.evaluated;
     if (!s2.best.length) continue;
-    const w = s2.best[0], wr = E.run(d, strat, w.p, settings(w.x), { from: c.wf, to: c.hold - 1, iv });
+    const w = s2.best[0], wr = E.run(d, strat, w.p, settings(w.x, d), { from: c.wf, to: c.hold - 1, iv, fundBar: d._fund });
     evaluated++;
     const wfOk = wr.m.trades >= 1 && wr.m.netPct > 0 && wr.m.pf >= 1.1;
     for (const cand of s1.best) {
@@ -328,13 +343,13 @@ function swingTask(job, opt) {
       const nb = neighbours(strat, cand.p);
       let good = 0;
       for (const q of nb) {
-        const m = E.evaluate(d, strat, q, settings(cand.x), { from: warm, to: c.hold - 1, iv });
+        const m = E.evaluate(d, strat, q, settings(cand.x, d), { from: warm, to: c.hold - 1, iv, fundBar: d._fund });
         evaluated++;
         if (m && m.netPct > 0 && m.pf >= 1.15) good++;
       }
       const robust = nb.length ? good / nb.length : 0;
       // 5. last 3 months, unseen by every search
-      const h = E.run(d, strat, cand.p, settings(cand.x), { from: c.hold, to: c.n - 1, iv });
+      const h = E.run(d, strat, cand.p, settings(cand.x, d), { from: c.hold, to: c.n - 1, iv, fundBar: d._fund });
       evaluated++;
       // 6. Monte Carlo over all trades (search + last 3 months)
       const pcts = cand.r.bt.trades.map((t) => t.pct).concat(h.bt.trades.map((t) => t.pct));
@@ -348,16 +363,16 @@ function swingTask(job, opt) {
       // 7. the same configuration on the other top coins of this timeframe
       const coins = [{ pair: sr.pair, sharpe: cand.m.sharpe }];
       for (const other of series) {
-        if (other === sr) continue;
+        if (other === sr || opt.coins === 0) continue;   // --coins 0: own coin only (universe desks)
         const oc = cut(other.d);
-        const mS = E.evaluate(other.d, strat, cand.p, settings(cand.x), { from: warm, to: oc.hold - 1, iv });
-        const mH = E.evaluate(other.d, strat, cand.p, settings(cand.x), { from: oc.hold, to: oc.n - 1, iv });
+        const mS = E.evaluate(other.d, strat, cand.p, settings(cand.x, other.d), { from: warm, to: oc.hold - 1, iv, fundBar: other.d._fund });
+        const mH = E.evaluate(other.d, strat, cand.p, settings(cand.x, other.d), { from: oc.hold, to: oc.n - 1, iv, fundBar: other.d._fund });
         evaluated += 2;
         if (mS && mH && mS.trades >= opt.swingMinTrades && mS.pf >= 1.2 && mS.netPct > 0 && mS.maxDD <= 30 && mH.netPct >= 0)
           coins.push({ pair: other.pair, sharpe: mS.sharpe });
       }
       coins.sort((a, b) => (a.pair === sr.pair ? -1 : b.pair === sr.pair ? 1 : b.sharpe - a.sharpe));
-      const full = E.run(d, strat, cand.p, settings(cand.x), { from: warm, to: c.n - 1, iv });
+      const full = E.run(d, strat, cand.p, settings(cand.x, d), { from: warm, to: c.n - 1, iv, fundBar: d._fund });
       evaluated++;
       const eq = full.bt.eq, step = Math.max(1, Math.ceil(eq.length / 160)), curve = [];
       for (let i = 0; i < eq.length; i += step) curve.push([d.t[warm + i], +(eq[i] / 10000).toFixed(4)]);
@@ -388,7 +403,7 @@ function bhThreshold(pvals, q) {
 
 function parseArgs() {
   const a = process.argv.slice(2), o = { combos: 260, top: 4, workers: os.cpus().length, seed: 7, minTradesA: 30, minTradesB: 15, fdr: 0.2, mode: 'pooled',
-    swingCombos: 500, swingMinTrades: 20, swingMinDays: 900, decoys: 2 };
+    swingCombos: 500, swingMinTrades: 20, swingMinDays: 900, decoys: 2, coins: 1, raw: 0 };
   for (let i = 0; i < a.length; i += 2) {
     const k = a[i].replace(/^--/, ''), v = a[i + 1];
     o[k.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = isNaN(+v) ? v : +v;
@@ -428,6 +443,16 @@ if (isMainThread && require.main === module) {
   let evaluated = 0, done = 0, next = 0, swingTested = 0;
   const swingStats = {};
   const finish = () => {
+    if (opt.raw) {  // universe shard: every configuration that passed the seven checks + the decoys'
+      // scores; the target–decoy acceptance runs once over all shards (research/universe.py)
+      const res = { created: new Date().toISOString(), engine: 'Bybit Strategy Lab engine.js (owner)', raw: true, evaluated,
+        series: seriesJobs.length, tasks: jobs.length, swing_tested: swingTested, decoys: opt.decoys,
+        seconds: Math.round((Date.now() - t0) / 1000), survivors: swing, decoy_scores: decoyScores };
+      fs.writeFileSync(opt.out, JSON.stringify(res));
+      console.log(`raw swing: ${swingTested} reached the checks, ${swing.length} passed all seven, ` +
+        `${decoyScores.length} decoy survivors over ${opt.decoys} copies, ${evaluated} backtests in ${res.seconds}s`);
+      return;
+    }
     const q = opt.fdr, thr = bhThreshold(pvals, q), before = all.length;
     const kept = all.filter((x) => x.p <= thr);
     all.length = 0; all.push(...kept);
@@ -505,4 +530,4 @@ if (isMainThread && require.main === module) {
   });
 }
 
-module.exports = { screenSeries, screenPooled, swingTask, steadiness, FAMILY, pValue, bhThreshold, SWING_TF };
+module.exports = { screenSeries, screenPooled, swingTask, withFunding, steadiness, FAMILY, pValue, bhThreshold, SWING_TF };

@@ -221,6 +221,8 @@ def run_tradfi_execution_test(s: Settings, reg: Registry | None = None, ft: FtCl
     except Exception:  # noqa: BLE001 – bot unreachable: try again at the next refresh
         return None
     res = execution_test(ft, stake=TRADFI_EXEC_STAKE, sleep=sleep, timeout_s=timeout_s, pairs=pairs)
+    if now is not None:  # the caller's clock (the weekly due date is counted from it)
+        res["ts"] = iso(now)
     reg.kv_set("tradfi_exec_test", res)
     reg.event("selftest", "TradFi execution test " + ("PASSED: entry filled, stop-loss on exchange, exit filled"
                                                       if res["ok"] else "FAILED: " + json.dumps(res["steps"])[:400]),

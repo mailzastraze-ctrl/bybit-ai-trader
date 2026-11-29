@@ -1,27 +1,29 @@
 # PROJECT_STATUS
 
-_Last updated: 2026-11-23 night (strictly by strategy: no repeated signal after a restart, shock guard and execution tests off; before: demo = coin desks, monthly core off, no-entry alarm; before: TradFi lane, gold on demo). History: `CHANGELOG.md`. Forward-test rules: `docs/DECISIONS.md`. Rules for Claude sessions: `CLAUDE.md`._
+_Last updated: 2026-11-29 (experiment 2: every Bybit asset, on each coin only its best strategy by stability × return; every TradFi perpetual on the trend rule). History: `CHANGELOG.md`. Forward-test rules: `docs/DECISIONS.md`. Rules for Claude sessions: `CLAUDE.md`._
 
 ## What runs
 - **Railway** (one container, volume `/data`, EU West, Hobby plan): Freqtrade on **Bybit Demo only** (`demo_trading` is hard-required, 1x), the manager (lifecycle, learning, manifest) and the web control room. No research on the server.
 - **GitHub Actions research lab** (`research-lab`, public repo, 4 runners, a run every ~3 h): walk-forward, screener/autopilot, forward test of frozen strategies. It sends compact results to the server.
 - Web: https://aitrader-production-cf456409.up.railway.app (basic auth: `WEB_USER` / `WEB_PASSWORD` in Railway). `/` control room («Монеты»: coin desks and the owner's choice, every figure on that coin; a click opens the coin's candle chart with demo trades and each strategy's backtest year from the lab), `/explorer` the one strategy base (codes, trades per month on one coin), `/hq` 3D office (owner-maintained).
 - No profitability is claimed. Numbers come from demo fills or walk-forward / forward tests after costs.
+- **The system's result** = its own trades since 23.11 19:31 UTC (`aitrader.perf`, `SYSTEM_SINCE`), never the account balance (other projects use the same demo key). At 29.11: 17 closed, −318 USDT, PF 0.31.
 
-## What trades on demo (23.11 evening, owner)
-- **Coin desks – one experiment** (`aitrader/desks.py`): up to 30 top coins, on each coin the one tested strategy that is best on that coin (walk-forward profit per month on the coin with a drawdown discount), every desk a different strategy, trade frequencies mixed (active / medium / rare), 0.1 % risk.
-  - Frozen for the whole experiment: no queue, no rotation, no retirement; open coins are filled on a later lab import. A new choice only with the owner (`DESK_EPOCH`).
-  - The assignment: control room → «Монеты» (owner can pick any strategies from each coin's list of best), `DESKS` log line; per coin the live record is the strategy's record. One strategy base with codes: `/explorer`.
-  - Each desk strategy also trades, as a guest, the other coins where it proved itself on history (desk owner first on its coin, ≤ 6 strategies per coin, ≤ 45 coins). By history ≈ 5 entries a day (desks alone ≈ 1: 0.4–2.5 a month per coin).
+## What trades on demo (29.11, owner)
+- **Coin desks – experiment 2** (`aitrader/desks.py`, `research/universe.py`): every Bybit USDT perpetual with ≥ 900 days of history is screened daily by the Strategy Lab autopilot (2h–12h, seven checks, decoys, 12 shards, `universe-screen.yml`); every coin with an accepted strategy gets **its single best by yearly return ÷ max drawdown × equity R²** – trade frequency plays no part. 0.1 % risk, ≤ 220 coins (`MAX_WHITELIST`).
+  - Frozen per experiment: open coins are filled by later screens; a new choice only with the owner (`DESK_EPOCH`). The owner can pick any accepted configuration of a coin in «Монеты».
+  - No guests: one strategy per coin. Open trades of experiment 1 end on their own rules.
+  - Until the first universe screen is imported, experiment 1's desks keep trading.
 - **Monthly TSMOM core:** off on demo (owner, 23.11); stays the forward benchmark and H1.
 - **Fresh start (owner, 23.11: "the previous stage failed, everything starts anew"):** the experiment started flat – the previous stage's 5 positions were closed at market at 15:56 UTC; the first desk entry followed at 16:00 UTC (BNB). The control room counts the experiment's result from its start.
-- **TradFi lane** (owner, 23.11; `docs/TRADFI.md`): Bybit's gold and S&P 500 perpetuals in the same bot, entries only while the underlying market is open, ≤ 2 positions, ≤ 0.5 % at stops, 0.1 % risk × BTC-correlation scale.
+- **TradFi lane** (owner, 23.11 / 29.11; `docs/TRADFI.md`): every TradFi perpetual Bybit lists (US and Asian stocks, ETFs, metals, oil; found by the universe screen) in the same bot, entries only while the underlying market is open (NYSE, HKEX/SSE/KRX weekday hours, Globex), ≤ 12 positions, ≤ 1.2 % at stops, 0.1 % risk × BTC-correlation scale.
+  - **Stocks, ETFs, silver, oil:** the pre-registered, unfitted trend rule `tf-trend-4h-30d` (their Bybit history is too short for the seven checks).
   - **XAUUSDT:** only `xau-macd-12h` (MACD 11/56/10 + zero line, 12h; the Strategy Lab autopilot's best by stability + return on ~3.3 years of PAXG, decoy-controlled; not clean evidence).
   - **SPYUSDT** (S&P 500; `SPXUSDT` is a memecoin): Trend Following (the TSMOM benchmark rule) and Momentum Rotation vs gold.
   - Whether the demo account lists them: `HEALTH … tradfi=[XAU ok open, SPY …]`; the TradFi execution test runs once they are confirmed. Off: `TRADFI_ENABLED=0`.
 - **Strictly by strategy** (owner, 23.11 night): every entry is a strategy's signal and every exit its own stop, target, trail, time or exit signal; no market-shock guard, no execution-test trades (`EXEC_TEST=1` to run them), a restart never repeats a signal. Skipped, by design: a signal on a coin another strategy holds or takes on the same candle (one trade per coin), entries refused by the limits below.
 - **Limits:**
-  - no daily loss limit on demo (owner); up to 30 exploration positions / 3.5 % (all desks at once);
+  - no daily loss limit on demo (owner); up to 80 open trades, 40 per side, exploration 80 / 7.5 %;
   - account limits stay: 8 % open risk, 4 % per side (a new entry counts at its sized risk), 1x, exchange stops, 25 % kill-switch.
 
 ## Where the evidence stands (23.11)

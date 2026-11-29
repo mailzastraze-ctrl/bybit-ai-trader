@@ -22,6 +22,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.delenv("DEMO_MODE")
     monkeypatch.delenv("DEMO_CORE")
     s = Settings(data_dir=tmp_path, app_dir=Path(__file__).resolve().parents[1])
+    s.lifecycle.desk_source = "walkforward"  # epoch 1 evidence (walk-forward pair_stats)
     s.ensure_dirs()
     return s, Registry(s.registry_path)
 

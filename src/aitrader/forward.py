@@ -155,7 +155,7 @@ def book(reg: Registry, limit: int = BOOK_LIMIT, max_age_days: int = BOOK_MAX_AG
     for st in reg.q("SELECT id, experiment_id, family, params, pairs, sides, score, stage, oos, created FROM strategies "
                     "WHERE created >= ? AND stage != 'retired' ORDER BY created DESC", (since,)):
         if len(out) >= limit or st["id"] in seen or st.get("experiment_id") in seen or not st.get("params") or not st.get("pairs") \
-                or str(st["id"]).startswith(("fw-", "boot-", "rnd-", "exec-test")):
+                or str(st["id"]).startswith(("fw-", "boot-", "rnd-", "exec-test", "uni-")):  # uni-: live demo is their forward test
             continue
         oos = st.get("oos") or {}
         out.append({"id": st["id"], "kind": "strategy", "family": st["family"], "params": st["params"],
