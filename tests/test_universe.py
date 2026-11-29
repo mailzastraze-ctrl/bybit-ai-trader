@@ -224,13 +224,27 @@ def test_signed_requests_only_go_to_the_demo_host():
 
 
 def test_ccxt_bybit_demo_private_requests_pass_and_mainnet_ones_are_refused():
+    """Through ccxt's own request path (generated endpoint → sign → fetch), the HTTP layer stubbed."""
     ccxt = pytest.importorskip("ccxt")
-    ex = ccxt.bybit({"apiKey": "k", "secret": "s"})
-    demoguard.guard(ex)
+    sent = []
+
+    def client(demo):
+        ex = ccxt.bybit({"apiKey": "k", "secret": "s", "enableRateLimit": False})
+        if demo:
+            ex.enable_demo_trading(True)
+        ex.fetch = lambda url, method="GET", headers=None, body=None: sent.append(url) or {"retCode": 0, "result": {}}
+        assert demoguard.guard(ex)
+        return ex
+
     with pytest.raises(demoguard.RealMoneyBlocked):
-        ex.sign("v5/order/create", "private", "POST", {"category": "linear", "symbol": "BTCUSDT"})
-    ex.enable_demo_trading(True)
-    assert "api-demo." in ex.sign("v5/order/create", "private", "POST", {"category": "linear"})["url"]
+        client(False).privatePostV5OrderCreate({"category": "linear", "symbol": "BTCUSDT", "side": "Buy",
+                                                "orderType": "Market", "qty": "0.001"})
+    assert sent == []  # never left the process
+    client(True).privatePostV5OrderCreate({"category": "linear", "symbol": "BTCUSDT", "side": "Buy",
+                                           "orderType": "Market", "qty": "0.001"})
+    assert len(sent) == 1 and "api-demo." in sent[0]
+    client(False).publicGetV5MarketTime()  # public market data is never touched
+    assert len(sent) == 2
 
 
 def test_desk_frequency_label_is_display_only():
