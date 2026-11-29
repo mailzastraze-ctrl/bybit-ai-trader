@@ -5,13 +5,16 @@ name: intraday-lab
 #   list   – every crypto USDT perpetual (Trading ≥ 180 days + Closed), 15m for the 150 most traded
 #   fetch  – per shard: 1h (+15m) candles, 1h premium index, 4h open interest, funding (~2 years,
 #            incremental cache per shard; closed contracts are fetched once)
+#   lab    – the market-wide event lab on every coin (research/intraday/hypotheses.json): registered
+#            hypotheses, 200 null markets, calibration with a planted edge, gates G1–G6
+#            → research/intraday/REPORT.md, report.json, choices.json (commit to main, no redeploy)
 on:
   schedule:
     - cron: "41 6 * * *"          # after the universe screen (03:23) and the portfolio lab (05:17)
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 concurrency:
@@ -67,6 +70,11 @@ jobs:
         with:
           path: work/intra/cache
           key: intra-data-${{ matrix.shard }}-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: intra-cache-${{ matrix.shard }}
+          path: work/intra/cache
+          retention-days: 1
       - name: Summary
         if: always()
         run: |
@@ -79,3 +87,33 @@ jobs:
           print(f"### shard ${{ matrix.shard }}: {d.get('coins')} coins, {d.get('series')} series updated, "
                 f"{len(d.get('failed') or [])} failed, {len(d.get('empty') or [])} empty; cache {len(files)} files, {mb:.0f} MB")
           PY
+
+  lab:
+    needs: [list, fetch]
+    if: always() && needs.list.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: intra-listing
+          path: work/intra
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: intra-cache-*
+          path: work/intra/all
+          merge-multiple: true
+      - name: Event lab (registered hypotheses, null markets, gates)
+        run: python -m intraday lab --cache work/intra/all --listing work/intra/listing.json --out research/intraday --nulls 200 --workers 4
+      - name: Commit the report
+        run: |
+          cat research/intraday/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/intraday/REPORT.md research/intraday/report.json research/intraday/choices.json
+          git commit -q -m "intraday-lab: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

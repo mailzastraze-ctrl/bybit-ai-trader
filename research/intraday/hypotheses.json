@@ -1,0 +1,68 @@
+{
+  "registered": "2026-11-29T22:40:00Z",
+  "registered_before": "any run of the event lab on real Bybit data (the data workflow had not finished)",
+  "owner": "«Мне нужен супер надежный алгоритм, пусть на весь рынок байбит будут находится хотя бы от 1 до 3 сделок в день … но надёжных» (29.11.2026)",
+  "sources": "project doc claude/PATCH_SELECTION_V2.md; ChatGPT deep research 29.11.2026 (hourly residual reversal priority 5/5; derivatives state 4/5; breakout conditional; seasonality and squeeze as regimes only)",
+  "data": {
+    "bars": "1h, every crypto USDT perpetual (intraday-lab.yml cache), closed contracts included",
+    "eligible": "listed >= 30 days before the bar; liquidity bucket from the trailing 30-day median daily quote volume known the day before",
+    "buckets_usd_day": {"A": 50e6, "B": 10e6, "C": 2e6},
+    "excluded": "bucket D (< $2M a day): a 1-4 hour trade cannot pay its costs there"
+  },
+  "periods": {
+    "search": "data start + 30 days warm-up → end − 240 days",
+    "validation": "the next 120 days",
+    "sealed": "the last 120 days, opened once after every choice is frozen"
+  },
+  "execution": {
+    "signal": "on the close of hour t (strictly past rolling estimates, no look-ahead)",
+    "entry": "open of hour t+1",
+    "exit": "open of hour t+1+hold, or the stop (checked first in every bar; a gap fills at the open)",
+    "stop": "3 × sigma_hour × sqrt(hold) from the entry, sigma from the coin's trailing 7 days (not searched)",
+    "lock": "after a signal the coin takes no new signal for `hold` hours (the bot does the same)",
+    "fees_bp_side": 5.5,
+    "slippage_bp_side": {"A": 2, "B": 5, "C": 10},
+    "funding": "paid or received at every settlement held, rate as Bybit reports it per interval",
+    "stress": "all costs × 1.5"
+  },
+  "hypotheses": {
+    "REV": {
+      "title": "Hourly residual reversal: a coin that moved far more than BTC explains in the last hour tends to come back",
+      "signal": "u_t = r_t − beta·r_BTC,t (beta, sigma_u over the trailing window); z = u_t / sigma_u; long if z < −z0, short if z > z0",
+      "grid": {"window_h": [168, 720], "z0": [2.5, 3.0, 3.5, 4.0], "hold_h": [1, 2, 4], "regime": ["none", "btc_calm"]}
+    },
+    "MOM": {
+      "title": "Hourly residual continuation (the opposite branch, its own hypothesis)",
+      "signal": "the same z; long if z > z0, short if z < −z0",
+      "grid": {"window_h": [168, 720], "z0": [2.5, 3.0, 3.5, 4.0], "hold_h": [1, 2, 4], "regime": ["none", "btc_calm"]}
+    },
+    "PREM": {
+      "title": "Premium-index extreme: a perpetual far above / below its index tends to converge",
+      "signal": "z of the 1h premium close over the trailing 7 days; short if z > z0, long if z < −z0",
+      "grid": {"z0": [2.5, 3.0, 3.5], "hold_h": [2, 4, 8], "regime": ["none", "btc_calm"]}
+    },
+    "FUND": {
+      "title": "Funding extreme against the crowd, only after the price turns",
+      "signal": "last settled funding above the trailing 30-day pct-th percentile and the last hour's return < 0 → short; below the (100 − pct)-th and return > 0 → long",
+      "grid": {"pct": [95, 99], "hold_h": [4, 8]}
+    },
+    "OI": {
+      "title": "Price × open interest: a move carried by new positions continues; a move with falling OI reverses",
+      "signal": "4h return z and 4h OI change z (trailing 30 days); momentum: |z_r| > z0 and z_oi > 1, trade with the move; exhaustion: |z_r| > z0 and z_oi < −1, trade against it",
+      "grid": {"branch": ["momentum", "exhaustion"], "z0": [2.0, 2.5], "hold_h": [4, 8]}
+    }
+  },
+  "regimes": {"btc_calm": "|r_BTC,t| < 1 sigma of BTC's trailing hourly return (the coin's move is its own, not the market's)"},
+  "groups": ["all eligible (A+B+C)", "A", "B", "C"],
+  "gates": {
+    "G1_search_luck": "the best day-clustered t of the whole search (every hypothesis, configuration and group) beats the 95th percentile of the best t of the same search on 200 null markets (hourly returns' signs flipped at random, one sign per hour for every coin at once: volatility, tails and co-movement stay, predictability goes)",
+    "G2_validation": "the configuration chosen on the search period: net mean > 0 and day-clustered t >= 2 on validation at base costs, and net mean > 0 at stressed costs",
+    "G3_spa": "Hansen SPA (stationary bootstrap, Politis–White block length) over every configuration of its hypothesis on the search period: p <= 0.05",
+    "G4_dsr": "Deflated Sharpe of its daily net returns (search + validation) with N = every configuration tried: >= 0.95; unskilled trials' Sharpe ~ N(mean, variance) of the null markets' trials (after costs their mean is below 0), and also >= 0.95 against the null markets' mean best Sharpe (both must hold). Calibration correction of 29.11 before any real-data run: with a zero mean the formula failed a planted +17 bp edge with validation t 8.4",
+    "G5_breadth": ">= 20 coins traded; no coin > 25 % of the net profit",
+    "G6_sealed": "opened once: net mean > 0 at base costs",
+    "confirmed": "G1–G6 all pass; otherwise the hypothesis is not traded as reliable",
+    "calibration": "the same pipeline on null markets must pass G1 in <= 5 % of them; with an edge of +20 bp a trade planted after a pre-chosen signal it should find it in >= 80 %"
+  },
+  "never": ["a gate is changed after a run", "a parameter outside the grid", "the sealed period is looked at before the choice"]
+}
