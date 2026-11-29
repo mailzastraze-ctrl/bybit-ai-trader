@@ -1,0 +1,81 @@
+name: intraday-lab
+# Intraday lab, stage 2 – data (patch «Отбор v2», 29.11.2026; project doc claude/PATCH_SELECTION_V2.md).
+# Research only: nothing here trades, nothing is imported into the live server, and no path below
+# redeploys Railway or restarts the bot. Public Bybit market data through the server's EU relay.
+#   list   – every crypto USDT perpetual (Trading ≥ 180 days + Closed), 15m for the 150 most traded
+#   fetch  – per shard: 1h (+15m) candles, 1h premium index, 4h open interest, funding (~2 years,
+#            incremental cache per shard; closed contracts are fetched once)
+on:
+  schedule:
+    - cron: "41 6 * * *"          # after the universe screen (03:23) and the portfolio lab (05:17)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: intraday-lab
+  cancel-in-progress: false
+
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q requests
+      - run: python -m intraday list --out work/intra
+      - uses: actions/upload-artifact@v4
+        with:
+          name: intra-listing
+          path: work/intra/listing.json
+          retention-days: 3
+
+  fetch:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: intra-listing
+          path: work/intra
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/intra/cache
+          key: intra-data-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: intra-data-${{ matrix.shard }}-
+      - name: Candles, premium, open interest, funding (incremental)
+        run: python -m intraday fetch --out work/intra --shard ${{ matrix.shard }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: work/intra/cache
+          key: intra-data-${{ matrix.shard }}-${{ github.run_id }}
+      - name: Summary
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, pathlib
+          f = pathlib.Path("work/intra/fetch-${{ matrix.shard }}.json")
+          d = json.loads(f.read_text()) if f.exists() else {}
+          files = list(pathlib.Path("work/intra/cache").glob("*.json"))
+          mb = sum(x.stat().st_size for x in files) / 1e6
+          print(f"### shard ${{ matrix.shard }}: {d.get('coins')} coins, {d.get('series')} series updated, "
+                f"{len(d.get('failed') or [])} failed, {len(d.get('empty') or [])} empty; cache {len(files)} files, {mb:.0f} MB")
+          PY
