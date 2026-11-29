@@ -1,0 +1,52 @@
+name: universe-remerge
+# Re-run only the merge of a finished universe-screen run (its list + raw shard results) with the
+# current selection rule, without screening again (~2 min instead of ~20).
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "universe-screen run id whose artifacts to merge"
+        required: true
+permissions:
+  contents: write
+  id-token: write
+  actions: read
+concurrency:
+  group: universe-screen
+  cancel-in-progress: false
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: uni-list
+          path: work/uni
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: uni-raw-*
+          path: work/uni/raw
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Merge with the current rule → live server
+        run: python -m aitrader.research.universe merge --out work/uni --raw work/uni/raw --import --run-id ${{ inputs.run_id }}
+      - name: Commit the result
+        run: |
+          mkdir -p research/universe
+          cp work/uni/best.json research/universe/best.json
+          cp work/uni/list.json research/universe/instruments.json
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/universe
+          git commit -q -m "universe-remerge: run ${{ inputs.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

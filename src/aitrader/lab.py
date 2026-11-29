@@ -318,7 +318,8 @@ def apply_universe(s: Settings, reg: Registry, doc: dict) -> dict:
     st = doc.get("stats") or {}
     reg.event("research", f"universe screen: {st.get('crypto_screened', '?')} coins with ≥ 2.5 years of history screened, "
               f"{st.get('passed_seven', 0)} configurations passed all seven checks (decoys alone "
-              f"{st.get('decoy_survivors_per_copy', 0)} per copy) → {st.get('accepted', 0)} accepted on {len(coins)} coins; "
+              f"{st.get('decoy_survivors_per_copy', 0)} per copy, {st.get('accepted', 0)} beat them) → a best strategy on "
+              f"{len(coins)} coins; "
               f"TradFi perpetuals on Bybit: {n_tf}", data={"lab": True, "universe": st})
     return {"coins": len(coins), "tradfi": n_tf}
 

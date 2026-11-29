@@ -791,6 +791,8 @@ class Lifecycle:
             "history": [{"ts": now, "to": "exploratory", "reason": note}], "note": note})
         return self.reg.one("SELECT * FROM strategies WHERE id=?", (c["id"],))
 
+    DESK_RULE = "best-profitable-of-all"  # 29.11 (owner): every profitable seven-check configuration, else walk-forward
+
     def _ensure_universe_desks(self, excluded: set[str]) -> dict:
         """Epoch 2 (owner, 29.11.2026): every coin the universe screen accepted a strategy on, each
         with its single best one by stability × return; frozen per epoch, open coins filled by later
@@ -799,7 +801,7 @@ class Lifecycle:
         st = self.reg.kv_get("desks") or {}
         uni = self.reg.kv_get("universe_screen") or {}
         if st.get("epoch") != lc.desk_epoch:
-            if not uni.get("coins"):
+            if uni.get("ts") is None:
                 if st.get("waiting_universe") != lc.desk_epoch:
                     st["waiting_universe"] = lc.desk_epoch
                     self.reg.kv_set("desks", st)
@@ -810,15 +812,20 @@ class Lifecycle:
             st = {"epoch": lc.desk_epoch, "created": iso(), "coins": {}, "cuts": None, "tried": None, "source": "universe"}
         coins = st.get("coins") or {}
         n = lc.desk_coins or lc.max_whitelist
-        if st.get("tried") == uni.get("ts") or len(coins) >= n:
+        tried = f"{uni.get('ts')}|{self.DESK_RULE}"  # a new screen or a new selection rule fills open coins
+        if st.get("tried") == tried or len(coins) >= n:
             return st
-        evidence = self.universe_evidence()
+        evidence = self.desk_evidence()
         by_id = {o.strategy: o for xs in evidence.values() for o in xs}
         new = D.assign_best(evidence, n, frozen=coins, excluded=set(excluded))
         added = []
         for p in [p for p in new if p not in coins]:
             try:
-                row = self.ensure_universe_strategy(by_id[new[p]["strategy"]].meta)
+                meta = by_id[new[p]["strategy"]].meta
+                row = self.ensure_universe_strategy(meta) if meta else \
+                    self.reg.one("SELECT * FROM strategies WHERE id=?", (new[p]["strategy"],))
+                if not row:
+                    raise KeyError(new[p]["strategy"])
             except (KeyError, ValueError) as e:
                 log.warning("desk %s: %s", p, e)
                 new.pop(p, None)
@@ -826,7 +833,7 @@ class Lifecycle:
             new[p].update(params=row.get("params") or {}, sides=row.get("sides") or ["long", "short"],
                           assigned=iso(), stage_at_assignment=row.get("stage"))
             added.append(p)
-        st.update(coins=new, tried=uni.get("ts"), updated=iso())
+        st.update(coins=new, tried=tried, updated=iso())
         self.reg.kv_set("desks", st)
         if added:
             sm = D.summary(new)
@@ -841,9 +848,18 @@ class Lifecycle:
     def desk_evidence(self) -> dict[str, list[D.Option]]:
         """Each tested strategy's out-of-sample record per coin (walk-forward `pair_stats`).
         Only strategies that passed the research tests: no near-misses, placeholders or random explorers.
-        Epoch 2: the universe screen instead (`universe_evidence`)."""
+        Epoch 2: the universe screen (`universe_evidence`); a coin it found nothing on keeps the
+        tested strategies of the walk-forward record (owner, 29.11: every asset its best strategy if
+        it is profitable)."""
         if self.lc.desk_source == "universe":
-            return self.universe_evidence()
+            uni = self.universe_evidence()
+            for pair, xs in self.walkforward_evidence().items():
+                if pair not in uni:
+                    uni[pair] = xs
+            return uni
+        return self.walkforward_evidence()
+
+    def walkforward_evidence(self) -> dict[str, list[D.Option]]:
         out: dict[str, list[D.Option]] = {}
         marks = ",".join("?" * len(self.DESK_POOL))
         for r in self.reg.q(f"SELECT * FROM strategies WHERE stage IN ({marks})", self.DESK_POOL):
