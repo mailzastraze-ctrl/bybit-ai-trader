@@ -1,0 +1,568 @@
+{
+ "format": 1,
+ "universes": {
+  "crypto": {
+   "hypotheses": {
+    "H10": {
+     "spec_hash": "46ca669efedeb127",
+     "registered": "2026-11-29",
+     "title": "Cameron bull flag (5m) on crypto gappers",
+     "universe": "crypto",
+     "few_data": false,
+     "events": {
+      "history": 5655
+     },
+     "sessions": {
+      "ok": 5653,
+      "thin_window": 2
+     },
+     "window_coverage": 1.0,
+     "healthy": true,
+     "history": {
+      "trades": 864,
+      "mean_R": -0.2888,
+      "median_R": -1.1072,
+      "total_R": -249.48,
+      "win_rate": 0.296,
+      "pf": 0.625,
+      "avg_win_R": 1.626,
+      "avg_loss_R": -1.095,
+      "mean_R_gross": -0.2298,
+      "mean_funding_R": -0.0105,
+      "median_risk": 0.0176,
+      "first_day": "2023-09-19",
+      "last_day": "2025-11-27",
+      "coins": 406,
+      "median_entry_minute": 39.5,
+      "daily": {
+       "days": 801,
+       "days_with_trades": 446,
+       "t": -5.87,
+       "t_nw": -5.5,
+       "mean_R_day": -0.3115
+      },
+      "fade": {
+       "trades": 864,
+       "mean_R": -0.295,
+       "median_R": -1.1082,
+       "total_R": -254.87,
+       "win_rate": 0.336,
+       "pf": 0.603,
+       "avg_win_R": 1.333,
+       "avg_loss_R": -1.117
+      },
+      "random": {
+       "replicas": 200,
+       "mean_R": -0.3085,
+       "p95_R": -0.241,
+       "share_above_strategy": 0.24
+      },
+      "by_year": {
+       "2023": {
+        "trades": 84,
+        "mean_R": -0.514,
+        "median_R": -1.1221,
+        "total_R": -43.18,
+        "win_rate": 0.214,
+        "pf": 0.405,
+        "avg_win_R": 1.635,
+        "avg_loss_R": -1.1
+       },
+       "2024": {
+        "trades": 380,
+        "mean_R": -0.3006,
+        "median_R": -1.1162,
+        "total_R": -114.23,
+        "win_rate": 0.303,
+        "pf": 0.611,
+        "avg_win_R": 1.559,
+        "avg_loss_R": -1.108
+       },
+       "2025": {
+        "trades": 400,
+        "mean_R": -0.2302,
+        "median_R": -1.0962,
+        "total_R": -92.08,
+        "win_rate": 0.307,
+        "pf": 0.693,
+        "avg_win_R": 1.687,
+        "avg_loss_R": -1.082
+       }
+      },
+      "by_bucket": {
+       "≥ $50M": {
+        "trades": 12,
+        "mean_R": -0.1272,
+        "median_R": -0.7573,
+        "total_R": -1.53,
+        "win_rate": 0.417,
+        "pf": 0.781,
+        "avg_win_R": 1.087,
+        "avg_loss_R": -0.995
+       },
+       "$10–50M": {
+        "trades": 91,
+        "mean_R": -0.1123,
+        "median_R": -1.0768,
+        "total_R": -10.22,
+        "win_rate": 0.33,
+        "pf": 0.835,
+        "avg_win_R": 1.727,
+        "avg_loss_R": -1.017
+       },
+       "$2–10M": {
+        "trades": 281,
+        "mean_R": -0.2448,
+        "median_R": -1.0806,
+        "total_R": -68.78,
+        "win_rate": 0.302,
+        "pf": 0.669,
+        "avg_win_R": 1.634,
+        "avg_loss_R": -1.06
+       },
+       "< $2M": {
+        "trades": 480,
+        "mean_R": -0.352,
+        "median_R": -1.1283,
+        "total_R": -168.96,
+        "win_rate": 0.283,
+        "pf": 0.566,
+        "avg_win_R": 1.618,
+        "avg_loss_R": -1.131
+       }
+      },
+      "sizing": [
+       {
+        "risk_per_trade": 0.001,
+        "multiple": 0.7784,
+        "max_dd": 0.224,
+        "ruin": false
+       },
+       {
+        "risk_per_trade": 0.01,
+        "multiple": 0.0747,
+        "max_dd": 0.927,
+        "ruin": false
+       },
+       {
+        "risk_per_trade": 0.025,
+        "multiple": 0.0011,
+        "max_dd": 0.999,
+        "ruin": false
+       },
+       {
+        "risk_per_trade": 0.1,
+        "multiple": 0.0,
+        "max_dd": 1.0,
+        "ruin": true
+       }
+      ]
+     },
+     "stress_slippage_x2": {
+      "trades": 857,
+      "mean_R": -0.4401,
+      "total_R": -377.13,
+      "win_rate": 0.266,
+      "pf": 0.48
+     },
+     "provenance": {
+      "how_chosen": "his published rules, translated to Bybit before any computation (docs/ROSS_CAMERON.md §5); no parameter was fitted; the risk bounds and the slippage table are the lab's own cost assumptions, fixed here",
+      "seen_periods": "no event, window or trade of this construction was ever computed; the lab never searched intraday momentum after volume shocks",
+      "sealed_is": "a genuine one-time hold-out (the 365 days before registration)",
+      "clean": "sealed year (once) + shadow/forward"
+     },
+     "computed": "2026-11-29T22:21:13+00:00",
+     "verdict": {
+      "criteria": {
+       "trades_300": true,
+       "mean_R_positive": false,
+       "daily_t_2.5": false,
+       "beats_random": false,
+       "beats_fade": true
+      },
+      "sealed": "not opened",
+      "works": null,
+      "text": "history only: a direction, not a verdict (the sealed year is still closed)"
+     }
+    },
+    "H11": {
+     "spec_hash": "c6a7fd48f4bd27d3",
+     "registered": "2026-11-29",
+     "title": "Cameron high-of-day breakout (1m) on crypto gappers",
+     "universe": "crypto",
+     "few_data": false,
+     "events": {
+      "history": 5655
+     },
+     "sessions": {
+      "ok": 5653,
+      "thin_window": 2
+     },
+     "window_coverage": 1.0,
+     "healthy": true,
+     "history": {
+      "trades": 1883,
+      "mean_R": -0.1171,
+      "median_R": -1.0456,
+      "total_R": -220.45,
+      "win_rate": 0.36,
+      "pf": 0.815,
+      "avg_win_R": 1.435,
+      "avg_loss_R": -0.988,
+      "mean_R_gross": -0.0765,
+      "mean_funding_R": -0.0087,
+      "median_risk": 0.0261,
+      "first_day": "2023-09-19",
+      "last_day": "2025-11-28",
+      "coins": 519,
+      "median_entry_minute": 36.0,
+      "daily": {
+       "days": 802,
+       "days_with_trades": 612,
+       "t": -3.96,
+       "t_nw": -3.85,
+       "mean_R_day": -0.2749
+      },
+      "fade": {
+       "trades": 1883,
+       "mean_R": -0.2598,
+       "median_R": -1.0632,
+       "total_R": -489.21,
+       "win_rate": 0.357,
+       "pf": 0.608,
+       "avg_win_R": 1.125,
+       "avg_loss_R": -1.03
+      },
+      "random": {
+       "replicas": 200,
+       "mean_R": -0.2178,
+       "p95_R": -0.1836,
+       "share_above_strategy": 0.0
+      },
+      "by_year": {
+       "2023": {
+        "trades": 202,
+        "mean_R": -0.1318,
+        "median_R": -1.0426,
+        "total_R": -26.62,
+        "win_rate": 0.351,
+        "pf": 0.792,
+        "avg_win_R": 1.424,
+        "avg_loss_R": -0.975
+       },
+       "2024": {
+        "trades": 841,
+        "mean_R": -0.1445,
+        "median_R": -1.0464,
+        "total_R": -121.56,
+        "win_rate": 0.357,
+        "pf": 0.772,
+        "avg_win_R": 1.373,
+        "avg_loss_R": -0.986
+       },
+       "2025": {
+        "trades": 840,
+        "mean_R": -0.086,
+        "median_R": -1.0446,
+        "total_R": -72.27,
+        "win_rate": 0.364,
+        "pf": 0.864,
+        "avg_win_R": 1.499,
+        "avg_loss_R": -0.994
+       }
+      },
+      "by_bucket": {
+       "≥ $50M": {
+        "trades": 35,
+        "mean_R": 0.1,
+        "median_R": -1.0361,
+        "total_R": 3.5,
+        "win_rate": 0.429,
+        "pf": 1.175,
+        "avg_win_R": 1.569,
+        "avg_loss_R": -1.002
+       },
+       "$10–50M": {
+        "trades": 207,
+        "mean_R": 0.0293,
+        "median_R": -1.0335,
+        "total_R": 6.06,
+        "win_rate": 0.415,
+        "pf": 1.05,
+        "avg_win_R": 1.484,
+        "avg_loss_R": -1.005
+       },
+       "$2–10M": {
+        "trades": 668,
+        "mean_R": -0.1048,
+        "median_R": -1.0463,
+        "total_R": -69.99,
+        "win_rate": 0.362,
+        "pf": 0.832,
+        "avg_win_R": 1.432,
+        "avg_loss_R": -0.978
+       },
+       "< $2M": {
+        "trades": 973,
+        "mean_R": -0.1645,
+        "median_R": -1.0699,
+        "total_R": -160.02,
+        "win_rate": 0.343,
+        "pf": 0.748,
+        "avg_win_R": 1.419,
+        "avg_loss_R": -0.992
+       }
+      },
+      "sizing": [
+       {
+        "risk_per_trade": 0.001,
+        "multiple": 0.8009,
+        "max_dd": 0.204,
+        "ruin": false
+       },
+       {
+        "risk_per_trade": 0.01,
+        "multiple": 0.0946,
+        "max_dd": 0.911,
+        "ruin": false
+       },
+       {
+        "risk_per_trade": 0.025,
+        "multiple": 0.0016,
+        "max_dd": 0.999,
+        "ruin": false
+       },
+       {
+        "risk_per_trade": 0.1,
+        "multiple": 0.0,
+        "max_dd": 1.0,
+        "ruin": true
+       }
+      ]
+     },
+     "stress_slippage_x2": {
+      "trades": 1813,
+      "mean_R": -0.2415,
+      "total_R": -437.91,
+      "win_rate": 0.326,
+      "pf": 0.652
+     },
+     "provenance": {
+      "how_chosen": "his published rules, translated to Bybit before any computation (docs/ROSS_CAMERON.md §5); no parameter was fitted; the risk bounds and the slippage table are the lab's own cost assumptions, fixed here",
+      "seen_periods": "no event, window or trade of this construction was ever computed; the lab never searched intraday momentum after volume shocks",
+      "sealed_is": "a genuine one-time hold-out (the 365 days before registration)",
+      "clean": "sealed year (once) + shadow/forward"
+     },
+     "computed": "2026-11-29T22:21:13+00:00",
+     "verdict": {
+      "criteria": {
+       "trades_300": true,
+       "mean_R_positive": false,
+       "daily_t_2.5": false,
+       "beats_random": true,
+       "beats_fade": true
+      },
+      "sealed": "not opened",
+      "works": null,
+      "text": "history only: a direction, not a verdict (the sealed year is still closed)"
+     }
+    },
+    "H9": {
+     "spec_hash": "611c7027c09e9ce1",
+     "registered": "2026-11-29",
+     "title": "Cameron micro pullback (1m) on crypto gappers",
+     "universe": "crypto",
+     "few_data": false,
+     "events": {
+      "history": 5655
+     },
+     "sessions": {
+      "ok": 5653,
+      "thin_window": 2
+     },
+     "window_coverage": 1.0,
+     "healthy": true,
+     "history": {
+      "trades": 3084,
+      "mean_R": -0.383,
+      "median_R": -1.1821,
+      "total_R": -1181.28,
+      "win_rate": 0.299,
+      "pf": 0.57,
+      "avg_win_R": 1.696,
+      "avg_loss_R": -1.271,
+      "mean_R_gross": -0.2709,
+      "mean_funding_R": -0.0036,
+      "median_risk": 0.0111,
+      "first_day": "2023-09-18",
+      "last_day": "2025-11-28",
+      "coins": 515,
+      "median_entry_minute": 42.0,
+      "daily": {
+       "days": 803,
+       "days_with_trades": 618,
+       "t": -13.03,
+       "t_nw": -11.61,
+       "mean_R_day": -1.4711
+      },
+      "fade": {
+       "trades": 3084,
+       "mean_R": -0.5375,
+       "median_R": -1.2062,
+       "total_R": -1657.5,
+       "win_rate": 0.256,
+       "pf": 0.438,
+       "avg_win_R": 1.637,
+       "avg_loss_R": -1.286
+      },
+      "random": {
+       "replicas": 200,
+       "mean_R": -0.498,
+       "p95_R": -0.4643,
+       "share_above_strategy": 0.0
+      },
+      "by_year": {
+       "2023": {
+        "trades": 295,
+        "mean_R": -0.5613,
+        "median_R": -1.2104,
+        "total_R": -165.58,
+        "win_rate": 0.241,
+        "pf": 0.429,
+        "avg_win_R": 1.75,
+        "avg_loss_R": -1.294
+       },
+       "2024": {
+        "trades": 1322,
+        "mean_R": -0.3738,
+        "median_R": -1.1832,
+        "total_R": -494.18,
+        "win_rate": 0.306,
+        "pf": 0.578,
+        "avg_win_R": 1.671,
+        "avg_loss_R": -1.277
+       },
+       "2025": {
+        "trades": 1467,
+        "mean_R": -0.3555,
+        "median_R": -1.1731,
+        "total_R": -521.53,
+        "win_rate": 0.305,
+        "pf": 0.594,
+        "avg_win_R": 1.71,
+        "avg_loss_R": -1.261
+       }
+      },
+      "by_bucket": {
+       "≥ $50M": {
+        "trades": 47,
+        "mean_R": -0.0707,
+        "median_R": -1.1013,
+        "total_R": -3.32,
+        "win_rate": 0.383,
+        "pf": 0.904,
+        "avg_win_R": 1.74,
+        "avg_loss_R": -1.195
+       },
+       "$10–50M": {
+        "trades": 335,
+        "mean_R": -0.2251,
+        "median_R": -1.1291,
+        "total_R": -75.4,
+        "win_rate": 0.316,
+        "pf": 0.726,
+        "avg_win_R": 1.887,
+        "avg_loss_R": -1.203
+       },
+       "$2–10M": {
+        "trades": 1038,
+        "mean_R": -0.3141,
+        "median_R": -1.1613,
+        "total_R": -326.07,
+        "win_rate": 0.318,
+        "pf": 0.631,
+        "avg_win_R": 1.693,
+        "avg_loss_R": -1.25
+       },
+       "< $2M": {
+        "trades": 1664,
+        "mean_R": -0.4666,
+        "median_R": -1.2077,
+        "total_R": -776.49,
+        "win_rate": 0.282,
+        "pf": 0.5,
+        "avg_win_R": 1.653,
+        "avg_loss_R": -1.298
+       }
+      },
+      "sizing": [
+       {
+        "risk_per_trade": 0.001,
+        "multiple": 0.3058,
+        "max_dd": 0.696,
+        "ruin": false
+       },
+       {
+        "risk_per_trade": 0.01,
+        "multiple": 0.0,
+        "max_dd": 1.0,
+        "ruin": false
+       },
+       {
+        "risk_per_trade": 0.025,
+        "multiple": 0.0,
+        "max_dd": 1.0,
+        "ruin": true
+       },
+       {
+        "risk_per_trade": 0.1,
+        "multiple": 0.0,
+        "max_dd": 1.0,
+        "ruin": true
+       }
+      ]
+     },
+     "stress_slippage_x2": {
+      "trades": 2989,
+      "mean_R": -0.6166,
+      "total_R": -1842.9,
+      "win_rate": 0.249,
+      "pf": 0.396
+     },
+     "provenance": {
+      "how_chosen": "his published rules, translated to Bybit before any computation (docs/ROSS_CAMERON.md §5); no parameter was fitted; the risk bounds and the slippage table are the lab's own cost assumptions, fixed here",
+      "seen_periods": "no event, window or trade of this construction was ever computed; the lab never searched intraday momentum after volume shocks",
+      "sealed_is": "a genuine one-time hold-out (the 365 days before registration)",
+      "clean": "sealed year (once) + shadow/forward"
+     },
+     "computed": "2026-11-29T22:21:13+00:00",
+     "verdict": {
+      "criteria": {
+       "trades_300": true,
+       "mean_R_positive": false,
+       "daily_t_2.5": false,
+       "beats_random": true,
+       "beats_fade": true
+      },
+      "sealed": "not opened",
+      "works": null,
+      "text": "history only: a direction, not a verdict (the sealed year is still closed)"
+     }
+    }
+   },
+   "data": {
+    "coins": 833,
+    "closed": 318,
+    "hourly_refresh": {
+     "coins": 833,
+     "closed": 318,
+     "failed": 2,
+     "empty": 12,
+     "budget_spent": false
+    },
+    "hourly_ok": true
+   }
+  }
+ },
+ "updated": "2026-11-29T22:21:13+00:00"
+}
