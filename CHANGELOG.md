@@ -2,6 +2,8 @@
 
 History of the system, newest first. `PROJECT_STATUS.md` holds only the current state.
 
+## 2026-11-29 (first universe screen) — only 3 coins beat luck on their own; check 7 back on
+First run (46253256041): 223 coins screened, 569 configurations passed all seven checks, but the shuffled-history decoys passed 414 per copy → 6 accepted (luck share ≤ 20 %) on 3 coins (MEW macd 4h, MNT macd 2h, UMA bb_revert 4h); experiment 2 started with these 3 desks. A coin's own "stable" configuration is, for almost every coin, indistinguishable from luck (as the per-coin screener found on 21.11). The screen now runs check 7 as the lab's autopilot does (the configuration on the shard's other coins, score bonus for each coin it also holds on; decoys get the same check), trading stays on the coin it was found on. No gate is relaxed: the acceptance is still ≤ 20 % luck share. Workflow only (no deploy).
 ## 2026-11-29 (after the deploy) — TradFi lane capped at 60 instruments
 The first universe listing found 223 crypto coins with ≥ 900 days of history (292 younger, not screened) and 320 TradFi perpetuals. All 320 on the trend rule would have put ≈ 540 pairs on the bot (≈ 5 GB of memory). The lane now follows at most `TRADFI_MAX` (60): the fixed two, then US stocks/ETFs and commodities (exact NYSE / Globex calendars), then Asian stocks, oldest listings first. Test: `test_tradfi_lane_follows_at_most_tradfi_max_instruments_us_first`.
 ## 2026-11-29 (owner) — experiment 2: every Bybit asset, on each coin only its best strategy by stability × return
