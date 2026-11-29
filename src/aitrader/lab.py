@@ -99,8 +99,8 @@ def refine_pool(reg: Registry, k: int = 5) -> list[dict]:
                  "WHERE stage IN ('exploratory','exploration','incubation','eligible','production')")
     out = []
     for r in rows:
-        if str(r["id"]).startswith(("boot-", "rnd-")) or not r.get("pairs"):
-            continue
+        if str(r["id"]).startswith(("boot-", "rnd-", "uni-")) or not r.get("pairs"):
+            continue  # uni-: the engine's exact configuration on its coin; frozen for the desk experiment
         live = r.get("live") or {}
         if live.get("trades", 0) >= 5 and live.get("pnl", 0) < 0:
             continue  # live evidence says no – don't spend compute polishing it
@@ -163,6 +163,7 @@ def _book_scheduled(reg: Registry) -> list[dict]:
 
 
 HISTORY_REFRESH_DAYS = 7  # the year on the charts moves on: each strategy's history is redone weekly
+HISTORY_PER_RUN = 40     # strategies whose chart history one lab run backtests (missing ones first)
 
 
 def history_book(reg: Registry, now=None) -> list[dict]:
@@ -195,8 +196,10 @@ def history_book(reg: Registry, now=None) -> list[dict]:
         ts = parse_dt(h.get("ts"))
         if h.get("params_key") == e["params_key"] and ts is not None and (now - ts).days < HISTORY_REFRESH_DAYS:
             continue
-        out.append(e)
-    return out
+        out.append((0 if not h else 1, e))
+    # missing charts first; at most HISTORY_PER_RUN per lab run (epoch 2 has ~200 desks: the shadow job
+    # would otherwise spend its whole budget on charts and miss the forward test)
+    return [e for _k, e in sorted(out, key=lambda kv: kv[0])][:HISTORY_PER_RUN]
 
 
 def screen_tested(reg: Registry, days: int = 21) -> list[str]:
@@ -304,6 +307,22 @@ def record_run(reg: Registry, p: dict) -> None:
 
 
 # ---------------------------------------------------------------------------- import
+def apply_universe(s: Settings, reg: Registry, doc: dict) -> dict:
+    """The universe screen (`research/universe.py`): every Bybit perpetual, per coin the accepted
+    configurations ranked by stability × return. Stored for the coin desks; the TradFi perpetuals it
+    found go to the TradFi lane (`tradfi.save_instruments`, read by the manager and the bot)."""
+    now = iso()
+    coins = {p: xs for p, xs in (doc.get("coins") or {}).items() if isinstance(xs, list) and xs and not tradfi.is_tradfi(p)}
+    reg.kv_set("universe_screen", {k: v for k, v in doc.items() if k != "tradfi"} | {"coins": coins, "ts": now})
+    n_tf = tradfi.save_instruments(s.manifest_path.parent, doc.get("tradfi") or [], reg) if doc.get("tradfi") else 0
+    st = doc.get("stats") or {}
+    reg.event("research", f"universe screen: {st.get('crypto_screened', '?')} coins with ≥ 2.5 years of history screened, "
+              f"{st.get('passed_seven', 0)} configurations passed all seven checks (decoys alone "
+              f"{st.get('decoy_survivors_per_copy', 0)} per copy) → {st.get('accepted', 0)} accepted on {len(coins)} coins; "
+              f"TradFi perpetuals on Bybit: {n_tf}", data={"lab": True, "universe": st})
+    return {"coins": len(coins), "tradfi": n_tf}
+
+
 def apply_import(s: Settings, reg: Registry, data: dict) -> dict:
     """Store finished experiments, candidates, market scores; learn; act on revalidations."""
     now = iso()
@@ -324,8 +343,9 @@ def apply_import(s: Settings, reg: Registry, data: dict) -> dict:
                       f"{sc.get('swing_survivors', 0)} beat the shuffled-history decoys "
                       f"(decoys alone pass {sc.get('swing_decoy_survivors', 0)}), covering {sc.get('swing_coins_covered', 0)} coins "
                       "→ walk-forward", data={"lab": True})
+    uni = apply_universe(s, reg, data["universe_screen"]) if data.get("universe_screen") else None
     if not data.get("experiments_full") and not data.get("candidates"):
-        return {"experiments": 0, "candidates": 0, "forward": fw}
+        return {"experiments": 0, "candidates": 0, "forward": fw, **({"universe": uni} if uni else {})}
     n_exp = 0
     for e in data.get("experiments_full", []):
         eid, spec, res = e.get("id"), e.get("spec") or {}, e.get("result")

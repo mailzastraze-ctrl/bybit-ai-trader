@@ -189,6 +189,8 @@ class Lifecycle:
             demo = [p for p in (pairs if demo is None else demo) if tradfi.is_tradfi(p)]
             cfg[d["id"]] = {"id": d["id"], "family": fam.name, "params": fam.normalize(d.get("params")),
                             "pairs": pairs, "demo_pairs": demo, "sides": d.get("sides") or ["long", "short"],
+                            # owner 29.11: every TradFi perpetual Bybit lists (stocks, ETFs, metals, oil)
+                            "demo_all": bool(d.get("demo_all_tradfi")), "demo_exclude": list(d.get("demo_exclude") or []),
                             "timeframe": d.get("timeframe") or "4h", "rank": int(d.get("rank", 0)),
                             "hypothesis": d.get("hypothesis"), "title": d.get("title") or fam.title,
                             "registered": d.get("registered")}
@@ -198,10 +200,18 @@ class Lifecycle:
                            "perpetuals, pre-registered, exploration risk", data={"tradfi": sorted(cfg)})
         return len(cfg)
 
+    @staticmethod
+    def tradfi_demo_pairs(c: dict) -> list[str]:
+        """What a lane configuration trades on demo: its `demo_pairs`, or every TradFi perpetual
+        Bybit lists except `demo_exclude` (owner, 29.11.2026: "crypto and stocks")."""
+        if c.get("demo_all"):
+            skip = set(c.get("demo_exclude") or [])
+            return [p for p in tradfi.all_pairs() if p not in skip]
+        return list(c.get("demo_pairs", c.get("pairs")) or [])
+
     def tradfi_pairs(self) -> list[str]:
         """Instruments the lane trades on demo (availability is checked for these)."""
-        return sorted({p for c in (self.reg.kv_get("tradfi_cfg") or {}).values()
-                       for p in c.get("demo_pairs", c.get("pairs")) or []})
+        return sorted({p for c in (self.reg.kv_get("tradfi_cfg") or {}).values() for p in self.tradfi_demo_pairs(c)})
 
     def tradfi_sleeves(self, excluded: set[str], scale: float = 1.0) -> list[Sleeve]:
         """The lane's sleeves for the manifest (empty when the lane is off). Pairs Bybit does not
@@ -213,7 +223,7 @@ class Lifecycle:
         corr = state.get("scale") or {}
         out = []
         for c in (self.reg.kv_get("tradfi_cfg") or {}).values():
-            demo = c.get("demo_pairs", c.get("pairs")) or []
+            demo = self.tradfi_demo_pairs(c)
             pairs = [p for p in tradfi.usable_pairs(state, demo) if p not in excluded]
             if not pairs:
                 continue
@@ -735,9 +745,103 @@ class Lifecycle:
     # ------------------------------------------------------------------ coin desks (owner, 2026-11-23)
     DESK_POOL = ("validated", "exploratory", "exploration", "incubation", "eligible", "production")
 
+    def universe_evidence(self) -> dict[str, list[D.Option]]:
+        """Epoch 2: the universe screen's accepted configurations per coin (`research/universe.py`),
+        each with its stability × return (`desk_score`). Money figures as in the owner's Strategy Lab:
+        USDT on 10 000 of capital at 1x over the ~3 years the configuration was found on."""
+        out: dict[str, list[D.Option]] = {}
+        for pair, xs in ((self.reg.kv_get("universe_screen") or {}).get("coins") or {}).items():
+            if tradfi.is_tradfi(pair):
+                continue
+            for c in xs or []:
+                a = c.get("A") or {}
+                if not c.get("id") or c.get("timeframe") not in BOT_TIMEFRAMES:
+                    continue
+                out.setdefault(pair, []).append(D.Option(
+                    strategy=c["id"], family=c.get("family") or "", timeframe=c["timeframe"],
+                    pnl=float(a.get("net") or 0.0) * 100.0, trades=int(a.get("trades") or 0),
+                    days=float(a.get("years") or 0.0) * 365.25 or 365.0, dd=float(a.get("dd") or 0.0) / 100.0,
+                    rank=(2, float(c.get("desk_score") or 0.0)), fixed_score=float(c.get("desk_score") or 0.0), meta=c))
+        return out
+
+    def ensure_universe_strategy(self, c: dict) -> dict:
+        """A universe configuration becomes a strategy row when it trades (or the owner picks it):
+        the engine's rule with exactly its exits (`screen.to_params`, exit_mode 1)."""
+        r = self.reg.one("SELECT * FROM strategies WHERE id=?", (c["id"],))
+        if r:
+            return r
+        from aitrader.research import screen
+        params = screen.to_params(c)
+        if params is None:
+            raise ValueError(f"{c.get('id')}: no twin family for {c.get('strategy')}")
+        a, now = c.get("A") or {}, iso()
+        note = (f"universe screen {c.get('name')} {c.get('timeframe')} on {D.coin_name(c['pair'])}: "
+                f"{c.get('cagr')} %/yr, DD {a.get('dd')} %, R² {c.get('r2')} (seven checks + decoys)")
+        self.reg.upsert("strategies", {
+            "id": c["id"], "experiment_id": "", "family": c["family"], "params": params, "pairs": [c["pair"]],
+            "sides": ["long", "short"], "stage": "exploratory", "score": float(c.get("desk_score") or 0.0),
+            "oos": {"timeframe": c["timeframe"], "autopilot": True, "universe": True, "variant": c["family"],
+                    "trades": a.get("trades"), "profit_factor": a.get("pf"), "sharpe": a.get("sharpe"),
+                    "max_drawdown": (float(a.get("dd") or 0) / 100.0), "win_rate": a.get("win"),
+                    "engine": {k: c.get(k) for k in ("name", "strategy", "params", "exits", "A", "B", "r2", "robust",
+                                                     "wf", "mc", "p", "luck_share", "cagr", "calmar", "desk_score")}},
+            "gates": {}, "live": {}, "created": now, "updated": now, "stage_since": now,
+            "history": [{"ts": now, "to": "exploratory", "reason": note}], "note": note})
+        return self.reg.one("SELECT * FROM strategies WHERE id=?", (c["id"],))
+
+    def _ensure_universe_desks(self, excluded: set[str]) -> dict:
+        """Epoch 2 (owner, 29.11.2026): every coin the universe screen accepted a strategy on, each
+        with its single best one by stability × return; frozen per epoch, open coins filled by later
+        screens. Until the first screen arrives the previous experiment keeps its desks."""
+        lc = self.lc
+        st = self.reg.kv_get("desks") or {}
+        uni = self.reg.kv_get("universe_screen") or {}
+        if st.get("epoch") != lc.desk_epoch:
+            if not uni.get("coins"):
+                if st.get("waiting_universe") != lc.desk_epoch:
+                    st["waiting_universe"] = lc.desk_epoch
+                    self.reg.kv_set("desks", st)
+                    self.reg.event("lifecycle", f"coin desks: experiment {lc.desk_epoch} (every Bybit coin, best strategy "
+                                   "by stability × return) starts with the first universe screen; until then the "
+                                   f"desks of experiment {st.get('epoch')} keep trading")
+                return st
+            st = {"epoch": lc.desk_epoch, "created": iso(), "coins": {}, "cuts": None, "tried": None, "source": "universe"}
+        coins = st.get("coins") or {}
+        n = lc.desk_coins or lc.max_whitelist
+        if st.get("tried") == uni.get("ts") or len(coins) >= n:
+            return st
+        evidence = self.universe_evidence()
+        by_id = {o.strategy: o for xs in evidence.values() for o in xs}
+        new = D.assign_best(evidence, n, frozen=coins, excluded=set(excluded))
+        added = []
+        for p in [p for p in new if p not in coins]:
+            try:
+                row = self.ensure_universe_strategy(by_id[new[p]["strategy"]].meta)
+            except (KeyError, ValueError) as e:
+                log.warning("desk %s: %s", p, e)
+                new.pop(p, None)
+                continue
+            new[p].update(params=row.get("params") or {}, sides=row.get("sides") or ["long", "short"],
+                          assigned=iso(), stage_at_assignment=row.get("stage"))
+            added.append(p)
+        st.update(coins=new, tried=uni.get("ts"), updated=iso())
+        self.reg.kv_set("desks", st)
+        if added:
+            sm = D.summary(new)
+            top = ", ".join(f"{D.coin_name(p)}:{new[p]['family']} {new[p]['timeframe']} ({new[p]['score']})" for p in added[:12])
+            log.info("DESKS epoch %s (universe): %d coins + %d new – %s%s", lc.desk_epoch, sm["coins"], len(added), top,
+                     " …" if len(added) > 12 else "")
+            self.reg.event("lifecycle", f"coin desks (experiment {lc.desk_epoch}, every Bybit coin): {len(added)} coins assigned, "
+                           f"{sm['coins']} in total – on each coin its best strategy by stability × return", data={"desks": sm})
+            self.sync_desk_stages(new)
+        return st
+
     def desk_evidence(self) -> dict[str, list[D.Option]]:
         """Each tested strategy's out-of-sample record per coin (walk-forward `pair_stats`).
-        Only strategies that passed the research tests: no near-misses, placeholders or random explorers."""
+        Only strategies that passed the research tests: no near-misses, placeholders or random explorers.
+        Epoch 2: the universe screen instead (`universe_evidence`)."""
+        if self.lc.desk_source == "universe":
+            return self.universe_evidence()
         out: dict[str, list[D.Option]] = {}
         marks = ",".join("?" * len(self.DESK_POOL))
         for r in self.reg.q(f"SELECT * FROM strategies WHERE stage IN ({marks})", self.DESK_POOL):
@@ -764,6 +868,8 @@ class Lifecycle:
         """The frozen desk assignment; made once per `desk_epoch`. Open coins are filled when a new
         lab import may bring a qualifying strategy – desks already set are never changed."""
         lc = self.lc
+        if lc.desk_source == "universe":
+            return self._ensure_universe_desks(excluded)
         st = self.reg.kv_get("desks") or {}
         lab_ts = (self.reg.kv_get("lab") or {}).get("last_import") or "none"
         if st.get("epoch") != lc.desk_epoch:
@@ -822,6 +928,8 @@ class Lifecycle:
         epoch = st.get("epoch")
         if self.lc.demo_mode != "desks" or not st.get("coins") or self.reg.kv_get("desk_flat_epoch") == epoch:
             return []
+        if not self.lc.desk_start_flat and epoch != 1:
+            return []  # epoch 2+: open trades end on their own strategy's rules (owner, 23.11: strictly by strategy)
         mine = {(x["strategy"], p) for p, d in st["coins"].items() for x in D.picks(d)}
         lane = self.reg.kv_get("tradfi_cfg") or {}
         closed, failed = [], []
@@ -919,6 +1027,11 @@ class Lifecycle:
         unknown = [s for s in strategy_ids if s not in options]
         if unknown:
             raise ValueError(f"not in the list of best strategies for {pair}: {', '.join(unknown)}")
+        if self.lc.desk_source == "universe":  # the owner may pick any of the coin's accepted configurations
+            metas = {o.strategy: o.meta for o in self.universe_evidence().get(pair, [])}
+            for sid in strategy_ids:
+                if metas.get(sid):
+                    self.ensure_universe_strategy(metas[sid])
         st = self.reg.kv_get("desks") or {"epoch": self.lc.desk_epoch, "created": iso(), "coins": {}, "cuts": None}
         coins = st.setdefault("coins", {})
         chosen = []

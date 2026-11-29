@@ -394,6 +394,12 @@ class AIBase(IStrategy):
             raise OperationalException(
                 "aitrader refuses to trade real money: exchange.demo_trading must be true."
             )
+        if runmode == RunMode.LIVE:  # and every signed request must go to the demo host (aitrader.demoguard)
+            from aitrader import demoguard
+            dp = getattr(self, "dp", None)
+            ex = getattr(dp, "_exchange", None) if dp is not None else None
+            n = sum(demoguard.guard(getattr(ex, a, None)) for a in ("_api", "_api_async"))
+            logger.info("demo guard: %d Bybit client(s) may sign requests only for the demo host", n)
 
     # ------------------------------------------------------------------ signals
     def populate_indicators(self, dataframe: pd.DataFrame, metadata: dict) -> pd.DataFrame:

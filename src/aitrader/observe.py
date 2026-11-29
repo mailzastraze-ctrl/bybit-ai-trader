@@ -467,13 +467,20 @@ def activity(reg, open_trades: list[dict], now=None) -> dict:
 SIGNAL_GAP_ALARM = 3  # entry signals the bot's own strategy shows on its own candles but never acted on
 
 
-def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, grace_min: int = 40) -> dict:
+def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, grace_min: int = 40,
+                 active_since: dict | None = None) -> dict:
     """Owner, 23.11: "entries must happen actively, without stalls". The bot's analysed 15m candles
     (Freqtrade /pair_candles: what its strategies signal on its own data) against the entries it
     actually made since `since`. A signal counts as taken if a trade with that strategy opened on
     that coin within `grace_min` minutes after it, as busy if the coin already held a position,
-    otherwise as missed. Observation only."""
+    otherwise as missed. Observation only.
+
+    `active_since[(strategy, coin)]`: when that strategy started on that coin. The bot's candles are
+    analysed with TODAY's strategies, so a strategy the owner (or a new desk) put on a coin later
+    shows "signals" from before it traded there – they are not counted (29.11: 17 such "missed"
+    signals kept the red flag on for 5 days; all came from desks the owner changed in the control room)."""
     now = now or utcnow()
+    active_since = active_since or {}
     since = parse_dt(since) or now - timedelta(days=1)
     spans: dict[str, list[tuple]] = {}
     for t in trades or []:
@@ -502,6 +509,9 @@ def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, 
             if close < since or close > now - timedelta(minutes=5):
                 continue  # before the experiment, or too fresh to judge
             tag = row[ix["enter_tag"]]
+            started = active_since.get((tag, pair))
+            if started is not None and close < started:
+                continue  # the strategy did not trade this coin yet
             out["signals"] += 1
             sp = spans.get(pair, [])
             if any(t == tag and close - timedelta(minutes=1) <= od <= close + timedelta(minutes=grace_min) for od, _c, t in sp):
@@ -515,12 +525,27 @@ def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, 
     return out
 
 
+def desk_starts(reg) -> dict:
+    """(strategy, coin) → when it started trading there in the current desk experiment."""
+    st = reg.kv_get("desks") or {}
+    created = parse_dt(st.get("created"))
+    out = {}
+    for pair, d in (st.get("coins") or {}).items():
+        for x in D.picks(d):
+            t = parse_dt(x.get("assigned")) or parse_dt(d.get("updated") if x.get("manual") else None) or created
+            if t is not None and x.get("strategy"):
+                out[(x["strategy"], pair)] = t
+    return out
+
+
 def run_signal_check(reg, ft, pairs: list[str], open_trades: list[dict], now=None) -> dict:
-    """Fetch the bot's analysed candles for `pairs` since the experiment start (at most ~7 days)
-    and compare its signals with the entries made (`signal_check`); stored in kv `sigcheck`."""
+    """Fetch the bot's analysed candles for `pairs` over the last 24 hours (since the experiment
+    start if later) and compare its signals with the entries made (`signal_check`); stored in kv
+    `sigcheck`. 24 h, not 7 days, since experiment 2 follows ~250 coins: an hourly check of a week
+    of candles on every coin would load the bot for nothing – the flag is about stalls now."""
     now = now or utcnow()
     start = parse_dt((reg.kv_get("desks") or {}).get("created")) or now - timedelta(days=1)
-    since = max(start, now - timedelta(days=7))
+    since = max(start, now - timedelta(days=1))
     rows = min(700, int((now - since).total_seconds() // 900) + 8)
     candles = {}
     for p in pairs:
@@ -532,7 +557,7 @@ def run_signal_check(reg, ft, pairs: list[str], open_trades: list[dict], now=Non
                                      (iso(since - timedelta(days=1)),))]
     trades += [{"enter_tag": t.get("enter_tag"), "pair": t.get("pair"), "open_date": t.get("open_date"), "close_date": None}
                for t in open_trades or []]
-    out = signal_check(candles, trades, since, now)
+    out = signal_check(candles, trades, since, now, active_since=desk_starts(reg))
     reg.kv_set("sigcheck", out)
     return out
 

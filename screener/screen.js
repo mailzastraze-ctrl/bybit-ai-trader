@@ -348,7 +348,7 @@ function swingTask(job, opt) {
       // 7. the same configuration on the other top coins of this timeframe
       const coins = [{ pair: sr.pair, sharpe: cand.m.sharpe }];
       for (const other of series) {
-        if (other === sr) continue;
+        if (other === sr || opt.coins === 0) continue;   // --coins 0: own coin only (universe desks)
         const oc = cut(other.d);
         const mS = E.evaluate(other.d, strat, cand.p, settings(cand.x), { from: warm, to: oc.hold - 1, iv });
         const mH = E.evaluate(other.d, strat, cand.p, settings(cand.x), { from: oc.hold, to: oc.n - 1, iv });
@@ -388,7 +388,7 @@ function bhThreshold(pvals, q) {
 
 function parseArgs() {
   const a = process.argv.slice(2), o = { combos: 260, top: 4, workers: os.cpus().length, seed: 7, minTradesA: 30, minTradesB: 15, fdr: 0.2, mode: 'pooled',
-    swingCombos: 500, swingMinTrades: 20, swingMinDays: 900, decoys: 2 };
+    swingCombos: 500, swingMinTrades: 20, swingMinDays: 900, decoys: 2, coins: 1, raw: 0 };
   for (let i = 0; i < a.length; i += 2) {
     const k = a[i].replace(/^--/, ''), v = a[i + 1];
     o[k.replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = isNaN(+v) ? v : +v;
@@ -428,6 +428,16 @@ if (isMainThread && require.main === module) {
   let evaluated = 0, done = 0, next = 0, swingTested = 0;
   const swingStats = {};
   const finish = () => {
+    if (opt.raw) {  // universe shard: every configuration that passed the seven checks + the decoys'
+      // scores; the target–decoy acceptance runs once over all shards (research/universe.py)
+      const res = { created: new Date().toISOString(), engine: 'Bybit Strategy Lab engine.js (owner)', raw: true, evaluated,
+        series: seriesJobs.length, tasks: jobs.length, swing_tested: swingTested, decoys: opt.decoys,
+        seconds: Math.round((Date.now() - t0) / 1000), survivors: swing, decoy_scores: decoyScores };
+      fs.writeFileSync(opt.out, JSON.stringify(res));
+      console.log(`raw swing: ${swingTested} reached the checks, ${swing.length} passed all seven, ` +
+        `${decoyScores.length} decoy survivors over ${opt.decoys} copies, ${evaluated} backtests in ${res.seconds}s`);
+      return;
+    }
     const q = opt.fdr, thr = bhThreshold(pvals, q), before = all.length;
     const kept = all.filter((x) => x.p <= thr);
     all.length = 0; all.push(...kept);

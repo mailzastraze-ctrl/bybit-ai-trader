@@ -1,0 +1,124 @@
+name: universe-screen
+# Every Bybit asset with its own best strategy (owner, 29.11.2026). The Strategy Lab autopilot
+# (screener/screen.js swing: the owner's engine, 10 rules × parameters × exits on 2h–12h, seven
+# checks) on EVERY USDT perpetual Bybit lists, in 12 parallel shards; the target–decoy control runs
+# once over all shards; per coin the accepted configurations are ranked by stability × return.
+#   list   – instruments through the server's EU relay (OIDC, main branch only) → shards
+#   shard  – incremental Bybit candles (cached per shard) + the screen with 3 decoy copies
+#   merge  – acceptance, best per coin → live server (desks) + research/universe/ commit
+# Stdlib + requests + Node only (no Docker image): ~20–40 min in total.
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: universe-screen
+  cancel-in-progress: false
+
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q requests
+      - name: Every Bybit USDT perpetual (crypto → screen shards, TradFi → lane)
+        run: python -m aitrader.research.universe list --out work/uni --shards 12
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uni-list
+          path: work/uni/list.json
+          retention-days: 3
+
+  shard:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: uni-list
+          path: work/uni
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/uni/candles
+          key: uni-candles-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: uni-candles-${{ matrix.shard }}-
+      - name: Bybit candles 2h–12h (~3.3 years, incremental)
+        run: python -m aitrader.research.universe candles --out work/uni --shard ${{ matrix.shard }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: work/uni/candles
+          key: uni-candles-${{ matrix.shard }}-${{ github.run_id }}
+      - name: Autopilot on the shard (seven checks, own coin only, 3 decoy copies)
+        run: |
+          mkdir -p work/uni/candles
+          node screener/screen.js --mode swing --data work/uni/candles --out work/uni/raw-${{ matrix.shard }}.json \
+            --top 5 --workers $(nproc) --decoys 3 --coins 0 --raw 1 2>&1 | tail -n 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: uni-raw-${{ matrix.shard }}
+          path: work/uni/raw-${{ matrix.shard }}.json
+          retention-days: 7
+
+  merge:
+    needs: [list, shard]
+    if: always() && needs.list.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: uni-list
+          path: work/uni
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: uni-raw-*
+          path: work/uni/raw
+      - name: Acceptance over all shards, best per coin → live server
+        run: python -m aitrader.research.universe merge --out work/uni --raw work/uni/raw --import
+      - name: Commit the result
+        run: |
+          mkdir -p research/universe
+          cp work/uni/best.json research/universe/best.json
+          cp work/uni/list.json research/universe/instruments.json
+          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("research/universe/best.json"))
+          print("## Universe screen"); print("```"); print(json.dumps(d["stats"], indent=1)); print("```")
+          for p in d["order"][:40]:
+              x = d["coins"][p][0]
+              print(f"- {p}: {x['name']} {x['timeframe']} — {x['cagr']} %/yr, DD {x['A']['dd']} %, R² {x['r2']}, score {x['desk_score']}")
+          EOF
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/universe
+          git commit -q -m "universe-screen: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
