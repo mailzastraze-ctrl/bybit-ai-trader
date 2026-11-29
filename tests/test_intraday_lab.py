@@ -144,5 +144,12 @@ def test_pipeline_rejects_noise_and_confirms_a_real_edge(tmp_path, rev, expect):
     rep = L.run(p, tmp_path, nulls=10, workers=1)
     assert (tmp_path / "REPORT.md").exists() and (tmp_path / "choices.json").exists()
     assert ("REV" in rep["confirmed"]) is expect
+    import json
+    ex = json.loads((tmp_path / "export.json").read_text())     # what the control room shows
+    assert len(ex["variants"]) == len(E.configs()) * len(L.GROUPS) and ex["details"]
+    vid = next(iter(ex["details"]))
+    d = ex["details"][vid]
+    assert {"curve", "coins", "trades", "pairs", "periods"} <= set(d) and len(d["trades"][0]) == 11
+    assert next(v for v in ex["variants"] if v["vid"] == vid)["detail"] is True
     if not expect:
         assert rep["confirmed"] == []

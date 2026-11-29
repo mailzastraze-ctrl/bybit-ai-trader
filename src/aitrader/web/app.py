@@ -269,6 +269,23 @@ def strategy_backtest(sid: str, pair: str | None = None) -> dict:
     return chart.backtest(reg(), sid, pair)
 
 
+@app.get("/api/eventlab", dependencies=[Depends(auth)])
+def event_lab() -> dict:
+    """The market-wide event lab: data loading, hypotheses and their gates, every variant."""
+    from aitrader import eventlab
+    return eventlab.overview(reg())
+
+
+@app.get("/api/eventlab/variant", dependencies=[Depends(auth)])
+def event_lab_variant(vid: str) -> dict:
+    """One variant: daily curve, per-coin figures and its trades."""
+    from aitrader import eventlab
+    v = eventlab.variant(reg(), vid)
+    if v is None:
+        raise HTTPException(404, "unknown variant")
+    return v
+
+
 @app.get("/api/desks/options", dependencies=[Depends(auth)])
 def desk_options(pair: str) -> dict:
     from aitrader.web import desks_api
