@@ -75,6 +75,7 @@ def test_best_per_coin_is_stability_times_return_not_trade_count():
     assert [x["strategy"] for x in btc] == ["rsi_revert", "macd", "ema_cross"]
     assert btc[0]["desk_score"] == pytest.approx(btc[0]["cagr"] / 3 * 0.95, abs=0.01) and btc[0]["id"].startswith("uni-")
     assert doc["order"][0] == "BTC/USDT:USDT" and doc["stats"]["accepted"] == 4 and doc["stats"]["tradfi"] == 1
+    assert all(x["beats_luck"] for xs in doc["coins"].values() for x in xs)  # no decoys here: every one beats luck
     assert U.uni_id(a) != U.uni_id(e) and U.uni_id(a) == U.uni_id(dict(a))
 
 
@@ -285,3 +286,35 @@ def test_tradfi_lane_follows_at_most_tradfi_max_instruments_us_first(env):
     apply_universe(s, reg, universe_doc() | {"tradfi": rows})
     demo = life.tradfi_demo_pairs((reg.kv_get("tradfi_cfg") or {})["tf-trend-4h-30d"])
     assert demo == ["SPY/USDT:USDT", "U2/USDT:USDT", "U1/USDT:USDT", "U0/USDT:USDT"]  # XAU excluded; US, oldest first
+
+
+def test_every_profitable_seven_check_configuration_competes_luck_is_information_only():
+    """Owner, 29.11: "on every asset the best of all strategies selected for that asset, if it is
+    profitable" – the decoy comparison no longer removes coins (first screen: 3 coins of 223)."""
+    a = sv("BTC/USDT:USDT", 3.0, 60, 10, 0.9)
+    b = sv("ETH/USDT:USDT", 1.0, 40, 8, 0.85)
+    loser = sv("SOL/USDT:USDT", 2.0, -5, 8, 0.85)  # not profitable: never a desk
+    doc = U.merge([{"survivors": [a, b, loser], "decoy_scores": [2.5, 2.4, 1.5], "decoys": 1}])
+    assert set(doc["coins"]) == {"BTC/USDT:USDT", "ETH/USDT:USDT"}
+    eth, btc = doc["coins"]["ETH/USDT:USDT"][0], doc["coins"]["BTC/USDT:USDT"][0]
+    assert not eth["beats_luck"] and eth["luck"] == 3.0 and btc["luck"] == 0.0
+    assert doc["stats"]["coins"] == 2 and doc["stats"]["coins_beating_luck"] <= 1
+
+
+def test_a_coin_without_a_screen_find_keeps_its_best_walk_forward_strategy(env):
+    s, reg = env
+    life = Lifecycle(s, reg)
+    reg.upsert("experiments", {"id": "x-wf", "created": iso(), "family": "rsi_revert", "spec": {}, "status": "done",
+                               "result": {"pair_stats": {"XRP/USDT:USDT": {"pnl": 300, "trades": 20},
+                                                         "BTC/USDT:USDT": {"pnl": 900, "trades": 20}},
+                                          "oos": {"n_days": 360, "max_drawdown": 0.05}}})
+    reg.upsert("strategies", {"id": "wf", "experiment_id": "x-wf", "family": "rsi_revert", "params": {"p": 1},
+                              "pairs": ["XRP/USDT:USDT"], "sides": ["long", "short"], "stage": "exploratory", "score": 1.0,
+                              "oos": {"timeframe": "1h", "max_drawdown": 0.05}, "gates": {}, "live": {},
+                              "created": iso(), "updated": iso(), "stage_since": iso(), "history": []})
+    coins = merged(sv("BTC/USDT:USDT", 3.0, 60, 10, 0.9))
+    apply_universe(s, reg, universe_doc(**coins))
+    man = life.build_manifest([], set(), False)
+    by = {x.pairs[0]: x.id for x in man.sleeves if x.note != "tradfi"}
+    assert by == {"BTC/USDT:USDT": coins["BTC/USDT:USDT"][0]["id"], "XRP/USDT:USDT": "wf"}  # BTC: the screen decides
+    assert reg.one("SELECT stage FROM strategies WHERE id='wf'")["stage"] == "exploration"

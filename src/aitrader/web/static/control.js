@@ -70,7 +70,7 @@ function renderKpis() {
   $("#kpis").innerHTML = [
     sy ? kpi("Результат системы", `<span class="${cls(sy.total)}">${sgnUsd(sy.total)}</span>${sy.pct != null ? ` <span class="dim" style="font-size:.6em">${pct(sy.pct, 2)}</span>` : ""}`,
              `${sy.closed} ${plural(sy.closed, "сделка", "сделки", "сделок")} с ${dShort(sy.since)} · ${sy.win_rate != null ? Math.round(sy.win_rate * 100) + "% в плюс · " : ""}PF ${sy.pf ?? "—"}` +
-             `${sy.open ? ` · открыто ${sy.open} (${sgnUsd(sy.open_pnl)})` : ""}<br><span class="dim">только сделки системы: без сделок до правок, тестов и чужих проектов на демо-счёте</span>`)
+             `${sy.open ? ` · открыто ${sy.open} (${sgnUsd(sy.open_pnl)})` : ""}<br><span class="dim">только сделки системы с запуска эксперимента: без прошлого этапа, тестов, 2 сделок ошибки (исправлена 23.11) и чужих проектов на демо-счёте</span>`)
        : kpi("Торговый капитал", usd(now, 0), ch == null ? "копим снимки" : `<span class="${cls(ch)}">${pct(ch)}</span> за 24ч`),
     sy ? kpi("Демо-счёт целиком", usd(now, 0), "баланс всего счёта: в него входят и другие проекты на том же ключе — это не результат системы") : "",
     sy ? "" : ov.experiment?.since
@@ -610,7 +610,7 @@ function renderTrades() {
   const RS = {stop_loss: "стоп", stoploss_on_exchange: "стоп на бирже", managed_stop: "защитный стоп", take_profit: "тейк", exit_signal: "сигнал выхода", time_exit: "по времени", custom_exit: "фиксация прибыли", force_exit: "вручную"};
   const hid = S.trades?.hidden || 0;
   $("#closedSub").textContent = (tr.length ? `${tr.length} сделок системы · ${Math.round(wins / tr.length * 100)}% прибыльных · ${sgnUsd(tot)}` : "") +
-    (hid ? ` · скрыто ${hid} (до правок 23.11 19:31, прошлые этапы, тесты)` : "");
+    (hid ? ` · скрыто ${hid} (прошлый этап до 23.11 16:00, тесты, 2 сделки ошибки)` : "");
   $("#closed").innerHTML = tr.length ? `<table><thead><tr><th>Закрыта</th><th>Монета</th><th>Стратегия</th><th class="r nosort">Вход → выход</th><th>Причина</th><th class="r">P&L</th><th class="r">%</th></tr></thead><tbody>${tr.slice(0, 60).map((t) => {
     const s = sleeveOf(t.sleeve_id);
     return `<tr class="click" data-chart="${esc(t.pair)}" data-sid="${esc(t.sleeve_id || "")}" data-tf="${esc(s?.timeframe || "1h")}" data-t0="${new Date(t.open_date || 0).getTime() || ""}" data-t1="${new Date(t.close_date || 0).getTime() || ""}"><td class="num" data-v="${esc(t.close_date || "")}">${esc((t.close_date || "").slice(5, 16).replace("T", " "))}</td><td><b>${esc(pair(t.pair))}</b> ${pill(t.is_short ? "шорт" : "лонг", t.is_short ? "crit" : "good")}</td>

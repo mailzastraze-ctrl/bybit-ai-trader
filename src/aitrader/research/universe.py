@@ -310,11 +310,22 @@ def merge(raw_docs: list[dict], listing: dict | None = None, run_id: str = "", q
         seconds = max(seconds, int(d.get("seconds") or 0))
         tested += int(d.get("swing_tested") or 0)
         series += int(d.get("series") or 0)
-    acc = accept(survivors, decoy_scores, decoys, q)
+    acc = accept([dict(x) for x in survivors], decoy_scores, decoys, q)
+    accepted = {uni_id(x) for x in acc}
+    # Owner, 29.11: "on every asset the best of all strategies selected for that asset, if it is
+    # profitable". Every configuration that passed the seven checks (profitable on ~3 years, steady,
+    # robust, walk-forward year and last 3 months not losing) is a candidate for its coin; the
+    # decoy comparison is reported per configuration (`luck`: the share of decoy copies that score
+    # at least as high, `beats_luck`: inside the ≤ q list) – information, not a filter.
+    nd = max(1, int(decoys))
+    dec = sorted((float(v) for v in decoy_scores), reverse=True)
     coins: dict[str, list[dict]] = {}
-    for x in acc:
-        row = {k: x.get(k) for k in KEEP} | desk_score(x) | {"id": uni_id(x), "luck_share": x.get("luck_share")}
-        if row["desk_score"] > 0:
+    for x in survivors:
+        sc = float(x.get("score") or 0)
+        row = {k: x.get(k) for k in KEEP} | desk_score(x) | {
+            "id": uni_id(x), "beats_luck": uni_id(x) in accepted,
+            "luck": round(sum(1 for v in dec if v >= sc) / nd, 2)}
+        if row["desk_score"] > 0 and float((x.get("A") or {}).get("net") or 0) > 0:
             coins.setdefault(x["pair"], []).append(row)
     for pair, xs in coins.items():
         xs.sort(key=lambda r: (-r["desk_score"], -float(r.get("score") or 0)))
@@ -328,13 +339,14 @@ def merge(raw_docs: list[dict], listing: dict | None = None, run_id: str = "", q
                             "profitable, R² ≥ 0.75, DD ≤ 25 %; neighbours ≥ 70 % profitable; walk-forward year profitable; "
                             "last 3 months not losing; Monte Carlo DD95 ≤ 35 %, P(loss) ≤ 10 %",
                   "luck": f"target–decoy control over all shards, luck share ≤ {q}",
-                  "best": "per coin: yearly return ÷ max drawdown × equity R² (desk_score); trade frequency not used"},
+                  "best": "per coin: every profitable configuration that passed the seven checks, ranked by yearly "
+                          "return ÷ max drawdown × equity R² (desk_score); trade frequency not used; luck = information"},
         "stats": {"instruments": len(listing.get("crypto") or []) + len(listing.get("tradfi") or []),
                   "crypto_screened": len(listing.get("crypto") or []), "tradfi": len(listing.get("tradfi") or []),
                   "skipped": listing.get("skipped"), "series": series, "evaluated": evaluated, "seconds": seconds,
                   "reached_checks": tested, "passed_seven": len(survivors), "coins_with_passes": len(tested_coins),
                   "decoy_survivors_per_copy": round(len(decoy_scores) / max(decoys, 1), 1), "decoys": decoys,
-                  "accepted": len(acc), "coins": len(coins)},
+                  "accepted": len(acc), "coins": len(coins), "coins_beating_luck": len({x["pair"] for x in acc})},
         "coins": coins,
         "order": [p for p, _ in best],
         "tradfi": listing.get("tradfi") or [],
