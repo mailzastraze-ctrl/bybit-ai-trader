@@ -17,6 +17,9 @@ The owner runs several Claude sessions on this project (trading system, 3D offic
   decision of 23.11; it stays the forward benchmark and H1.
 - Add strategy families or genes during the observation period. (Owner's exception, 23.11.2026: the TradFi
   lane – gold and S&P 500, `docs/TRADFI.md`; its families are outside the lab's search.)
+  (Owner's exception, 29.11.2026, given in the chat that made the patch: the portfolio lab – pre-registered
+  hypotheses H1p/H4/H5/H8, `docs/PORTFOLIO.md`; shadow only, outside the lab's search and outside `src/**`;
+  they never trade on demo without his decision.)
 
 ## Before merging
 - `ruff check src ft tests` and `pytest -q` locally.
