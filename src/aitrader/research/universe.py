@@ -11,7 +11,8 @@ USDT perpetual Bybit lists, sharded over parallel GitHub runners (`universe-scre
                   relay). Crypto with at least `MIN_DAYS` since listing goes to the screen; TradFi
                   perpetuals (stocks, ETFs, commodities – `marketRegion`/`underlyingTicker` set) are
                   recorded for the TradFi lane (their history is far too short for the checks).
-  candles --shard 2h/4h/6h/12h Bybit candles of the shard's coins (~3.3 years, incremental cache).
+  candles --shard 2h/4h/6h/12h Bybit candles and the funding history of the shard's coins (~3.3
+                  years, incremental cache); the engine charges funding (a squeezed short pays it).
   merge           the target–decoy acceptance (≤ 20 % luck share) once over ALL shards – the same
                   rule as `screen.js` uses within one run – then, per coin, the accepted
                   configurations ranked by stability × return (`desk_score`) → the live server
@@ -217,6 +218,42 @@ def download(relay: Relay, coin: dict, tf: str, folder: Path, now_ms: int) -> in
     return len(d["t"])
 
 
+def merge_funding(old: dict | None, rows: list[dict], since_ms: int) -> dict:
+    by = dict(zip((old or {}).get("t") or [], (old or {}).get("r") or [], strict=False))
+    for x in rows:
+        try:
+            by[int(x["fundingRateTimestamp"])] = float(x["fundingRate"])
+        except (KeyError, TypeError, ValueError):
+            continue
+    ts = sorted(t for t in by if t >= since_ms)
+    return {"t": ts, "r": [by[t] for t in ts]}
+
+
+def download_funding(relay: Relay, coin: dict, folder: Path, now_ms: int) -> int:
+    """The coin's funding history (`PAIR__funding.json`), so the engine charges what a position
+    really pays (Bybit pages backwards from `endTime`, 200 records a page)."""
+    f = folder / series_file(coin["pair"], "funding")
+    old = json.loads(f.read_text()) if f.exists() else None
+    since = now_ms - HISTORY_DAYS * DAY_MS
+    stop = max(since, coin.get("launch") or 0, int(old["t"][-1]) + 1 if old and old.get("t") else 0)
+    rows, end = [], now_ms
+    for _ in range(60):
+        res = relay.get("/v5/market/funding/history", {"category": "linear", "symbol": coin["symbol"],
+                                                        "endTime": end, "limit": 200})
+        page = res.get("list") or []
+        if not page:
+            break
+        rows += page
+        first = min(int(x["fundingRateTimestamp"]) for x in page)
+        if first <= stop or len(page) < 200:
+            break
+        end = first - 1
+    d = merge_funding(old, rows, since)
+    folder.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(d, separators=(",", ":")))
+    return len(d["t"])
+
+
 # ---------------------------------------------------------------------------- merge
 def accept(survivors: list[dict], decoy_scores: list[float], decoys: int, q: float = FDR_Q) -> list[dict]:
     """Target–decoy control over all shards (as `screen.js` within one run): the largest list of
@@ -340,7 +377,11 @@ def main() -> None:
                 except Exception as e:  # noqa: BLE001 – one coin never stops the shard
                     failed.append(f"{c['symbol']} {tf}")
                     log.warning("candles %s %s: %s", c["symbol"], tf, e)
-        keep = {series_file(c["pair"], tf) for c in coins for tf in TIMEFRAMES}
+            try:
+                download_funding(relay, c, folder, now_ms)
+            except Exception as e:  # noqa: BLE001 – without funding the engine leaves the cost out
+                log.warning("funding %s: %s", c["symbol"], e)
+        keep = {series_file(c["pair"], tf) for c in coins for tf in (*TIMEFRAMES, "funding")}
         for f in folder.glob("*.json"):  # a coin that left this shard (delisted) is not screened
             if f.name not in keep:
                 f.unlink()

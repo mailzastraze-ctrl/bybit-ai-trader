@@ -252,3 +252,22 @@ def test_desk_frequency_label_is_display_only():
                 D.Option("fast", "f", "2h", 100, 300, 900, 0.05, fixed_score=1.0)]}
     d = D.assign_best(ev, 0)
     assert d["A"]["strategy"] == "slow" and d["A"]["bucket"] == "rare"  # 20 trades in ~30 months: rare, still best
+
+
+def test_funding_history_is_merged_and_charged_by_the_engine(tmp_path):
+    d = U.merge_funding({"t": [1, 2], "r": [0.0001, 0.0002]},
+                        [{"fundingRateTimestamp": "3", "fundingRate": "-0.003"}, {"fundingRateTimestamp": "2", "fundingRate": "0.0002"},
+                         {"bad": 1}], since_ms=2)
+    assert d == {"t": [2, 3], "r": [0.0002, -0.003]}
+    if shutil.which("node") is None:
+        return
+    n, step = 50, 7_200_000
+    (tmp_path / "C_USDT_USDT__2h.json").write_text(json.dumps({"t": [i * step for i in range(n)], "o": [1] * n, "h": [1] * n,
+                                                                "l": [1] * n, "c": [1] * n, "v": [1] * n}))
+    (tmp_path / "C_USDT_USDT__funding.json").write_text(json.dumps({"t": [step * 10 + 1, step * 20 + 5], "r": [0.01, -0.02]}))
+    out = subprocess.run(["node", "-e", "const S=require(process.argv[1]);const fs=require('fs');const f=process.argv[2];"
+                          "const d=S.withFunding(JSON.parse(fs.readFileSync(f)),f,'120');"
+                          "console.log(JSON.stringify([d._fund.length,d._fund[10],d._fund[20]]))",
+                          str(ROOT / "screener" / "screen.js"), str(tmp_path / "C_USDT_USDT__2h.json")],
+                         check=True, capture_output=True, text=True).stdout
+    assert json.loads(out) == [n, 0.01, -0.02]

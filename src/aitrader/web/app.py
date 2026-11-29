@@ -126,14 +126,19 @@ def overview() -> dict:
     closed = reg().q("SELECT profit_abs, close_date, open_date FROM live_trades ORDER BY close_date")
     since = (reg().kv_get("desks") or {}).get("created")
     exp = [r for r in closed if since and (parse_dt(r.get("open_date")) or parse_dt("1970-01-01")) >= parse_dt(since)]
+    from aitrader import perf
+    open_trades = _safe(c.status, []) if up else []
     return {
         "experiment": {"since": since, "epoch": (reg().kv_get("desks") or {}).get("epoch"), "closed_count": len(exp),
                        "closed_pnl": round(sum(float(r["profit_abs"] or 0) for r in exp), 2)},
+        # the system's own result since the clean start (aitrader.perf): its own trades only, never the
+        # account balance – other projects on the same demo key move that one too
+        "system": _safe(lambda: perf.overview(reg(), open_trades), None),
         "bot_up": up,
         "balance": _safe(c.balance) if up else None,
         "profit": _safe(c.profit) if up else None,
         "daily": _safe(lambda: c.daily(30)) if up else None,
-        "open_trades": _safe(c.status, []) if up else [],
+        "open_trades": open_trades,
         "equity": eq,
         "kill_switch": reg().kv_get("kill_since"),
         "entries_paused": man.entries_paused,
@@ -151,12 +156,20 @@ def overview() -> dict:
 
 
 @app.get("/api/trades", dependencies=[Depends(auth)])
-def trades(limit: int = 300) -> dict:
-    rows = reg().q("SELECT trade_id, sleeve_id, pair, is_short, open_date, close_date, open_rate, "
-                   "close_rate, profit_ratio, profit_abs, exit_reason, leverage, stake_amount "
-                   "FROM live_trades ORDER BY close_date DESC LIMIT ?", (limit,))
+def trades(limit: int = 300, all: int = 0) -> dict:  # noqa: A002 – query parameter name
+    """Closed trades of the system since the clean start (`aitrader.perf`); `all=1` – every trade
+    the bot ever made, including the previous stages and execution tests."""
+    from aitrader import perf
+    if all:
+        rows = reg().q("SELECT trade_id, sleeve_id, pair, is_short, open_date, close_date, open_rate, "
+                       "close_rate, profit_ratio, profit_abs, exit_reason, leverage, stake_amount "
+                       "FROM live_trades ORDER BY close_date DESC LIMIT ?", (limit,))
+    else:
+        rows = perf.system_trades(reg())[::-1][:limit]
+    total = (reg().one("SELECT COUNT(*) n FROM live_trades") or {}).get("n") or 0
     c = ft()
-    return {"closed": rows, "open": _safe(c.status, []) if c.ping() else []}
+    return {"closed": rows, "open": _safe(c.status, []) if c.ping() else [], "system_since": perf.since().isoformat(),
+            "all": bool(all), "hidden": 0 if all else int(total) - len(rows)}
 
 
 @app.get("/explorer", dependencies=[Depends(auth)])

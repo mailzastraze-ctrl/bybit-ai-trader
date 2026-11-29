@@ -7,6 +7,7 @@ _Last updated: 2026-11-29 (experiment 2: every Bybit asset, on each coin only it
 - **GitHub Actions research lab** (`research-lab`, public repo, 4 runners, a run every ~3 h): walk-forward, screener/autopilot, forward test of frozen strategies. It sends compact results to the server.
 - Web: https://aitrader-production-cf456409.up.railway.app (basic auth: `WEB_USER` / `WEB_PASSWORD` in Railway). `/` control room («Монеты»: coin desks and the owner's choice, every figure on that coin; a click opens the coin's candle chart with demo trades and each strategy's backtest year from the lab), `/explorer` the one strategy base (codes, trades per month on one coin), `/hq` 3D office (owner-maintained).
 - No profitability is claimed. Numbers come from demo fills or walk-forward / forward tests after costs.
+- **The system's result** = its own trades since 23.11 19:31 UTC (`aitrader.perf`, `SYSTEM_SINCE`), never the account balance (other projects use the same demo key). At 29.11: 17 closed, −318 USDT, PF 0.31.
 
 ## What trades on demo (29.11, owner)
 - **Coin desks – experiment 2** (`aitrader/desks.py`, `research/universe.py`): every Bybit USDT perpetual with ≥ 900 days of history is screened daily by the Strategy Lab autopilot (2h–12h, seven checks, decoys, 12 shards, `universe-screen.yml`); every coin with an accepted strategy gets **its single best by yearly return ÷ max drawdown × equity R²** – trade frequency plays no part. 0.1 % risk, ≤ 220 coins (`MAX_WHITELIST`).
