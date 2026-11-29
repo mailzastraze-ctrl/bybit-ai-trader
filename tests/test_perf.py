@@ -40,3 +40,32 @@ def test_only_the_systems_trades_since_the_clean_start(tmp_path):
     assert sm["by_side"] == {"long": {"n": 1, "pnl": 14.4}, "short": {"n": 2, "pnl": -25.8}}
     ov = perf.overview(reg, open_trades)
     assert ov["base"] == 50_000.0 and ov["excluded"] == 5 and ov["closed"] == 3
+
+
+def test_company_panel_promise_of_history_next_to_the_demo(tmp_path):
+    """Owner, 29.11: the averages the company of traded strategies promises (trades a month, PF,
+    return, drawdown), with those that beat luck apart, next to the demo's facts."""
+    s = Settings(data_dir=tmp_path, app_dir=Path(__file__).resolve().parents[1])
+    s.ensure_dirs()
+    reg = Registry(s.registry_path)
+    reg.upsert("equity", {"ts": "2026-11-29T10:00", "equity": 50_000.0, "free": 0.0, "open_trades": 0}, key="ts")
+    a = {"id": "uni-a", "A": {"tpm": 2.0, "pf": 2.0, "win": 50.0, "dd": 10.0}, "cagr": 20.0, "beats_luck": True}
+    b = {"id": "uni-b", "A": {"tpm": 4.0, "pf": 1.5, "win": 60.0, "dd": 20.0}, "cagr": 30.0, "beats_luck": False}
+    reg.kv_set("universe_screen", {"ts": "t", "coins": {"A/USDT:USDT": [a], "B/USDT:USDT": [b]}})
+    reg.upsert("strategies", {"id": "wf", "experiment_id": "", "family": "rsi_revert", "params": {}, "pairs": [], "sides": [],
+                              "stage": "exploration", "score": 1.0, "oos": {"profit_factor": 1.2, "win_rate": 0.7}, "gates": {},
+                              "live": {}, "created": "x", "updated": "x", "stage_since": "x", "history": []})
+    reg.kv_set("desks", {"epoch": 2, "updated": "u", "coins": {
+        "A/USDT:USDT": {"pair": "A/USDT:USDT", "strategy": "uni-a", "per_month": 2.0},
+        "B/USDT:USDT": {"pair": "B/USDT:USDT", "strategy": "uni-b", "per_month": 4.0},
+        "C/USDT:USDT": {"pair": "C/USDT:USDT", "strategy": "wf", "per_month": 1.0, "max_dd": 0.05}}})
+    system = {"since": "2026-11-23T15:57:00Z", "closed": 26, "pf": 0.96, "win_rate": 0.654, "total": -16.2, "max_dd": 315.0,
+              "avg_win": 24.7, "avg_loss": -51.3}
+    co = perf.company(reg, system, risk=0.001)
+    al, lu, de = co["all"], co["lucky"], co["demo"]
+    assert co["coins"] == 3 and co["luck_ok"] == 1 and al["strategies"] == 3 and lu["strategies"] == 1
+    assert al["trades_month"] == 7.0 and al["risk_usdt"] == 50.0
+    # expected R per trade (1−p)(PF−1): a 0.5, b 0.2, wf 0.06 → per month 2·0.5 + 4·0.2 + 1·0.06 = 1.86 R
+    assert al["month_usdt"] == round(1.86 * 50) and al["r_per_trade"] == round(1.86 / 7, 3)
+    assert lu["month_usdt"] == 50 and lu["pf_median"] == 2.0 and al["dd95_usdt"] >= al["dd_median_usdt"] > 0
+    assert de["closed"] == 26 and de["pf"] == 0.96 and de["trades_month"] > 26 and de["max_dd_pct"] == round(315 / 50_000, 4)

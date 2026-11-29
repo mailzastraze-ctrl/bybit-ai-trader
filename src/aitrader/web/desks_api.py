@@ -62,6 +62,20 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
     pos = {t.get("pair"): t for t in open_trades or [] if isinstance(t, dict)}
     sleeve_pairs = sleeve_pairs or {}
     mine = {x["strategy"] for d in (st.get("coins") or {}).values() for x in D.picks(d)}
+    # history per strategy on its coin: the universe screen (PF, yearly return, luck) or the walk-forward record
+    uni = {c["id"]: c for xs in ((reg.kv_get("universe_screen") or {}).get("coins") or {}).values()
+           for c in xs or [] if isinstance(c, dict) and c.get("id")}
+
+    def hist(sid: str) -> dict:
+        c = uni.get(sid)
+        if c:
+            a = c.get("A") or {}
+            return {"pf": a.get("pf"), "ret_year": c.get("cagr"), "win": a.get("win"), "luck": bool(c.get("beats_luck")),
+                    "luck_x": c.get("luck"), "source": "screen", "tf_name": c.get("name")}
+        o = (reg.one("SELECT oos FROM strategies WHERE id=?", (sid,)) or {}).get("oos") or {}
+        w = o.get("win_rate")
+        return {"pf": o.get("profit_factor"), "ret_year": round(o["annual_return"] * 100, 2) if o.get("annual_return") is not None else None,
+                "win": round(w * 100, 1) if w is not None else None, "luck": False, "luck_x": None, "source": "walkforward"}
 
     def demo(sid: str, pair: str) -> dict:
         xs = live.get((sid, pair), [])
@@ -75,7 +89,7 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
             ps.append({"id": x["strategy"], **_label(nm, x["strategy"]), "timeframe": x.get("timeframe"),
                        "bucket": x.get("bucket"), "per_month": x.get("per_month"), "pnl_month": x.get("pnl_month"),
                        "max_dd": x.get("max_dd"), "oos_trades": x.get("oos_trades"), "manual": bool(x.get("manual")),
-                       "demo": demo(x["strategy"], pair)})
+                       "demo": demo(x["strategy"], pair), **hist(x["strategy"])})
         own = {p["id"] for p in ps}
         guests = []
         for sid in sorted(s for s, cs in sleeve_pairs.items() if pair in (cs or []) and s not in own and s in mine):
