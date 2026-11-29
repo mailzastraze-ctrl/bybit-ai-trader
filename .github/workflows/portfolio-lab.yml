@@ -1,0 +1,117 @@
+name: portfolio-lab
+# Portfolio lab (patch 29.11.2026, docs/PORTFOLIO.md). Shadow only: nothing here trades, nothing is
+# imported into the live server, and no path below redeploys Railway or restarts the bot.
+#   diagnose – per universe-screen shard (its candle cache): what each experiment-2 desk earns on,
+#              coin drift vs timing (screener/diagnose.js)
+#   panel    – daily candles + funding of every Bybit USDT perpetual through the EU relay
+#              (incremental cache), closed contracts included where Bybit still serves them
+#   book     – pre-registered hypotheses H1p/H4/H5/H8: registered once, then one row per new
+#              complete UTC day (append-only) → research/portfolio/ (record.json, REPORT.md)
+on:
+  schedule:
+    - cron: "17 5 * * *"          # after the universe screen (03:23 UTC)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "portfolio/**"
+      - "research/portfolio/hypotheses/**"
+      - "screener/diagnose.js"
+      - ".github/workflows/portfolio-lab.yml"
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: portfolio-lab
+  cancel-in-progress: false
+
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: The shard's candles from the universe screen (read-only)
+        uses: actions/cache/restore@v4
+        with:
+          path: work/uni/candles
+          key: uni-candles-${{ matrix.shard }}-latest
+          restore-keys: uni-candles-${{ matrix.shard }}-
+      - name: Drift vs timing of every desk on its own history
+        run: |
+          mkdir -p work/diag
+          node screener/diagnose.js --best research/universe/best.json --data work/uni/candles \
+            --out work/diag/diag-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diag-${{ matrix.shard }}
+          path: work/diag/diag-${{ matrix.shard }}.json
+          retention-days: 3
+
+  panel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy pandas requests
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/pf/data
+          key: pf-data-${{ github.run_id }}
+          restore-keys: pf-data-
+      - name: Daily candles + funding of every Bybit USDT perpetual (incremental)
+        run: python -m portfolio data --cache work/pf/data
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: work/pf/data
+          key: pf-data-${{ github.run_id }}
+
+  book:
+    needs: [diagnose, panel]
+    if: always() && needs.panel.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy pandas requests
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/pf/data
+          key: pf-data-${{ github.run_id }}
+          fail-on-cache-miss: true
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: diag-*
+          path: work/diag
+      - name: Desk diagnostic (keeps the last good one if no shard had candles)
+        run: |
+          mkdir -p work/diag
+          python -m portfolio diag-merge --raw work/diag --out research/portfolio
+      - name: Register new hypotheses once, append the new forward days
+        run: python -m portfolio run --cache work/pf/data --specs research/portfolio/hypotheses --out research/portfolio
+      - name: Commit the result
+        run: |
+          cat research/portfolio/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/portfolio
+          git commit -q -m "portfolio-lab: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done

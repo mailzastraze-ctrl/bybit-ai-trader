@@ -1,0 +1,35 @@
+{
+ "id": "H1p",
+ "title": "TSMOM portfolio 7/30/90 d",
+ "construction": "tsmom_portfolio",
+ "params": {
+  "lookbacks": [
+   7,
+   30,
+   90
+  ],
+  "vol_window": 30
+ },
+ "idea": "Time-series momentum, the one premium the lab's own data supports: each coin long or short by the sign of its 7, 30 and 90-day trend (averaged), weights inverse to volatility, the book at 10 % yearly volatility. Directional.",
+ "source": "Time-series momentum (Moskowitz, Ooi & Pedersen 2012); PLAN.md §4 H1 (ensemble 7/30/90, vol-scaling, book volatility target, daily rebalance with a no-trade band, whole cross-section)",
+ "provenance": {
+  "how_chosen": "TSMOM was chosen because the lab's walk-forward results (2025–2026) favoured it",
+  "seen_periods": "the sealed year was seen by the lab's TSMOM experiments",
+  "sealed_is": "replication: can reject, cannot confirm",
+  "clean": "forward from registration only"
+ },
+ "registered": "2026-11-29",
+ "shadow_only": true,
+ "universe": {
+  "top": 50,
+  "min_days": 90,
+  "liq_days": 30
+ },
+ "book": {
+  "target_vol": 0.1,
+  "vol_window": 60,
+  "cost": 0.001,
+  "band": 0.25
+ },
+ "decision_rule": "Forward record only (from the day after registration). Before 90 valid days: direction, not a verdict. 'Works' = forward v2: >= 90 days, daily t above the anytime-valid boundary (docs/DECISIONS.md), alpha over BTC > 0. Stop: forward drawdown beyond the 99th percentile of the registration history's drawdowns over the same number of days. Demo execution only by the owner's decision, never before 7 forward days without data or engine divergence."
+}

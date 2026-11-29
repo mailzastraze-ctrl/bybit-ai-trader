@@ -1,0 +1,34 @@
+{
+ "id": "H8",
+ "title": "Alt drift: long BTC / short altcoins",
+ "construction": "alt_drift",
+ "params": {
+  "exclude": [
+   "ETH/USDT:USDT"
+  ],
+  "min_names": 10,
+  "vol_window": 30
+ },
+ "idea": "Test of the 29.11 observation: the experiment-2 desks may earn on altcoins drifting down rather than on timing. Long BTC with half the book, short an inverse-volatility basket of the other top-50 coins (ETH excluded) with the other half, dollar-neutral; funding is charged.",
+ "source": "Method review 29.11.2026 (claude/PATCH_2026-11-29.md): decoys keep a coin's drift, 23 of 26 experiment-1 trades were shorts",
+ "provenance": {
+  "how_chosen": "suggested by the experiment-1/2 data of Nov 2026",
+  "seen_periods": "the observation that suggested it comes from this history",
+  "sealed_is": "replication: can reject, cannot confirm",
+  "clean": "forward from registration only"
+ },
+ "registered": "2026-11-29",
+ "shadow_only": true,
+ "universe": {
+  "top": 50,
+  "min_days": 90,
+  "liq_days": 30
+ },
+ "book": {
+  "target_vol": 0.1,
+  "vol_window": 60,
+  "cost": 0.001,
+  "band": 0.25
+ },
+ "decision_rule": "Forward record only (from the day after registration). Before 90 valid days: direction, not a verdict. 'Works' = forward v2: >= 90 days, daily t above the anytime-valid boundary (docs/DECISIONS.md), alpha over BTC > 0. Stop: forward drawdown beyond the 99th percentile of the registration history's drawdowns over the same number of days. Demo execution only by the owner's decision, never before 7 forward days without data or engine divergence."
+}

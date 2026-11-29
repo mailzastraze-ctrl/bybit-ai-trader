@@ -530,4 +530,4 @@ if (isMainThread && require.main === module) {
   });
 }
 
-module.exports = { screenSeries, screenPooled, swingTask, withFunding, steadiness, FAMILY, pValue, bhThreshold, SWING_TF };
+module.exports = { screenSeries, screenPooled, swingTask, withFunding, steadiness, FAMILY, pValue, bhThreshold, SWING_TF, settings };

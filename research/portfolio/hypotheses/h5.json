@@ -1,0 +1,33 @@
+{
+ "id": "H5",
+ "title": "Funding carry, market-neutral",
+ "construction": "funding_carry",
+ "params": {
+  "funding_days": 7,
+  "quantile": 0.2,
+  "min_names": 10,
+  "vol_window": 30
+ },
+ "idea": "Perpetual funding pays whoever stands against the crowd: short the quintile with the highest 7-day mean funding (crowded longs pay them), long the quintile with the lowest (crowded shorts pay them), inverse volatility, dollar-neutral. Earns funding and bets that crowded positions unwind.",
+ "source": "Carry premium of perpetual futures funding; PLAN.md §4 H5",
+ "provenance": {
+  "how_chosen": "pre-registered in PLAN.md 22.11 before any computation",
+  "seen_periods": "the lab's funding family traded single coins directionally (crowding reversal), not this market-neutral book",
+  "sealed_is": "a genuine one-time hold-out",
+  "clean": "sealed year (once) + forward"
+ },
+ "registered": "2026-11-29",
+ "shadow_only": true,
+ "universe": {
+  "top": 50,
+  "min_days": 90,
+  "liq_days": 30
+ },
+ "book": {
+  "target_vol": 0.1,
+  "vol_window": 60,
+  "cost": 0.001,
+  "band": 0.25
+ },
+ "decision_rule": "Forward record only (from the day after registration). Before 90 valid days: direction, not a verdict. 'Works' = forward v2: >= 90 days, daily t above the anytime-valid boundary (docs/DECISIONS.md), alpha over BTC > 0. Stop: forward drawdown beyond the 99th percentile of the registration history's drawdowns over the same number of days. Demo execution only by the owner's decision, never before 7 forward days without data or engine divergence."
+}

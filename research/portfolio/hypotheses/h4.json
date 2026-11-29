@@ -1,0 +1,38 @@
+{
+ "id": "H4",
+ "title": "Cross-sectional momentum 7/14/28 d, market-neutral",
+ "construction": "xs_momentum",
+ "params": {
+  "lookbacks": [
+   7,
+   14,
+   28
+  ],
+  "skip": 1,
+  "quantile": 0.2,
+  "min_names": 10,
+  "vol_window": 30
+ },
+ "idea": "Coins that outperformed the others over the last 1–4 weeks keep outperforming for a while: long the top quintile by average rank of the 7/14/28-day return (skipping the last day), short the bottom quintile, inverse volatility, dollar-neutral.",
+ "source": "Cryptocurrency cross-sectional momentum at 1–4 week horizons (e.g. Liu, Tsyvinski & Wu, 'Common Risk Factors in Cryptocurrency', Journal of Finance 2022); PLAN.md §4 H4",
+ "provenance": {
+  "how_chosen": "literature, pre-registered in PLAN.md 22.11 before any computation",
+  "seen_periods": "the lab's rel_strength family traded single coins against BTC, not this market-neutral book; this construction was never computed",
+  "sealed_is": "a genuine one-time hold-out",
+  "clean": "sealed year (once) + forward"
+ },
+ "registered": "2026-11-29",
+ "shadow_only": true,
+ "universe": {
+  "top": 50,
+  "min_days": 90,
+  "liq_days": 30
+ },
+ "book": {
+  "target_vol": 0.1,
+  "vol_window": 60,
+  "cost": 0.001,
+  "band": 0.25
+ },
+ "decision_rule": "Forward record only (from the day after registration). Before 90 valid days: direction, not a verdict. 'Works' = forward v2: >= 90 days, daily t above the anytime-valid boundary (docs/DECISIONS.md), alpha over BTC > 0. Stop: forward drawdown beyond the 99th percentile of the registration history's drawdowns over the same number of days. Demo execution only by the owner's decision, never before 7 forward days without data or engine divergence."
+}
