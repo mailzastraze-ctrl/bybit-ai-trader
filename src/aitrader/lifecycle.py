@@ -200,13 +200,15 @@ class Lifecycle:
                            "perpetuals, pre-registered, exploration risk", data={"tradfi": sorted(cfg)})
         return len(cfg)
 
-    @staticmethod
-    def tradfi_demo_pairs(c: dict) -> list[str]:
+    def tradfi_demo_pairs(self, c: dict) -> list[str]:
         """What a lane configuration trades on demo: its `demo_pairs`, or every TradFi perpetual
         Bybit lists except `demo_exclude` (owner, 29.11.2026: "crypto and stocks")."""
         if c.get("demo_all"):
             skip = set(c.get("demo_exclude") or [])
-            return [p for p in tradfi.all_pairs() if p not in skip]
+            # Bybit lists ~320 TradFi perpetuals (29.11): the bot follows at most `tradfi_max` of them
+            # (memory: ≈ 8–10 MB per pair) – US stocks/ETFs and commodities first, oldest listings first
+            pairs = sorted((p for p in tradfi.all_pairs() if p not in skip), key=tradfi.priority)
+            return pairs[:max(0, int(getattr(self.lc, "tradfi_max", 60)))]
         return list(c.get("demo_pairs", c.get("pairs")) or [])
 
     def tradfi_pairs(self) -> list[str]:

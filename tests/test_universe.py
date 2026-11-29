@@ -271,3 +271,17 @@ def test_funding_history_is_merged_and_charged_by_the_engine(tmp_path):
                           str(ROOT / "screener" / "screen.js"), str(tmp_path / "C_USDT_USDT__2h.json")],
                          check=True, capture_output=True, text=True).stdout
     assert json.loads(out) == [n, 0.01, -0.02]
+
+
+def test_tradfi_lane_follows_at_most_tradfi_max_instruments_us_first(env):
+    s, reg = env
+    s.lifecycle.tradfi_max = 4
+    life = Lifecycle(s, reg)
+    life.import_tradfi(ROOT / "research" / "tradfi")
+    rows = [{"pair": f"K{i}/USDT:USDT", "symbol": f"K{i}USDT", "base": f"K{i}", "kind": "stock", "region": "KR", "launch": i}
+            for i in range(5)]
+    rows += [{"pair": f"U{i}/USDT:USDT", "symbol": f"U{i}USDT", "base": f"U{i}", "kind": "stock", "region": "US", "launch": 10 - i}
+             for i in range(3)]
+    apply_universe(s, reg, universe_doc() | {"tradfi": rows})
+    demo = life.tradfi_demo_pairs((reg.kv_get("tradfi_cfg") or {})["tf-trend-4h-30d"])
+    assert demo == ["SPY/USDT:USDT", "U2/USDT:USDT", "U1/USDT:USDT", "U0/USDT:USDT"]  # XAU excluded; US, oldest first
