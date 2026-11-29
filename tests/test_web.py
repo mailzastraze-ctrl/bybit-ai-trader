@@ -146,3 +146,21 @@ def test_chart_endpoints_candles_and_every_trade_on_a_coin(client, monkeypatch):
                                "close_date": "2026-11-23T17:15:06Z", "open_rate": 61883.0, "close_rate": 62032.9, "profit_abs": -3.02}, key="trade_id")
     d = client.get("/api/chart/trades", params={"pair": "BTC/USDT:USDT", "sid": "s"}, auth=a).json()
     assert [t["id"] for t in d["demo"]] == [5] and "s" in d["history"] and d["strategies"] == ["s"]
+
+
+def test_backtest_endpoint_and_page_scripts(client):
+    """A strategy's whole backtest for the drawer under the chart (static/backtest.js)."""
+    import aitrader.web.app as webapp
+    from aitrader.registry import Registry
+    from aitrader.web import chart
+    a = ("admin", "pw")
+    assert client.get("/api/backtest", params={"sid": "x"}).status_code == 401
+    assert client.get("/api/backtest", params={"sid": "x"}, auth=a).json()["source"] is None  # not computed yet
+    reg = Registry(webapp.S.registry_path)
+    chart.store_engine_history(reg, {"results": [{"id": "uni-a", "ok": True, "pair": "BTC/USDT:USDT", "timeframe": "4h", "from": 0,
+                                                  "to": 86_400_000 * 400, "metrics": {"trades": 1, "pf": 99},
+                                                  "trades": [[86_400_000, 86_400_000 * 2, 0, 1.0, 1.1, 10.0, "tp"]],
+                                                  "curve": [[0, 0.0], [86_400_000 * 400, 10.0]]}]})
+    d = client.get("/api/backtest", params={"sid": "uni-a", "pair": "BTC/USDT:USDT"}, auth=a).json()
+    assert d["source"] == "engine" and d["trades"][0]["ret"] == 0.1 and d["stats"]["net"] == 10.0
+    assert "TBacktest" in client.get("/static/backtest.js").text and "/static/backtest.js" in client.get("/", auth=a).text

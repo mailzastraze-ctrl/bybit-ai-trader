@@ -353,11 +353,51 @@ def merge(raw_docs: list[dict], listing: dict | None = None, run_id: str = "", q
     }
 
 
+# ---------------------------------------------------------------------------- backtest history
+# Owner, 29.11.2026: "proper charts and trade histories of every strategy on the backtest". Every
+# universe configuration (the screen's list of best per coin, and every one a desk trades, even if a
+# later screen dropped it) is re-run by `screener/history.js` on the shard's candle cache: the
+# owner's engine exactly as the screen judged it → every trade and the equity curve → the server
+# (`engine_history`, web/chart.store_engine_history). Read-only: no desk, screen or trade changes.
+CFG_KEYS = ("id", "pair", "timeframe", "strategy", "name", "params", "exits", "holdout_from", "screen_at")
+
+
+def history_plan(best: dict | None, book: list[dict] | None) -> dict:
+    """The configurations to backtest, in the shape of best.json (`coins`: pair → configurations):
+    the committed screen result plus the server's `engine_book` (what the desks trade now)."""
+    coins: dict[str, dict[str, dict]] = {}
+    for pair, xs in ((best or {}).get("coins") or {}).items():
+        for x in xs or []:
+            if x.get("id") and x.get("strategy"):
+                coins.setdefault(pair, {})[x["id"]] = {k: x.get(k) for k in CFG_KEYS if x.get(k) is not None}
+    for x in book or []:
+        if isinstance(x, dict) and x.get("id") and x.get("pair") and x.get("strategy") and x.get("timeframe"):
+            coins.setdefault(x["pair"], {}).setdefault(x["id"], {k: x.get(k) for k in CFG_KEYS if x.get(k) is not None})
+    return {"created": (best or {}).get("created"), "run_id": (best or {}).get("run_id"),
+            "coins": {p: list(v.values()) for p, v in sorted(coins.items())}}
+
+
+def history_merge(docs: list[dict]) -> dict:
+    """Shard results of `history.js` → one document for the server (a failed result never replaces
+    a good one of the same configuration)."""
+    res: dict[str, dict] = {}
+    for d in docs:
+        for r in d.get("results") or []:
+            if isinstance(r, dict) and r.get("id") and (r.get("ok") or r["id"] not in res):
+                res[r["id"]] = r
+    ok = [r for r in res.values() if r.get("ok")]
+    return {"created": datetime.now(UTC).isoformat().replace("+00:00", "Z"),
+            "best_created": next((d.get("best_created") for d in docs if d.get("best_created")), None),
+            "stats": {"configs": len(res), "ok": len(ok), "failed": len(res) - len(ok),
+                      "trades": sum(len(r.get("trades") or []) for r in ok)},
+            "results": sorted(res.values(), key=lambda r: (r.get("pair") or "", r["id"]))}
+
+
 # ---------------------------------------------------------------------------- commands
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["list", "candles", "merge"])
+    ap.add_argument("cmd", choices=["list", "candles", "merge", "history-plan", "history-merge"])
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--server", default=os.environ.get("LAB_SERVER", ""))
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", ""))
@@ -365,6 +405,7 @@ def main() -> None:
     ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--raw", type=Path, help="merge: folder with raw-*.json shard results")
     ap.add_argument("--import", dest="do_import", action="store_true", help="merge: send the result to the server")
+    ap.add_argument("--best", type=Path, help="history-plan: research/universe/best.json")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     now_ms = int(time.time() * 1000)
@@ -398,6 +439,32 @@ def main() -> None:
             if f.name not in keep:
                 f.unlink()
         log.info("shard %d: %d coins, %d series, %d failed", a.shard, len(coins), n, len(failed))
+        return
+    if a.cmd == "history-plan":
+        best = json.loads(a.best.read_text()) if a.best and a.best.exists() else {}
+        book = []
+        if a.server:
+            try:
+                from aitrader.research.labclient import LabClient
+                book = (LabClient(a.server, a.run_id).state() or {}).get("engine_book") or []
+            except Exception as e:  # noqa: BLE001 – the committed screen result still gets its history
+                log.warning("server engine book unavailable: %s", e)
+        doc = history_plan(best, book)
+        (a.out / "configs.json").write_text(json.dumps(doc))
+        log.info("backtest history plan: %d configurations on %d coins (%d from the server's desks)",
+                 sum(len(v) for v in doc["coins"].values()), len(doc["coins"]), len(book))
+        return
+    if a.cmd == "history-merge":
+        docs = [json.loads(f.read_text()) for f in sorted((a.raw or a.out).rglob("hist-*.json"))]
+        doc = history_merge(docs)
+        (a.out / "engine-history.json").write_text(json.dumps(doc))
+        log.info("backtest history: %s", doc["stats"])
+        if a.do_import and a.server and doc["stats"]["ok"]:
+            from aitrader.research.labclient import LabClient
+            res = LabClient(a.server, a.run_id).import_batch({"engine_history": doc})
+            log.info("server import: %s", res)
+            if not res:
+                raise SystemExit("server import failed")
         return
     raws = [json.loads(f.read_text()) for f in sorted((a.raw or a.out).rglob("raw-*.json"))]
     listing = json.loads((a.out / "list.json").read_text()) if (a.out / "list.json").exists() else {}

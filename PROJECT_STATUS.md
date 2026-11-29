@@ -5,7 +5,7 @@ _Last updated: 2026-11-29 (experiment 2: every Bybit asset, on each coin only it
 ## What runs
 - **Railway** (one container, volume `/data`, EU West, Hobby plan): Freqtrade on **Bybit Demo only** (`demo_trading` is hard-required, 1x), the manager (lifecycle, learning, manifest) and the web control room. No research on the server.
 - **GitHub Actions research lab** (`research-lab`, public repo, 4 runners, a run every ~3 h): walk-forward, screener/autopilot, forward test of frozen strategies. It sends compact results to the server.
-- Web: https://aitrader-production-cf456409.up.railway.app (basic auth: `WEB_USER` / `WEB_PASSWORD` in Railway). `/` control room («Монеты»: coin desks and the owner's choice, every figure on that coin; a click opens the coin's candle chart with demo trades and each strategy's backtest year from the lab), `/explorer` the one strategy base (codes, trades per month on one coin), `/hq` 3D office (owner-maintained).
+- Web: https://aitrader-production-cf456409.up.railway.app (basic auth: `WEB_USER` / `WEB_PASSWORD` in Railway). `/` control room («Монеты»: coin desks and the owner's choice, every figure on that coin; a click opens the coin's candle chart with demo and backtest trades and, under it, the strategy's whole backtest: figures, seen-by-search / check / after-the-screen split, equity curve, every trade; a TradFi table), `/explorer` the one strategy base (codes, trades per month on one coin), `/hq` 3D office (owner-maintained).
 - No profitability is claimed. Numbers come from demo fills or walk-forward / forward tests after costs.
 - **The system's result** = its own trades since the experiment's start 23.11 15:57 UTC (`aitrader.perf`, `SYSTEM_SINCE`; without the 2 trades of the defect fixed in #33), never the account balance (other projects use the same demo key). At 29.11: 26 closed, −16.2 USDT, PF 0.96.
 
@@ -63,6 +63,7 @@ _Last updated: 2026-11-29 (experiment 2: every Bybit asset, on each coin only it
   - daily: old events, slimmed research detail, signal journal, VACUUM;
   - harder on a low disk.
 - **Lab:** keeps 14 days of batch files in the repo.
+- **Backtest history** (`desk-history.yml`, after every universe screen): every universe configuration's whole engine backtest → the charts; the walk-forward desks and the TradFi lane get the lab's Freqtrade year.
 - **`DISK` log line** every hour.
 - **3D office files** (`static/hq*`) do not redeploy the bot.
 

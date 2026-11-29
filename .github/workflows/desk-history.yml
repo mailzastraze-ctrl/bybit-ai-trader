@@ -1,0 +1,113 @@
+name: desk-history
+# Backtest history of every strategy the coin desks trade or can pick (owner, 29.11.2026: "proper
+# charts and trade histories of every strategy on the backtest"). After each universe screen (and on
+# demand): the owner's engine re-runs every universe configuration on the screen's own candle cache –
+# exactly as the screen judged it, over its whole record (~3 years) and up to the last closed candle –
+# and the trades + equity curves go to the live server for the charts (`engine_history`).
+#   plan   – the configurations: research/universe/best.json + the server's desks (engine_book)
+#   shard  – per universe-screen shard (its candle cache, read-only): screener/history.js
+#   merge  – one document → live server
+# Read-only for trading: nothing here changes a desk, a screen or a trade, and no path below
+# redeploys Railway or restarts the bot.
+on:
+  workflow_run:
+    workflows: [universe-screen]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: desk-history
+  cancel-in-progress: true
+
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: main}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q requests
+      - name: Configurations to backtest (screen result + what the desks trade)
+        run: python -m aitrader.research.universe history-plan --out work/eh --best research/universe/best.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eh-configs
+          path: work/eh/configs.json
+          retention-days: 3
+
+  shard:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: main}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - uses: actions/download-artifact@v4
+        with:
+          name: eh-configs
+          path: work/eh
+      - name: The shard's candles from the universe screen (read-only)
+        uses: actions/cache/restore@v4
+        with:
+          path: work/uni/candles
+          key: uni-candles-${{ matrix.shard }}-latest
+          restore-keys: uni-candles-${{ matrix.shard }}-
+      - name: Every configuration of the shard, every trade
+        run: |
+          mkdir -p work/uni/candles work/eh/out
+          node screener/history.js --best work/eh/configs.json --data work/uni/candles \
+            --out work/eh/out/hist-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eh-hist-${{ matrix.shard }}
+          path: work/eh/out/hist-${{ matrix.shard }}.json
+          retention-days: 7
+
+  merge:
+    needs: shard
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with: {ref: main}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q requests
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: eh-hist-*
+          path: work/eh/raw
+      - name: One document → live server
+        run: |
+          mkdir -p work/eh/raw
+          python -m aitrader.research.universe history-merge --out work/eh --raw work/eh/raw --import
+          python - <<'EOF' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          d = json.load(open("work/eh/engine-history.json"))
+          print("## Backtest history for the charts"); print("```"); print(json.dumps(d["stats"], indent=1)); print("```")
+          for r in [x for x in d["results"] if not x.get("ok")][:30]:
+              print(f"- failed {r.get('id')} {r.get('pair')}: {r.get('error')}")
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engine-history
+          path: work/eh/engine-history.json
+          retention-days: 7

@@ -145,7 +145,8 @@ def build_state(s: Settings, reg: Registry) -> dict:
         "server_trials_90d": len(srs),
         "universe": reg.kv_get("universe"),
         "shadow": _book_scheduled(reg),
-        "history": history_book(reg),
+        "history": history_book(reg, tradfi_max=getattr(s.lifecycle, "tradfi_max", 60)),
+        "engine_book": engine_book(reg),
         "external_tests": external_tests(reg),
         "screen_tested": screen_tested(reg),
     }
@@ -166,21 +167,25 @@ HISTORY_REFRESH_DAYS = 7  # the year on the charts moves on: each strategy's his
 HISTORY_PER_RUN = 40     # strategies whose chart history one lab run backtests (missing ones first)
 
 
-def history_book(reg: Registry, now=None) -> list[dict]:
-    """The strategies trading on demo (coin desks, frozen parameters) whose year of backtest trades for
-    the owner's charts is missing, older than a week or made with other parameters/coins (`shadow.history`)."""
+def history_book(reg: Registry, now=None, tradfi_max: int = 60) -> list[dict]:
+    """The strategies trading on demo (coin desks with frozen parameters, the TradFi lane) whose year of
+    Freqtrade backtest trades for the owner's charts is missing, older than a week or made with other
+    parameters/coins (`shadow.history`). Universe configurations with an engine backtest
+    (`engine_history`, desk-history.yml: their whole record, the run their figures come from) are not
+    run again here."""
     import hashlib
     import json as _json
 
     from aitrader import desks as D
-    from aitrader.web.chart import HISTORY_KEY
+    from aitrader.web.chart import EH_INDEX, HISTORY_KEY
     now = now or utcnow()
     have = reg.kv_get(HISTORY_KEY) or {}
+    engine = (reg.kv_get(EH_INDEX) or {}).get("configs") or {}
     seen: dict[str, dict] = {}
     for pair, d in ((reg.kv_get("desks") or {}).get("coins") or {}).items():
         for x in D.picks(d):
             sid = x.get("strategy")
-            if not sid or not x.get("family"):
+            if not sid or not x.get("family") or sid in engine:
                 continue
             e = seen.setdefault(sid, {"id": sid, "family": x["family"], "params": x.get("params") or {},
                                       "timeframe": x.get("timeframe") or "1h", "sides": x.get("sides") or ["long", "short"],
@@ -188,6 +193,15 @@ def history_book(reg: Registry, now=None) -> list[dict]:
             for p in [pair, *sorted((x.get("coin_scores") or {}).keys())]:
                 if p not in e["pairs"] and not tradfi.is_tradfi(p):
                     e["pairs"].append(p)
+    # the TradFi lane (owner 23.11 / 29.11): each configuration on the instruments it trades on demo
+    for c in (reg.kv_get("tradfi_cfg") or {}).values():
+        if not c.get("id") or not c.get("family"):
+            continue
+        pairs = tradfi_demo_pairs(c, tradfi_max)
+        if pairs:
+            seen[c["id"]] = {"id": c["id"], "family": c["family"], "params": c.get("params") or {},
+                             "timeframe": c.get("timeframe") or "4h", "sides": c.get("sides") or ["long", "short"],
+                             "pairs": pairs, "tradfi": True}
     out = []
     for e in seen.values():
         e["params_key"] = hashlib.sha1(_json.dumps([e["params"], sorted(e["pairs"]), e["timeframe"]],
@@ -197,9 +211,44 @@ def history_book(reg: Registry, now=None) -> list[dict]:
         if h.get("params_key") == e["params_key"] and ts is not None and (now - ts).days < HISTORY_REFRESH_DAYS:
             continue
         out.append((0 if not h else 1, e))
-    # missing charts first; at most HISTORY_PER_RUN per lab run (epoch 2 has ~200 desks: the shadow job
-    # would otherwise spend its whole budget on charts and miss the forward test)
+    # missing charts first; at most HISTORY_PER_RUN per lab run (the shadow job must keep its budget for
+    # the forward test)
     return [e for _k, e in sorted(out, key=lambda kv: kv[0])][:HISTORY_PER_RUN]
+
+
+def tradfi_demo_pairs(c: dict, tradfi_max: int = 60) -> list[str]:
+    """What a TradFi lane configuration trades on demo (as Lifecycle.tradfi_demo_pairs)."""
+    if c.get("demo_all"):
+        skip = set(c.get("demo_exclude") or [])
+        return sorted((p for p in tradfi.all_pairs() if p not in skip), key=tradfi.priority)[:max(0, int(tradfi_max))]
+    return [p for p in (c.get("demo_pairs", c.get("pairs")) or []) if tradfi.is_tradfi(p)]
+
+
+def engine_book(reg: Registry) -> list[dict]:
+    """Universe configurations whose engine backtest the charts need (desk-history.yml): every one on
+    the screen's list of best per coin and every one a desk trades (a later screen may have dropped it)."""
+    from aitrader import desks as D
+    keys = ("id", "pair", "timeframe", "strategy", "name", "params", "exits", "holdout_from")
+    uni = reg.kv_get("universe_screen") or {}
+    at = uni.get("created") or uni.get("ts")
+    out: dict[str, dict] = {}
+    for _pair, xs in (uni.get("coins") or {}).items():
+        for c in xs or []:
+            if isinstance(c, dict) and c.get("id") and c.get("strategy"):
+                out[c["id"]] = {k: c.get(k) for k in keys} | {"screen_at": at}
+    for pair, d in ((reg.kv_get("desks") or {}).get("coins") or {}).items():
+        for x in D.picks(d):
+            sid = str(x.get("strategy") or "")
+            if not sid.startswith("uni-") or sid in out:
+                continue
+            r = reg.one("SELECT oos, created FROM strategies WHERE id=?", (sid,)) or {}
+            o = r.get("oos") or {}
+            eng = o.get("engine") or {}
+            if eng.get("strategy") and o.get("timeframe"):
+                out[sid] = {"id": sid, "pair": pair, "timeframe": o["timeframe"], "strategy": eng["strategy"],
+                            "name": eng.get("name"), "params": eng.get("params") or {}, "exits": eng.get("exits") or {},
+                            "screen_at": r.get("created")}
+    return sorted(out.values(), key=lambda c: (c["pair"], c["id"]))
 
 
 def screen_tested(reg: Registry, days: int = 21) -> list[str]:
@@ -333,6 +382,13 @@ def apply_import(s: Settings, reg: Registry, data: dict) -> dict:
         n_hist = store_history(reg, data["history"])
         if n_hist:
             reg.event("research", f"charts: a year of backtest trades for {n_hist} strategies trading on demo", data={"lab": True})
+    if data.get("engine_history"):
+        from aitrader.web.chart import store_engine_history
+        n_eh = store_engine_history(reg, data["engine_history"])
+        if n_eh:
+            st = (data["engine_history"].get("stats") or {})
+            reg.event("research", f"charts: the whole backtest of {n_eh} universe configurations "
+                      f"({st.get('trades', '?')} trades) – the engine run their figures come from", data={"lab": True})
     if data.get("screen"):
         sc = data["screen"]
         reg.kv_set("screen", sc | {"ts": now})
