@@ -2,6 +2,8 @@
 
 History of the system, newest first. `PROJECT_STATUS.md` holds only the current state.
 
+## 2026-11-29 (owner) — the system's result counts from the experiment's start
+Owner: "the first 8 winning trades in a row – that is the start". `SYSTEM_SINCE` is 23.11 15:57 UTC (right after the flat start), not 19:31; out are only the previous stage, execution tests and the two trades the defect fixed in PR #33 made (28 BTC −3.0, 36 DOT −6.5: a guest entering on its own exit candle; `perf.DEFECT_TRADES`). Result 23.11 16:00 → 29.11: 26 closed trades, −16.2 USDT, 17 winners (65 %), PF 0.96; peak +286.8 after the first 8 winners in a row, then a 315 USDT drawdown.
 ## 2026-11-29 (first universe screen) — only 3 coins beat luck on their own; check 7 back on
 First run (46253256041): 223 coins screened, 569 configurations passed all seven checks, but the shuffled-history decoys passed 414 per copy → 6 accepted (luck share ≤ 20 %) on 3 coins (MEW macd 4h, MNT macd 2h, UMA bb_revert 4h); experiment 2 started with these 3 desks. A coin's own "stable" configuration is, for almost every coin, indistinguishable from luck (as the per-coin screener found on 21.11). The screen now runs check 7 as the lab's autopilot does (the configuration on the shard's other coins, score bonus for each coin it also holds on; decoys get the same check), trading stays on the coin it was found on. No gate is relaxed: the acceptance is still ≤ 20 % luck share. Workflow only (no deploy).
 ## 2026-11-29 (after the deploy) — TradFi lane capped at 60 instruments

@@ -6,12 +6,13 @@ the fixes, part came from other projects on the demo account".
   whole demo account: other projects on the same API key (e.g. the 2x SOL position of 23.11 the
   bot never opened), manual orders and the funding of their positions move it too. The system's
   result is built from the bot's own trades alone (`live_trades`), never from the balance.
-* **Since the clean start** `SYSTEM_SINCE` (default 23.11.2026 19:31 UTC: the coin experiment
-  with every fix of that evening live – PR #33 guest entries on their own exit candle, #36 signals
-  repeated after a restart). Earlier trades (the previous stage, the flat start, the first three
-  hours of the experiment on the old code) are not the system that trades now.
-* Out as well: execution tests and the monthly core (closed at the flat start), and any trade id
-  listed in kv `perf_exclude` (with a reason).
+* **Since the coin experiment started** `SYSTEM_SINCE` (default 23.11.2026 15:57 UTC, right after the
+  flat start; owner, 29.11: "the first 8 winning trades in a row – that is the start"). Earlier
+  trades belong to the previous stage.
+* Out: execution tests, the monthly core (closed at the flat start) and the trades a defect made
+  (`DEFECT_TRADES`, plus any id in kv `perf_exclude`): trades 28 (BTC) and 36 (DOT) of 23.11 – a guest
+  entered on a candle that already carried its own exit and left on the next 15m candle, a trade its
+  backtest never makes (fixed the same evening, PR #33).
 * The curve is the cumulative realised P&L at each close, plus the open trades at their current
   value as the last point. Percentages are of the account value at the start (a reference only)."""
 
@@ -22,12 +23,14 @@ from datetime import UTC, datetime
 
 from aitrader.util import iso, parse_dt
 
-SYSTEM_SINCE = "2026-11-23T19:31:00Z"
+SYSTEM_SINCE = "2026-11-23T15:57:00Z"
 NOT_SYSTEM = ("exec-test", "core-")
+DEFECT_TRADES = {"28": "guest entered on its own exit candle (fixed in PR #33, 23.11)",
+                 "36": "guest entered on its own exit candle (fixed in PR #33, 23.11)"}
 
 
 def since() -> datetime:
-    return parse_dt(os.environ.get("SYSTEM_SINCE") or SYSTEM_SINCE) or datetime(2026, 11, 23, 19, 31, tzinfo=UTC)
+    return parse_dt(os.environ.get("SYSTEM_SINCE") or SYSTEM_SINCE) or datetime(2026, 11, 23, 15, 57, tzinfo=UTC)
 
 
 def is_system(tag: str | None) -> bool:
@@ -37,7 +40,7 @@ def is_system(tag: str | None) -> bool:
 def system_trades(reg, start: datetime | None = None) -> list[dict]:
     """Closed trades of the system since the clean start, oldest close first."""
     start = start or since()
-    skip = {str(k) for k in (reg.kv_get("perf_exclude") or {})}
+    skip = set(DEFECT_TRADES) | {str(k) for k in (reg.kv_get("perf_exclude") or {})}
     out = []
     for r in reg.q("SELECT trade_id, sleeve_id, pair, is_short, open_date, close_date, open_rate, close_rate, "
                    "profit_ratio, profit_abs, exit_reason, stake_amount FROM live_trades ORDER BY close_date"):
