@@ -1,0 +1,5317 @@
+{
+ "crypto": [
+  {
+   "pair": "1000000BABYDOGE/USDT:USDT",
+   "symbol": "1000000BABYDOGEUSDT",
+   "base": "1000000BABYDOGE",
+   "launch": 1718105652000,
+   "age_days": 901.0,
+   "shard": 0
+  },
+  {
+   "pair": "1000000MOG/USDT:USDT",
+   "symbol": "1000000MOGUSDT",
+   "base": "1000000MOG",
+   "launch": 1715874213000,
+   "age_days": 926.8,
+   "shard": 1
+  },
+  {
+   "pair": "10000SATS/USDT:USDT",
+   "symbol": "10000SATSUSDT",
+   "base": "10000SATS",
+   "launch": 1700127695000,
+   "age_days": 1109.0,
+   "shard": 1
+  },
+  {
+   "pair": "1000BONK/USDT:USDT",
+   "symbol": "1000BONKUSDT",
+   "base": "1000BONK",
+   "launch": 1672971039000,
+   "age_days": 1423.4,
+   "shard": 11
+  },
+  {
+   "pair": "1000BTT/USDT:USDT",
+   "symbol": "1000BTTUSDT",
+   "base": "1000BTT",
+   "launch": 1645769298000,
+   "age_days": 1738.2,
+   "shard": 4
+  },
+  {
+   "pair": "1000FLOKI/USDT:USDT",
+   "symbol": "1000FLOKIUSDT",
+   "base": "1000FLOKI",
+   "launch": 1677228986000,
+   "age_days": 1374.1,
+   "shard": 1
+  },
+  {
+   "pair": "1000LUNC/USDT:USDT",
+   "symbol": "1000LUNCUSDT",
+   "base": "1000LUNC",
+   "launch": 1662681601000,
+   "age_days": 1542.4,
+   "shard": 0
+  },
+  {
+   "pair": "1000PEPE/USDT:USDT",
+   "symbol": "1000PEPEUSDT",
+   "base": "1000PEPE",
+   "launch": 1683108271000,
+   "age_days": 1306.0,
+   "shard": 5
+  },
+  {
+   "pair": "1000RATS/USDT:USDT",
+   "symbol": "1000RATSUSDT",
+   "base": "1000RATS",
+   "launch": 1700633654000,
+   "age_days": 1103.2,
+   "shard": 3
+  },
+  {
+   "pair": "1000TURBO/USDT:USDT",
+   "symbol": "1000TURBOUSDT",
+   "base": "1000TURBO",
+   "launch": 1709205139000,
+   "age_days": 1004.0,
+   "shard": 8
+  },
+  {
+   "pair": "1000XEC/USDT:USDT",
+   "symbol": "1000XECUSDT",
+   "base": "1000XEC",
+   "launch": 1649820036000,
+   "age_days": 1691.3,
+   "shard": 4
+  },
+  {
+   "pair": "1INCH/USDT:USDT",
+   "symbol": "1INCHUSDT",
+   "base": "1INCH",
+   "launch": 1638748800000,
+   "age_days": 1819.4,
+   "shard": 10
+  },
+  {
+   "pair": "AAVE/USDT:USDT",
+   "symbol": "AAVEUSDT",
+   "base": "AAVE",
+   "launch": 1620897660000,
+   "age_days": 2026.1,
+   "shard": 1
+  },
+  {
+   "pair": "ACE/USDT:USDT",
+   "symbol": "ACEUSDT",
+   "base": "ACE",
+   "launch": 1702882175000,
+   "age_days": 1077.2,
+   "shard": 1
+  },
+  {
+   "pair": "ACH/USDT:USDT",
+   "symbol": "ACHUSDT",
+   "base": "ACH",
+   "launch": 1649405257000,
+   "age_days": 1696.1,
+   "shard": 0
+  },
+  {
+   "pair": "ADA/USDT:USDT",
+   "symbol": "ADAUSDT",
+   "base": "ADA",
+   "launch": 1610668800000,
+   "age_days": 2144.4,
+   "shard": 5
+  },
+  {
+   "pair": "AEVO/USDT:USDT",
+   "symbol": "AEVOUSDT",
+   "base": "AEVO",
+   "launch": 1710327014000,
+   "age_days": 991.0,
+   "shard": 11
+  },
+  {
+   "pair": "AGLD/USDT:USDT",
+   "symbol": "AGLDUSDT",
+   "base": "AGLD",
+   "launch": 1650608721000,
+   "age_days": 1682.2,
+   "shard": 10
+  },
+  {
+   "pair": "ALGO/USDT:USDT",
+   "symbol": "ALGOUSDT",
+   "base": "ALGO",
+   "launch": 1632355200000,
+   "age_days": 1893.4,
+   "shard": 6
+  },
+  {
+   "pair": "ALICE/USDT:USDT",
+   "symbol": "ALICEUSDT",
+   "base": "ALICE",
+   "launch": 1635120000000,
+   "age_days": 1861.4,
+   "shard": 0
+  },
+  {
+   "pair": "ALT/USDT:USDT",
+   "symbol": "ALTUSDT",
+   "base": "ALT",
+   "launch": 1706181459000,
+   "age_days": 1039.0,
+   "shard": 10
+  },
+  {
+   "pair": "ANKR/USDT:USDT",
+   "symbol": "ANKRUSDT",
+   "base": "ANKR",
+   "launch": 1637712000000,
+   "age_days": 1831.4,
+   "shard": 7
+  },
+  {
+   "pair": "APE/USDT:USDT",
+   "symbol": "APEUSDT",
+   "base": "APE",
+   "launch": 1647571477000,
+   "age_days": 1717.3,
+   "shard": 8
+  },
+  {
+   "pair": "API3/USDT:USDT",
+   "symbol": "API3USDT",
+   "base": "API3",
+   "launch": 1646019009000,
+   "age_days": 1735.3,
+   "shard": 6
+  },
+  {
+   "pair": "APT/USDT:USDT",
+   "symbol": "APTUSDT",
+   "base": "APT",
+   "launch": 1666107272000,
+   "age_days": 1502.8,
+   "shard": 10
+  },
+  {
+   "pair": "ARB/USDT:USDT",
+   "symbol": "ARBUSDT",
+   "base": "ARB",
+   "launch": 1679563660000,
+   "age_days": 1347.0,
+   "shard": 7
+  },
+  {
+   "pair": "ARKM/USDT:USDT",
+   "symbol": "ARKMUSDT",
+   "base": "ARKM",
+   "launch": 1690508471000,
+   "age_days": 1220.4,
+   "shard": 6
+  },
+  {
+   "pair": "ARK/USDT:USDT",
+   "symbol": "ARKUSDT",
+   "base": "ARK",
+   "launch": 1690869317000,
+   "age_days": 1216.2,
+   "shard": 10
+  },
+  {
+   "pair": "ARPA/USDT:USDT",
+   "symbol": "ARPAUSDT",
+   "base": "ARPA",
+   "launch": 1650369703000,
+   "age_days": 1684.9,
+   "shard": 7
+  },
+  {
+   "pair": "AR/USDT:USDT",
+   "symbol": "ARUSDT",
+   "base": "AR",
+   "launch": 1639978762000,
+   "age_days": 1805.2,
+   "shard": 0
+  },
+  {
+   "pair": "ASTR/USDT:USDT",
+   "symbol": "ASTRUSDT",
+   "base": "ASTR",
+   "launch": 1649044122000,
+   "age_days": 1700.3,
+   "shard": 11
+  },
+  {
+   "pair": "ATOM/USDT:USDT",
+   "symbol": "ATOMUSDT",
+   "base": "ATOM",
+   "launch": 1633910400000,
+   "age_days": 1875.4,
+   "shard": 10
+  },
+  {
+   "pair": "AUCTION/USDT:USDT",
+   "symbol": "AUCTIONUSDT",
+   "base": "AUCTION",
+   "launch": 1690526070000,
+   "age_days": 1220.2,
+   "shard": 7
+  },
+  {
+   "pair": "AVAX/USDT:USDT",
+   "symbol": "AVAXUSDT",
+   "base": "AVAX",
+   "launch": 1631664000000,
+   "age_days": 1901.4,
+   "shard": 5
+  },
+  {
+   "pair": "AXL/USDT:USDT",
+   "symbol": "AXLUSDT",
+   "base": "AXL",
+   "launch": 1701941550000,
+   "age_days": 1088.0,
+   "shard": 8
+  },
+  {
+   "pair": "AXS/USDT:USDT",
+   "symbol": "AXSUSDT",
+   "base": "AXS",
+   "launch": 1628726400000,
+   "age_days": 1935.4,
+   "shard": 11
+  },
+  {
+   "pair": "BAND/USDT:USDT",
+   "symbol": "BANDUSDT",
+   "base": "BAND",
+   "launch": 1645167116000,
+   "age_days": 1745.2,
+   "shard": 8
+  },
+  {
+   "pair": "BAT/USDT:USDT",
+   "symbol": "BATUSDT",
+   "base": "BAT",
+   "launch": 1637712000000,
+   "age_days": 1831.4,
+   "shard": 5
+  },
+  {
+   "pair": "BB/USDT:USDT",
+   "symbol": "BBUSDT",
+   "base": "BB",
+   "launch": 1715686860000,
+   "age_days": 929.0,
+   "shard": 4
+  },
+  {
+   "pair": "BCH/USDT:USDT",
+   "symbol": "BCHUSDT",
+   "base": "BCH",
+   "launch": 1514764800000,
+   "age_days": 3254.4,
+   "shard": 1
+  },
+  {
+   "pair": "BEAM/USDT:USDT",
+   "symbol": "BEAMUSDT",
+   "base": "BEAM",
+   "launch": 1699955296000,
+   "age_days": 1111.0,
+   "shard": 7
+  },
+  {
+   "pair": "BEL/USDT:USDT",
+   "symbol": "BELUSDT",
+   "base": "BEL",
+   "launch": 1655445585000,
+   "age_days": 1626.2,
+   "shard": 8
+  },
+  {
+   "pair": "BICO/USDT:USDT",
+   "symbol": "BICOUSDT",
+   "base": "BICO",
+   "launch": 1638445217000,
+   "age_days": 1823.0,
+   "shard": 4
+  },
+  {
+   "pair": "BIGTIME/USDT:USDT",
+   "symbol": "BIGTIMEUSDT",
+   "base": "BIGTIME",
+   "launch": 1697099745000,
+   "age_days": 1144.1,
+   "shard": 10
+  },
+  {
+   "pair": "BLUR/USDT:USDT",
+   "symbol": "BLURUSDT",
+   "base": "BLUR",
+   "launch": 1676428387000,
+   "age_days": 1383.3,
+   "shard": 10
+  },
+  {
+   "pair": "BNB/USDT:USDT",
+   "symbol": "BNBUSDT",
+   "base": "BNB",
+   "launch": 1624951080000,
+   "age_days": 1979.1,
+   "shard": 2
+  },
+  {
+   "pair": "BNT/USDT:USDT",
+   "symbol": "BNTUSDT",
+   "base": "BNT",
+   "launch": 1691385533000,
+   "age_days": 1210.2,
+   "shard": 8
+  },
+  {
+   "pair": "BOBA/USDT:USDT",
+   "symbol": "BOBAUSDT",
+   "base": "BOBA",
+   "launch": 1649231761000,
+   "age_days": 1698.1,
+   "shard": 6
+  },
+  {
+   "pair": "BOME/USDT:USDT",
+   "symbol": "BOMEUSDT",
+   "base": "BOME",
+   "launch": 1710492745000,
+   "age_days": 989.1,
+   "shard": 3
+  },
+  {
+   "pair": "BRETT/USDT:USDT",
+   "symbol": "BRETTUSDT",
+   "base": "BRETT",
+   "launch": 1714119444000,
+   "age_days": 947.1,
+   "shard": 5
+  },
+  {
+   "pair": "BSV/USDT:USDT",
+   "symbol": "BSVUSDT",
+   "base": "BSV",
+   "launch": 1639105708000,
+   "age_days": 1815.3,
+   "shard": 5
+  },
+  {
+   "pair": "BTC/USDT:USDT",
+   "symbol": "BTCUSDT",
+   "base": "BTC",
+   "launch": 1584230400000,
+   "age_days": 2450.4,
+   "shard": 3
+  },
+  {
+   "pair": "C98/USDT:USDT",
+   "symbol": "C98USDT",
+   "base": "C98",
+   "launch": 1635120000000,
+   "age_days": 1861.4,
+   "shard": 9
+  },
+  {
+   "pair": "CAKE/USDT:USDT",
+   "symbol": "CAKEUSDT",
+   "base": "CAKE",
+   "launch": 1699005636000,
+   "age_days": 1122.0,
+   "shard": 1
+  },
+  {
+   "pair": "CELO/USDT:USDT",
+   "symbol": "CELOUSDT",
+   "base": "CELO",
+   "launch": 1641367582000,
+   "age_days": 1789.1,
+   "shard": 7
+  },
+  {
+   "pair": "CETUS/USDT:USDT",
+   "symbol": "CETUSUSDT",
+   "base": "CETUS",
+   "launch": 1707104643000,
+   "age_days": 1028.3,
+   "shard": 3
+  },
+  {
+   "pair": "CFX/USDT:USDT",
+   "symbol": "CFXUSDT",
+   "base": "CFX",
+   "launch": 1676883925000,
+   "age_days": 1378.1,
+   "shard": 8
+  },
+  {
+   "pair": "CHR/USDT:USDT",
+   "symbol": "CHRUSDT",
+   "base": "CHR",
+   "launch": 1637193600000,
+   "age_days": 1837.4,
+   "shard": 5
+  },
+  {
+   "pair": "CHZ/USDT:USDT",
+   "symbol": "CHZUSDT",
+   "base": "CHZ",
+   "launch": 1633996800000,
+   "age_days": 1874.4,
+   "shard": 4
+  },
+  {
+   "pair": "CKB/USDT:USDT",
+   "symbol": "CKBUSDT",
+   "base": "CKB",
+   "launch": 1644901148000,
+   "age_days": 1748.2,
+   "shard": 9
+  },
+  {
+   "pair": "COMP/USDT:USDT",
+   "symbol": "COMPUSDT",
+   "base": "COMP",
+   "launch": 1628726400000,
+   "age_days": 1935.4,
+   "shard": 3
+  },
+  {
+   "pair": "CORE/USDT:USDT",
+   "symbol": "COREUSDT",
+   "base": "CORE",
+   "launch": 1675927514000,
+   "age_days": 1389.1,
+   "shard": 7
+  },
+  {
+   "pair": "COTI/USDT:USDT",
+   "symbol": "COTIUSDT",
+   "base": "COTI",
+   "launch": 1638445117000,
+   "age_days": 1823.0,
+   "shard": 3
+  },
+  {
+   "pair": "CRO/USDT:USDT",
+   "symbol": "CROUSDT",
+   "base": "CRO",
+   "launch": 1637625600000,
+   "age_days": 1832.4,
+   "shard": 3
+  },
+  {
+   "pair": "CRV/USDT:USDT",
+   "symbol": "CRVUSDT",
+   "base": "CRV",
+   "launch": 1635120000000,
+   "age_days": 1861.4,
+   "shard": 4
+  },
+  {
+   "pair": "CTC/USDT:USDT",
+   "symbol": "CTCUSDT",
+   "base": "CTC",
+   "launch": 1652774270000,
+   "age_days": 1657.1,
+   "shard": 3
+  },
+  {
+   "pair": "CVC/USDT:USDT",
+   "symbol": "CVCUSDT",
+   "base": "CVC",
+   "launch": 1638285651000,
+   "age_days": 1824.8,
+   "shard": 4
+  },
+  {
+   "pair": "CVX/USDT:USDT",
+   "symbol": "CVXUSDT",
+   "base": "CVX",
+   "launch": 1650440282000,
+   "age_days": 1684.1,
+   "shard": 3
+  },
+  {
+   "pair": "CYBER/USDT:USDT",
+   "symbol": "CYBERUSDT",
+   "base": "CYBER",
+   "launch": 1692124015000,
+   "age_days": 1201.7,
+   "shard": 4
+  },
+  {
+   "pair": "DASH/USDT:USDT",
+   "symbol": "DASHUSDT",
+   "base": "DASH",
+   "launch": 1633996800000,
+   "age_days": 1874.4,
+   "shard": 3
+  },
+  {
+   "pair": "DOGE/USDT:USDT",
+   "symbol": "DOGEUSDT",
+   "base": "DOGE",
+   "launch": 1622630640000,
+   "age_days": 2006.0,
+   "shard": 2
+  },
+  {
+   "pair": "DOT/USDT:USDT",
+   "symbol": "DOTUSDT",
+   "base": "DOT",
+   "launch": 1616060040000,
+   "age_days": 2082.0,
+   "shard": 3
+  },
+  {
+   "pair": "DRIFT/USDT:USDT",
+   "symbol": "DRIFTUSDT",
+   "base": "DRIFT",
+   "launch": 1716283968000,
+   "age_days": 922.0,
+   "shard": 7
+  },
+  {
+   "pair": "DUSK/USDT:USDT",
+   "symbol": "DUSKUSDT",
+   "base": "DUSK",
+   "launch": 1639673130000,
+   "age_days": 1808.7,
+   "shard": 10
+  },
+  {
+   "pair": "DYDX/USDT:USDT",
+   "symbol": "DYDXUSDT",
+   "base": "DYDX",
+   "launch": 1633910400000,
+   "age_days": 1875.4,
+   "shard": 11
+  },
+  {
+   "pair": "DYM/USDT:USDT",
+   "symbol": "DYMUSDT",
+   "base": "DYM",
+   "launch": 1707273410000,
+   "age_days": 1026.3,
+   "shard": 6
+  },
+  {
+   "pair": "EDU/USDT:USDT",
+   "symbol": "EDUUSDT",
+   "base": "EDU",
+   "launch": 1683273334000,
+   "age_days": 1304.1,
+   "shard": 8
+  },
+  {
+   "pair": "EGLD/USDT:USDT",
+   "symbol": "EGLDUSDT",
+   "base": "EGLD",
+   "launch": 1637596800000,
+   "age_days": 1832.8,
+   "shard": 8
+  },
+  {
+   "pair": "ENA/USDT:USDT",
+   "symbol": "ENAUSDT",
+   "base": "ENA",
+   "launch": 1712050966000,
+   "age_days": 971.0,
+   "shard": 8
+  },
+  {
+   "pair": "ENJ/USDT:USDT",
+   "symbol": "ENJUSDT",
+   "base": "ENJ",
+   "launch": 1635696000000,
+   "age_days": 1854.8,
+   "shard": 9
+  },
+  {
+   "pair": "ENS/USDT:USDT",
+   "symbol": "ENSUSDT",
+   "base": "ENS",
+   "launch": 1636675200000,
+   "age_days": 1843.4,
+   "shard": 6
+  },
+  {
+   "pair": "ETC/USDT:USDT",
+   "symbol": "ETCUSDT",
+   "base": "ETC",
+   "launch": 1624950240000,
+   "age_days": 1979.1,
+   "shard": 5
+  },
+  {
+   "pair": "ETHBTC/USDT:USDT",
+   "symbol": "ETHBTCUSDT",
+   "base": "ETHBTC",
+   "launch": 1717749178000,
+   "age_days": 905.1,
+   "shard": 5
+  },
+  {
+   "pair": "ETHFI/USDT:USDT",
+   "symbol": "ETHFIUSDT",
+   "base": "ETHFI",
+   "launch": 1710767803000,
+   "age_days": 985.9,
+   "shard": 8
+  },
+  {
+   "pair": "ETH/USDT:USDT",
+   "symbol": "ETHUSDT",
+   "base": "ETH",
+   "launch": 1615766400000,
+   "age_days": 2085.4,
+   "shard": 0
+  },
+  {
+   "pair": "FIL/USDT:USDT",
+   "symbol": "FILUSDT",
+   "base": "FIL",
+   "launch": 1624950900000,
+   "age_days": 1979.1,
+   "shard": 0
+  },
+  {
+   "pair": "FLOW/USDT:USDT",
+   "symbol": "FLOWUSDT",
+   "base": "FLOW",
+   "launch": 1637856000000,
+   "age_days": 1829.8,
+   "shard": 1
+  },
+  {
+   "pair": "FLR/USDT:USDT",
+   "symbol": "FLRUSDT",
+   "base": "FLR",
+   "launch": 1678953508000,
+   "age_days": 1354.1,
+   "shard": 8
+  },
+  {
+   "pair": "GALA/USDT:USDT",
+   "symbol": "GALAUSDT",
+   "base": "GALA",
+   "launch": 1636416000000,
+   "age_days": 1846.4,
+   "shard": 3
+  },
+  {
+   "pair": "GAS/USDT:USDT",
+   "symbol": "GASUSDT",
+   "base": "GAS",
+   "launch": 1698044952000,
+   "age_days": 1133.1,
+   "shard": 6
+  },
+  {
+   "pair": "GLM/USDT:USDT",
+   "symbol": "GLMUSDT",
+   "base": "GLM",
+   "launch": 1691643479000,
+   "age_days": 1207.2,
+   "shard": 7
+  },
+  {
+   "pair": "GMT/USDT:USDT",
+   "symbol": "GMTUSDT",
+   "base": "GMT",
+   "launch": 1647667511000,
+   "age_days": 1716.2,
+   "shard": 1
+  },
+  {
+   "pair": "GMX/USDT:USDT",
+   "symbol": "GMXUSDT",
+   "base": "GMX",
+   "launch": 1665385570000,
+   "age_days": 1511.1,
+   "shard": 0
+  },
+  {
+   "pair": "GRT/USDT:USDT",
+   "symbol": "GRTUSDT",
+   "base": "GRT",
+   "launch": 1638748800000,
+   "age_days": 1819.4,
+   "shard": 7
+  },
+  {
+   "pair": "HBAR/USDT:USDT",
+   "symbol": "HBARUSDT",
+   "base": "HBAR",
+   "launch": 1635120000000,
+   "age_days": 1861.4,
+   "shard": 6
+  },
+  {
+   "pair": "HNT/USDT:USDT",
+   "symbol": "HNTUSDT",
+   "base": "HNT",
+   "launch": 1643006840000,
+   "age_days": 1770.2,
+   "shard": 2
+  },
+  {
+   "pair": "ICP/USDT:USDT",
+   "symbol": "ICPUSDT",
+   "base": "ICP",
+   "launch": 1631664000000,
+   "age_days": 1901.4,
+   "shard": 4
+  },
+  {
+   "pair": "ID/USDT:USDT",
+   "symbol": "IDUSDT",
+   "base": "ID",
+   "launch": 1679639388000,
+   "age_days": 1346.2,
+   "shard": 7
+  },
+  {
+   "pair": "ILV/USDT:USDT",
+   "symbol": "ILVUSDT",
+   "base": "ILV",
+   "launch": 1637884800000,
+   "age_days": 1829.4,
+   "shard": 9
+  },
+  {
+   "pair": "IMX/USDT:USDT",
+   "symbol": "IMXUSDT",
+   "base": "IMX",
+   "launch": 1637712000000,
+   "age_days": 1831.4,
+   "shard": 9
+  },
+  {
+   "pair": "INJ/USDT:USDT",
+   "symbol": "INJUSDT",
+   "base": "INJ",
+   "launch": 1660694400000,
+   "age_days": 1565.4,
+   "shard": 1
+  },
+  {
+   "pair": "IOST/USDT:USDT",
+   "symbol": "IOSTUSDT",
+   "base": "IOST",
+   "launch": 1633996800000,
+   "age_days": 1874.4,
+   "shard": 8
+  },
+  {
+   "pair": "IOTA/USDT:USDT",
+   "symbol": "IOTAUSDT",
+   "base": "IOTA",
+   "launch": 1640772993000,
+   "age_days": 1796.0,
+   "shard": 10
+  },
+  {
+   "pair": "IOTX/USDT:USDT",
+   "symbol": "IOTXUSDT",
+   "base": "IOTX",
+   "launch": 1636675200000,
+   "age_days": 1843.4,
+   "shard": 9
+  },
+  {
+   "pair": "IO/USDT:USDT",
+   "symbol": "IOUSDT",
+   "base": "IO",
+   "launch": 1718113740000,
+   "age_days": 900.9,
+   "shard": 6
+  },
+  {
+   "pair": "JASMY/USDT:USDT",
+   "symbol": "JASMYUSDT",
+   "base": "JASMY",
+   "launch": 1642574202000,
+   "age_days": 1775.2,
+   "shard": 11
+  },
+  {
+   "pair": "JST/USDT:USDT",
+   "symbol": "JSTUSDT",
+   "base": "JST",
+   "launch": 1645166741000,
+   "age_days": 1745.2,
+   "shard": 2
+  },
+  {
+   "pair": "JTO/USDT:USDT",
+   "symbol": "JTOUSDT",
+   "base": "JTO",
+   "launch": 1701978619000,
+   "age_days": 1087.6,
+   "shard": 1
+  },
+  {
+   "pair": "JUP/USDT:USDT",
+   "symbol": "JUPUSDT",
+   "base": "JUP",
+   "launch": 1706716267000,
+   "age_days": 1032.8,
+   "shard": 3
+  },
+  {
+   "pair": "KAS/USDT:USDT",
+   "symbol": "KASUSDT",
+   "base": "KAS",
+   "launch": 1691138081000,
+   "age_days": 1213.1,
+   "shard": 2
+  },
+  {
+   "pair": "KAVA/USDT:USDT",
+   "symbol": "KAVAUSDT",
+   "base": "KAVA",
+   "launch": 1641801287000,
+   "age_days": 1784.1,
+   "shard": 9
+  },
+  {
+   "pair": "KNC/USDT:USDT",
+   "symbol": "KNCUSDT",
+   "base": "KNC",
+   "launch": 1641800434000,
+   "age_days": 1784.1,
+   "shard": 1
+  },
+  {
+   "pair": "KSM/USDT:USDT",
+   "symbol": "KSMUSDT",
+   "base": "KSM",
+   "launch": 1633996800000,
+   "age_days": 1874.4,
+   "shard": 9
+  },
+  {
+   "pair": "LDO/USDT:USDT",
+   "symbol": "LDOUSDT",
+   "base": "LDO",
+   "launch": 1658300019000,
+   "age_days": 1593.2,
+   "shard": 4
+  },
+  {
+   "pair": "LINK/USDT:USDT",
+   "symbol": "LINKUSDT",
+   "base": "LINK",
+   "launch": 1514764800000,
+   "age_days": 3254.4,
+   "shard": 0
+  },
+  {
+   "pair": "LPT/USDT:USDT",
+   "symbol": "LPTUSDT",
+   "base": "LPT",
+   "launch": 1639357959000,
+   "age_days": 1812.4,
+   "shard": 10
+  },
+  {
+   "pair": "LQTY/USDT:USDT",
+   "symbol": "LQTYUSDT",
+   "base": "LQTY",
+   "launch": 1678694760000,
+   "age_days": 1357.1,
+   "shard": 2
+  },
+  {
+   "pair": "LRC/USDT:USDT",
+   "symbol": "LRCUSDT",
+   "base": "LRC",
+   "launch": 1636588800000,
+   "age_days": 1844.4,
+   "shard": 11
+  },
+  {
+   "pair": "LSK/USDT:USDT",
+   "symbol": "LSKUSDT",
+   "base": "LSK",
+   "launch": 1704208975000,
+   "age_days": 1061.8,
+   "shard": 7
+  },
+  {
+   "pair": "LTC/USDT:USDT",
+   "symbol": "LTCUSDT",
+   "base": "LTC",
+   "launch": 1514764800000,
+   "age_days": 3254.4,
+   "shard": 2
+  },
+  {
+   "pair": "LUNA2/USDT:USDT",
+   "symbol": "LUNA2USDT",
+   "base": "LUNA2",
+   "launch": 1653983403000,
+   "age_days": 1643.1,
+   "shard": 5
+  },
+  {
+   "pair": "MAGIC/USDT:USDT",
+   "symbol": "MAGICUSDT",
+   "base": "MAGIC",
+   "launch": 1670897921000,
+   "age_days": 1447.3,
+   "shard": 6
+  },
+  {
+   "pair": "MANA/USDT:USDT",
+   "symbol": "MANAUSDT",
+   "base": "MANA",
+   "launch": 1636329600000,
+   "age_days": 1847.4,
+   "shard": 0
+  },
+  {
+   "pair": "MANTA/USDT:USDT",
+   "symbol": "MANTAUSDT",
+   "base": "MANTA",
+   "launch": 1705575778000,
+   "age_days": 1046.0,
+   "shard": 4
+  },
+  {
+   "pair": "MASK/USDT:USDT",
+   "symbol": "MASKUSDT",
+   "base": "MASK",
+   "launch": 1638444542000,
+   "age_days": 1823.0,
+   "shard": 0
+  },
+  {
+   "pair": "MAVIA/USDT:USDT",
+   "symbol": "MAVIAUSDT",
+   "base": "MAVIA",
+   "launch": 1707297146000,
+   "age_days": 1026.1,
+   "shard": 8
+  },
+  {
+   "pair": "MAV/USDT:USDT",
+   "symbol": "MAVUSDT",
+   "base": "MAV",
+   "launch": 1687945209000,
+   "age_days": 1250.0,
+   "shard": 8
+  },
+  {
+   "pair": "MEME/USDT:USDT",
+   "symbol": "MEMEUSDT",
+   "base": "MEME",
+   "launch": 1699001325000,
+   "age_days": 1122.1,
+   "shard": 5
+  },
+  {
+   "pair": "MERL/USDT:USDT",
+   "symbol": "MERLUSDT",
+   "base": "MERL",
+   "launch": 1713524541000,
+   "age_days": 954.0,
+   "shard": 6
+  },
+  {
+   "pair": "METIS/USDT:USDT",
+   "symbol": "METISUSDT",
+   "base": "METIS",
+   "launch": 1704207924000,
+   "age_days": 1061.8,
+   "shard": 9
+  },
+  {
+   "pair": "MEW/USDT:USDT",
+   "symbol": "MEWUSDT",
+   "base": "MEW",
+   "launch": 1713863741000,
+   "age_days": 950.1,
+   "shard": 2
+  },
+  {
+   "pair": "MINA/USDT:USDT",
+   "symbol": "MINAUSDT",
+   "base": "MINA",
+   "launch": 1649228613000,
+   "age_days": 1698.1,
+   "shard": 3
+  },
+  {
+   "pair": "MNT/USDT:USDT",
+   "symbol": "MNTUSDT",
+   "base": "MNT",
+   "launch": 1696225255000,
+   "age_days": 1154.2,
+   "shard": 5
+  },
+  {
+   "pair": "MOVR/USDT:USDT",
+   "symbol": "MOVRUSDT",
+   "base": "MOVR",
+   "launch": 1700719762000,
+   "age_days": 1102.2,
+   "shard": 5
+  },
+  {
+   "pair": "MTL/USDT:USDT",
+   "symbol": "MTLUSDT",
+   "base": "MTL",
+   "launch": 1649831690000,
+   "age_days": 1691.2,
+   "shard": 7
+  },
+  {
+   "pair": "NEAR/USDT:USDT",
+   "symbol": "NEARUSDT",
+   "base": "NEAR",
+   "launch": 1633910400000,
+   "age_days": 1875.4,
+   "shard": 11
+  },
+  {
+   "pair": "NEO/USDT:USDT",
+   "symbol": "NEOUSDT",
+   "base": "NEO",
+   "launch": 1643509229000,
+   "age_days": 1764.3,
+   "shard": 0
+  },
+  {
+   "pair": "NMR/USDT:USDT",
+   "symbol": "NMRUSDT",
+   "base": "NMR",
+   "launch": 1693804592000,
+   "age_days": 1182.2,
+   "shard": 6
+  },
+  {
+   "pair": "NOT/USDT:USDT",
+   "symbol": "NOTUSDT",
+   "base": "NOT",
+   "launch": 1715874083000,
+   "age_days": 926.8,
+   "shard": 1
+  },
+  {
+   "pair": "OGN/USDT:USDT",
+   "symbol": "OGNUSDT",
+   "base": "OGN",
+   "launch": 1647671419000,
+   "age_days": 1716.2,
+   "shard": 7
+  },
+  {
+   "pair": "OG/USDT:USDT",
+   "symbol": "OGUSDT",
+   "base": "OG",
+   "launch": 1693210797000,
+   "age_days": 1189.1,
+   "shard": 2
+  },
+  {
+   "pair": "ONDO/USDT:USDT",
+   "symbol": "ONDOUSDT",
+   "base": "ONDO",
+   "launch": 1705919392000,
+   "age_days": 1042.0,
+   "shard": 11
+  },
+  {
+   "pair": "ONG/USDT:USDT",
+   "symbol": "ONGUSDT",
+   "base": "ONG",
+   "launch": 1701155663000,
+   "age_days": 1097.1,
+   "shard": 10
+  },
+  {
+   "pair": "ONT/USDT:USDT",
+   "symbol": "ONTUSDT",
+   "base": "ONT",
+   "launch": 1654497420000,
+   "age_days": 1637.2,
+   "shard": 8
+  },
+  {
+   "pair": "OP/USDT:USDT",
+   "symbol": "OPUSDT",
+   "base": "OP",
+   "launch": 1654059063000,
+   "age_days": 1642.2,
+   "shard": 0
+  },
+  {
+   "pair": "ORCA/USDT:USDT",
+   "symbol": "ORCAUSDT",
+   "base": "ORCA",
+   "launch": 1711963329000,
+   "age_days": 972.1,
+   "shard": 8
+  },
+  {
+   "pair": "ORDI/USDT:USDT",
+   "symbol": "ORDIUSDT",
+   "base": "ORDI",
+   "launch": 1684739410000,
+   "age_days": 1287.1,
+   "shard": 5
+  },
+  {
+   "pair": "PAXG/USDT:USDT",
+   "symbol": "PAXGUSDT",
+   "base": "PAXG",
+   "launch": 1647245226000,
+   "age_days": 1721.1,
+   "shard": 8
+  },
+  {
+   "pair": "PENDLE/USDT:USDT",
+   "symbol": "PENDLEUSDT",
+   "base": "PENDLE",
+   "launch": 1688542002000,
+   "age_days": 1243.1,
+   "shard": 8
+  },
+  {
+   "pair": "PEOPLE/USDT:USDT",
+   "symbol": "PEOPLEUSDT",
+   "base": "PEOPLE",
+   "launch": 1640749024000,
+   "age_days": 1796.3,
+   "shard": 3
+  },
+  {
+   "pair": "PHA/USDT:USDT",
+   "symbol": "PHAUSDT",
+   "base": "PHA",
+   "launch": 1717149720000,
+   "age_days": 912.0,
+   "shard": 8
+  },
+  {
+   "pair": "PIXEL/USDT:USDT",
+   "symbol": "PIXELUSDT",
+   "base": "PIXEL",
+   "launch": 1708416370000,
+   "age_days": 1013.1,
+   "shard": 0
+  },
+  {
+   "pair": "POLYX/USDT:USDT",
+   "symbol": "POLYXUSDT",
+   "base": "POLYX",
+   "launch": 1698129996000,
+   "age_days": 1132.2,
+   "shard": 4
+  },
+  {
+   "pair": "POPCAT/USDT:USDT",
+   "symbol": "POPCATUSDT",
+   "base": "POPCAT",
+   "launch": 1711609319000,
+   "age_days": 976.1,
+   "shard": 9
+  },
+  {
+   "pair": "PORTAL/USDT:USDT",
+   "symbol": "PORTALUSDT",
+   "base": "PORTAL",
+   "launch": 1709264458000,
+   "age_days": 1003.3,
+   "shard": 11
+  },
+  {
+   "pair": "POWR/USDT:USDT",
+   "symbol": "POWRUSDT",
+   "base": "POWR",
+   "launch": 1698130882000,
+   "age_days": 1132.2,
+   "shard": 6
+  },
+  {
+   "pair": "PYTH/USDT:USDT",
+   "symbol": "PYTHUSDT",
+   "base": "PYTH",
+   "launch": 1700543350000,
+   "age_days": 1104.2,
+   "shard": 11
+  },
+  {
+   "pair": "QNT/USDT:USDT",
+   "symbol": "QNTUSDT",
+   "base": "QNT",
+   "launch": 1687154400000,
+   "age_days": 1259.2,
+   "shard": 3
+  },
+  {
+   "pair": "QTUM/USDT:USDT",
+   "symbol": "QTUMUSDT",
+   "base": "QTUM",
+   "launch": 1639356566000,
+   "age_days": 1812.4,
+   "shard": 4
+  },
+  {
+   "pair": "RARE/USDT:USDT",
+   "symbol": "RAREUSDT",
+   "base": "RARE",
+   "launch": 1701067684000,
+   "age_days": 1098.2,
+   "shard": 11
+  },
+  {
+   "pair": "RAYDIUM/USDT:USDT",
+   "symbol": "RAYDIUMUSDT",
+   "base": "RAYDIUM",
+   "launch": 1717492319000,
+   "age_days": 908.1,
+   "shard": 2
+  },
+  {
+   "pair": "REZ/USDT:USDT",
+   "symbol": "REZUSDT",
+   "base": "REZ",
+   "launch": 1715154797000,
+   "age_days": 935.1,
+   "shard": 8
+  },
+  {
+   "pair": "RLC/USDT:USDT",
+   "symbol": "RLCUSDT",
+   "base": "RLC",
+   "launch": 1679468899000,
+   "age_days": 1348.1,
+   "shard": 7
+  },
+  {
+   "pair": "ROSE/USDT:USDT",
+   "symbol": "ROSEUSDT",
+   "base": "ROSE",
+   "launch": 1642140231000,
+   "age_days": 1780.2,
+   "shard": 11
+  },
+  {
+   "pair": "RPL/USDT:USDT",
+   "symbol": "RPLUSDT",
+   "base": "RPL",
+   "launch": 1677655946000,
+   "age_days": 1369.1,
+   "shard": 2
+  },
+  {
+   "pair": "RSR/USDT:USDT",
+   "symbol": "RSRUSDT",
+   "base": "RSR",
+   "launch": 1638286101000,
+   "age_days": 1824.8,
+   "shard": 7
+  },
+  {
+   "pair": "RUNE/USDT:USDT",
+   "symbol": "RUNEUSDT",
+   "base": "RUNE",
+   "launch": 1638144000000,
+   "age_days": 1826.4,
+   "shard": 6
+  },
+  {
+   "pair": "RVN/USDT:USDT",
+   "symbol": "RVNUSDT",
+   "base": "RVN",
+   "launch": 1641454067000,
+   "age_days": 1788.1,
+   "shard": 11
+  },
+  {
+   "pair": "SAFE/USDT:USDT",
+   "symbol": "SAFEUSDT",
+   "base": "SAFE",
+   "launch": 1714382689000,
+   "age_days": 944.1,
+   "shard": 4
+  },
+  {
+   "pair": "SAGA/USDT:USDT",
+   "symbol": "SAGAUSDT",
+   "base": "SAGA",
+   "launch": 1712662154000,
+   "age_days": 964.0,
+   "shard": 1
+  },
+  {
+   "pair": "SAND/USDT:USDT",
+   "symbol": "SANDUSDT",
+   "base": "SAND",
+   "launch": 1635724800000,
+   "age_days": 1854.4,
+   "shard": 1
+  },
+  {
+   "pair": "SEI/USDT:USDT",
+   "symbol": "SEIUSDT",
+   "base": "SEI",
+   "launch": 1692156527000,
+   "age_days": 1201.3,
+   "shard": 10
+  },
+  {
+   "pair": "SHIB1000/USDT:USDT",
+   "symbol": "SHIB1000USDT",
+   "base": "SHIB1000",
+   "launch": 1634688000000,
+   "age_days": 1866.4,
+   "shard": 5
+  },
+  {
+   "pair": "SKL/USDT:USDT",
+   "symbol": "SKLUSDT",
+   "base": "SKL",
+   "launch": 1647937788000,
+   "age_days": 1713.1,
+   "shard": 6
+  },
+  {
+   "pair": "SLP/USDT:USDT",
+   "symbol": "SLPUSDT",
+   "base": "SLP",
+   "launch": 1637164800000,
+   "age_days": 1837.8,
+   "shard": 5
+  },
+  {
+   "pair": "SNT/USDT:USDT",
+   "symbol": "SNTUSDT",
+   "base": "SNT",
+   "launch": 1698913694000,
+   "age_days": 1123.1,
+   "shard": 6
+  },
+  {
+   "pair": "SNX/USDT:USDT",
+   "symbol": "SNXUSDT",
+   "base": "SNX",
+   "launch": 1639357278000,
+   "age_days": 1812.4,
+   "shard": 7
+  },
+  {
+   "pair": "SOL/USDT:USDT",
+   "symbol": "SOLUSDT",
+   "base": "SOL",
+   "launch": 1634256000000,
+   "age_days": 1871.4,
+   "shard": 8
+  },
+  {
+   "pair": "SSV/USDT:USDT",
+   "symbol": "SSVUSDT",
+   "base": "SSV",
+   "launch": 1677655670000,
+   "age_days": 1369.1,
+   "shard": 11
+  },
+  {
+   "pair": "STEEM/USDT:USDT",
+   "symbol": "STEEMUSDT",
+   "base": "STEEM",
+   "launch": 1698215382000,
+   "age_days": 1131.2,
+   "shard": 1
+  },
+  {
+   "pair": "STRK/USDT:USDT",
+   "symbol": "STRKUSDT",
+   "base": "STRK",
+   "launch": 1708436526000,
+   "age_days": 1012.9,
+   "shard": 1
+  },
+  {
+   "pair": "STX/USDT:USDT",
+   "symbol": "STXUSDT",
+   "base": "STX",
+   "launch": 1638259183000,
+   "age_days": 1825.1,
+   "shard": 6
+  },
+  {
+   "pair": "SUI/USDT:USDT",
+   "symbol": "SUIUSDT",
+   "base": "SUI",
+   "launch": 1683029724000,
+   "age_days": 1306.9,
+   "shard": 1
+  },
+  {
+   "pair": "SUN/USDT:USDT",
+   "symbol": "SUNUSDT",
+   "base": "SUN",
+   "launch": 1645166314000,
+   "age_days": 1745.2,
+   "shard": 9
+  },
+  {
+   "pair": "SUPER/USDT:USDT",
+   "symbol": "SUPERUSDT",
+   "base": "SUPER",
+   "launch": 1700720186000,
+   "age_days": 1102.2,
+   "shard": 5
+  },
+  {
+   "pair": "SUSHI/USDT:USDT",
+   "symbol": "SUSHIUSDT",
+   "base": "SUSHI",
+   "launch": 1638230400000,
+   "age_days": 1825.4,
+   "shard": 9
+  },
+  {
+   "pair": "TAIKO/USDT:USDT",
+   "symbol": "TAIKOUSDT",
+   "base": "TAIKO",
+   "launch": 1717597055000,
+   "age_days": 906.8,
+   "shard": 7
+  },
+  {
+   "pair": "TAO/USDT:USDT",
+   "symbol": "TAOUSDT",
+   "base": "TAO",
+   "launch": 1706601081000,
+   "age_days": 1034.1,
+   "shard": 6
+  },
+  {
+   "pair": "THETA/USDT:USDT",
+   "symbol": "THETAUSDT",
+   "base": "THETA",
+   "launch": 1628726400000,
+   "age_days": 1935.4,
+   "shard": 3
+  },
+  {
+   "pair": "TIA/USDT:USDT",
+   "symbol": "TIAUSDT",
+   "base": "TIA",
+   "launch": 1698768749000,
+   "age_days": 1124.8,
+   "shard": 6
+  },
+  {
+   "pair": "TLM/USDT:USDT",
+   "symbol": "TLMUSDT",
+   "base": "TLM",
+   "launch": 1637539200000,
+   "age_days": 1833.4,
+   "shard": 0
+  },
+  {
+   "pair": "TNSR/USDT:USDT",
+   "symbol": "TNSRUSDT",
+   "base": "TNSR",
+   "launch": 1712648864000,
+   "age_days": 964.1,
+   "shard": 2
+  },
+  {
+   "pair": "TRB/USDT:USDT",
+   "symbol": "TRBUSDT",
+   "base": "TRB",
+   "launch": 1654828244000,
+   "age_days": 1633.3,
+   "shard": 10
+  },
+  {
+   "pair": "TRX/USDT:USDT",
+   "symbol": "TRXUSDT",
+   "base": "TRX",
+   "launch": 1628726400000,
+   "age_days": 1935.4,
+   "shard": 5
+  },
+  {
+   "pair": "T/USDT:USDT",
+   "symbol": "TUSDT",
+   "base": "T",
+   "launch": 1678087595000,
+   "age_days": 1364.1,
+   "shard": 11
+  },
+  {
+   "pair": "TWT/USDT:USDT",
+   "symbol": "TWTUSDT",
+   "base": "TWT",
+   "launch": 1668666261000,
+   "age_days": 1473.2,
+   "shard": 7
+  },
+  {
+   "pair": "UMA/USDT:USDT",
+   "symbol": "UMAUSDT",
+   "base": "UMA",
+   "launch": 1686210562000,
+   "age_days": 1270.1,
+   "shard": 0
+  },
+  {
+   "pair": "UNI/USDT:USDT",
+   "symbol": "UNIUSDT",
+   "base": "UNI",
+   "launch": 1638230400000,
+   "age_days": 1825.4,
+   "shard": 3
+  },
+  {
+   "pair": "USTC/USDT:USDT",
+   "symbol": "USTCUSDT",
+   "base": "USTC",
+   "launch": 1701067354000,
+   "age_days": 1098.2,
+   "shard": 8
+  },
+  {
+   "pair": "VELO/USDT:USDT",
+   "symbol": "VELOUSDT",
+   "base": "VELO",
+   "launch": 1716196913000,
+   "age_days": 923.1,
+   "shard": 8
+  },
+  {
+   "pair": "VET/USDT:USDT",
+   "symbol": "VETUSDT",
+   "base": "VET",
+   "launch": 1635120000000,
+   "age_days": 1861.4,
+   "shard": 6
+  },
+  {
+   "pair": "WAVES/USDT:USDT",
+   "symbol": "WAVESUSDT",
+   "base": "WAVES",
+   "launch": 1641368026000,
+   "age_days": 1789.1,
+   "shard": 10
+  },
+  {
+   "pair": "WAXP/USDT:USDT",
+   "symbol": "WAXPUSDT",
+   "base": "WAXP",
+   "launch": 1696918909000,
+   "age_days": 1146.2,
+   "shard": 3
+  },
+  {
+   "pair": "WIF/USDT:USDT",
+   "symbol": "WIFUSDT",
+   "base": "WIF",
+   "launch": 1704965504000,
+   "age_days": 1053.0,
+   "shard": 11
+  },
+  {
+   "pair": "WLD/USDT:USDT",
+   "symbol": "WLDUSDT",
+   "base": "WLD",
+   "launch": 1690184920000,
+   "age_days": 1224.1,
+   "shard": 4
+  },
+  {
+   "pair": "WOO/USDT:USDT",
+   "symbol": "WOOUSDT",
+   "base": "WOO",
+   "launch": 1636416000000,
+   "age_days": 1846.4,
+   "shard": 7
+  },
+  {
+   "pair": "W/USDT:USDT",
+   "symbol": "WUSDT",
+   "base": "W",
+   "launch": 1712147964000,
+   "age_days": 969.9,
+   "shard": 3
+  },
+  {
+   "pair": "XAI/USDT:USDT",
+   "symbol": "XAIUSDT",
+   "base": "XAI",
+   "launch": 1704879965000,
+   "age_days": 1054.0,
+   "shard": 10
+  },
+  {
+   "pair": "XCN/USDT:USDT",
+   "symbol": "XCNUSDT",
+   "base": "XCN",
+   "launch": 1651132431000,
+   "age_days": 1676.1,
+   "shard": 1
+  },
+  {
+   "pair": "XLM/USDT:USDT",
+   "symbol": "XLMUSDT",
+   "base": "XLM",
+   "launch": 1628726400000,
+   "age_days": 1935.4,
+   "shard": 8
+  },
+  {
+   "pair": "XMR/USDT:USDT",
+   "symbol": "XMRUSDT",
+   "base": "XMR",
+   "launch": 1640143015000,
+   "age_days": 1803.3,
+   "shard": 6
+  },
+  {
+   "pair": "XRP/USDT:USDT",
+   "symbol": "XRPUSDT",
+   "base": "XRP",
+   "launch": 1620898440000,
+   "age_days": 2026.0,
+   "shard": 4
+  },
+  {
+   "pair": "XTZ/USDT:USDT",
+   "symbol": "XTZUSDT",
+   "base": "XTZ",
+   "launch": 1514764800000,
+   "age_days": 3254.4,
+   "shard": 4
+  },
+  {
+   "pair": "XVG/USDT:USDT",
+   "symbol": "XVGUSDT",
+   "base": "XVG",
+   "launch": 1688541486000,
+   "age_days": 1243.1,
+   "shard": 0
+  },
+  {
+   "pair": "XVS/USDT:USDT",
+   "symbol": "XVSUSDT",
+   "base": "XVS",
+   "launch": 1694159027000,
+   "age_days": 1178.1,
+   "shard": 2
+  },
+  {
+   "pair": "YFI/USDT:USDT",
+   "symbol": "YFIUSDT",
+   "base": "YFI",
+   "launch": 1638930769000,
+   "age_days": 1817.3,
+   "shard": 2
+  },
+  {
+   "pair": "YGG/USDT:USDT",
+   "symbol": "YGGUSDT",
+   "base": "YGG",
+   "launch": 1637625600000,
+   "age_days": 1832.4,
+   "shard": 6
+  },
+  {
+   "pair": "ZBCN/USDT:USDT",
+   "symbol": "ZBCNUSDT",
+   "base": "ZBCN",
+   "launch": 1713339765000,
+   "age_days": 956.1,
+   "shard": 0
+  },
+  {
+   "pair": "ZEC/USDT:USDT",
+   "symbol": "ZECUSDT",
+   "base": "ZEC",
+   "launch": 1637712000000,
+   "age_days": 1831.4,
+   "shard": 0
+  },
+  {
+   "pair": "ZEN/USDT:USDT",
+   "symbol": "ZENUSDT",
+   "base": "ZEN",
+   "launch": 1637884800000,
+   "age_days": 1829.4,
+   "shard": 1
+  },
+  {
+   "pair": "ZETA/USDT:USDT",
+   "symbol": "ZETAUSDT",
+   "base": "ZETA",
+   "launch": 1706760329000,
+   "age_days": 1032.3,
+   "shard": 8
+  },
+  {
+   "pair": "ZIL/USDT:USDT",
+   "symbol": "ZILUSDT",
+   "base": "ZIL",
+   "launch": 1643480306000,
+   "age_days": 1764.7,
+   "shard": 10
+  },
+  {
+   "pair": "ZRX/USDT:USDT",
+   "symbol": "ZRXUSDT",
+   "base": "ZRX",
+   "launch": 1648453878000,
+   "age_days": 1707.1,
+   "shard": 8
+  }
+ ],
+ "tradfi": [
+  {
+   "pair": "AAL/USDT:USDT",
+   "symbol": "AALUSDT",
+   "base": "AAL",
+   "launch": 1784799594000,
+   "age_days": 129.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AAL",
+   "name": "American Airlines Group"
+  },
+  {
+   "pair": "AAOI/USDT:USDT",
+   "symbol": "AAOIUSDT",
+   "base": "AAOI",
+   "launch": 1780993432000,
+   "age_days": 173.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AAOI",
+   "name": "Applied Optoelectronics Inc"
+  },
+  {
+   "pair": "AAPL/USDT:USDT",
+   "symbol": "AAPLUSDT",
+   "base": "AAPL",
+   "launch": 1777364510000,
+   "age_days": 215.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AAPL",
+   "name": "Apple"
+  },
+  {
+   "pair": "ABBV/USDT:USDT",
+   "symbol": "ABBVUSDT",
+   "base": "ABBV",
+   "launch": 1793005314000,
+   "age_days": 34.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ABBV",
+   "name": "AbbVie Inc"
+  },
+  {
+   "pair": "ACN/USDT:USDT",
+   "symbol": "ACNUSDT",
+   "base": "ACN",
+   "launch": 1791457354000,
+   "age_days": 52.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ACN",
+   "name": "Accenture plc"
+  },
+  {
+   "pair": "ADBE/USDT:USDT",
+   "symbol": "ADBEUSDT",
+   "base": "ADBE",
+   "launch": 1782721878000,
+   "age_days": 153.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ADBE",
+   "name": "Adobe Inc"
+  },
+  {
+   "pair": "ADI/USDT:USDT",
+   "symbol": "ADIUSDT",
+   "base": "ADI",
+   "launch": 1787130147000,
+   "age_days": 102.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ADI",
+   "name": "Analog Devices"
+  },
+  {
+   "pair": "AEHR/USDT:USDT",
+   "symbol": "AEHRUSDT",
+   "base": "AEHR",
+   "launch": 1784193622000,
+   "age_days": 136.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AEHR",
+   "name": "Aehr Test Systems"
+  },
+  {
+   "pair": "AGPU/USDT:USDT",
+   "symbol": "AGPUUSDT",
+   "base": "AGPU",
+   "launch": 1793005551000,
+   "age_days": 34.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AGPU",
+   "name": "Axe Compute Inc"
+  },
+  {
+   "pair": "AKAM/USDT:USDT",
+   "symbol": "AKAMUSDT",
+   "base": "AKAM",
+   "launch": 1793701705000,
+   "age_days": 26.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AKAM",
+   "name": "Akamai Technologies Inc"
+  },
+  {
+   "pair": "ALAB/USDT:USDT",
+   "symbol": "ALABUSDT",
+   "base": "ALAB",
+   "launch": 1782721173000,
+   "age_days": 153.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ALAB",
+   "name": "Astera Labs Inc"
+  },
+  {
+   "pair": "AMAT/USDT:USDT",
+   "symbol": "AMATUSDT",
+   "base": "AMAT",
+   "launch": 1780647383000,
+   "age_days": 177.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AMAT",
+   "name": "Applied Materials"
+  },
+  {
+   "pair": "AMC/USDT:USDT",
+   "symbol": "AMCUSDT",
+   "base": "AMC",
+   "launch": 1785147298000,
+   "age_days": 125.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AMC",
+   "name": "AMC Entertainment"
+  },
+  {
+   "pair": "AMDL/USDT:USDT",
+   "symbol": "AMDLUSDT",
+   "base": "AMDL",
+   "launch": 1795169222000,
+   "age_days": 9.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AMDL",
+   "name": "GraniteShares 2x Long AMD Daily ETF"
+  },
+  {
+   "pair": "AMDSTOCK/USDT:USDT",
+   "symbol": "AMDSTOCKUSDT",
+   "base": "AMDSTOCK",
+   "launch": 1779957173000,
+   "age_days": 185.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AMD",
+   "name": "Advanced Micro Devices"
+  },
+  {
+   "pair": "AMGN/USDT:USDT",
+   "symbol": "AMGNUSDT",
+   "base": "AMGN",
+   "launch": 1785489635000,
+   "age_days": 121.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AMGN",
+   "name": "Amgen"
+  },
+  {
+   "pair": "AMZN/USDT:USDT",
+   "symbol": "AMZNUSDT",
+   "base": "AMZN",
+   "launch": 1777363587000,
+   "age_days": 215.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AMZN",
+   "name": "Amazon"
+  },
+  {
+   "pair": "AMZU/USDT:USDT",
+   "symbol": "AMZUUSDT",
+   "base": "AMZU",
+   "launch": 1789727003000,
+   "age_days": 72.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AMZU",
+   "name": "Direxion Daily AMZN Bull 2X ETF"
+  },
+  {
+   "pair": "ANDD/USDT:USDT",
+   "symbol": "ANDDUSDT",
+   "base": "ANDD",
+   "launch": 1795601789000,
+   "age_days": 4.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ANDD",
+   "name": "Leverage Shares 2x Short Anthropic Daily ETF"
+  },
+  {
+   "pair": "ANET/USDT:USDT",
+   "symbol": "ANETUSDT",
+   "base": "ANET",
+   "launch": 1787212574000,
+   "age_days": 101.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ANET",
+   "name": "Arista Networks"
+  },
+  {
+   "pair": "ANTA/USDT:USDT",
+   "symbol": "ANTAUSDT",
+   "base": "ANTA",
+   "launch": 1794915258000,
+   "age_days": 12.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ANTA",
+   "name": "Antalpha Platform Holding Co"
+  },
+  {
+   "pair": "ANT/USDT:USDT",
+   "symbol": "ANTUSDT",
+   "base": "ANT",
+   "launch": 1783934824000,
+   "age_days": 139.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ANT",
+   "name": "Anthropic"
+  },
+  {
+   "pair": "APLD/USDT:USDT",
+   "symbol": "APLDUSDT",
+   "base": "APLD",
+   "launch": 1784285433000,
+   "age_days": 135.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "APLD",
+   "name": "Applied Digital Corp"
+  },
+  {
+   "pair": "APPSTOCK/USDT:USDT",
+   "symbol": "APPSTOCKUSDT",
+   "base": "APPSTOCK",
+   "launch": 1784195913000,
+   "age_days": 136.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "APP",
+   "name": "AppLovin"
+  },
+  {
+   "pair": "ARKK/USDT:USDT",
+   "symbol": "ARKKUSDT",
+   "base": "ARKK",
+   "launch": 1784538556000,
+   "age_days": 132.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ARKK",
+   "name": "ARK Innovation ETF"
+  },
+  {
+   "pair": "ARM/USDT:USDT",
+   "symbol": "ARMUSDT",
+   "base": "ARM",
+   "launch": 1778659627000,
+   "age_days": 200.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ARM",
+   "name": "Arm Holdings Plc"
+  },
+  {
+   "pair": "ARTYSTOCK/USDT:USDT",
+   "symbol": "ARTYSTOCKUSDT",
+   "base": "ARTYSTOCK",
+   "launch": 1795087934000,
+   "age_days": 10.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ARTY",
+   "name": "iShares Future AI Tech ETF"
+  },
+  {
+   "pair": "ASML/USDT:USDT",
+   "symbol": "ASMLUSDT",
+   "base": "ASML",
+   "launch": 1782459823000,
+   "age_days": 156.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ASML",
+   "name": "ASML Holding NV"
+  },
+  {
+   "pair": "ASTS/USDT:USDT",
+   "symbol": "ASTSUSDT",
+   "base": "ASTS",
+   "launch": 1780563205000,
+   "age_days": 178.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ASTS",
+   "name": "AST SpaceMobile"
+  },
+  {
+   "pair": "AVGO/USDT:USDT",
+   "symbol": "AVGOUSDT",
+   "base": "AVGO",
+   "launch": 1778573548000,
+   "age_days": 201.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AVGO",
+   "name": "Broadcom Inc Derivatives"
+  },
+  {
+   "pair": "AXP/USDT:USDT",
+   "symbol": "AXPUSDT",
+   "base": "AXP",
+   "launch": 1792750919000,
+   "age_days": 37.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AXP",
+   "name": "American Express Co"
+  },
+  {
+   "pair": "AXTI/USDT:USDT",
+   "symbol": "AXTIUSDT",
+   "base": "AXTI",
+   "launch": 1781603882000,
+   "age_days": 166.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "AXTI",
+   "name": "AXT Inc"
+  },
+  {
+   "pair": "BABA/USDT:USDT",
+   "symbol": "BABAUSDT",
+   "base": "BABA",
+   "launch": 1778659392000,
+   "age_days": 200.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BABA",
+   "name": "Alibaba Group Holding Ltd"
+  },
+  {
+   "pair": "BAC/USDT:USDT",
+   "symbol": "BACUSDT",
+   "base": "BAC",
+   "launch": 1785837953000,
+   "age_days": 117.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BAC",
+   "name": "Bank Of America"
+  },
+  {
+   "pair": "BA/USDT:USDT",
+   "symbol": "BAUSDT",
+   "base": "BA",
+   "launch": 1792751179000,
+   "age_days": 37.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BA",
+   "name": "Boeing Co"
+  },
+  {
+   "pair": "BBX/USDT:USDT",
+   "symbol": "BBXUSDT",
+   "base": "BBX",
+   "launch": 1782202516000,
+   "age_days": 159.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BB",
+   "name": "BlackBerry Ltd"
+  },
+  {
+   "pair": "BE/USDT:USDT",
+   "symbol": "BEUSDT",
+   "base": "BE",
+   "launch": 1779957342000,
+   "age_days": 185.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BE",
+   "name": "Bloom Energy Corp"
+  },
+  {
+   "pair": "BIIB/USDT:USDT",
+   "symbol": "BIIBUSDT",
+   "base": "BIIB",
+   "launch": 1785924318000,
+   "age_days": 116.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BIIB",
+   "name": "Biogen Inc"
+  },
+  {
+   "pair": "BITO/USDT:USDT",
+   "symbol": "BITOUSDT",
+   "base": "BITO",
+   "launch": 1785147545000,
+   "age_days": 125.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BITO",
+   "name": "ProShares Bitcoin ETF"
+  },
+  {
+   "pair": "BKNG/USDT:USDT",
+   "symbol": "BKNGUSDT",
+   "base": "BKNG",
+   "launch": 1793349697000,
+   "age_days": 30.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BKNG",
+   "name": "Booking Holdings Inc"
+  },
+  {
+   "pair": "BMNR/USDT:USDT",
+   "symbol": "BMNRUSDT",
+   "base": "BMNR",
+   "launch": 1778745562000,
+   "age_days": 199.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BMNR",
+   "name": "BitMine Immersion Technologies"
+  },
+  {
+   "pair": "BMNU/USDT:USDT",
+   "symbol": "BMNUUSDT",
+   "base": "BMNU",
+   "launch": 1791537977000,
+   "age_days": 51.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BMNU",
+   "name": "TREX 2X Long BMNR Daily Target ETF"
+  },
+  {
+   "pair": "BNC/USDT:USDT",
+   "symbol": "BNCUSDT",
+   "base": "BNC",
+   "launch": 1784193688000,
+   "age_days": 136.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BNC",
+   "name": "CEA Industries Inc"
+  },
+  {
+   "pair": "BOT/USDT:USDT",
+   "symbol": "BOTUSDT",
+   "base": "BOT",
+   "launch": 1782892908000,
+   "age_days": 151.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BOT",
+   "name": "Robostrategy Inc"
+  },
+  {
+   "pair": "BRKB/USDT:USDT",
+   "symbol": "BRKBUSDT",
+   "base": "BRKB",
+   "launch": 1785405218000,
+   "age_days": 122.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BRK.B",
+   "name": "Berkshire Hathaway Class B"
+  },
+  {
+   "pair": "BSP/USDT:USDT",
+   "symbol": "BSPUSDT",
+   "base": "BSP",
+   "launch": 1783325155000,
+   "age_days": 146.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BSP",
+   "name": "Bending Spoons SpA"
+  },
+  {
+   "pair": "BTDR/USDT:USDT",
+   "symbol": "BTDRUSDT",
+   "base": "BTDR",
+   "launch": 1789031318000,
+   "age_days": 80.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BTDR",
+   "name": "Bitdeer Technologies Group"
+  },
+  {
+   "pair": "BWET/USDT:USDT",
+   "symbol": "BWETUSDT",
+   "base": "BWET",
+   "launch": 1791537745000,
+   "age_days": 51.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BWET",
+   "name": "Breakwave Tanker Shipping ETF"
+  },
+  {
+   "pair": "BX/USDT:USDT",
+   "symbol": "BXUSDT",
+   "base": "BX",
+   "launch": 1784285361000,
+   "age_days": 135.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "BX",
+   "name": "Blackstone"
+  },
+  {
+   "pair": "BYD/USDT:USDT",
+   "symbol": "BYDUSDT",
+   "base": "BYD",
+   "launch": 1788761313000,
+   "age_days": 83.2,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "1211HK",
+   "name": "BYD Company Limited"
+  },
+  {
+   "pair": "CATSTOCK/USDT:USDT",
+   "symbol": "CATSTOCKUSDT",
+   "base": "CATSTOCK",
+   "launch": 1782986123000,
+   "age_days": 150.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CAT",
+   "name": "Caterpillar"
+  },
+  {
+   "pair": "CBRS/USDT:USDT",
+   "symbol": "CBRSUSDT",
+   "base": "CBRS",
+   "launch": 1779179085000,
+   "age_days": 194.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CBRS",
+   "name": "Cerebras Systems"
+  },
+  {
+   "pair": "CEG/USDT:USDT",
+   "symbol": "CEGUSDT",
+   "base": "CEG",
+   "launch": 1793701277000,
+   "age_days": 26.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CEG",
+   "name": "Constellation Energy"
+  },
+  {
+   "pair": "CGNX/USDT:USDT",
+   "symbol": "CGNXUSDT",
+   "base": "CGNX",
+   "launch": 1789031426000,
+   "age_days": 80.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CGNX",
+   "name": "Cognex Corporation"
+  },
+  {
+   "pair": "CIEN/USDT:USDT",
+   "symbol": "CIENUSDT",
+   "base": "CIEN",
+   "launch": 1782721808000,
+   "age_days": 153.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CIEN",
+   "name": "Ciena Corp"
+  },
+  {
+   "pair": "CIFR/USDT:USDT",
+   "symbol": "CIFRUSDT",
+   "base": "CIFR",
+   "launch": 1786098184000,
+   "age_days": 114.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CIFR",
+   "name": "Cipher Mining"
+  },
+  {
+   "pair": "CLSK/USDT:USDT",
+   "symbol": "CLSKUSDT",
+   "base": "CLSK",
+   "launch": 1785837875000,
+   "age_days": 117.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CLSK",
+   "name": "Cleanspark Inc"
+  },
+  {
+   "pair": "CL/USDT:USDT",
+   "symbol": "CLUSDT",
+   "base": "CL",
+   "launch": 1774338320000,
+   "age_days": 250.1,
+   "kind": "energy",
+   "region": "",
+   "underlying": "",
+   "name": "WTI Crude Oil"
+  },
+  {
+   "pair": "COHR/USDT:USDT",
+   "symbol": "COHRUSDT",
+   "base": "COHR",
+   "launch": 1781603709000,
+   "age_days": 166.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "COHR",
+   "name": "Coherent"
+  },
+  {
+   "pair": "COIN/USDT:USDT",
+   "symbol": "COINUSDT",
+   "base": "COIN",
+   "launch": 1777450718000,
+   "age_days": 214.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "COIN",
+   "name": "Coinbase Global"
+  },
+  {
+   "pair": "CONL/USDT:USDT",
+   "symbol": "CONLUSDT",
+   "base": "CONL",
+   "launch": 1789554284000,
+   "age_days": 74.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CONL",
+   "name": "GraniteShares 2x Long COIN Daily ETF"
+  },
+  {
+   "pair": "CORZ/USDT:USDT",
+   "symbol": "CORZUSDT",
+   "base": "CORZ",
+   "launch": 1789723268000,
+   "age_days": 72.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CORZ",
+   "name": "Core Scientific Inc"
+  },
+  {
+   "pair": "COST/USDT:USDT",
+   "symbol": "COSTUSDT",
+   "base": "COST",
+   "launch": 1783500299000,
+   "age_days": 144.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "COST",
+   "name": "Costco Wholesale Corp"
+  },
+  {
+   "pair": "CRCL/USDT:USDT",
+   "symbol": "CRCLUSDT",
+   "base": "CRCL",
+   "launch": 1778056166000,
+   "age_days": 207.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CRCL",
+   "name": "Circle Internet Group Inc"
+  },
+  {
+   "pair": "CRDO/USDT:USDT",
+   "symbol": "CRDOUSDT",
+   "base": "CRDO",
+   "launch": 1782202737000,
+   "age_days": 159.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CRDO",
+   "name": "Credo Technology Group Holding Ltd"
+  },
+  {
+   "pair": "CRML/USDT:USDT",
+   "symbol": "CRMLUSDT",
+   "base": "CRML",
+   "launch": 1792751067000,
+   "age_days": 37.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CRML",
+   "name": "Critical Metals Corp"
+  },
+  {
+   "pair": "CRM/USDT:USDT",
+   "symbol": "CRMUSDT",
+   "base": "CRM",
+   "launch": 1784799756000,
+   "age_days": 129.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CRM",
+   "name": "Salesforce Inc"
+  },
+  {
+   "pair": "CRWD/USDT:USDT",
+   "symbol": "CRWDUSDT",
+   "base": "CRWD",
+   "launch": 1783065201000,
+   "age_days": 149.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CRWD",
+   "name": "CrowdStrike Holdings Inc"
+  },
+  {
+   "pair": "CRWV/USDT:USDT",
+   "symbol": "CRWVUSDT",
+   "base": "CRWV",
+   "launch": 1778574111000,
+   "age_days": 201.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CRWV",
+   "name": "CoreWeave Inc"
+  },
+  {
+   "pair": "CSCO/USDT:USDT",
+   "symbol": "CSCOUSDT",
+   "base": "CSCO",
+   "launch": 1779263175000,
+   "age_days": 193.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CSCO",
+   "name": "Cisco Systems"
+  },
+  {
+   "pair": "CSOPSAMSUNG2L/USDT:USDT",
+   "symbol": "CSOPSAMSUNG2LUSDT",
+   "base": "CSOPSAMSUNG2L",
+   "launch": 1786431549000,
+   "age_days": 110.2,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "07747",
+   "name": "Csop SAMSUNG Electronics Daily 2X ETF"
+  },
+  {
+   "pair": "CSOPSKHYNIX2L/USDT:USDT",
+   "symbol": "CSOPSKHYNIX2LUSDT",
+   "base": "CSOPSKHYNIX2L",
+   "launch": 1786431091000,
+   "age_days": 110.2,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "07709",
+   "name": "Csop SKHYNIX Daily 2X ETF"
+  },
+  {
+   "pair": "CSTOCK/USDT:USDT",
+   "symbol": "CSTOCKUSDT",
+   "base": "CSTOCK",
+   "launch": 1792750835000,
+   "age_days": 37.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "C",
+   "name": "Citigroup Inc"
+  },
+  {
+   "pair": "CVNA/USDT:USDT",
+   "symbol": "CVNAUSDT",
+   "base": "CVNA",
+   "launch": 1790672139000,
+   "age_days": 61.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CVNA",
+   "name": "Carvana Co"
+  },
+  {
+   "pair": "CVXSTOCK/USDT:USDT",
+   "symbol": "CVXSTOCKUSDT",
+   "base": "CVXSTOCK",
+   "launch": 1788426969000,
+   "age_days": 87.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CVX",
+   "name": "Chevron Corp"
+  },
+  {
+   "pair": "CXMT/USDT:USDT",
+   "symbol": "CXMTUSDT",
+   "base": "CXMT",
+   "launch": 1785140018000,
+   "age_days": 125.1,
+   "kind": "stock",
+   "region": "CN",
+   "underlying": "688825",
+   "name": "Changxin Memory Technologies"
+  },
+  {
+   "pair": "CYPH/USDT:USDT",
+   "symbol": "CYPHUSDT",
+   "base": "CYPH",
+   "launch": 1789983424000,
+   "age_days": 69.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "CYPH",
+   "name": "Cypherpunk Technologies Inc"
+  },
+  {
+   "pair": "DDOG/USDT:USDT",
+   "symbol": "DDOGUSDT",
+   "base": "DDOG",
+   "launch": 1787045026000,
+   "age_days": 103.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "DDOG",
+   "name": "Datadog Inc"
+  },
+  {
+   "pair": "DELL/USDT:USDT",
+   "symbol": "DELLUSDT",
+   "base": "DELL",
+   "launch": 1780387603000,
+   "age_days": 180.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "DELL",
+   "name": "Dell Technologies"
+  },
+  {
+   "pair": "DIS/USDT:USDT",
+   "symbol": "DISUSDT",
+   "base": "DIS",
+   "launch": 1795767872000,
+   "age_days": 2.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "DIS",
+   "name": "Walt Disney Co"
+  },
+  {
+   "pair": "DJT/USDT:USDT",
+   "symbol": "DJTUSDT",
+   "base": "DJT",
+   "launch": 1787653570000,
+   "age_days": 96.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "DJT",
+   "name": "Trump Media Technology Group Corp"
+  },
+  {
+   "pair": "DKNG/USDT:USDT",
+   "symbol": "DKNGUSDT",
+   "base": "DKNG",
+   "launch": 1784538352000,
+   "age_days": 132.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "DKNG",
+   "name": "DraftKings Inc"
+  },
+  {
+   "pair": "DRAM/USDT:USDT",
+   "symbol": "DRAMUSDT",
+   "base": "DRAM",
+   "launch": 1779178914000,
+   "age_days": 194.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "DRAM",
+   "name": "Roundhill Memory ETF"
+  },
+  {
+   "pair": "DUOL/USDT:USDT",
+   "symbol": "DUOLUSDT",
+   "base": "DUOL",
+   "launch": 1793956383000,
+   "age_days": 23.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "DUOL",
+   "name": "Duolingo Inc"
+  },
+  {
+   "pair": "EBAY/USDT:USDT",
+   "symbol": "EBAYUSDT",
+   "base": "EBAY",
+   "launch": 1786098422000,
+   "age_days": 114.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "EBAY",
+   "name": "Ebay"
+  },
+  {
+   "pair": "EIDO/USDT:USDT",
+   "symbol": "EIDOUSDT",
+   "base": "EIDO",
+   "launch": 1793093217000,
+   "age_days": 33.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "EIDO",
+   "name": "iShares MSCI Indonesia ETF"
+  },
+  {
+   "pair": "EQT/USDT:USDT",
+   "symbol": "EQTUSDT",
+   "base": "EQT",
+   "launch": 1793093263000,
+   "age_days": 33.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "EQT",
+   "name": "EQT Corporation"
+  },
+  {
+   "pair": "ETN/USDT:USDT",
+   "symbol": "ETNUSDT",
+   "base": "ETN",
+   "launch": 1795087845000,
+   "age_days": 10.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ETN",
+   "name": "Eaton Corporation"
+  },
+  {
+   "pair": "EWJ/USDT:USDT",
+   "symbol": "EWJUSDT",
+   "base": "EWJ",
+   "launch": 1778142464000,
+   "age_days": 206.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "EWJ",
+   "name": "iShares MSCI Japan ETF"
+  },
+  {
+   "pair": "EWT/USDT:USDT",
+   "symbol": "EWTUSDT",
+   "base": "EWT",
+   "launch": 1780563286000,
+   "age_days": 178.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "EWT",
+   "name": "iShares MSCI Taiwan ETF"
+  },
+  {
+   "pair": "EWY/USDT:USDT",
+   "symbol": "EWYUSDT",
+   "base": "EWY",
+   "launch": 1778142224000,
+   "age_days": 206.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "EWY",
+   "name": "iShares MSCI South Korea ETF"
+  },
+  {
+   "pair": "EWZS/USDT:USDT",
+   "symbol": "EWZSUSDT",
+   "base": "EWZS",
+   "launch": 1793349829000,
+   "age_days": 30.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "EWZS",
+   "name": "iShares MSCI Brazil SmallCap ETF"
+  },
+  {
+   "pair": "EWZ/USDT:USDT",
+   "symbol": "EWZUSDT",
+   "base": "EWZ",
+   "launch": 1788168997000,
+   "age_days": 90.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "EWZ",
+   "name": "Ishares Msci Brazil ETF"
+  },
+  {
+   "pair": "FISV/USDT:USDT",
+   "symbol": "FISVUSDT",
+   "base": "FISV",
+   "launch": 1793956265000,
+   "age_days": 23.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "FISV",
+   "name": "Fiserv Inc"
+  },
+  {
+   "pair": "FLEX/USDT:USDT",
+   "symbol": "FLEXUSDT",
+   "base": "FLEX",
+   "launch": 1783065302000,
+   "age_days": 149.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "FLEX",
+   "name": "Flex Ltd"
+  },
+  {
+   "pair": "FLNC/USDT:USDT",
+   "symbol": "FLNCUSDT",
+   "base": "FLNC",
+   "launch": 1781603229000,
+   "age_days": 166.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "FLNC",
+   "name": "Fluence Energy Inc"
+  },
+  {
+   "pair": "FLY/USDT:USDT",
+   "symbol": "FLYUSDT",
+   "base": "FLY",
+   "launch": 1784538492000,
+   "age_days": 132.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "FLY",
+   "name": "Firefly Aerospace Inc"
+  },
+  {
+   "pair": "FN/USDT:USDT",
+   "symbol": "FNUSDT",
+   "base": "FN",
+   "launch": 1793956331000,
+   "age_days": 23.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "FN",
+   "name": "Fabrinet"
+  },
+  {
+   "pair": "FORMSTOCK/USDT:USDT",
+   "symbol": "FORMSTOCKUSDT",
+   "base": "FORMSTOCK",
+   "launch": 1789031546000,
+   "age_days": 80.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "FORM",
+   "name": "FormFactor Inc"
+  },
+  {
+   "pair": "FUTU/USDT:USDT",
+   "symbol": "FUTUUSDT",
+   "base": "FUTU",
+   "launch": 1787212689000,
+   "age_days": 101.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "FUTU",
+   "name": "Futu Holdings"
+  },
+  {
+   "pair": "FWDI/USDT:USDT",
+   "symbol": "FWDIUSDT",
+   "base": "FWDI",
+   "launch": 1784196063000,
+   "age_days": 136.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "FWDI",
+   "name": "Forward Industries Inc"
+  },
+  {
+   "pair": "GDX/USDT:USDT",
+   "symbol": "GDXUSDT",
+   "base": "GDX",
+   "launch": 1785147482000,
+   "age_days": 125.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "GDX",
+   "name": "VanEck Gold Miners ETF"
+  },
+  {
+   "pair": "GE/USDT:USDT",
+   "symbol": "GEUSDT",
+   "base": "GE",
+   "launch": 1785489214000,
+   "age_days": 121.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "GE",
+   "name": "GE Aerospace"
+  },
+  {
+   "pair": "GEV/USDT:USDT",
+   "symbol": "GEVUSDT",
+   "base": "GEV",
+   "launch": 1783677021000,
+   "age_days": 142.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "GEV",
+   "name": "GE Vernova Inc"
+  },
+  {
+   "pair": "GIGADEVICE/USDT:USDT",
+   "symbol": "GIGADEVICEUSDT",
+   "base": "GIGADEVICE",
+   "launch": 1785230576000,
+   "age_days": 124.1,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "03986",
+   "name": "GigaDevice Semiconductor Inc"
+  },
+  {
+   "pair": "GILD/USDT:USDT",
+   "symbol": "GILDUSDT",
+   "base": "GILD",
+   "launch": 1785489556000,
+   "age_days": 121.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "GILD",
+   "name": "Gilead Sciences Inc"
+  },
+  {
+   "pair": "GLW/USDT:USDT",
+   "symbol": "GLWUSDT",
+   "base": "GLW",
+   "launch": 1782287375000,
+   "age_days": 158.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "GLW",
+   "name": "Corning Inc"
+  },
+  {
+   "pair": "GLXY/USDT:USDT",
+   "symbol": "GLXYUSDT",
+   "base": "GLXY",
+   "launch": 1794915339000,
+   "age_days": 12.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "GLXY",
+   "name": "Galaxy Digital Inc"
+  },
+  {
+   "pair": "GMESTOCK/USDT:USDT",
+   "symbol": "GMESTOCKUSDT",
+   "base": "GMESTOCK",
+   "launch": 1785147217000,
+   "age_days": 125.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "GME",
+   "name": "GameStop Corp"
+  },
+  {
+   "pair": "GOOGL/USDT:USDT",
+   "symbol": "GOOGLUSDT",
+   "base": "GOOGL",
+   "launch": 1777276478000,
+   "age_days": 216.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "GOOGL",
+   "name": "Alphabet Class A"
+  },
+  {
+   "pair": "GPRO/USDT:USDT",
+   "symbol": "GPROUSDT",
+   "base": "GPRO",
+   "launch": 1788336866000,
+   "age_days": 88.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "GPRO",
+   "name": "GoPro Inc"
+  },
+  {
+   "pair": "GRAL/USDT:USDT",
+   "symbol": "GRALUSDT",
+   "base": "GRAL",
+   "launch": 1791878227000,
+   "age_days": 47.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "GRAL",
+   "name": "GRAIL Inc"
+  },
+  {
+   "pair": "GS/USDT:USDT",
+   "symbol": "GSUSDT",
+   "base": "GS",
+   "launch": 1784799879000,
+   "age_days": 129.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "GS",
+   "name": "Goldman Sachs"
+  },
+  {
+   "pair": "GTLB/USDT:USDT",
+   "symbol": "GTLBUSDT",
+   "base": "GTLB",
+   "launch": 1789723691000,
+   "age_days": 72.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "GTLB",
+   "name": "GitLab Inc"
+  },
+  {
+   "pair": "HANMI/USDT:USDT",
+   "symbol": "HANMIUSDT",
+   "base": "HANMI",
+   "launch": 1786698543000,
+   "age_days": 107.1,
+   "kind": "stock",
+   "region": "KR",
+   "underlying": "042700",
+   "name": "Hanmi Semiconductor Co Ltd"
+  },
+  {
+   "pair": "HD/USDT:USDT",
+   "symbol": "HDUSDT",
+   "base": "HD",
+   "launch": 1787130242000,
+   "age_days": 102.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "HD",
+   "name": "Home Depot Inc"
+  },
+  {
+   "pair": "HIMS/USDT:USDT",
+   "symbol": "HIMSUSDT",
+   "base": "HIMS",
+   "launch": 1783064973000,
+   "age_days": 149.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "HIMS",
+   "name": "Hims & Hers Health"
+  },
+  {
+   "pair": "HOOD/USDT:USDT",
+   "symbol": "HOODUSDT",
+   "base": "HOOD",
+   "launch": 1776848262000,
+   "age_days": 221.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "HOOD",
+   "name": "Robinhood Markets"
+  },
+  {
+   "pair": "HORIZON/USDT:USDT",
+   "symbol": "HORIZONUSDT",
+   "base": "HORIZON",
+   "launch": 1789111889000,
+   "age_days": 79.1,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "9660HK",
+   "name": "Horizon Robotics"
+  },
+  {
+   "pair": "HPE/USDT:USDT",
+   "symbol": "HPEUSDT",
+   "base": "HPE",
+   "launch": 1782459903000,
+   "age_days": 156.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "HPE",
+   "name": "Hewlett Packard Enterprise Co"
+  },
+  {
+   "pair": "HUAHONG/USDT:USDT",
+   "symbol": "HUAHONGUSDT",
+   "base": "HUAHONG",
+   "launch": 1788761819000,
+   "age_days": 83.2,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "1347HK",
+   "name": "Hua Hong Grace Semiconductor Limited"
+  },
+  {
+   "pair": "HUT/USDT:USDT",
+   "symbol": "HUTUSDT",
+   "base": "HUT",
+   "launch": 1789983505000,
+   "age_days": 69.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "HUT",
+   "name": "Hut 8 Corp"
+  },
+  {
+   "pair": "HYUNDAI/USDT:USDT",
+   "symbol": "HYUNDAIUSDT",
+   "base": "HYUNDAI",
+   "launch": 1780541049000,
+   "age_days": 178.3,
+   "kind": "stock",
+   "region": "KR",
+   "underlying": "005380",
+   "name": "Hyundai Motor"
+  },
+  {
+   "pair": "IBIT/USDT:USDT",
+   "symbol": "IBITUSDT",
+   "base": "IBIT",
+   "launch": 1789554050000,
+   "age_days": 74.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "IBIT",
+   "name": "iShares Bitcoin Trust ETF"
+  },
+  {
+   "pair": "IBKR/USDT:USDT",
+   "symbol": "IBKRUSDT",
+   "base": "IBKR",
+   "launch": 1792750669000,
+   "age_days": 37.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "IBKR",
+   "name": "Interactive Brokers Group"
+  },
+  {
+   "pair": "IBM/USDT:USDT",
+   "symbol": "IBMUSDT",
+   "base": "IBM",
+   "launch": 1780647275000,
+   "age_days": 177.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "IBM",
+   "name": "IBM"
+  },
+  {
+   "pair": "IGV/USDT:USDT",
+   "symbol": "IGVUSDT",
+   "base": "IGV",
+   "launch": 1795087777000,
+   "age_days": 10.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "IGV",
+   "name": "iShares Expanded Tech Software ETF"
+  },
+  {
+   "pair": "INFQ/USDT:USDT",
+   "symbol": "INFQUSDT",
+   "base": "INFQ",
+   "launch": 1787738091000,
+   "age_days": 95.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "INFQ",
+   "name": "Infleqtion Inc"
+  },
+  {
+   "pair": "INTC/USDT:USDT",
+   "symbol": "INTCUSDT",
+   "base": "INTC",
+   "launch": 1776848142000,
+   "age_days": 221.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "INTC",
+   "name": "Intel"
+  },
+  {
+   "pair": "INTU/USDT:USDT",
+   "symbol": "INTUUSDT",
+   "base": "INTU",
+   "launch": 1787654148000,
+   "age_days": 96.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "INTU",
+   "name": "Intuit Inc"
+  },
+  {
+   "pair": "INTW/USDT:USDT",
+   "symbol": "INTWUSDT",
+   "base": "INTW",
+   "launch": 1784016053000,
+   "age_days": 138.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "INTW",
+   "name": "GraniteShares 2x Long INTC Daily ETF"
+  },
+  {
+   "pair": "IONQ/USDT:USDT",
+   "symbol": "IONQUSDT",
+   "base": "IONQ",
+   "launch": 1784285524000,
+   "age_days": 135.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "IONQ",
+   "name": "IonQ Inc"
+  },
+  {
+   "pair": "IREN/USDT:USDT",
+   "symbol": "IRENUSDT",
+   "base": "IREN",
+   "launch": 1780993883000,
+   "age_days": 173.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "IREN",
+   "name": "IREN Ltd"
+  },
+  {
+   "pair": "ISRG/USDT:USDT",
+   "symbol": "ISRGUSDT",
+   "base": "ISRG",
+   "launch": 1787044940000,
+   "age_days": 103.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ISRG",
+   "name": "Intuitive Surgical Inc"
+  },
+  {
+   "pair": "IWM/USDT:USDT",
+   "symbol": "IWMUSDT",
+   "base": "IWM",
+   "launch": 1778745922000,
+   "age_days": 199.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "IWM",
+   "name": "iShares Russell 2000 ETF"
+  },
+  {
+   "pair": "JD/USDT:USDT",
+   "symbol": "JDUSDT",
+   "base": "JD",
+   "launch": 1787296650000,
+   "age_days": 100.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "JD",
+   "name": "JD Com Inc"
+  },
+  {
+   "pair": "JNJ/USDT:USDT",
+   "symbol": "JNJUSDT",
+   "base": "JNJ",
+   "launch": 1785746846000,
+   "age_days": 118.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "JNJ",
+   "name": "Johnson Johnson"
+  },
+  {
+   "pair": "JPM/USDT:USDT",
+   "symbol": "JPMUSDT",
+   "base": "JPM",
+   "launch": 1785489356000,
+   "age_days": 121.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "JPM",
+   "name": "JPMorgan Chase & Co"
+  },
+  {
+   "pair": "KLAC/USDT:USDT",
+   "symbol": "KLACUSDT",
+   "base": "KLAC",
+   "launch": 1782459970000,
+   "age_days": 156.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "KLAC",
+   "name": "KLA Corp"
+  },
+  {
+   "pair": "KODEX200/USDT:USDT",
+   "symbol": "KODEX200USDT",
+   "base": "KODEX200",
+   "launch": 1786698224000,
+   "age_days": 107.1,
+   "kind": "stock",
+   "region": "KR",
+   "underlying": "069500",
+   "name": "Samsung KODEX 200 ETF"
+  },
+  {
+   "pair": "KORU/USDT:USDT",
+   "symbol": "KORUUSDT",
+   "base": "KORU",
+   "launch": 1784111653000,
+   "age_days": 137.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "KORU",
+   "name": "Direxion Daily MSCI South Korea Bull 3x ETF"
+  },
+  {
+   "pair": "KO/USDT:USDT",
+   "symbol": "KOUSDT",
+   "base": "KO",
+   "launch": 1785405618000,
+   "age_days": 122.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "KO",
+   "name": "Coca-Cola"
+  },
+  {
+   "pair": "KR/USDT:USDT",
+   "symbol": "KRUSDT",
+   "base": "KR",
+   "launch": 1795600892000,
+   "age_days": 4.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "KR",
+   "name": "The Kroger Co"
+  },
+  {
+   "pair": "KSTR/USDT:USDT",
+   "symbol": "KSTRUSDT",
+   "base": "KSTR",
+   "launch": 1784015980000,
+   "age_days": 138.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "KSTR",
+   "name": "KraneShares China T&S STR 50 Index ETF"
+  },
+  {
+   "pair": "KUAISHOU/USDT:USDT",
+   "symbol": "KUAISHOUUSDT",
+   "base": "KUAISHOU",
+   "launch": 1786430657000,
+   "age_days": 110.2,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "01024",
+   "name": "Kuaishou Technology"
+  },
+  {
+   "pair": "LAOPU/USDT:USDT",
+   "symbol": "LAOPUUSDT",
+   "base": "LAOPU",
+   "launch": 1788336754000,
+   "age_days": 88.1,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "6181HK",
+   "name": "Laopu"
+  },
+  {
+   "pair": "LENOVO/USDT:USDT",
+   "symbol": "LENOVOUSDT",
+   "base": "LENOVO",
+   "launch": 1788761645000,
+   "age_days": 83.2,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "992HK",
+   "name": "Lenovo Group Limited"
+  },
+  {
+   "pair": "LGELECTRONICS/USDT:USDT",
+   "symbol": "LGELECTRONICSUSDT",
+   "base": "LGELECTRONICS",
+   "launch": 1786698649000,
+   "age_days": 107.1,
+   "kind": "stock",
+   "region": "KR",
+   "underlying": "066570",
+   "name": "LG Electronics Inc"
+  },
+  {
+   "pair": "LITE/USDT:USDT",
+   "symbol": "LITEUSDT",
+   "base": "LITE",
+   "launch": 1778573822000,
+   "age_days": 201.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "LITE",
+   "name": "Lumentum Holdings Inc"
+  },
+  {
+   "pair": "LI/USDT:USDT",
+   "symbol": "LIUSDT",
+   "base": "LI",
+   "launch": 1795169168000,
+   "age_days": 9.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "LI",
+   "name": "Li Auto Inc"
+  },
+  {
+   "pair": "LLY/USDT:USDT",
+   "symbol": "LLYUSDT",
+   "base": "LLY",
+   "launch": 1778745824000,
+   "age_days": 199.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "LLY",
+   "name": "Eli Lilly And Co"
+  },
+  {
+   "pair": "LMT/USDT:USDT",
+   "symbol": "LMTUSDT",
+   "base": "LMT",
+   "launch": 1792660774000,
+   "age_days": 38.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "LMT",
+   "name": "Lockheed Martin Corp"
+  },
+  {
+   "pair": "LRCX/USDT:USDT",
+   "symbol": "LRCXUSDT",
+   "base": "LRCX",
+   "launch": 1782287120000,
+   "age_days": 158.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "LRCX",
+   "name": "Lam Research Corp"
+  },
+  {
+   "pair": "LULU/USDT:USDT",
+   "symbol": "LULUUSDT",
+   "base": "LULU",
+   "launch": 1791457457000,
+   "age_days": 52.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "LULU",
+   "name": "Lululemon Athletica Inc"
+  },
+  {
+   "pair": "LYTE/USDT:USDT",
+   "symbol": "LYTEUSDT",
+   "base": "LYTE",
+   "launch": 1786611728000,
+   "age_days": 108.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "LYTE",
+   "name": "Roundhill Photonics Optics ETF"
+  },
+  {
+   "pair": "MAGS/USDT:USDT",
+   "symbol": "MAGSUSDT",
+   "base": "MAGS",
+   "launch": 1787130312000,
+   "age_days": 102.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MAGS",
+   "name": "Roundhill Magnificent Seven ETF"
+  },
+  {
+   "pair": "MARA/USDT:USDT",
+   "symbol": "MARAUSDT",
+   "base": "MARA",
+   "launch": 1784285210000,
+   "age_days": 135.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MARA",
+   "name": "MARA Holdings Inc"
+  },
+  {
+   "pair": "MA/USDT:USDT",
+   "symbol": "MAUSDT",
+   "base": "MA",
+   "launch": 1785405400000,
+   "age_days": 122.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MA",
+   "name": "Mastercard"
+  },
+  {
+   "pair": "MCD/USDT:USDT",
+   "symbol": "MCDUSDT",
+   "base": "MCD",
+   "launch": 1787819322000,
+   "age_days": 94.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MCD",
+   "name": "McDonalds Corp"
+  },
+  {
+   "pair": "MDB/USDT:USDT",
+   "symbol": "MDBUSDT",
+   "base": "MDB",
+   "launch": 1788426836000,
+   "age_days": 87.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MDB",
+   "name": "Mongodb Inc"
+  },
+  {
+   "pair": "MDTSTOCK/USDT:USDT",
+   "symbol": "MDTSTOCKUSDT",
+   "base": "MDTSTOCK",
+   "launch": 1792750968000,
+   "age_days": 37.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MDT",
+   "name": "Medtronic PLC"
+  },
+  {
+   "pair": "MEITUAN/USDT:USDT",
+   "symbol": "MEITUANUSDT",
+   "base": "MEITUAN",
+   "launch": 1786430779000,
+   "age_days": 110.2,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "03690",
+   "name": "Meituan"
+  },
+  {
+   "pair": "MEITU/USDT:USDT",
+   "symbol": "MEITUUSDT",
+   "base": "MEITU",
+   "launch": 1789111809000,
+   "age_days": 79.1,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "1357HK",
+   "name": "Meitu Inc"
+  },
+  {
+   "pair": "MELI/USDT:USDT",
+   "symbol": "MELIUSDT",
+   "base": "MELI",
+   "launch": 1791797928000,
+   "age_days": 48.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MELI",
+   "name": "MercadoLibre Inc"
+  },
+  {
+   "pair": "META/USDT:USDT",
+   "symbol": "METAUSDT",
+   "base": "META",
+   "launch": 1777276332000,
+   "age_days": 216.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "META",
+   "name": "Meta Platforms"
+  },
+  {
+   "pair": "MINIMAX/USDT:USDT",
+   "symbol": "MINIMAXUSDT",
+   "base": "MINIMAX",
+   "launch": 1785230280000,
+   "age_days": 124.1,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "00100",
+   "name": "MiniMax Group Inc"
+  },
+  {
+   "pair": "MNST/USDT:USDT",
+   "symbol": "MNSTUSDT",
+   "base": "MNST",
+   "launch": 1787044790000,
+   "age_days": 103.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MNST",
+   "name": "Monster Beverage Corporation"
+  },
+  {
+   "pair": "MO/USDT:USDT",
+   "symbol": "MOUSDT",
+   "base": "MO",
+   "launch": 1786097505000,
+   "age_days": 114.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MO",
+   "name": "Altria Aroup Inc"
+  },
+  {
+   "pair": "MP/USDT:USDT",
+   "symbol": "MPUSDT",
+   "base": "MP",
+   "launch": 1791537798000,
+   "age_days": 51.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MP",
+   "name": "MP Materials Corp"
+  },
+  {
+   "pair": "MPWR/USDT:USDT",
+   "symbol": "MPWRUSDT",
+   "base": "MPWR",
+   "launch": 1795425565000,
+   "age_days": 6.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MPWR",
+   "name": "Monolithic Power Systems Inc"
+  },
+  {
+   "pair": "MRK/USDT:USDT",
+   "symbol": "MRKUSDT",
+   "base": "MRK",
+   "launch": 1787296845000,
+   "age_days": 100.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MRK",
+   "name": "Merck Co Inc"
+  },
+  {
+   "pair": "MRNA/USDT:USDT",
+   "symbol": "MRNAUSDT",
+   "base": "MRNA",
+   "launch": 1787208956000,
+   "age_days": 101.2,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MRNA",
+   "name": "Moderna Inc"
+  },
+  {
+   "pair": "MRVL/USDT:USDT",
+   "symbol": "MRVLUSDT",
+   "base": "MRVL",
+   "launch": 1778659541000,
+   "age_days": 200.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MRVL",
+   "name": "Marvell Technology"
+  },
+  {
+   "pair": "MSFT/USDT:USDT",
+   "symbol": "MSFTUSDT",
+   "base": "MSFT",
+   "launch": 1777276719000,
+   "age_days": 216.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MSFT",
+   "name": "Microsoft"
+  },
+  {
+   "pair": "MSFU/USDT:USDT",
+   "symbol": "MSFUUSDT",
+   "base": "MSFU",
+   "launch": 1789555448000,
+   "age_days": 74.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MSFU",
+   "name": "Direxion Daily MSFT Bull 2X ETF"
+  },
+  {
+   "pair": "MSTR/USDT:USDT",
+   "symbol": "MSTRUSDT",
+   "base": "MSTR",
+   "launch": 1777450622000,
+   "age_days": 214.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MSTR",
+   "name": "Strategy"
+  },
+  {
+   "pair": "MSTU/USDT:USDT",
+   "symbol": "MSTUUSDT",
+   "base": "MSTU",
+   "launch": 1787738260000,
+   "age_days": 95.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MSTU",
+   "name": "T Rex 2X Long MSTR Daily Target ETF"
+  },
+  {
+   "pair": "MU/USDT:USDT",
+   "symbol": "MUUSDT",
+   "base": "MU",
+   "launch": 1778141926000,
+   "age_days": 206.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MU",
+   "name": "Micron Technology"
+  },
+  {
+   "pair": "MUU/USDT:USDT",
+   "symbol": "MUUUSDT",
+   "base": "MUU",
+   "launch": 1784193915000,
+   "age_days": 136.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MUU",
+   "name": "Direxion Daily MU Bull 2x ETF"
+  },
+  {
+   "pair": "MVLL/USDT:USDT",
+   "symbol": "MVLLUSDT",
+   "base": "MVLL",
+   "launch": 1782813159000,
+   "age_days": 152.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MVLL",
+   "name": "GraniteShares 2x Long MRVL Daily ETF"
+  },
+  {
+   "pair": "MXL/USDT:USDT",
+   "symbol": "MXLUSDT",
+   "base": "MXL",
+   "launch": 1792660846000,
+   "age_days": 38.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "MXL",
+   "name": "Maxlinear Inc"
+  },
+  {
+   "pair": "NAVER/USDT:USDT",
+   "symbol": "NAVERUSDT",
+   "base": "NAVER",
+   "launch": 1786698427000,
+   "age_days": 107.1,
+   "kind": "stock",
+   "region": "KR",
+   "underlying": "035420",
+   "name": "Naver Corp"
+  },
+  {
+   "pair": "NBIS/USDT:USDT",
+   "symbol": "NBISUSDT",
+   "base": "NBIS",
+   "launch": 1779783295000,
+   "age_days": 187.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "NBIS",
+   "name": "Nebius Group NV"
+  },
+  {
+   "pair": "NCLD/USDT:USDT",
+   "symbol": "NCLDUSDT",
+   "base": "NCLD",
+   "launch": 1786611340000,
+   "age_days": 108.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "NCLD",
+   "name": "Roundhill Neocloud ETF"
+  },
+  {
+   "pair": "NET/USDT:USDT",
+   "symbol": "NETUSDT",
+   "base": "NET",
+   "launch": 1786008986000,
+   "age_days": 115.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "NET",
+   "name": "Cloudflare Inc"
+  },
+  {
+   "pair": "NFLX/USDT:USDT",
+   "symbol": "NFLXUSDT",
+   "base": "NFLX",
+   "launch": 1783325065000,
+   "age_days": 146.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "NFLX",
+   "name": "Netflix"
+  },
+  {
+   "pair": "NIOSTOCK/USDT:USDT",
+   "symbol": "NIOSTOCKUSDT",
+   "base": "NIOSTOCK",
+   "launch": 1795169275000,
+   "age_days": 9.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "NIO",
+   "name": "Nio Inc"
+  },
+  {
+   "pair": "NKE/USDT:USDT",
+   "symbol": "NKEUSDT",
+   "base": "NKE",
+   "launch": 1791457248000,
+   "age_days": 52.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "NKE",
+   "name": "Nike Inc"
+  },
+  {
+   "pair": "NOKIA/USDT:USDT",
+   "symbol": "NOKIAUSDT",
+   "base": "NOKIA",
+   "launch": 1780647188000,
+   "age_days": 177.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "NOK",
+   "name": "Nokia Oyj"
+  },
+  {
+   "pair": "NOW/USDT:USDT",
+   "symbol": "NOWUSDT",
+   "base": "NOW",
+   "launch": 1780563360000,
+   "age_days": 178.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "NOW",
+   "name": "ServiceNow"
+  },
+  {
+   "pair": "NUSTOCK/USDT:USDT",
+   "symbol": "NUSTOCKUSDT",
+   "base": "NUSTOCK",
+   "launch": 1791798275000,
+   "age_days": 48.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "NU",
+   "name": "Nu Holdings Ltd"
+  },
+  {
+   "pair": "NVDA/USDT:USDT",
+   "symbol": "NVDAUSDT",
+   "base": "NVDA",
+   "launch": 1778056269000,
+   "age_days": 207.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "NVDA",
+   "name": "NVIDIA"
+  },
+  {
+   "pair": "NVDL/USDT:USDT",
+   "symbol": "NVDLUSDT",
+   "base": "NVDL",
+   "launch": 1784626359000,
+   "age_days": 131.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "NVDL",
+   "name": "GraniteShares 2x Long NVDA Daily ETF"
+  },
+  {
+   "pair": "NVD/USDT:USDT",
+   "symbol": "NVDUSDT",
+   "base": "NVD",
+   "launch": 1795767913000,
+   "age_days": 2.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "NVD",
+   "name": "GraniteShares 2x Short NVDA Daily ETF"
+  },
+  {
+   "pair": "NVO/USDT:USDT",
+   "symbol": "NVOUSDT",
+   "base": "NVO",
+   "launch": 1786009451000,
+   "age_days": 115.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "NVO",
+   "name": "Novo Nordisk"
+  },
+  {
+   "pair": "NXPI/USDT:USDT",
+   "symbol": "NXPIUSDT",
+   "base": "NXPI",
+   "launch": 1795425669000,
+   "age_days": 6.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "NXPI",
+   "name": "Nxp Semiconductors N V"
+  },
+  {
+   "pair": "OKLO/USDT:USDT",
+   "symbol": "OKLOUSDT",
+   "base": "OKLO",
+   "launch": 1790078659000,
+   "age_days": 67.9,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "OKLO",
+   "name": "Oklo Inc"
+  },
+  {
+   "pair": "OKTA/USDT:USDT",
+   "symbol": "OKTAUSDT",
+   "base": "OKTA",
+   "launch": 1788168915000,
+   "age_days": 90.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "OKTA",
+   "name": "Okta Inc"
+  },
+  {
+   "pair": "ONDS/USDT:USDT",
+   "symbol": "ONDSUSDT",
+   "base": "ONDS",
+   "launch": 1780994017000,
+   "age_days": 173.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ONDS",
+   "name": "Ondas Inc"
+  },
+  {
+   "pair": "ON/USDT:USDT",
+   "symbol": "ONUSDT",
+   "base": "ON",
+   "launch": 1784626218000,
+   "age_days": 131.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ON",
+   "name": "On Semiconductor Corp"
+  },
+  {
+   "pair": "ORCL/USDT:USDT",
+   "symbol": "ORCLUSDT",
+   "base": "ORCL",
+   "launch": 1778056362000,
+   "age_days": 207.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ORCL",
+   "name": "Oracle"
+  },
+  {
+   "pair": "OUST/USDT:USDT",
+   "symbol": "OUSTUSDT",
+   "base": "OUST",
+   "launch": 1786355654000,
+   "age_days": 111.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "OUST",
+   "name": "Ouster Inc"
+  },
+  {
+   "pair": "OXY/USDT:USDT",
+   "symbol": "OXYUSDT",
+   "base": "OXY",
+   "launch": 1793349273000,
+   "age_days": 30.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "OXY",
+   "name": "Occidental Petroleum Corp"
+  },
+  {
+   "pair": "PANW/USDT:USDT",
+   "symbol": "PANWUSDT",
+   "base": "PANW",
+   "launch": 1784709504000,
+   "age_days": 130.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "PANW",
+   "name": "Palo Alto Networks Inc"
+  },
+  {
+   "pair": "PATH/USDT:USDT",
+   "symbol": "PATHUSDT",
+   "base": "PATH",
+   "launch": 1789983123000,
+   "age_days": 69.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "PATH",
+   "name": "UiPath Inc"
+  },
+  {
+   "pair": "PBR/USDT:USDT",
+   "symbol": "PBRUSDT",
+   "base": "PBR",
+   "launch": 1791798044000,
+   "age_days": 48.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "PBR",
+   "name": "Petroleo Brasileiro"
+  },
+  {
+   "pair": "PDD/USDT:USDT",
+   "symbol": "PDDUSDT",
+   "base": "PDD",
+   "launch": 1787296301000,
+   "age_days": 100.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "PDD",
+   "name": "PDD Holdings Inc"
+  },
+  {
+   "pair": "PENGSTOCK/USDT:USDT",
+   "symbol": "PENGSTOCKUSDT",
+   "base": "PENGSTOCK",
+   "launch": 1784709594000,
+   "age_days": 130.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "PENG",
+   "name": "Penguin Solutions Inc"
+  },
+  {
+   "pair": "PEP/USDT:USDT",
+   "symbol": "PEPUSDT",
+   "base": "PEP",
+   "launch": 1785405508000,
+   "age_days": 122.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "PEP",
+   "name": "PepsiCo"
+  },
+  {
+   "pair": "PFE/USDT:USDT",
+   "symbol": "PFEUSDT",
+   "base": "PFE",
+   "launch": 1793701402000,
+   "age_days": 26.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "PFE",
+   "name": "Pfizer Inc"
+  },
+  {
+   "pair": "PG/USDT:USDT",
+   "symbol": "PGUSDT",
+   "base": "PG",
+   "launch": 1792660722000,
+   "age_days": 38.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "PG",
+   "name": "Procter Gamble Co"
+  },
+  {
+   "pair": "PLTR/USDT:USDT",
+   "symbol": "PLTRUSDT",
+   "base": "PLTR",
+   "launch": 1777450480000,
+   "age_days": 214.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "PLTR",
+   "name": "Palantir Technologies"
+  },
+  {
+   "pair": "POET/USDT:USDT",
+   "symbol": "POETUSDT",
+   "base": "POET",
+   "launch": 1784193750000,
+   "age_days": 136.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "POET",
+   "name": "POET Technologies Inc"
+  },
+  {
+   "pair": "POPMART/USDT:USDT",
+   "symbol": "POPMARTUSDT",
+   "base": "POPMART",
+   "launch": 1785230486000,
+   "age_days": 124.1,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "09992",
+   "name": "Pop Mart International Group Limited"
+  },
+  {
+   "pair": "PURR/USDT:USDT",
+   "symbol": "PURRUSDT",
+   "base": "PURR",
+   "launch": 1783676933000,
+   "age_days": 142.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "PURR",
+   "name": "Hyperliquid Strategies Inc"
+  },
+  {
+   "pair": "PYPL/USDT:USDT",
+   "symbol": "PYPLUSDT",
+   "base": "PYPL",
+   "launch": 1785405333000,
+   "age_days": 122.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "PYPL",
+   "name": "PayPal Holdings Inc"
+  },
+  {
+   "pair": "QCOM/USDT:USDT",
+   "symbol": "QCOMUSDT",
+   "base": "QCOM",
+   "launch": 1779783510000,
+   "age_days": 187.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "QCOM",
+   "name": "Qualcomm"
+  },
+  {
+   "pair": "QNTX/USDT:USDT",
+   "symbol": "QNTXUSDT",
+   "base": "QNTX",
+   "launch": 1780994116000,
+   "age_days": 173.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "QNT",
+   "name": "Quantinuum"
+  },
+  {
+   "pair": "QQQ/USDT:USDT",
+   "symbol": "QQQUSDT",
+   "base": "QQQ",
+   "launch": 1778142025000,
+   "age_days": 206.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "QQQ",
+   "name": "Invesco QQQ Trust"
+  },
+  {
+   "pair": "RAM/USDT:USDT",
+   "symbol": "RAMUSDT",
+   "base": "RAM",
+   "launch": 1787653995000,
+   "age_days": 96.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "RAM",
+   "name": "Roundhill T REX 2X Long DRAM Daily Target ETF"
+  },
+  {
+   "pair": "RDDT/USDT:USDT",
+   "symbol": "RDDTUSDT",
+   "base": "RDDT",
+   "launch": 1785838016000,
+   "age_days": 117.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "RDDT",
+   "name": "Reddit"
+  },
+  {
+   "pair": "RDW/USDT:USDT",
+   "symbol": "RDWUSDT",
+   "base": "RDW",
+   "launch": 1784193845000,
+   "age_days": 136.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "RDW",
+   "name": "Redwire Corp"
+  },
+  {
+   "pair": "REGN/USDT:USDT",
+   "symbol": "REGNUSDT",
+   "base": "REGN",
+   "launch": 1785489815000,
+   "age_days": 121.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "REGN",
+   "name": "Regeneron Pharmaceuticals Inc"
+  },
+  {
+   "pair": "RIOT/USDT:USDT",
+   "symbol": "RIOTUSDT",
+   "base": "RIOT",
+   "launch": 1786522964000,
+   "age_days": 109.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "RIOT",
+   "name": "Riot Platforms Inc"
+  },
+  {
+   "pair": "RIVN/USDT:USDT",
+   "symbol": "RIVNUSDT",
+   "base": "RIVN",
+   "launch": 1784538418000,
+   "age_days": 132.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "RIVN",
+   "name": "Rivian Automotive Inc"
+  },
+  {
+   "pair": "RKLB/USDT:USDT",
+   "symbol": "RKLBUSDT",
+   "base": "RKLB",
+   "launch": 1779263322000,
+   "age_days": 193.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "RKLB",
+   "name": "Rocket Lab Corp"
+  },
+  {
+   "pair": "RUM/USDT:USDT",
+   "symbol": "RUMUSDT",
+   "base": "RUM",
+   "launch": 1790672326000,
+   "age_days": 61.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "RUM",
+   "name": "Rumble Inc"
+  },
+  {
+   "pair": "SAMSUNGEM/USDT:USDT",
+   "symbol": "SAMSUNGEMUSDT",
+   "base": "SAMSUNGEM",
+   "launch": 1786698716000,
+   "age_days": 107.1,
+   "kind": "stock",
+   "region": "KR",
+   "underlying": "009150",
+   "name": "Samsung Electro Mechanics Co Ltd"
+  },
+  {
+   "pair": "SAMSUNG/USDT:USDT",
+   "symbol": "SAMSUNGUSDT",
+   "base": "SAMSUNG",
+   "launch": 1780540679000,
+   "age_days": 178.3,
+   "kind": "stock",
+   "region": "KR",
+   "underlying": "005930",
+   "name": "Samsung Electronics Co Ltd"
+  },
+  {
+   "pair": "SDGR/USDT:USDT",
+   "symbol": "SDGRUSDT",
+   "base": "SDGR",
+   "launch": 1790078559000,
+   "age_days": 67.9,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SDGR",
+   "name": "Schrodinger Inc"
+  },
+  {
+   "pair": "SECZ/USDT:USDT",
+   "symbol": "SECZUSDT",
+   "base": "SECZ",
+   "launch": 1789727199000,
+   "age_days": 72.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SECZ",
+   "name": "Securitize Corp"
+  },
+  {
+   "pair": "SENSETIME/USDT:USDT",
+   "symbol": "SENSETIMEUSDT",
+   "base": "SENSETIME",
+   "launch": 1789111621000,
+   "age_days": 79.1,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "20HK",
+   "name": "SenseTime Group Inc"
+  },
+  {
+   "pair": "SHAZ/USDT:USDT",
+   "symbol": "SHAZUSDT",
+   "base": "SHAZ",
+   "launch": 1783500224000,
+   "age_days": 144.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SHAZ",
+   "name": "SharonAI Holdings Inc"
+  },
+  {
+   "pair": "SHEIN/USDT:USDT",
+   "symbol": "SHEINUSDT",
+   "base": "SHEIN",
+   "launch": 1787808289000,
+   "age_days": 94.2,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "00625",
+   "name": "Shein"
+  },
+  {
+   "pair": "SHOP/USDT:USDT",
+   "symbol": "SHOPUSDT",
+   "base": "SHOP",
+   "launch": 1785924124000,
+   "age_days": 116.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SHOP",
+   "name": "Shopify"
+  },
+  {
+   "pair": "SKDD/USDT:USDT",
+   "symbol": "SKDDUSDT",
+   "base": "SKDD",
+   "launch": 1786355591000,
+   "age_days": 111.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SKDD",
+   "name": "GraniteShares 2x Short SK Hynix Daily ETF"
+  },
+  {
+   "pair": "SKHYNIX/USDT:USDT",
+   "symbol": "SKHYNIXUSDT",
+   "base": "SKHYNIX",
+   "launch": 1780540536000,
+   "age_days": 178.3,
+   "kind": "stock",
+   "region": "KR",
+   "underlying": "000660",
+   "name": "Sk Hynix Inc"
+  },
+  {
+   "pair": "SKHY/USDT:USDT",
+   "symbol": "SKHYUSDT",
+   "base": "SKHY",
+   "launch": 1783737596000,
+   "age_days": 141.3,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SKHY",
+   "name": "Sk Hynix Inc Nasdaq"
+  },
+  {
+   "pair": "SKUU/USDT:USDT",
+   "symbol": "SKUUUSDT",
+   "base": "SKUU",
+   "launch": 1786355301000,
+   "age_days": 111.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SKUU",
+   "name": "GraniteShares 2x Long SK Hynix Daily ETF"
+  },
+  {
+   "pair": "SMCI/USDT:USDT",
+   "symbol": "SMCIUSDT",
+   "base": "SMCI",
+   "launch": 1782287292000,
+   "age_days": 158.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SMCI",
+   "name": "Super Micro Computer Inc"
+  },
+  {
+   "pair": "SMH/USDT:USDT",
+   "symbol": "SMHUSDT",
+   "base": "SMH",
+   "launch": 1784104673000,
+   "age_days": 137.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SMH",
+   "name": "VanEck Semiconductor ETF"
+  },
+  {
+   "pair": "SMIC/USDT:USDT",
+   "symbol": "SMICUSDT",
+   "base": "SMIC",
+   "launch": 1786522671000,
+   "age_days": 109.1,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "00981",
+   "name": "Semiconductor Manufacturing Intl Co"
+  },
+  {
+   "pair": "SMR/USDT:USDT",
+   "symbol": "SMRUSDT",
+   "base": "SMR",
+   "launch": 1793349156000,
+   "age_days": 30.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SMR",
+   "name": "NuScale Power Corporation"
+  },
+  {
+   "pair": "SMTC/USDT:USDT",
+   "symbol": "SMTCUSDT",
+   "base": "SMTC",
+   "launch": 1795425796000,
+   "age_days": 6.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SMTC",
+   "name": "Semtech Corporation"
+  },
+  {
+   "pair": "SNDK/USDT:USDT",
+   "symbol": "SNDKUSDT",
+   "base": "SNDK",
+   "launch": 1777364384000,
+   "age_days": 215.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SNDK",
+   "name": "SanDisk Corporation"
+  },
+  {
+   "pair": "SNDQ/USDT:USDT",
+   "symbol": "SNDQUSDT",
+   "base": "SNDQ",
+   "launch": 1795767819000,
+   "age_days": 2.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SNDQ",
+   "name": "Tradr 2X Short SNDK Daily ETF"
+  },
+  {
+   "pair": "SNOW/USDT:USDT",
+   "symbol": "SNOWUSDT",
+   "base": "SNOW",
+   "launch": 1783677139000,
+   "age_days": 142.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SNOW",
+   "name": "Snowflake Inc"
+  },
+  {
+   "pair": "SNPS/USDT:USDT",
+   "symbol": "SNPSUSDT",
+   "base": "SNPS",
+   "launch": 1791878176000,
+   "age_days": 47.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SNPS",
+   "name": "Synopsys Inc"
+  },
+  {
+   "pair": "SNXX/USDT:USDT",
+   "symbol": "SNXXUSDT",
+   "base": "SNXX",
+   "launch": 1784015916000,
+   "age_days": 138.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SNXX",
+   "name": "Tradr 2x Long SNDK Daily ETF"
+  },
+  {
+   "pair": "SOFI/USDT:USDT",
+   "symbol": "SOFIUSDT",
+   "base": "SOFI",
+   "launch": 1784709408000,
+   "age_days": 130.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SOFI",
+   "name": "SoFi Technologies"
+  },
+  {
+   "pair": "SONY/USDT:USDT",
+   "symbol": "SONYUSDT",
+   "base": "SONY",
+   "launch": 1783500006000,
+   "age_days": 144.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SONY",
+   "name": "Sony Group Corp"
+  },
+  {
+   "pair": "SOXL/USDT:USDT",
+   "symbol": "SOXLUSDT",
+   "base": "SOXL",
+   "launch": 1779178631000,
+   "age_days": 194.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SOXL",
+   "name": "Direxion Daily Semiconductor Bull 3x ETF"
+  },
+  {
+   "pair": "SOXS/USDT:USDT",
+   "symbol": "SOXSUSDT",
+   "base": "SOXS",
+   "launch": 1784195821000,
+   "age_days": 136.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SOXS",
+   "name": "Direxion Daily Semiconductor Bear 3x ETF"
+  },
+  {
+   "pair": "SOXX/USDT:USDT",
+   "symbol": "SOXXUSDT",
+   "base": "SOXX",
+   "launch": 1784626286000,
+   "age_days": 131.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SOXX",
+   "name": "iShares Semiconductor ETF"
+  },
+  {
+   "pair": "SPCH/USDT:USDT",
+   "symbol": "SPCHUSDT",
+   "base": "SPCH",
+   "launch": 1787212487000,
+   "age_days": 101.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SPCH",
+   "name": "Leverage Shares 2X Long Spcx daily ETF"
+  },
+  {
+   "pair": "SPCX/USDT:USDT",
+   "symbol": "SPCXUSDT",
+   "base": "SPCX",
+   "launch": 1781510821000,
+   "age_days": 167.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SPCX",
+   "name": "SpaceX"
+  },
+  {
+   "pair": "SPOT/USDT:USDT",
+   "symbol": "SPOTUSDT",
+   "base": "SPOT",
+   "launch": 1785747058000,
+   "age_days": 118.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SPOT",
+   "name": "Spotify"
+  },
+  {
+   "pair": "SPXL/USDT:USDT",
+   "symbol": "SPXLUSDT",
+   "base": "SPXL",
+   "launch": 1787737283000,
+   "age_days": 95.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SPXL",
+   "name": "Direxion Daily SP 500 Bull 3x ETF"
+  },
+  {
+   "pair": "SPY/USDT:USDT",
+   "symbol": "SPYUSDT",
+   "base": "SPY",
+   "launch": 1778745719000,
+   "age_days": 199.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SPY",
+   "name": "SPDR S&P 500 ETF Trust"
+  },
+  {
+   "pair": "SQQQ/USDT:USDT",
+   "symbol": "SQQQUSDT",
+   "base": "SQQQ",
+   "launch": 1782813258000,
+   "age_days": 152.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SQQQ",
+   "name": "ProShares UltraPro Short QQQ"
+  },
+  {
+   "pair": "SSPC/USDT:USDT",
+   "symbol": "SSPCUSDT",
+   "base": "SSPC",
+   "launch": 1785317839000,
+   "age_days": 123.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "SSPC",
+   "name": "Leverage Shares 2x Short SPCX Daily ETF"
+  },
+  {
+   "pair": "STM/USDT:USDT",
+   "symbol": "STMUSDT",
+   "base": "STM",
+   "launch": 1793093308000,
+   "age_days": 33.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "STM",
+   "name": "STMicroelectronics NV"
+  },
+  {
+   "pair": "STXX/USDT:USDT",
+   "symbol": "STXXUSDT",
+   "base": "STXX",
+   "launch": 1782376308000,
+   "age_days": 157.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "STX",
+   "name": "Seagate Technology Holdings Plc"
+  },
+  {
+   "pair": "TBT/USDT:USDT",
+   "symbol": "TBTUSDT",
+   "base": "TBT",
+   "launch": 1785317952000,
+   "age_days": 123.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TBT",
+   "name": "ProShares UltraShort 20+ Year Treasury ETF"
+  },
+  {
+   "pair": "TEAM/USDT:USDT",
+   "symbol": "TEAMUSDT",
+   "base": "TEAM",
+   "launch": 1788426526000,
+   "age_days": 87.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TEAM",
+   "name": "Atlassian Corporation"
+  },
+  {
+   "pair": "TEM/USDT:USDT",
+   "symbol": "TEMUSDT",
+   "base": "TEM",
+   "launch": 1788168828000,
+   "age_days": 90.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TEM",
+   "name": "Tempus AI Inc"
+  },
+  {
+   "pair": "TENCENT/USDT:USDT",
+   "symbol": "TENCENTUSDT",
+   "base": "TENCENT",
+   "launch": 1785230213000,
+   "age_days": 124.1,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "00700",
+   "name": "Tencent Holdings Ltd"
+  },
+  {
+   "pair": "TER/USDT:USDT",
+   "symbol": "TERUSDT",
+   "base": "TER",
+   "launch": 1782986346000,
+   "age_days": 150.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TER",
+   "name": "Teradyne Inc"
+  },
+  {
+   "pair": "TGTSTOCK/USDT:USDT",
+   "symbol": "TGTSTOCKUSDT",
+   "base": "TGTSTOCK",
+   "launch": 1795600829000,
+   "age_days": 4.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TGT",
+   "name": "Target Corporation"
+  },
+  {
+   "pair": "TJX/USDT:USDT",
+   "symbol": "TJXUSDT",
+   "base": "TJX",
+   "launch": 1795600700000,
+   "age_days": 4.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TJX",
+   "name": "Tjx Companies Inc"
+  },
+  {
+   "pair": "TLT/USDT:USDT",
+   "symbol": "TLTUSDT",
+   "base": "TLT",
+   "launch": 1789726741000,
+   "age_days": 72.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TLT",
+   "name": "iShares 20 Year Treasury Bond ETF"
+  },
+  {
+   "pair": "TMF/USDT:USDT",
+   "symbol": "TMFUSDT",
+   "base": "TMF",
+   "launch": 1785317895000,
+   "age_days": 123.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TMF",
+   "name": "Direxion Daily 20+ Year Treasury Bull 3x ETF"
+  },
+  {
+   "pair": "TMO/USDT:USDT",
+   "symbol": "TMOUSDT",
+   "base": "TMO",
+   "launch": 1794915802000,
+   "age_days": 12.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TMO",
+   "name": "Thermo Fisher Scientific Inc"
+  },
+  {
+   "pair": "TQQQ/USDT:USDT",
+   "symbol": "TQQQUSDT",
+   "base": "TQQQ",
+   "launch": 1782287214000,
+   "age_days": 158.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TQQQ",
+   "name": "ProShares UltraPro QQQ"
+  },
+  {
+   "pair": "TSEM/USDT:USDT",
+   "symbol": "TSEMUSDT",
+   "base": "TSEM",
+   "launch": 1784285287000,
+   "age_days": 135.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TSEM",
+   "name": "Tower Semiconductor Ltd"
+  },
+  {
+   "pair": "TSLA/USDT:USDT",
+   "symbol": "TSLAUSDT",
+   "base": "TSLA",
+   "launch": 1776772618000,
+   "age_days": 221.9,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TSLA",
+   "name": "Tesla Inc"
+  },
+  {
+   "pair": "TSLL/USDT:USDT",
+   "symbol": "TSLLUSDT",
+   "base": "TSLL",
+   "launch": 1784539008000,
+   "age_days": 132.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TSLL",
+   "name": "Direxion Daily TSLA Bull 2x ETF"
+  },
+  {
+   "pair": "TSM/USDT:USDT",
+   "symbol": "TSMUSDT",
+   "base": "TSM",
+   "launch": 1776845726000,
+   "age_days": 221.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TSM",
+   "name": "Taiwan Semiconductor Manufacturing Co Ltd"
+  },
+  {
+   "pair": "TTMI/USDT:USDT",
+   "symbol": "TTMIUSDT",
+   "base": "TTMI",
+   "launch": 1793005374000,
+   "age_days": 34.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TTMI",
+   "name": "TTM Technologies Inc"
+  },
+  {
+   "pair": "TTWO/USDT:USDT",
+   "symbol": "TTWOUSDT",
+   "base": "TTWO",
+   "launch": 1783325218000,
+   "age_days": 146.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TTWO",
+   "name": "Take-Two Interactive Software Inc"
+  },
+  {
+   "pair": "TWST/USDT:USDT",
+   "symbol": "TWSTUSDT",
+   "base": "TWST",
+   "launch": 1790671974000,
+   "age_days": 61.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TWST",
+   "name": "Twist Bioscience Corporation"
+  },
+  {
+   "pair": "TXN/USDT:USDT",
+   "symbol": "TXNUSDT",
+   "base": "TXN",
+   "launch": 1782986273000,
+   "age_days": 150.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TXN",
+   "name": "Texas Instruments"
+  },
+  {
+   "pair": "TZA/USDT:USDT",
+   "symbol": "TZAUSDT",
+   "base": "TZA",
+   "launch": 1784195987000,
+   "age_days": 136.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "TZA",
+   "name": "Direxion Daily Small Cap Bear 3x ETF"
+  },
+  {
+   "pair": "UBER/USDT:USDT",
+   "symbol": "UBERUSDT",
+   "base": "UBER",
+   "launch": 1786009537000,
+   "age_days": 115.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "UBER",
+   "name": "Uber Technologies Inc"
+  },
+  {
+   "pair": "UMC/USDT:USDT",
+   "symbol": "UMCUSDT",
+   "base": "UMC",
+   "launch": 1791537893000,
+   "age_days": 51.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "UMC",
+   "name": "United Microelectronics Corporation"
+  },
+  {
+   "pair": "UNH/USDT:USDT",
+   "symbol": "UNHUSDT",
+   "base": "UNH",
+   "launch": 1785489283000,
+   "age_days": 121.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "UNH",
+   "name": "UnitedHealth Group"
+  },
+  {
+   "pair": "UNITREE/USDT:USDT",
+   "symbol": "UNITREEUSDT",
+   "base": "UNITREE",
+   "launch": 1785722139000,
+   "age_days": 118.4,
+   "kind": "stock",
+   "region": "CN",
+   "underlying": "688836",
+   "name": "Unitree"
+  },
+  {
+   "pair": "URNM/USDT:USDT",
+   "symbol": "URNMUSDT",
+   "base": "URNM",
+   "launch": 1790078751000,
+   "age_days": 67.9,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "URNM",
+   "name": "Sprott Uranium Miners ETF"
+  },
+  {
+   "pair": "USAR/USDT:USDT",
+   "symbol": "USARUSDT",
+   "base": "USAR",
+   "launch": 1782202956000,
+   "age_days": 159.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "USAR",
+   "name": "USA Rare Earth Inc"
+  },
+  {
+   "pair": "USDEX/USDT:USDT",
+   "symbol": "USDEXUSDT",
+   "base": "USDEX",
+   "launch": 1791537606000,
+   "age_days": 51.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "USDE",
+   "name": "StablecoinX Inc"
+  },
+  {
+   "pair": "UVXY/USDT:USDT",
+   "symbol": "UVXYUSDT",
+   "base": "UVXY",
+   "launch": 1782376186000,
+   "age_days": 157.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "UVXY",
+   "name": "ProShares Ultra VIX Short-Term Futures ETF"
+  },
+  {
+   "pair": "VIST/USDT:USDT",
+   "symbol": "VISTUSDT",
+   "base": "VIST",
+   "launch": 1791798541000,
+   "age_days": 48.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "VIST",
+   "name": "Vista Energy SAB de CV"
+  },
+  {
+   "pair": "VKTX/USDT:USDT",
+   "symbol": "VKTXUSDT",
+   "base": "VKTX",
+   "launch": 1791538042000,
+   "age_days": 51.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "VKTX",
+   "name": "Viking Therapeutics Inc"
+  },
+  {
+   "pair": "VRT/USDT:USDT",
+   "symbol": "VRTUSDT",
+   "base": "VRT",
+   "launch": 1783677222000,
+   "age_days": 142.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "VRT",
+   "name": "Vertiv Holdings Co"
+  },
+  {
+   "pair": "VRTXSTOCK/USDT:USDT",
+   "symbol": "VRTXSTOCKUSDT",
+   "base": "VRTXSTOCK",
+   "launch": 1785924419000,
+   "age_days": 116.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "VRTX",
+   "name": "Vertex Pharmaceuticals Incorporated"
+  },
+  {
+   "pair": "VST/USDT:USDT",
+   "symbol": "VSTUSDT",
+   "base": "VST",
+   "launch": 1786611264000,
+   "age_days": 108.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "VST",
+   "name": "Vistra Corp"
+  },
+  {
+   "pair": "V/USDT:USDT",
+   "symbol": "VUSDT",
+   "base": "V",
+   "launch": 1785147377000,
+   "age_days": 125.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "V",
+   "name": "Visa Inc"
+  },
+  {
+   "pair": "WDC/USDT:USDT",
+   "symbol": "WDCUSDT",
+   "base": "WDC",
+   "launch": 1779957259000,
+   "age_days": 185.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "WDC",
+   "name": "Western Digital Corp"
+  },
+  {
+   "pair": "WENSTOCK/USDT:USDT",
+   "symbol": "WENSTOCKUSDT",
+   "base": "WENSTOCK",
+   "launch": 1784538291000,
+   "age_days": 132.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "WEN",
+   "name": "Wendys Co"
+  },
+  {
+   "pair": "WMT/USDT:USDT",
+   "symbol": "WMTUSDT",
+   "base": "WMT",
+   "launch": 1785405748000,
+   "age_days": 122.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "WMT",
+   "name": "Walmart Inc"
+  },
+  {
+   "pair": "XAG/USDT:USDT",
+   "symbol": "XAGUSDT",
+   "base": "XAG",
+   "launch": 1773024483000,
+   "age_days": 265.3,
+   "kind": "metal",
+   "region": "",
+   "underlying": "",
+   "name": "Silver"
+  },
+  {
+   "pair": "XAU/USDT:USDT",
+   "symbol": "XAUUSDT",
+   "base": "XAU",
+   "launch": 1773022440000,
+   "age_days": 265.3,
+   "kind": "metal",
+   "region": "",
+   "underlying": "",
+   "name": "XAU"
+  },
+  {
+   "pair": "XBI/USDT:USDT",
+   "symbol": "XBIUSDT",
+   "base": "XBI",
+   "launch": 1784104559000,
+   "age_days": 137.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "XBI",
+   "name": "State Street SPDR S&P Biotech ETF"
+  },
+  {
+   "pair": "XIAOMI/USDT:USDT",
+   "symbol": "XIAOMIUSDT",
+   "base": "XIAOMI",
+   "launch": 1786522867000,
+   "age_days": 109.1,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "01810",
+   "name": "Xiaomi"
+  },
+  {
+   "pair": "XLE/USDT:USDT",
+   "symbol": "XLEUSDT",
+   "base": "XLE",
+   "launch": 1784104454000,
+   "age_days": 137.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "XLE",
+   "name": "State Street Energy Select Sector SPDR ETF"
+  },
+  {
+   "pair": "XLF/USDT:USDT",
+   "symbol": "XLFUSDT",
+   "base": "XLF",
+   "launch": 1784625978000,
+   "age_days": 131.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "XLF",
+   "name": "State Street Financial Select Sector SPDR ETF"
+  },
+  {
+   "pair": "XLI/USDT:USDT",
+   "symbol": "XLIUSDT",
+   "base": "XLI",
+   "launch": 1793349774000,
+   "age_days": 30.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "XLI",
+   "name": "State Street Industrial Select Sector SPDR ETF"
+  },
+  {
+   "pair": "XLK/USDT:USDT",
+   "symbol": "XLKUSDT",
+   "base": "XLK",
+   "launch": 1784626046000,
+   "age_days": 131.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "XLK",
+   "name": "State Street Technology Select Sector SPDR ETF"
+  },
+  {
+   "pair": "XLP/USDT:USDT",
+   "symbol": "XLPUSDT",
+   "base": "XLP",
+   "launch": 1787819682000,
+   "age_days": 94.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "XLP",
+   "name": "State Street Consumer Staples Select Sector SPDR ETF"
+  },
+  {
+   "pair": "XLU/USDT:USDT",
+   "symbol": "XLUUSDT",
+   "base": "XLU",
+   "launch": 1787819581000,
+   "age_days": 94.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "XLU",
+   "name": "State Street Utilities Select Sector SPDR ETF"
+  },
+  {
+   "pair": "XLV/USDT:USDT",
+   "symbol": "XLVUSDT",
+   "base": "XLV",
+   "launch": 1784626153000,
+   "age_days": 131.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "XLV",
+   "name": "State Street Health Care Select Sector SPDR ETF"
+  },
+  {
+   "pair": "XOM/USDT:USDT",
+   "symbol": "XOMUSDT",
+   "base": "XOM",
+   "launch": 1785746925000,
+   "age_days": 118.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "XOM",
+   "name": "Exxon"
+  },
+  {
+   "pair": "XP/USDT:USDT",
+   "symbol": "XPUSDT",
+   "base": "XP",
+   "launch": 1793349099000,
+   "age_days": 30.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "XP",
+   "name": "XP Inc"
+  },
+  {
+   "pair": "YOFC/USDT:USDT",
+   "symbol": "YOFCUSDT",
+   "base": "YOFC",
+   "launch": 1788336569000,
+   "age_days": 88.1,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "6869HK",
+   "name": "Yofc"
+  },
+  {
+   "pair": "YPF/USDT:USDT",
+   "symbol": "YPFUSDT",
+   "base": "YPF",
+   "launch": 1791798406000,
+   "age_days": 48.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "YPF",
+   "name": "YPF Sociedad Anonima"
+  },
+  {
+   "pair": "ZCSH/USDT:USDT",
+   "symbol": "ZCSHUSDT",
+   "base": "ZCSH",
+   "launch": 1791878116000,
+   "age_days": 47.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ZCSH",
+   "name": "Zcash ETF"
+  },
+  {
+   "pair": "ZHIPU/USDT:USDT",
+   "symbol": "ZHIPUUSDT",
+   "base": "ZHIPU",
+   "launch": 1785230353000,
+   "age_days": 124.1,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "02513",
+   "name": "Z.AI Co Ltd"
+  },
+  {
+   "pair": "ZHONGJI/USDT:USDT",
+   "symbol": "ZHONGJIUSDT",
+   "base": "ZHONGJI",
+   "launch": 1786698826000,
+   "age_days": 107.1,
+   "kind": "stock",
+   "region": "HK",
+   "underlying": "03308",
+   "name": "ZhongJi Innolight Co Ltd"
+  },
+  {
+   "pair": "ZM/USDT:USDT",
+   "symbol": "ZMUSDT",
+   "base": "ZM",
+   "launch": 1784285148000,
+   "age_days": 135.0,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ZM",
+   "name": "Zoom Communications Inc"
+  },
+  {
+   "pair": "ZS/USDT:USDT",
+   "symbol": "ZSUSDT",
+   "base": "ZS",
+   "launch": 1789722945000,
+   "age_days": 72.1,
+   "kind": "stock",
+   "region": "US",
+   "underlying": "ZS",
+   "name": "Zscaler Inc"
+  }
+ ],
+ "skipped": {
+  "stable": 4,
+  "young": 292,
+  "other": 108
+ },
+ "shards": 12,
+ "created": "2026-11-29T10:38:12.823869Z"
+}
