@@ -3,7 +3,8 @@
   python -m flow protocol [--write]                 register / check research/flow/protocol.json
   python -m flow universe --out DIR                 top 80 crypto + 20 TradFi by 30-day turnover → universe.json, units-K.txt
   python -m flow funding --out DIR [--symbols A,B]  funding + hourly open interest of every asset (relay) → DIR/funding/*.json
-  python -m flow units --symbols A,B --out DIR      archive work units of these symbols only (the champions' check) → units-SYM.txt
+  python -m flow units --symbols A,B --out DIR [--m1]   archive work units of these symbols only (champions / edge map) → units-SYM.txt
+  python -m flow top --n 20 --out DIR              the edge map's assets: the most traded crypto (relay) → GITHUB_OUTPUT symbols
   python -m flow fetch-summary --log F --out F      the shard's archive jobs → a summary
   python -m flow merge --work DIR --out research/flow [--import]   statistics, report, forward, control room
   python -m flow import-champions --summary FILE    the champions' check (champions.json) → control room
@@ -27,7 +28,9 @@ RES = ROOT / "research/flow"
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     ap = argparse.ArgumentParser(prog="flow")
-    ap.add_argument("cmd", choices=["protocol", "universe", "funding", "units", "fetch-summary", "merge", "status", "import-champions"])
+    ap.add_argument("cmd", choices=["protocol", "universe", "funding", "units", "fetch-summary", "merge", "status", "import-champions", "top"])
+    ap.add_argument("--m1", action="store_true")
+    ap.add_argument("--n", type=int, default=20)
     ap.add_argument("--symbols", default="")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--work", type=Path)
@@ -70,7 +73,10 @@ def main(argv: list[str] | None = None) -> int:
         a.out.mkdir(parents=True, exist_ok=True)
         for sym in [x for x in a.symbols.split(",") if x]:
             doc = {"assets": [{"symbol": sym, "launch": 0, "shard": 0}]}
-            (a.out / f"units-{sym}.txt").write_text("\n".join(U.units(doc, now_ms)[0]) + "\n")
+            lines = U.units(doc, now_ms)[0]
+            if a.m1:   # one-minute bars: 2 years of trades, the book from 01.12.2025
+                lines = [x + " --m1 1" for x in lines]
+            (a.out / f"units-{sym}.txt").write_text("\n".join(lines) + "\n")
         return 0
     if a.cmd == "import-champions":
         doc = json.loads(a.summary.read_text())
@@ -87,6 +93,22 @@ def main(argv: list[str] | None = None) -> int:
 
     from aitrader.research.universe import Relay
     relay = Relay(a.server, a.run_id)
+    if a.cmd == "top":
+        from flow import universe as U
+        from intraday import data as ID
+        doc = U.build(relay, ID._instruments(relay), now_ms)
+        syms = [r["symbol"] for r in doc["assets"] if r["kind"] == "crypto"][: a.n]
+        a.out.mkdir(parents=True, exist_ok=True)
+        (a.out / "top.json").write_text(json.dumps(syms))
+        (a.out / "universe.json").write_text(json.dumps(doc))
+        a.stage = "universe"
+        status(a)          # the same top-100 refreshes the demo's focus list
+        out = os.environ.get("GITHUB_OUTPUT")
+        if out:
+            with open(out, "a") as fh:
+                fh.write(f"symbols={json.dumps(syms)}\ncsv={','.join(syms)}\n")
+        log.info("edge map assets: %s", ", ".join(syms))
+        return 0
     if a.cmd == "universe":
         from flow import universe as U
         from intraday import data as ID

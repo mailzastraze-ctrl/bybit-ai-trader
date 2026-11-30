@@ -80,3 +80,13 @@ top 100 for the whole history (survivorship); the best variant is picked on the 
 - **Control room:** «Обзор» card and «Лаборатория» → «Поток и стакан»: progress, the focus, the champions (every condition,
   limit-order execution), the exam's 30 variants, each information group's contribution, every configuration, the frozen
   forward; a variant's curve against its random base and its trades on the coin charts (`fl-` ids).
+
+## «Карта перевеса» — where the expected move beats the cost (`screener/flowmap.js`, `flow-map.yml`, manual)
+Owner, 01.12.2026: «я не верю что мы не можем найти … выигрышную стратегию … дисбалансы и реальные моменты существуют, где
+шансы высокого мат ожидания растут». Instead of another rule search: on the 20 most traded crypto perpetuals, from the trade
+archive at one-minute resolution (2 years) and the book at every minute's end (from 01.12.2025), eight events (taker-flow
+burst, large-trade burst, volume shock with a move, a liquidation-like move on 3× volume, extreme book imbalance, thin book
+with a move, an OI jump, crowded funding at settlement) and the signed price move after 1 / 5 / 15 / 60 / 240 minutes.
+Thresholds per asset from the first half (search), the trade direction from its sign, the second half out of sample;
+day-clustered t; against ≈ 4 bp (limit orders) and ≈ 15 bp (market orders) per round trip. Report
+`research/flow/edgemap/EDGEMAP.md`. A strategy is built only where the out-of-sample move clears the cost.

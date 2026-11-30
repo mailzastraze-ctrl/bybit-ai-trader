@@ -185,3 +185,26 @@ fs.writeFileSync(path.join(dir, 'universe.json'), JSON.stringify(uni));
     assert rep["primary"]["id"] == "asset-90-G4" and len(rep["ablation"]) == 24
     assert (tmp_path / "res/forward/2026-02-23.json").exists()
 
+
+
+@node
+def test_edge_map_finds_a_planted_continuation_out_of_sample(tmp_path):
+    gen = r"""
+const fs = require('fs'), zlib = require('zlib'), path = require('path'), dir = process.argv[1];
+const DAY = 864e5, t0 = Date.parse('2026-09-01T00:00:00Z'), t1 = Date.parse('2026-10-20T00:00:00Z');
+let p = 100, s = 3, drift = 0; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, tr = {};
+for (let t = t0; t <= t1; t += DAY) { const date = new Date(t).toISOString().slice(0, 10), m = [];
+  for (let k = 0; k < 1440; k++) { const q = 1e5 * (0.5 + r()), buy = r(), fl = 2 * buy - 1;
+    p *= 1 + 0.0005 * (r() - 0.5) + drift; drift = 0.8 * drift + (Math.abs(fl) > 0.97 ? 0.0003 * Math.sign(fl) : 0);
+    m.push(p, p * 1.0003, p * 0.9997, Math.round(q), Math.round(q * buy), 0, 0); }
+  const mo = date.slice(0, 7); (tr[mo] = tr[mo] || { v: 1, days: {} }).days[date] = { m, p99: 1 }; }
+for (const [mo, doc] of Object.entries(tr)) { const f = path.join(dir, 'cache', 'trades1m', 'BTCUSDT', mo + '.json.gz'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, zlib.gzipSync(JSON.stringify(doc))); }
+fs.mkdirSync(path.join(dir, 'funding'), { recursive: true });
+"""
+    subprocess.run(["node", "-e", gen, str(tmp_path)], check=True)
+    subprocess.run(["node", str(ROOT / "screener/flowmap.js"), "--cache", str(tmp_path / "cache"), "--funding", str(tmp_path / "funding"),
+                    "--symbols", "BTCUSDT", "--out", str(tmp_path / "out")], check=True, capture_output=True, text=True)
+    doc = json.loads((tmp_path / "out/edgemap.json").read_text())
+    row = next(r for r in doc["rows"] if r["group"] == "all" and r["type"] == "flow" and r["h"] == 5)
+    assert row["direction"] == "continue" and row["oos_t"] > 3 and row["oos_bp"] > 1      # the planted drift, out of sample
+    assert all(r["search"]["n"] == 0 for r in doc["rows"] if r["type"] in ("book", "thin", "oi", "fund"))   # no data → no events

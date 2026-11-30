@@ -29,6 +29,8 @@ const { spawn } = require('child_process');
 
 const DAY = 864e5, BAR = 9e5, NB = 96;
 const TR_FIELDS = ['o', 'h', 'l', 'c', 'vb', 'qv', 'bq', 'n', 'bn', 'lb', 'ls'];
+const M1_TR = ['c', 'h', 'l', 'qv', 'bq', 'lb', 'ls'];           // one-minute bars (the edge map)
+const M1_BK = ['spr', 'b10', 'a10', 'b50', 'a50'];              // the book at each minute's end (the edge map)
 const BK_FIELDS = ['spr', 'b10', 'a10', 'b50', 'a50', 'b200', 'a200', 'ns'];
 const LEVELS = [10, 50, 200];
 
@@ -91,8 +93,9 @@ function sig(x) { return Number.isFinite(x) ? +x.toPrecision(7) : null; }
 
 // ------------------------------------------------------------------------------------------ trades
 /* one day's trades → { bars: flat NB × TR_FIELDS (null = no trade), p99 } */
-function tradesDay(day0, thresholdQuote) {
+function tradesDay(day0, thresholdQuote, m1 = false) {
   const F = TR_FIELDS.length, bars = new Float64Array(NB * F).fill(NaN), first = new Float64Array(NB).fill(Infinity), last = new Float64Array(NB).fill(-Infinity);
+  const M = M1_TR.length, mb = m1 ? new Float64Array(1440 * M).fill(NaN) : null, mlast = m1 ? new Float64Array(1440).fill(-Infinity) : null;
   let quotes = new Float64Array(1 << 16), nq = 0, cols = null;
   const st = {
     line(line) {
@@ -121,6 +124,15 @@ function tradesDay(day0, thresholdQuote) {
       bars[o + 4] += q; bars[o + 5] += qt; bars[o + 7] += 1;
       if (buy) { bars[o + 6] += qt; bars[o + 8] += 1; }
       if (qt >= thresholdQuote) { if (buy) bars[o + 9] += qt; else bars[o + 10] += qt; }
+      if (mb) {
+        const mi = Math.floor((ts - day0) / 60000), q0 = mi * M;
+        if (Number.isNaN(mb[q0])) { mb[q0] = px; mb[q0 + 1] = px; mb[q0 + 2] = px; for (let j = 3; j < M; j++) mb[q0 + j] = 0; }
+        if (ts >= mlast[mi]) { mlast[mi] = ts; mb[q0] = px; }
+        if (px > mb[q0 + 1]) mb[q0 + 1] = px;
+        if (px < mb[q0 + 2]) mb[q0 + 2] = px;
+        mb[q0 + 3] += qt; if (buy) mb[q0 + 4] += qt;
+        if (qt >= thresholdQuote) { if (buy) mb[q0 + 5] += qt; else mb[q0 + 6] += qt; }
+      }
       if (nq === quotes.length) { const g = new Float64Array(quotes.length * 2); g.set(quotes); quotes = g; }
       quotes[nq++] = qt;
     },
@@ -132,20 +144,25 @@ function tradesDay(day0, thresholdQuote) {
         const j = i % F, v = bars[i];
         out[i] = Number.isNaN(v) ? null : (j < 4 ? sig(v) : j === 7 || j === 8 ? v : round(v, 2));
       }
+      if (mb) {
+        const m = new Array(1440 * M);
+        for (let i = 0; i < m.length; i++) { const v = mb[i]; m[i] = Number.isNaN(v) ? null : (i % M < 3 ? sig(v) : round(v, 0)); }
+        return { m, p99: p99 == null ? null : round(p99, 2), trades: nq };
+      }
       return { b: out, p99: p99 == null ? null : round(p99, 2), trades: nq };
     },
   };
   return st;
 }
 
-async function tradesUrlDay(sym, date, threshold) {
+async function tradesUrlDay(sym, date, threshold, m1 = false) {
   const url = `https://public.bybit.com/trading/${sym}/${sym}${date}.csv.gz`;
   for (let a = 0; a < 4; a++) {
     try {
       const res = await get(url);
       if (res.statusCode === 404) { res.resume(); return { missing: true }; }
       if (res.statusCode !== 200) { res.resume(); throw new Error(`HTTP ${res.statusCode}`); }
-      const st = tradesDay(dayMs(date), threshold);
+      const st = tradesDay(dayMs(date), threshold, m1);
       await eachLine(res.pipe(zlib.createGunzip()), st.line);
       return st.done();
     } catch (e) {
@@ -157,9 +174,9 @@ async function tradesUrlDay(sym, date, threshold) {
 }
 
 /* every missing day of one asset in [from, to]; returns counts */
-async function runTrades(sym, from, to, cache, firstDay) {
-  const today = Date.now(), months = new Map(), stats = { done: 0, cached: 0, missing: 0, failed: 0, trades: 0 };
-  const load = (date) => { const f = monthFile(cache, 'trades', sym, date); if (!months.has(f)) months.set(f, { doc: readMonth(f), dirty: false }); return months.get(f); };
+async function runTrades(sym, from, to, cache, firstDay, m1 = false) {
+  const today = Date.now(), months = new Map(), stats = { done: 0, cached: 0, missing: 0, failed: 0, trades: 0 }, kind = m1 ? 'trades1m' : 'trades';
+  const load = (date) => { const f = monthFile(cache, kind, sym, date); if (!months.has(f)) months.set(f, { doc: readMonth(f), dirty: false }); return months.get(f); };
   let threshold = Infinity;
   const start = Math.max(dayMs(from), firstDay ? dayMs(firstDay) : 0);
   // the previous day's threshold: from the cache, else computed from its archive (another unit stores that day)
@@ -168,12 +185,12 @@ async function runTrades(sym, from, to, cache, firstDay) {
   else if (!prev && (!firstDay || start - DAY >= dayMs(firstDay))) {
     try { const r = await tradesUrlDay(sym, iso(start - DAY), Infinity); if (r && r.p99) threshold = r.p99; } catch { /* first day without large trades */ }
   }
-  months.delete(monthFile(cache, 'trades', sym, iso(start - DAY)));   // never rewrite the other unit's month
+  months.delete(monthFile(cache, kind, sym, iso(start - DAY)));   // never rewrite the other unit's month
   for (let t = start; t <= dayMs(to); t += DAY) {
     const date = iso(t), m = load(date), have = m.doc.days[date];
-    if (have && (have.b || have.missing)) { stats.cached++; threshold = have.p99 || threshold; continue; }
+    if (have && (have.b || have.m || have.missing)) { stats.cached++; threshold = have.p99 || threshold; continue; }
     let r;
-    try { r = await tradesUrlDay(sym, date, threshold); } catch (e) { stats.failed++; process.stderr.write(e.message + '\n'); continue; }
+    try { r = await tradesUrlDay(sym, date, threshold, m1); } catch (e) { stats.failed++; process.stderr.write(e.message + '\n'); continue; }
     if (r.missing) {
       stats.missing++;
       if (today - t > 3 * DAY) { m.doc.days[date] = { missing: true }; m.dirty = true; }
@@ -190,8 +207,8 @@ async function runTrades(sym, from, to, cache, firstDay) {
 
 // ------------------------------------------------------------------------------------------ book
 /* a two-sided L2 book rebuilt from snapshot / delta messages, sampled at minute ends */
-function bookDay(day0) {
-  const F = BK_FIELDS.length, sums = new Float64Array(NB * F);
+function bookDay(day0, m1 = false) {
+  const F = BK_FIELDS.length, sums = new Float64Array(NB * F), MB = M1_BK.length, mins = m1 ? new Array(1440 * MB).fill(null) : null;
   let bids = new Map(), asks = new Map(), minute = -1, lastTs = -1;
   const sample = (m) => {
     const k = Math.floor((m * 60000 - day0) / BAR);
@@ -209,6 +226,13 @@ function bookDay(day0) {
       sums[o + 1 + 2 * li] += sb; sums[o + 2 + 2 * li] += sa;
     }
     sums[o + 7] += 1;
+    if (mins) {
+      const mi = m - Math.floor(day0 / 60000);
+      if (mi >= 0 && mi < 1440) {
+        const q0 = mi * MB, top = (L, side, keys) => { let x = 0; for (let i = 0; i < Math.min(L, keys.length); i++) x += keys[i] * side.get(keys[i]); return round(x, 0); };
+        mins[q0] = round((ba - bb) / mid * 1e4, 3); mins[q0 + 1] = top(10, bids, b); mins[q0 + 2] = top(10, asks, a); mins[q0 + 3] = top(50, bids, b); mins[q0 + 4] = top(50, asks, a);
+      }
+    }
   };
   const apply = (side, rows) => {
     for (const r of rows) {
@@ -236,7 +260,7 @@ function bookDay(day0) {
         const ns = sums[k * F + 7];
         for (let j = 0; j < F; j++) out[k * F + j] = j === 7 ? ns : ns > 0 ? round(sums[k * F + j] / ns, j === 0 ? 3 : 0) : null;
       }
-      return { b: out, last: lastTs };
+      return mins ? { m: mins, last: lastTs } : { b: out, last: lastTs };
     },
   };
 }
@@ -266,8 +290,8 @@ async function download(url, file) {
   }
 }
 
-async function bookFileDay(file, day0) {
-  const st = bookDay(day0);
+async function bookFileDay(file, day0, m1 = false) {
+  const st = bookDay(day0, m1);
   const p = spawn('unzip', ['-p', file], { stdio: ['ignore', 'pipe', 'inherit'] });
   const exit = new Promise((r) => p.on('close', r));
   await eachLine(p.stdout, st.line);
@@ -276,11 +300,11 @@ async function bookFileDay(file, day0) {
   return st.done();
 }
 
-async function runBook(sym, from, to, cache) {
-  const today = Date.now(), months = new Map(), stats = { done: 0, cached: 0, missing: 0, failed: 0, mb: 0 };
-  const load = (date) => { const f = monthFile(cache, 'book', sym, date); if (!months.has(f)) months.set(f, { doc: readMonth(f), dirty: false }); return months.get(f); };
+async function runBook(sym, from, to, cache, m1 = false) {
+  const today = Date.now(), months = new Map(), stats = { done: 0, cached: 0, missing: 0, failed: 0, mb: 0 }, kind = m1 ? 'book1m' : 'book';
+  const load = (date) => { const f = monthFile(cache, kind, sym, date); if (!months.has(f)) months.set(f, { doc: readMonth(f), dirty: false }); return months.get(f); };
   const need = [];
-  for (let t = dayMs(from); t <= dayMs(to); t += DAY) { const date = iso(t), have = load(date).doc.days[date]; if (have && (have.b || have.missing)) stats.cached++; else need.push(date); }
+  for (let t = dayMs(from); t <= dayMs(to); t += DAY) { const date = iso(t), have = load(date).doc.days[date]; if (have && (have.b || have.m || have.missing)) stats.cached++; else need.push(date); }
   if (!need.length) return stats;
   const list = await bookList(sym, need[0], need[need.length - 1]);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ob-'));
@@ -297,7 +321,7 @@ async function runBook(sym, from, to, cache) {
     if (next) next.catch(() => {});
     try {
       stats.mb += fs.statSync(f).size / 1e6;
-      m.doc.days[date] = await bookFileDay(f, dayMs(date)); m.dirty = true; stats.done++;
+      m.doc.days[date] = await bookFileDay(f, dayMs(date), m1); m.dirty = true; stats.done++;
     } catch (e) { stats.failed++; process.stderr.write(`${sym} ${date}: ${e.message}\n`); }
     fs.rmSync(f, { force: true });
     if (stats.done % 10 === 0) for (const [fl, x] of months) if (x.dirty) { writeMonth(fl, x.doc); x.dirty = false; }
@@ -314,13 +338,14 @@ function args(argv) { const a = {}; for (let i = 0; i < argv.length; i++) if (ar
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2), a = args(rest), t0 = Date.now();
   if (cmd === 'trades' || cmd === 'book') {
-    const st = cmd === 'trades' ? await runTrades(a.symbol, a.from, a.to, a.cache, a.first) : await runBook(a.symbol, a.from, a.to, a.cache);
-    console.log(JSON.stringify({ kind: cmd, symbol: a.symbol, ...st, seconds: Math.round((Date.now() - t0) / 1000) }));
+    const m1 = a.m1 === '1';
+    const st = cmd === 'trades' ? await runTrades(a.symbol, a.from, a.to, a.cache, a.first, m1) : await runBook(a.symbol, a.from, a.to, a.cache, m1);
+    console.log(JSON.stringify({ kind: cmd + (m1 ? '1m' : ''), symbol: a.symbol, ...st, seconds: Math.round((Date.now() - t0) / 1000) }));
     return;
   }
   if (cmd === 'parse-trades') {
     const f = a._[0], day = path.basename(f).match(/(\d{4}-\d{2}-\d{2})/)[1];
-    const st = tradesDay(dayMs(day), +(a.threshold || Infinity));
+    const st = tradesDay(dayMs(day), +(a.threshold || Infinity), a.m1 === '1');
     let s = fs.createReadStream(f);
     if (f.endsWith('.gz')) s = s.pipe(zlib.createGunzip());
     await eachLine(s, st.line);
@@ -329,7 +354,7 @@ async function main() {
   }
   if (cmd === 'parse-book') {
     const f = a._[0], day = path.basename(f).match(/(\d{4}-\d{2}-\d{2})/)[1];
-    const st = bookDay(dayMs(day));
+    const st = bookDay(dayMs(day), a.m1 === '1');
     await eachLine(fs.createReadStream(f), st.line);
     console.log(JSON.stringify(st.done()));
     return;
@@ -339,4 +364,4 @@ async function main() {
 
 if (require.main === module) main().catch((e) => { console.error(e.stack || e.message); process.exit(1); });
 
-module.exports = { TR_FIELDS, BK_FIELDS, NB, BAR, tradesDay, bookDay, readMonth, monthFile, iso, dayMs };
+module.exports = { TR_FIELDS, BK_FIELDS, M1_TR, M1_BK, NB, BAR, tradesDay, bookDay, readMonth, monthFile, iso, dayMs };
