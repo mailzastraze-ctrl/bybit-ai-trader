@@ -32,6 +32,7 @@ from datetime import timedelta
 import numpy as np
 
 from aitrader.realism import real_pnl, real_ratio
+from aitrader.reconcile import MANUAL_PREFIX, is_manual
 from aitrader.registry import Registry
 from aitrader.research.metrics import max_drawdown_from_pnl, profit_factor
 from aitrader.settings import Settings
@@ -104,6 +105,7 @@ class Learner:
     # ------------------------------------------------------------------ live trades
     def sync_trades(self, trades: list[dict]) -> int:
         known = {r["trade_id"] for r in self.reg.q("SELECT trade_id FROM live_trades")}
+        manual = self.reg.kv_get("manual_closes") or {}
         n = 0
         for t in trades:
             tid = t.get("trade_id")
@@ -111,8 +113,10 @@ class Learner:
                 continue
             if (t.get("enter_tag") or "").startswith("exec-test"):
                 continue  # execution self-test trades are not strategy evidence
+            # closed or changed by hand (on Bybit or through the bot): no strategy's result (owner, 30.11)
+            tag = (MANUAL_PREFIX if is_manual(t, manual) else "") + (t.get("enter_tag") or "")
             self.reg.upsert("live_trades", {
-                "trade_id": tid, "sleeve_id": t.get("enter_tag") or "", "pair": t.get("pair"),
+                "trade_id": tid, "sleeve_id": tag, "pair": t.get("pair"),
                 "is_short": int(bool(t.get("is_short"))), "open_date": t.get("open_date"),
                 "close_date": t.get("close_date"), "open_rate": t.get("open_rate"),
                 "close_rate": t.get("close_rate"), "profit_ratio": t.get("profit_ratio"),
@@ -141,7 +145,7 @@ class Learner:
 
     def analyze_live(self) -> None:
         rows = self.reg.q("SELECT raw, sleeve_id, pair, profit_abs, profit_ratio, stake_amount, leverage, "
-                          "exit_reason, is_short FROM live_trades")
+                          "exit_reason, is_short FROM live_trades WHERE sleeve_id NOT LIKE 'manual-%'")
         if not rows:
             return
         fam_of = {r["id"]: r["family"] for r in self.reg.q("SELECT id, family FROM strategies")}

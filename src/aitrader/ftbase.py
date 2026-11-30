@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import logging
 import os
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -27,7 +28,7 @@ from freqtrade.strategy import (
 
 from aitrader import indicators as ta
 from aitrader import oi as oimod
-from aitrader import tradfi
+from aitrader import reconcile, tradfi
 from aitrader.families import (
     EXIT_PARAMS,
     MARKET_PAIR,
@@ -40,6 +41,7 @@ from aitrader.families import (
 from aitrader.manifest import ManifestWatcher, Sleeve
 from aitrader.riskcore import EntryContext, bars_held, signal_row, size_multiplier, stake_for_risk
 from aitrader.settings import MAX_LEVERAGE
+from aitrader.util import write_json_atomic
 
 logger = logging.getLogger(__name__)
 
@@ -1139,6 +1141,26 @@ class PortfolioBase(AIBase):
         if self._watcher().refresh():
             m = self._watcher().manifest
             logger.info("Manifest v%s loaded: %d sleeves", m.version, len(m.sleeves))
+        self._positions_snapshot()
+
+    def _positions_snapshot(self) -> None:
+        """Owner, 30.11.2026: a position closed by hand on Bybit must be told apart (`aitrader.reconcile`).
+        Every few minutes the wallet is re-read from the exchange and the positions written next to the
+        manifest; the manager compares them with the bot's open trades. Reading only: no order here."""
+        if self.config.get("runmode") != RunMode.LIVE or getattr(self, "wallets", None) is None:
+            return
+        now = time.time()
+        if now - self.__dict__.get("_pos_snap_t", 0.0) < reconcile.SNAPSHOT_EVERY_S:
+            return
+        self._pos_snap_t = now
+        try:
+            self.wallets.update()
+            mpath = self.config.get("aitrader", {}).get("manifest_path") or os.environ.get(
+                "AITRADER_MANIFEST", "/data/aitrader/manifest.json")
+            write_json_atomic(reconcile.snapshot_path(Path(mpath).parent),
+                              reconcile.make_snapshot(self.wallets.get_all_positions()))
+        except Exception as e:  # noqa: BLE001 – the manager sees a stale snapshot and does nothing
+            logger.warning("positions snapshot failed: %s", e)
 
     def entries_paused(self) -> bool:
         return self._watcher().manifest.entries_paused

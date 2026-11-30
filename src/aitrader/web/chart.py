@@ -13,6 +13,7 @@ import threading
 import time
 from datetime import UTC, datetime
 
+from aitrader import reconcile
 from aitrader.registry import Registry
 from aitrader.util import iso, parse_dt
 from aitrader.web import names
@@ -103,10 +104,12 @@ def demo_trades(reg: Registry, pair: str, status: list[dict] | None = None, sinc
                    "profit_ratio, exit_reason FROM live_trades WHERE pair=? ORDER BY open_date", (pair,)):
         if str(t.get("sleeve_id") or "").startswith("exec-test"):
             continue
-        out.append({"id": t.get("trade_id"), "sid": t.get("sleeve_id"), "short": bool(t.get("is_short")),
+        manual = str(t.get("sleeve_id") or "").startswith(reconcile.MANUAL_PREFIX)  # closed by hand: out of statistics
+        out.append({"id": t.get("trade_id"), "sid": reconcile.strategy_of(t.get("sleeve_id")), "short": bool(t.get("is_short")),
                     "t0": _ms(t.get("open_date")), "t1": _ms(t.get("close_date")), "p0": t.get("open_rate"),
                     "p1": t.get("close_rate"), "pnl": t.get("profit_abs"), "ret": t.get("profit_ratio"),
-                    "why": t.get("exit_reason"), "open": False})
+                    "why": "manual" if manual and t.get("exit_reason") != "sold_on_exchange" else t.get("exit_reason"),
+                    "open": False, "manual": manual})
     for t in status or []:
         if not isinstance(t, dict) or t.get("pair") != pair or str(t.get("enter_tag") or "").startswith("exec-test"):
             continue
@@ -196,7 +199,8 @@ REASONS = {"sl": "стоп", "trail": "трейлинг-стоп", "tp": "тей
            "end": "открыта на конец данных", "liq": "ликвидация", "stop_loss": "стоп", "stoploss_on_exchange": "стоп",
            "managed_stop": "защитный стоп", "take_profit": "тейк-профит", "exit_signal": "сигнал выхода",
            "time_exit": "по времени", "custom_exit": "фиксация прибыли", "force_exit": "открыта на конец данных",
-           "roi": "тейк-профит", "trailing_stop_loss": "трейлинг-стоп"}
+           "roi": "тейк-профит", "trailing_stop_loss": "трейлинг-стоп",
+           "sold_on_exchange": "закрыта вручную на Bybit (вне статистики)", "manual": "закрыта вручную (вне статистики)"}
 
 
 def stats(rets: list[float], days: float | None = None) -> dict:

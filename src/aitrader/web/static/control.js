@@ -72,7 +72,10 @@ function renderKpis() {
   $("#kpis").innerHTML = [
     sy ? kpi("Результат системы", `<span class="${cls(sy.total)}">${sgnUsd(sy.total)}</span>${sy.pct != null ? ` <span class="dim" style="font-size:.6em">${pct(sy.pct, 2)}</span>` : ""}`,
              `${sy.closed} ${plural(sy.closed, "сделка", "сделки", "сделок")} с ${dShort(sy.since)} · ${sy.win_rate != null ? Math.round(sy.win_rate * 100) + "% в плюс · " : ""}PF ${sy.pf ?? "—"}` +
-             `${sy.open ? ` · открыто ${sy.open} (${sgnUsd(sy.open_pnl)})` : ""}<br><span class="dim">только сделки системы с запуска эксперимента: без прошлого этапа, тестов, 2 сделок ошибки (исправлена 23.11) и чужих проектов на демо-счёте</span>`)
+             `${sy.open ? ` · открыто ${sy.open} (${sgnUsd(sy.open_pnl)})` : ""}` +
+             `${sy.manual?.n ? `<br>вне статистики: закрыто вручную ${sy.manual.n} (${sgnUsd(sy.manual.pnl)})` : ""}` +
+             `${sy.manual?.pending?.length ? ` · найдено вручную закрытых позиций, ещё не сверено: ${sy.manual.pending.length}` : ""}` +
+             `<br><span class="dim">только сделки системы с запуска эксперимента: без прошлого этапа, тестов, 2 сделок ошибки (исправлена 23.11), сделок, закрытых вручную, и чужих проектов на демо-счёте</span>`)
        : kpi("Торговый капитал", usd(now, 0), ch == null ? "копим снимки" : `<span class="${cls(ch)}">${pct(ch)}</span> за 24ч`),
     sy ? kpi("Демо-счёт целиком", usd(now, 0), "баланс всего счёта: в него входят и другие проекты на том же ключе — это не результат системы") : "",
     sy ? "" : ov.experiment?.since
@@ -696,16 +699,26 @@ function renderTrades() {
   }).join("")}</tbody></table>` : `<div class="empty">Стратегии не развёрнуты.</div>`;
   const tr = S.trades?.closed || [];
   const tot = tr.reduce((a, t) => a + (+t.profit_abs || 0), 0), wins = tr.filter((t) => +t.profit_abs > 0).length;
-  const RS = {stop_loss: "стоп", stoploss_on_exchange: "стоп на бирже", managed_stop: "защитный стоп", take_profit: "тейк", exit_signal: "сигнал выхода", time_exit: "по времени", custom_exit: "фиксация прибыли", force_exit: "вручную"};
+  const RS = {stop_loss: "стоп", stoploss_on_exchange: "стоп на бирже", managed_stop: "защитный стоп", take_profit: "тейк", exit_signal: "сигнал выхода", time_exit: "по времени", custom_exit: "фиксация прибыли", force_exit: "вручную через бота", sold_on_exchange: "вручную на Bybit"};
   const hid = S.trades?.hidden || 0;
+  const man = S.ov?.system?.manual || {}, mt = man.trades || [], mp = man.pending || [];
   $("#closedSub").textContent = (tr.length ? `${tr.length} сделок системы · ${Math.round(wins / tr.length * 100)}% прибыльных · ${sgnUsd(tot)}` : "") +
-    (hid ? ` · скрыто ${hid} (прошлый этап до 23.11 16:00, тесты, 2 сделки ошибки)` : "");
+    (hid ? ` · скрыто ${hid} (прошлый этап до 23.11 16:00, тесты, 2 сделки ошибки${mt.length ? `, ${mt.length} закрыты вручную` : ""})` : "");
   $("#closed").innerHTML = tr.length ? `<table><thead><tr><th>Закрыта</th><th>Монета</th><th>Стратегия</th><th class="r nosort">Вход → выход</th><th>Причина</th><th class="r">P&L</th><th class="r">%</th></tr></thead><tbody>${tr.slice(0, 60).map((t) => {
     const s = sleeveOf(t.sleeve_id);
     return `<tr class="click" data-chart="${esc(t.pair)}" data-sid="${esc(t.sleeve_id || "")}" data-tf="${esc(s?.timeframe || "1h")}" data-t0="${new Date(t.open_date || 0).getTime() || ""}" data-t1="${new Date(t.close_date || 0).getTime() || ""}"><td class="num" data-v="${esc(t.close_date || "")}">${esc((t.close_date || "").slice(5, 16).replace("T", " "))}</td><td><b>${esc(pair(t.pair))}</b> ${pill(t.is_short ? "шорт" : "лонг", t.is_short ? "crit" : "good")}</td>
       <td data-v="${esc(UI.code(t.sleeve_id) || t.sleeve_id)}">${esc(UI.method(t.sleeve_id, famName(s?.family)))}<div class="dim mono">${UI.code(t.sleeve_id) ? "#" + esc(UI.code(t.sleeve_id)) : esc(t.sleeve_id)}</div></td><td class="r num">${t.open_rate} → ${t.close_rate}</td><td>${esc(RS[t.exit_reason] || t.exit_reason)}</td>
       <td class="r num ${cls(t.profit_abs)}">${sgnUsd(+t.profit_abs)}</td><td class="r num ${cls(t.profit_ratio)}">${pct(+t.profit_ratio)}</td></tr>`;
   }).join("")}</tbody></table>` : `<div class="empty">Закрытых сделок пока нет.</div>`;
+  // Owner, 30.11: positions closed by hand are told apart and never counted – listed here, apart
+  if (mt.length || mp.length) $("#closed").innerHTML += `<h3 style="margin:14px 0 6px">Закрыты вручную — не входят ни в какую статистику <span class="sub">${mt.length} · ${sgnUsd(+man.pnl || 0)}</span></h3>` +
+    (mp.length ? `<div class="dim" style="margin-bottom:6px">Найдено на Bybit, сверяется с ботом: ${mp.map((p) => `${esc(pair(p.pair))} ${p.side === "short" ? "шорт" : "лонг"} (${p.kind === "gone" ? "позиция закрыта" : "позиция уменьшена"})`).join(", ")}</div>` : "") +
+    (mt.length ? `<table><thead><tr><th>Закрыта</th><th>Монета</th><th>Стратегия</th><th class="r nosort">Вход → выход</th><th>Как</th><th class="r">P&L</th><th class="r">%</th></tr></thead><tbody>${mt.map((t) => {
+      const sid = t.strategy || "", s = sleeveOf(sid);
+      return `<tr class="click" data-chart="${esc(t.pair)}" data-sid="${esc(sid)}" data-tf="${esc(s?.timeframe || "1h")}" data-t0="${new Date(t.open_date || 0).getTime() || ""}" data-t1="${new Date(t.close_date || 0).getTime() || ""}"><td class="num" data-v="${esc(t.close_date || "")}">${esc((t.close_date || "").slice(5, 16).replace("T", " "))}</td><td><b>${esc(pair(t.pair))}</b> ${pill(t.is_short ? "шорт" : "лонг", t.is_short ? "crit" : "good")}</td>
+        <td data-v="${esc(UI.code(sid) || sid)}">${esc(UI.method(sid, famName(s?.family)))}<div class="dim mono">${UI.code(sid) ? "#" + esc(UI.code(sid)) : esc(sid)}</div></td><td class="r num">${t.open_rate} → ${t.close_rate}</td><td>${esc(RS[t.exit_reason] || "вручную")}</td>
+        <td class="r num ${cls(t.profit_abs)}">${sgnUsd(+t.profit_abs)}</td><td class="r num ${cls(t.profit_ratio)}">${pct(+t.profit_ratio)}</td></tr>`;
+    }).join("")}</tbody></table>` : "");
   bindCharts("#closed");
 }
 
