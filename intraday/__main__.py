@@ -26,7 +26,9 @@ log = logging.getLogger("intraday")
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     ap = argparse.ArgumentParser(prog="intraday")
-    ap.add_argument("cmd", choices=["list", "fetch", "lab", "status"])
+    ap.add_argument("cmd", choices=["list", "fetch", "lab", "status", "recheck-data", "recheck-merge"])
+    ap.add_argument("--pairs", default="MEW,MNT,UMA")
+    ap.add_argument("--raw", type=Path)
     ap.add_argument("--import", dest="do_import", action="store_true")
     ap.add_argument("--stage", default="")
     ap.add_argument("--out", type=Path, required=True)
@@ -57,6 +59,26 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.cmd == "status":
         return status(a)
+    if a.cmd == "recheck-data":
+        from intraday import recheck
+        rows = [c for i, c in enumerate(recheck.coins(a.pairs)) if i % a.shards == a.shard]
+        (a.out / "pairs.txt").write_text("\n".join(c["pair"] for c in rows))
+        if rows:
+            from aitrader.research.universe import Relay
+            n = recheck.fetch(Relay(a.server, a.run_id), rows, a.out / "candles", now_ms)
+            log.info("recheck shard %d: %d coins, %d with 2h candles", a.shard, len(rows), n)
+        return 0
+    if a.cmd == "recheck-merge":
+        from datetime import UTC, datetime
+
+        from intraday import recheck
+        docs = [json.loads(f.read_text()) for f in sorted((a.raw or a.out).rglob("rc-*.json"))]
+        doc = recheck.merge(docs)
+        created = datetime.now(UTC).isoformat(timespec="seconds")
+        (a.out / "report.json").write_text(json.dumps(doc | {"created": created}, indent=1))
+        (a.out / "REPORT.md").write_text(recheck.markdown(doc, created))
+        log.info("recheck: %d coins, confirmed %s", doc["rechecked"], doc["confirmed"] or "none")
+        return 0
     from aitrader.research.universe import Relay
     relay = Relay(a.server, a.run_id)
     if a.cmd == "list":

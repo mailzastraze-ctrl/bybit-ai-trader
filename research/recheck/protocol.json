@@ -1,0 +1,16 @@
+{
+  "registered": "2026-11-30T00:30:00+01:00",
+  "registered_before": "any run of the recheck",
+  "owner": "«Конечно сделать перепроверку, и вообще убедись, чтобы все стратегии проходили эти проверки» (30.11.2026)",
+  "question": "Does the universe screen's whole swing search (10 rules × 2h/4h/6h/12h, seven checks, the same random parameter draws) find something on this coin that it would not find on the same coin without any predictability?",
+  "null": "the coin's 2h candles, each candle's moves against the previous close mirrored around the coin's average 2h move with probability 1/2 (seeded); 4h/6h/12h built from the 2h candles in the real history too; funding kept",
+  "statistic": "the best score (Sharpe × R² × robustness) among configurations that pass all seven checks; 0 when none passes",
+  "nulls": "up to 200 null histories per coin, in batches of 20; a coin stops once 5 null searches score at least its real best (it cannot pass); a coin whose real search finds nothing needs no nulls",
+  "p_value": "p_emp = (1 + null searches ≥ real) / (1 + null searches); when none is ≥ real and ≥ 100 nulls ran, also a Gumbel tail p fitted to the positive null bests × their share; p = the tail p then, else p_emp",
+  "multiplicity": {
+    "targeted": "MEW, MNT, UMA were picked from 223 screened coins: p_adj = min(1, 223 × p) must be <= 0.05",
+    "all": "every rechecked coin: Benjamini–Hochberg at q = 0.10 over all rechecked coins"
+  },
+  "confirmed": "passes its multiplicity rule above; the label never removes a desk by itself (owner's rule) – the owner decides what trades",
+  "never": ["the null, the statistic or the thresholds are changed after a run"]
+}

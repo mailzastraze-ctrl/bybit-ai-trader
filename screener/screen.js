@@ -518,7 +518,7 @@ if (isMainThread && require.main === module) {
     wk.on('exit', () => { if (done === jobs.length && !finish.done) { finish.done = true; finish(); } });
     feed();
   }
-} else if (!isMainThread) {
+} else if (!isMainThread && !(workerData && workerData.recheck)) {   // recheck.js runs its own workers
   parentPort.on('message', (job) => {
     if (!job) { process.exit(0); }
     let r;
