@@ -331,7 +331,7 @@ def test_a_stale_strategy_does_not_dilute_the_active_ones():
 
 
 def test_benchmark_is_compared_on_the_same_observed_days_only():
-    now = utcnow()
+    now = utcnow().replace(hour=12, minute=0, second=0, microsecond=0)  # mid-day: the day windows never cut a trade
     bench = _cohort(1, 0, 90, now, edge_top=0.004, seed=3)[0] | {"id": "bench", "benchmark": True}
     top = _cohort(4, 50, 90, now, edge_top=0.0, edge_rest=0.0, seed=4)
     vs = forward.versus(top[:1], [bench], now=now)

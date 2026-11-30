@@ -131,3 +131,53 @@ fs.mkdirSync(path.join(dir, 'funding'), { recursive: true });
     assert cvd["kept"]["n"] + cvd["dropped"]["n"] + cvd["unknown"] == ch["periods"]["P1"]["base"]["n"]
     assert ch["periods"]["P2"]["variants"]["book"]["available"] is True
     assert (tmp_path / "out/CHAMPIONS.md").read_text().startswith("# Четыре чемпиона")
+
+
+@node
+def test_window_uses_only_trades_closed_before_the_date():
+    js = r"""
+const F = require(process.argv[1]), DAY = 864e5, T = Date.parse('2026-03-02T00:00:00Z');
+// three trades: closed 10 days before T, open across T (exit after T), entered after T
+const rows = [T - 20 * DAY, T - 10 * DAY, 1, 100, 110, 0, 0,  T - 3 * DAY, T + 2 * DAY, 1, 100, 90, 0, 0,  T + DAY, T + 3 * DAY, -1, 100, 95, 0, 0];
+const s = F.series(Float64Array.from(rows));
+const w = F.windowStat(s, T, 30);
+process.stdout.write(JSON.stringify({ n: w.n, sum: +w.sum.toFixed(2) }));
+"""
+    out = subprocess.run(["node", "-e", js, str(ROOT / "screener/flow.js")], capture_output=True, text=True, check=True)
+    d = json.loads(out.stdout)
+    # only the first trade: +10 % = 1 000 bp minus the round trip of bucket A (2 × (5.5 + 2) = 15 bp)
+    assert d == {"n": 1, "sum": 985.0}
+
+
+@node
+def test_flow_exam_runs_end_to_end_on_a_synthetic_market(tmp_path):
+    gen = r"""
+const fs = require('fs'), zlib = require('zlib'), path = require('path'), dir = process.argv[1];
+const DAY = 864e5, t0 = Date.parse('2025-09-01T00:00:00Z'), t1 = Date.parse('2026-02-22T00:00:00Z'), uni = { assets: [] };
+['AAAUSDT', 'BBBUSDT'].forEach((sym, si) => { let p = 10 + si, s = 5 + si; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, tr = {}, bk = {};
+  for (let t = t0; t <= t1; t += DAY) { const date = new Date(t).toISOString().slice(0, 10), b = [], ob = [];
+    for (let k = 0; k < 96; k++) { const o = p, q = 7e5 * (0.5 + r()), buy = r(); p *= 1 + 0.003 * (r() - 0.5);
+      b.push(o, Math.max(o, p) * 1.001, Math.min(o, p) * 0.999, p, q / p, q, q * buy, 100, 50, q * 0.1 * r(), q * 0.1 * r());
+      ob.push(3, 1, 1, 1e5 * r(), 1e5 * r(), 1, 1, 15); }
+    const m = date.slice(0, 7); (tr[m] = tr[m] || { v: 1, days: {} }).days[date] = { b, p99: 1 };
+    if (t >= Date.parse('2025-12-01T00:00:00Z')) (bk[m] = bk[m] || { v: 1, days: {} }).days[date] = { b: ob }; }
+  for (const [kind, docs] of [['trades', tr], ['book', bk]]) for (const [m, doc] of Object.entries(docs)) {
+    const f = path.join(dir, 'cache', kind, sym, m + '.json.gz'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, zlib.gzipSync(JSON.stringify(doc))); }
+  uni.assets.push({ symbol: sym, pair: sym.replace('USDT', '') + '/USDT:USDT', kind: 'crypto', launch: 0 }); });
+fs.mkdirSync(path.join(dir, 'funding'), { recursive: true });
+fs.writeFileSync(path.join(dir, 'universe.json'), JSON.stringify(uni));
+"""
+    subprocess.run(["node", "-e", gen, str(tmp_path)], check=True)
+    subprocess.run(["node", str(ROOT / "screener/flow.js"), "--work", str(tmp_path), "--out", str(tmp_path / "out"), "--workers", "2"],
+                   check=True, capture_output=True, text=True, timeout=300)
+    doc = json.loads((tmp_path / "out/exam.json").read_text())
+    assert len(doc["variants"]) == 30 and len(doc["assets"]) == 2 and doc["missing"] == []
+    assert doc["forward_date"] == 1771804800000            # Monday 2026-02-23: the week after the last complete day
+    for v in doc["variants"]:
+        assert len(v["pnl"]) == len(v["base"]) == doc["day_axis"]["days"]
+        assert all(t[0] >= doc["exam_start"] for t in v["trades"])
+    from flow import report as RP
+    RP.merge(tmp_path, tmp_path / "res", 1771900000000)
+    rep = json.loads((tmp_path / "res/report.json").read_text())
+    assert rep["primary"]["id"] == "asset-90-G4" and len(rep["ablation"]) == 24
+    assert (tmp_path / "res/forward/2026-02-23.json").exists()

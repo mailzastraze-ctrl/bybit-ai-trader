@@ -37,4 +37,34 @@ condition, and its own trades split into kept / dropped (Welch t: does the condi
 only trade less?). Periods by entry: 01.12.2024–30.11.2025 (no book) and 01.12.2025 → now. 64 rows: |t| > 2 about 3
 times by chance. Report: `research/flow/champions/CHAMPIONS.md`.
 
-The exam, the registered rules and the report follow in stage 2 (this document is extended before the first exam run).
+## Stage 2 — every configuration, the weekly rolling exam (`screener/flow.js`, `flow/report.py`, `flow/protocol.py`)
+Registered before the first exam run: `research/flow/protocol.json` (hash-locked; a changed spec refuses to run).
+
+**Information groups** (each configuration is tagged with the highest it uses; pools are nested): G0 price · G1 + volume ·
+G2 + order flow (taker side, large trades) · G3 + order book · G4 + OI and funding.
+
+**428 configurations.**
+- 12 families on 15m / 1h / 4h with their two natural exits (quick: stop 1.5 ATR, 8 bars; target: stop 1.5 ATR, 2R, 32 bars;
+  trend: stop 2 ATR, trail 2.5 ATR, 96 bars): taker-flow continuation with volume; flow against price (absorption /
+  exhaustion, both directions); volume climax with rejection; stop sweep and reclaim with aggressive flow; large trades;
+  reversion to the daily VWAP; VWAP break with volume and flow; book pressure; break in a thin book; bounce off a book wall;
+  price move with rising OI; against crowded funding after the turn.
+- The old search's 10 price rules (textbook parameters) on 1h / 4h, bare and with one confirmation each: trend regime
+  (EMA 200), volume ≥ 1.5× usual, taker flow, large trades, book imbalance, OI rising.
+
+**Trades.** The owner's engine without fees (funding charged); entries only ≥ 30 days into the asset's data and in liquidity
+bucket A–C known the day before; costs per trade by that bucket (5.5 bp taker per side + slippage 2 / 5 / 10 / 25 bp).
+
+**Weekly rolling exam** (Mondays from 05.01.2026). For lookback 30 / 90 / 365 days, pool G0…G4 and scope (per asset /
+market-wide): the selection sees only trades closed before the Monday and trades the next 7 days under the bot's limits
+(one position per asset, ≤ 80 open, ≤ 40 per side, 1/80 each). Selection: n ≥ 6 / 12 / 25 (market ×4); t of net bp ≥ 1.5
+(market ≥ 2); still > 0 at 1.5× costs; last third of the window not negative; sum ÷ max drawdown ≥ 1; per asset the highest
+t, market-wide the 3 highest. Base: a random configuration of the same pool for the same (date, asset) pairs, 20 seeds; and
+cash. **Verdict:** a variant works if its daily P&L beats cash and its base (one-sided Newey–West, the larger p) after Holm
+over the 30 variants. **Primary variant, named before the run:** per asset, 3 months, all information (`asset-90-G4`).
+
+**Contribution of each group:** G_k − G_{k−1} on the same days (Newey–West t). **Old selection on the same days:** «Поиск
+v3» exam S0 (the universe screen replayed, all coins). **Forward:** every Monday's picks frozen in `research/flow/forward/`.
+
+**Honesty:** no imitation of missing history (book from 01.12.2025, OI ~400 days, liquidations recorded from now); today's
+top 100 for the whole history (survivorship); the best variant is picked on the exam itself, so the forward is the clean test.
