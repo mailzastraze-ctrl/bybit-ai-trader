@@ -1,6 +1,5 @@
 name: flow-probe
-# Throwaway diagnostic on branch flow-probe: can US runners read Bybit's public trade archive
-# and the order-book archive directly (without the live server's relay)?
+# Throwaway diagnostic on branch flow-probe: order-book archive depth, sizes, speed and format.
 on:
   push:
     branches: [flow-probe]
@@ -12,23 +11,30 @@ jobs:
     steps:
       - run: |
           set +e
-          echo "== trade archive listing"
-          curl -s -o /tmp/l.html -w "public.bybit.com/trading HTTP %{http_code} size %{size_download}\n" https://public.bybit.com/trading/
-          grep -o 'href="[A-Z0-9]*USDT/"' /tmp/l.html | wc -l
-          curl -s -o /tmp/b.html -w "BTCUSDT dir HTTP %{http_code}\n" https://public.bybit.com/trading/BTCUSDT/
-          grep -o 'BTCUSDT20[0-9-]*\.csv\.gz' /tmp/b.html | sort | sed -n '1p;$p'
-          D=$(date -u -d '2 days ago' +%F)
-          for S in BTCUSDT SOLUSDT ARBUSDT MNTUSDT AAPLUSDT NVDAUSDT XAUUSDT SPYUSDT TSLAUSDT; do
-            curl -s -o /tmp/$S.gz -w "$S $D HTTP %{http_code} bytes %{size_download} time %{time_total}s speed %{speed_download}\n" https://public.bybit.com/trading/$S/$S$D.csv.gz
+          L='https://api2.bybit.com/quote/public/support/download/list-files?bizType=contract&productId=orderbook&interval=daily&periods='
+          for S in BTCUSDT SOLUSDT ARBUSDT AAPLUSDT XAUUSDT; do
+            for R in "2023-01-01 2023-01-02" "2024-06-01 2024-06-02" "2025-08-01 2025-08-02" "2025-12-01 2025-12-02" "2026-11-27 2026-11-28"; do
+              set -- $R
+              curl -s "$L&symbols=$S&startDay=$1&endDay=$2" | python3 -c 'import sys,json;d=json.load(sys.stdin);l=(d.get("result") or {}).get("list") or [];print("'$S' '$1'", d.get("ret_code"), [(x["filename"], int(x["size"])//1000000) for x in l])'
+            done
           done
-          zcat /tmp/SOLUSDT.gz | head -3; zcat /tmp/SOLUSDT.gz | wc -l; zcat /tmp/BTCUSDT.gz | wc -l
-          echo "== first day of some archives"
-          for S in AAPLUSDT XAUUSDT SPYUSDT; do curl -s https://public.bybit.com/trading/$S/ | grep -o "$S"'20[0-9-]*\.csv\.gz' | sort | head -1; done
-          echo "== other public folders"
-          curl -s https://public.bybit.com/ | grep -o 'href="[a-z_]*/"'
-          echo "== order book archive candidates"
-          for U in "https://www.bybit.com/derivatives/en/history-data" "https://quote-saas-cdn.bybit.com/" "https://api.bybit.com/v5/market/orderbook?category=linear&symbol=BTCUSDT&limit=50" "https://api2.bybit.com/quote/public/support/download/list-files?bizType=contract&productId=orderbook&symbols=BTCUSDT&interval=daily&periods=&startDay=2026-11-20&endDay=2026-11-21"; do
-            curl -s -o /tmp/x -w "%{http_code} %{size_download} $U\n" -A "Mozilla/5.0" "$U"; head -c 300 /tmp/x; echo
-          done
-          echo "== websocket host reachability (TLS only)"
-          curl -s -o /dev/null -w "stream.bybit.com HTTP %{http_code}\n" https://stream.bybit.com/v5/public/linear
+          echo "== max range per call"
+          curl -s "$L&symbols=ARBUSDT&startDay=2026-10-01&endDay=2026-11-28" | python3 -c 'import sys,json;d=json.load(sys.stdin);l=(d.get("result") or {}).get("list") or [];print(d.get("ret_code"), d.get("ret_msg"), len(l))'
+          curl -s "$L&symbols=ARBUSDT,SOLUSDT,BTCUSDT,ETHUSDT,XRPUSDT,DOGEUSDT&startDay=2026-11-27&endDay=2026-11-28" | python3 -c 'import sys,json;d=json.load(sys.stdin);l=(d.get("result") or {}).get("list") or [];print(d.get("ret_code"), d.get("ret_msg"), len(l))'
+          echo "== download speed + format"
+          U=$(curl -s "$L&symbols=ARBUSDT&startDay=2026-11-27&endDay=2026-11-27" | python3 -c 'import sys,json;print(json.load(sys.stdin)["result"]["list"][0]["url"])')
+          curl -s -o /tmp/a.zip -w "ARB ob200 HTTP %{http_code} bytes %{size_download} time %{time_total}s\n" "$U"
+          unzip -l /tmp/a.zip; unzip -p /tmp/a.zip | head -c 1500; echo; unzip -p /tmp/a.zip | wc -l
+          unzip -p /tmp/a.zip | python3 -c '
+          import sys,json
+          n=0;types={};mx=0
+          for line in sys.stdin:
+              d=json.loads(line); n+=1; types[d.get("type")]=types.get(d.get("type"),0)+1
+              mx=max(mx,len(d["data"].get("b",[]))+len(d["data"].get("a",[])))
+          print("msgs",n,types,"max levels in msg",mx)'
+          U=$(curl -s "$L&symbols=BTCUSDT&startDay=2026-11-27&endDay=2026-11-27" | python3 -c 'import sys,json;print(json.load(sys.stdin)["result"]["list"][0]["url"])')
+          curl -s -o /tmp/b.zip -w "BTC ob200 HTTP %{http_code} bytes %{size_download} time %{time_total}s\n" "$U"
+          time (unzip -p /tmp/b.zip | wc -l)
+          echo "== trading archive sizes for liquid alts, 1 day"
+          D=2026-11-28; T=0
+          for S in ETHUSDT XRPUSDT DOGEUSDT SUIUSDT PEPEUSDT 1000PEPEUSDT WIFUSDT LINKUSDT; do curl -s -o /dev/null -w "$S %{http_code} %{size_download}\n" https://public.bybit.com/trading/$S/$S$D.csv.gz; done
