@@ -1,0 +1,329 @@
+name: search3
+# «Поиск v3» (owner, 30.11.2026: «Делай весь патч и сразу деплой»; docs/SEARCH3.md, research/search3/protocol.json).
+# Research only: nothing here trades and no path below redeploys Railway or restarts the bot.
+#   plan      – what this run computes (the exam until its sealed windows are opened, then only forward dates;
+#               the grid once, then only its winner forward)
+#   list      – every crypto USDT perpetual (+ closed) through the server's EU relay, 16 shards
+#   fetch     – 2h candles + funding from each contract's launch (incremental cache per shard)
+#   panel     – every coin in one binary panel for the grid + the data inventory (step 0)
+#   exam-a/b/c – the selection exam: the universe screen replayed every 21 days, S0, S3 candidates, S3 checks
+#   grid      – 2 000 configurations on the real world, 200 null worlds, 290 planted worlds (calibration)
+#   merge     – statistics, gates, choices before the sealed periods, forward, REPORT.md → repo + control room
+on:
+  schedule:
+    - cron: "37 0 * * *"          # after 00:00 UTC: a 21-day date and the sealed windows end at midnight
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+  actions: read
+
+concurrency:
+  group: search3
+  cancel-in-progress: false
+
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      exam: ${{ steps.p.outputs.exam }}
+      exam_only: ${{ steps.p.outputs.exam_only }}
+      grid_full: ${{ steps.p.outputs.grid_full }}
+      grid_forward: ${{ steps.p.outputs.grid_forward }}
+      grid_only: ${{ steps.p.outputs.grid_only }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q numpy requests
+      - name: The registered protocol (refuses a changed spec)
+        run: python -m search3 protocol
+      - id: p
+        run: python -m search3 plan
+      - run: python -m search3 anchors --out work/anchors.json
+      - uses: actions/upload-artifact@v4
+        with: {name: s3-anchors, path: work/anchors.json, retention-days: 3}
+
+  list:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy requests
+      - run: python -m search3 list --out work/s3
+      - name: Progress → control room
+        continue-on-error: true
+        run: python -m search3 status --out work/s3 --stage list
+      - uses: actions/upload-artifact@v4
+        with: {name: s3-listing, path: work/s3/listing.json, retention-days: 3}
+
+  fetch:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy requests
+      - uses: actions/download-artifact@v4
+        with: {name: s3-listing, path: work/s3}
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/s3/cache
+          key: s3c-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: s3c-${{ matrix.shard }}-
+      - name: 2h candles + funding from launch (incremental)
+        run: python -m search3 fetch --out work/s3 --shard ${{ matrix.shard }}
+      - name: Progress → control room
+        if: always()
+        continue-on-error: true
+        run: python -m search3 status --out work/s3 --stage fetch --shard ${{ matrix.shard }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: work/s3/cache
+          key: s3c-${{ matrix.shard }}-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "s3-fetch-${{ matrix.shard }}", path: "work/s3/fetch-${{ matrix.shard }}.json", retention-days: 3}
+      - uses: actions/upload-artifact@v4
+        with: {name: "s3-cache-${{ matrix.shard }}", path: work/s3/cache, retention-days: 1}
+
+  panel:
+    needs: fetch
+    if: always() && needs.fetch.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy requests
+      - uses: actions/download-artifact@v4
+        with: {name: s3-listing, path: work/s3}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "s3-cache-*", path: work/caches}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "s3-fetch-*", path: work/fetch, merge-multiple: true}
+      - name: Panel of every coin + data inventory
+        run: python -m search3 panel --caches work/caches --listing work/s3/listing.json --fetch work/fetch --out work/panel
+      - name: Progress → control room
+        continue-on-error: true
+        run: python -m search3 status --stage panel
+      - uses: actions/upload-artifact@v4
+        with: {name: s3-panel, path: work/panel, retention-days: 1}
+
+  exam-a:
+    needs: [plan, panel]
+    if: always() && needs.panel.result == 'success' && needs.plan.outputs.exam == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q numpy requests
+      - uses: actions/download-artifact@v4
+        with: {name: s3-listing, path: work/s3}
+      - uses: actions/download-artifact@v4
+        with: {name: s3-anchors, path: work}
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/s3/cache
+          key: s3c-${{ matrix.shard }}-${{ github.run_id }}
+      - name: Progress → control room
+        if: matrix.shard == 0
+        continue-on-error: true
+        run: python -m search3 status --stage exam --message "экзамен отбора по датам"
+      - name: The universe screen replayed at every date + the passers' next 21 days
+        run: |
+          mkdir -p work/ea
+          python -m search3 pairs --listing work/s3/listing.json --shard ${{ matrix.shard }} --out work/pairs.txt
+          ONLY="${{ needs.plan.outputs.exam_only }}"
+          node screener/exam.js --mode a --data work/s3/cache --pairs-file work/pairs.txt --anchors work/anchors.json \
+            --out work/ea/ea-${{ matrix.shard }}.json --workers $(nproc) ${ONLY:+--only $ONLY}
+      - uses: actions/upload-artifact@v4
+        with: {name: "s3-ea-${{ matrix.shard }}", path: "work/ea/ea-${{ matrix.shard }}.json", retention-days: 3}
+
+  exam-b:
+    needs: exam-a
+    if: always() && needs.exam-a.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy requests
+      - uses: actions/download-artifact@v4
+        with: {name: s3-anchors, path: work}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "s3-ea-*", path: work/ea, merge-multiple: true}
+      - run: python -m search3 exam-b --exam-a work/ea --anchors work/anchors.json --out work/candidates.json
+      - uses: actions/upload-artifact@v4
+        with: {name: s3-candidates, path: work/candidates.json, retention-days: 3}
+
+  exam-c:
+    needs: [exam-b]
+    if: always() && needs.exam-b.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q numpy requests
+      - uses: actions/download-artifact@v4
+        with: {name: s3-listing, path: work/s3}
+      - uses: actions/download-artifact@v4
+        with: {name: s3-anchors, path: work}
+      - uses: actions/download-artifact@v4
+        with: {name: s3-candidates, path: work}
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/s3/cache
+          key: s3c-${{ matrix.shard }}-${{ github.run_id }}
+      - name: S3 – the 50 candidates of every date on every coin
+        run: |
+          mkdir -p work/ec
+          python -m search3 pairs --listing work/s3/listing.json --shard ${{ matrix.shard }} --out work/pairs.txt
+          node screener/exam.js --mode c --data work/s3/cache --pairs-file work/pairs.txt --anchors work/anchors.json \
+            --candidates work/candidates.json --out work/ec/ec-${{ matrix.shard }}.json --workers $(nproc)
+      - uses: actions/upload-artifact@v4
+        with: {name: "s3-ec-${{ matrix.shard }}", path: "work/ec/ec-${{ matrix.shard }}.json", retention-days: 3}
+
+  grid:
+    needs: [plan, panel, exam-c]
+    if: always() && needs.panel.result == 'success' && needs.plan.outputs.grid_full == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q numpy requests
+      - uses: actions/download-artifact@v4
+        with: {name: s3-panel, path: work/panel}
+      - name: Progress → control room
+        if: matrix.job == 0
+        continue-on-error: true
+        run: python -m search3 status --stage grid --message "2 000 конфигураций × 491 мир"
+      - name: This job's worlds (real, null, planted), each summarized
+        run: |
+          W=$(python -m search3 worlds --job ${{ matrix.job }} --jobs 16)
+          DEADLINE=$(( $(date +%s) * 1000 + 290 * 60000 ))
+          node --max-old-space-size=6144 screener/grid.js --panel work/panel --worlds "$W" --out work/worlds --workers $(nproc) --deadline $DEADLINE
+          mkdir -p work/sum
+          for d in work/worlds/*/; do
+            n=$(basename "$d")
+            python -m search3 world --dir "$d" --out "work/sum/summary-$n.json" || echo "summary failed: $n"
+            if [ "$n" != "real" ]; then rm -f "$d"/*.f32 "$d"/*.u16; fi
+          done
+      - uses: actions/upload-artifact@v4
+        with: {name: "s3-sum-${{ matrix.job }}", path: work/sum, retention-days: 7}
+      - uses: actions/upload-artifact@v4
+        if: matrix.job == 0
+        with: {name: s3-real, path: work/worlds/real, retention-days: 7}
+
+  grid-forward:
+    needs: [plan, panel]
+    if: always() && needs.panel.result == 'success' && needs.plan.outputs.grid_forward == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - uses: actions/download-artifact@v4
+        with: {name: s3-panel, path: work/panel}
+      - run: node screener/grid.js --panel work/panel --worlds real --only "${{ needs.plan.outputs.grid_only }}" --out work/gf --workers $(nproc)
+      - uses: actions/upload-artifact@v4
+        with: {name: s3-gf, path: work/gf, retention-days: 3}
+
+  merge:
+    needs: [plan, panel, exam-c, grid, grid-forward]
+    if: always() && needs.panel.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q numpy requests
+      - uses: actions/download-artifact@v4
+        with: {name: s3-panel, path: work/panel}
+      - uses: actions/download-artifact@v4
+        with: {name: s3-anchors, path: work}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "s3-ea-*", path: work/ea, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "s3-ec-*", path: work/ec, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: s3-candidates, path: work}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "s3-sum-*", path: work/sum, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: s3-real, path: work/real}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: s3-gf, path: work/gf}
+      - name: Progress → control room
+        continue-on-error: true
+        run: python -m search3 status --stage merge
+      - name: Statistics, gates, choices, forward → report + control room
+        run: |
+          python -m search3 merge --out research/search3 --panel work/panel --anchors work/anchors.json \
+            --exam-a work/ea --exam-c work/ec --candidates work/candidates.json --worlds work/sum --real work/real \
+            --grid-forward work/gf --import
+          cat research/search3/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the result
+        run: |
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/search3
+          git commit -q -m "search3: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done

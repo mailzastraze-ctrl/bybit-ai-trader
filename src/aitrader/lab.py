@@ -410,6 +410,15 @@ def apply_import(s: Settings, reg: Registry, data: dict) -> dict:
         reg.event("research", f"event lab: {len(data['event_lab'].get('variants') or [])} variants on "
                   f"{(data['event_lab'].get('data') or {}).get('coins', '?')} coins, {n_ev} with details; confirmed: "
                   f"{', '.join(conf) if conf else 'none'}", data={"lab": True})
+    if data.get("search3_status"):
+        from aitrader import search3lab
+        search3lab.store_status(reg, data["search3_status"])
+    if data.get("search3"):
+        from aitrader import search3lab
+        n_s3 = search3lab.store_report(reg, data["search3"])
+        g = (data["search3"].get("grid") or {}).get("chosen") or {}
+        reg.event("research", f"search v3: selection exam and market-wide grid, {n_s3} details; grid "
+                  f"{'confirmed' if g.get('confirmed') else 'not confirmed'}", data={"lab": True})
     uni = apply_universe(s, reg, data["universe_screen"]) if data.get("universe_screen") else None
     if not data.get("experiments_full") and not data.get("candidates"):
         return {"experiments": 0, "candidates": 0, "forward": fw, **({"universe": uni} if uni else {})}

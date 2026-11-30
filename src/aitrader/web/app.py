@@ -286,6 +286,23 @@ def event_lab_variant(vid: str) -> dict:
     return v
 
 
+@app.get("/api/search3", dependencies=[Depends(auth)])
+def search3_overview() -> dict:
+    """«Поиск v3»: the selection exam, the market-wide grid, the calibration, the shadow forward."""
+    from aitrader import search3lab
+    return search3lab.overview(reg())
+
+
+@app.get("/api/search3/detail", dependencies=[Depends(auth)])
+def search3_detail(id: str) -> dict:  # noqa: A002
+    """One exam portfolio or grid configuration: curve, per coin, its trades."""
+    from aitrader import search3lab
+    d = search3lab.detail(reg(), id)
+    if d is None:
+        raise HTTPException(404, "unknown detail")
+    return d
+
+
 @app.get("/api/desks/options", dependencies=[Depends(auth)])
 def desk_options(pair: str) -> dict:
     from aitrader.web import desks_api
