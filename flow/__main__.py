@@ -2,7 +2,8 @@
 
   python -m flow protocol [--write]                 register / check research/flow/protocol.json
   python -m flow universe --out DIR                 top 80 crypto + 20 TradFi by 30-day turnover → universe.json, units-K.txt
-  python -m flow funding --out DIR                  funding + hourly open interest of every asset (relay) → DIR/funding/*.json
+  python -m flow funding --out DIR [--symbols A,B]  funding + hourly open interest of every asset (relay) → DIR/funding/*.json
+  python -m flow units --symbols A,B --out DIR      archive work units of these symbols only (the champions' check) → units-SYM.txt
   python -m flow fetch-summary --log F --out F      the shard's archive jobs → a summary
   python -m flow merge --work DIR --out research/flow [--import]   statistics, report, forward, control room
   python -m flow status --stage S [--shard K] [--summary F] [--message M]     progress for the control room
@@ -25,7 +26,8 @@ RES = ROOT / "research/flow"
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     ap = argparse.ArgumentParser(prog="flow")
-    ap.add_argument("cmd", choices=["protocol", "universe", "funding", "fetch-summary", "merge", "status"])
+    ap.add_argument("cmd", choices=["protocol", "universe", "funding", "units", "fetch-summary", "merge", "status"])
+    ap.add_argument("--symbols", default="")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--work", type=Path)
     ap.add_argument("--log", type=Path)
@@ -62,6 +64,13 @@ def main(argv: list[str] | None = None) -> int:
         a.out.write_text(json.dumps(s))
         log.info("shard %s: %s", a.shard, s)
         return 0
+    if a.cmd == "units":
+        from flow import universe as U
+        a.out.mkdir(parents=True, exist_ok=True)
+        for sym in [x for x in a.symbols.split(",") if x]:
+            doc = {"assets": [{"symbol": sym, "launch": 0, "shard": 0}]}
+            (a.out / f"units-{sym}.txt").write_text("\n".join(U.units(doc, now_ms)[0]) + "\n")
+        return 0
     if a.cmd == "merge":
         from flow import report as RP
         return RP.merge(a.work, a.out or RES, now_ms, do_import=a.do_import, server=a.server, run_id=a.run_id)
@@ -81,7 +90,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.cmd == "funding":
         from aitrader.research.universe import download_funding
-        doc = json.loads((a.out / "universe.json").read_text())
+        if a.symbols:
+            doc = {"assets": [{"symbol": x, "pair": x[:-4] + "/USDT:USDT", "launch": 0} for x in a.symbols.split(",") if x]}
+        else:
+            doc = json.loads((a.out / "universe.json").read_text())
         folder, failed = a.out / "funding", []
         for r in doc["assets"]:
             coin = {"pair": r["pair"], "symbol": r["symbol"], "launch": r.get("launch") or 0}

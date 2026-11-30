@@ -25,7 +25,7 @@ N_CRYPTO, N_TRADFI = 80, 20
 CANDIDATES = 260                   # crypto candidates by 24h turnover before the 30-day median
 SHARDS = 20
 HEAVY = ("BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT")
-TRADES_DAYS = 730
+TRADES_DAYS = 760                 # 2 years + a month of warm-up for the indicators
 BOOK_FROM = "2025-12-01"           # ob200 for every day since (ob500 before 21.08.2025)
 DAY_MS = 86_400_000
 

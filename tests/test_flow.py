@@ -74,7 +74,60 @@ def test_universe_units_and_shards():
     btc = u[0]
     trades = [x for x in btc if x.startswith("trades")]
     book = [x for x in btc if x.startswith("book")]
-    assert trades[0] == "trades --symbol BTCUSDT --from 2026-11-01 --to 2026-11-27 --first 2024-11-28"
-    assert len(trades) == 25 and book[0].startswith("book --symbol BTCUSDT --from 2026-11-01") and book[-1].endswith("--to 2025-12-31")
+    assert trades[0] == "trades --symbol BTCUSDT --from 2026-11-01 --to 2026-11-27 --first 2024-10-29"
+    assert len(trades) == 26 and book[0].startswith("book --symbol BTCUSDT --from 2026-11-01") and book[-1].endswith("--to 2025-12-31")
     aapl = u[U.shard_of("AAPLUSDT")]
     assert aapl[-1] == "book --symbol AAPLUSDT --from 2026-10-19 --to 2026-10-31"
+
+
+@node
+def test_features_use_no_future_bars():
+    js = r"""
+const FL = require(process.argv[1]);
+const n = 400, mk = (seed) => { let s = seed; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const d = { t: new Float64Array(n), o: new Float64Array(n), h: new Float64Array(n), l: new Float64Array(n), c: new Float64Array(n),
+    qv: new Float32Array(n), bq: new Float32Array(n), lb: new Float32Array(n), ls: new Float32Array(n), b50: new Float32Array(n), a50: new Float32Array(n) };
+  for (let i = 0; i < n; i++) { d.t[i] = 1.7e12 + i * 72e5; d.c[i] = d.o[i] = d.h[i] = d.l[i] = 100 + r(); d.qv[i] = 1 + r(); d.bq[i] = d.qv[i] * r();
+    d.lb[i] = r(); d.ls[i] = r(); d.b50[i] = r(); d.a50[i] = r(); } return d; };
+const a = mk(3), b = mk(3), cut = 300;
+for (let i = cut + 1; i < n; i++) { b.qv[i] *= 7; b.bq[i] = 0; b.lb[i] = 9; b.b50[i] = 0; b.c[i] *= 2; }
+const oi = { t: Array.from({ length: n * 2 }, (_, k) => 1.7e12 + k * 36e5), oi: Array.from({ length: n * 2 }, (_, k) => 1000 + k) };
+const oiB = { t: oi.t, oi: oi.oi.map((x, k) => (oi.t[k] > a.t[cut] + 72e5 ? x * 3 : x)) };
+const f = (d, o) => [FL.relVolume(d, 12)[cut], FL.flowShare(d, 4)[cut], FL.bigShare(d, 4)[cut], FL.bookImbalance(d, 50)[cut], FL.oiChange(d, 72e5, o, 24)[cut]];
+process.stdout.write(JSON.stringify([f(a, oi), f(b, oiB)]));
+"""
+    out = subprocess.run(["node", "-e", js, str(ROOT / "screener/flowlib.js")], capture_output=True, text=True, check=True)
+    x, y = json.loads(out.stdout)
+    assert all(v is not None for v in x) and x == y
+
+
+@node
+def test_champions_check_runs_on_a_synthetic_coin(tmp_path):
+    gen = r"""
+const fs = require('fs'), zlib = require('zlib'), path = require('path'), dir = process.argv[1];
+const DAY = 864e5, t0 = Date.parse('2024-11-01T00:00:00Z'), t1 = Date.parse('2026-01-31T00:00:00Z');
+let p = 1, s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+const tr = {}, bk = {};
+for (let t = t0; t <= t1; t += DAY) { const date = new Date(t).toISOString().slice(0, 10), b = [], ob = [];
+  for (let k = 0; k < 96; k++) { const o = p; p *= 1 + 0.004 * (r() - 0.5); const q = 1e5 * (0.5 + r());
+    b.push(o, Math.max(o, p) * 1.001, Math.min(o, p) * 0.999, p, q / p, q, q * r(), 100, 50, q * 0.05 * r(), q * 0.05 * r());
+    ob.push(5, 1, 1, 1e5 * r(), 1e5 * r(), 1, 1, 15); }
+  const m = date.slice(0, 7);
+  (tr[m] = tr[m] || { v: 1, days: {} }).days[date] = { b, p99: 1 };
+  if (t >= Date.parse('2025-12-01T00:00:00Z')) (bk[m] = bk[m] || { v: 1, days: {} }).days[date] = { b: ob }; }
+for (const [kind, docs] of [['trades', tr], ['book', bk]]) for (const [m, doc] of Object.entries(docs)) {
+  const f = path.join(dir, 'cache', kind, 'MNTUSDT', m + '.json.gz'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, zlib.gzipSync(JSON.stringify(doc))); }
+fs.mkdirSync(path.join(dir, 'funding'), { recursive: true });
+"""
+    subprocess.run(["node", "-e", gen, str(tmp_path)], check=True)
+    subprocess.run(["node", str(ROOT / "screener/flowchamp.js"), "--cache", str(tmp_path / "cache"), "--funding", str(tmp_path / "funding"),
+                    "--out", str(tmp_path / "out"), "--only", "MNTUSDT"], check=True, capture_output=True, text=True)
+    doc = json.loads((tmp_path / "out/champions.json").read_text())
+    ch = doc["champions"][0]
+    assert ch["sym"] == "MNTUSDT" and ch["periods"]["P1"]["base"]["n"] > 10 and ch["periods"]["P2"]["base"]["n"] > 0
+    p1 = ch["periods"]["P1"]["variants"]
+    assert p1["book"]["available"] is False and p1["cvd"]["available"] is True
+    cvd = p1["cvd"]
+    assert cvd["kept"]["n"] + cvd["dropped"]["n"] + cvd["unknown"] == ch["periods"]["P1"]["base"]["n"]
+    assert ch["periods"]["P2"]["variants"]["book"]["available"] is True
+    assert (tmp_path / "out/CHAMPIONS.md").read_text().startswith("# Четыре чемпиона")

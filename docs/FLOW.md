@@ -26,4 +26,15 @@ OBV / MFI / VWAP but no search rule used them; nobody looked at who traded (take
 - **Liquidations:** Bybit keeps no history; they are recorded from now on (no imitation of the past).
 The runners read the archives directly (checked 30.11: BTC's trades of one day 41 MB in 0.6 s; ARB's book 44 MB).
 
+## The four champions first (`screener/flowchamp.js`, `flow-champions.yml`, manual)
+Owner: «Для того чтобы было проще, лучше было бы запустить проверку с новыми мозгами трейдера на первых 4 стратегиях
+чемпионах наших». MNT MACD 2h, UMA Bollinger reversion 4h, ARB EMA cross 4h, MEW RSI reversion 2h (the universe screen's
+configurations, `research/recheck/report.json`), each on its own coin from the trade archive's bars: as it is, and with one
+new entry condition at the signal bar – volume ≥ usual (and ≥ 1.5×), taker flow of the last 4 bars on the trade's side,
+large taker trades on the trade's side, book imbalance (best 50 levels) on the trade's side, OI up over 24 h, funding not
+crowded (≤ +0.01 % for a long, ≥ −0.01 % for a short), and ≥ 3 of 5 agreeing. Two readings: the strategy re-run with the
+condition, and its own trades split into kept / dropped (Welch t: does the condition separate good from bad trades or
+only trade less?). Periods by entry: 01.12.2024–30.11.2025 (no book) and 01.12.2025 → now. 64 rows: |t| > 2 about 3
+times by chance. Report: `research/flow/champions/CHAMPIONS.md`.
+
 The exam, the registered rules and the report follow in stage 2 (this document is extended before the first exam run).
