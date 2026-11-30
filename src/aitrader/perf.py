@@ -13,6 +13,9 @@ the fixes, part came from other projects on the demo account".
   (`DEFECT_TRADES`, plus any id in kv `perf_exclude`): trades 28 (BTC) and 36 (DOT) of 23.11 – a guest
   entered on a candle that already carried its own exit and left on the next 15m candle, a trade its
   backtest never makes (fixed the same evening, PR #33).
+* Out, and listed apart (`manual`): trades a person closed or changed by hand – on Bybit outside the
+  bot (`aitrader.reconcile`) or through the bot – stored as `manual-<strategy>` (owner, 30.11: «моё
+  ручное действие должно отличаться системой, не учитываться в статистику»).
 * The curve is the cumulative realised P&L at each close, plus the open trades at their current
   value as the last point. Percentages are of the account value at the start (a reference only)."""
 
@@ -24,7 +27,7 @@ from datetime import UTC, datetime
 from aitrader.util import iso, parse_dt
 
 SYSTEM_SINCE = "2026-11-23T15:57:00Z"
-NOT_SYSTEM = ("exec-test", "core-")
+NOT_SYSTEM = ("exec-test", "core-", "manual-")
 DEFECT_TRADES = {"28": "guest entered on its own exit candle (fixed in PR #33, 23.11)",
                  "36": "guest entered on its own exit candle (fixed in PR #33, 23.11)"}
 
@@ -105,7 +108,26 @@ def overview(reg, open_trades: list[dict] | None = None) -> dict:
     out = summary(trades, open_trades, start, base, epochs)
     n_all = (reg.one("SELECT COUNT(*) n FROM live_trades") or {}).get("n") or 0
     out["excluded"] = int(n_all) - len(trades)
+    out["manual"] = manual(reg, start)
     return out
+
+
+def manual(reg, start: datetime | None = None) -> dict:
+    """Trades closed or changed by hand since the clean start: out of every figure, shown apart."""
+    from aitrader.reconcile import strategy_of
+    start = start or since()
+    rows = []
+    for r in reg.q("SELECT trade_id, sleeve_id, pair, is_short, open_date, close_date, open_rate, close_rate, "
+                   "profit_ratio, profit_abs, exit_reason FROM live_trades WHERE sleeve_id LIKE 'manual-%' "
+                   "ORDER BY close_date DESC"):
+        od = parse_dt(r.get("open_date"))
+        if od is None or od < start:
+            continue
+        rows.append({**r, "strategy": strategy_of(r.get("sleeve_id"))})
+    pending = [{"trade_id": k, **v} for k, v in ((reg.kv_get("reconcile") or {}).get("pending") or {}).items()
+               if v.get("kind") in ("gone", "smaller")]
+    return {"n": len(rows), "pnl": round(sum(float(r.get("profit_abs") or 0) for r in rows), 2),
+            "trades": rows, "pending": pending}
 
 
 # ---------------------------------------------------------------------------- the company as a whole

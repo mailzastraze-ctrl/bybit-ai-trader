@@ -45,6 +45,7 @@ _Last updated: 2026-11-30 («Поиск v3» research lab added; experiment 2: e
   - lab import age, disk free + MB/day + days to full;
   - forward summary and `v3=[…]` (data quality of the v3 recording, no returns);
   - `flags=` red flags.
+- **Closed by hand** (owner, 30.11; `aitrader/reconcile.py`): a position closed or reduced on Bybit outside the bot is found within ~10 min, the trade is settled from the exchange (coin and limits free, its stop cancelled) and kept out of every statistic; listed apart in the control room. `HEALTH … outside=[manual N, pending N]`; red flags `closed outside the bot, still open: …`, `position bigger than the bot's trade: …`, `positions snapshot stale`.
 - **Activity:** `HEALTH … entries_24h=N (L/S) desks=[…]`; hourly `SIGNALS` line (signal journal: signals of 7 days, taken, why not) and `SIGCHECK` line (every signal on the bot's own candles since the experiment start: taken / coin busy / missed).
 - **Red flags:**
   - `no entry > 6h` (the demo stopped entering); `signals not acted on N` (≥ 3 signals on the bot's own candles without an entry or a busy coin);

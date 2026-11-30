@@ -94,6 +94,14 @@ class FtClient:
         return self._post("forceenter", {"pair": pair, "side": side, "stakeamount": stake,
                                          "entry_tag": tag, "ordertype": "market"})
 
+    def reload_trade(self, trade_id: int) -> dict:
+        """Freqtrade's own recovery for a trade changed on the exchange outside the bot: it reads the
+        pair's orders since the trade opened, books the ones it did not place (`sold_on_exchange`) and
+        returns the trade as it is now (`aitrader.reconcile`). Can take a while: Bybit order history."""
+        r = self.session.post(f"{self.url}/trades/{int(trade_id)}/reload", auth=self.auth, json={}, timeout=90)
+        r.raise_for_status()
+        return r.json()
+
     def forceexit(self, trade_id: int) -> Any:
         return self._post("forceexit", {"tradeid": trade_id, "ordertype": "market"})
 

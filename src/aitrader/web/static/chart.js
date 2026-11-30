@@ -9,7 +9,8 @@
   const RS = {stop_loss: "стоп", stoploss_on_exchange: "стоп на бирже", managed_stop: "защитный стоп", take_profit: "тейк-профит",
               exit_signal: "сигнал выхода", time_exit: "по времени", custom_exit: "фиксация прибыли", force_exit: "конец данных / вручную",
               sl: "стоп", trail: "трейлинг-стоп", tp: "тейк-профит", signal: "сигнал выхода", time: "по времени",
-              end: "открыта на конец данных", liq: "ликвидация", roi: "тейк-профит", trailing_stop_loss: "трейлинг-стоп"};
+              end: "открыта на конец данных", liq: "ликвидация", roi: "тейк-профит", trailing_stop_loss: "трейлинг-стоп",
+              sold_on_exchange: "закрыта вручную на Bybit — вне статистики", manual: "закрыта вручную — вне статистики"};
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const api = (u) => fetch(u, {credentials: "same-origin"}).then(async (r) => {
     if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || r.status); return r.json(); });

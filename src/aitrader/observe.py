@@ -19,6 +19,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from aitrader import desks as D
+from aitrader import reconcile
 from aitrader.util import iso, parse_dt, utcnow
 
 log = logging.getLogger(__name__)
@@ -487,8 +488,8 @@ def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, 
         od = parse_dt(t.get("open_date"))
         if od is None or str(t.get("enter_tag") or t.get("sleeve_id") or "").startswith("exec-test"):
             continue
-        spans.setdefault(t.get("pair"), []).append((od, parse_dt(t.get("close_date")) or now,
-                                                    t.get("enter_tag") or t.get("sleeve_id")))
+        spans.setdefault(t.get("pair"), []).append((od, parse_dt(t.get("close_date")) or now,  # closed by hand:
+                                                    reconcile.strategy_of(t.get("enter_tag") or t.get("sleeve_id"))))
     out = {"ts": iso(now), "since": iso(since), "signals": 0, "taken": 0, "busy": 0, "missed": 0, "missed_by": {},
            "coins": len(candles)}
     for pair, data in (candles or {}).items():
@@ -619,6 +620,7 @@ def red_flags(reg, now=None) -> list[str]:
     sc = reg.kv_get("sigcheck") or {}
     if (sc.get("missed") or 0) >= SIGNAL_GAP_ALARM:
         out.append(f"signals not acted on {sc['missed']}")
+    out += reconcile.flags(reg, now)  # positions changed by hand on Bybit that the reload could not settle
     return out
 
 
@@ -652,7 +654,7 @@ def status_line(reg, now=None) -> str:
            f"rev {v3.get('revisions', 0)}, ok {age}{part}") if v3 else "none"
     flags = red_flags(reg, now)
     return (f"HEALTH positions={h.get('positions', '?')} no_exchange_stop={len(h.get('no_exchange_stop') or [])} "
-            f"risk={h.get('risk_pct', '?')}% {activity_part(reg)} import_age={imp} disk=[{disk}] "
+            f"risk={h.get('risk_pct', '?')}% {activity_part(reg)} {reconcile.summary_part(reg)} import_age={imp} disk=[{disk}] "
             f"forward=[{fw.get('verdict', '?')}, days {fw.get('forward_days', '?')}, benchmark trades {bench}, "
             f"P(top>bench) {vs}] v3=[{v3s}] tradfi=[{tradfi_part(reg)}] flags={flags or 'none'}")
 

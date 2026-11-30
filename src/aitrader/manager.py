@@ -8,7 +8,7 @@ import os
 import threading
 import time
 
-from aitrader import context, memguard, observe, readiness, selftest, storage, tradfi
+from aitrader import context, memguard, observe, readiness, reconcile, selftest, storage, tradfi
 from aitrader.ftclient import FtClient
 from aitrader.learner import Learner
 from aitrader.lifecycle import Lifecycle
@@ -157,6 +157,11 @@ def main() -> None:
             equity = float(reg.kv_get("last_equity", 0.0) or 0.0)
             if up:
                 open_trades = ft.status()
+                try:  # owner, 30.11: positions closed by hand on Bybit – reloaded, kept out of all statistics
+                    if reconcile.run(reg, ft, reconcile.snapshot_path(s.state_dir), open_trades).get("acted"):
+                        open_trades = ft.status()
+                except Exception as e:  # noqa: BLE001 – the check must never stop the loop
+                    log.warning("reconcile failed: %s", e)
                 equity, free = bot_equity(ft.balance())
                 reg.kv_set("last_equity", equity)
                 reg.upsert("equity", {"ts": iso()[:15] + "0", "equity": equity, "free": free,

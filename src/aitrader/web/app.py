@@ -123,7 +123,8 @@ def overview() -> dict:
     up = c.ping()
     eq = reg().q("SELECT ts, equity, open_trades FROM equity ORDER BY ts DESC LIMIT 4000")[::-1]
     man = Manifest.load(S.manifest_path)
-    closed = reg().q("SELECT profit_abs, close_date, open_date FROM live_trades ORDER BY close_date")
+    closed = reg().q("SELECT profit_abs, close_date, open_date FROM live_trades WHERE sleeve_id NOT LIKE 'manual-%' "
+                     "ORDER BY close_date")
     since = (reg().kv_get("desks") or {}).get("created")
     exp = [r for r in closed if since and (parse_dt(r.get("open_date")) or parse_dt("1970-01-01")) >= parse_dt(since)]
     from aitrader import perf
@@ -604,7 +605,8 @@ def company_goals(r: Registry) -> dict:
     peak = max((float(x["equity"]) for x in eq), default=0.0)
     dd = (peak - now_eq) / peak if peak else 0.0
     from aitrader.realism import real_pnl
-    trades = r.q("SELECT profit_abs, stake_amount, leverage FROM live_trades WHERE sleeve_id NOT LIKE 'exec-test%'")
+    trades = r.q("SELECT profit_abs, stake_amount, leverage FROM live_trades WHERE sleeve_id NOT LIKE 'exec-test%' "
+                 "AND sleeve_id NOT LIKE 'manual-%'")
     pnl = [real_pnl(t) for t in trades]
     gains, losses = sum(x for x in pnl if x > 0), -sum(x for x in pnl if x < 0)
     pf = gains / losses if losses else None  # undefined until the first losing trade

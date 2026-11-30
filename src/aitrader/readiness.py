@@ -136,7 +136,8 @@ def evaluate(reg: Registry, equity: float | None = None) -> dict:
     ]
     passed = sum(c["pass"] for c in checks)
     # Indicative only: every non-test strategy trade (includes exploration; selection-biased)
-    allt = reg.q("SELECT * FROM live_trades WHERE sleeve_id NOT LIKE 'exec-test%' ORDER BY close_date")
+    allt = reg.q("SELECT * FROM live_trades WHERE sleeve_id NOT LIKE 'exec-test%' AND sleeve_id NOT LIKE 'manual-%' "
+                 "ORDER BY close_date")
     return {"ts": iso(), "ready": passed == len(checks), "passed": passed, "total": len(checks),
             "checks": checks, "evidence": st, "production": [s["id"] for s in prod],
             "slippage_per_side": SLIPPAGE_PER_SIDE, "indicative_all_trades": _stats(allt, equity),

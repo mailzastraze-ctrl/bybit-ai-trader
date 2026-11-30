@@ -581,3 +581,36 @@ def test_the_bot_client_asks_for_candles_at_the_right_address():
                                                                          json=lambda: {}))[1]
     c.pair_candles("BTC/USDT:USDT", "15m", 13)
     assert seen == ["http://127.0.0.1:8080/api/v1/pair_candles"]  # was /api/v1//api/v1/… → 404 since 22.11
+
+
+def test_the_live_bot_writes_the_exchange_positions_for_the_manual_close_check(tmp_path):
+    """Owner, 30.11.2026: positions closed by hand on Bybit must be told apart (`aitrader.reconcile`)."""
+    import json
+
+    from AIPortfolio import AIPortfolio
+
+    class Wallets:
+        def __init__(self):
+            self.updates = 0
+
+        def update(self, require_update=True):
+            self.updates += 1
+
+        def get_all_positions(self):
+            return {"CRWV/USDT:USDT": SimpleNamespace(position=12.0, side="short"),
+                    "SOL/USDT:USDT": SimpleNamespace(position=0.0, side="long")}
+
+    path = tmp_path / "manifest.json"
+    Manifest(sleeves=[]).save(path)
+    st = AIPortfolio({"aitrader": {"manifest_path": str(path)}, "runmode": "live", "exchange": {"demo_trading": True}})
+    st.wallets = Wallets()
+    st.bot_start()
+    st.bot_loop_start(pd.Timestamp.now(tz="UTC").to_pydatetime())
+    st.bot_loop_start(pd.Timestamp.now(tz="UTC").to_pydatetime())  # within 5 minutes: not read again
+    snap = json.loads((tmp_path / "positions.json").read_text())
+    assert st.wallets.updates == 1 and snap["positions"] == {"CRWV/USDT:USDT": {"side": "short", "size": 12.0}}
+    bt = AIPortfolio({"aitrader": {"manifest_path": str(tmp_path / "bt" / "manifest.json")}, "runmode": "backtest",
+                      "exchange": {"demo_trading": True}})
+    bt.wallets = Wallets()
+    bt._positions_snapshot()
+    assert bt.wallets.updates == 0  # backtests never touch the exchange
