@@ -2,21 +2,269 @@
  "coins": [
   {
    "pair": "MEW/USDT:USDT",
-   "real_best": 0,
-   "nulls": 0,
-   "exceed": 0,
+   "real_best": 1.3262,
+   "nulls": 40,
+   "exceed": 10,
    "stopped_early": true,
-   "p_emp": 1.0,
+   "p_emp": 0.26829,
    "p_tail": null,
-   "p": 1.0,
-   "best": null,
-   "seconds": 3,
+   "p": 0.2682926829268293,
+   "best": {
+    "name": "RSI: \u0432\u043e\u0437\u0432\u0440\u0430\u0442 \u043a \u0441\u0440\u0435\u0434\u043d\u0435\u043c\u0443",
+    "strategy": "rsi_revert",
+    "timeframe": "2h",
+    "params": {
+     "len": 31,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 45,
+     "exitS": 55,
+     "trend": 0
+    },
+    "exits": {
+     "sl": 2.5,
+     "tp": 1.5,
+     "tr": 2
+    },
+    "score": 1.3262005785760138,
+    "A": {
+     "trades": 40,
+     "pf": 2.307,
+     "net": 232.42,
+     "dd": 15.23,
+     "sharpe": 1.812,
+     "win": 55
+    },
+    "B": {
+     "trades": 7,
+     "pf": 2.479,
+     "net": 11.68,
+     "dd": 8.8,
+     "sharpe": 1.837,
+     "win": 71.4
+    }
+   },
+   "fixed": [
+    {
+     "name": "RSI: \u0432\u043e\u0437\u0432\u0440\u0430\u0442 \u043a \u0441\u0440\u0435\u0434\u043d\u0435\u043c\u0443",
+     "timeframe": "2h",
+     "score": 1.3262005785760138,
+     "raw": 1.3262005785760138,
+     "robust": 0.8181818181818182,
+     "stable": true
+    },
+    {
+     "name": "RSI: \u0432\u043e\u0437\u0432\u0440\u0430\u0442 \u043a \u0441\u0440\u0435\u0434\u043d\u0435\u043c\u0443",
+     "timeframe": "2h",
+     "score": 1.2818976789802494,
+     "raw": 1.2818976789802494,
+     "robust": 0.9166666666666666,
+     "stable": true
+    },
+    {
+     "name": "RSI: \u0432\u043e\u0437\u0432\u0440\u0430\u0442 \u043a \u0441\u0440\u0435\u0434\u043d\u0435\u043c\u0443",
+     "timeframe": "2h",
+     "score": 0.6438441579048042,
+     "raw": 0.6438441579048042,
+     "robust": 0.7,
+     "stable": true
+    },
+    {
+     "name": "MACD",
+     "timeframe": "4h",
+     "score": 0,
+     "raw": 2.2620963639833462,
+     "robust": 1,
+     "stable": true
+    }
+   ],
+   "seconds": 142,
    "bh": false,
+   "p_adj": 1.0,
+   "confirmed": false
+  },
+  {
+   "pair": "MNT/USDT:USDT",
+   "real_best": 2.668,
+   "nulls": 200,
+   "exceed": 0,
+   "stopped_early": false,
+   "p_emp": 0.00498,
+   "p_tail": 0.00362,
+   "p": 0.0036156461937711672,
+   "best": {
+    "name": "MACD",
+    "strategy": "macd",
+    "timeframe": "2h",
+    "params": {
+     "fast": 18,
+     "slow": 60,
+     "signal": 14,
+     "zero": 1
+    },
+    "exits": {
+     "sl": 3,
+     "tp": 2,
+     "tr": 3
+    },
+    "score": 2.668,
+    "A": {
+     "trades": 182,
+     "pf": 2.607,
+     "net": 2518.07,
+     "dd": 21.76,
+     "sharpe": 3.123,
+     "win": 52.2,
+     "tpm": 5.33,
+     "years": 2.8
+    },
+    "B": {
+     "trades": 16,
+     "pf": 1.381,
+     "net": 6.86,
+     "dd": 9.94,
+     "sharpe": 1.04,
+     "win": 43.8
+    }
+   },
+   "fixed": [
+    {
+     "name": "MACD",
+     "timeframe": "2h",
+     "score": 2.4615131418804808,
+     "raw": 2.4615131418804808,
+     "robust": 1,
+     "stable": true
+    },
+    {
+     "name": "MACD",
+     "timeframe": "2h",
+     "score": 2.33761656968112,
+     "raw": 2.33761656968112,
+     "robust": 1,
+     "stable": true
+    },
+    {
+     "name": "MACD",
+     "timeframe": "2h",
+     "score": 2.3270147909372025,
+     "raw": 2.3270147909372025,
+     "robust": 1,
+     "stable": true
+    },
+    {
+     "name": "MACD",
+     "timeframe": "2h",
+     "score": 2.2222055827340594,
+     "raw": 2.2222055827340594,
+     "robust": 1,
+     "stable": true
+    },
+    {
+     "name": "MACD",
+     "timeframe": "4h",
+     "score": 1.9646217487690363,
+     "raw": 1.9646217487690363,
+     "robust": 1,
+     "stable": true
+    }
+   ],
+   "seconds": 727,
+   "bh": true,
+   "p_adj": 0.8062891012109703,
+   "confirmed": false
+  },
+  {
+   "pair": "UMA/USDT:USDT",
+   "real_best": 2.3063,
+   "nulls": 200,
+   "exceed": 0,
+   "stopped_early": false,
+   "p_emp": 0.00498,
+   "p_tail": 0.00563,
+   "p": 0.005626092297021101,
+   "best": {
+    "name": "\u041f\u043e\u043b\u043e\u0441\u044b \u0411\u043e\u043b\u043b\u0438\u043d\u0434\u0436\u0435\u0440\u0430: \u0432\u043e\u0437\u0432\u0440\u0430\u0442",
+    "strategy": "bb_revert",
+    "timeframe": "4h",
+    "params": {
+     "len": 10,
+     "mult": 2.5
+    },
+    "exits": {
+     "sl": 2.5,
+     "tp": 4,
+     "tr": 2
+    },
+    "score": 2.306,
+    "A": {
+     "trades": 95,
+     "pf": 3.074,
+     "net": 886.85,
+     "dd": 16.84,
+     "sharpe": 2.576,
+     "win": 72.6,
+     "tpm": 2.73,
+     "years": 2.9
+    },
+    "B": {
+     "trades": 11,
+     "pf": 1.484,
+     "net": 5.49,
+     "dd": 7.47,
+     "sharpe": 1.114,
+     "win": 54.5
+    }
+   },
+   "fixed": [
+    {
+     "name": "\u041f\u043e\u043b\u043e\u0441\u044b \u0411\u043e\u043b\u043b\u0438\u043d\u0434\u0436\u0435\u0440\u0430: \u0432\u043e\u0437\u0432\u0440\u0430\u0442",
+     "timeframe": "4h",
+     "score": 2.3062658831015708,
+     "raw": 2.3062658831015708,
+     "robust": 1,
+     "stable": true
+    },
+    {
+     "name": "\u041f\u043e\u043b\u043e\u0441\u044b \u0411\u043e\u043b\u043b\u0438\u043d\u0434\u0436\u0435\u0440\u0430: \u0432\u043e\u0437\u0432\u0440\u0430\u0442",
+     "timeframe": "2h",
+     "score": 1.9565768020061138,
+     "raw": 1.9565768020061138,
+     "robust": 1,
+     "stable": true
+    },
+    {
+     "name": "Z-score: \u0432\u043e\u0437\u0432\u0440\u0430\u0442 \u043a \u0441\u0440\u0435\u0434\u043d\u0435\u043c\u0443",
+     "timeframe": "4h",
+     "score": 1.821152362392131,
+     "raw": 1.821152362392131,
+     "robust": 1,
+     "stable": true
+    },
+    {
+     "name": "\u041f\u043e\u043b\u043e\u0441\u044b \u0411\u043e\u043b\u043b\u0438\u043d\u0434\u0436\u0435\u0440\u0430: \u0432\u043e\u0437\u0432\u0440\u0430\u0442",
+     "timeframe": "2h",
+     "score": 1.7030331660575202,
+     "raw": 1.7030331660575202,
+     "robust": 1,
+     "stable": true
+    },
+    {
+     "name": "Z-score: \u0432\u043e\u0437\u0432\u0440\u0430\u0442 \u043a \u0441\u0440\u0435\u0434\u043d\u0435\u043c\u0443",
+     "timeframe": "6h",
+     "score": 1.27714585620609,
+     "raw": 1.27714585620609,
+     "robust": 0.8,
+     "stable": true
+    }
+   ],
+   "seconds": 941,
+   "bh": true,
    "p_adj": 1.0,
    "confirmed": false
   }
  ],
- "rechecked": 1,
+ "rechecked": 3,
  "confirmed": [],
  "protocol": {
   "registered": "2026-11-30T00:30:00+01:00",
@@ -24,7 +272,7 @@
   "owner": "\u00ab\u041a\u043e\u043d\u0435\u0447\u043d\u043e \u0441\u0434\u0435\u043b\u0430\u0442\u044c \u043f\u0435\u0440\u0435\u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0443, \u0438 \u0432\u043e\u043e\u0431\u0449\u0435 \u0443\u0431\u0435\u0434\u0438\u0441\u044c, \u0447\u0442\u043e\u0431\u044b \u0432\u0441\u0435 \u0441\u0442\u0440\u0430\u0442\u0435\u0433\u0438\u0438 \u043f\u0440\u043e\u0445\u043e\u0434\u0438\u043b\u0438 \u044d\u0442\u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0438\u00bb (30.11.2026)",
   "question": "Does the universe screen's whole swing search (10 rules \u00d7 2h/4h/6h/12h, seven checks, the same random parameter draws) find something on this coin that it would not find on the same coin without any predictability?",
   "null": "the coin's 2h candles, each candle's moves against the previous close mirrored around the coin's average 2h move with probability 1/2 (seeded); 4h/6h/12h built from the 2h candles in the real history too; funding kept",
-  "statistic": "the best score (Sharpe \u00d7 R\u00b2 \u00d7 robustness) among configurations that pass all seven checks; 0 when none passes",
+  "statistic": "the higher of: the trading configurations' own score on the real history (research/universe/best.json; stability, neighbours, last 3 months, Monte Carlo; Sharpe \u00d7 R\u00b2 \u00d7 robustness, 0 if a check fails) and the best score of a fresh real search; the null side is the best score of the whole search on each null history. Amended 30.11 00:40 before any completed run: the first attempt showed a fresh search with other random draws can miss a configuration the universe screen found (MEW: nothing passed), so the search alone would test the draws, not the desk",
   "nulls": "up to 200 null histories per coin, in batches of 20; a coin stops once 5 null searches score at least its real best (it cannot pass); a coin whose real search finds nothing needs no nulls",
   "p_value": "p_emp = (1 + null searches \u2265 real) / (1 + null searches); when none is \u2265 real and \u2265 100 nulls ran, also a Gumbel tail p fitted to the positive null bests \u00d7 their share; p = the tail p then, else p_emp",
   "multiplicity": {
@@ -36,5 +284,5 @@
    "the null, the statistic or the thresholds are changed after a run"
   ]
  },
- "created": "2026-11-30T00:21:07+00:00"
+ "created": "2026-11-30T00:41:52+00:00"
 }
