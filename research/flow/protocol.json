@@ -1,0 +1,5892 @@
+{
+ "name": "flow",
+ "registered": "2026-12-01",
+ "owner_go": "«исправляй это немедленно и запускай глобальный пересчёт всего вообще заново (только не испорти ничего)» (30.11.2026)",
+ "question": "With volume, taker flow, large trades, the order book, OI and funding – and selection on fresh windows (1, 3, 12 months) – does a weekly re-selection earn after costs on the next, unseen week; how much does each group of information add over price alone",
+ "verdict": "a variant works if its daily P&L over the exam beats cash and its random base with one-sided Newey–West p, the larger of the two, below 5 % after Holm over all 30 variants; the primary variant (per asset, 3 months, all information) is named before any run",
+ "honesty": [
+  "no imitation of missing history: book configurations trade only where the book archive exists (from 01.12.2025), OI ones where hourly OI exists (~400 days); liquidations are recorded from now on",
+  "universe = today's top 100 for the whole history (survivorship); entries still need the day's liquidity bucket A–C known the day before",
+  "the selection's week is out of sample by construction; which variant is best is chosen on the exam, so the forward from 01.12.2026 (frozen picks) is the clean test"
+ ],
+ "spec": {
+  "configs": [
+   {
+    "id": "f000",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 4,
+     "th": 0.15,
+     "rv": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f001",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 4,
+     "th": 0.15,
+     "rv": 1.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f002",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 4,
+     "th": 0.15,
+     "rv": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f003",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 4,
+     "th": 0.15,
+     "rv": 2.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f004",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 4,
+     "th": 0.3,
+     "rv": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f005",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 4,
+     "th": 0.3,
+     "rv": 1.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f006",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 4,
+     "th": 0.3,
+     "rv": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f007",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 4,
+     "th": 0.3,
+     "rv": 2.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f008",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 8,
+     "th": 0.15,
+     "rv": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f009",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 8,
+     "th": 0.15,
+     "rv": 1.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f010",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 8,
+     "th": 0.15,
+     "rv": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f011",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 8,
+     "th": 0.15,
+     "rv": 2.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f012",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 8,
+     "th": 0.3,
+     "rv": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f013",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 8,
+     "th": 0.3,
+     "rv": 1.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f014",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 8,
+     "th": 0.3,
+     "rv": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f015",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "15m",
+    "params": {
+     "k": 8,
+     "th": 0.3,
+     "rv": 2.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f016",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 4,
+     "th": 0.15,
+     "rv": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f017",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 4,
+     "th": 0.15,
+     "rv": 1.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f018",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 4,
+     "th": 0.15,
+     "rv": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f019",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 4,
+     "th": 0.15,
+     "rv": 2.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f020",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 4,
+     "th": 0.3,
+     "rv": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f021",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 4,
+     "th": 0.3,
+     "rv": 1.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f022",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 4,
+     "th": 0.3,
+     "rv": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f023",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 4,
+     "th": 0.3,
+     "rv": 2.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f024",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 8,
+     "th": 0.15,
+     "rv": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f025",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 8,
+     "th": 0.15,
+     "rv": 1.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f026",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 8,
+     "th": 0.15,
+     "rv": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f027",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 8,
+     "th": 0.15,
+     "rv": 2.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f028",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 8,
+     "th": 0.3,
+     "rv": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f029",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 8,
+     "th": 0.3,
+     "rv": 1.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f030",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 8,
+     "th": 0.3,
+     "rv": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f031",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "1h",
+    "params": {
+     "k": 8,
+     "th": 0.3,
+     "rv": 2.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f032",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 4,
+     "th": 0.15,
+     "rv": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f033",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 4,
+     "th": 0.15,
+     "rv": 1.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f034",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 4,
+     "th": 0.15,
+     "rv": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f035",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 4,
+     "th": 0.15,
+     "rv": 2.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f036",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 4,
+     "th": 0.3,
+     "rv": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f037",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 4,
+     "th": 0.3,
+     "rv": 1.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f038",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 4,
+     "th": 0.3,
+     "rv": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f039",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 4,
+     "th": 0.3,
+     "rv": 2.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f040",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 8,
+     "th": 0.15,
+     "rv": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f041",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 8,
+     "th": 0.15,
+     "rv": 1.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f042",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 8,
+     "th": 0.15,
+     "rv": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f043",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 8,
+     "th": 0.15,
+     "rv": 2.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f044",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 8,
+     "th": 0.3,
+     "rv": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f045",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 8,
+     "th": 0.3,
+     "rv": 1.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f046",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 8,
+     "th": 0.3,
+     "rv": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f047",
+    "kind": "flow",
+    "family": "flow_follow",
+    "tf": "4h",
+    "params": {
+     "k": 8,
+     "th": 0.3,
+     "rv": 2.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f048",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 12,
+     "th": 0.1,
+     "mode": "follow"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f049",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 12,
+     "th": 0.1,
+     "mode": "follow"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f050",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 12,
+     "th": 0.1,
+     "mode": "fade"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f051",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 12,
+     "th": 0.1,
+     "mode": "fade"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f052",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 12,
+     "th": 0.2,
+     "mode": "follow"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f053",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 12,
+     "th": 0.2,
+     "mode": "follow"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f054",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 12,
+     "th": 0.2,
+     "mode": "fade"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f055",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 12,
+     "th": 0.2,
+     "mode": "fade"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f056",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 24,
+     "th": 0.1,
+     "mode": "follow"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f057",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 24,
+     "th": 0.1,
+     "mode": "follow"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f058",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 24,
+     "th": 0.1,
+     "mode": "fade"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f059",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 24,
+     "th": 0.1,
+     "mode": "fade"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f060",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 24,
+     "th": 0.2,
+     "mode": "follow"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f061",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 24,
+     "th": 0.2,
+     "mode": "follow"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f062",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 24,
+     "th": 0.2,
+     "mode": "fade"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f063",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "15m",
+    "params": {
+     "N": 24,
+     "th": 0.2,
+     "mode": "fade"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f064",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 12,
+     "th": 0.1,
+     "mode": "follow"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f065",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 12,
+     "th": 0.1,
+     "mode": "follow"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f066",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 12,
+     "th": 0.1,
+     "mode": "fade"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f067",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 12,
+     "th": 0.1,
+     "mode": "fade"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f068",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 12,
+     "th": 0.2,
+     "mode": "follow"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f069",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 12,
+     "th": 0.2,
+     "mode": "follow"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f070",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 12,
+     "th": 0.2,
+     "mode": "fade"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f071",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 12,
+     "th": 0.2,
+     "mode": "fade"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f072",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 24,
+     "th": 0.1,
+     "mode": "follow"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f073",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 24,
+     "th": 0.1,
+     "mode": "follow"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f074",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 24,
+     "th": 0.1,
+     "mode": "fade"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f075",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 24,
+     "th": 0.1,
+     "mode": "fade"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f076",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 24,
+     "th": 0.2,
+     "mode": "follow"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f077",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 24,
+     "th": 0.2,
+     "mode": "follow"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f078",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 24,
+     "th": 0.2,
+     "mode": "fade"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f079",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "1h",
+    "params": {
+     "N": 24,
+     "th": 0.2,
+     "mode": "fade"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f080",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 12,
+     "th": 0.1,
+     "mode": "follow"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f081",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 12,
+     "th": 0.1,
+     "mode": "follow"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f082",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 12,
+     "th": 0.1,
+     "mode": "fade"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f083",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 12,
+     "th": 0.1,
+     "mode": "fade"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f084",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 12,
+     "th": 0.2,
+     "mode": "follow"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f085",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 12,
+     "th": 0.2,
+     "mode": "follow"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f086",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 12,
+     "th": 0.2,
+     "mode": "fade"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f087",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 12,
+     "th": 0.2,
+     "mode": "fade"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f088",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 24,
+     "th": 0.1,
+     "mode": "follow"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f089",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 24,
+     "th": 0.1,
+     "mode": "follow"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f090",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 24,
+     "th": 0.1,
+     "mode": "fade"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f091",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 24,
+     "th": 0.1,
+     "mode": "fade"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f092",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 24,
+     "th": 0.2,
+     "mode": "follow"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f093",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 24,
+     "th": 0.2,
+     "mode": "follow"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f094",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 24,
+     "th": 0.2,
+     "mode": "fade"
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f095",
+    "kind": "flow",
+    "family": "flow_absorb",
+    "tf": "4h",
+    "params": {
+     "N": 24,
+     "th": 0.2,
+     "mode": "fade"
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f096",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "15m",
+    "params": {
+     "rv": 3,
+     "m": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f097",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "15m",
+    "params": {
+     "rv": 3,
+     "m": 1.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f098",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "15m",
+    "params": {
+     "rv": 3,
+     "m": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f099",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "15m",
+    "params": {
+     "rv": 3,
+     "m": 2.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f100",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "15m",
+    "params": {
+     "rv": 5,
+     "m": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f101",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "15m",
+    "params": {
+     "rv": 5,
+     "m": 1.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f102",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "15m",
+    "params": {
+     "rv": 5,
+     "m": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f103",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "15m",
+    "params": {
+     "rv": 5,
+     "m": 2.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f104",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "1h",
+    "params": {
+     "rv": 3,
+     "m": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f105",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "1h",
+    "params": {
+     "rv": 3,
+     "m": 1.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f106",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "1h",
+    "params": {
+     "rv": 3,
+     "m": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f107",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "1h",
+    "params": {
+     "rv": 3,
+     "m": 2.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f108",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "1h",
+    "params": {
+     "rv": 5,
+     "m": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f109",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "1h",
+    "params": {
+     "rv": 5,
+     "m": 1.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f110",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "1h",
+    "params": {
+     "rv": 5,
+     "m": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f111",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "1h",
+    "params": {
+     "rv": 5,
+     "m": 2.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f112",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "4h",
+    "params": {
+     "rv": 3,
+     "m": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f113",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "4h",
+    "params": {
+     "rv": 3,
+     "m": 1.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f114",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "4h",
+    "params": {
+     "rv": 3,
+     "m": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f115",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "4h",
+    "params": {
+     "rv": 3,
+     "m": 2.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f116",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "4h",
+    "params": {
+     "rv": 5,
+     "m": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f117",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "4h",
+    "params": {
+     "rv": 5,
+     "m": 1.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f118",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "4h",
+    "params": {
+     "rv": 5,
+     "m": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f119",
+    "kind": "flow",
+    "family": "climax_fade",
+    "tf": "4h",
+    "params": {
+     "rv": 5,
+     "m": 2.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f120",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "15m",
+    "params": {
+     "N": 24,
+     "th": 0.1
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f121",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "15m",
+    "params": {
+     "N": 24,
+     "th": 0.1
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f122",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "15m",
+    "params": {
+     "N": 24,
+     "th": 0.25
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f123",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "15m",
+    "params": {
+     "N": 24,
+     "th": 0.25
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f124",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "15m",
+    "params": {
+     "N": 48,
+     "th": 0.1
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f125",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "15m",
+    "params": {
+     "N": 48,
+     "th": 0.1
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f126",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "15m",
+    "params": {
+     "N": 48,
+     "th": 0.25
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f127",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "15m",
+    "params": {
+     "N": 48,
+     "th": 0.25
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f128",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "1h",
+    "params": {
+     "N": 24,
+     "th": 0.1
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f129",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "1h",
+    "params": {
+     "N": 24,
+     "th": 0.1
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f130",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "1h",
+    "params": {
+     "N": 24,
+     "th": 0.25
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f131",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "1h",
+    "params": {
+     "N": 24,
+     "th": 0.25
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f132",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "1h",
+    "params": {
+     "N": 48,
+     "th": 0.1
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f133",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "1h",
+    "params": {
+     "N": 48,
+     "th": 0.1
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f134",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "1h",
+    "params": {
+     "N": 48,
+     "th": 0.25
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f135",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "1h",
+    "params": {
+     "N": 48,
+     "th": 0.25
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f136",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "4h",
+    "params": {
+     "N": 24,
+     "th": 0.1
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f137",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "4h",
+    "params": {
+     "N": 24,
+     "th": 0.1
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f138",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "4h",
+    "params": {
+     "N": 24,
+     "th": 0.25
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f139",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "4h",
+    "params": {
+     "N": 24,
+     "th": 0.25
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f140",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "4h",
+    "params": {
+     "N": 48,
+     "th": 0.1
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f141",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "4h",
+    "params": {
+     "N": 48,
+     "th": 0.1
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f142",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "4h",
+    "params": {
+     "N": 48,
+     "th": 0.25
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f143",
+    "kind": "flow",
+    "family": "sweep_reclaim",
+    "tf": "4h",
+    "params": {
+     "N": 48,
+     "th": 0.25
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f144",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "15m",
+    "params": {
+     "k": 4,
+     "z": 0.05
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f145",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "15m",
+    "params": {
+     "k": 4,
+     "z": 0.05
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f146",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "15m",
+    "params": {
+     "k": 4,
+     "z": 0.1
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f147",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "15m",
+    "params": {
+     "k": 4,
+     "z": 0.1
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f148",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "15m",
+    "params": {
+     "k": 12,
+     "z": 0.05
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f149",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "15m",
+    "params": {
+     "k": 12,
+     "z": 0.05
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f150",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "15m",
+    "params": {
+     "k": 12,
+     "z": 0.1
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f151",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "15m",
+    "params": {
+     "k": 12,
+     "z": 0.1
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f152",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "1h",
+    "params": {
+     "k": 4,
+     "z": 0.05
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f153",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "1h",
+    "params": {
+     "k": 4,
+     "z": 0.05
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f154",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "1h",
+    "params": {
+     "k": 4,
+     "z": 0.1
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f155",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "1h",
+    "params": {
+     "k": 4,
+     "z": 0.1
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f156",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "1h",
+    "params": {
+     "k": 12,
+     "z": 0.05
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f157",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "1h",
+    "params": {
+     "k": 12,
+     "z": 0.05
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f158",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "1h",
+    "params": {
+     "k": 12,
+     "z": 0.1
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f159",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "1h",
+    "params": {
+     "k": 12,
+     "z": 0.1
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f160",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "4h",
+    "params": {
+     "k": 4,
+     "z": 0.05
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f161",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "4h",
+    "params": {
+     "k": 4,
+     "z": 0.05
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f162",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "4h",
+    "params": {
+     "k": 4,
+     "z": 0.1
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f163",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "4h",
+    "params": {
+     "k": 4,
+     "z": 0.1
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f164",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "4h",
+    "params": {
+     "k": 12,
+     "z": 0.05
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f165",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "4h",
+    "params": {
+     "k": 12,
+     "z": 0.05
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f166",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "4h",
+    "params": {
+     "k": 12,
+     "z": 0.1
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f167",
+    "kind": "flow",
+    "family": "big_follow",
+    "tf": "4h",
+    "params": {
+     "k": 12,
+     "z": 0.1
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f168",
+    "kind": "flow",
+    "family": "vwap_revert",
+    "tf": "15m",
+    "params": {
+     "dist": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f169",
+    "kind": "flow",
+    "family": "vwap_revert",
+    "tf": "15m",
+    "params": {
+     "dist": 1.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f170",
+    "kind": "flow",
+    "family": "vwap_revert",
+    "tf": "15m",
+    "params": {
+     "dist": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f171",
+    "kind": "flow",
+    "family": "vwap_revert",
+    "tf": "15m",
+    "params": {
+     "dist": 2.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f172",
+    "kind": "flow",
+    "family": "vwap_revert",
+    "tf": "1h",
+    "params": {
+     "dist": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f173",
+    "kind": "flow",
+    "family": "vwap_revert",
+    "tf": "1h",
+    "params": {
+     "dist": 1.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f174",
+    "kind": "flow",
+    "family": "vwap_revert",
+    "tf": "1h",
+    "params": {
+     "dist": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f175",
+    "kind": "flow",
+    "family": "vwap_revert",
+    "tf": "1h",
+    "params": {
+     "dist": 2.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f176",
+    "kind": "flow",
+    "family": "vwap_revert",
+    "tf": "4h",
+    "params": {
+     "dist": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f177",
+    "kind": "flow",
+    "family": "vwap_revert",
+    "tf": "4h",
+    "params": {
+     "dist": 1.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f178",
+    "kind": "flow",
+    "family": "vwap_revert",
+    "tf": "4h",
+    "params": {
+     "dist": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f179",
+    "kind": "flow",
+    "family": "vwap_revert",
+    "tf": "4h",
+    "params": {
+     "dist": 2.5
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 1
+   },
+   {
+    "id": "f180",
+    "kind": "flow",
+    "family": "vwap_trend",
+    "tf": "15m",
+    "params": {
+     "rv": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f181",
+    "kind": "flow",
+    "family": "vwap_trend",
+    "tf": "15m",
+    "params": {
+     "rv": 1.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f182",
+    "kind": "flow",
+    "family": "vwap_trend",
+    "tf": "15m",
+    "params": {
+     "rv": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f183",
+    "kind": "flow",
+    "family": "vwap_trend",
+    "tf": "15m",
+    "params": {
+     "rv": 2.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f184",
+    "kind": "flow",
+    "family": "vwap_trend",
+    "tf": "1h",
+    "params": {
+     "rv": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f185",
+    "kind": "flow",
+    "family": "vwap_trend",
+    "tf": "1h",
+    "params": {
+     "rv": 1.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f186",
+    "kind": "flow",
+    "family": "vwap_trend",
+    "tf": "1h",
+    "params": {
+     "rv": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f187",
+    "kind": "flow",
+    "family": "vwap_trend",
+    "tf": "1h",
+    "params": {
+     "rv": 2.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f188",
+    "kind": "flow",
+    "family": "vwap_trend",
+    "tf": "4h",
+    "params": {
+     "rv": 1.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f189",
+    "kind": "flow",
+    "family": "vwap_trend",
+    "tf": "4h",
+    "params": {
+     "rv": 1.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f190",
+    "kind": "flow",
+    "family": "vwap_trend",
+    "tf": "4h",
+    "params": {
+     "rv": 2.5
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f191",
+    "kind": "flow",
+    "family": "vwap_trend",
+    "tf": "4h",
+    "params": {
+     "rv": 2.5
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 2
+   },
+   {
+    "id": "f192",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "15m",
+    "params": {
+     "lv": 10,
+     "th": 0.2
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f193",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "15m",
+    "params": {
+     "lv": 10,
+     "th": 0.2
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f194",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "15m",
+    "params": {
+     "lv": 10,
+     "th": 0.4
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f195",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "15m",
+    "params": {
+     "lv": 10,
+     "th": 0.4
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f196",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "15m",
+    "params": {
+     "lv": 50,
+     "th": 0.2
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f197",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "15m",
+    "params": {
+     "lv": 50,
+     "th": 0.2
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f198",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "15m",
+    "params": {
+     "lv": 50,
+     "th": 0.4
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f199",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "15m",
+    "params": {
+     "lv": 50,
+     "th": 0.4
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f200",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "1h",
+    "params": {
+     "lv": 10,
+     "th": 0.2
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f201",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "1h",
+    "params": {
+     "lv": 10,
+     "th": 0.2
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f202",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "1h",
+    "params": {
+     "lv": 10,
+     "th": 0.4
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f203",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "1h",
+    "params": {
+     "lv": 10,
+     "th": 0.4
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f204",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "1h",
+    "params": {
+     "lv": 50,
+     "th": 0.2
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f205",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "1h",
+    "params": {
+     "lv": 50,
+     "th": 0.2
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f206",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "1h",
+    "params": {
+     "lv": 50,
+     "th": 0.4
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f207",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "1h",
+    "params": {
+     "lv": 50,
+     "th": 0.4
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f208",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "4h",
+    "params": {
+     "lv": 10,
+     "th": 0.2
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f209",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "4h",
+    "params": {
+     "lv": 10,
+     "th": 0.2
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f210",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "4h",
+    "params": {
+     "lv": 10,
+     "th": 0.4
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f211",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "4h",
+    "params": {
+     "lv": 10,
+     "th": 0.4
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f212",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "4h",
+    "params": {
+     "lv": 50,
+     "th": 0.2
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f213",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "4h",
+    "params": {
+     "lv": 50,
+     "th": 0.2
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f214",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "4h",
+    "params": {
+     "lv": 50,
+     "th": 0.4
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f215",
+    "kind": "flow",
+    "family": "book_pressure",
+    "tf": "4h",
+    "params": {
+     "lv": 50,
+     "th": 0.4
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f216",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "15m",
+    "params": {
+     "q": 0.6,
+     "N": 24
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f217",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "15m",
+    "params": {
+     "q": 0.6,
+     "N": 24
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f218",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "15m",
+    "params": {
+     "q": 0.6,
+     "N": 48
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f219",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "15m",
+    "params": {
+     "q": 0.6,
+     "N": 48
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f220",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "15m",
+    "params": {
+     "q": 0.8,
+     "N": 24
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f221",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "15m",
+    "params": {
+     "q": 0.8,
+     "N": 24
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f222",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "15m",
+    "params": {
+     "q": 0.8,
+     "N": 48
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f223",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "15m",
+    "params": {
+     "q": 0.8,
+     "N": 48
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f224",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "1h",
+    "params": {
+     "q": 0.6,
+     "N": 24
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f225",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "1h",
+    "params": {
+     "q": 0.6,
+     "N": 24
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f226",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "1h",
+    "params": {
+     "q": 0.6,
+     "N": 48
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f227",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "1h",
+    "params": {
+     "q": 0.6,
+     "N": 48
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f228",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "1h",
+    "params": {
+     "q": 0.8,
+     "N": 24
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f229",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "1h",
+    "params": {
+     "q": 0.8,
+     "N": 24
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f230",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "1h",
+    "params": {
+     "q": 0.8,
+     "N": 48
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f231",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "1h",
+    "params": {
+     "q": 0.8,
+     "N": 48
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f232",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "4h",
+    "params": {
+     "q": 0.6,
+     "N": 24
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f233",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "4h",
+    "params": {
+     "q": 0.6,
+     "N": 24
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f234",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "4h",
+    "params": {
+     "q": 0.6,
+     "N": 48
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f235",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "4h",
+    "params": {
+     "q": 0.6,
+     "N": 48
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f236",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "4h",
+    "params": {
+     "q": 0.8,
+     "N": 24
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f237",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "4h",
+    "params": {
+     "q": 0.8,
+     "N": 24
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f238",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "4h",
+    "params": {
+     "q": 0.8,
+     "N": 48
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f239",
+    "kind": "flow",
+    "family": "thin_break",
+    "tf": "4h",
+    "params": {
+     "q": 0.8,
+     "N": 48
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f240",
+    "kind": "flow",
+    "family": "wall_bounce",
+    "tf": "15m",
+    "params": {
+     "th": 0.2
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f241",
+    "kind": "flow",
+    "family": "wall_bounce",
+    "tf": "15m",
+    "params": {
+     "th": 0.2
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f242",
+    "kind": "flow",
+    "family": "wall_bounce",
+    "tf": "15m",
+    "params": {
+     "th": 0.4
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f243",
+    "kind": "flow",
+    "family": "wall_bounce",
+    "tf": "15m",
+    "params": {
+     "th": 0.4
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f244",
+    "kind": "flow",
+    "family": "wall_bounce",
+    "tf": "1h",
+    "params": {
+     "th": 0.2
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f245",
+    "kind": "flow",
+    "family": "wall_bounce",
+    "tf": "1h",
+    "params": {
+     "th": 0.2
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f246",
+    "kind": "flow",
+    "family": "wall_bounce",
+    "tf": "1h",
+    "params": {
+     "th": 0.4
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f247",
+    "kind": "flow",
+    "family": "wall_bounce",
+    "tf": "1h",
+    "params": {
+     "th": 0.4
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f248",
+    "kind": "flow",
+    "family": "wall_bounce",
+    "tf": "4h",
+    "params": {
+     "th": 0.2
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f249",
+    "kind": "flow",
+    "family": "wall_bounce",
+    "tf": "4h",
+    "params": {
+     "th": 0.2
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f250",
+    "kind": "flow",
+    "family": "wall_bounce",
+    "tf": "4h",
+    "params": {
+     "th": 0.4
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f251",
+    "kind": "flow",
+    "family": "wall_bounce",
+    "tf": "4h",
+    "params": {
+     "th": 0.4
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 3
+   },
+   {
+    "id": "f252",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "15m",
+    "params": {
+     "mom": 1,
+     "doi": 0.01
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f253",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "15m",
+    "params": {
+     "mom": 1,
+     "doi": 0.01
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f254",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "15m",
+    "params": {
+     "mom": 1,
+     "doi": 0.03
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f255",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "15m",
+    "params": {
+     "mom": 1,
+     "doi": 0.03
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f256",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "15m",
+    "params": {
+     "mom": 2,
+     "doi": 0.01
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f257",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "15m",
+    "params": {
+     "mom": 2,
+     "doi": 0.01
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f258",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "15m",
+    "params": {
+     "mom": 2,
+     "doi": 0.03
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f259",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "15m",
+    "params": {
+     "mom": 2,
+     "doi": 0.03
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f260",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "1h",
+    "params": {
+     "mom": 1,
+     "doi": 0.01
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f261",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "1h",
+    "params": {
+     "mom": 1,
+     "doi": 0.01
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f262",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "1h",
+    "params": {
+     "mom": 1,
+     "doi": 0.03
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f263",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "1h",
+    "params": {
+     "mom": 1,
+     "doi": 0.03
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f264",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "1h",
+    "params": {
+     "mom": 2,
+     "doi": 0.01
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f265",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "1h",
+    "params": {
+     "mom": 2,
+     "doi": 0.01
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f266",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "1h",
+    "params": {
+     "mom": 2,
+     "doi": 0.03
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f267",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "1h",
+    "params": {
+     "mom": 2,
+     "doi": 0.03
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f268",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "4h",
+    "params": {
+     "mom": 1,
+     "doi": 0.01
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f269",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "4h",
+    "params": {
+     "mom": 1,
+     "doi": 0.01
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f270",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "4h",
+    "params": {
+     "mom": 1,
+     "doi": 0.03
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f271",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "4h",
+    "params": {
+     "mom": 1,
+     "doi": 0.03
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f272",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "4h",
+    "params": {
+     "mom": 2,
+     "doi": 0.01
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f273",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "4h",
+    "params": {
+     "mom": 2,
+     "doi": 0.01
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f274",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "4h",
+    "params": {
+     "mom": 2,
+     "doi": 0.03
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f275",
+    "kind": "flow",
+    "family": "oi_confirm",
+    "tf": "4h",
+    "params": {
+     "mom": 2,
+     "doi": 0.03
+    },
+    "exit": "trend",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f276",
+    "kind": "flow",
+    "family": "funding_fade",
+    "tf": "15m",
+    "params": {
+     "th": 0.0003
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f277",
+    "kind": "flow",
+    "family": "funding_fade",
+    "tf": "15m",
+    "params": {
+     "th": 0.0003
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f278",
+    "kind": "flow",
+    "family": "funding_fade",
+    "tf": "15m",
+    "params": {
+     "th": 0.0007
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f279",
+    "kind": "flow",
+    "family": "funding_fade",
+    "tf": "15m",
+    "params": {
+     "th": 0.0007
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f280",
+    "kind": "flow",
+    "family": "funding_fade",
+    "tf": "1h",
+    "params": {
+     "th": 0.0003
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f281",
+    "kind": "flow",
+    "family": "funding_fade",
+    "tf": "1h",
+    "params": {
+     "th": 0.0003
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f282",
+    "kind": "flow",
+    "family": "funding_fade",
+    "tf": "1h",
+    "params": {
+     "th": 0.0007
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f283",
+    "kind": "flow",
+    "family": "funding_fade",
+    "tf": "1h",
+    "params": {
+     "th": 0.0007
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f284",
+    "kind": "flow",
+    "family": "funding_fade",
+    "tf": "4h",
+    "params": {
+     "th": 0.0003
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f285",
+    "kind": "flow",
+    "family": "funding_fade",
+    "tf": "4h",
+    "params": {
+     "th": 0.0003
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f286",
+    "kind": "flow",
+    "family": "funding_fade",
+    "tf": "4h",
+    "params": {
+     "th": 0.0007
+    },
+    "exit": "quick",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f287",
+    "kind": "flow",
+    "family": "funding_fade",
+    "tf": "4h",
+    "params": {
+     "th": 0.0007
+    },
+    "exit": "target",
+    "confirm": null,
+    "group": 4
+   },
+   {
+    "id": "f288",
+    "kind": "price",
+    "family": "ema_cross",
+    "tf": "1h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "trend": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f289",
+    "kind": "price",
+    "family": "ema_cross",
+    "tf": "1h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "trend": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f290",
+    "kind": "price",
+    "family": "ema_cross",
+    "tf": "1h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "trend": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f291",
+    "kind": "price",
+    "family": "ema_cross",
+    "tf": "1h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "trend": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f292",
+    "kind": "price",
+    "family": "ema_cross",
+    "tf": "1h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "trend": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f293",
+    "kind": "price",
+    "family": "ema_cross",
+    "tf": "1h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "trend": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f294",
+    "kind": "price",
+    "family": "ema_cross",
+    "tf": "1h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "trend": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f295",
+    "kind": "price",
+    "family": "ema_cross",
+    "tf": "4h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "trend": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f296",
+    "kind": "price",
+    "family": "ema_cross",
+    "tf": "4h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "trend": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f297",
+    "kind": "price",
+    "family": "ema_cross",
+    "tf": "4h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "trend": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f298",
+    "kind": "price",
+    "family": "ema_cross",
+    "tf": "4h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "trend": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f299",
+    "kind": "price",
+    "family": "ema_cross",
+    "tf": "4h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "trend": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f300",
+    "kind": "price",
+    "family": "ema_cross",
+    "tf": "4h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "trend": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f301",
+    "kind": "price",
+    "family": "ema_cross",
+    "tf": "4h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "trend": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f302",
+    "kind": "price",
+    "family": "supertrend",
+    "tf": "1h",
+    "params": {
+     "len": 10,
+     "mult": 3
+    },
+    "exit": "rule_trend",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f303",
+    "kind": "price",
+    "family": "supertrend",
+    "tf": "1h",
+    "params": {
+     "len": 10,
+     "mult": 3
+    },
+    "exit": "rule_trend",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f304",
+    "kind": "price",
+    "family": "supertrend",
+    "tf": "1h",
+    "params": {
+     "len": 10,
+     "mult": 3
+    },
+    "exit": "rule_trend",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f305",
+    "kind": "price",
+    "family": "supertrend",
+    "tf": "1h",
+    "params": {
+     "len": 10,
+     "mult": 3
+    },
+    "exit": "rule_trend",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f306",
+    "kind": "price",
+    "family": "supertrend",
+    "tf": "1h",
+    "params": {
+     "len": 10,
+     "mult": 3
+    },
+    "exit": "rule_trend",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f307",
+    "kind": "price",
+    "family": "supertrend",
+    "tf": "1h",
+    "params": {
+     "len": 10,
+     "mult": 3
+    },
+    "exit": "rule_trend",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f308",
+    "kind": "price",
+    "family": "supertrend",
+    "tf": "1h",
+    "params": {
+     "len": 10,
+     "mult": 3
+    },
+    "exit": "rule_trend",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f309",
+    "kind": "price",
+    "family": "supertrend",
+    "tf": "4h",
+    "params": {
+     "len": 10,
+     "mult": 3
+    },
+    "exit": "rule_trend",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f310",
+    "kind": "price",
+    "family": "supertrend",
+    "tf": "4h",
+    "params": {
+     "len": 10,
+     "mult": 3
+    },
+    "exit": "rule_trend",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f311",
+    "kind": "price",
+    "family": "supertrend",
+    "tf": "4h",
+    "params": {
+     "len": 10,
+     "mult": 3
+    },
+    "exit": "rule_trend",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f312",
+    "kind": "price",
+    "family": "supertrend",
+    "tf": "4h",
+    "params": {
+     "len": 10,
+     "mult": 3
+    },
+    "exit": "rule_trend",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f313",
+    "kind": "price",
+    "family": "supertrend",
+    "tf": "4h",
+    "params": {
+     "len": 10,
+     "mult": 3
+    },
+    "exit": "rule_trend",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f314",
+    "kind": "price",
+    "family": "supertrend",
+    "tf": "4h",
+    "params": {
+     "len": 10,
+     "mult": 3
+    },
+    "exit": "rule_trend",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f315",
+    "kind": "price",
+    "family": "supertrend",
+    "tf": "4h",
+    "params": {
+     "len": 10,
+     "mult": 3
+    },
+    "exit": "rule_trend",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f316",
+    "kind": "price",
+    "family": "rsi_revert",
+    "tf": "1h",
+    "params": {
+     "len": 14,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 0
+    },
+    "exit": "rule_target",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f317",
+    "kind": "price",
+    "family": "rsi_revert",
+    "tf": "1h",
+    "params": {
+     "len": 14,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 0
+    },
+    "exit": "rule_target",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f318",
+    "kind": "price",
+    "family": "rsi_revert",
+    "tf": "1h",
+    "params": {
+     "len": 14,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 0
+    },
+    "exit": "rule_target",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f319",
+    "kind": "price",
+    "family": "rsi_revert",
+    "tf": "1h",
+    "params": {
+     "len": 14,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 0
+    },
+    "exit": "rule_target",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f320",
+    "kind": "price",
+    "family": "rsi_revert",
+    "tf": "1h",
+    "params": {
+     "len": 14,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 0
+    },
+    "exit": "rule_target",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f321",
+    "kind": "price",
+    "family": "rsi_revert",
+    "tf": "1h",
+    "params": {
+     "len": 14,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 0
+    },
+    "exit": "rule_target",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f322",
+    "kind": "price",
+    "family": "rsi_revert",
+    "tf": "1h",
+    "params": {
+     "len": 14,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 0
+    },
+    "exit": "rule_target",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f323",
+    "kind": "price",
+    "family": "rsi_revert",
+    "tf": "4h",
+    "params": {
+     "len": 14,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 0
+    },
+    "exit": "rule_target",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f324",
+    "kind": "price",
+    "family": "rsi_revert",
+    "tf": "4h",
+    "params": {
+     "len": 14,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 0
+    },
+    "exit": "rule_target",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f325",
+    "kind": "price",
+    "family": "rsi_revert",
+    "tf": "4h",
+    "params": {
+     "len": 14,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 0
+    },
+    "exit": "rule_target",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f326",
+    "kind": "price",
+    "family": "rsi_revert",
+    "tf": "4h",
+    "params": {
+     "len": 14,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 0
+    },
+    "exit": "rule_target",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f327",
+    "kind": "price",
+    "family": "rsi_revert",
+    "tf": "4h",
+    "params": {
+     "len": 14,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 0
+    },
+    "exit": "rule_target",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f328",
+    "kind": "price",
+    "family": "rsi_revert",
+    "tf": "4h",
+    "params": {
+     "len": 14,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 0
+    },
+    "exit": "rule_target",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f329",
+    "kind": "price",
+    "family": "rsi_revert",
+    "tf": "4h",
+    "params": {
+     "len": 14,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 0
+    },
+    "exit": "rule_target",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f330",
+    "kind": "price",
+    "family": "bb_revert",
+    "tf": "1h",
+    "params": {
+     "len": 20,
+     "mult": 2
+    },
+    "exit": "rule_target",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f331",
+    "kind": "price",
+    "family": "bb_revert",
+    "tf": "1h",
+    "params": {
+     "len": 20,
+     "mult": 2
+    },
+    "exit": "rule_target",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f332",
+    "kind": "price",
+    "family": "bb_revert",
+    "tf": "1h",
+    "params": {
+     "len": 20,
+     "mult": 2
+    },
+    "exit": "rule_target",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f333",
+    "kind": "price",
+    "family": "bb_revert",
+    "tf": "1h",
+    "params": {
+     "len": 20,
+     "mult": 2
+    },
+    "exit": "rule_target",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f334",
+    "kind": "price",
+    "family": "bb_revert",
+    "tf": "1h",
+    "params": {
+     "len": 20,
+     "mult": 2
+    },
+    "exit": "rule_target",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f335",
+    "kind": "price",
+    "family": "bb_revert",
+    "tf": "1h",
+    "params": {
+     "len": 20,
+     "mult": 2
+    },
+    "exit": "rule_target",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f336",
+    "kind": "price",
+    "family": "bb_revert",
+    "tf": "1h",
+    "params": {
+     "len": 20,
+     "mult": 2
+    },
+    "exit": "rule_target",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f337",
+    "kind": "price",
+    "family": "bb_revert",
+    "tf": "4h",
+    "params": {
+     "len": 20,
+     "mult": 2
+    },
+    "exit": "rule_target",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f338",
+    "kind": "price",
+    "family": "bb_revert",
+    "tf": "4h",
+    "params": {
+     "len": 20,
+     "mult": 2
+    },
+    "exit": "rule_target",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f339",
+    "kind": "price",
+    "family": "bb_revert",
+    "tf": "4h",
+    "params": {
+     "len": 20,
+     "mult": 2
+    },
+    "exit": "rule_target",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f340",
+    "kind": "price",
+    "family": "bb_revert",
+    "tf": "4h",
+    "params": {
+     "len": 20,
+     "mult": 2
+    },
+    "exit": "rule_target",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f341",
+    "kind": "price",
+    "family": "bb_revert",
+    "tf": "4h",
+    "params": {
+     "len": 20,
+     "mult": 2
+    },
+    "exit": "rule_target",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f342",
+    "kind": "price",
+    "family": "bb_revert",
+    "tf": "4h",
+    "params": {
+     "len": 20,
+     "mult": 2
+    },
+    "exit": "rule_target",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f343",
+    "kind": "price",
+    "family": "bb_revert",
+    "tf": "4h",
+    "params": {
+     "len": 20,
+     "mult": 2
+    },
+    "exit": "rule_target",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f344",
+    "kind": "price",
+    "family": "donchian",
+    "tf": "1h",
+    "params": {
+     "entry": 20,
+     "exit": 10
+    },
+    "exit": "rule_trend",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f345",
+    "kind": "price",
+    "family": "donchian",
+    "tf": "1h",
+    "params": {
+     "entry": 20,
+     "exit": 10
+    },
+    "exit": "rule_trend",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f346",
+    "kind": "price",
+    "family": "donchian",
+    "tf": "1h",
+    "params": {
+     "entry": 20,
+     "exit": 10
+    },
+    "exit": "rule_trend",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f347",
+    "kind": "price",
+    "family": "donchian",
+    "tf": "1h",
+    "params": {
+     "entry": 20,
+     "exit": 10
+    },
+    "exit": "rule_trend",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f348",
+    "kind": "price",
+    "family": "donchian",
+    "tf": "1h",
+    "params": {
+     "entry": 20,
+     "exit": 10
+    },
+    "exit": "rule_trend",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f349",
+    "kind": "price",
+    "family": "donchian",
+    "tf": "1h",
+    "params": {
+     "entry": 20,
+     "exit": 10
+    },
+    "exit": "rule_trend",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f350",
+    "kind": "price",
+    "family": "donchian",
+    "tf": "1h",
+    "params": {
+     "entry": 20,
+     "exit": 10
+    },
+    "exit": "rule_trend",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f351",
+    "kind": "price",
+    "family": "donchian",
+    "tf": "4h",
+    "params": {
+     "entry": 20,
+     "exit": 10
+    },
+    "exit": "rule_trend",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f352",
+    "kind": "price",
+    "family": "donchian",
+    "tf": "4h",
+    "params": {
+     "entry": 20,
+     "exit": 10
+    },
+    "exit": "rule_trend",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f353",
+    "kind": "price",
+    "family": "donchian",
+    "tf": "4h",
+    "params": {
+     "entry": 20,
+     "exit": 10
+    },
+    "exit": "rule_trend",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f354",
+    "kind": "price",
+    "family": "donchian",
+    "tf": "4h",
+    "params": {
+     "entry": 20,
+     "exit": 10
+    },
+    "exit": "rule_trend",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f355",
+    "kind": "price",
+    "family": "donchian",
+    "tf": "4h",
+    "params": {
+     "entry": 20,
+     "exit": 10
+    },
+    "exit": "rule_trend",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f356",
+    "kind": "price",
+    "family": "donchian",
+    "tf": "4h",
+    "params": {
+     "entry": 20,
+     "exit": 10
+    },
+    "exit": "rule_trend",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f357",
+    "kind": "price",
+    "family": "donchian",
+    "tf": "4h",
+    "params": {
+     "entry": 20,
+     "exit": 10
+    },
+    "exit": "rule_trend",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f358",
+    "kind": "price",
+    "family": "macd",
+    "tf": "1h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "signal": 9,
+     "zero": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f359",
+    "kind": "price",
+    "family": "macd",
+    "tf": "1h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "signal": 9,
+     "zero": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f360",
+    "kind": "price",
+    "family": "macd",
+    "tf": "1h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "signal": 9,
+     "zero": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f361",
+    "kind": "price",
+    "family": "macd",
+    "tf": "1h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "signal": 9,
+     "zero": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f362",
+    "kind": "price",
+    "family": "macd",
+    "tf": "1h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "signal": 9,
+     "zero": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f363",
+    "kind": "price",
+    "family": "macd",
+    "tf": "1h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "signal": 9,
+     "zero": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f364",
+    "kind": "price",
+    "family": "macd",
+    "tf": "1h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "signal": 9,
+     "zero": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f365",
+    "kind": "price",
+    "family": "macd",
+    "tf": "4h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "signal": 9,
+     "zero": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f366",
+    "kind": "price",
+    "family": "macd",
+    "tf": "4h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "signal": 9,
+     "zero": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f367",
+    "kind": "price",
+    "family": "macd",
+    "tf": "4h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "signal": 9,
+     "zero": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f368",
+    "kind": "price",
+    "family": "macd",
+    "tf": "4h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "signal": 9,
+     "zero": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f369",
+    "kind": "price",
+    "family": "macd",
+    "tf": "4h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "signal": 9,
+     "zero": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f370",
+    "kind": "price",
+    "family": "macd",
+    "tf": "4h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "signal": 9,
+     "zero": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f371",
+    "kind": "price",
+    "family": "macd",
+    "tf": "4h",
+    "params": {
+     "fast": 12,
+     "slow": 26,
+     "signal": 9,
+     "zero": 0
+    },
+    "exit": "rule_trend",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f372",
+    "kind": "price",
+    "family": "adx_di",
+    "tf": "1h",
+    "params": {
+     "len": 14,
+     "thr": 25
+    },
+    "exit": "rule_trend",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f373",
+    "kind": "price",
+    "family": "adx_di",
+    "tf": "1h",
+    "params": {
+     "len": 14,
+     "thr": 25
+    },
+    "exit": "rule_trend",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f374",
+    "kind": "price",
+    "family": "adx_di",
+    "tf": "1h",
+    "params": {
+     "len": 14,
+     "thr": 25
+    },
+    "exit": "rule_trend",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f375",
+    "kind": "price",
+    "family": "adx_di",
+    "tf": "1h",
+    "params": {
+     "len": 14,
+     "thr": 25
+    },
+    "exit": "rule_trend",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f376",
+    "kind": "price",
+    "family": "adx_di",
+    "tf": "1h",
+    "params": {
+     "len": 14,
+     "thr": 25
+    },
+    "exit": "rule_trend",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f377",
+    "kind": "price",
+    "family": "adx_di",
+    "tf": "1h",
+    "params": {
+     "len": 14,
+     "thr": 25
+    },
+    "exit": "rule_trend",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f378",
+    "kind": "price",
+    "family": "adx_di",
+    "tf": "1h",
+    "params": {
+     "len": 14,
+     "thr": 25
+    },
+    "exit": "rule_trend",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f379",
+    "kind": "price",
+    "family": "adx_di",
+    "tf": "4h",
+    "params": {
+     "len": 14,
+     "thr": 25
+    },
+    "exit": "rule_trend",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f380",
+    "kind": "price",
+    "family": "adx_di",
+    "tf": "4h",
+    "params": {
+     "len": 14,
+     "thr": 25
+    },
+    "exit": "rule_trend",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f381",
+    "kind": "price",
+    "family": "adx_di",
+    "tf": "4h",
+    "params": {
+     "len": 14,
+     "thr": 25
+    },
+    "exit": "rule_trend",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f382",
+    "kind": "price",
+    "family": "adx_di",
+    "tf": "4h",
+    "params": {
+     "len": 14,
+     "thr": 25
+    },
+    "exit": "rule_trend",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f383",
+    "kind": "price",
+    "family": "adx_di",
+    "tf": "4h",
+    "params": {
+     "len": 14,
+     "thr": 25
+    },
+    "exit": "rule_trend",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f384",
+    "kind": "price",
+    "family": "adx_di",
+    "tf": "4h",
+    "params": {
+     "len": 14,
+     "thr": 25
+    },
+    "exit": "rule_trend",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f385",
+    "kind": "price",
+    "family": "adx_di",
+    "tf": "4h",
+    "params": {
+     "len": 14,
+     "thr": 25
+    },
+    "exit": "rule_trend",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f386",
+    "kind": "price",
+    "family": "hma_trend",
+    "tf": "1h",
+    "params": {
+     "len": 55
+    },
+    "exit": "rule_trend",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f387",
+    "kind": "price",
+    "family": "hma_trend",
+    "tf": "1h",
+    "params": {
+     "len": 55
+    },
+    "exit": "rule_trend",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f388",
+    "kind": "price",
+    "family": "hma_trend",
+    "tf": "1h",
+    "params": {
+     "len": 55
+    },
+    "exit": "rule_trend",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f389",
+    "kind": "price",
+    "family": "hma_trend",
+    "tf": "1h",
+    "params": {
+     "len": 55
+    },
+    "exit": "rule_trend",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f390",
+    "kind": "price",
+    "family": "hma_trend",
+    "tf": "1h",
+    "params": {
+     "len": 55
+    },
+    "exit": "rule_trend",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f391",
+    "kind": "price",
+    "family": "hma_trend",
+    "tf": "1h",
+    "params": {
+     "len": 55
+    },
+    "exit": "rule_trend",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f392",
+    "kind": "price",
+    "family": "hma_trend",
+    "tf": "1h",
+    "params": {
+     "len": 55
+    },
+    "exit": "rule_trend",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f393",
+    "kind": "price",
+    "family": "hma_trend",
+    "tf": "4h",
+    "params": {
+     "len": 55
+    },
+    "exit": "rule_trend",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f394",
+    "kind": "price",
+    "family": "hma_trend",
+    "tf": "4h",
+    "params": {
+     "len": 55
+    },
+    "exit": "rule_trend",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f395",
+    "kind": "price",
+    "family": "hma_trend",
+    "tf": "4h",
+    "params": {
+     "len": 55
+    },
+    "exit": "rule_trend",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f396",
+    "kind": "price",
+    "family": "hma_trend",
+    "tf": "4h",
+    "params": {
+     "len": 55
+    },
+    "exit": "rule_trend",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f397",
+    "kind": "price",
+    "family": "hma_trend",
+    "tf": "4h",
+    "params": {
+     "len": 55
+    },
+    "exit": "rule_trend",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f398",
+    "kind": "price",
+    "family": "hma_trend",
+    "tf": "4h",
+    "params": {
+     "len": 55
+    },
+    "exit": "rule_trend",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f399",
+    "kind": "price",
+    "family": "hma_trend",
+    "tf": "4h",
+    "params": {
+     "len": 55
+    },
+    "exit": "rule_trend",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f400",
+    "kind": "price",
+    "family": "zscore",
+    "tf": "1h",
+    "params": {
+     "len": 50,
+     "entry": 2,
+     "exit": 0.5
+    },
+    "exit": "rule_target",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f401",
+    "kind": "price",
+    "family": "zscore",
+    "tf": "1h",
+    "params": {
+     "len": 50,
+     "entry": 2,
+     "exit": 0.5
+    },
+    "exit": "rule_target",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f402",
+    "kind": "price",
+    "family": "zscore",
+    "tf": "1h",
+    "params": {
+     "len": 50,
+     "entry": 2,
+     "exit": 0.5
+    },
+    "exit": "rule_target",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f403",
+    "kind": "price",
+    "family": "zscore",
+    "tf": "1h",
+    "params": {
+     "len": 50,
+     "entry": 2,
+     "exit": 0.5
+    },
+    "exit": "rule_target",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f404",
+    "kind": "price",
+    "family": "zscore",
+    "tf": "1h",
+    "params": {
+     "len": 50,
+     "entry": 2,
+     "exit": 0.5
+    },
+    "exit": "rule_target",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f405",
+    "kind": "price",
+    "family": "zscore",
+    "tf": "1h",
+    "params": {
+     "len": 50,
+     "entry": 2,
+     "exit": 0.5
+    },
+    "exit": "rule_target",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f406",
+    "kind": "price",
+    "family": "zscore",
+    "tf": "1h",
+    "params": {
+     "len": 50,
+     "entry": 2,
+     "exit": 0.5
+    },
+    "exit": "rule_target",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f407",
+    "kind": "price",
+    "family": "zscore",
+    "tf": "4h",
+    "params": {
+     "len": 50,
+     "entry": 2,
+     "exit": 0.5
+    },
+    "exit": "rule_target",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f408",
+    "kind": "price",
+    "family": "zscore",
+    "tf": "4h",
+    "params": {
+     "len": 50,
+     "entry": 2,
+     "exit": 0.5
+    },
+    "exit": "rule_target",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f409",
+    "kind": "price",
+    "family": "zscore",
+    "tf": "4h",
+    "params": {
+     "len": 50,
+     "entry": 2,
+     "exit": 0.5
+    },
+    "exit": "rule_target",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f410",
+    "kind": "price",
+    "family": "zscore",
+    "tf": "4h",
+    "params": {
+     "len": 50,
+     "entry": 2,
+     "exit": 0.5
+    },
+    "exit": "rule_target",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f411",
+    "kind": "price",
+    "family": "zscore",
+    "tf": "4h",
+    "params": {
+     "len": 50,
+     "entry": 2,
+     "exit": 0.5
+    },
+    "exit": "rule_target",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f412",
+    "kind": "price",
+    "family": "zscore",
+    "tf": "4h",
+    "params": {
+     "len": 50,
+     "entry": 2,
+     "exit": 0.5
+    },
+    "exit": "rule_target",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f413",
+    "kind": "price",
+    "family": "zscore",
+    "tf": "4h",
+    "params": {
+     "len": 50,
+     "entry": 2,
+     "exit": 0.5
+    },
+    "exit": "rule_target",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f414",
+    "kind": "price",
+    "family": "stoch",
+    "tf": "1h",
+    "params": {
+     "k": 14,
+     "smooth": 3,
+     "dl": 3,
+     "lo": 20,
+     "hi": 80
+    },
+    "exit": "rule_target",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f415",
+    "kind": "price",
+    "family": "stoch",
+    "tf": "1h",
+    "params": {
+     "k": 14,
+     "smooth": 3,
+     "dl": 3,
+     "lo": 20,
+     "hi": 80
+    },
+    "exit": "rule_target",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f416",
+    "kind": "price",
+    "family": "stoch",
+    "tf": "1h",
+    "params": {
+     "k": 14,
+     "smooth": 3,
+     "dl": 3,
+     "lo": 20,
+     "hi": 80
+    },
+    "exit": "rule_target",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f417",
+    "kind": "price",
+    "family": "stoch",
+    "tf": "1h",
+    "params": {
+     "k": 14,
+     "smooth": 3,
+     "dl": 3,
+     "lo": 20,
+     "hi": 80
+    },
+    "exit": "rule_target",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f418",
+    "kind": "price",
+    "family": "stoch",
+    "tf": "1h",
+    "params": {
+     "k": 14,
+     "smooth": 3,
+     "dl": 3,
+     "lo": 20,
+     "hi": 80
+    },
+    "exit": "rule_target",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f419",
+    "kind": "price",
+    "family": "stoch",
+    "tf": "1h",
+    "params": {
+     "k": 14,
+     "smooth": 3,
+     "dl": 3,
+     "lo": 20,
+     "hi": 80
+    },
+    "exit": "rule_target",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f420",
+    "kind": "price",
+    "family": "stoch",
+    "tf": "1h",
+    "params": {
+     "k": 14,
+     "smooth": 3,
+     "dl": 3,
+     "lo": 20,
+     "hi": 80
+    },
+    "exit": "rule_target",
+    "confirm": "oi",
+    "group": 4
+   },
+   {
+    "id": "f421",
+    "kind": "price",
+    "family": "stoch",
+    "tf": "4h",
+    "params": {
+     "k": 14,
+     "smooth": 3,
+     "dl": 3,
+     "lo": 20,
+     "hi": 80
+    },
+    "exit": "rule_target",
+    "confirm": "none",
+    "group": 0
+   },
+   {
+    "id": "f422",
+    "kind": "price",
+    "family": "stoch",
+    "tf": "4h",
+    "params": {
+     "k": 14,
+     "smooth": 3,
+     "dl": 3,
+     "lo": 20,
+     "hi": 80
+    },
+    "exit": "rule_target",
+    "confirm": "trend",
+    "group": 0
+   },
+   {
+    "id": "f423",
+    "kind": "price",
+    "family": "stoch",
+    "tf": "4h",
+    "params": {
+     "k": 14,
+     "smooth": 3,
+     "dl": 3,
+     "lo": 20,
+     "hi": 80
+    },
+    "exit": "rule_target",
+    "confirm": "vol",
+    "group": 1
+   },
+   {
+    "id": "f424",
+    "kind": "price",
+    "family": "stoch",
+    "tf": "4h",
+    "params": {
+     "k": 14,
+     "smooth": 3,
+     "dl": 3,
+     "lo": 20,
+     "hi": 80
+    },
+    "exit": "rule_target",
+    "confirm": "flow",
+    "group": 2
+   },
+   {
+    "id": "f425",
+    "kind": "price",
+    "family": "stoch",
+    "tf": "4h",
+    "params": {
+     "k": 14,
+     "smooth": 3,
+     "dl": 3,
+     "lo": 20,
+     "hi": 80
+    },
+    "exit": "rule_target",
+    "confirm": "big",
+    "group": 2
+   },
+   {
+    "id": "f426",
+    "kind": "price",
+    "family": "stoch",
+    "tf": "4h",
+    "params": {
+     "k": 14,
+     "smooth": 3,
+     "dl": 3,
+     "lo": 20,
+     "hi": 80
+    },
+    "exit": "rule_target",
+    "confirm": "book",
+    "group": 3
+   },
+   {
+    "id": "f427",
+    "kind": "price",
+    "family": "stoch",
+    "tf": "4h",
+    "params": {
+     "k": 14,
+     "smooth": 3,
+     "dl": 3,
+     "lo": 20,
+     "hi": 80
+    },
+    "exit": "rule_target",
+    "confirm": "oi",
+    "group": 4
+   }
+  ],
+  "exits": {
+   "quick": {
+    "sl": 1.5,
+    "tp": 0,
+    "tr": 0,
+    "mb": 8
+   },
+   "target": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 0,
+    "mb": 32
+   },
+   "trend": {
+    "sl": 2,
+    "tp": 0,
+    "tr": 2.5,
+    "mb": 96
+   },
+   "rule_trend": {
+    "sl": 2.5,
+    "tp": 0,
+    "tr": 3,
+    "mb": 0
+   },
+   "rule_target": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 0,
+    "mb": 0
+   }
+  },
+  "exam_start": 1767571200000,
+  "lookbacks": [
+   30,
+   90,
+   365
+  ],
+  "nmin": {
+   "30": 6,
+   "90": 12,
+   "365": 25
+  },
+  "pools": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "groups": [
+   "цена",
+   "+ объём",
+   "+ поток сделок",
+   "+ стакан",
+   "+ OI и фандинг"
+  ],
+  "scopes": [
+   "asset",
+   "market"
+  ],
+  "seeds": 20,
+  "market_top": 3,
+  "t_asset": 1.5,
+  "t_market": 2,
+  "warm_days": 30,
+  "primary": "asset-90-G4",
+  "costs": {
+   "fee_bp": 5.5,
+   "slip_bp": [
+    2,
+    5,
+    10,
+    25
+   ],
+   "buckets_usd": [
+    50000000,
+    10000000,
+    2000000
+   ],
+   "entries": "bucket A–C known the day before"
+  },
+  "portfolio": {
+   "max_open": 80,
+   "max_side": 40,
+   "notional": "1/80 each",
+   "one_per_asset": true
+  },
+  "selection": "n ≥ nmin(L); t of net bp ≥ 1.5 per asset / ≥ 2 market-wide; mean net > 0 at 1.5× costs; last third of the window ≥ 0 when ≥ 3 trades there; sum ÷ max drawdown ≥ 1 (per asset: its trades; market: pooled by exit time); per asset the highest t, market-wide the 3 highest; traded the next 7 days",
+  "base": "per seed a random configuration of the same pool with n ≥ nmin (market: ≥ 4·nmin) in the same window, for the same (date, asset) pairs (market: the same number of configurations on the same dates)"
+ },
+ "spec_hash": "85354e30bdc19e12bda455a092ee85fa50bd33e90ba6ffcc5cee6f90dbff8f48",
+ "n_configs": 428,
+ "variants": [
+  "asset-30-G0",
+  "asset-30-G1",
+  "asset-30-G2",
+  "asset-30-G3",
+  "asset-30-G4",
+  "asset-90-G0",
+  "asset-90-G1",
+  "asset-90-G2",
+  "asset-90-G3",
+  "asset-90-G4",
+  "asset-365-G0",
+  "asset-365-G1",
+  "asset-365-G2",
+  "asset-365-G3",
+  "asset-365-G4",
+  "market-30-G0",
+  "market-30-G1",
+  "market-30-G2",
+  "market-30-G3",
+  "market-30-G4",
+  "market-90-G0",
+  "market-90-G1",
+  "market-90-G2",
+  "market-90-G3",
+  "market-90-G4",
+  "market-365-G0",
+  "market-365-G1",
+  "market-365-G2",
+  "market-365-G3",
+  "market-365-G4"
+ ]
+}
