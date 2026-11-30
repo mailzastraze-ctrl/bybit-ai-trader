@@ -1,0 +1,34 @@
+name: flow-probe
+# Throwaway diagnostic on branch flow-probe: can US runners read Bybit's public trade archive
+# and the order-book archive directly (without the live server's relay)?
+on:
+  push:
+    branches: [flow-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set +e
+          echo "== trade archive listing"
+          curl -s -o /tmp/l.html -w "public.bybit.com/trading HTTP %{http_code} size %{size_download}\n" https://public.bybit.com/trading/
+          grep -o 'href="[A-Z0-9]*USDT/"' /tmp/l.html | wc -l
+          curl -s -o /tmp/b.html -w "BTCUSDT dir HTTP %{http_code}\n" https://public.bybit.com/trading/BTCUSDT/
+          grep -o 'BTCUSDT20[0-9-]*\.csv\.gz' /tmp/b.html | sort | sed -n '1p;$p'
+          D=$(date -u -d '2 days ago' +%F)
+          for S in BTCUSDT SOLUSDT ARBUSDT MNTUSDT AAPLUSDT NVDAUSDT XAUUSDT SPYUSDT TSLAUSDT; do
+            curl -s -o /tmp/$S.gz -w "$S $D HTTP %{http_code} bytes %{size_download} time %{time_total}s speed %{speed_download}\n" https://public.bybit.com/trading/$S/$S$D.csv.gz
+          done
+          zcat /tmp/SOLUSDT.gz | head -3; zcat /tmp/SOLUSDT.gz | wc -l; zcat /tmp/BTCUSDT.gz | wc -l
+          echo "== first day of some archives"
+          for S in AAPLUSDT XAUUSDT SPYUSDT; do curl -s https://public.bybit.com/trading/$S/ | grep -o "$S"'20[0-9-]*\.csv\.gz' | sort | head -1; done
+          echo "== other public folders"
+          curl -s https://public.bybit.com/ | grep -o 'href="[a-z_]*/"'
+          echo "== order book archive candidates"
+          for U in "https://www.bybit.com/derivatives/en/history-data" "https://quote-saas-cdn.bybit.com/" "https://api.bybit.com/v5/market/orderbook?category=linear&symbol=BTCUSDT&limit=50" "https://api2.bybit.com/quote/public/support/download/list-files?bizType=contract&productId=orderbook&symbols=BTCUSDT&interval=daily&periods=&startDay=2026-11-20&endDay=2026-11-21"; do
+            curl -s -o /tmp/x -w "%{http_code} %{size_download} $U\n" -A "Mozilla/5.0" "$U"; head -c 300 /tmp/x; echo
+          done
+          echo "== websocket host reachability (TLS only)"
+          curl -s -o /dev/null -w "stream.bybit.com HTTP %{http_code}\n" https://stream.bybit.com/v5/public/linear
