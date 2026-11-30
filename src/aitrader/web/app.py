@@ -294,6 +294,22 @@ def search3_overview() -> dict:
     return search3lab.overview(reg())
 
 
+@app.get("/api/flow", dependencies=[Depends(auth)])
+def flow_overview() -> dict:
+    """«Поток и стакан»: progress, the top-100 focus, the champions' check, the weekly rolling exam (read-only)."""
+    from aitrader import flowlab
+    return flowlab.overview(reg())
+
+
+@app.get("/api/flow/detail", dependencies=[Depends(auth)])
+def flow_detail(id: str) -> dict:  # noqa: A002
+    from aitrader import flowlab
+    d = flowlab.detail(reg(), id)
+    if d is None:
+        raise HTTPException(404, "unknown flow variant")
+    return d
+
+
 @app.get("/api/search3/detail", dependencies=[Depends(auth)])
 def search3_detail(id: str) -> dict:  # noqa: A002
     """One exam portfolio or grid configuration: curve, per coin, its trades."""
@@ -481,6 +497,13 @@ async def lab_import(request: Request, claims: dict = Depends(lab_auth)) -> dict
     import asyncio
     res = await asyncio.to_thread(labsync.apply_import, S, reg(), data)
     return {"ok": True, **res}
+
+
+@app.get("/api/lab/liquidations")
+def lab_liquidations(since: str = "2026-12-01", claims: dict = Depends(lab_auth)) -> dict:  # noqa: ARG001
+    """Liquidations recorded from Bybit's public stream (aitrader.liqrec), per day / symbol / 15-minute bar."""
+    from aitrader import liqrec
+    return {"days": liqrec.days(reg(), since[:10])}
 
 
 @app.get("/api/lab/proxy")

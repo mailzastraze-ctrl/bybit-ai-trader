@@ -68,3 +68,15 @@ v3» exam S0 (the universe screen replayed, all coins). **Forward:** every Monda
 
 **Honesty:** no imitation of missing history (book from 01.12.2025, OI ~400 days, liquidations recorded from now); today's
 top 100 for the whole history (survivorship); the best variant is picked on the exam itself, so the forward is the clean test.
+
+## On the server (`aitrader/flowlab.py`, `aitrader/liqrec.py`, `static/flow.js`) — owner's go 01.12.2026
+- **Top-100 on demo** (owner: «оставим только топ 100 активов»): the coin desks and the TradFi lane take new entries only on
+  the latest universe the lab sent (`flow_status` with the universe step) and on the four champions' coins (MNT, UMA, ARB,
+  MEW, kept even outside the hundred). Other positions end on their own rules. A missing, short (< 50) or stale (> 14 days)
+  list → no limit. Off: env `FOCUS_TOP=0`.
+- **Liquidations from now on:** a daemon thread in the manager records Bybit's public `allLiquidation` stream for the
+  top-100 (per 15-minute bar: long / short liquidated quote, count) → `liq:<day>`, `/api/lab/liquidations` for the lab.
+  Never trades; reconnects on errors; off: `LIQ_RECORDER=0`. Liquidation features enter the lab only once enough days exist.
+- **Control room:** «Обзор» card and «Лаборатория» → «Поток и стакан»: progress, the focus, the champions (every condition,
+  limit-order execution), the exam's 30 variants, each information group's contribution, every configuration, the frozen
+  forward; a variant's curve against its random base and its trades on the coin charts (`fl-` ids).

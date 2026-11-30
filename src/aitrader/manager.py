@@ -146,6 +146,11 @@ def main() -> None:
     # make sure the bot has a manifest + pairlist before it starts trading
     startup_manifest(life, s, set(scanner.excluded_pairs()))
     reg.event("manager", "manager started")
+    try:  # owner, 30.11: liquidations recorded from now on for the flow lab (research data, never trades)
+        from aitrader import liqrec
+        liqrec.start(reg)
+    except Exception as e:  # noqa: BLE001
+        log.info("liquidation recorder not started: %s", e)
     last_learn = last_ready = last_ctx = last_disk = last_tradfi = 0.0
     while True:
         t0 = time.time()

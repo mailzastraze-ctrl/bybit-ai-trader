@@ -224,9 +224,10 @@ class Lifecycle:
         state = self.reg.kv_get(tradfi.K_STATE) or {}
         corr = state.get("scale") or {}
         out = []
+        focus = self.focus()
         for c in (self.reg.kv_get("tradfi_cfg") or {}).values():
             demo = self.tradfi_demo_pairs(c)
-            pairs = [p for p in tradfi.usable_pairs(state, demo) if p not in excluded]
+            pairs = [p for p in tradfi.usable_pairs(state, demo) if p not in excluded and (focus is None or p in focus)]
             if not pairs:
                 continue
             k = min(float(corr.get(p, 1.0) or 1.0) for p in pairs)
@@ -982,6 +983,16 @@ class Lifecycle:
             if r and r["stage"] in ("validated", "exploratory"):
                 self.reg.set_stage(sid, "exploration", f"coin desk {D.coin_name(pair)}: the best tested strategy on this coin")
 
+    def focus(self) -> set[str] | None:
+        """Owner, 30.11.2026: new entries only on the flow lab's top-100 (+ the champions' coins); None = no limit."""
+        if not self.lc.focus_top:
+            return None
+        try:
+            from aitrader import flowlab
+            return flowlab.focus_pairs(self.reg)
+        except Exception:  # noqa: BLE001 – a broken list never stops the book
+            return None
+
     def desk_sleeves(self, excluded: set[str], scale: float = 1.0) -> list[Sleeve]:
         """One sleeve per strategy. It goes first on its own coin desk(s) (`lead`) and, with
         `desk_all_coins`, also trades every other coin where it proved itself on history, as a
@@ -992,9 +1003,10 @@ class Lifecycle:
         st = self.ensure_desks(excluded)
         by: dict[str, Sleeve] = {}
         picks: dict[str, dict] = {}
+        focus = self.focus()
         for pair, d in (st.get("coins") or {}).items():
-            if pair in excluded:
-                continue  # e.g. a delisting: no new entries, the open trade keeps its exits
+            if pair in excluded or (focus is not None and pair not in focus):
+                continue  # e.g. a delisting or outside the top-100: no new entries, the open trade keeps its exits
             for x in D.picks(d):
                 picks.setdefault(x["strategy"], x)
                 sl = by.get(x["strategy"])
@@ -1015,7 +1027,8 @@ class Lifecycle:
                     per_coin[p] = per_coin.get(p, 0) + 1
             union = set(per_coin)
             guests = sorted(((score, sid, p) for sid, x in picks.items() for p, score in (x.get("coin_scores") or {}).items()
-                             if p not in by[sid].pairs and p not in excluded and not tradfi.is_tradfi(p)), reverse=True)
+                             if p not in by[sid].pairs and p not in excluded and not tradfi.is_tradfi(p)
+                             and (focus is None or p in focus)), reverse=True)
             for _score, sid, p in guests:
                 if per_coin.get(p, 0) >= lc.desk_max_per_coin:
                     continue

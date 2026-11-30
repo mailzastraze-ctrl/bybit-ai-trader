@@ -419,6 +419,20 @@ def apply_import(s: Settings, reg: Registry, data: dict) -> dict:
         g = (data["search3"].get("grid") or {}).get("chosen") or {}
         reg.event("research", f"search v3: selection exam and market-wide grid, {n_s3} details; grid "
                   f"{'confirmed' if g.get('confirmed') else 'not confirmed'}", data={"lab": True})
+    if data.get("flow_status"):
+        from aitrader import flowlab
+        flowlab.store_status(reg, data["flow_status"])
+    if data.get("flow_champions"):
+        from aitrader import flowlab
+        flowlab.store_champions(reg, data["flow_champions"])
+        reg.event("research", f"flow lab: the champions' check with volume / flow / book / OI ({len(data['flow_champions'].get('champions') or [])} strategies)",
+                  data={"lab": True})
+    if data.get("flow"):
+        from aitrader import flowlab
+        n_fl = flowlab.store_report(reg, data["flow"])
+        pr = data["flow"].get("primary") or {}
+        reg.event("research", f"flow lab: weekly rolling exam, {len(data['flow'].get('variants') or [])} variants, {n_fl} details; primary "
+                  f"{pr.get('id')} {'confirmed' if pr.get('confirmed') else 'not confirmed'}", data={"lab": True})
     uni = apply_universe(s, reg, data["universe_screen"]) if data.get("universe_screen") else None
     if not data.get("experiments_full") and not data.get("candidates"):
         return {"experiments": 0, "candidates": 0, "forward": fw, **({"universe": uni} if uni else {})}

@@ -318,3 +318,29 @@ def test_a_coin_without_a_screen_find_keeps_its_best_walk_forward_strategy(env):
     by = {x.pairs[0]: x.id for x in man.sleeves if x.note != "tradfi"}
     assert by == {"BTC/USDT:USDT": coins["BTC/USDT:USDT"][0]["id"], "XRP/USDT:USDT": "wf"}  # BTC: the screen decides
     assert reg.one("SELECT stage FROM strategies WHERE id='wf'")["stage"] == "exploration"
+
+
+def test_top100_focus_limits_new_entries_and_keeps_the_champions(env, monkeypatch):
+    """Owner, 30.11.2026: new entries only on the flow lab's top-100 (+ the champions' coins); off with FOCUS_TOP=0."""
+    from aitrader import flowlab
+    s, reg = env
+    life = Lifecycle(s, reg)
+    coins = merged(sv("BTC/USDT:USDT", 3.0, 60, 10, 0.9), sv("SOL/USDT:USDT", 2.0, 50, 12, 0.8, tf="6h", strategy="ema_cross", family="ema_cross"),
+                   sv("UMA/USDT:USDT", 2.0, 50, 12, 0.8, tf="4h", strategy="bb_revert", family="bb_revert"))
+    apply_universe(s, reg, universe_doc(**coins))
+    pairs = lambda: {p for x in life.build_manifest([], set(), False).sleeves for p in x.pairs}  # noqa: E731
+    before = pairs()
+    assert {"BTC/USDT:USDT", "SOL/USDT:USDT", "UMA/USDT:USDT"} <= before
+    # a short list is a failed import: no restriction
+    flowlab.store_status(reg, {"run_id": "1", "stage": "universe", "universe": {"assets": [["BTCUSDT", "crypto", 1e9]]}})
+    assert pairs() == before
+    top = [["BTCUSDT", "crypto", 1e9], ["NVDAUSDT", "stock", 5e6]] + [[f"C{i}USDT", "crypto", 1e7] for i in range(60)]
+    flowlab.store_status(reg, {"run_id": "1", "stage": "universe", "universe": {"crypto": 61, "tradfi": 1, "assets": top}})
+    after = pairs()
+    assert "BTC/USDT:USDT" in after and "UMA/USDT:USDT" in after          # in the top-100 / a champion
+    assert "SOL/USDT:USDT" not in after                                  # outside: no new entries
+    assert all(p in flowlab.focus_pairs(reg) for p in after)
+    monkeypatch.setenv("FOCUS_TOP", "0")
+    from aitrader.settings import Settings
+    s2 = Settings(data_dir=s.data_dir, app_dir=ROOT)
+    assert {"SOL/USDT:USDT"} <= {p for x in Lifecycle(s2, reg).build_manifest([], set(), False).sleeves for p in x.pairs}

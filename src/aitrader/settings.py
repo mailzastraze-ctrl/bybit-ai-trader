@@ -116,6 +116,9 @@ class Lifecycle:
     desk_start_flat: bool = False  # close other open trades at a new epoch (epoch 1 did); env DESK_START_FLAT
     desk_all_coins: bool = False  # guests: a desk strategy also trades its other proven coins (env DESK_ALL_COINS)
     desk_max_per_coin: int = 6   # strategies per coin with guests (desk owner first); env DESK_MAX_PER_COIN
+    # owner, 30.11.2026: «оставим только топ 100 активов … крипта и акции» – new entries only on the flow lab's top-100
+    # (aitrader.flowlab focus list) and the four champions' coins; others keep their open trades. Env FOCUS_TOP=0 → off.
+    focus_top: bool = True
     # the monthly TSMOM set as an always-on demo core (22.11). Off since 23.11 (owner: "месячные тренды –
     # бред" for an active demo); it stays the forward book's benchmark. Env DEMO_CORE=1 turns it back on.
     demo_core: bool = False
@@ -200,6 +203,7 @@ class Settings:
         lc.max_whitelist = _i("MAX_WHITELIST", lc.max_whitelist)
         lc.tradfi_max = _i("TRADFI_MAX", lc.tradfi_max)
         lc.desk_max_per_coin = _i("DESK_MAX_PER_COIN", lc.desk_max_per_coin)
+        lc.focus_top = _on("FOCUS_TOP", lc.focus_top)
         lc.demo_core = _on("DEMO_CORE", lc.demo_core)
 
     # ---- derived paths -------------------------------------------------
