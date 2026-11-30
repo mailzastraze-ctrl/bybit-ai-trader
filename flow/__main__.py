@@ -6,6 +6,7 @@
   python -m flow units --symbols A,B --out DIR      archive work units of these symbols only (the champions' check) → units-SYM.txt
   python -m flow fetch-summary --log F --out F      the shard's archive jobs → a summary
   python -m flow merge --work DIR --out research/flow [--import]   statistics, report, forward, control room
+  python -m flow import-champions --summary FILE    the champions' check (champions.json) → control room
   python -m flow status --stage S [--shard K] [--summary F] [--message M]     progress for the control room
 """
 
@@ -26,7 +27,7 @@ RES = ROOT / "research/flow"
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     ap = argparse.ArgumentParser(prog="flow")
-    ap.add_argument("cmd", choices=["protocol", "universe", "funding", "units", "fetch-summary", "merge", "status"])
+    ap.add_argument("cmd", choices=["protocol", "universe", "funding", "units", "fetch-summary", "merge", "status", "import-champions"])
     ap.add_argument("--symbols", default="")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--work", type=Path)
@@ -70,6 +71,15 @@ def main(argv: list[str] | None = None) -> int:
         for sym in [x for x in a.symbols.split(",") if x]:
             doc = {"assets": [{"symbol": sym, "launch": 0, "shard": 0}]}
             (a.out / f"units-{sym}.txt").write_text("\n".join(U.units(doc, now_ms)[0]) + "\n")
+        return 0
+    if a.cmd == "import-champions":
+        doc = json.loads(a.summary.read_text())
+        try:
+            from aitrader.research.labclient import LabClient
+            res = LabClient(a.server, a.run_id).import_batch({"flow_champions": doc}) if a.server else None
+            log.info("champions → control room: %s", res)
+        except Exception as e:  # noqa: BLE001 – the report is in the repo either way
+            log.warning("champions import: %s", e)
         return 0
     if a.cmd == "merge":
         from flow import report as RP

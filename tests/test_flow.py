@@ -131,6 +131,9 @@ fs.mkdirSync(path.join(dir, 'funding'), { recursive: true });
     assert cvd["kept"]["n"] + cvd["dropped"]["n"] + cvd["unknown"] == ch["periods"]["P1"]["base"]["n"]
     assert ch["periods"]["P2"]["variants"]["book"]["available"] is True
     assert (tmp_path / "out/CHAMPIONS.md").read_text().startswith("# Четыре чемпиона")
+    ex = ch["periods"]["P1"]["execution"]
+    assert ex["taker"]["n"] == ch["periods"]["P1"]["base"]["n"] and ex["taker"]["mean"] == ch["periods"]["P1"]["base"]["mean"]
+    assert 0 <= ex["fill_rate"] <= 1 and ex["maker_skip"]["n"] + ex["missed"]["n"] == ex["taker"]["n"]
 
 
 @node
@@ -181,3 +184,4 @@ fs.writeFileSync(path.join(dir, 'universe.json'), JSON.stringify(uni));
     rep = json.loads((tmp_path / "res/report.json").read_text())
     assert rep["primary"]["id"] == "asset-90-G4" and len(rep["ablation"]) == 24
     assert (tmp_path / "res/forward/2026-02-23.json").exists()
+

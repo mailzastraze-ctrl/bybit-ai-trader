@@ -76,6 +76,37 @@ function welch(a, b) {
   return se > 0 ? +((ma - mb) / se).toFixed(2) : null;
 }
 
+/* Execution with limit orders (maker 2 bp, no slippage) instead of market orders, judged on the trade archive's 15-minute
+   bars: a limit at the entry bar's open (long: buy at the open) is filled only if the price trades THROUGH it within the
+   first 15 minutes (long: the 15-minute low < the open) – a touch is not enough (the queue). Not filled → skipped
+   ("maker_skip") or bought at market at that 15-minute close ("maker_fallback"). Exits: a target is a resting limit (maker);
+   stops, trails, rule and time exits are market orders (taker + slippage). The missed trades' own result under market
+   execution shows the adverse selection (fills come more often on the trades that go against you). */
+const MAKER_BP = 2;
+function execution(trades, a15) {
+  const out = { taker: [], maker_skip: [], maker_fallback: [], missed: [] };
+  for (const r of trades) {
+    const k = FL.costBp(r.bucket) / 2, slip = k - FL.FEE_BP;               // taker side cost, its slippage part
+    const exitCost = r.why === 2 ? MAKER_BP : k;
+    const move = (ep) => r.dir * (r.xp / ep - 1) * 1e4 + r.fundBp;
+    out.taker.push({ ...r, net: move(r.ep) - 2 * k, cost: 2 * k });
+    const j = L.lowerBound(a15.t, r.et);
+    const ok = j < a15.t.length && a15.t[j] === r.et;
+    const filled = ok && (r.dir > 0 ? a15.l[j] < r.ep : a15.h[j] > r.ep);
+    if (filled) {
+      const x = { ...r, net: move(r.ep) - MAKER_BP - exitCost, cost: MAKER_BP + exitCost };
+      out.maker_skip.push(x); out.maker_fallback.push(x);
+    } else {
+      out.missed.push({ ...r, net: move(r.ep) - 2 * k, cost: 2 * k });
+      if (ok && r.xt > a15.t[j] + FL.M15) {
+        const ep2 = a15.c[j];
+        out.maker_fallback.push({ ...r, net: move(ep2) - (FL.FEE_BP + slip) - exitCost, cost: FL.FEE_BP + slip + exitCost });
+      }
+    }
+  }
+  return out;
+}
+
 function runChampion(ch, cache, fundDir) {
   const a15 = FL.loadAsset(cache, ch.sym);
   if (!a15) return { sym: ch.sym, error: 'no trade archive in the cache' };
@@ -88,7 +119,7 @@ function runChampion(ch, cache, fundDir) {
   const { f, raw } = conditions(d, tf.ms, oi, fund);
   const run = (sig) => L.trades(d, sig, ch.exits, 0, n - 1, daily, daily.day0, -Infinity, Infinity).map((r) => {
     const i = L.lowerBound(d.t, r[0]) - 1, cost = FL.costBp(r[6]);
-    return { et: r[0], xt: r[1], dir: r[2], ep: r[3], xp: r[4], i, gross: L.grossBp(r), cost, net: L.grossBp(r) - cost, why: r[7] };
+    return { et: r[0], xt: r[1], dir: r[2], ep: r[3], xp: r[4], fundBp: r[5], bucket: r[6], i, gross: L.grossBp(r), cost, net: L.grossBp(r) - cost, why: r[7] };
   }).filter((r) => r.et >= P1 && r.why !== 4);
   const base = run(sg);
   const per = (rows, lo, hi) => rows.filter((r) => r.et >= lo && r.et < hi);
@@ -117,6 +148,9 @@ function runChampion(ch, cache, fundDir) {
       res.variants[v] = { available: true, coverage: +(known / bars).toFixed(2), rerun: metrics(rerun), kept: metrics(kept), dropped: metrics(dropped),
         unknown, separation_t: welch(kept.map((r) => r.net), dropped.map((r) => r.net)) };
     }
+    const ex = execution(b, a15);
+    res.execution = { taker: metrics(ex.taker), maker_skip: metrics(ex.maker_skip), maker_fallback: metrics(ex.maker_fallback), missed: metrics(ex.missed),
+      fill_rate: b.length ? +(ex.maker_skip.length / b.length).toFixed(2) : null };
     out.periods[pname] = res;
   }
   out.trades = base.map((r) => [r.et, r.xt, r.dir, +r.ep.toPrecision(7), +r.xp.toPrecision(7), +r.net.toFixed(1), +r.cost.toFixed(1),
@@ -147,6 +181,10 @@ function report(rows) {
         if (!x || !x.available) { L2.push(`| ${NAMES[v]} | нет данных | | | |`); continue; }
         L2.push(`| ${NAMES[v]} | ${fmt(x.rerun)} | ${fmt(x.kept)} | ${fmt(x.dropped)} | ${x.separation_t ?? '—'} |`);
       }
+      const x = p.execution;
+      if (x) L2.push(`Исполнение лимитными ордерами (вход по цене открытия, только если цена прошла сквозь неё за 15 минут; цель — лимит, стоп — рынок): ` +
+        `исполнилось ${Math.round(100 * (x.fill_rate || 0))} % входов. Рынок: ${fmt(x.taker)} · лимит, пропуская неисполненные: ${fmt(x.maker_skip)} · ` +
+        `лимит, иначе по рынку через 15 минут: ${fmt(x.maker_fallback)} · сами пропущенные сделки (по рынку): ${fmt(x.missed)}.`, '');
       L2.push('');
     }
   }
