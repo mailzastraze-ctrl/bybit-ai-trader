@@ -85,6 +85,12 @@ jobs:
       - name: The four champions with and without the new information
         run: node screener/flowchamp.js --cache work/champ/cache --funding work/champ/funding --out research/flow/champions
       - run: cat research/flow/champions/CHAMPIONS.md
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy requests
+      - name: Champions → control room
+        continue-on-error: true
+        run: python -m flow import-champions --summary research/flow/champions/champions.json
       - name: Commit the report
         run: |
           git config user.name "research-lab"

@@ -129,10 +129,14 @@ def merge(work: Path, out: Path, now_ms: int, do_import: bool = False, server: s
         details = {}
         for v in doc["variants"]:
             details["fl-" + v["id"]] = {"from": doc["exam_start"], "pairs": assets, "curve": v["pnl"], "base": v["base"], "day0": doc["day_axis"]["day0"],
-                                        "trades": v["trades"][-4000:], "configs": {c: cfgs[c]["label"] for c in {cfg_list[t[4]]["id"] for t in v["trades"][-4000:]}}}
+                                        "trades": v["trades"][-4000:], "configs": {str(t[4]): cfg_list[t[4]]["label"] for t in v["trades"][-4000:]}}
         payload = {**rep, "details": details, "config_ids": [c["id"] for c in cfg_list]}
         from aitrader.research.labclient import LabClient
-        res = LabClient(server, run_id).import_batch({"flow": payload})
+        batch = {"flow": payload}
+        champs = ROOT / "research/flow/champions/champions.json"
+        if champs.exists():
+            batch["flow_champions"] = json.loads(champs.read_text())
+        res = LabClient(server, run_id).import_batch(batch)
         log.info("server import: %s", res)
     return 0
 
