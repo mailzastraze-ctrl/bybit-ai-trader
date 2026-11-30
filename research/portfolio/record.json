@@ -1169,10 +1169,10 @@
     "stopped": false
    },
    "now": {
-    "gross_exp": 0.241,
-    "net_exp": -0.193,
-    "positions": 49,
-    "data_to": "2026-11-28"
+    "gross_exp": 0.248,
+    "net_exp": -0.224,
+    "positions": 50,
+    "data_to": "2026-11-29"
    }
   },
   "H4": {
@@ -2344,10 +2344,10 @@
     "stopped": false
    },
    "now": {
-    "gross_exp": 0.398,
-    "net_exp": -0.023,
+    "gross_exp": 0.401,
+    "net_exp": -0.006,
     "positions": 20,
-    "data_to": "2026-11-28"
+    "data_to": "2026-11-29"
    }
   },
   "H5": {
@@ -3519,10 +3519,10 @@
     "stopped": false
    },
    "now": {
-    "gross_exp": 0.433,
-    "net_exp": -0.004,
+    "gross_exp": 0.384,
+    "net_exp": 0.013,
     "positions": 20,
-    "data_to": "2026-11-28"
+    "data_to": "2026-11-29"
    }
   },
   "H8": {
@@ -4694,24 +4694,24 @@
     "stopped": false
    },
    "now": {
-    "gross_exp": 0.596,
-    "net_exp": -0.045,
+    "gross_exp": 0.6,
+    "net_exp": -0.042,
     "positions": 49,
-    "data_to": "2026-11-28"
+    "data_to": "2026-11-29"
    }
   }
  },
- "updated": "2026-11-29T14:08:31+00:00",
+ "updated": "2026-11-30T16:56:21+00:00",
  "data": {
   "coins": 816,
   "closed": 304,
   "from": "2023-08-18",
-  "to": "2026-11-28",
+  "to": "2026-11-29",
   "refresh": {
    "coins": 833,
    "closed": 318,
    "failed": [],
-   "empty": 12
+   "empty": 0
   }
  }
 }
