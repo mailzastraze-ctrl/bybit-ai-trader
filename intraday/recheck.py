@@ -63,10 +63,12 @@ def merge(docs: list[dict]) -> dict:
             p_emp = (1 + e) / (1 + k) if real > 0 else 1.0
             pt = tail_p(c["null_best"], real) if real > 0 and e == 0 else None
             p = pt if pt is not None else p_emp
-            top = (c.get("real_survivors") or [{}])[0]
+            fx = sorted(c.get("fixed") or [], key=lambda f: -(f.get("score") or 0))
+            top = fx[0] if fx and (fx[0].get("score") or 0) >= real else (c.get("real_survivors") or [{}])[0]
             rows.append({"pair": pair, "real_best": real, "nulls": k, "exceed": e, "stopped_early": c.get("stopped_early"),
                          "p_emp": round(p_emp, 5), "p_tail": None if pt is None else float(f"{pt:.3g}"), "p": p,
                          "best": {kk: top.get(kk) for kk in ("name", "strategy", "timeframe", "params", "exits", "score", "A", "B")} if top else None,
+                         "fixed": [{k: f.get(k) for k in ("name", "timeframe", "score", "raw", "robust", "stable")} for f in fx],
                          "seconds": c.get("seconds")})
     ok = [r for r in rows if "p" in r]
     ok.sort(key=lambda r: r["p"])

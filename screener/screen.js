@@ -392,6 +392,33 @@ function swingTask(job, opt) {
   return { evaluated, survivors: out, pvals, tested };
 }
 
+/* One given configuration on one coin with the per-configuration checks of `swingTask` (stability,
+   neighbours, last 3 months, Monte Carlo) and its score (Sharpe × R² × robustness; 0 if a check fails).
+   The walk-forward check is a property of the search, not of one configuration (luck recheck). */
+function fixedTask(job, opt) {
+  const tfMin = SWING_TF[job.tf], iv = String(tfMin);
+  const strat = E.STRATEGIES.find((x) => x.id === job.strategy);
+  const f = job.files[0];
+  const d = withFunding(JSON.parse(fs.readFileSync(f.file, 'utf8')), f.file, iv);
+  const warm = 300, tEnd = d.t[d.t.length - 1], hold = idxAt(d.t, tEnd - 90 * DAY), n = d.c.length;
+  const p = symmetric(strat.id, { ...job.params }), x = job.exits;
+  const st = stableOn(d, strat, p, x, warm, hold - 1, iv, opt, 3);
+  if (!st) return { score: 0, stable: false };
+  const nb = neighbours(strat, p);
+  let good = 0;
+  for (const q of nb) {
+    const m = E.evaluate(d, strat, q, settings(x, d), { from: warm, to: hold - 1, iv, fundBar: d._fund });
+    if (m && m.netPct > 0 && m.pf >= 1.15) good++;
+  }
+  const robust = nb.length ? good / nb.length : 0;
+  const h = E.run(d, strat, p, settings(x, d), { from: hold, to: n - 1, iv, fundBar: d._fund });
+  const pcts = st.r.bt.trades.map((t) => t.pct).concat(h.bt.trades.map((t) => t.pct));
+  const mc = E.monteCarlo(pcts, { sims: 600, method: 'bootstrap', seed: 99 });
+  const ok = robust >= 0.7 && h.m.trades >= 1 && h.m.netPct >= 0 && h.m.maxDD <= 25 && mc.ddQ[4] <= 35 && mc.probLoss <= 10;
+  return { score: ok ? st.m.sharpe * st.r2 * robust : 0, stable: true, robust, raw: st.m.sharpe * st.r2 * robust,
+    A: pick(st.m), B: pick(h.m) };
+}
+
 /* Benjamini–Hochberg: among all holdout tests (m), keep discoveries with p <= p*, where p* is
    the largest p_(k) <= k/m * q. Controls the expected share of lucky survivors at q. */
 function bhThreshold(pvals, q) {
@@ -530,4 +557,4 @@ if (isMainThread && require.main === module) {
   });
 }
 
-module.exports = { screenSeries, screenPooled, swingTask, withFunding, steadiness, FAMILY, pValue, bhThreshold, SWING_TF, settings };
+module.exports = { screenSeries, screenPooled, swingTask, fixedTask, withFunding, steadiness, FAMILY, pValue, bhThreshold, SWING_TF, settings };

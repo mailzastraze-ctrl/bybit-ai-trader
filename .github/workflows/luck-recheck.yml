@@ -45,7 +45,7 @@ jobs:
         run: |
           if [ -s work/rc/pairs.txt ]; then
             node screener/recheck.js --data work/rc/candles --pairs-file work/rc/pairs.txt --nulls ${{ inputs.nulls }} \
-              --workers $(nproc) --out work/rc/rc-${{ matrix.shard }}.json
+              --configs research/universe/best.json --workers $(nproc) --out work/rc/rc-${{ matrix.shard }}.json
           else
             echo '{"coins":{}}' > work/rc/rc-${{ matrix.shard }}.json
           fi
