@@ -14,7 +14,8 @@ The owner runs several Claude sessions on this project (trading system, 3D offic
 - Switch the daily loss limit back on during the demo, or leave it off for real money. The owner switched it off on demo on 22.11; it is required before real money.
 - Change what trades on demo without the owner: since 29.11 the coin desks of experiment 2 (`aitrader/desks.py`,
   every Bybit coin with its best strategy from the universe screen, frozen; a new choice = `DESK_EPOCH`, only with his OK). The monthly core (`core-*`) is off on demo by his
-  decision of 23.11; it stays the forward benchmark and H1.
+  decision of 23.11; it stays the forward benchmark and H1. Since 01.12.2026 (owner, 30.11: «оставим только топ 100 активов»)
+  new entries only on the flow lab's top-100 + the four champions' coins (`aitrader/flowlab.py`, `FOCUS_TOP`).
 - Add strategy families or genes during the observation period. (Owner's exception, 23.11.2026: the TradFi
   lane – gold and S&P 500, `docs/TRADFI.md`; its families are outside the lab's search.)
   (Owner's exception, 29.11.2026, given in the chat that made the patch: the portfolio lab – pre-registered

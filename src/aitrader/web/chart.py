@@ -138,6 +138,10 @@ def history_trades(reg: Registry, pair: str, sids: list[str]) -> dict:
             from aitrader import eventlab
             out[sid] = eventlab.chart_trades(reg, sid, pair)
             continue
+        if sid.startswith("fl-"):          # a weekly-exam variant of «Поток и стакан» (aitrader.flowlab)
+            from aitrader import flowlab
+            out[sid] = flowlab.chart_trades(reg, sid, pair)
+            continue
         if sid.startswith("s3-"):          # an exam portfolio or a grid configuration of «Поиск v3» (aitrader.search3lab)
             from aitrader import search3lab
             out[sid] = search3lab.chart_trades(reg, sid, pair)
@@ -308,6 +312,8 @@ def coin_trades(reg: Registry, pair: str, status: list[dict] | None, sleeve_pair
     labels.update({s: eventlab.label(reg, s) for s in every if eventlab.is_variant(s)})
     from aitrader import search3lab
     labels.update({s: search3lab.label(reg, s) for s in every if search3lab.is_sid(s)})
+    from aitrader import flowlab
+    labels.update({s: flowlab.label(reg, s) for s in every if flowlab.is_sid(s)})
     return {"pair": pair, "experiment_since": since, "strategies": sids,
             "labels": labels,
             "demo": demo, "history": history_trades(reg, pair, sids)}
