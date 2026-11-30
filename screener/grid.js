@@ -91,7 +91,8 @@ function worldCoin(coin, world, day0, nd) {
   const tfs = {};
   for (const [tf, k] of Object.entries(L.TF_K)) {
     const d = L.withFund(L.aggregate(d2, k), coin.fund, tf);
-    tfs[tf] = { d, elig: L.eligibleMask(d, coin.first, daily, day0, MIN_AGE_DAYS) };
+    const elig = L.eligibleMask(d, coin.first, daily, day0, MIN_AGE_DAYS);
+    tfs[tf] = { d, elig, first: elig.indexOf(1) };
   }
   return { tfs, daily, planted };
 }
@@ -126,11 +127,13 @@ if (!isMainThread && workerData && workerData.s3 === 'grid') {
         const ci = lo + j;
         for (const [, group] of bySig) {
           const c0 = group[0], tf = w.tfs[c0.tf], d = tf.d, n = d.c.length;
-          if (n < 300) continue;
+          // no entry is possible before the first bar the universe allows (age and liquidity): the backtest starts flat
+          // one bar before it – the same trades as from the coin's first candle; a coin never allowed is skipped
+          if (n < 300 || tf.first < 0) continue;
           const st = L.ruleOf(c0.rule), p = E.paramsWithDefaults(st, c0.params);
           if (st.valid && !st.valid(p)) continue;
           const sg = E.normalizeSignals(st.signals(d, p, E.ta), n);
-          const from = Math.max(0, L.lowerBound(d.t, P.coins[ci].first + MIN_AGE_DAYS * DAY) - 1);
+          const from = Math.max(0, tf.first - 1);
           if (from >= n - 1) continue;
           for (const c of group) {
             const masks = [tf.elig];

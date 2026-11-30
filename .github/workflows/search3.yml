@@ -229,9 +229,8 @@ jobs:
     timeout-minutes: 345
     strategy:
       fail-fast: false
-      max-parallel: 14
       matrix:
-        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+        job: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]       # 14 at once: 4 runners stay free for research-lab
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -247,7 +246,7 @@ jobs:
         run: python -m search3 status --stage grid --message "2 000 конфигураций × 491 мир"
       - name: This job's worlds (real, null, planted), each summarized
         run: |
-          W=$(python -m search3 worlds --job ${{ matrix.job }} --jobs 16)
+          W=$(python -m search3 worlds --job ${{ matrix.job }} --jobs 14)
           DEADLINE=$(( $(date +%s) * 1000 + 290 * 60000 ))
           node --max-old-space-size=6144 screener/grid.js --panel work/panel --worlds "$W" --out work/worlds --workers $(nproc) --deadline $DEADLINE
           mkdir -p work/sum
