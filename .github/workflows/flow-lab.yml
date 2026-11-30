@@ -1,0 +1,180 @@
+name: flow-lab
+# «Поток и стакан» (owner, 30.11.2026: «все вычисления … должны были считать и стакан и объём и всё абсолютно … запускай
+# глобальный пересчёт»; docs/FLOW.md, research/flow/protocol.json). Research only: nothing here trades and no path below
+# redeploys Railway or restarts the bot.
+#   universe – top 80 crypto + 20 TradFi perpetuals by 30-day turnover (server's EU relay) and the archive work units
+#   fetch    – Bybit's public trade archive (2 years) and order-book archive (ob200, from 01.12.2025) → 15-minute bars,
+#              incremental per shard (Actions cache); the runners read the archives directly
+#   funding  – funding history and hourly open interest of every asset (relay)
+#   compute  – features, every registered configuration on every asset, the weekly rolling exam (screener/flow.js)
+#   merge    – statistics, REPORT.md, the coming week's frozen picks → repo + control room
+on:
+  schedule:
+    - cron: "17 9 * * *"           # the previous day's archives are published by then
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "all = archives + compute + report; data = only the archives (first load)"
+        default: all
+
+permissions:
+  contents: write
+  id-token: write
+  actions: read
+
+concurrency:
+  group: flow-lab
+  cancel-in-progress: false
+
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+
+jobs:
+  universe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy requests
+      - name: Top 100 by 30-day turnover + work units
+        run: python -m flow universe --out work/flow
+      - name: Progress → control room
+        continue-on-error: true
+        run: python -m flow status --stage universe --out work/flow
+      - uses: actions/upload-artifact@v4
+        with: {name: flow-universe, path: work/flow, retention-days: 3}
+
+  fetch:
+    needs: universe
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy requests
+      - uses: actions/download-artifact@v4
+        with: {name: flow-universe, path: work/flow}
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/flow/cache
+          key: flow-c-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: flow-c-${{ matrix.shard }}-
+      - name: Trade + order-book archives → 15-minute bars (6 units at a time, stops starting units after ~5 h)
+        run: |
+          mkdir -p work/flow/cache
+          U=work/flow/units-${{ matrix.shard }}.txt
+          echo "units: $(wc -l < $U)"
+          timeout -s INT 18000 xargs -a $U -P 6 -I{} sh -c 'node screener/flowdata.js {} --cache work/flow/cache >> work/flow/log.jsonl 2>> work/flow/err.txt' || true
+          python -m flow fetch-summary --log work/flow/log.jsonl --out work/flow/summary-${{ matrix.shard }}.json --shard ${{ matrix.shard }}
+          tail -n 20 work/flow/err.txt || true
+          du -sh work/flow/cache || true
+      - name: Progress → control room
+        if: always()
+        continue-on-error: true
+        run: python -m flow status --stage fetch --shard ${{ matrix.shard }} --summary work/flow/summary-${{ matrix.shard }}.json
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: work/flow/cache
+          key: flow-c-${{ matrix.shard }}-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "flow-cache-${{ matrix.shard }}", path: work/flow/cache, retention-days: 2}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "flow-summary-${{ matrix.shard }}", path: "work/flow/summary-${{ matrix.shard }}.json", retention-days: 3}
+
+  funding:
+    needs: universe
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy requests
+      - uses: actions/download-artifact@v4
+        with: {name: flow-universe, path: work/flow}
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/flow/funding
+          key: flow-ctx-${{ github.run_id }}
+          restore-keys: flow-ctx-
+      - name: Funding + hourly open interest (relay, incremental)
+        run: python -m flow funding --out work/flow
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: work/flow/funding
+          key: flow-ctx-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with: {name: flow-funding, path: work/flow/funding, retention-days: 3}
+
+  compute:
+    needs: [universe, fetch, funding]
+    if: always() && needs.universe.result == 'success' && needs.funding.result == 'success' && (github.event_name == 'schedule' || inputs.stage != 'data')
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy requests
+      - name: The registered protocol (refuses a changed spec)
+        run: python -m flow protocol
+      - uses: actions/download-artifact@v4
+        with: {name: flow-universe, path: work/flow}
+      - uses: actions/download-artifact@v4
+        with: {name: flow-funding, path: work/flow/funding}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "flow-cache-*", path: work/flow/cache, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "flow-summary-*", path: work/flow/summaries, merge-multiple: true}
+      - name: Progress → control room
+        continue-on-error: true
+        run: python -m flow status --stage compute
+      - name: Features, every configuration on every asset, the weekly rolling exam
+        run: node --max-old-space-size=12000 screener/flow.js --work work/flow --out work/flow/out --workers 4
+      - uses: actions/upload-artifact@v4
+        with: {name: flow-out, path: work/flow/out, retention-days: 7}
+
+  merge:
+    needs: compute
+    if: always() && needs.compute.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy requests
+      - uses: actions/download-artifact@v4
+        with: {name: flow-out, path: work/flow/out}
+      - uses: actions/download-artifact@v4
+        with: {name: flow-universe, path: work/flow}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "flow-summary-*", path: work/flow/summaries, merge-multiple: true}
+      - name: Statistics, report, frozen picks → repo + control room
+        run: python -m flow merge --work work/flow --out research/flow --import
+      - name: Commit the report
+        run: |
+          git config user.name "research-lab"
+          git config user.email "research-lab@users.noreply.github.com"
+          git add research/flow
+          git diff --cached --quiet && exit 0
+          git commit -q -m "flow-lab: run ${{ github.run_id }} results [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 7)); done
+          exit 1

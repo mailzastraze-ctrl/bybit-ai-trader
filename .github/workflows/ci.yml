@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: "3.13"}
       - run: pip install pandas numpy requests psutil pyjwt cryptography pytest ruff
-      - run: ruff check src ft tests portfolio cameron intraday search3
+      - run: ruff check src ft tests portfolio cameron intraday search3 flow
       - run: pytest -q
 
   integration:
@@ -26,7 +26,7 @@ jobs:
         run: docker build -t aitrader:ci .
       - name: Run full test suite against real freqtrade + fastapi
         run: |
-          docker run --rm -v "$PWD/tests:/app/tests" -v "$PWD/portfolio:/app/portfolio:ro" -v "$PWD/cameron:/app/cameron:ro" -v "$PWD/intraday:/app/intraday:ro" -v "$PWD/search3:/app/search3:ro" -v "$PWD/research/search3:/app/research/search3:ro" -v "$PWD/screener:/app/screener:ro" -v "$PWD/research/cameron:/app/research/cameron:ro" -w /app --entrypoint "" aitrader:ci \
+          docker run --rm -v "$PWD/tests:/app/tests" -v "$PWD/portfolio:/app/portfolio:ro" -v "$PWD/cameron:/app/cameron:ro" -v "$PWD/intraday:/app/intraday:ro" -v "$PWD/search3:/app/search3:ro" -v "$PWD/flow:/app/flow:ro" -v "$PWD/research/search3:/app/research/search3:ro" -v "$PWD/screener:/app/screener:ro" -v "$PWD/research/cameron:/app/research/cameron:ro" -w /app --entrypoint "" aitrader:ci \
             sh -c "pip install --user -q pytest && python -m pytest -q tests"
       - name: Freqtrade loads every strategy; hyperopt loss imports
         run: |
