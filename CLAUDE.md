@@ -35,6 +35,13 @@ The owner runs several Claude sessions on this project (trading system, 3D offic
   entry, null worlds, calibration, `docs/SEARCH3.md`; research and shadow forward only, outside the lab's search
   that feeds the desks and outside `src/**` except its read-only control-room page; nothing of it trades on demo
   without his explicit OK.)
+  (Owner's exception, 30.11.2026, in the chat «Прочти результаты нашего эксперимента…»: «исправляй это немедленно и
+  запускай глобальный пересчёт всего вообще заново (только не испорти ничего)» after «давай добавим индикаторов (реальных):
+  стакан, объёмы, всё что только можно»: the flow lab «Поток и стакан» – the top-100 universe, Bybit's trade and
+  order-book archives, volume / order-flow / order-book / OI / funding features, registered rules and price rules with
+  those confirmations, fresh windows and a weekly rolling exam, `docs/FLOW.md`; research and shadow forward only,
+  outside the lab's search that feeds the desks and outside `src/**` except its read-only control-room page and the
+  liquidation recorder; nothing of it trades on demo without his explicit OK.)
 
 ## Before merging
 - `ruff check src ft tests` and `pytest -q` locally.
