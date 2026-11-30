@@ -41,6 +41,7 @@ function setTab(t) {
   try { history.replaceState(null, "", "#" + t); } catch (e) { /* ignore */ }
   if (t === "strategies") api("/api/desks").then((d) => { S.desks = d; safe(renderDesks); }).catch(() => {});
   if ((t === "lab" || t === "overview") && window.EventLab) EventLab.load(true);
+  if ((t === "lab" || t === "overview") && window.Search3) Search3.load(true);
   renderAll();
 }
 document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => setTab(b.dataset.t));
@@ -711,7 +712,8 @@ function renderTrades() {
 // ---------------------------------------------------------------------------- опрос данных
 function safe(fn) { try { fn(); } catch (e) { console.warn(fn.name, e); } }
 function renderEventLab() { if (window.EventLab) EventLab.render(); }
-function renderAll() { [renderHeader, renderKpis, renderCompany, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderEventLab, renderTrades].forEach(safe); }
+function renderSearch3() { if (window.Search3) Search3.render(); }
+function renderAll() { [renderHeader, renderKpis, renderCompany, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderEventLab, renderSearch3, renderTrades].forEach(safe); }
 async function fast() {
   try {
     const [ov, rs, desks] = await Promise.all([api("/api/overview"), api("/api/research"),
@@ -730,6 +732,7 @@ async function slow() {
     get("/api/learnings"), get("/api/forward"), get("/api/events?limit=60"), get("/api/screen"), get("/api/cards"), get("/api/context")]);
   Object.assign(S, Object.fromEntries(Object.entries({goals, ready, strats, trades, ln, fw, ev, scr, cards, ctx}).filter(([, v]) => v)));
   if (window.EventLab) await EventLab.load();
+  if (window.Search3) await Search3.load();
   renderAll();
 }
 // a hidden tab (another tab in front, minimised window, phone screen off) does not poll:

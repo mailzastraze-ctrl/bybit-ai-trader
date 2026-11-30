@@ -29,6 +29,12 @@ The owner runs several Claude sessions on this project (trading system, 3D offic
   intraday lab – entry filters for the search (twins of the bot's genes; ADX and BTC regime lab-only), intraday
   data, the pooled 15m–1h search, `docs/INTRADAY.md`; research only, outside `src/**`; nothing of it trades
   on demo or changes the bot without his explicit OK in that chat.)
+  (Owner's exception, 30.11.2026, in the chat that made the «Поиск v3» plan with ChatGPT: «Делай весь патч и сразу
+  деплой»: the search3 lab – the selection exam (the frozen universe screen replayed every 21 days) and the
+  market-wide 2h–12h grid of 2 000 configurations with the bot's entry genes as filters and a stand-alone trend
+  entry, null worlds, calibration, `docs/SEARCH3.md`; research and shadow forward only, outside the lab's search
+  that feeds the desks and outside `src/**` except its read-only control-room page; nothing of it trades on demo
+  without his explicit OK.)
 
 ## Before merging
 - `ruff check src ft tests` and `pytest -q` locally.

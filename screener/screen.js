@@ -305,7 +305,9 @@ function withFunding(d, file, iv) {
 function swingTask(job, opt) {
   const tfMin = SWING_TF[job.tf], iv = String(tfMin);
   const strat = E.STRATEGIES.find((x) => x.id === job.strategy);
-  let series = job.files.map((f) => ({ pair: f.pair, d: withFunding(JSON.parse(fs.readFileSync(f.file, 'utf8')), f.file, iv) }))
+  // job.series: in-memory histories ({pair, d} with d._fund already set) – the search3 exam replays the screen
+  // on histories cut at past dates; job.files: the screen's own candle files
+  let series = (job.series ? job.series.slice() : job.files.map((f) => ({ pair: f.pair, d: withFunding(JSON.parse(fs.readFileSync(f.file, 'utf8')), f.file, iv) })))
     .filter((x) => x.d.c.length > 400 && x.d.t[x.d.t.length - 1] - x.d.t[0] >= opt.swingMinDays * DAY);
   if (job.decoy) {
     const block = Math.round(1440 / tfMin), maxM = Math.max(1, ...series.map((x) => Math.floor(x.d.c.length / block)));
@@ -398,8 +400,8 @@ function swingTask(job, opt) {
 function fixedTask(job, opt) {
   const tfMin = SWING_TF[job.tf], iv = String(tfMin);
   const strat = E.STRATEGIES.find((x) => x.id === job.strategy);
-  const f = job.files[0];
-  const d = withFunding(JSON.parse(fs.readFileSync(f.file, 'utf8')), f.file, iv);
+  const f = job.series ? null : job.files[0];
+  const d = job.series ? job.series[0].d : withFunding(JSON.parse(fs.readFileSync(f.file, 'utf8')), f.file, iv);
   const warm = 300, tEnd = d.t[d.t.length - 1], hold = idxAt(d.t, tEnd - 90 * DAY), n = d.c.length;
   const p = symmetric(strat.id, { ...job.params }), x = job.exits;
   const st = stableOn(d, strat, p, x, warm, hold - 1, iv, opt, 3);
@@ -545,7 +547,7 @@ if (isMainThread && require.main === module) {
     wk.on('exit', () => { if (done === jobs.length && !finish.done) { finish.done = true; finish(); } });
     feed();
   }
-} else if (!isMainThread && !(workerData && workerData.recheck)) {   // recheck.js runs its own workers
+} else if (!isMainThread && !(workerData && (workerData.recheck || workerData.s3))) {   // recheck.js and search3 run their own workers
   parentPort.on('message', (job) => {
     if (!job) { process.exit(0); }
     let r;
@@ -557,4 +559,4 @@ if (isMainThread && require.main === module) {
   });
 }
 
-module.exports = { screenSeries, screenPooled, swingTask, fixedTask, withFunding, steadiness, FAMILY, pValue, bhThreshold, SWING_TF, settings };
+module.exports = { screenSeries, screenPooled, swingTask, fixedTask, withFunding, steadiness, FAMILY, pValue, bhThreshold, SWING_TF, settings, symmetric };
