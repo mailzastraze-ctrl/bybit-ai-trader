@@ -732,8 +732,6 @@ class AIBase(IStrategy):
         p = self._params(trade)
         if ctx.tp_hit(current_rate, p):
             return "take_profit"
-        if self._bt_target_touched(pair, trade, ctx, p, current_time):
-            return "take_profit"
         stop = self._stop(pair, trade, ctx, p, current_time)
         if (trade.is_short and current_rate >= stop) or (not trade.is_short and current_rate <= stop):
             return "managed_stop"
@@ -741,35 +739,6 @@ class AIBase(IStrategy):
         if bars_held(trade.open_date_utc, current_time, timeframe_to_minutes(self._tf(sl))) >= int(p["max_hold"]):
             return "time_exit"
         return None
-
-    def _bt_candle(self, pair: str, current_time: datetime) -> pd.Series | None:
-        """Backtests only: the candle being processed, when the analysed candles hold it."""
-        if self._live():
-            return None
-        try:
-            df, _ = self.dp.get_analyzed_dataframe(pair, self.timeframe)
-            if df is None or df.empty:
-                return None
-            ts = pd.Timestamp(current_time)
-            ts = (ts.tz_localize("UTC") if ts.tzinfo is None else ts).floor(f"{self._tf_min}min")
-            if getattr(df["date"].dt, "tz", None) is None:
-                ts = ts.tz_localize(None)
-            row = df.loc[df["date"] == ts]
-            return None if row.empty else row.iloc[-1]
-        except Exception:  # noqa: BLE001 – optional input
-            return None
-
-    def _bt_target_touched(self, pair: str, trade: Trade, ctx: EntryContext, p: dict, current_time: datetime) -> bool:
-        """Backtests of the engine's exits (`exit_mode` 1): its take profit is a resting order, hit when
-        the candle's high (low) touches it, as in the engine and live, where the bot sees every tick.
-        Freqtrade's backtest asks `custom_exit` with one price per candle, so targets touched by a wick
-        were missed (parity-diag 01.12.2026: AAVE EMA 2h, engine 25 targets, bot 12)."""
-        if int(p.get("exit_mode") or 0) != 1 or not float(p.get("lab_tp") or 0):
-            return False
-        row = self._bt_candle(pair, current_time)
-        if row is None:
-            return False
-        return ctx.tp_hit(float(row["low"] if trade.is_short else row["high"]), p)
 
     def confirm_trade_exit(self, pair: str, trade: Trade, order_type: str, amount: float,
                            rate: float, time_in_force: str, exit_reason: str,
@@ -833,12 +802,6 @@ class AIBase(IStrategy):
         """Lower fees: planned exits (take profit, signal, time) rest on our side of the book
         as maker orders (0.02% vs 0.055% taker); a stop-type exit crosses immediately."""
         if self.config.get("runmode") not in (RunMode.LIVE, RunMode.DRY_RUN):
-            if (exit_tag or "") == "take_profit":  # the engine's resting target: filled at its level (or a gap open)
-                row = self._bt_candle(pair, current_time)
-                ctx = self._ctx(pair, trade)
-                if row is not None and ctx is not None:
-                    tp, o = ctx.take_profit(self._params(trade)), float(row["open"])
-                    return min(o, tp) if trade.is_short else max(o, tp)
             return proposed_rate
         if (exit_tag or "") in self.URGENT_EXITS or self._take_cross(pair, "exit", current_time):
             return self._cross_price(pair, not trade.is_short) or proposed_rate
