@@ -143,9 +143,10 @@ def _klines(relay, symbol: str, since: int, now_ms: int) -> dict:
 
 
 def _funding_per_hour(relay, symbol: str, since: int, now_ms: int) -> float | None:
-    """Average funding rate per hour since `since` (Bybit: positive = longs pay)."""
+    """Average funding rate per hour over the last two years at most (Bybit: positive = longs pay)."""
+    since = max(since, now_ms - 730 * 24 * HOUR_MS)
     rates, end = [], now_ms
-    for _ in range(400):
+    for _ in range(80):
         res = relay.get("/v5/market/funding/history", {"category": "linear", "symbol": symbol, "endTime": end, "limit": 200})
         lst = res.get("list") or []
         if not lst:
@@ -168,13 +169,14 @@ def cmd_bybit(a) -> int:
     out.mkdir(parents=True, exist_ok=True)
     now_ms = int(time.time() * 1000)
     assets, funding = [], {}
-    for sym in list(CRYPTO) + FUNDING_ONLY:
+
+    def one(sym: str) -> None:
         try:
             info = (relay.get("/v5/market/instruments-info", {"category": "linear", "symbol": sym}).get("list") or [{}])[0]
             launch = int(info.get("launchTime") or 0)
             if not launch:
                 print(f"{sym}: not listed")
-                continue
+                return
             f = _funding_per_hour(relay, sym, launch, now_ms)
             if f is not None:
                 funding[sym] = f
@@ -190,6 +192,11 @@ def cmd_bybit(a) -> int:
                 print(f"{sym}: funding {(f or 0) * 24 * 365 * 100:+.1f} % a year")
         except Exception as e:  # noqa: BLE001 – one symbol never stops the others
             print(f"{sym}: {str(e)[:200]}")
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        list(pool.map(one, list(CRYPTO) + FUNDING_ONLY))
+    assets.sort(key=lambda x: list(CRYPTO).index(x["symbol"]))
     (out / "assets_bybit.json").write_text(json.dumps(assets, ensure_ascii=False, indent=1))
     (out / "funding.json").write_text(json.dumps(funding, indent=1))
     return 0
