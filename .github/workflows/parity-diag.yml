@@ -4,9 +4,6 @@ name: parity-diag
 # Read-only: no server, no registry, no commit.
 on:
   workflow_dispatch:
-  push:
-    branches: ["fix/lab-trail-on-close"]
-    paths: ["scripts/diag/**", ".github/workflows/parity-diag.yml", "src/aitrader/ftbase.py", "src/aitrader/riskcore.py"]
 
 permissions:
   contents: read
