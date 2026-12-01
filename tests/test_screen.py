@@ -155,6 +155,7 @@ TWIN_CASES = [  # engine rule, its parameters (incl. symmetric levels), as the s
     ("macd", {"fast": 8, "slow": 30, "signal": 7, "zero": 0}), ("macd", {"fast": 12, "slow": 26, "signal": 9, "zero": 1}),
     ("rsi_revert", {"len": 10, "lower": 30, "upper": 70, "exitL": 55, "exitS": 45, "trend": 0}),
     ("rsi_revert", {"len": 5, "lower": 40, "upper": 60, "exitL": 55, "exitS": 45, "trend": 50}),
+    ("rsi_revert", {"len": 11, "lower": 40, "upper": 60, "exitL": 45, "exitS": 55, "trend": 150}),  # SOL 6h, 01.12
     ("supertrend", {"len": 10, "mult": 3}), ("adx_di", {"len": 14, "thr": 20}), ("hma_trend", {"len": 40}),
     ("stoch", {"k": 14, "smooth": 3, "dl": 3, "lo": 20, "hi": 80}), ("bb_revert", {"len": 20, "mult": 2}),
     ("donchian", {"entry": 20, "exit": 10}), ("zscore", {"len": 60, "entry": 2.0, "exit": 0.5}),
