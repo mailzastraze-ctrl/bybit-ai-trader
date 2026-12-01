@@ -66,6 +66,12 @@ jobs:
           echo "budget=$BUDGET" >> "$GITHUB_OUTPUT"
           echo "jobs=$J" >> "$GITHUB_OUTPUT"
           echo "public=$PUBLIC budget=${BUDGET}min runners=$J"
+      - name: Start the daily labs whose time has come (GitHub's own cron for them is unreliable)
+        continue-on-error: true
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/daily_labs.py
       - run: docker build -q -t aitrader:research .
       - uses: actions/cache/restore@v4
         with:

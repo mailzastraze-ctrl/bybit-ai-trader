@@ -8,8 +8,8 @@ name: universe-screen
 #   merge  – acceptance, best per coin → live server (desks) + research/universe/ commit
 # Stdlib + requests + Node only (no Docker image): ~20–40 min in total.
 on:
-  schedule:
-    - cron: "23 3 * * *"
+  # daily, started by research-lab (scripts/daily_labs.py, slot 03:23 UTC): GitHub's cron for this
+  # repository ran hours late or not at all (30.11–01.12.2026)
   workflow_dispatch:
 
 permissions:

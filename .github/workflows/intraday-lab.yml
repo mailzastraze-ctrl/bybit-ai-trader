@@ -10,8 +10,8 @@ name: intraday-lab
 #            → research/intraday/REPORT.md, report.json, choices.json (commit to main, no redeploy) and
 #            the control room («Лаборатория»: every variant, the best ones' trades on the coin charts)
 on:
-  schedule:
-    - cron: "41 6 * * *"          # after the universe screen (03:23) and the portfolio lab (05:17)
+  # daily, started by research-lab (scripts/daily_labs.py, slot 06:41 UTC): GitHub's cron for this
+  # repository ran hours late or not at all (30.11–01.12.2026)
   workflow_dispatch:
 
 permissions:
