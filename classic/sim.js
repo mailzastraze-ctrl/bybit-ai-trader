@@ -3,8 +3,9 @@
 // Known trading rules – each written down once, with its own numbers, no search over thousands of
 // variants – on the longest history we can get (gold since 2003 from Dukascopy, every Bybit asset
 // since its listing), with Bybit's costs. A rule passes on an asset when it made money after costs,
-// in BOTH halves of the history, and with its two neighbouring parameter sets too, without a drop
-// deeper than MAX_DD. Plain units only: % a year, worst drop %, USDT on 10 000.
+// in EACH quarter of the history, and with its two neighbouring parameter sets too, without a drop
+// deeper than MAX_DD. Plain units only: % a year, worst drop %, USDT on 10 000. On random charts these
+// checks pass about 4 rule × asset pairs in 100 (LUCK_PASS): a pass is a candidate, not a proof.
 //
 //   node classic/sim.js --data work/classic/series --out work/classic/result.json [--funding work/classic/funding.json]
 'use strict';
@@ -15,6 +16,7 @@ const HOUR = 3600e3, DAY = 24 * HOUR;
 const COST = { fee: 0.00055, slip: 0.0002 };   // Bybit taker per side + slippage per side
 const START = 10000;
 const MAX_DD = 30;                             // % – deeper than this does not pass
+const LUCK_PASS = 4;                           // % of pairs that pass on random charts (tests/test_classic.py)
 const RISK = 0.005;                            // 0.5 % of equity per trade at the stop (as the owner's example)
 
 // ---------------------------------------------------------------- indicators
@@ -271,14 +273,17 @@ function evaluate(asset, b1h, fundPerHour) {
     // the two halves of the history: the money made by the trades opened in each half (one run, warmed up)
     const half = (a, z) => { const tr = main.r.trades.filter((x) => x.t0 >= a && x.t0 < z); return { trades: tr.length, profit: Math.round(tr.reduce((s, x) => s + x.pnl, 0)) }; };
     const h1 = { f: half(t0, mid) }, h2 = { f: half(mid, t1 + 1) };
+    const q = (t1 - t0) / 4, quarters = [0, 1, 2, 3].map((k) => half(t0 + k * q, k === 3 ? t1 + 1 : t0 + (k + 1) * q).profit);
     const nb = rule.around.map((q) => ({ params: q, ...run(q, b).f }));
     const cv = main.r.curve, k = cv.findIndex(([t]) => t >= t1 - 365.25 * DAY);
     const lyPct = k >= 0 && cv[k][1] > 0 ? +((cv[cv.length - 1][1] / cv[k][1] - 1) * 100).toFixed(1) : null;
     const minT = MIN_TRADES[id] || 30;
     const why = [];
     if (main.f.profit <= 0) why.push('в минусе после комиссий');
-    if (h1.f.profit <= 0) why.push('первая половина истории в минусе');
-    if (h2.f.profit <= 0) why.push('вторая половина истории в минусе');
+    // each quarter of the history in profit: on random charts without any pattern (tests/test_classic.py,
+    // 320 rule × walk pairs) the checks below pass ~4 in 100; with halves instead of quarters, ~17 in 100
+    const badQ = quarters.filter((x) => x <= 0).length;
+    if (badQ) why.push(`в минусе ${badQ} из 4 четвертей истории`);
     const badNb = nb.filter((x) => x.profit <= 0).length;
     if (badNb) why.push(`соседние параметры в минусе (${badNb} из ${nb.length})`);
     if (main.f.max_dd > MAX_DD) why.push(`падение ${main.f.max_dd} % больше ${MAX_DD} %`);
@@ -286,7 +291,7 @@ function evaluate(asset, b1h, fundPerHour) {
     out.push({
       id: `${asset.id}:${id}`, asset: asset.id, asset_name: asset.name, source: asset.source, rule: id, title: rule.title,
       params: rule.base, from: new Date(t0).toISOString().slice(0, 10), to: new Date(t1).toISOString().slice(0, 10),
-      ...main.f, half1: h1.f, half2: h2.f, split: new Date(mid).toISOString().slice(0, 10),
+      ...main.f, half1: h1.f, half2: h2.f, split: new Date(mid).toISOString().slice(0, 10), quarters,
       neighbours: nb.map((x) => ({ params: x.params, cagr: x.cagr, max_dd: x.max_dd, profit: x.profit })), last_year_pct: lyPct,
       hold: hold(b), funding_per_year_pct: fundPerHour ? +(fundPerHour * 24 * 365 * 100).toFixed(2) : 0,
       passed: why.length === 0, why, curve: weekly(main.r.curve),
@@ -323,7 +328,7 @@ function main() {
       (ok.length ? ' – ' + ok.map((x) => `${x.rule} ${x.cagr}%/y dd ${x.max_dd}%`).join(', ') : ''));
   }
   const doc = { made: new Date().toISOString(), costs: { fee_pct: COST.fee * 100, slip_pct: COST.slip * 100 }, start: START, risk_pct: RISK * 100,
-    max_dd: MAX_DD, rules: Object.fromEntries(Object.entries(RULES).map(([k, r]) => [k, { title: r.title, base: r.base, around: r.around, tf_hours: r.tf }])),
+    max_dd: MAX_DD, luck_pass_pct: LUCK_PASS, rules: Object.fromEntries(Object.entries(RULES).map(([k, r]) => [k, { title: r.title, base: r.base, around: r.around, tf_hours: r.tf }])),
     tested: results.length, passed: results.filter((x) => x.passed).length, strategyquant_check: sq, results };
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, JSON.stringify(doc));
