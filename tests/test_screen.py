@@ -212,3 +212,30 @@ def test_strategy_lab_exits_match_the_engine():
     assert ctx.managed_stop(q, 110.0) == pytest.approx(97.5) and ctx.tp_hit(105.0, q) and not ctx.tp_hit(104.9, q)
     s = EntryContext(entry=100.0, atr=1.0, is_short=True)
     assert s.managed_stop(p, 95.0, cur_atr=1.0) == pytest.approx(98.0)
+
+
+def test_lab_trail_moves_on_closed_candles_only():
+    """The engine's chandelier trail uses the best price of the CLOSED candles of the strategy's
+    timeframe (entry price included); the candle in progress only tests the stop (PARITY ALARM
+    01.12.2026: the bot trailed from the live / same-candle extreme and cut winners short)."""
+    from datetime import UTC, datetime
+
+    import pandas as pd
+
+    from aitrader.riskcore import closed_best
+    dates = pd.date_range("2026-01-01", periods=192, freq="15min", tz="UTC")       # the bot's 15m candles
+    df = pd.DataFrame({"date": dates, "high": [100 + i * 0.1 for i in range(192)],
+                       "low": [99 - i * 0.1 for i in range(192)]})
+    opened = datetime(2026, 1, 1, 12, 1, tzinfo=UTC)                                # a 12h strategy's entry
+    # first 12h candle still running: only the entry price counts
+    assert closed_best(df, opened, datetime(2026, 1, 1, 23, 59, tzinfo=UTC), 15, 720, 101.0, False) == 101.0
+    # it closed at 00:00: its highest high (the 23:45 candle) is the best price; the next candle not yet
+    assert closed_best(df, opened, datetime(2026, 1, 2, 0, 5, tzinfo=UTC), 15, 720, 101.0, False) == pytest.approx(109.5)
+    assert closed_best(df, opened, datetime(2026, 1, 2, 0, 5, tzinfo=UTC), 15, 720, 101.0, True) == pytest.approx(89.5)
+    # a backtest on the strategy's own timeframe: the candle being processed is excluded
+    d12 = pd.DataFrame({"date": pd.date_range("2026-01-01", periods=4, freq="12h", tz="UTC"),
+                        "high": [110.0, 120.0, 130.0, 140.0], "low": [90.0, 80.0, 70.0, 60.0]})
+    o = datetime(2026, 1, 1, 12, 0, tzinfo=UTC)
+    assert closed_best(d12, o, datetime(2026, 1, 1, 12, 0, tzinfo=UTC), 720, 720, 115.0, False) == 115.0
+    assert closed_best(d12, o, datetime(2026, 1, 2, 12, 0, tzinfo=UTC), 720, 720, 115.0, False) == 130.0
+    assert closed_best(None, o, o, 720, 720, 115.0, False) is None
