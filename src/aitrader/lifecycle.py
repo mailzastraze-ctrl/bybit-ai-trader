@@ -716,6 +716,9 @@ class Lifecycle:
         else:
             sleeves = self.lane_sleeves(excluded, scale)
         sleeves += self.tradfi_sleeves(excluded, scale)  # independent lane: its own instruments, outside the crypto slots
+        if self.lc.demo_passed_only:  # owner 01.12: only strategies that passed every check open trades
+            ok = self.passed_all_checks()
+            sleeves = [x for x in sleeves if x.id in ok]
         # retired sleeves that still hold positions keep managing them (no new entries)
         live_ids = {s.id for s in sleeves}
         tf_cfg = self.reg.kv_get("tradfi_cfg") or {}
@@ -982,6 +985,12 @@ class Lifecycle:
             r = self.reg.one("SELECT stage FROM strategies WHERE id=?", (sid,))
             if r and r["stage"] in ("validated", "exploratory"):
                 self.reg.set_stage(sid, "exploration", f"coin desk {D.coin_name(pair)}: the best tested strategy on this coin")
+
+    def passed_all_checks(self) -> set[str]:
+        """Strategies (universe configuration ids) that passed every check of the latest universe screen, the luck
+        check against shuffled history included (`beats_luck`) – what «Монеты» marks «✓ прошла»."""
+        coins = (self.reg.kv_get("universe_screen") or {}).get("coins") or {}
+        return {c["id"] for xs in coins.values() for c in xs or [] if isinstance(c, dict) and c.get("id") and c.get("beats_luck")}
 
     def focus(self) -> set[str] | None:
         """Owner, 30.11.2026: new entries only on the flow lab's top-100 (+ the champions' coins); None = no limit."""

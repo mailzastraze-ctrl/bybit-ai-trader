@@ -235,9 +235,13 @@ def desks_overview() -> dict:
     from aitrader.web import desks_api
     c = ft()
     man = Manifest.load(S.manifest_path)
-    return desks_api.overview(reg(), _safe(c.status, []) if c.ping() else [],
-                              {sl.id: sl.pairs for sl in man.sleeves if sl.stage != "closing"},
-                              _safe(lambda: desks_api.evidence(_life()), {}))
+    out = desks_api.overview(reg(), _safe(c.status, []) if c.ping() else [],
+                             {sl.id: sl.pairs for sl in man.sleeves if sl.stage != "closing"},
+                             _safe(lambda: desks_api.evidence(_life()), {}))
+    # owner 01.12.2026: only strategies that passed every check open trades on demo
+    out["passed_only"] = S.lifecycle.demo_passed_only
+    out["trading_now"] = sorted({p for sl in man.sleeves if sl.stage != "closing" for p in sl.pairs})
+    return out
 
 
 @app.get("/api/chart/candles", dependencies=[Depends(auth)])

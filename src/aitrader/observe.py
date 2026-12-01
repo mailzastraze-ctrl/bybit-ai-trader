@@ -438,6 +438,12 @@ def health(open_trades: list[dict], equity: float | None, now=None) -> dict:
 
 
 NO_ENTRY_ALARM_H = 6  # owner, 23.11: a demo that stops entering must be noticed by the system, not by him
+NO_ENTRY_ALARM_PASSED_ONLY_H = 168  # with DEMO_PASSED_ONLY (owner, 01.12.2026) few strategies trade
+
+
+def _passed_only() -> bool:
+    import os
+    return os.environ.get("DEMO_PASSED_ONLY", "1").strip().lower() not in ("0", "false", "no", "off")
 
 
 def activity(reg, open_trades: list[dict], now=None) -> dict:
@@ -615,8 +621,10 @@ def red_flags(reg, now=None) -> list[str]:
     a = reg.kv_get("activity") or {}
     if a and not reg.kv_get("kill_since"):
         le = parse_dt(a.get("last_entry"))
-        if le is None or (now - le).total_seconds() > NO_ENTRY_ALARM_H * 3600:
-            out.append(f"no entry > {NO_ENTRY_ALARM_H}h")
+        # owner 01.12: only strategies that passed every check trade (one today, ~1 trade a week) → a week of quiet is normal
+        h = NO_ENTRY_ALARM_PASSED_ONLY_H if _passed_only() else NO_ENTRY_ALARM_H
+        if le is None or (now - le).total_seconds() > h * 3600:
+            out.append(f"no entry > {h}h")
     sc = reg.kv_get("sigcheck") or {}
     if (sc.get("missed") or 0) >= SIGNAL_GAP_ALARM:
         out.append(f"signals not acted on {sc['missed']}")

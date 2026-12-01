@@ -565,7 +565,8 @@ function renderDesks() {
   const nPos = all.filter((k) => k.position).length, nLuck = all.filter((k) => (k.picks || []).some((p) => p.luck)).length;
   const nDemo = all.reduce((a, k) => a + (k.picks || []).reduce((b, p) => b + (p.demo?.trades || 0), 0), 0);
   $("#deskSub").textContent = `${all.length} монет · ${nLuck} прошли проверку на везение · в позиции ${nPos} · сделок на демо ${nDemo}` +
-    (d.created ? ` · эксперимент №${d.epoch} с ${new Date(d.created).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})}` : "");
+    (d.created ? ` · эксперимент №${d.epoch} с ${new Date(d.created).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})}` : "") +
+    (d.passed_only ? ` · на демо открывают сделки только прошедшие все проверки: ${(d.trading_now || []).map(pair).join(", ") || "пока никто"}; остальные доживают открытые сделки` : "");
   const q = (S.deskQ || "").trim().toUpperCase(), f = S.deskF || "all";
   safe(() => renderTradfi(d.tradfi || [], q, f));
   const keep = (k) => (!q || k.coin.toUpperCase().includes(q)) && (f === "all" || (f === "pos" && k.position) ||
