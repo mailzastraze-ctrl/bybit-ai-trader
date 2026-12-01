@@ -39,7 +39,7 @@ _Last updated: 2026-12-01 (flow lab «Поток и стакан»; demo limited
 - **Pre-registered, not coded:** H6 chart patterns (`docs/H6_PATTERNS.md`) and H7 Elliott waves (`docs/H7_ELLIOTT.md`). Code only after the 03.01.2027 window with the owner's OK; neither becomes a trading strategy by itself.
 - Calendar (DECISIONS §10): primary v3 sample from 25.11.2026; research Q1 and research-vs-benchmark looks at 90 / 180 valid days ≈ 23.02 / 24.05.2027; H1 ≈ 20.02 / 21.05.2027; no positive verdict before the calibration. 19.02.2027 is an interim resource decision on diagnostics only.
 - v2 (closed trades, population quartile) stays visible as a diagnostic and still drives the demo promotion of `fw-` strategies; it is not evidence for v3. A missing alpha over BTC fails validation.
-- The autopilot's "also works on other coins" did not hold in the 3-year replication (−244 on 1 944 trades). On the coin a configuration was found on, the bot repeats the engine's signals.
+- The autopilot's "also works on other coins" did not hold in the 3-year replication (−244 on 1 944 trades). On the coin a configuration was found on, the bot repeats the engine's signals, and since 01.12 its trail (on closed candles, as the engine).
 
 ## What to watch (no changes needed)
 - **`HEALTH` log line every 5 min** (next to `STATUS`):
@@ -57,7 +57,7 @@ _Last updated: 2026-12-01 (flow lab «Поток и стакан»; demo limited
   - `forward > 24h` (no accepted Bybit forward result), `v3 error`, `v3 partial F/N` (some records of the last import failed), `v3 > 24h` (no fully successful v3 import for a day, while v2 may still arrive);
   - disk < 20 % free or full in < 14 days;
   - kill-switch or daily loss limit;
-  - `PARITY ALARM` (now: half of the autopilot configurations differ from the engine on their own coin).
+  - `PARITY ALARM` (half of the autopilot configurations differ from the engine on their own coin; the cause found 01.12 – the bot trailed from the candle in progress – is fixed, the flag clears with the next replications).
 - **Week 1–3:**
   - forward book trades per strategy grow; the benchmark has trades;
   - control room "Требует внимания" empty or only macro events;
