@@ -39,7 +39,7 @@ def latest_slot(hhmm: str, now: datetime) -> datetime:
 def _req(method: str, path: str, body: dict | None = None) -> dict:
     r = urllib.request.Request(f"{API}{path}", method=method, data=json.dumps(body).encode() if body else None,
                                headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}",
-                                        "Accept": "application/vnd.github+json"})
+                                        "Accept": "application/vnd.github+json", "Content-Type": "application/json"})
     with urllib.request.urlopen(r, timeout=30) as resp:
         raw = resp.read()
     return json.loads(raw) if raw else {}
@@ -75,11 +75,17 @@ def main(dry: bool) -> int:
     due, why = plan(runs, now)
     for wf, w in why.items():
         print(f"{wf}: {w}")
+    failed = 0
     for wf in due:
         print(f"{wf}: due since {latest_slot(LABS[wf][0], now):%d.%m %H:%M} UTC – dispatching" + (" (dry run)" if dry else ""))
-        if not dry:
+        if dry:
+            continue
+        try:  # one refused dispatch must not cost the other labs their day
             _req("POST", f"/repos/{repo}/actions/workflows/{wf}/dispatches", {"ref": "main"})
-    return 0
+        except Exception as e:  # noqa: BLE001
+            failed += 1
+            print(f"{wf}: dispatch failed: {e}")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
