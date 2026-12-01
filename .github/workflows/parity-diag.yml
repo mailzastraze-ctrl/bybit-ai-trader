@@ -1,0 +1,34 @@
+name: parity-diag
+# Diagnostic (01.12.2026, PARITY ALARM): the owner's engine and the bot's research backtest on the
+# same OKX candles, trade by trade, with the bot's old tick trail and the trail on closed candles.
+# Read-only: no server, no registry, no commit.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["fix/lab-trail-on-close"]
+    paths: ["scripts/diag/**", ".github/workflows/parity-diag.yml", "src/aitrader/ftbase.py", "src/aitrader/riskcore.py"]
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: docker build -q -t aitrader:diag .
+      - run: mkdir -p work && chmod 777 work
+      - name: Bot side (Freqtrade backtests, OKX candles)
+        run: |
+          docker run --rm -v "$PWD/work:/data" -v "$PWD/scripts:/app/scripts:ro" -e RESEARCH_EXCHANGE=okx \
+            -w /app --entrypoint "" aitrader:diag python scripts/diag/parity_bot.py /data/diag 2>&1 | grep -v "^\s*$" | tail -80
+      - name: Engine side and the comparison
+        run: node scripts/diag/parity_engine.js work/diag | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parity-diag
+          path: work/diag/parity.json
+          retention-days: 7

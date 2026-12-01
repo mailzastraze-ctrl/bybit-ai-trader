@@ -39,7 +39,14 @@ from aitrader.families import (
     get_family,
 )
 from aitrader.manifest import ManifestWatcher, Sleeve
-from aitrader.riskcore import EntryContext, bars_held, signal_row, size_multiplier, stake_for_risk
+from aitrader.riskcore import (
+    EntryContext,
+    bars_held,
+    closed_best,
+    signal_row,
+    size_multiplier,
+    stake_for_risk,
+)
 from aitrader.settings import MAX_LEVERAGE
 from aitrader.util import write_json_atomic
 
@@ -632,9 +639,40 @@ class AIBase(IStrategy):
         except Exception:  # noqa: BLE001 – optional input
             return None
 
+    # The engine's chandelier trail moves only when a candle of the strategy's timeframe closes
+    # (`riskcore.closed_best`). AITRADER_LAB_TRAIL_TICK=1 restores the tick trail (diagnostics only).
+    LAB_TRAIL_ON_CLOSE = os.environ.get("AITRADER_LAB_TRAIL_TICK") != "1"
+
+    def _closed_best(self, pair: str, trade: Trade, current_time: datetime) -> float | None:
+        """`riskcore.closed_best` on the bot's candles; remembered per trade, because a closed
+        candle never changes and the bot's candle window can be shorter than a long trade."""
+        try:
+            df, _ = self.dp.get_analyzed_dataframe(pair, self.timeframe)
+            sl = None if (trade.enter_tag or "").startswith(EXEC_TEST_TAG) else self.sleeve_for_trade(trade)
+            best = closed_best(df, trade.open_date_utc, current_time, self._tf_min,
+                               timeframe_to_minutes(self._tf(sl)), float(trade.open_rate), bool(trade.is_short))
+        except Exception:  # noqa: BLE001 – no candles: the caller keeps Freqtrade's best price
+            return None
+        if best is None:
+            return None
+        mem = self.__dict__.setdefault("_closed_best_mem", {})
+        key = (getattr(trade, "id", None), pair, str(trade.open_date_utc))
+        prev = mem.get(key)
+        if prev is not None:
+            best = min(best, prev) if trade.is_short else max(best, prev)
+        mem[key] = best
+        if len(mem) > 5000:  # live: a few hundred trades a month; backtests: one process each
+            for k in list(mem)[:1000]:
+                mem.pop(k, None)
+        return best
+
     def _stop(self, pair: str, trade: Trade, ctx: EntryContext, p: dict, current_time: datetime) -> float:
         best = trade.min_rate if trade.is_short else trade.max_rate
         lab_trail = int(p.get("exit_mode") or 0) == 1 and float(p.get("lab_trail") or 0) > 0
+        if lab_trail and self.LAB_TRAIL_ON_CLOSE:
+            cb = self._closed_best(pair, trade, current_time)
+            if cb is not None:
+                best = cb
         cur_atr = self._cur_atr(pair, trade, current_time) if (int(p.get("vol_shock") or 0) or lab_trail) else None
         stop = ctx.managed_stop(p, float(best or trade.open_rate), now=current_time, cur_atr=cur_atr)
         shock = self._market_shock(current_time) if self.MARKET_SHOCK_GUARD else 0

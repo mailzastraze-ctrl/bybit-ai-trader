@@ -141,6 +141,40 @@ def bars_held(open_date: datetime, now: datetime, timeframe_minutes: int) -> int
     return int((now - open_date) / timedelta(minutes=timeframe_minutes))
 
 
+def closed_best(df: pd.DataFrame | None, open_date: datetime, now: datetime, base_minutes: int,
+                strategy_minutes: int, open_rate: float, is_short: bool) -> float | None:
+    """Most favourable price of the trade's CLOSED candles of its strategy's timeframe.
+
+    The owner's engine moves its chandelier trail (`exit_mode` 1) once per candle: when a candle
+    of the strategy's timeframe has closed, the trail becomes best − k·ATR with `best` = the
+    highest high (long) / lowest low (short) of the closed candles since the entry, the entry
+    price included; the candle in progress only tests the stop. Freqtrade's `max_rate` /
+    `min_rate` also hold the extreme of the candle in progress (a backtest applies the candle's
+    high before it checks the same candle's low; live it follows every tick), so the bot trailed
+    winners out sooner than the strategy it was tested as (PARITY ALARM 30.11–01.12.2026).
+
+    `df` holds the bot's own candles (`base_minutes`); a candle counts once it started at or
+    after the entry candle and before the start of the strategy candle in progress."""
+    px = float(open_rate)
+    if df is None or df.empty:
+        return None
+    col = "low" if is_short else "high"
+    ts_now, ts_open = pd.Timestamp(now), pd.Timestamp(open_date)
+    if ts_now.tzinfo is None:
+        ts_now = ts_now.tz_localize("UTC")
+    if ts_open.tzinfo is None:
+        ts_open = ts_open.tz_localize("UTC")
+    cut = ts_now.floor(f"{int(strategy_minutes)}min")
+    start = ts_open.floor(f"{int(base_minutes)}min")
+    dates = df["date"]
+    if getattr(dates.dt, "tz", None) is None:
+        cut, start = cut.tz_localize(None), start.tz_localize(None)
+    vals = df.loc[(dates >= start) & (dates < cut), col].dropna()
+    if vals.empty:
+        return px
+    return min(px, float(vals.min())) if is_short else max(px, float(vals.max()))
+
+
 def size_multiplier(conviction: float, conv_w: float) -> float:
     """Blend constant sizing with conviction-scaled sizing (conviction ∈ [0.5, 1.5])."""
     c = min(max(float(conviction), 0.5), 1.5)
