@@ -26,6 +26,7 @@ LABS: dict[str, tuple[str, tuple[str, ...]]] = {
     "portfolio-lab.yml": ("05:17", ("universe-screen.yml",)),
     "intraday-lab.yml": ("06:41", ("universe-screen.yml", "portfolio-lab.yml")),
     "flow-lab.yml": ("09:17", ()),
+    "classic-lab.yml": ("07:53", ()),
 }
 API = "https://api.github.com"
 
