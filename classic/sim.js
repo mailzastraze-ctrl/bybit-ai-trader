@@ -167,12 +167,17 @@ const RULES = {
       return up <= dn ? { stopEntry: { dir: 1, level: x.hi[i + 1] } } : { stopEntry: { dir: -1, level: x.lo[i + 1] } };
     },
   },
-  // What the bot trades as `turtle` with the engine's exits: a close above the N-bar high → buy at the next open.
+  // What the bot trades as `turtle` with the engine's exits (exit_mode 1): a close above the N-bar high → buy at
+  // the next open; ATR(14) as in the bot; its exit channel (500-bar low) and time exit (max_hold 500 bars) included.
   breakout_close_long: {
     title: 'Закрытие выше максимума N часов, только покупка (как торгует бот)', tf: 1, sl: true, tr: true,
-    base: { n: 200, sl: 2, tr: 4, atr: 14 }, around: [{ n: 150 }, { n: 250 }],
-    prepare: (b, p) => ({ hi: rollMax(b.h, p.n) }),
-    signal: (b, x, i, p, pos) => (pos === 0 && b.c[i] > x.hi[i] ? { enter: 1 } : null),
+    base: { n: 200, sl: 2, tr: 4, atr: 14, hold: 500 }, around: [{ n: 150 }, { n: 250 }],
+    prepare: (b, p) => ({ hi: rollMax(b.h, p.n), xlo: rollMin(b.l, 500), since: -1 }),
+    signal: (b, x, i, p, pos) => {
+      if (pos === 0) { x.since = -1; return b.c[i] > x.hi[i] ? { enter: 1 } : null; }
+      if (x.since < 0) x.since = i;
+      return b.c[i] < x.xlo[i] || i - x.since + 1 >= p.hold ? { exit: true } : null;
+    },
   },
   turtle_4h: {
     title: 'Черепахи: пробой 55 свечей по 4 часа, выход по пробою 20 в обратную сторону', tf: 4, sl: true, tr: false,
