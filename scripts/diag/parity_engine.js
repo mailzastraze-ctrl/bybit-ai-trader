@@ -49,6 +49,14 @@ for (const c of cfgs) {
       else if (b.close < t.close) dExit++;
       diffs.push(b.r - t.r);
     }
+    if (mode === 'close') {  // the first differences, for reading
+      const iso = (x) => new Date(x).toISOString().slice(0, 16);
+      const lastExit = (t) => { const prev = eng.filter((u) => u.close <= t.open).pop(); return prev ? iso(prev.close) + ' ' + prev.why : '-'; };
+      row.unmatched = eng.filter((t) => !byOpen.has(t.open)).slice(0, 6).map((t) => `${iso(t.open)} ${t.dir > 0 ? 'L' : 'S'} after ${lastExit(t)}`);
+      row.botOnly = bt.filter((b) => !eng.some((t) => t.open === b.open)).slice(0, 4).map((b) => `${iso(b.open)} ${b.dir > 0 ? 'L' : 'S'} ${b.why}`);
+      row.exitDiff = eng.filter((t) => byOpen.has(t.open) && byOpen.get(t.open).close !== t.close).slice(0, 6)
+        .map((t) => { const b = byOpen.get(t.open); return `${iso(t.open)} engine ${t.why} ${iso(t.close)} ${(100 * t.r).toFixed(2)}% | bot ${b.why} ${iso(b.close)} ${(100 * b.r).toFixed(2)}%`; });
+    }
     row[mode] = { ...stats(bt.map((t) => t.r)), exits: count(bt.map((t) => t.why)), matched_entries: matched,
       same_exit_bar: sameExit, bot_exits_earlier: dExit,
       mean_gap_pct: diffs.length ? +(100 * diffs.reduce((a, b) => a + b, 0) / diffs.length).toFixed(3) : null };
@@ -65,4 +73,5 @@ for (const r of out) {
     const x = r[m];
     console.log(`   bot ${m.padEnd(6)} n ${x.n} PF ${x.pf} mean ${x.mean_pct}%  matched ${x.matched_entries} same exit ${x.same_exit_bar} earlier ${x.bot_exits_earlier} gap ${x.mean_gap_pct}%  ${JSON.stringify(x.exits)}`);
   }
+  for (const k of ['unmatched', 'botOnly', 'exitDiff']) for (const l of r[k] || []) console.log(`     ${k}: ${l}`);
 }
