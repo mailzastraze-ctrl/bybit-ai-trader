@@ -1022,15 +1022,19 @@ class Lifecycle:
         coins = (self.reg.kv_get("universe_screen") or {}).get("coins") or {}
         return {c["id"] for xs in coins.values() for c in xs or [] if isinstance(c, dict) and c.get("id") and c.get("beats_luck")}
 
+    DEMO_FIRST = ("MNT/USDT:USDT",)   # owner 01.12.2026: «Первый подопытный mnt»
+    DEMO_FIRST_RULE = "mnt-first"
+
     def demo_allowed(self) -> set[str]:
         """The owner's admission list (01.12.2026: «пока не будет ещё несколько других … не допускать их до демо»): the
         strategies that passed every check when the rule started (MNT then), plus those he admits later
         (`config/demo_allow.json` → ids). A strategy that passes the checks later waits for him (shown as a candidate)."""
         cur = self.reg.kv_get("demo_allow")
-        if cur is None:
-            picks = {x["strategy"] for d in ((self.reg.kv_get("desks") or {}).get("coins") or {}).values() for x in D.picks(d)}
-            cur = {"ids": sorted(self.passed_all_checks() & picks), "since": iso(),
-                   "by": "owner 01.12.2026: the desk strategies that passed every check then («первый подопытный – MNT»)"}
+        if cur is None or cur.get("rule") != self.DEMO_FIRST_RULE:
+            coins = (self.reg.kv_get("desks") or {}).get("coins") or {}
+            picks = {x["strategy"] for p, d in coins.items() if p in self.DEMO_FIRST for x in D.picks(d)}
+            cur = {"ids": sorted(self.passed_all_checks() & picks), "since": iso(), "rule": self.DEMO_FIRST_RULE,
+                   "by": "owner 01.12.2026: «Первый подопытный mnt» – the MNT desk strategy, which passed every check"}
             self.reg.kv_set("demo_allow", cur)
             self.reg.event("lifecycle", f"demo: only {', '.join(cur['ids']) or 'nothing'} opens trades (passed every check); "
                            "new passers wait for the owner", data={"demo_allow": cur["ids"]})
