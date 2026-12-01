@@ -43,6 +43,7 @@ function setTab(t) {
   if ((t === "lab" || t === "overview") && window.EventLab) EventLab.load(true);
   if ((t === "lab" || t === "overview") && window.Search3) Search3.load(true);
   if ((t === "lab" || t === "overview") && window.Flow) Flow.load(true);
+  if ((t === "lab" || t === "overview") && window.Classic) Classic.load(true);
   renderAll();
 }
 document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => setTab(b.dataset.t));
@@ -565,7 +566,9 @@ function renderDesks() {
   const nPos = all.filter((k) => k.position).length, nLuck = all.filter((k) => (k.picks || []).some((p) => p.luck)).length;
   const nDemo = all.reduce((a, k) => a + (k.picks || []).reduce((b, p) => b + (p.demo?.trades || 0), 0), 0);
   $("#deskSub").textContent = `${all.length} монет · ${nLuck} прошли проверку на везение · в позиции ${nPos} · сделок на демо ${nDemo}` +
-    (d.created ? ` · эксперимент №${d.epoch} с ${new Date(d.created).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})}` : "");
+    (d.created ? ` · эксперимент №${d.epoch} с ${new Date(d.created).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})}` : "") +
+    (d.passed_only ? ` · на демо открывают сделки только прошедшие все проверки и допущенные вами: ${(d.trading_now || []).map(pair).join(", ") || "пока никто"}; остальные доживают открытые сделки` +
+      ((d.candidates || []).length ? ` · прошли проверки и ждут вашего решения: ${d.candidates.map(pair).join(", ")}` : "") : "");
   const q = (S.deskQ || "").trim().toUpperCase(), f = S.deskF || "all";
   safe(() => renderTradfi(d.tradfi || [], q, f));
   const keep = (k) => (!q || k.coin.toUpperCase().includes(q)) && (f === "all" || (f === "pos" && k.position) ||
@@ -728,7 +731,8 @@ function safe(fn) { try { fn(); } catch (e) { console.warn(fn.name, e); } }
 function renderEventLab() { if (window.EventLab) EventLab.render(); }
 function renderSearch3() { if (window.Search3) Search3.render(); }
 function renderFlow() { if (window.Flow) Flow.render(); }
-function renderAll() { [renderHeader, renderKpis, renderCompany, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderEventLab, renderSearch3, renderFlow, renderTrades].forEach(safe); }
+function renderClassic() { if (window.Classic) Classic.render(); }
+function renderAll() { [renderHeader, renderKpis, renderCompany, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderEventLab, renderSearch3, renderFlow, renderClassic, renderTrades].forEach(safe); }
 async function fast() {
   try {
     const [ov, rs, desks] = await Promise.all([api("/api/overview"), api("/api/research"),
@@ -749,6 +753,7 @@ async function slow() {
   if (window.EventLab) await EventLab.load();
   if (window.Search3) await Search3.load();
   if (window.Flow) await Flow.load();
+  if (window.Classic) await Classic.load();
   renderAll();
 }
 // a hidden tab (another tab in front, minimised window, phone screen off) does not poll:

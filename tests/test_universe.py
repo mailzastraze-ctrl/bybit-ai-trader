@@ -344,3 +344,64 @@ def test_top100_focus_limits_new_entries_and_keeps_the_champions(env, monkeypatc
     from aitrader.settings import Settings
     s2 = Settings(data_dir=s.data_dir, app_dir=ROOT)
     assert {"SOL/USDT:USDT"} <= {p for x in Lifecycle(s2, reg).build_manifest([], set(), False).sleeves for p in x.pairs}
+
+
+def test_demo_trades_only_strategies_that_passed_every_check(env, monkeypatch):
+    """Owner, 01.12.2026: «на демо … только прошедшие все проверки стратегии»: only coin desks whose strategy beat
+    luck in the universe screen open trades; the others (and the TradFi lane) keep their open trades to the end."""
+    from aitrader.settings import Settings
+    s, reg = env
+    coins = merged(sv("BTC/USDT:USDT", 3.0, 60, 10, 0.9), sv("MNT/USDT:USDT", 2.0, 50, 12, 0.8, tf="2h", strategy="macd", family="macd_cross"))
+    apply_universe(s, reg, universe_doc(**coins))
+    u = reg.kv_get("universe_screen")
+    mnt = u["coins"]["MNT/USDT:USDT"][0]["id"]
+    for xs in u["coins"].values():
+        for c in xs:
+            c["beats_luck"] = c["id"] == mnt
+    reg.kv_set("universe_screen", u)
+    monkeypatch.setenv("DEMO_PASSED_ONLY", "1")
+    life = Lifecycle(Settings(data_dir=s.data_dir, app_dir=ROOT), reg)
+    btc = u["coins"]["BTC/USDT:USDT"][0]["id"]
+    life.build_manifest([], set(), False)  # the desks exist (their strategy rows too)
+    man = life.build_manifest([{"enter_tag": btc, "pair": "BTC/USDT:USDT"}], set(), False)
+    trading = {x.id: x for x in man.sleeves if x.stage != "closing"}
+    assert set(trading) == {mnt} and trading[mnt].pairs == ["MNT/USDT:USDT"]
+    closing = {x.id for x in man.sleeves if x.stage == "closing"}
+    assert btc in closing                                              # its open trade ends on its own rules
+    assert reg.kv_get("demo_allow")["ids"] == [mnt]                    # the list the rule started with
+    for xs in u["coins"].values():                                     # BTC passes later: a candidate, not admitted
+        for c in xs:
+            c["beats_luck"] = True
+    reg.kv_set("universe_screen", u)
+    assert {x.id for x in life.build_manifest([], set(), False).sleeves if x.stage != "closing"} == {mnt}
+    reg.kv_set("demo_allow", {"ids": [mnt, btc]})                      # the owner admits it
+    assert {x.id for x in life.build_manifest([], set(), False).sleeves if x.stage != "closing"} == {mnt, btc}
+    monkeypatch.setenv("DEMO_PASSED_ONLY", "0")
+    life2 = Lifecycle(Settings(data_dir=s.data_dir, app_dir=ROOT), reg)
+    assert {mnt, btc} <= {x.id for x in life2.build_manifest([], set(), False).sleeves}
+
+
+def test_start_over_closes_every_bot_trade_once_and_restarts_the_record(env):
+    """Owner, 01.12.2026: «Закрой все демо сделки и позиции, обнови историю, начинаем всё заново … Первый подопытный mnt»."""
+    s, reg = env
+    life = Lifecycle(s, reg)
+
+    class FT:
+        def __init__(self, fail=()):
+            self.closed, self.fail = [], set(fail)
+
+        def forceexit(self, tid):
+            if tid in self.fail:
+                raise RuntimeError("bot busy")
+            self.closed.append(tid)
+
+    trades = [{"trade_id": 1, "pair": "MNT/USDT:USDT", "enter_tag": "uni-mnt"},
+              {"trade_id": 2, "pair": "XAU/USDT:USDT", "enter_tag": "xau-macd-12h"},
+              {"trade_id": 3, "pair": "BTC/USDT:USDT", "enter_tag": "exec-test-1"}]
+    ft = FT(fail={2})
+    life.start_over(ft, trades)
+    assert ft.closed == [1] and reg.kv_get("restart_done") is None      # a failed close: tried again next cycle
+    ft = FT()
+    life.start_over(ft, trades)
+    assert ft.closed == [1, 2] and reg.kv_get("restart_done") == life.RESTART and reg.kv_get("system_since")
+    assert life.start_over(FT(), trades) == []                          # once

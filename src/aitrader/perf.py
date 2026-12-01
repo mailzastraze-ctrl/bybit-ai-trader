@@ -6,7 +6,8 @@ the fixes, part came from other projects on the demo account".
   whole demo account: other projects on the same API key (e.g. the 2x SOL position of 23.11 the
   bot never opened), manual orders and the funding of their positions move it too. The system's
   result is built from the bot's own trades alone (`live_trades`), never from the balance.
-* **Since the coin experiment started** `SYSTEM_SINCE` (default 23.11.2026 15:57 UTC, right after the
+* **Since the latest start over** (kv `system_since`, owner 01.12.2026: «Закрой все демо сделки и позиции, обнови
+  историю, начинаем всё заново»), else since the coin experiment started `SYSTEM_SINCE` (23.11.2026 15:57 UTC, right after the
   flat start; owner, 29.11: "the first 8 winning trades in a row – that is the start"). Earlier
   trades belong to the previous stage.
 * Out: execution tests, the monthly core (closed at the flat start) and the trades a defect made
@@ -33,7 +34,34 @@ DEFECT_TRADES = {"28": "guest entered on its own exit candle (fixed in PR #33, 2
 
 
 def since() -> datetime:
-    return parse_dt(os.environ.get("SYSTEM_SINCE") or SYSTEM_SINCE) or datetime(2026, 11, 23, 15, 57, tzinfo=UTC)
+    """Env SYSTEM_SINCE, else the latest start over (kv `system_since`, owner 01.12.2026), else 23.11 15:57 UTC."""
+    env = os.environ.get("SYSTEM_SINCE")
+    if env:
+        return parse_dt(env) or datetime(2026, 11, 23, 15, 57, tzinfo=UTC)
+    import time
+    now = time.time()
+    if now - _SINCE_CACHE[0] > 60:  # a read-only look at the registry, once a minute at most
+        _SINCE_CACHE[:] = [now, None]
+        try:
+            import json
+            import sqlite3
+
+            from aitrader.settings import get_settings
+            p = get_settings().registry_path
+            if p.exists():
+                c = sqlite3.connect(f"file:{p}?mode=ro", uri=True, timeout=5)
+                try:
+                    row = c.execute("SELECT value FROM kv WHERE key='system_since'").fetchone()
+                finally:
+                    c.close()
+                if row and row[0]:
+                    _SINCE_CACHE[1] = parse_dt(json.loads(row[0]))
+        except Exception:  # noqa: BLE001 – the default start is better than no record
+            pass
+    return _SINCE_CACHE[1] or parse_dt(SYSTEM_SINCE) or datetime(2026, 11, 23, 15, 57, tzinfo=UTC)
+
+
+_SINCE_CACHE: list = [0.0, None]
 
 
 def is_system(tag: str | None) -> bool:

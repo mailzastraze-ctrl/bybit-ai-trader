@@ -235,9 +235,19 @@ def desks_overview() -> dict:
     from aitrader.web import desks_api
     c = ft()
     man = Manifest.load(S.manifest_path)
-    return desks_api.overview(reg(), _safe(c.status, []) if c.ping() else [],
-                              {sl.id: sl.pairs for sl in man.sleeves if sl.stage != "closing"},
-                              _safe(lambda: desks_api.evidence(_life()), {}))
+    out = desks_api.overview(reg(), _safe(c.status, []) if c.ping() else [],
+                             {sl.id: sl.pairs for sl in man.sleeves if sl.stage != "closing"},
+                             _safe(lambda: desks_api.evidence(_life()), {}))
+    # owner 01.12.2026: only strategies that passed every check open trades on demo
+    out["passed_only"] = S.lifecycle.demo_passed_only
+    out["trading_now"] = sorted({p for sl in man.sleeves if sl.stage != "closing" for p in sl.pairs})
+    if S.lifecycle.demo_passed_only:  # passed every check but not admitted by the owner yet
+        from aitrader import desks as D
+        life = _life()
+        wait = life.passed_all_checks() - life.demo_allowed()
+        out["candidates"] = sorted(p for p, d in ((reg().kv_get("desks") or {}).get("coins") or {}).items()
+                                   if any(x.get("strategy") in wait for x in D.picks(d)))
+    return out
 
 
 @app.get("/api/chart/candles", dependencies=[Depends(auth)])
@@ -292,6 +302,22 @@ def search3_overview() -> dict:
     """«Поиск v3»: the selection exam, the market-wide grid, the calibration, the shadow forward."""
     from aitrader import search3lab
     return search3lab.overview(reg())
+
+
+@app.get("/api/classic", dependencies=[Depends(auth)])
+def classic_overview() -> dict:
+    """«Классика»: known rules on the longest history, plain units (read-only)."""
+    from aitrader import classiclab
+    return classiclab.overview(reg())
+
+
+@app.get("/api/classic/detail", dependencies=[Depends(auth)])
+def classic_detail(id: str) -> dict:  # noqa: A002
+    from aitrader import classiclab
+    d = classiclab.detail(reg(), id)
+    if d is None:
+        raise HTTPException(404, "unknown classic result")
+    return d
 
 
 @app.get("/api/flow", dependencies=[Depends(auth)])

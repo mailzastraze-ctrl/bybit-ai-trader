@@ -18,3 +18,4 @@ def _lanes_mode_for_legacy_tests(monkeypatch):
     the desk tests switch the mode explicitly."""
     monkeypatch.setenv("DEMO_MODE", "lanes")
     monkeypatch.setenv("DEMO_CORE", "1")
+    monkeypatch.setenv("DEMO_PASSED_ONLY", "0")  # production: on (owner, 01.12.2026); its own test switches it on

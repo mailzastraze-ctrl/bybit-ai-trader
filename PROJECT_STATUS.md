@@ -9,7 +9,11 @@ _Last updated: 2026-12-01 (flow lab «Поток и стакан»; demo limited
 - No profitability is claimed. Numbers come from demo fills or walk-forward / forward tests after costs.
 - **The system's result** = its own trades since the experiment's start 23.11 15:57 UTC (`aitrader.perf`, `SYSTEM_SINCE`; without the 2 trades of the defect fixed in #33), never the account balance (other projects use the same demo key). At 29.11: 26 closed, −16.2 USDT, PF 0.96.
 
-## What trades on demo (29.11, owner)
+## What trades on demo (01.12, owner)
+- **Start over 01.12** (owner: «начинаем всё заново … первый подопытный mnt»): every bot trade closed at market, the system's record counts from that moment (kv `system_since`).
+- **Only strategies that passed every check open trades** (owner 01.12, `DEMO_PASSED_ONLY`): the coin desks whose strategy beat luck in the latest universe screen (today MNT); all others, the TradFi lane included, only finish their open trades. Later passers wait for the owner (`config/demo_allow.json`).
+
+## What traded on demo before 01.12 (29.11, owner)
 - **Coin desks – experiment 2** (`aitrader/desks.py`, `research/universe.py`): every Bybit USDT perpetual with ≥ 900 days of history is screened daily by the Strategy Lab autopilot (2h–12h, seven checks, decoys, 12 shards, `universe-screen.yml`); every coin gets **its single best profitable strategy by yearly return ÷ max drawdown × equity R²** among the configurations that passed the seven checks (the decoy comparison is shown, not a filter); a coin the screen found nothing on keeps its best profitable walk-forward strategy. Trade frequency plays no part. 0.1 % risk, ≤ 220 coins (`MAX_WHITELIST`).
   - Frozen per experiment: open coins are filled by later screens; a new choice only with the owner (`DESK_EPOCH`). The owner can pick any accepted configuration of a coin in «Монеты».
   - No guests: one strategy per coin. Open trades of experiment 1 end on their own rules.
@@ -27,6 +31,7 @@ _Last updated: 2026-12-01 (flow lab «Поток и стакан»; demo limited
   - account limits stay: 8 % open risk, 4 % per side (a new entry counts at its sized risk), 1x, exchange stops, 25 % kill-switch.
 
 ## Where the evidence stands (23.11)
+- **«Классика»** (01.12, owner: «доработай мой проект»; `classic/`, `classic-lab.yml` daily): known rules written down once on the longest history (Binance archive: BTC/ETH since 2017, gold/PAXG since 2019; Bybit coins since listing) with Bybit costs; pass = profit in each quarter of the history and with the neighbouring parameters, worst drop ≤ 30 %; random charts pass ~4 in 100. Control room «Классика» in plain units.
 - 0 validated strategies. "Exploratory" means it may trade at 0.1 % risk; it is not proof of an edge. Most exploratory strategies are refinements or screener finds, and those can no longer validate (`clean_oos`).
 - **Portfolio lab** (29.11, owner; `docs/PORTFOLIO.md`, shadow only, no deploy): H1p/H4/H5/H8 on every Bybit USDT perpetual, registered once, forward from 30.11 in `research/portfolio/REPORT.md`; plus the desk diagnostic (coin drift vs timing). Plan of the whole patch: project doc `claude/PATCH_2026-11-29.md`.
 - **Cameron event lab** (29.11, owner; `docs/ROSS_CAMERON.md`, research only, no deploy): Ross Cameron's published rules as pre-registered H9 micro pullback / H10 bull flag / H11 high-of-day break on the 1-minute windows of every Bybit gapper (+10 % in 24 h on 5× turnover, closed contracts included); null models random entry + fade; sealed year opened once. Not run yet: `cameron-lab.yml` (manual) needs `main`.
