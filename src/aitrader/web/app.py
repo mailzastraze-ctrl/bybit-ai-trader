@@ -298,6 +298,22 @@ def search3_overview() -> dict:
     return search3lab.overview(reg())
 
 
+@app.get("/api/classic", dependencies=[Depends(auth)])
+def classic_overview() -> dict:
+    """«Классика»: known rules on the longest history, plain units (read-only)."""
+    from aitrader import classiclab
+    return classiclab.overview(reg())
+
+
+@app.get("/api/classic/detail", dependencies=[Depends(auth)])
+def classic_detail(id: str) -> dict:  # noqa: A002
+    from aitrader import classiclab
+    d = classiclab.detail(reg(), id)
+    if d is None:
+        raise HTTPException(404, "unknown classic result")
+    return d
+
+
 @app.get("/api/flow", dependencies=[Depends(auth)])
 def flow_overview() -> dict:
     """«Поток и стакан»: progress, the top-100 focus, the champions' check, the weekly rolling exam (read-only)."""
