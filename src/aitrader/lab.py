@@ -419,6 +419,11 @@ def apply_import(s: Settings, reg: Registry, data: dict) -> dict:
         g = (data["search3"].get("grid") or {}).get("chosen") or {}
         reg.event("research", f"search v3: selection exam and market-wide grid, {n_s3} details; grid "
                   f"{'confirmed' if g.get('confirmed') else 'not confirmed'}", data={"lab": True})
+    if data.get("classic"):
+        from aitrader import classiclab
+        n_cl = classiclab.store_report(reg, data["classic"])
+        reg.event("research", f"«Классика»: {data['classic'].get('tested', 0)} rule × asset pairs on the longest history, "
+                  f"{data['classic'].get('passed', 0)} passed ({n_cl} with details)", data={"lab": True})
     if data.get("flow_status"):
         from aitrader import flowlab
         flowlab.store_status(reg, data["flow_status"])
