@@ -1,0 +1,412 @@
+[
+ {
+  "id": "scr-e7685949b6",
+  "family": "ema_cross",
+  "rule": "ema_cross",
+  "engine": {
+   "fast": 53,
+   "slow": 164,
+   "trend": 400
+  },
+  "exits": {
+   "sl": 1.5,
+   "tp": 1.5,
+   "tr": 2.0
+  },
+  "bot": {
+   "be_rr": 1.0,
+   "conv_w": 0.0,
+   "ema_fast": 53,
+   "ema_slow": 164,
+   "ema_trend": 400,
+   "event_guard": 0,
+   "event_lock": 0,
+   "exit_mode": 1,
+   "htf_len": 200,
+   "htf_trend": 0,
+   "lab_tp": 1.5,
+   "lab_trail": 2.0,
+   "lock_frac": 0.4,
+   "lock_rr": 1.5,
+   "max_hold": 500,
+   "no_weekend": 0,
+   "session": 0,
+   "sl_atr": 1.5,
+   "tp_lock": 0.75,
+   "tp_near": 0.0,
+   "tp_rr": 2.0,
+   "trail_atr": 2.5,
+   "trail_rr": 1.5,
+   "vol_regime": 0,
+   "vol_shock": 0
+  },
+  "coin": "AAVE/USDT:USDT",
+  "tf": "2h",
+  "batch": {
+   "engine_pf": 1.542,
+   "bot_pf": 0.765,
+   "bot_trades": 52,
+   "engine_trades": 59
+  }
+ },
+ {
+  "id": "scr-60f55a1993",
+  "family": "macd_cross",
+  "rule": "macd",
+  "engine": {
+   "fast": 29,
+   "slow": 58,
+   "signal": 11,
+   "zero": 1
+  },
+  "exits": {
+   "sl": 2.0,
+   "tp": 1.5,
+   "tr": 2.0
+  },
+  "bot": {
+   "be_rr": 1.0,
+   "conv_w": 0.0,
+   "event_guard": 0,
+   "event_lock": 0,
+   "exit_mode": 1,
+   "htf_len": 200,
+   "htf_trend": 0,
+   "lab_tp": 1.5,
+   "lab_trail": 2.0,
+   "lock_frac": 0.4,
+   "lock_rr": 1.5,
+   "macd_fast": 29,
+   "macd_gap": 29,
+   "macd_signal": 11,
+   "macd_zero": 1,
+   "max_hold": 500,
+   "no_weekend": 0,
+   "session": 0,
+   "sl_atr": 2.0,
+   "tp_lock": 0.75,
+   "tp_near": 0.0,
+   "tp_rr": 2.0,
+   "trail_atr": 2.5,
+   "trail_rr": 1.5,
+   "vol_regime": 0,
+   "vol_shock": 0
+  },
+  "coin": "XRP/USDT:USDT",
+  "tf": "12h",
+  "batch": {
+   "engine_pf": 1.923,
+   "bot_pf": 0.461,
+   "bot_trades": 33,
+   "engine_trades": 32
+  }
+ },
+ {
+  "id": "scr-cf7219abef",
+  "family": "ema_cross",
+  "rule": "ema_cross",
+  "engine": {
+   "fast": 19,
+   "slow": 172,
+   "trend": 300
+  },
+  "exits": {
+   "sl": 2.5,
+   "tp": 2.0,
+   "tr": 3.0
+  },
+  "bot": {
+   "be_rr": 1.0,
+   "conv_w": 0.0,
+   "ema_fast": 19,
+   "ema_slow": 172,
+   "ema_trend": 300,
+   "event_guard": 0,
+   "event_lock": 0,
+   "exit_mode": 1,
+   "htf_len": 200,
+   "htf_trend": 0,
+   "lab_tp": 2.0,
+   "lab_trail": 3.0,
+   "lock_frac": 0.4,
+   "lock_rr": 1.5,
+   "max_hold": 500,
+   "no_weekend": 0,
+   "session": 0,
+   "sl_atr": 2.5,
+   "tp_lock": 0.75,
+   "tp_near": 0.0,
+   "tp_rr": 2.0,
+   "trail_atr": 2.5,
+   "trail_rr": 1.5,
+   "vol_regime": 0,
+   "vol_shock": 0
+  },
+  "coin": "ETH/USDT:USDT",
+  "tf": "2h",
+  "batch": {
+   "engine_pf": 1.588,
+   "bot_pf": 0.46,
+   "bot_trades": 79,
+   "engine_trades": 87
+  }
+ },
+ {
+  "id": "scr-8f8d4a346d",
+  "family": "rsi_revert",
+  "rule": "rsi_revert",
+  "engine": {
+   "len": 11,
+   "lower": 40.0,
+   "exitL": 45.0,
+   "trend": 150
+  },
+  "exits": {
+   "sl": 3.0,
+   "tp": 3.0,
+   "tr": 3.0
+  },
+  "bot": {
+   "be_rr": 1.0,
+   "conv_w": 0.0,
+   "event_guard": 0,
+   "event_lock": 0,
+   "exit_mode": 1,
+   "htf_len": 200,
+   "htf_trend": 0,
+   "lab_tp": 3.0,
+   "lab_trail": 3.0,
+   "lock_frac": 0.4,
+   "lock_rr": 1.5,
+   "max_hold": 500,
+   "no_weekend": 0,
+   "rsi_exit": -5.0,
+   "rsi_len": 11,
+   "rsi_lower": 40.0,
+   "rsi_trend": 150,
+   "session": 0,
+   "sl_atr": 3.0,
+   "tp_lock": 0.75,
+   "tp_near": 0.0,
+   "tp_rr": 2.0,
+   "trail_atr": 2.5,
+   "trail_rr": 1.5,
+   "vol_regime": 0,
+   "vol_shock": 0
+  },
+  "coin": "SOL/USDT:USDT",
+  "tf": "6h",
+  "batch": {
+   "engine_pf": 1.739,
+   "bot_pf": 1.53,
+   "bot_trades": 56,
+   "engine_trades": 91
+  }
+ },
+ {
+  "id": "scr-c67b8bc91e",
+  "family": "ema_cross",
+  "rule": "ema_cross",
+  "engine": {
+   "fast": 13,
+   "slow": 124,
+   "trend": 50
+  },
+  "exits": {
+   "sl": 2.0,
+   "tp": 2.0,
+   "tr": 2.0
+  },
+  "bot": {
+   "be_rr": 1.0,
+   "conv_w": 0.0,
+   "ema_fast": 13,
+   "ema_slow": 124,
+   "ema_trend": 50,
+   "event_guard": 0,
+   "event_lock": 0,
+   "exit_mode": 1,
+   "htf_len": 200,
+   "htf_trend": 0,
+   "lab_tp": 2.0,
+   "lab_trail": 2.0,
+   "lock_frac": 0.4,
+   "lock_rr": 1.5,
+   "max_hold": 500,
+   "no_weekend": 0,
+   "session": 0,
+   "sl_atr": 2.0,
+   "tp_lock": 0.75,
+   "tp_near": 0.0,
+   "tp_rr": 2.0,
+   "trail_atr": 2.5,
+   "trail_rr": 1.5,
+   "vol_regime": 0,
+   "vol_shock": 0
+  },
+  "coin": "DOGE/USDT:USDT",
+  "tf": "12h",
+  "batch": {
+   "engine_pf": 2.386,
+   "bot_pf": 1.201,
+   "bot_trades": 20,
+   "engine_trades": 20
+  }
+ },
+ {
+  "id": "scr-6d37147936",
+  "family": "macd_cross",
+  "rule": "macd",
+  "engine": {
+   "fast": 20,
+   "slow": 22,
+   "signal": 12,
+   "zero": 1
+  },
+  "exits": {
+   "sl": 3.0,
+   "tp": 2.0,
+   "tr": 2.0
+  },
+  "bot": {
+   "be_rr": 1.0,
+   "conv_w": 0.0,
+   "event_guard": 0,
+   "event_lock": 0,
+   "exit_mode": 1,
+   "htf_len": 200,
+   "htf_trend": 0,
+   "lab_tp": 2.0,
+   "lab_trail": 2.0,
+   "lock_frac": 0.4,
+   "lock_rr": 1.5,
+   "macd_fast": 20,
+   "macd_gap": 2,
+   "macd_signal": 12,
+   "macd_zero": 1,
+   "max_hold": 500,
+   "no_weekend": 0,
+   "session": 0,
+   "sl_atr": 3.0,
+   "tp_lock": 0.75,
+   "tp_near": 0.0,
+   "tp_rr": 2.0,
+   "trail_atr": 2.5,
+   "trail_rr": 1.5,
+   "vol_regime": 0,
+   "vol_shock": 0
+  },
+  "coin": "ETH/USDT:USDT",
+  "tf": "12h",
+  "batch": {
+   "engine_pf": 2.661,
+   "bot_pf": 0.74,
+   "bot_trades": 40,
+   "engine_trades": 38
+  }
+ },
+ {
+  "id": "scr-2efb8722d0",
+  "family": "macd_cross",
+  "rule": "macd",
+  "engine": {
+   "fast": 30,
+   "slow": 68,
+   "signal": 16,
+   "zero": 1
+  },
+  "exits": {
+   "sl": 2.5,
+   "tp": 1.5,
+   "tr": 2.0
+  },
+  "bot": {
+   "be_rr": 1.0,
+   "conv_w": 0.0,
+   "event_guard": 0,
+   "event_lock": 0,
+   "exit_mode": 1,
+   "htf_len": 200,
+   "htf_trend": 0,
+   "lab_tp": 1.5,
+   "lab_trail": 2.0,
+   "lock_frac": 0.4,
+   "lock_rr": 1.5,
+   "macd_fast": 30,
+   "macd_gap": 38,
+   "macd_signal": 16,
+   "macd_zero": 1,
+   "max_hold": 500,
+   "no_weekend": 0,
+   "session": 0,
+   "sl_atr": 2.5,
+   "tp_lock": 0.75,
+   "tp_near": 0.0,
+   "tp_rr": 2.0,
+   "trail_atr": 2.5,
+   "trail_rr": 1.5,
+   "vol_regime": 0,
+   "vol_shock": 0
+  },
+  "coin": "XRP/USDT:USDT",
+  "tf": "6h",
+  "batch": {
+   "engine_pf": 1.839,
+   "bot_pf": 0.645,
+   "bot_trades": 43,
+   "engine_trades": 47
+  }
+ },
+ {
+  "id": "scr-215df835fd",
+  "family": "macd_cross",
+  "rule": "macd",
+  "engine": {
+   "fast": 23,
+   "slow": 56,
+   "signal": 17,
+   "zero": 1
+  },
+  "exits": {
+   "sl": 2.0,
+   "tp": 2.0,
+   "tr": 3.0
+  },
+  "bot": {
+   "be_rr": 1.0,
+   "conv_w": 0.0,
+   "event_guard": 0,
+   "event_lock": 0,
+   "exit_mode": 1,
+   "htf_len": 200,
+   "htf_trend": 0,
+   "lab_tp": 2.0,
+   "lab_trail": 3.0,
+   "lock_frac": 0.4,
+   "lock_rr": 1.5,
+   "macd_fast": 23,
+   "macd_gap": 33,
+   "macd_signal": 17,
+   "macd_zero": 1,
+   "max_hold": 500,
+   "no_weekend": 0,
+   "session": 0,
+   "sl_atr": 2.0,
+   "tp_lock": 0.75,
+   "tp_near": 0.0,
+   "tp_rr": 2.0,
+   "trail_atr": 2.5,
+   "trail_rr": 1.5,
+   "vol_regime": 0,
+   "vol_shock": 0
+  },
+  "coin": "ENA/USDT:USDT",
+  "tf": "12h",
+  "batch": {
+   "engine_pf": 2.992,
+   "bot_pf": 2.59,
+   "bot_trades": 21,
+   "engine_trades": 22
+  }
+ }
+]
