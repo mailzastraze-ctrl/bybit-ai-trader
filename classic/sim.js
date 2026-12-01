@@ -167,12 +167,17 @@ const RULES = {
       return up <= dn ? { stopEntry: { dir: 1, level: x.hi[i + 1] } } : { stopEntry: { dir: -1, level: x.lo[i + 1] } };
     },
   },
-  // What the bot trades as `turtle` with the engine's exits: a close above the N-bar high → buy at the next open.
+  // What the bot trades as `turtle` with the engine's exits (exit_mode 1): a close above the N-bar high → buy at
+  // the next open; ATR(14) as in the bot; its exit channel (500-bar low) and time exit (max_hold 500 bars) included.
   breakout_close_long: {
     title: 'Закрытие выше максимума N часов, только покупка (как торгует бот)', tf: 1, sl: true, tr: true,
-    base: { n: 200, sl: 2, tr: 4, atr: 14 }, around: [{ n: 150 }, { n: 250 }],
-    prepare: (b, p) => ({ hi: rollMax(b.h, p.n) }),
-    signal: (b, x, i, p, pos) => (pos === 0 && b.c[i] > x.hi[i] ? { enter: 1 } : null),
+    base: { n: 200, sl: 2, tr: 4, atr: 14, hold: 500 }, around: [{ n: 150 }, { n: 250 }],
+    prepare: (b, p) => ({ hi: rollMax(b.h, p.n), xlo: rollMin(b.l, 500), since: -1 }),
+    signal: (b, x, i, p, pos) => {
+      if (pos === 0) { x.since = -1; return b.c[i] > x.hi[i] ? { enter: 1 } : null; }
+      if (x.since < 0) x.since = i;
+      return b.c[i] < x.xlo[i] || i - x.since + 1 >= p.hold ? { exit: true } : null;
+    },
   },
   turtle_4h: {
     title: 'Черепахи: пробой 55 свечей по 4 часа, выход по пробою 20 в обратную сторону', tf: 4, sl: true, tr: false,
@@ -316,12 +321,12 @@ function main() {
     const fph = funding[a.funding || a.id] ?? a.funding_per_hour ?? 0;
     const r = evaluate(a, b, fph);
     results.push(...r);
-    if (a.id === 'XAUUSD') {  // the owner's StrategyQuant test, as it was run there: no commission, no funding
+    if (a.id === 'B-PAXG') {  // the owner's StrategyQuant test (gold), as it was run there: no commission, no funding
       const rule = RULES.breakout_stop_long, x = backtest(b, rule, { ...rule.base }, 0, { fee: 0, slip: 0 });
       const f = figures(x, b.t[0], b.t[b.t.length - 1]);
       const pos = x.trades.filter((t) => t.pnl > 0).reduce((s, t) => s + t.pnl, 0), neg = -x.trades.filter((t) => t.pnl < 0).reduce((s, t) => s + t.pnl, 0);
       sq = { ...f, pf: neg > 0 ? +(pos / neg).toFixed(2) : null, note: 'без комиссии и платы за удержание, как в StrategyQuant (там: 724 сделки, PF 1,65, +21 562 $, падение 16,98 %)' };
-      console.log(`XAUUSD as in StrategyQuant: ${f.trades} trades, PF ${sq.pf}, profit ${f.profit}, max drop ${f.max_dd} %, ${f.cagr} %/y`);
+      console.log(`gold (PAXG) as in StrategyQuant: ${f.trades} trades, PF ${sq.pf}, profit ${f.profit}, max drop ${f.max_dd} %, ${f.cagr} %/y`);
     }
     const ok = r.filter((x) => x.passed);
     console.log(`${a.id}: ${b.t.length} hours ${new Date(b.t[0]).toISOString().slice(0, 10)}…, passed ${ok.length}/${r.length}` +
