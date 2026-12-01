@@ -1,0 +1,97 @@
+name: classic-lab
+# «Классика» (owner, 01.12.2026: «доработай мой проект … он тупо не находит прибыльных алгоритмов»):
+# known trading rules, each written down once with its own numbers, on the longest history –
+# Dukascopy hourly candles (gold since 2003, S&P 500, Nasdaq, small caps, NVIDIA and other stocks,
+# BTC/ETH since 2017) and every listed Bybit perpetual of the list since its launch – with Bybit's
+# costs and funding. Plain units in the report and the control room («Лаборатория» → «Классика»).
+#   duka  – Dukascopy candles (cached, the new hours only)
+#   bybit – Bybit candles and funding through the live server's EU relay (OIDC, main only)
+#   run   – the simulator (classic/sim.js), REPORT.md, control room import, commit
+# Daily, started by research-lab (scripts/daily_labs.py).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: classic-lab
+  cancel-in-progress: false
+
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+
+jobs:
+  duka:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/duka
+          key: duka-${{ github.run_id }}
+          restore-keys: duka-
+      - run: npm i --no-save --no-audit --no-fund dukascopy-node@1 >/dev/null 2>&1 || npm i --no-save dukascopy-node
+      - name: Dukascopy hourly history
+        run: |
+          mkdir -p work/duka
+          node classic/duka.js --out work/duka
+      - uses: actions/cache/save@v4
+        with:
+          path: work/duka
+          key: duka-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with: {name: classic-duka, path: work/duka, retention-days: 3}
+
+  bybit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q requests
+      - name: Bybit hourly history and funding (relay)
+        run: python -m classic bybit --out work/bybit --server "$LAB_SERVER" --run-id ${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with: {name: classic-bybit, path: work/bybit, retention-days: 3}
+
+  run:
+    needs: [duka, bybit]
+    if: always() && (needs.duka.result == 'success' || needs.bybit.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: classic-duka, path: work/series}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: classic-bybit, path: work/series}
+      - name: Simulate every rule on every asset
+        run: |
+          python -m classic assets --dir work/series
+          node classic/sim.js --data work/series --out work/result.json --funding work/series/funding.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Report → control room and research/classic
+        run: |
+          python -m classic report --result work/result.json --out research/classic
+          python -m classic post --result work/result.json --server "$LAB_SERVER" --run-id ${{ github.run_id }} || echo "import failed"
+          cat research/classic/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/classic
+          git commit -q -m "classic-lab: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
