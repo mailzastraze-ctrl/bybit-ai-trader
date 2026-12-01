@@ -3,7 +3,12 @@ import importlib.util
 from datetime import UTC, datetime
 from pathlib import Path
 
-spec = importlib.util.spec_from_file_location("daily_labs", Path(__file__).parents[1] / "scripts" / "daily_labs.py")
+import pytest
+
+SCRIPT = Path(__file__).parents[1] / "scripts" / "daily_labs.py"
+if not SCRIPT.exists():  # the Freqtrade image mounts tests/ but not scripts/
+    pytest.skip("scripts/ not mounted", allow_module_level=True)
+spec = importlib.util.spec_from_file_location("daily_labs", SCRIPT)
 dl = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(dl)
 
