@@ -368,13 +368,10 @@ def test_demo_trades_only_strategies_that_passed_every_check(env, monkeypatch):
     assert set(trading) == {mnt} and trading[mnt].pairs == ["MNT/USDT:USDT"]
     closing = {x.id for x in man.sleeves if x.stage == "closing"}
     assert btc in closing                                              # its open trade ends on its own rules
-    assert reg.kv_get("demo_allow")["ids"] == [mnt]                    # the list the rule started with: MNT only
-    for xs in u["coins"].values():                                     # BTC passes later: a candidate, not admitted
+    for xs in u["coins"].values():                                     # BTC passes later: it trades at once
         for c in xs:
             c["beats_luck"] = True
     reg.kv_set("universe_screen", u)
-    assert {x.id for x in life.build_manifest([], set(), False).sleeves if x.stage != "closing"} == {mnt}
-    reg.kv_set("demo_allow", {"ids": [mnt, btc], "rule": life.DEMO_FIRST_RULE})  # the owner admits it
     assert {x.id for x in life.build_manifest([], set(), False).sleeves if x.stage != "closing"} == {mnt, btc}
     monkeypatch.setenv("DEMO_PASSED_ONLY", "0")
     life2 = Lifecycle(Settings(data_dir=s.data_dir, app_dir=ROOT), reg)

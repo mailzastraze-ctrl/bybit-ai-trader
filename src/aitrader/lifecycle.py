@@ -717,7 +717,7 @@ class Lifecycle:
             sleeves = self.lane_sleeves(excluded, scale)
         sleeves += self.tradfi_sleeves(excluded, scale)  # independent lane: its own instruments, outside the crypto slots
         if self.lc.demo_passed_only:  # owner 01.12: only strategies that passed every check open trades
-            ok = self.passed_all_checks() & self.demo_allowed()
+            ok = self.passed_all_checks()  # owner 01.12 13:43: «все стратегии с этой галочкой сразу допускаются к торговле»
             sleeves = [x for x in sleeves if x.id in ok]
         # retired sleeves that still hold positions keep managing them (no new entries)
         live_ids = {s.id for s in sleeves}
@@ -1000,7 +1000,7 @@ class Lifecycle:
             self.reg.kv_set("system_since", iso())
             self.reg.kv_set("restart_done", self.RESTART)
             self.reg.event("lifecycle", "start over (owner 01.12): the system's record starts now; demo opens trades "
-                           f"only for {', '.join(sorted(self.demo_allowed())) or 'nothing'} (first: MNT)", data={"restart": self.RESTART})
+                           "only for the strategies that passed every check", data={"restart": self.RESTART})
         return closed
 
     def sync_desk_stages(self, coins: dict) -> None:
@@ -1021,33 +1021,6 @@ class Lifecycle:
         check against shuffled history included (`beats_luck`) – what «Монеты» marks «✓ прошла»."""
         coins = (self.reg.kv_get("universe_screen") or {}).get("coins") or {}
         return {c["id"] for xs in coins.values() for c in xs or [] if isinstance(c, dict) and c.get("id") and c.get("beats_luck")}
-
-    DEMO_FIRST = ("MNT/USDT:USDT",)   # owner 01.12.2026: «Первый подопытный mnt»
-    DEMO_FIRST_RULE = "mnt-first"
-
-    def demo_allowed(self) -> set[str]:
-        """The owner's admission list (01.12.2026: «пока не будет ещё несколько других … не допускать их до демо»): the
-        strategies that passed every check when the rule started (MNT then), plus those he admits later
-        (`config/demo_allow.json` → ids). A strategy that passes the checks later waits for him (shown as a candidate)."""
-        cur = self.reg.kv_get("demo_allow")
-        if cur is None or cur.get("rule") != self.DEMO_FIRST_RULE:
-            coins = (self.reg.kv_get("desks") or {}).get("coins") or {}
-            picks = {x["strategy"] for p, d in coins.items() if p in self.DEMO_FIRST for x in D.picks(d)}
-            cur = {"ids": sorted(self.passed_all_checks() & picks), "since": iso(), "rule": self.DEMO_FIRST_RULE,
-                   "by": "owner 01.12.2026: «Первый подопытный mnt» – the MNT desk strategy, which passed every check"}
-            self.reg.kv_set("demo_allow", cur)
-            self.reg.event("lifecycle", f"demo: only {', '.join(cur['ids']) or 'nothing'} opens trades (passed every check); "
-                           "new passers wait for the owner", data={"demo_allow": cur["ids"]})
-        ids = set(cur.get("ids") or [])
-        try:
-            import json
-            from pathlib import Path
-            f = Path(self.s.app_dir) / "config" / "demo_allow.json"
-            if f.exists():
-                ids |= set(json.loads(f.read_text()).get("ids") or [])
-        except Exception:  # noqa: BLE001 – a broken file never widens nor stops the list
-            pass
-        return ids
 
     def focus(self) -> set[str] | None:
         """Owner, 30.11.2026: new entries only on the flow lab's top-100 (+ the champions' coins); None = no limit."""
