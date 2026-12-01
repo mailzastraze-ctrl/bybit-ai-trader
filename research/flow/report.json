@@ -1,6 +1,6 @@
 {
 "created": "2026-12-01",
-"run_id": "46561144215",
+"run_id": "46626958881",
 "exam": {
 "from": "2026-01-05",
 "to": "2026-11-30",
@@ -23,7 +23,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 2.684
+"seconds": 4.148
 },
 {
 "symbol": "ZECUSDT",
@@ -34,7 +34,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 636,
-"seconds": 1.964
+"seconds": 3.85
 },
 {
 "symbol": "NEARUSDT",
@@ -45,7 +45,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.615
+"seconds": 4.182
 },
 {
 "symbol": "SKHYNIXUSDT",
@@ -53,10 +53,10 @@
 "last": 1796082300000,
 "trade_days": 180,
 "book_days": 180,
-"oi_points": 4319,
-"fund_points": 541,
+"oi_points": 4327,
+"fund_points": 542,
 "liquid_days": 160,
-"seconds": 0.381
+"seconds": 0.669
 },
 {
 "symbol": "XAGUSDT",
@@ -64,10 +64,10 @@
 "last": 1796082300000,
 "trade_days": 267,
 "book_days": 267,
-"oi_points": 6407,
-"fund_points": 1603,
+"oi_points": 6415,
+"fund_points": 1605,
 "liquid_days": 247,
-"seconds": 0.794
+"seconds": 0.972
 },
 {
 "symbol": "AKEUSDT",
@@ -76,9 +76,9 @@
 "trade_days": 431,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 2627,
+"fund_points": 2629,
 "liquid_days": 150,
-"seconds": 0.733
+"seconds": 0.996
 },
 {
 "symbol": "ADAUSDT",
@@ -89,7 +89,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.724
+"seconds": 2.661
 },
 {
 "symbol": "UNIUSDT",
@@ -100,7 +100,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.665
+"seconds": 2.804
 },
 {
 "symbol": "SNXXUSDT",
@@ -108,10 +108,10 @@
 "last": 1796082300000,
 "trade_days": 140,
 "book_days": 140,
-"oi_points": 3354,
-"fund_points": 420,
+"oi_points": 3362,
+"fund_points": 421,
 "liquid_days": 120,
-"seconds": 0.294
+"seconds": 0.509
 },
 {
 "symbol": "BNBUSDT",
@@ -122,7 +122,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.572
+"seconds": 2.824
 },
 {
 "symbol": "PIEVERSEUSDT",
@@ -130,10 +130,10 @@
 "last": 1796082300000,
 "trade_days": 382,
 "book_days": 365,
-"oi_points": 9157,
-"fund_points": 3153,
+"oi_points": 9165,
+"fund_points": 3155,
 "liquid_days": 211,
-"seconds": 0.58
+"seconds": 1.228
 },
 {
 "symbol": "INTCUSDT",
@@ -141,10 +141,10 @@
 "last": 1796082300000,
 "trade_days": 223,
 "book_days": 223,
-"oi_points": 5345,
-"fund_points": 669,
+"oi_points": 5353,
+"fund_points": 670,
 "liquid_days": 179,
-"seconds": 0.388
+"seconds": 0.795
 },
 {
 "symbol": "VVVUSDT",
@@ -153,9 +153,9 @@
 "trade_days": 672,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 4032,
+"fund_points": 4034,
 "liquid_days": 492,
-"seconds": 1.069
+"seconds": 2.059
 },
 {
 "symbol": "TSLAUSDT",
@@ -163,10 +163,10 @@
 "last": 1796082300000,
 "trade_days": 224,
 "book_days": 224,
-"oi_points": 5366,
-"fund_points": 672,
+"oi_points": 5374,
+"fund_points": 673,
 "liquid_days": 115,
-"seconds": 0.292
+"seconds": 0.588
 },
 {
 "symbol": "XLMUSDT",
@@ -177,7 +177,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.406
+"seconds": 2.643
 },
 {
 "symbol": "STRKUSDT",
@@ -186,9 +186,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 5099,
+"fund_points": 5101,
 "liquid_days": 741,
-"seconds": 1.506
+"seconds": 2.703
 },
 {
 "symbol": "QNTUSDT",
@@ -199,7 +199,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 256,
-"seconds": 0.849
+"seconds": 1.759
 },
 {
 "symbol": "PONSUSDT",
@@ -207,10 +207,10 @@
 "last": 1796082300000,
 "trade_days": 92,
 "book_days": 92,
-"oi_points": 2201,
-"fund_points": 551,
+"oi_points": 2209,
+"fund_points": 553,
 "liquid_days": 72,
-"seconds": 0.137
+"seconds": 0.27
 },
 {
 "symbol": "TIAUSDT",
@@ -219,9 +219,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 5434,
+"fund_points": 5436,
 "liquid_days": 741,
-"seconds": 1.455
+"seconds": 2.718
 },
 {
 "symbol": "GRAMUSDT",
@@ -229,10 +229,10 @@
 "last": 1796082300000,
 "trade_days": 162,
 "book_days": 162,
-"oi_points": 3880,
-"fund_points": 971,
+"oi_points": 3888,
+"fund_points": 973,
 "liquid_days": 142,
-"seconds": 0.297
+"seconds": 0.548
 },
 {
 "symbol": "JUPUSDT",
@@ -241,9 +241,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 5158,
+"fund_points": 5160,
 "liquid_days": 741,
-"seconds": 1.509
+"seconds": 2.588
 },
 {
 "symbol": "CRVUSDT",
@@ -254,7 +254,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.478
+"seconds": 2.715
 },
 {
 "symbol": "WIFUSDT",
@@ -263,9 +263,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 5219,
+"fund_points": 5221,
 "liquid_days": 741,
-"seconds": 1.49
+"seconds": 2.645
 },
 {
 "symbol": "GRASSUSDT",
@@ -274,9 +274,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 4379,
+"fund_points": 4381,
 "liquid_days": 706,
-"seconds": 1.544
+"seconds": 2.601
 },
 {
 "symbol": "CAPUSDT",
@@ -284,10 +284,10 @@
 "last": 1796082300000,
 "trade_days": 155,
 "book_days": 155,
-"oi_points": 3719,
-"fund_points": 931,
+"oi_points": 3727,
+"fund_points": 933,
 "liquid_days": 135,
-"seconds": 0.28
+"seconds": 0.755
 },
 {
 "symbol": "ETHUSDT",
@@ -298,7 +298,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 2.738
+"seconds": 4.896
 },
 {
 "symbol": "XRPUSDT",
@@ -309,7 +309,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 2.119
+"seconds": 4.198
 },
 {
 "symbol": "NVDAUSDT",
@@ -317,10 +317,10 @@
 "last": 1796082300000,
 "trade_days": 209,
 "book_days": 209,
-"oi_points": 5009,
-"fund_points": 627,
+"oi_points": 5017,
+"fund_points": 628,
 "liquid_days": 185,
-"seconds": 0.497
+"seconds": 1.149
 },
 {
 "symbol": "DOGEUSDT",
@@ -331,7 +331,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.612
+"seconds": 3.178
 },
 {
 "symbol": "SPCXUSDT",
@@ -339,10 +339,10 @@
 "last": 1796082300000,
 "trade_days": 169,
 "book_days": 169,
-"oi_points": 4049,
-"fund_points": 567,
+"oi_points": 4057,
+"fund_points": 568,
 "liquid_days": 149,
-"seconds": 0.362
+"seconds": 0.599
 },
 {
 "symbol": "MUUSDT",
@@ -350,10 +350,10 @@
 "last": 1796082300000,
 "trade_days": 208,
 "book_days": 208,
-"oi_points": 4986,
-"fund_points": 624,
+"oi_points": 4994,
+"fund_points": 625,
 "liquid_days": 188,
-"seconds": 0.613
+"seconds": 0.719
 },
 {
 "symbol": "SKHYUSDT",
@@ -361,10 +361,10 @@
 "last": 1796082300000,
 "trade_days": 143,
 "book_days": 143,
-"oi_points": 3432,
-"fund_points": 430,
+"oi_points": 3440,
+"fund_points": 431,
 "liquid_days": 123,
-"seconds": 0.328
+"seconds": 0.568
 },
 {
 "symbol": "EVAAUSDT",
@@ -373,9 +373,9 @@
 "trade_days": 410,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 2458,
+"fund_points": 2460,
 "liquid_days": 112,
-"seconds": 0.766
+"seconds": 0.87
 },
 {
 "symbol": "XMRUSDT",
@@ -386,7 +386,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 2.381
+"seconds": 2.779
 },
 {
 "symbol": "PUMPFUNUSDT",
@@ -395,9 +395,9 @@
 "trade_days": 509,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 3054,
+"fund_points": 3056,
 "liquid_days": 489,
-"seconds": 0.967
+"seconds": 1.751
 },
 {
 "symbol": "NBISUSDT",
@@ -405,10 +405,10 @@
 "last": 1796082300000,
 "trade_days": 189,
 "book_days": 189,
-"oi_points": 4530,
-"fund_points": 567,
+"oi_points": 4538,
+"fund_points": 568,
 "liquid_days": 147,
-"seconds": 0.322
+"seconds": 0.621
 },
 {
 "symbol": "LTCUSDT",
@@ -419,7 +419,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.502
+"seconds": 3.034
 },
 {
 "symbol": "DRAMUSDT",
@@ -427,10 +427,10 @@
 "last": 1796082300000,
 "trade_days": 196,
 "book_days": 196,
-"oi_points": 4697,
-"fund_points": 588,
+"oi_points": 4705,
+"fund_points": 589,
 "liquid_days": 163,
-"seconds": 0.364
+"seconds": 0.688
 },
 {
 "symbol": "ARIAUSDT",
@@ -439,9 +439,9 @@
 "trade_days": 454,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 2884,
+"fund_points": 2886,
 "liquid_days": 109,
-"seconds": 0.494
+"seconds": 0.987
 },
 {
 "symbol": "BZUSDT",
@@ -449,10 +449,10 @@
 "last": 1796082300000,
 "trade_days": 202,
 "book_days": 202,
-"oi_points": 4842,
-"fund_points": 606,
+"oi_points": 4850,
+"fund_points": 607,
 "liquid_days": 126,
-"seconds": 0.321
+"seconds": 0.602
 },
 {
 "symbol": "HBARUSDT",
@@ -463,7 +463,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.421
+"seconds": 2.75
 },
 {
 "symbol": "XPLUSDT",
@@ -472,9 +472,9 @@
 "trade_days": 466,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 2795,
+"fund_points": 2797,
 "liquid_days": 446,
-"seconds": 0.854
+"seconds": 1.701
 },
 {
 "symbol": "APTUSDT",
@@ -485,7 +485,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.368
+"seconds": 2.706
 },
 {
 "symbol": "TRXUSDT",
@@ -496,7 +496,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.498
+"seconds": 2.903
 },
 {
 "symbol": "ICPUSDT",
@@ -507,7 +507,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.557
+"seconds": 2.743
 },
 {
 "symbol": "ATOMUSDT",
@@ -518,7 +518,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.519
+"seconds": 2.79
 },
 {
 "symbol": "BLESSUSDT",
@@ -527,9 +527,9 @@
 "trade_days": 433,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 2597,
+"fund_points": 2599,
 "liquid_days": 130,
-"seconds": 0.536
+"seconds": 0.971
 },
 {
 "symbol": "PAXGUSDT",
@@ -538,9 +538,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 5396,
+"fund_points": 5397,
 "liquid_days": 657,
-"seconds": 1.558
+"seconds": 2.842
 },
 {
 "symbol": "RENDERUSDT",
@@ -549,9 +549,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 4628,
+"fund_points": 4630,
 "liquid_days": 741,
-"seconds": 1.613
+"seconds": 2.793
 },
 {
 "symbol": "1000BONKUSDT",
@@ -560,9 +560,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 5654,
+"fund_points": 5655,
 "liquid_days": 741,
-"seconds": 1.035
+"seconds": 2.463
 },
 {
 "symbol": "SOXLUSDT",
@@ -570,10 +570,10 @@
 "last": 1796082300000,
 "trade_days": 196,
 "book_days": 196,
-"oi_points": 4697,
-"fund_points": 588,
+"oi_points": 4705,
+"fund_points": 589,
 "liquid_days": 176,
-"seconds": 0.903
+"seconds": 1.407
 },
 {
 "symbol": "HYPEUSDT",
@@ -582,9 +582,9 @@
 "trade_days": 726,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 2178,
+"fund_points": 2179,
 "liquid_days": 706,
-"seconds": 2.167
+"seconds": 3.647
 },
 {
 "symbol": "SNDKUSDT",
@@ -592,10 +592,10 @@
 "last": 1796082300000,
 "trade_days": 217,
 "book_days": 217,
-"oi_points": 5202,
-"fund_points": 651,
+"oi_points": 5210,
+"fund_points": 652,
 "liquid_days": 197,
-"seconds": 0.628
+"seconds": 1.2
 },
 {
 "symbol": "KORUUSDT",
@@ -603,10 +603,10 @@
 "last": 1796082300000,
 "trade_days": 139,
 "book_days": 139,
-"oi_points": 3327,
-"fund_points": 476,
+"oi_points": 3335,
+"fund_points": 477,
 "liquid_days": 119,
-"seconds": 0.239
+"seconds": 0.568
 },
 {
 "symbol": "CLUSDT",
@@ -614,10 +614,10 @@
 "last": 1796082300000,
 "trade_days": 252,
 "book_days": 252,
-"oi_points": 6042,
-"fund_points": 1201,
+"oi_points": 6050,
+"fund_points": 1202,
 "liquid_days": 232,
-"seconds": 0.615
+"seconds": 1.504
 },
 {
 "symbol": "SUIUSDT",
@@ -628,7 +628,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.582
+"seconds": 3.713
 },
 {
 "symbol": "AAVEUSDT",
@@ -639,7 +639,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.696
+"seconds": 2.791
 },
 {
 "symbol": "WLDUSDT",
@@ -650,7 +650,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.491
+"seconds": 2.688
 },
 {
 "symbol": "LINKUSDT",
@@ -661,7 +661,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.701
+"seconds": 2.672
 },
 {
 "symbol": "AVAXUSDT",
@@ -672,7 +672,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.447
+"seconds": 2.723
 },
 {
 "symbol": "ONDOUSDT",
@@ -681,9 +681,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 5183,
+"fund_points": 5185,
 "liquid_days": 741,
-"seconds": 1.437
+"seconds": 2.96
 },
 {
 "symbol": "ZROUSDT",
@@ -692,9 +692,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 4736,
+"fund_points": 4738,
 "liquid_days": 741,
-"seconds": 1.492
+"seconds": 2.699
 },
 {
 "symbol": "ARBUSDT",
@@ -705,7 +705,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.525
+"seconds": 2.628
 },
 {
 "symbol": "JCTUSDT",
@@ -713,10 +713,10 @@
 "last": 1796082300000,
 "trade_days": 379,
 "book_days": 365,
-"oi_points": 9088,
-"fund_points": 2273,
+"oi_points": 9096,
+"fund_points": 2275,
 "liquid_days": 83,
-"seconds": 0.417
+"seconds": 0.74
 },
 {
 "symbol": "FARTCOINUSDT",
@@ -725,9 +725,9 @@
 "trade_days": 711,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 4187,
+"fund_points": 4189,
 "liquid_days": 691,
-"seconds": 1.363
+"seconds": 2.446
 },
 {
 "symbol": "DGAIUSDT",
@@ -735,10 +735,10 @@
 "last": 1796082300000,
 "trade_days": 88,
 "book_days": 88,
-"oi_points": 2107,
-"fund_points": 528,
+"oi_points": 2115,
+"fund_points": 530,
 "liquid_days": 35,
-"seconds": 0.104
+"seconds": 0.197
 },
 {
 "symbol": "ICNTUSDT",
@@ -747,9 +747,9 @@
 "trade_days": 516,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 3095,
+"fund_points": 3097,
 "liquid_days": 192,
-"seconds": 0.639
+"seconds": 1.145
 },
 {
 "symbol": "OPUSDT",
@@ -760,7 +760,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.382
+"seconds": 2.65
 },
 {
 "symbol": "MNTUSDT",
@@ -769,9 +769,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 3469,
+"fund_points": 3470,
 "liquid_days": 741,
-"seconds": 1.412
+"seconds": 2.748
 },
 {
 "symbol": "WLFIUSDT",
@@ -780,9 +780,9 @@
 "trade_days": 465,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 2789,
+"fund_points": 2791,
 "liquid_days": 445,
-"seconds": 0.853
+"seconds": 1.616
 },
 {
 "symbol": "CASHCATUSDT",
@@ -790,10 +790,10 @@
 "last": 1796082300000,
 "trade_days": 118,
 "book_days": 118,
-"oi_points": 2824,
-"fund_points": 707,
+"oi_points": 2832,
+"fund_points": 709,
 "liquid_days": 98,
-"seconds": 0.182
+"seconds": 0.349
 },
 {
 "symbol": "VIRTUALUSDT",
@@ -802,9 +802,9 @@
 "trade_days": 760,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 4334,
+"fund_points": 4336,
 "liquid_days": 740,
-"seconds": 1.379
+"seconds": 2.564
 },
 {
 "symbol": "FILUSDT",
@@ -815,7 +815,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.472
+"seconds": 2.732
 },
 {
 "symbol": "DASHUSDT",
@@ -826,7 +826,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 477,
-"seconds": 1.205
+"seconds": 2.259
 },
 {
 "symbol": "ETHFIUSDT",
@@ -835,9 +835,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 5018,
+"fund_points": 5020,
 "liquid_days": 741,
-"seconds": 1.08
+"seconds": 1.539
 },
 {
 "symbol": "SOLUSDT",
@@ -848,7 +848,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 2.451
+"seconds": 4.238
 },
 {
 "symbol": "XAUUSDT",
@@ -856,10 +856,10 @@
 "last": 1796082300000,
 "trade_days": 267,
 "book_days": 267,
-"oi_points": 6407,
-"fund_points": 1603,
+"oi_points": 6415,
+"fund_points": 1605,
 "liquid_days": 247,
-"seconds": 0.798
+"seconds": 1.574
 },
 {
 "symbol": "1000PEPEUSDT",
@@ -870,7 +870,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.591
+"seconds": 3.661
 },
 {
 "symbol": "SOXSUSDT",
@@ -878,10 +878,10 @@
 "last": 1796082300000,
 "trade_days": 138,
 "book_days": 138,
-"oi_points": 3304,
-"fund_points": 414,
+"oi_points": 3312,
+"fund_points": 415,
 "liquid_days": 118,
-"seconds": 0.288
+"seconds": 0.449
 },
 {
 "symbol": "ENAUSDT",
@@ -890,9 +890,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 4973,
+"fund_points": 4975,
 "liquid_days": 741,
-"seconds": 1.508
+"seconds": 2.825
 },
 {
 "symbol": "QQQUSDT",
@@ -900,10 +900,10 @@
 "last": 1796082300000,
 "trade_days": 208,
 "book_days": 208,
-"oi_points": 4985,
-"fund_points": 624,
+"oi_points": 4993,
+"fund_points": 625,
 "liquid_days": 127,
-"seconds": 0.366
+"seconds": 0.662
 },
 {
 "symbol": "MSTRUSDT",
@@ -911,10 +911,10 @@
 "last": 1796082300000,
 "trade_days": 216,
 "book_days": 216,
-"oi_points": 5178,
-"fund_points": 648,
+"oi_points": 5186,
+"fund_points": 649,
 "liquid_days": 156,
-"seconds": 0.438
+"seconds": 0.707
 },
 {
 "symbol": "XAUTUSDT",
@@ -923,9 +923,9 @@
 "trade_days": 607,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 3641,
+"fund_points": 3643,
 "liquid_days": 587,
-"seconds": 1.429
+"seconds": 2.284
 },
 {
 "symbol": "LITUSDT",
@@ -933,10 +933,10 @@
 "last": 1796082300000,
 "trade_days": 336,
 "book_days": 336,
-"oi_points": 8052,
-"fund_points": 2015,
+"oi_points": 8060,
+"fund_points": 2017,
 "liquid_days": 316,
-"seconds": 0.712
+"seconds": 1.255
 },
 {
 "symbol": "INJUSDT",
@@ -947,7 +947,7 @@
 "oi_points": 9600,
 "fund_points": 3749,
 "liquid_days": 741,
-"seconds": 1.762
+"seconds": 2.63
 },
 {
 "symbol": "TRUMPUSDT",
@@ -956,9 +956,9 @@
 "trade_days": 682,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 4091,
+"fund_points": 4093,
 "liquid_days": 662,
-"seconds": 1.331
+"seconds": 2.366
 },
 {
 "symbol": "GOOGLUSDT",
@@ -966,10 +966,10 @@
 "last": 1796082300000,
 "trade_days": 218,
 "book_days": 218,
-"oi_points": 5226,
-"fund_points": 654,
+"oi_points": 5234,
+"fund_points": 655,
 "liquid_days": 117,
-"seconds": 0.296
+"seconds": 0.595
 },
 {
 "symbol": "TAOUSDT",
@@ -978,9 +978,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 5162,
+"fund_points": 5164,
 "liquid_days": 741,
-"seconds": 1.492
+"seconds": 2.824
 },
 {
 "symbol": "BTWUSDT",
@@ -988,10 +988,10 @@
 "last": 1796082300000,
 "trade_days": 179,
 "book_days": 179,
-"oi_points": 4290,
-"fund_points": 1073,
+"oi_points": 4298,
+"fund_points": 1075,
 "liquid_days": 142,
-"seconds": 0.293
+"seconds": 0.599
 },
 {
 "symbol": "BCHUSDT",
@@ -1002,7 +1002,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.542
+"seconds": 2.802
 },
 {
 "symbol": "INITUSDT",
@@ -1011,9 +1011,9 @@
 "trade_days": 596,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 4150,
+"fund_points": 4152,
 "liquid_days": 281,
-"seconds": 0.849
+"seconds": 1.486
 },
 {
 "symbol": "DOTUSDT",
@@ -1024,7 +1024,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.394
+"seconds": 2.743
 },
 {
 "symbol": "USELESSUSDT",
@@ -1033,9 +1033,9 @@
 "trade_days": 509,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 3053,
+"fund_points": 3055,
 "liquid_days": 489,
-"seconds": 1.057
+"seconds": 1.792
 },
 {
 "symbol": "ASTERUSDT",
@@ -1044,9 +1044,9 @@
 "trade_days": 438,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 2627,
+"fund_points": 2629,
 "liquid_days": 418,
-"seconds": 0.891
+"seconds": 1.51
 },
 {
 "symbol": "AEROUSDT",
@@ -1055,9 +1055,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 4661,
+"fund_points": 4663,
 "liquid_days": 741,
-"seconds": 1.44
+"seconds": 2.78
 },
 {
 "symbol": "PENGUUSDT",
@@ -1066,9 +1066,9 @@
 "trade_days": 714,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 4282,
+"fund_points": 4284,
 "liquid_days": 694,
-"seconds": 1.304
+"seconds": 2.456
 },
 {
 "symbol": "BEAMUSDT",
@@ -1077,9 +1077,9 @@
 "trade_days": 761,
 "book_days": 365,
 "oi_points": 9600,
-"fund_points": 5135,
+"fund_points": 5137,
 "liquid_days": 398,
-"seconds": 1.04
+"seconds": 1.997
 },
 {
 "symbol": "MONUSDT",
@@ -1087,10 +1087,10 @@
 "last": 1796082300000,
 "trade_days": 371,
 "book_days": 365,
-"oi_points": 8899,
-"fund_points": 1116,
+"oi_points": 8907,
+"fund_points": 1117,
 "liquid_days": 337,
-"seconds": 0.716
+"seconds": 1.302
 },
 {
 "symbol": "SEIUSDT",
@@ -1101,7 +1101,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 741,
-"seconds": 1.557
+"seconds": 2.676
 },
 {
 "symbol": "STXUSDT",
@@ -1112,7 +1112,7 @@
 "oi_points": 9600,
 "fund_points": 3600,
 "liquid_days": 596,
-"seconds": 1.404
+"seconds": 2.703
 }
 ],
 "variants": [
@@ -1384,7 +1384,7 @@
 "pool": 4,
 "primary": true,
 "total_pct": -15.55,
-"base_pct": -43.63,
+"base_pct": -43.61,
 "t_cash": -2.96,
 "t_vs_base": 5.22,
 "seeds_better": "0/20",
@@ -1529,9 +1529,9 @@
 "pool": 4,
 "primary": false,
 "total_pct": -9.54,
-"base_pct": -40.49,
+"base_pct": -40.61,
 "t_cash": -1.88,
-"t_vs_base": 6.8,
+"t_vs_base": 6.85,
 "seeds_better": "0/20",
 "dd_pct": 12.17,
 "trades": 4388,
@@ -1819,9 +1819,9 @@
 "pool": 4,
 "primary": false,
 "total_pct": -1.56,
-"base_pct": -45.23,
+"base_pct": -44.46,
 "t_cash": -0.15,
-"t_vs_base": 4.28,
+"t_vs_base": 4.25,
 "seeds_better": "0/20",
 "dd_pct": 15.21,
 "trades": 1919,
@@ -1964,9 +1964,9 @@
 "pool": 4,
 "primary": false,
 "total_pct": -11.81,
-"base_pct": -65.65,
+"base_pct": -65.4,
 "t_cash": -0.92,
-"t_vs_base": 3.98,
+"t_vs_base": 4.01,
 "seeds_better": "0/20",
 "dd_pct": 24.88,
 "trades": 2627,
@@ -1994,7 +1994,7 @@
 "pool": 4,
 "primary": true,
 "total_pct": -15.55,
-"base_pct": -43.63,
+"base_pct": -43.61,
 "t_cash": -2.96,
 "t_vs_base": 5.22,
 "seeds_better": "0/20",
