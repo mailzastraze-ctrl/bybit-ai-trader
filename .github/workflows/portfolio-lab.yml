@@ -8,8 +8,8 @@ name: portfolio-lab
 #   book     – pre-registered hypotheses H1p/H4/H5/H8: registered once, then one row per new
 #              complete UTC day (append-only) → research/portfolio/ (record.json, REPORT.md)
 on:
-  schedule:
-    - cron: "17 5 * * *"          # after the universe screen (03:23 UTC)
+  # daily, started by research-lab (scripts/daily_labs.py, slot 05:17 UTC): GitHub's cron for this
+  # repository ran hours late or not at all (30.11–01.12.2026)
   workflow_dispatch:
   push:
     branches: [main]

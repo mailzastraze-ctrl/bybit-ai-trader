@@ -1,0 +1,86 @@
+"""Start the daily labs when their time has come (called by research-lab, every ~3 h).
+
+GitHub's cron for this repository runs hours late or not at all (30.11–01.12.2026: the universe
+screen due 03:23 started 13:58 the next day, search3 due 00:37 never started on its own, the
+portfolio and intraday labs 11–13 h late), so the daily labs and their forward records missed
+days. research-lab itself runs every ~3 h by chaining `workflow_dispatch`, which is reliable.
+This script dispatches each daily lab once per day: when the latest slot (today's, or yesterday's
+before today's slot) has passed and no run of that lab started since, and the labs it reads from
+have finished their own latest slot. Idempotent: running it twice dispatches nothing new.
+
+    GH_TOKEN=… GITHUB_REPOSITORY=owner/repo python scripts/daily_labs.py [--dry-run]
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import urllib.parse
+import urllib.request
+from datetime import UTC, datetime, timedelta
+
+# workflow file → (slot UTC "HH:MM", labs whose output it reads)
+LABS: dict[str, tuple[str, tuple[str, ...]]] = {
+    "search3.yml": ("00:37", ()),
+    "universe-screen.yml": ("03:23", ()),
+    "portfolio-lab.yml": ("05:17", ("universe-screen.yml",)),
+    "intraday-lab.yml": ("06:41", ("universe-screen.yml", "portfolio-lab.yml")),
+    "flow-lab.yml": ("09:17", ()),
+}
+API = "https://api.github.com"
+
+
+def latest_slot(hhmm: str, now: datetime) -> datetime:
+    h, m = (int(x) for x in hhmm.split(":"))
+    s = now.replace(hour=h, minute=m, second=0, microsecond=0)
+    return s if s <= now else s - timedelta(days=1)
+
+
+def _req(method: str, path: str, body: dict | None = None) -> dict:
+    r = urllib.request.Request(f"{API}{path}", method=method, data=json.dumps(body).encode() if body else None,
+                               headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                                        "Accept": "application/vnd.github+json"})
+    with urllib.request.urlopen(r, timeout=30) as resp:
+        raw = resp.read()
+    return json.loads(raw) if raw else {}
+
+
+def runs_since(repo: str, wf: str, since: datetime) -> list[dict]:
+    created = urllib.parse.quote(f">={since:%Y-%m-%dT%H:%M:%SZ}")
+    q = f"/repos/{repo}/actions/workflows/{wf}/runs?per_page=20&created={created}"
+    return [r for r in _req("GET", q).get("workflow_runs", []) if r.get("conclusion") != "cancelled"]
+
+
+def plan(runs: dict[str, list[dict]], now: datetime) -> tuple[list[str], dict[str, str]]:
+    """Which labs to dispatch now, and why each other one waits (pure: `runs` = runs since slot)."""
+    due, why = [], {}
+    for wf, (_slot, deps) in LABS.items():
+        if runs.get(wf):
+            why[wf] = "ran since its slot"
+            continue
+        # a lab it reads from must have finished its own latest slot (any outcome: a failed screen
+        # leaves yesterday's output, which is still better than skipping the day)
+        waiting = [d for d in deps if not any(r.get("status") == "completed" for r in runs.get(d) or [])]
+        if waiting:
+            why[wf] = "waits for " + ", ".join(waiting)
+            continue
+        due.append(wf)
+    return due, why
+
+
+def main(dry: bool) -> int:
+    repo = os.environ["GITHUB_REPOSITORY"]
+    now = datetime.now(UTC)
+    runs = {wf: runs_since(repo, wf, latest_slot(slot, now)) for wf, (slot, _) in LABS.items()}
+    due, why = plan(runs, now)
+    for wf, w in why.items():
+        print(f"{wf}: {w}")
+    for wf in due:
+        print(f"{wf}: due since {latest_slot(LABS[wf][0], now):%d.%m %H:%M} UTC – dispatching" + (" (dry run)" if dry else ""))
+        if not dry:
+            _req("POST", f"/repos/{repo}/actions/workflows/{wf}/dispatches", {"ref": "main"})
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main("--dry-run" in sys.argv))

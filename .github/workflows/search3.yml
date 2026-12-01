@@ -10,8 +10,8 @@ name: search3
 #   grid      – 2 000 configurations on the real world, 200 null worlds, 290 planted worlds (calibration)
 #   merge     – statistics, gates, choices before the sealed periods, forward, REPORT.md → repo + control room
 on:
-  schedule:
-    - cron: "37 0 * * *"          # after 00:00 UTC: a 21-day date and the sealed windows end at midnight
+  # daily, started by research-lab (scripts/daily_labs.py, slot 00:37 UTC): GitHub's cron for this
+  # repository ran hours late or not at all (30.11–01.12.2026)
   workflow_dispatch:
 
 permissions:

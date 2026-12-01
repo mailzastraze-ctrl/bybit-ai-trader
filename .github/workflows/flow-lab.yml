@@ -9,8 +9,8 @@ name: flow-lab
 #   compute  – features, every registered configuration on every asset, the weekly rolling exam (screener/flow.js)
 #   merge    – statistics, REPORT.md, the coming week's frozen picks → repo + control room
 on:
-  schedule:
-    - cron: "17 9 * * *"           # the previous day's archives are published by then
+  # daily, started by research-lab (scripts/daily_labs.py, slot 09:17 UTC): GitHub's cron for this
+  # repository ran hours late or not at all (30.11–01.12.2026)
   workflow_dispatch:
     inputs:
       stage:
