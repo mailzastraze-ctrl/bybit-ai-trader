@@ -2,6 +2,9 @@
 
 History of the system, newest first. `PROJECT_STATUS.md` holds only the current state.
 
+## 2026-12-01 (owner: «Первый подопытный mnt») — only MNT opens trades
+After the start over the admission list held the MNT and UMA desk strategies (both passed every check in the day's universe screen), so the whitelist was MNT + UMA. The owner named MNT alone: `Lifecycle.DEMO_FIRST` = MNT, the list is rebuilt once under rule `mnt-first` from the MNT desk's strategy (if it passes every check). Other passers wait for him (`config/demo_allow.json`).
+
 ## 2026-12-01 (owner) — start over: every demo trade closed, the record starts again, first subject MNT
 Owner: «Закрой все демо сделки и позиции, обнови историю, начинаем всё заново от тех знаний что имеем. Первый подопытный mnt». `Lifecycle.start_over` (once per `RESTART` = 2026-12-01-mnt, called by the manager after the manifest): every open trade of the bot is closed at market – the desks', the TradFi lane's, any other – except execution tests; positions of other projects on the shared demo account are not the bot's and stay. A failed close is retried next cycle; when none is left, kv `system_since` = now and `perf.since()` counts the system's record from there (env SYSTEM_SINCE still wins). With `DEMO_PASSED_ONLY` the admission list starts with the desk strategies that passed every check (MNT's), so MNT is the only one that opens trades.
 
