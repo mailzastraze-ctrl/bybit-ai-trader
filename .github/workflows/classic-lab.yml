@@ -92,4 +92,5 @@ jobs:
           git config user.email "aitrader-research-lab@users.noreply.github.com"
           git add research/classic
           git commit -q -m "classic-lab: run ${{ github.run_id }} [skip ci]" || exit 0
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          for i in 1 2 3 4 5; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
+          echo "push failed"; exit 1

@@ -78,7 +78,7 @@ function resample(b, hours) {
 // sig(i) at the close of bar i (or at its open for stop orders, see `stopEntry`) → {long, short, exitLong, exitShort}
 // Exits: initial stop sl·ATR, chandelier trail tr·ATR from the best closed price (moves when a bar closes),
 // optional exit signal. Sizing: RISK of equity per 2 ATR (or the rule's own stop), capped at 1x.
-function backtest(b, rule, p, fundPerHour, cost = COST) {
+function backtest(b, rule, p, fundPerHour, cost = COST, path = 'low-first') {
   const n = b.c.length, A = atr(b, p.atr || 14);
   const prep = rule.prepare(b, p);
   const barH = (b.t[1] - b.t[0]) / HOUR || 1;
@@ -104,14 +104,15 @@ function backtest(b, rule, p, fundPerHour, cost = COST) {
     pos = 0; qty = 0; stop = NaN;
   };
   let pendStop = null;   // {dir, level} for stop-entry rules, valid for one bar
+  let stopFill = -1;     // the bar a stop order filled in: its own stop is tested along the bar's path
   for (let i = 1; i < n; i++) {
     // funding / holding cost over this bar
     if (pos !== 0 && fundPerHour) { const c = pos * qty * b.o[i] * fundPerHour * barH; eq -= c; fund += c; }
     // stop-entry orders placed at the previous close
     if (pos === 0 && pendStop) {
       const { dir, level } = pendStop;
-      if (dir > 0 && b.h[i] >= level) open(1, Math.max(b.o[i], level), i, A[i - 1]);
-      else if (dir < 0 && b.l[i] <= level) open(-1, Math.min(b.o[i], level), i, A[i - 1]);
+      if (dir > 0 && b.h[i] >= level) { open(1, Math.max(b.o[i], level), i, A[i - 1]); stopFill = i; }
+      else if (dir < 0 && b.l[i] <= level) { open(-1, Math.min(b.o[i], level), i, A[i - 1]); stopFill = i; }
     }
     pendStop = null;
     // market orders from the previous close's signal
@@ -122,7 +123,14 @@ function backtest(b, rule, p, fundPerHour, cost = COST) {
     }
     // stops within the bar (the stop set at the last close)
     if (pos !== 0 && !isNaN(stop)) {
-      if (pos > 0 && b.l[i] <= stop) close(b.o[i] <= stop ? b.o[i] : stop, i, 'stop');
+      if (i === stopFill && path === 'ohlc') {
+        // filled by a stop order inside this bar, StrategyQuant's path on bar data ("selected timeframe only"):
+        // up bar O→L→H→C, down bar O→H→L→C – only what comes after the fill can hit the stop. Optimistic: on
+        // random charts it earns ~+1.8 % a year more than the cautious path (tests/test_classic.py)
+        const up = b.c[i] >= b.o[i];
+        const after = pos > 0 ? (up ? b.c[i] : b.l[i]) : (up ? b.h[i] : b.c[i]);
+        if (pos > 0 ? after <= stop : after >= stop) close(stop, i, 'stop');
+      } else if (pos > 0 && b.l[i] <= stop) close(b.o[i] <= stop ? b.o[i] : stop, i, 'stop');
       else if (pos < 0 && b.h[i] >= stop) close(b.o[i] >= stop ? b.o[i] : stop, i, 'stop');
     }
     // at the close: trail on the closed bar, then the rule
@@ -151,14 +159,14 @@ const RULES = {
   // The owner's StrategyQuant example (01.12.2026): while the last close is below the highest high of
   // N bars, a buy stop at that high, valid one bar; stop 2×ATR(20), trailing 4×ATR(20), no target.
   breakout_stop_long: {
-    title: 'Пробой максимума N часов (стоп-ордер), только покупка', tf: 1, sl: true, tr: true,
+    title: 'Пробой максимума N часов (стоп-ордер), только покупка', tf: 1, sl: true, tr: true, stop: true,
     base: { n: 200, sl: 2, tr: 4, atr: 20 }, around: [{ n: 150 }, { n: 250 }],
     prepare: (b, p) => ({ hi: rollMax(b.h, p.n) }),
     signal: (b, x, i, p, pos) => (pos === 0 && i + 1 < b.c.length && !isNaN(x.hi[i + 1]) && b.c[i] < x.hi[i + 1]
       ? { stopEntry: { dir: 1, level: x.hi[i + 1] } } : null),
   },
   breakout_stop_both: {
-    title: 'Пробой максимума / минимума N часов (стоп-ордер), покупка и продажа', tf: 1, sl: true, tr: true,
+    title: 'Пробой максимума / минимума N часов (стоп-ордер), покупка и продажа', tf: 1, sl: true, tr: true, stop: true,
     base: { n: 200, sl: 2, tr: 4, atr: 20 }, around: [{ n: 150 }, { n: 250 }],
     prepare: (b, p) => ({ hi: rollMax(b.h, p.n), lo: rollMin(b.l, p.n) }),
     signal: (b, x, i, p, pos) => {
@@ -280,6 +288,9 @@ function evaluate(asset, b1h, fundPerHour) {
     const h1 = { f: half(t0, mid) }, h2 = { f: half(mid, t1 + 1) };
     const q = (t1 - t0) / 4, quarters = [0, 1, 2, 3].map((k) => half(t0 + k * q, k === 3 ? t1 + 1 : t0 + (k + 1) * q).profit);
     const nb = rule.around.map((q) => ({ params: q, ...run(q, b).f }));
+    // stop-entry rules: the same run with StrategyQuant's bar path (shown beside, never used for the verdict)
+    let ohlc = null;
+    if (rule.stop) { const r2 = backtest(b, rule, { ...rule.base }, fundPerHour, COST, 'ohlc'); ohlc = figures(r2, b.t[0], b.t[b.t.length - 1]); }
     const cv = main.r.curve, k = cv.findIndex(([t]) => t >= t1 - 365.25 * DAY);
     const lyPct = k >= 0 && cv[k][1] > 0 ? +((cv[cv.length - 1][1] / cv[k][1] - 1) * 100).toFixed(1) : null;
     const minT = MIN_TRADES[id] || 30;
@@ -296,7 +307,7 @@ function evaluate(asset, b1h, fundPerHour) {
     out.push({
       id: `${asset.id}:${id}`, asset: asset.id, asset_name: asset.name, source: asset.source, rule: id, title: rule.title,
       params: rule.base, from: new Date(t0).toISOString().slice(0, 10), to: new Date(t1).toISOString().slice(0, 10),
-      ...main.f, half1: h1.f, half2: h2.f, split: new Date(mid).toISOString().slice(0, 10), quarters,
+      ...main.f, half1: h1.f, half2: h2.f, split: new Date(mid).toISOString().slice(0, 10), quarters, ohlc_path: ohlc,
       neighbours: nb.map((x) => ({ params: x.params, cagr: x.cagr, max_dd: x.max_dd, profit: x.profit })), last_year_pct: lyPct,
       hold: hold(b), funding_per_year_pct: fundPerHour ? +(fundPerHour * 24 * 365 * 100).toFixed(2) : 0,
       passed: why.length === 0, why, curve: weekly(main.r.curve),
@@ -322,11 +333,13 @@ function main() {
     const r = evaluate(a, b, fph);
     results.push(...r);
     if (a.id === 'B-PAXG') {  // the owner's StrategyQuant test (gold), as it was run there: no commission, no funding
-      const rule = RULES.breakout_stop_long, x = backtest(b, rule, { ...rule.base }, 0, { fee: 0, slip: 0 });
-      const f = figures(x, b.t[0], b.t[b.t.length - 1]);
-      const pos = x.trades.filter((t) => t.pnl > 0).reduce((s, t) => s + t.pnl, 0), neg = -x.trades.filter((t) => t.pnl < 0).reduce((s, t) => s + t.pnl, 0);
-      sq = { ...f, pf: neg > 0 ? +(pos / neg).toFixed(2) : null, note: 'без комиссии и платы за удержание, как в StrategyQuant (там: 724 сделки, PF 1,65, +21 562 $, падение 16,98 %)' };
-      console.log(`gold (PAXG) as in StrategyQuant: ${f.trades} trades, PF ${sq.pf}, profit ${f.profit}, max drop ${f.max_dd} %, ${f.cagr} %/y`);
+      const rule = RULES.breakout_stop_long, one = (path) => {
+        const x = backtest(b, rule, { ...rule.base }, 0, { fee: 0, slip: 0 }, path), f = figures(x, b.t[0], b.t[b.t.length - 1]);
+        const pos = x.trades.filter((t) => t.pnl > 0).reduce((s, t) => s + t.pnl, 0), neg = -x.trades.filter((t) => t.pnl < 0).reduce((s, t) => s + t.pnl, 0);
+        return { ...f, pf: neg > 0 ? +(pos / neg).toFixed(2) : null };
+      };
+      sq = { ...one('ohlc'), cautious: one('low-first'), note: 'без комиссии и платы за удержание, путь внутри часа как в StrategyQuant (там: 724 сделки, PF 1,65, +21 562 $, падение 16,98 %)' };
+      console.log(`gold (PAXG) as in StrategyQuant: ${sq.trades} trades, PF ${sq.pf}, profit ${sq.profit}, max drop ${sq.max_dd} %, ${sq.cagr} %/y; cautious path: PF ${sq.cautious.pf}, ${sq.cautious.cagr} %/y`);
     }
     const ok = r.filter((x) => x.passed);
     console.log(`${a.id}: ${b.t.length} hours ${new Date(b.t[0]).toISOString().slice(0, 10)}…, passed ${ok.length}/${r.length}` +

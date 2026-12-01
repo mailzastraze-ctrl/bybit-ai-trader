@@ -272,6 +272,12 @@ def cmd_report(a) -> int:
                      f"{r['final']:,} | {_pct(r.get('last_year_pct'))} | {_pct(r['hold']['cagr'])} / {r['hold']['max_dd']} % |".replace(f"{r['final']:,}", f"{r['final']:,}".replace(",", " ")))
     if not ok:
         lines.append("| — | ничего не прошло | | | | | | | |")
+    sq = doc.get("strategyquant_check")
+    if sq:
+        lines += ["", f"**Ваш тест из StrategyQuant на нашей истории золота (PAXG):** без комиссий, путь внутри часа как в StrategyQuant — "
+                  f"{sq['trades']} сделок, PF {sq['pf']}, {_pct(sq['cagr'])} в год, худшее падение {sq['max_dd']} %; "
+                  f"осторожный путь (минимум часа раньше входа) — PF {sq['cautious']['pf']}, {_pct(sq['cautious']['cagr'])} в год. "
+                  "В StrategyQuant с 2003 года: 724 сделки, PF 1,65, падение 16,98 %."]
     lines += ["", "## Все результаты по активам", ""]
     for asset in sorted({r["asset"] for r in res}):
         rr = [r for r in res if r["asset"] == asset]
