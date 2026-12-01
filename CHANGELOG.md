@@ -2,6 +2,9 @@
 
 History of the system, newest first. `PROJECT_STATUS.md` holds only the current state.
 
+## 2026-12-01 (owner: «Пусть все стратегии с этой галочкой сразу допускаются к торговле») — every checked strategy trades at once
+The admission list (MNT only, later passers waiting for the owner) is gone: with `DEMO_PASSED_ONLY` every coin desk whose strategy passed every check of the latest universe screen («✓ прошла» in «Монеты», `beats_luck`) opens trades, the moment the screen marks it; a strategy that loses the mark stops opening new ones and ends its open trades on its own rules. «Монеты» lists the coins that trade now. «Классика» page: gold (PAXG) history starts Aug 2020.
+
 ## 2026-12-01 (owner: «Первый подопытный mnt») — only MNT opens trades
 After the start over the admission list held the MNT and UMA desk strategies (both passed every check in the day's universe screen), so the whitelist was MNT + UMA. The owner named MNT alone: `Lifecycle.DEMO_FIRST` = MNT, the list is rebuilt once under rule `mnt-first` from the MNT desk's strategy (if it passes every check). Other passers wait for him (`config/demo_allow.json`).
 
