@@ -223,6 +223,7 @@ def main() -> None:
             man = refresh_manifest(life, up, open_trades, excluded, paused)
             if up and man is not None:  # a new desk experiment starts flat (once per experiment)
                 life.flatten_for_experiment(ft, open_trades)
+                life.start_over(ft, open_trades)  # owner 01.12: everything closed, the record starts again
             detail.update(sleeves=len(man.sleeves) if man else None, paused=paused,
                           manifest="written" if man else "kept (bot unreachable)")
             if time.time() - last_ready > 600:

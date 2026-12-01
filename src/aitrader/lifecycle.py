@@ -717,7 +717,7 @@ class Lifecycle:
             sleeves = self.lane_sleeves(excluded, scale)
         sleeves += self.tradfi_sleeves(excluded, scale)  # independent lane: its own instruments, outside the crypto slots
         if self.lc.demo_passed_only:  # owner 01.12: only strategies that passed every check open trades
-            ok = self.passed_all_checks()
+            ok = self.passed_all_checks() & self.demo_allowed()
             sleeves = [x for x in sleeves if x.id in ok]
         # retired sleeves that still hold positions keep managing them (no new entries)
         live_ids = {s.id for s in sleeves}
@@ -973,6 +973,36 @@ class Lifecycle:
             self.reg.kv_set("desk_flat_epoch", epoch)
         return closed
 
+    RESTART = "2026-12-01-mnt"  # owner 01.12.2026: «Закрой все демо сделки и позиции, обнови историю, начинаем всё заново … Первый подопытный mnt»
+
+    def start_over(self, ft, open_trades: list[dict]) -> list[str]:
+        """Once per `RESTART`: every open trade of the bot is closed at market (the TradFi lane and the desks' own
+        trades included; positions of other projects on the account are not the bot's and stay), then the system's
+        record starts again at that moment (`perf.since`, kv `system_since`). Failed closes are retried next cycle."""
+        if self.reg.kv_get("restart_done") == self.RESTART:
+            return []
+        closed, failed = [], []
+        for t in open_trades or []:
+            tag, pair = t.get("enter_tag") or "", t.get("pair") or ""
+            if tag.startswith("exec-test"):
+                continue
+            try:
+                ft.forceexit(int(t["trade_id"]))
+                closed.append(f"{D.coin_name(pair)} {'short' if t.get('is_short') else 'long'} ({tag or 'no tag'})")
+            except Exception as e:  # noqa: BLE001 – try again next cycle
+                failed.append(pair)
+                log.warning("start over: closing %s (trade %s) failed: %s", pair, t.get("trade_id"), e)
+        if closed:
+            self.reg.event("lifecycle", f"start over (owner 01.12): closed at market {', '.join(closed)}", "warning",
+                           data={"closed": closed})
+            log.info("START OVER: closed %s", ", ".join(closed))
+        if not failed:
+            self.reg.kv_set("system_since", iso())
+            self.reg.kv_set("restart_done", self.RESTART)
+            self.reg.event("lifecycle", "start over (owner 01.12): the system's record starts now; demo opens trades "
+                           f"only for {', '.join(sorted(self.demo_allowed())) or 'nothing'} (first: MNT)", data={"restart": self.RESTART})
+        return closed
+
     def sync_desk_stages(self, coins: dict) -> None:
         """Stages say what trades: the desk strategies are `exploration` (0.1 % risk), every other
         strategy that was trading goes back to the research shelf."""
@@ -991,6 +1021,29 @@ class Lifecycle:
         check against shuffled history included (`beats_luck`) – what «Монеты» marks «✓ прошла»."""
         coins = (self.reg.kv_get("universe_screen") or {}).get("coins") or {}
         return {c["id"] for xs in coins.values() for c in xs or [] if isinstance(c, dict) and c.get("id") and c.get("beats_luck")}
+
+    def demo_allowed(self) -> set[str]:
+        """The owner's admission list (01.12.2026: «пока не будет ещё несколько других … не допускать их до демо»): the
+        strategies that passed every check when the rule started (MNT then), plus those he admits later
+        (`config/demo_allow.json` → ids). A strategy that passes the checks later waits for him (shown as a candidate)."""
+        cur = self.reg.kv_get("demo_allow")
+        if cur is None:
+            picks = {x["strategy"] for d in ((self.reg.kv_get("desks") or {}).get("coins") or {}).values() for x in D.picks(d)}
+            cur = {"ids": sorted(self.passed_all_checks() & picks), "since": iso(),
+                   "by": "owner 01.12.2026: the desk strategies that passed every check then («первый подопытный – MNT»)"}
+            self.reg.kv_set("demo_allow", cur)
+            self.reg.event("lifecycle", f"demo: only {', '.join(cur['ids']) or 'nothing'} opens trades (passed every check); "
+                           "new passers wait for the owner", data={"demo_allow": cur["ids"]})
+        ids = set(cur.get("ids") or [])
+        try:
+            import json
+            from pathlib import Path
+            f = Path(self.s.app_dir) / "config" / "demo_allow.json"
+            if f.exists():
+                ids |= set(json.loads(f.read_text()).get("ids") or [])
+        except Exception:  # noqa: BLE001 – a broken file never widens nor stops the list
+            pass
+        return ids
 
     def focus(self) -> set[str] | None:
         """Owner, 30.11.2026: new entries only on the flow lab's top-100 (+ the champions' coins); None = no limit."""

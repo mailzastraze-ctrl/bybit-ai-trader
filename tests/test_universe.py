@@ -368,6 +368,40 @@ def test_demo_trades_only_strategies_that_passed_every_check(env, monkeypatch):
     assert set(trading) == {mnt} and trading[mnt].pairs == ["MNT/USDT:USDT"]
     closing = {x.id for x in man.sleeves if x.stage == "closing"}
     assert btc in closing                                              # its open trade ends on its own rules
+    assert reg.kv_get("demo_allow")["ids"] == [mnt]                    # the list the rule started with
+    for xs in u["coins"].values():                                     # BTC passes later: a candidate, not admitted
+        for c in xs:
+            c["beats_luck"] = True
+    reg.kv_set("universe_screen", u)
+    assert {x.id for x in life.build_manifest([], set(), False).sleeves if x.stage != "closing"} == {mnt}
+    reg.kv_set("demo_allow", {"ids": [mnt, btc]})                      # the owner admits it
+    assert {x.id for x in life.build_manifest([], set(), False).sleeves if x.stage != "closing"} == {mnt, btc}
     monkeypatch.setenv("DEMO_PASSED_ONLY", "0")
     life2 = Lifecycle(Settings(data_dir=s.data_dir, app_dir=ROOT), reg)
     assert {mnt, btc} <= {x.id for x in life2.build_manifest([], set(), False).sleeves}
+
+
+def test_start_over_closes_every_bot_trade_once_and_restarts_the_record(env):
+    """Owner, 01.12.2026: «Закрой все демо сделки и позиции, обнови историю, начинаем всё заново … Первый подопытный mnt»."""
+    s, reg = env
+    life = Lifecycle(s, reg)
+
+    class FT:
+        def __init__(self, fail=()):
+            self.closed, self.fail = [], set(fail)
+
+        def forceexit(self, tid):
+            if tid in self.fail:
+                raise RuntimeError("bot busy")
+            self.closed.append(tid)
+
+    trades = [{"trade_id": 1, "pair": "MNT/USDT:USDT", "enter_tag": "uni-mnt"},
+              {"trade_id": 2, "pair": "XAU/USDT:USDT", "enter_tag": "xau-macd-12h"},
+              {"trade_id": 3, "pair": "BTC/USDT:USDT", "enter_tag": "exec-test-1"}]
+    ft = FT(fail={2})
+    life.start_over(ft, trades)
+    assert ft.closed == [1] and reg.kv_get("restart_done") is None      # a failed close: tried again next cycle
+    ft = FT()
+    life.start_over(ft, trades)
+    assert ft.closed == [1, 2] and reg.kv_get("restart_done") == life.RESTART and reg.kv_get("system_since")
+    assert life.start_over(FT(), trades) == []                          # once

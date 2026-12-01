@@ -10,7 +10,8 @@ _Last updated: 2026-12-01 (flow lab «Поток и стакан»; demo limited
 - **The system's result** = its own trades since the experiment's start 23.11 15:57 UTC (`aitrader.perf`, `SYSTEM_SINCE`; without the 2 trades of the defect fixed in #33), never the account balance (other projects use the same demo key). At 29.11: 26 closed, −16.2 USDT, PF 0.96.
 
 ## What trades on demo (01.12, owner)
-- **Only strategies that passed every check open trades** (owner 01.12, `DEMO_PASSED_ONLY`): the coin desks whose strategy beat luck in the latest universe screen (today MNT); all others, the TradFi lane included, only finish their open trades. More are admitted when more pass.
+- **Start over 01.12** (owner: «начинаем всё заново … первый подопытный mnt»): every bot trade closed at market, the system's record counts from that moment (kv `system_since`).
+- **Only strategies that passed every check open trades** (owner 01.12, `DEMO_PASSED_ONLY`): the coin desks whose strategy beat luck in the latest universe screen (today MNT); all others, the TradFi lane included, only finish their open trades. Later passers wait for the owner (`config/demo_allow.json`).
 
 ## What traded on demo before 01.12 (29.11, owner)
 - **Coin desks – experiment 2** (`aitrader/desks.py`, `research/universe.py`): every Bybit USDT perpetual with ≥ 900 days of history is screened daily by the Strategy Lab autopilot (2h–12h, seven checks, decoys, 12 shards, `universe-screen.yml`); every coin gets **its single best profitable strategy by yearly return ÷ max drawdown × equity R²** among the configurations that passed the seven checks (the decoy comparison is shown, not a filter); a coin the screen found nothing on keeps its best profitable walk-forward strategy. Trade frequency plays no part. 0.1 % risk, ≤ 220 coins (`MAX_WHITELIST`).

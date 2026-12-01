@@ -241,6 +241,12 @@ def desks_overview() -> dict:
     # owner 01.12.2026: only strategies that passed every check open trades on demo
     out["passed_only"] = S.lifecycle.demo_passed_only
     out["trading_now"] = sorted({p for sl in man.sleeves if sl.stage != "closing" for p in sl.pairs})
+    if S.lifecycle.demo_passed_only:  # passed every check but not admitted by the owner yet
+        from aitrader import desks as D
+        life = _life()
+        wait = life.passed_all_checks() - life.demo_allowed()
+        out["candidates"] = sorted(p for p, d in ((reg().kv_get("desks") or {}).get("coins") or {}).items()
+                                   if any(x.get("strategy") in wait for x in D.picks(d)))
     return out
 
 
