@@ -1,10 +1,10 @@
 name: classic-lab
 # «Классика» (owner, 01.12.2026: «доработай мой проект … он тупо не находит прибыльных алгоритмов»):
-# known trading rules, each written down once with its own numbers, on the longest history –
-# Dukascopy hourly candles (gold since 2003, S&P 500, Nasdaq, small caps, NVIDIA and other stocks,
-# BTC/ETH since 2017) and every listed Bybit perpetual of the list since its launch – with Bybit's
-# costs and funding. Plain units in the report and the control room («Лаборатория» → «Классика»).
-#   duka  – Dukascopy candles (cached, the new hours only)
+# known trading rules, each written down once with its own numbers, on the longest history we can
+# reach from GitHub – Binance's public spot archive (BTC/ETH since 2017, PAXG = gold since 2019; Dukascopy
+# answers GitHub's runners with HTTP 403) and the Bybit perpetuals of the list since their launch – with
+# Bybit's costs and funding. Plain units in the report and the control room («Лаборатория» → «Классика»).
+#   long  – Binance archive candles (cached, the new months only)
 #   bybit – Bybit candles and funding through the live server's EU relay (OIDC, main only)
 #   run   – the simulator (classic/sim.js), REPORT.md, control room import, commit
 # Daily, started by research-lab (scripts/daily_labs.py).
@@ -24,29 +24,27 @@ env:
   PYTHONPATH: src:.
 
 jobs:
-  duka:
+  long:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/setup-node@v4
-        with: {node-version: "22"}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q requests
       - uses: actions/cache/restore@v4
         with:
-          path: work/duka
-          key: duka-${{ github.run_id }}
-          restore-keys: duka-
-      - run: npm i --no-save --no-audit --no-fund dukascopy-node@1 >/dev/null 2>&1 || npm i --no-save dukascopy-node
-      - name: Dukascopy hourly history
-        run: |
-          mkdir -p work/duka
-          node classic/duka.js --out work/duka
+          path: work/long
+          key: classic-long-${{ github.run_id }}
+          restore-keys: classic-long-
+      - name: Long hourly history (Binance public data archive; cached, new months only)
+        run: python -m classic binance --out work/long
       - uses: actions/cache/save@v4
         with:
-          path: work/duka
-          key: duka-${{ github.run_id }}
+          path: work/long
+          key: classic-long-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
-        with: {name: classic-duka, path: work/duka, retention-days: 3}
+        with: {name: classic-long, path: work/long, retention-days: 3}
 
   bybit:
     runs-on: ubuntu-latest
@@ -62,8 +60,8 @@ jobs:
         with: {name: classic-bybit, path: work/bybit, retention-days: 3}
 
   run:
-    needs: [duka, bybit]
-    if: always() && (needs.duka.result == 'success' || needs.bybit.result == 'success')
+    needs: [long, bybit]
+    if: always() && (needs.long.result == 'success' || needs.bybit.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -75,7 +73,7 @@ jobs:
       - run: pip install -q requests
       - uses: actions/download-artifact@v4
         continue-on-error: true
-        with: {name: classic-duka, path: work/series}
+        with: {name: classic-long, path: work/series}
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with: {name: classic-bybit, path: work/series}

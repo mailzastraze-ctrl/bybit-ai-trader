@@ -1,11 +1,13 @@
 """«Классика» – known rules on the longest history, plain units (owner, 01.12.2026).
 
+    python -m classic binance --out work/classic/series                            # long spot history (archive)
     python -m classic bybit  --out work/classic/series --server URL --run-id ID   # Bybit 1h + funding (relay)
     python -m classic assets --dir work/classic/series                             # one asset list for the simulator
     python -m classic report --result work/classic/result.json --out research/classic
     python -m classic post   --result work/classic/result.json --server URL --run-id ID
 
-The simulator is `classic/sim.js` (node); Dukascopy history comes from `classic/duka.js`.
+The simulator is `classic/sim.js` (node). Long history: Binance's public data archive (data.binance.vision:
+BTC/ETH since 2017, PAXG = gold since 2019); Dukascopy refuses GitHub's runners (HTTP 403).
 """
 from __future__ import annotations
 
@@ -25,6 +27,105 @@ CRYPTO = {  # Bybit linear perpetuals: big coins, the four champions' coins, mem
     "FARTCOINUSDT": "FARTCOIN (мем)", "XAUUSDT": "Золото на Bybit",
 }
 FUNDING_ONLY = ["XAGUSDT", "SPYUSDT", "QQQUSDT", "IWMUSDT", "NVDAUSDT", "TSLAUSDT", "AAPLUSDT", "MSFTUSDT", "AMZNUSDT"]
+
+
+# Binance spot archive: the longest free hourly history reachable from GitHub (PAXG = tokenized gold)
+BINANCE = {  # symbol → (name, first month, Bybit symbol whose funding stands in for the cost of holding a perpetual)
+    "BTCUSDT": ("Биткоин (с 2017)", "2017-08", "BTCUSDT"), "ETHUSDT": ("Эфир (с 2017)", "2017-08", "ETHUSDT"),
+    "PAXGUSDT": ("Золото (PAXG, с 2019)", "2019-09", "XAUUSDT"), "BNBUSDT": ("BNB (с 2017)", "2017-11", "BNBUSDT"),
+    "XRPUSDT": ("XRP (с 2018)", "2018-05", "XRPUSDT"), "LTCUSDT": ("Litecoin (с 2017)", "2017-12", "LTCUSDT"),
+    "ADAUSDT": ("Cardano (с 2018)", "2018-04", "ADAUSDT"), "LINKUSDT": ("Chainlink (с 2019)", "2019-01", "LINKUSDT"),
+    "DOGEUSDT": ("Dogecoin (с 2019)", "2019-07", "DOGEUSDT"), "SOLUSDT": ("Solana (с 2020)", "2020-08", "SOLUSDT"),
+    "AVAXUSDT": ("Avalanche (с 2020)", "2020-09", "AVAXUSDT"),
+}
+ARCHIVE = "https://data.binance.vision/data/spot"
+
+
+def _get(url: str):
+    import requests
+    for i in range(4):
+        try:
+            r = requests.get(url, timeout=60, headers={"User-Agent": "aitrader-research/1.0"})
+            if r.status_code == 404:
+                return None
+            r.raise_for_status()
+            return r.content
+        except requests.RequestException as e:
+            if i == 3:
+                print(f"  {url}: {e}")
+                return None
+            time.sleep(2 * (i + 1))
+    return None
+
+
+def _rows(blob: bytes) -> list[list[float]]:
+    import io
+    import zipfile
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        raw = z.read(z.namelist()[0]).decode()
+    out = []
+    for ln in raw.strip().splitlines():
+        if not ln or not ln[0].isdigit():
+            continue
+        p = ln.split(",")
+        t = int(float(p[0]))
+        out.append([t // 1000 if t > 10**14 else t, *map(float, p[1:6])])   # microseconds since 2025 → ms
+    return out
+
+
+def _binance_series(sym: str, first: str, old: dict | None) -> dict:
+    from datetime import UTC, datetime, timedelta
+    now = datetime.now(UTC)
+    y, m = map(int, first.split("-"))
+    start = datetime(y, m, 1, tzinfo=UTC)
+    if old and old.get("t"):  # cached: from the month of the last candle on
+        last = datetime.fromtimestamp(old["t"][-1] / 1000, UTC)
+        start = datetime(last.year, last.month, 1, tzinfo=UTC)
+    by = {}
+    if old and old.get("t"):
+        for i, t in enumerate(old["t"]):
+            by[t] = (old["o"][i], old["h"][i], old["l"][i], old["c"][i], old["v"][i])
+    mo = start
+    while mo <= now:
+        blob = _get(f"{ARCHIVE}/monthly/klines/{sym}/1h/{sym}-1h-{mo:%Y-%m}.zip")
+        if blob is None and (mo.year, mo.month) >= ((now - timedelta(days=40)).year, (now - timedelta(days=40)).month):
+            d = mo  # the newest months are only in daily files
+            while d <= now and d.month == mo.month:
+                b = _get(f"{ARCHIVE}/daily/klines/{sym}/1h/{sym}-1h-{d:%Y-%m-%d}.zip")
+                for r in _rows(b) if b else []:
+                    by[r[0]] = tuple(r[1:6])
+                d += timedelta(days=1)
+        for r in _rows(blob) if blob else []:
+            by[r[0]] = tuple(r[1:6])
+        mo = (mo + timedelta(days=32)).replace(day=1)
+    last_closed = int(now.timestamp() * 1000) // HOUR_MS * HOUR_MS - HOUR_MS
+    ts = sorted(t for t in by if t <= last_closed)
+    return {"t": ts, "o": [by[t][0] for t in ts], "h": [by[t][1] for t in ts], "l": [by[t][2] for t in ts],
+            "c": [by[t][3] for t in ts], "v": [by[t][4] for t in ts]}
+
+
+def cmd_binance(a) -> int:
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    assets = []
+    for sym, (name, first, fund) in BINANCE.items():
+        f = out / f"binance_{sym}.json"
+        old = json.loads(f.read_text()) if f.exists() else None
+        try:
+            d = _binance_series(sym, first, old)
+        except Exception as e:  # noqa: BLE001 – one symbol never stops the others
+            print(f"{sym}: {str(e)[:200]}")
+            continue
+        if not d["t"]:
+            print(f"{sym}: no candles")
+            continue
+        f.write_text(json.dumps(d, separators=(",", ":")))
+        assets.append({"id": "B-" + sym.replace("USDT", ""), "name": name, "source": "Binance (спот, архив)", "file": f.name,
+                       "funding": fund})
+        print(f"{sym}: {len(d['t'])} hours {time.strftime('%Y-%m-%d', time.gmtime(d['t'][0] / 1000))} → "
+              f"{time.strftime('%Y-%m-%d', time.gmtime(d['t'][-1] / 1000))}")
+    (out / "assets_binance.json").write_text(json.dumps(assets, ensure_ascii=False, indent=1))
+    return 0
 
 
 def _klines(relay, symbol: str, since: int, now_ms: int) -> dict:
@@ -97,7 +198,7 @@ def cmd_bybit(a) -> int:
 def cmd_assets(a) -> int:
     d = Path(a.dir)
     rows = []
-    for name in ("assets_duka.json", "assets_bybit.json"):
+    for name in ("assets_binance.json", "assets_bybit.json"):
         f = d / name
         if f.exists():
             rows += json.loads(f.read_text())
@@ -186,6 +287,8 @@ def cmd_report(a) -> int:
 def main() -> int:
     p = argparse.ArgumentParser(prog="classic")
     sp = p.add_subparsers(dest="cmd", required=True)
+    n = sp.add_parser("binance")
+    n.add_argument("--out", required=True)
     b = sp.add_parser("bybit")
     b.add_argument("--out", required=True)
     b.add_argument("--server", required=True)
@@ -200,7 +303,7 @@ def main() -> int:
     o.add_argument("--server", required=True)
     o.add_argument("--run-id", default="local")
     a = p.parse_args()
-    return {"bybit": cmd_bybit, "assets": cmd_assets, "report": cmd_report, "post": cmd_post}[a.cmd](a)
+    return {"binance": cmd_binance, "bybit": cmd_bybit, "assets": cmd_assets, "report": cmd_report, "post": cmd_post}[a.cmd](a)
 
 
 if __name__ == "__main__":

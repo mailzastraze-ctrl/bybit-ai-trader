@@ -316,12 +316,12 @@ function main() {
     const fph = funding[a.funding || a.id] ?? a.funding_per_hour ?? 0;
     const r = evaluate(a, b, fph);
     results.push(...r);
-    if (a.id === 'XAUUSD') {  // the owner's StrategyQuant test, as it was run there: no commission, no funding
+    if (a.id === 'B-PAXG') {  // the owner's StrategyQuant test (gold), as it was run there: no commission, no funding
       const rule = RULES.breakout_stop_long, x = backtest(b, rule, { ...rule.base }, 0, { fee: 0, slip: 0 });
       const f = figures(x, b.t[0], b.t[b.t.length - 1]);
       const pos = x.trades.filter((t) => t.pnl > 0).reduce((s, t) => s + t.pnl, 0), neg = -x.trades.filter((t) => t.pnl < 0).reduce((s, t) => s + t.pnl, 0);
       sq = { ...f, pf: neg > 0 ? +(pos / neg).toFixed(2) : null, note: 'без комиссии и платы за удержание, как в StrategyQuant (там: 724 сделки, PF 1,65, +21 562 $, падение 16,98 %)' };
-      console.log(`XAUUSD as in StrategyQuant: ${f.trades} trades, PF ${sq.pf}, profit ${f.profit}, max drop ${f.max_dd} %, ${f.cagr} %/y`);
+      console.log(`gold (PAXG) as in StrategyQuant: ${f.trades} trades, PF ${sq.pf}, profit ${f.profit}, max drop ${f.max_dd} %, ${f.cagr} %/y`);
     }
     const ok = r.filter((x) => x.passed);
     console.log(`${a.id}: ${b.t.length} hours ${new Date(b.t[0]).toISOString().slice(0, 10)}…, passed ${ok.length}/${r.length}` +
