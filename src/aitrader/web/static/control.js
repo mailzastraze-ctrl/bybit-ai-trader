@@ -586,12 +586,12 @@ function renderDesks() {
     <th class="r">Демо<br><span class="dim">сделок · P&L</span></th><th>Сейчас</th><th class="nosort"></th></tr></thead><tbody>${rows.map(({k, p, first}) => {
       const pos = k.position;
       const now = pos ? `${pill(pos.side === "short" ? "шорт" : "лонг", pos.side === "short" ? "crit" : "good")} <span class="${cls(pos.profit_abs)}">${sgnUsd(+pos.profit_abs || 0)}</span>` +
-        (pos.tag && p && pos.tag !== p.id ? `<div class="dim">${pos.guest ? "гость" : "позиция"} ${esc(pos.code ? "#" + pos.code : pos.method || pos.tag)}</div>` : "") : `<span class="dim">ждёт вход</span>`;
+        (pos.tag && p && pos.tag !== p.id ? `<div class="dim">${pos.guest ? "гость" : "позиция"} ${esc(pos.code ? "#" + pos.code : pos.method || pos.tag)}</div>` : "") : p && d.passed_only && !p.demo_active ? `<span class="dim">${p.luck ? "ожидает допуска" : "новых входов нет"}</span>` : `<span class="dim">ждёт вход</span>`;
       const tf = p?.timeframe || "1h";
       if (!p) return `<tr class="click" data-chart="${esc(k.pair)}" data-tf="1h"><td><b>${esc(k.coin)}</b></td><td class="dim">не торгует (выбрано: ничего)</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td>—</td><td class="r">—</td><td>${now}</td>
         <td><button class="btn" data-pick="${esc(k.pair)}">Выбрать</button></td></tr>`;
       return `<tr class="click" data-chart="${esc(k.pair)}" data-tf="${esc(tf)}" data-sid="${esc(p.id)}"><td data-v="${esc(k.coin)}"><b>${esc(k.coin)}</b>${p.manual ? ` ${pill("ваш выбор", "good")}` : ""}</td>
-        <td data-v="${esc(p.code ?? "")}"><a class="mono" href="/explorer#${esc(p.id)}">${code(p) || "—"}</a> ${esc(p.method)}</td>
+        <td data-v="${esc(p.code ?? "")}"><a class="mono" href="/explorer#${esc(p.id)}">${code(p) || "—"}</a> ${esc(p.method)}${d.passed_only && p.demo_active ? ` ${pill("Demo", "good")}` : ""}</td>
         <td class="r num ${p.pf != null && p.pf >= 1 ? "" : "neg"}" data-v="${p.pf ?? -1}">${p.pf != null ? nf(p.pf, 2) : "—"}</td>
         <td class="r num ${cls(p.ret_year)}" data-v="${p.ret_year ?? -1e9}">${p.ret_year != null ? (p.ret_year > 0 ? "+" : "") + nf(p.ret_year, 1) + "%" : "—"}</td>
         <td class="r num" data-v="${p.win ?? -1}">${p.win != null ? Math.round(p.win) + "%" : "—"}</td>

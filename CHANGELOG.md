@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-02 — automatic green-only demo admission
+Owner explicitly requests every strategy with the green «✓ прошла» mark to open demo trades automatically. In green-only desk mode, the manifest is built from the latest universe-screen configurations, not frozen desk picks; all supported green IDs on each coin are admitted, including outside the earlier top-100 focus, within the existing whitelist and exclusion limits. One open position per coin, exploration sizing, 1x, exchange stops and account limits are unchanged. Losing the mark stops new entries, while existing trades keep their own exits. The control room displays all green configurations and actual manifest admission; no experiment reset.
+
 History of the system, newest first. `PROJECT_STATUS.md` holds only the current state.
 
 ## 2026-12-01 (owner: «Пусть все стратегии с этой галочкой сразу допускаются к торговле») — every checked strategy trades at once

@@ -237,7 +237,7 @@ def desks_overview() -> dict:
     man = Manifest.load(S.manifest_path)
     out = desks_api.overview(reg(), _safe(c.status, []) if c.ping() else [],
                              {sl.id: sl.pairs for sl in man.sleeves if sl.stage != "closing"},
-                             _safe(lambda: desks_api.evidence(_life()), {}))
+                             _safe(lambda: desks_api.evidence(_life()), {}), passed_only=S.lifecycle.demo_passed_only)
     # owner 01.12.2026: only strategies that passed every check open trades on demo
     out["passed_only"] = S.lifecycle.demo_passed_only
     out["trading_now"] = sorted({p for sl in man.sleeves if sl.stage != "closing" for p in sl.pairs})

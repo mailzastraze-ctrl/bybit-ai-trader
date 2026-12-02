@@ -402,3 +402,53 @@ def test_start_over_closes_every_bot_trade_once_and_restarts_the_record(env):
     life.start_over(ft, trades)
     assert ft.closed == [1, 2] and reg.kv_get("restart_done") == life.RESTART and reg.kv_get("system_since")
     assert life.start_over(FT(), trades) == []                          # once
+
+
+def test_green_admission_ignores_frozen_desk_and_refreshes_all_candidates(env, monkeypatch):
+    from aitrader.web import desks_api
+
+    s, reg = env
+    pair, other = "BTC/USDT:USDT", "SOL/USDT:USDT"
+    original = merged(sv(pair, 3.0, 60, 10, 0.9))
+    apply_universe(s, reg, universe_doc(**original))
+    life = Lifecycle(s, reg)
+    life.build_manifest([], set(), False)
+    old = reg.kv_get("desks")["coins"][pair]["strategy"]
+    updated = merged(sv(pair, 3.0, 60, 10, 0.9),
+                     sv(pair, 2.8, 50, 12, 0.8, tf="2h"),
+                     sv(pair, 2.7, 50, 12, 0.8, tf="4h"),
+                     sv(other, 2.6, 50, 12, 0.8, tf="6h"))
+    apply_universe(s, reg, universe_doc(**updated))
+    u = reg.kv_get("universe_screen")
+    green = set()
+    for xs in u["coins"].values():
+        for c in xs:
+            c["beats_luck"] = c["id"] != old
+            if c["beats_luck"]:
+                green.add(c["id"])
+    assert len(green) == 3
+    reg.kv_set("universe_screen", u)
+    monkeypatch.setenv("DEMO_PASSED_ONLY", "1")
+    life = Lifecycle(Settings(data_dir=s.data_dir, app_dir=ROOT), reg)
+    monkeypatch.setattr(life, "focus", lambda: {pair})  # green-only exception to the old focus list
+    man = life.build_manifest([{"enter_tag": old, "pair": pair}], set(), False)
+    active = {x.id: x.pairs for x in man.sleeves if x.accept_entries}
+    assert set(active) == green
+    assert len(man.sleeves_for(pair)) == 2
+    assert man.by_id(old).stage == "closing"
+    assert all(x.leverage == 1 and x.risk == life.lc.risk_exploration for x in man.sleeves if x.accept_entries)
+    assert reg.kv_get("desks")["coins"][pair]["strategy"] == old
+    view = desks_api.overview(reg, [], active, passed_only=True)
+    assert {x["id"] for d in view["desks"] for x in d["picks"] if x["demo_active"]} == green
+    assert {x["id"] for d in view["desks"] for x in d["picks"] if x["luck"]} == green
+    excluded = life.build_manifest([], {other}, False)
+    assert all(other not in x.pairs for x in excluded.sleeves)
+    # Losing the mark stops new entries, but never discards the trade's exit rules.
+    lost = next(c for c in u["coins"][pair] if c["beats_luck"])
+    lost["beats_luck"] = False
+    reg.kv_set("universe_screen", u)
+    after = life.build_manifest([{"enter_tag": lost["id"], "pair": pair}], set(), True)
+    assert after.entries_paused
+    assert after.by_id(lost["id"]).stage == "closing"
+    assert not after.by_id(lost["id"]).pairs
+    assert {x.id for x in after.sleeves if x.accept_entries} == green - {lost["id"]}
