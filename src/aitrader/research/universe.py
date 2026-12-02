@@ -312,6 +312,31 @@ def merge(raw_docs: list[dict], listing: dict | None = None, run_id: str = "", q
         series += int(d.get("series") or 0)
     acc = accept([dict(x) for x in survivors], decoy_scores, decoys, q)
     accepted = {uni_id(x) for x in acc}
+    # Frozen candidates face the same target/decoy gate plus a separate fixed-null
+    # Holm correction and signal parity. Never displace existing screen approvals.
+    ext_results = [r for d in raw_docs for r in d.get("external_results", [])]
+    ext_survivors = [r for d in raw_docs for r in d.get("external_survivors", [])]
+    ext_decoys = [v for d in raw_docs for v in d.get("external_decoy_scores", [])]
+    ext_by_id = {r["id"]: r for r in ext_results}
+    registry_path = Path("research/market-audit-next/candidates.json")
+    ext_registry = json.loads(registry_path.read_text())["candidates"] if registry_path.exists() and ext_results else []
+    planned = len(ext_registry)
+    for cfg in ext_registry:
+        if cfg["id"] not in ext_by_id:
+            r = {"id": cfg["id"], "pair": cfg["pair"], "config": cfg, "status": "no_eligible_data"}
+            ext_results.append(r)
+            ext_by_id[cfg["id"]] = r
+    ordered_ext = sorted(ext_results, key=lambda r: float((r.get("nulls") or {}).get("p", 1)))
+    adj = 0.0
+    for i, r in enumerate(ordered_ext):
+        adj = max(adj, min(1.0, (max(planned, len(ext_results))-i)*float((r.get("nulls") or {}).get("p", 1))))
+        r["holm_fixed_null_p"] = adj
+    complete = len(raw_docs) == SHARDS and all("external_results" in d for d in raw_docs) and planned > 0
+    # Include all parity-valid native candidates and their matched decoys, without
+    # retrospectively discarding losing decoys; keep ordinary approvals unchanged.
+    ext_accept = {uni_id(x) for x in accept([dict(x) for x in survivors+ext_survivors],
+                                           decoy_scores+ext_decoys, decoys, q)} if complete and decoys == 3 else set()
+
     # Owner, 29.11: "on every asset the best of all strategies selected for that asset, if it is
     # profitable". Every configuration that passed the seven checks (profitable on ~3 years, steady,
     # robust, walk-forward year and last 3 months not losing) is a candidate for its coin; the
@@ -330,6 +355,27 @@ def merge(raw_docs: list[dict], listing: dict | None = None, run_id: str = "", q
     for pair, xs in coins.items():
         xs.sort(key=lambda r: (-r["desk_score"], -float(r.get("score") or 0)))
         coins[pair] = xs[:TOP_PER_COIN]
+    # New candidates are added only after ALL gates. Retain every original top-five
+    # entry, including the incumbent green, even if a new candidate ranks higher.
+    for x in ext_survivors:
+        r = ext_by_id[x["candidate_id"]]
+        uid = uni_id(x)
+        green = (complete and uid in ext_accept and r.get("parity") is True
+                 and r.get("holm_fixed_null_p", 1) <= 0.05
+                 and all(r.get("checks", {}).values()))
+        r["green"] = bool(green)
+        r["status"] = "green" if green else "failed_luck_or_incomplete"
+        if not green:
+            continue
+        sc = float(x["score"])
+        row = {k: x.get(k) for k in KEEP} | desk_score(x) | {
+            "id": uid, "beats_luck": True, "candidate_id": x["candidate_id"],
+            "luck": round(sum(1 for v in decoy_scores+ext_decoys if v >= sc)/max(decoys,1),2)}
+        if row["desk_score"] <= 0:
+            r["green"], r["status"] = False, "failed_rank"
+            continue
+        coins.setdefault(x["pair"], []).append(row)
+        coins[x["pair"]].sort(key=lambda z: (-z["desk_score"], -float(z.get("score") or 0)))
     best = sorted(((p, xs[0]) for p, xs in coins.items()), key=lambda kv: -kv[1]["desk_score"])
     listing = listing or {}
     tested_coins = sorted({x.get("pair") for x in survivors})
@@ -348,6 +394,7 @@ def merge(raw_docs: list[dict], listing: dict | None = None, run_id: str = "", q
                   "decoy_survivors_per_copy": round(len(decoy_scores) / max(decoys, 1), 1), "decoys": decoys,
                   "accepted": len(acc), "coins": len(coins), "coins_beating_luck": len({x["pair"] for x in acc})},
         "coins": coins,
+        "external_exam": {"planned": planned, "complete": complete, "results": ext_results},
         "order": [p for p, _ in best],
         "tradfi": listing.get("tradfi") or [],
     }
@@ -422,19 +469,28 @@ def main() -> None:
         coins = [c for c in doc["crypto"] if c["shard"] == a.shard]
         relay = Relay(a.server, a.run_id)
         folder, n, failed = a.out / "candles", 0, []
+        candidate_path = Path("research/market-audit-next/candidates.json")
+        extra_1h = {x["pair"] for x in json.loads(candidate_path.read_text())["candidates"]
+                    if x["timeframe"] == "1h"} if candidate_path.exists() else set()
         for c in coins:
-            for tf in TIMEFRAMES:
+            for tf in (*TIMEFRAMES, *(("1h",) if c["pair"] in extra_1h else ())):
+                if tf == "1h":
+                    TIMEFRAMES["1h"] = 60
                 try:
                     if download(relay, c, tf, folder, now_ms) > 0:
                         n += 1
                 except Exception as e:  # noqa: BLE001 – one coin never stops the shard
                     failed.append(f"{c['symbol']} {tf}")
                     log.warning("candles %s %s: %s", c["symbol"], tf, e)
+                finally:
+                    if tf == "1h":
+                        TIMEFRAMES.pop("1h", None)
             try:
                 download_funding(relay, c, folder, now_ms)
             except Exception as e:  # noqa: BLE001 – without funding the engine leaves the cost out
                 log.warning("funding %s: %s", c["symbol"], e)
         keep = {series_file(c["pair"], tf) for c in coins for tf in (*TIMEFRAMES, "funding")}
+        keep.update(series_file(c["pair"], "1h") for c in coins if c["pair"] in extra_1h)
         for f in folder.glob("*.json"):  # a coin that left this shard (delisted) is not screened
             if f.name not in keep:
                 f.unlink()

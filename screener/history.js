@@ -33,7 +33,7 @@ const r3 = (v) => (Number.isFinite(v) ? +v.toFixed(3) : null);
 
 /** One configuration on its series → compact trades, equity curve and the engine's metrics. */
 function backtestOne(d, cfg, capital) {
-  const tfMin = S.SWING_TF[cfg.timeframe];
+  const tfMin = (S.SWING_TF[cfg.timeframe] || (cfg.timeframe === '1h' ? 60 : 0));
   const strat = E.STRATEGIES.find((x) => x.id === cfg.strategy);
   if (!tfMin || !strat) return { ok: false, error: `unknown ${cfg.strategy} ${cfg.timeframe}` };
   const n = d.c.length;
@@ -66,7 +66,7 @@ function history(best, dataDir) {
       const screenAt = typeof cfg.screen_at === 'number' ? cfg.screen_at : (Date.parse(cfg.screen_at || '') || created);
       const file = path.join(dataDir, seriesFile(pair, cfg.timeframe));
       if (!fs.existsSync(file)) continue;   // another shard's coin
-      const tfMin = S.SWING_TF[cfg.timeframe];
+      const tfMin = (S.SWING_TF[cfg.timeframe] || (cfg.timeframe === '1h' ? 60 : 0));
       const base = { id: cfg.id, pair, timeframe: cfg.timeframe, strategy: cfg.strategy, name: cfg.name,
         params: cfg.params, exits: cfg.exits, holdout_from: cfg.holdout_from || null, screen_at: Number.isFinite(screenAt) ? screenAt : null, run_id: best.run_id || null };
       try {

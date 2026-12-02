@@ -93,6 +93,33 @@ def _map_params(strategy: str, p: dict) -> dict | None:
 
 
 def to_params(sv: dict) -> dict | None:
+    if sv.get("strategy") == "external_frozen" and sv.get("family") == "external_frozen":
+        from aitrader.families.external import EXTERNAL, MODELS
+        p, x = sv.get("params") or {}, sv.get("exits") or {}
+        try:
+            model = p["model"]
+            allowed = {"macd_adx": {"fast","slow","signal","zero","adx"},
+                       "macd": {"fast","slow","signal","zero"},
+                       "macd_ema": {"fast","slow","signal","zero","ema"},
+                       "false": {"lookback","volume_ema","hold"},
+                       "grok_macd": {"fast","slow","signal","zero"},
+                       "grok_don": {"n"}, "grok_rsi": {"n","lo","hi"},
+                       "grok_ema": {"fast","slow"}}
+            if set(p)-{"model"} != allowed[model]:
+                return None
+            if model == "false" and p["hold"] != x["hold"]:
+                return None
+            entry = {"ext_model": MODELS.index(model)}
+            entry.update({"ext_"+k: v for k,v in p.items() if k not in {"model","hold"}})
+            wanted = {**entry,"exit_mode":1,"sl_atr":x["sl"],"lab_tp":x["tp"],
+                      "lab_trail":x["tr"],"max_hold":x["hold"],"conv_w":0,
+                      "htf_trend":0,"vol_regime":0,"session":0,"no_weekend":0,"event_guard":0}
+            out = EXTERNAL.normalize(wanted)
+            if any(abs(float(out[k])-float(v))>0.000001 for k,v in wanted.items()):
+                return None
+            return out
+        except (KeyError,TypeError,ValueError,OverflowError):
+            return None
     fam = FAMILIES.get(sv.get("family", ""))
     entry = _map_params(sv.get("strategy", ""), sv.get("params") or {})
     if fam is None or entry is None:

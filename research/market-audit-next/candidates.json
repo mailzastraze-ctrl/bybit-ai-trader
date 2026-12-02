@@ -1,6 +1,6 @@
 {
   "frozen": "2026-12-02",
-  "state": "research_only",
+  "state": "native_exam_and_green_only_demo",
   "excluded_existing": [
     "MNT original",
     "UMA original",
@@ -8,7 +8,7 @@
     "CAKE MACD 4h",
     "1000BONK MACD 4h"
   ],
-  "notes": "No green assignment or trading. Source metrics are historical, different execution models; initial native test is an adaptation with native ATR trail, native sizing and bar resolution. Do not claim identical source replication. Fixed candidate nulls are preliminary; no official pass until full company selection/luck and execution parity checks. New evidence begins after freeze.",
+  "notes": "Native variants, not exact replication of external execution. Daily universe exam uses frozen entry logic, company native exit engine and sizing, parity, same target-decoy gate, extra 999 fixed null histories + Holm. Only full pass can trade under existing best-green-per-coin Bybit Demo gate. No change to existing trading risk. 1h candidates remain subject to existing trade frequency threshold.",
   "candidates": [
     {
       "id": "dec02-mnt-macd_adx-2h-1",

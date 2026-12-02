@@ -532,6 +532,9 @@ from aitrader.families.tradfi import NEEDS_PEER, TRADFI_FAMILIES  # noqa: E402
 
 
 def get_family(name: str) -> Family:
+    if name == "external_frozen":
+        from aitrader.families.external import EXTERNAL
+        return EXTERNAL
     try:
         return FAMILIES[name] if name in FAMILIES else TRADFI_FAMILIES[name]
     except KeyError as e:

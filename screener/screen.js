@@ -16,6 +16,8 @@ const path = require('path');
 const os = require('os');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const E = require('./engine.js');
+// Native fixed candidate rules are available to history/rechecks, but not in FAMILY, so not searched.
+E.STRATEGIES.push(require('./external-models.js').native);
 
 // strategies with an exact twin family in the trading system (same signals)
 const FAMILY = {
@@ -31,7 +33,7 @@ function settings(x, d) {
     category: 'linear', capital: 10000, sizing: 'pct', sizeValue: 100, leverage: 1, direction: 'both', marginMode: 'isolated',
     execOn: 'open', reverse: false, takerFee: 0.055, makerFee: 0.02, tpMaker: true, slippage: 0.02,
     slType: 'atr', slValue: x.sl, tpType: x.tp > 0 ? 'rr' : 'none', tpValue: x.tp, trailType: x.tr > 0 ? 'atr' : 'none',
-    trailValue: x.tr || 2, atrLen: 14, maxBars: 0, funding: !!(d && d._fund), liquidation: false,
+    trailValue: x.tr || 2, atrLen: 14, maxBars: x.hold || 0, funding: !!(d && d._fund), liquidation: false,
   };
 }
 
@@ -559,4 +561,4 @@ if (isMainThread && require.main === module) {
   });
 }
 
-module.exports = { screenSeries, screenPooled, swingTask, fixedTask, withFunding, steadiness, FAMILY, pValue, bhThreshold, SWING_TF, settings, symmetric };
+module.exports = { screenSeries, screenPooled, swingTask, fixedTask, withFunding, steadiness, FAMILY, pValue, bhThreshold, SWING_TF, settings, symmetric, decoySeries, permutation };

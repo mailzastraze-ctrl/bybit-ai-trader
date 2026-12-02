@@ -11,6 +11,9 @@ on:
   # daily, started by research-lab (scripts/daily_labs.py, slot 03:23 UTC): GitHub's cron for this
   # repository ran hours late or not at all (30.11–01.12.2026)
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/universe-screen.yml", "research/market-audit-next/candidates.json"]
 
 permissions:
   contents: write
@@ -79,6 +82,11 @@ jobs:
           mkdir -p work/uni/candles
           node screener/screen.js --mode swing --data work/uni/candles --out work/uni/raw-${{ matrix.shard }}.json \
             --top 5 --workers $(nproc) --decoys 3 --coins 0 --raw 1 2>&1 | tail -n 20
+      - name: Frozen candidate exams and live signal parity
+        run: |
+          pip install -q pandas numpy
+          node screener/external-universe.js work/uni/candles work/uni/raw-${{ matrix.shard }}.json work/uni/list.json ${{ matrix.shard }} work/uni/parity
+          python research/market-audit-next/parity.py work/uni/raw-${{ matrix.shard }}.json work/uni/parity
       - uses: actions/upload-artifact@v4
         with:
           name: uni-raw-${{ matrix.shard }}
