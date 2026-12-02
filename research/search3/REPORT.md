@@ -1,6 +1,6 @@
 # «Поиск v3» — selection exam and market-wide grid
 
-Updated 2026-12-01T11:16:08Z. Protocol `research/search3/protocol.json` (hash `6542844a8e26`). Research only: nothing here trades.
+Updated 2026-12-02T03:41:54Z. Protocol `research/search3/protocol.json` (hash `6542844a8e26`). Research only: nothing here trades.
 
 ## Step 0 — data inventory
 
@@ -66,8 +66,8 @@ Daily P&L in bp of capital (equal notional 1/80, the bot's limits). t = Newey–
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | open | S0 | -1162.07 | -1284.94 | 0.54 | -2.27 | -36.9 (-63.2 … -8.5) | -59.7 | 2611 | 5.42 | 2% | 19.8 |
 | open | S3 | -61.70 | -1284.94 | 2.97 | -1.18 | -79.6 (-215.0 … +48.8) | -103.2 | 62 | 0.13 | 90% | 1511.5 |
-| sealed | S0 | -34.14 | -16.90 | -0.25 | -0.20 | +1.4 (-60.7 … +65.2) | -21.6 | 371 | 5.78 | 2% | 41.7 |
-| sealed | S3 | +11.48 | -16.90 | 0.22 | 0.43 | +76.5 (-289.7 … +416.4) | +54.3 | 12 | 0.19 | 84% | 2465.9 |
+| sealed | S0 | -33.46 | -16.22 | -0.25 | -0.20 | -2.5 (-64.3 … +60.6) | -25.4 | 369 | 5.78 | 2% | 42.0 |
+| sealed | S3 | +11.48 | -16.22 | 0.21 | 0.43 | +76.5 (-289.7 … +416.4) | +54.3 | 12 | 0.19 | 84% | 2468.9 |
 
 - **S0**: open stage fails (Holm p 1.000); sealed fails → cannot select.
 - **S3**: open stage fails (Holm p 1.000); sealed fails → cannot select.
