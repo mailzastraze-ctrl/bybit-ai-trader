@@ -1,0 +1,122 @@
+{
+  "coins": {
+    "MNT/USDT:USDT": [
+      {
+        "id": "market-audit-mnt",
+        "name": "MACD 14/34/9 MNT",
+        "strategy": "macd",
+        "timeframe": "2h",
+        "params": {
+          "fast": 14,
+          "slow": 34,
+          "signal": 9,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 2,
+          "tr": 3
+        },
+        "source": "Bybit_results.zip (2026-12-02)",
+        "external": {
+          "return_pct": 1638.8959,
+          "pf_trade_returns": 2.04758,
+          "dd_pct": 20.4754,
+          "trades": 308
+        },
+        "provenance": "Selected after inspecting historical results; historical native exams are replication, not clean forward evidence."
+      }
+    ],
+    "DOGE/USDT:USDT": [
+      {
+        "id": "market-audit-doge",
+        "name": "MACD 14/34/9 DOGE",
+        "strategy": "macd",
+        "timeframe": "2h",
+        "params": {
+          "fast": 14,
+          "slow": 34,
+          "signal": 9,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 1.5,
+          "tp": 2.6666666666666665,
+          "tr": 4
+        },
+        "source": "Bybit_results.zip (2026-12-02)",
+        "external": {
+          "return_pct": 2049.543,
+          "pf_trade_returns": 1.52941,
+          "dd_pct": 31.3778,
+          "trades": 577
+        },
+        "provenance": "Selected after inspecting historical results; historical native exams are replication, not clean forward evidence."
+      }
+    ],
+    "CAKE/USDT:USDT": [
+      {
+        "id": "market-audit-cake",
+        "name": "MACD 14/34/9 CAKE",
+        "strategy": "macd",
+        "timeframe": "4h",
+        "params": {
+          "fast": 14,
+          "slow": 34,
+          "signal": 9,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 2,
+          "tr": 3
+        },
+        "source": "Bybit_results.zip (2026-12-02)",
+        "external": {
+          "return_pct": 359.5364,
+          "pf_trade_returns": 1.7331,
+          "dd_pct": 26.1039,
+          "trades": 161
+        },
+        "provenance": "Selected after inspecting historical results; historical native exams are replication, not clean forward evidence."
+      }
+    ],
+    "1000BONK/USDT:USDT": [
+      {
+        "id": "market-audit-1000bonk",
+        "name": "MACD 14/34/9 1000BONK",
+        "strategy": "macd",
+        "timeframe": "4h",
+        "params": {
+          "fast": 14,
+          "slow": 34,
+          "signal": 9,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 2,
+          "tr": 3
+        },
+        "source": "Bybit_results.zip (2026-12-02)",
+        "external": {
+          "return_pct": 1730.3564,
+          "pf_trade_returns": 1.76413,
+          "dd_pct": 43.8593,
+          "trades": 206
+        },
+        "provenance": "Selected after inspecting historical results; historical native exams are replication, not clean forward evidence."
+      }
+    ]
+  },
+  "protocol": {
+    "native_engine": "screener/engine.js and screen.js, unchanged",
+    "native_window_days": 1200,
+    "position": "100% at 1x, native costs",
+    "selection": "four frozen candidates; no tuning",
+    "null": "native recheck.js, max 200 whole searches per coin; compare fixed candidate score, never substitute best real search score",
+    "multiplicity": "report native 223-coin correction as well as raw p; no clean forward claim",
+    "execution_difference": "native chandelier uses closed-bar extremes and current ATR; external engine uses close and entry ATR; native execution is a separate variant, not exact parity",
+    "activation": "research only, no desk or trading change"
+  }
+}

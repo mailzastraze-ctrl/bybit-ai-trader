@@ -1,0 +1,74 @@
+name: market-audit-four
+on:
+  push:
+    branches: [main]
+    paths: ['research/market-audit-2026-12-02/candidates.json', '.github/workflows/market-audit-four.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: market-audit-four
+  cancel-in-progress: false
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        coin: [MNT, DOGE, CAKE, 1000BONK]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests
+      - name: Validate research script
+        run: node --check screener/market-audit-four.js
+      - name: Native history
+        run: python -m intraday recheck-data --pairs "${{ matrix.coin }}" --shard 0 --shards 1 --out work/audit
+      - name: Fixed configuration native exam
+        run: node screener/market-audit-four.js work/audit/candles "${{ matrix.coin }}" work/audit/fixed.json
+      - name: Native null-market exam
+        run: |
+          if node -e 'process.exit(require("./work/audit/fixed.json").native_fixed.score>0?0:1)'; then
+            node screener/recheck.js --data work/audit/candles --pairs-file work/audit/pairs.txt --nulls 200 --configs research/market-audit-2026-12-02/candidates.json --workers "$(nproc)" --out work/audit/null.json
+          fi
+      - name: Candidate-specific multiplicity report
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("work/audit/fixed.json")
+          if not p.exists(): raise SystemExit("Native exam did not produce results")
+          d=json.loads(p.read_text())
+          f=Path("work/audit/null.json")
+          score=d["native_fixed"].get("score",0)
+          if score>0 and f.exists():
+              n=json.loads(f.read_text())["coins"][d["pair"]]
+              vals=n.get("null_best",[])
+              if vals:
+                  e=sum(x>=score for x in vals)
+                  prob=(1+e)/(1+len(vals))
+                  from intraday.recheck import tail_p
+                  tail=tail_p(vals,score) if e==0 else None
+                  native_p=tail if tail is not None else prob
+                  d["native_null"]={"n":len(vals),"exceed_fixed":e,"p_empirical":prob,"p_tail_native":tail,"p_adj_223_native":min(1,223*native_p),"p_adj_223_empirical":min(1,223*prob),"stopped_early":n.get("stopped_early"),"passed_native":223*native_p<=0.05 and not n.get("stopped_early")}
+          p.write_text(json.dumps(d,indent=2))
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"],"a") as o:
+              o.write("## "+d["pair"]+"\n\n```json\n"+json.dumps(d,indent=2)+"\n```\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: market-audit-${{ matrix.coin }}
+          path: |
+            work/audit/fixed.json
+            work/audit/null.json
+          retention-days: 30
