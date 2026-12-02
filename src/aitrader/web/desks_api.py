@@ -53,7 +53,7 @@ def _on_coin(ev: dict, pair: str) -> dict[str, D.Option]:
 
 
 def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, list[str]] | None = None,
-             ev: dict | None = None) -> dict:
+             ev: dict | None = None, passed_only: bool = False) -> dict:
     """Each coin: its strategy (or the owner's strategies) and the guests trading it, every number
     on THIS coin only (owner, 23.11: figures across all of a strategy's coins blur the picture)."""
     st = reg.kv_get("desks") or {}
@@ -61,9 +61,28 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
     live = _live(reg, st.get("created"))
     pos = {t.get("pair"): t for t in open_trades or [] if isinstance(t, dict)}
     sleeve_pairs = sleeve_pairs or {}
-    mine = {x["strategy"] for d in (st.get("coins") or {}).values() for x in D.picks(d)}
+    # In green-only mode the latest exam, not the frozen assignment, decides admission.
+    # Keep old desk rows visible for their history, and append new green rows without writing desks.
+    coin_rows = dict(st.get("coins") or {})
+    screen_coins = (reg.kv_get("universe_screen") or {}).get("coins") or {}
+    if passed_only:
+        for pair, configs in screen_coins.items():
+            d = coin_rows.get(pair) or {"pair": pair}
+            picks = list(D.picks(d))
+            seen = {x["strategy"] for x in picks}
+            for c in configs or []:
+                if not isinstance(c, dict) or not c.get("id") or c.get("beats_luck") is not True or c["id"] in seen:
+                    continue
+                a = c.get("A") or {}
+                picks.append({"strategy": c["id"], "family": c.get("family"), "timeframe": c.get("timeframe"),
+                              "per_month": a.get("tpm"), "max_dd": float(a.get("dd") or 0) / 100,
+                              "oos_trades": a.get("trades")})
+                seen.add(c["id"])
+            if picks:
+                coin_rows[pair] = {**d, "picks": picks}
+    mine = {x["strategy"] for d in coin_rows.values() for x in D.picks(d)}
     # history per strategy on its coin: the universe screen (PF, yearly return, luck) or the walk-forward record
-    uni = {c["id"]: c for xs in ((reg.kv_get("universe_screen") or {}).get("coins") or {}).values()
+    uni = {c["id"]: c for xs in screen_coins.values()
            for c in xs or [] if isinstance(c, dict) and c.get("id")}
 
     def hist(sid: str) -> dict:
@@ -82,14 +101,15 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
         return {"trades": len(xs), "pnl": round(sum(xs), 2), "pf": _pf(xs), "wins": sum(1 for v in xs if v > 0)}
 
     rows = []
-    for pair, d in (st.get("coins") or {}).items():
+    for pair, d in coin_rows.items():
         here = _on_coin(ev, pair)
         ps = []
         for x in D.picks(d):
             ps.append({"id": x["strategy"], **_label(nm, x["strategy"]), "timeframe": x.get("timeframe"),
                        "bucket": x.get("bucket"), "per_month": x.get("per_month"), "pnl_month": x.get("pnl_month"),
                        "max_dd": x.get("max_dd"), "oos_trades": x.get("oos_trades"), "manual": bool(x.get("manual")),
-                       "demo": demo(x["strategy"], pair), **hist(x["strategy"])})
+                       "demo": demo(x["strategy"], pair), "demo_active": pair in sleeve_pairs.get(x["strategy"], []),
+                       **hist(x["strategy"])})
         own = {p["id"] for p in ps}
         guests = []
         for sid in sorted(s for s, cs in sleeve_pairs.items() if pair in (cs or []) and s not in own and s in mine):
@@ -106,7 +126,7 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
                          "guest": (t.get("enter_tag") in mine) and t.get("enter_tag") not in own,
                          **_label(nm, t.get("enter_tag") or ""), "profit_abs": t.get("profit_abs"),
                          "profit_ratio": t.get("profit_ratio"), "open_date": t.get("open_date")}})
-    return {"epoch": st.get("epoch"), "created": st.get("created"), "summary": D.summary(st.get("coins") or {}),
+    return {"epoch": st.get("epoch"), "created": st.get("created"), "summary": D.summary(coin_rows),
             "desks": rows, "tradfi": tradfi_rows(reg, sleeve_pairs, pos, demo)}
 
 

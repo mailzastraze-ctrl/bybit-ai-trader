@@ -1022,6 +1022,53 @@ class Lifecycle:
         coins = (self.reg.kv_get("universe_screen") or {}).get("coins") or {}
         return {c["id"] for xs in coins.values() for c in xs or [] if isinstance(c, dict) and c.get("id") and c.get("beats_luck")}
 
+    def passed_desk_sleeves(self, excluded: set[str], scale: float) -> list[Sleeve]:
+        """Owner 02.12: every latest green universe configuration gets its own demo sleeve.
+
+        Frozen desk assignments are not a prerequisite. A green configuration may replace or
+        coexist with an old desk on the same coin; the bot still permits one position per coin.
+        The old top-100 focus cannot hide a green strategy; the hard whitelist cap, excluded
+        instruments, exploration risk, leverage cap and global kill switch remain unchanged.
+        """
+        from aitrader.research import screen
+
+        uni = (self.reg.kv_get("universe_screen") or {}).get("coins") or {}
+        candidates = []
+        for pair, configs in uni.items():
+            if pair in excluded or tradfi.is_tradfi(pair) or not pair.endswith("/USDT:USDT"):
+                continue
+            for c in configs or []:
+                if (not isinstance(c, dict) or not c.get("id") or c.get("beats_luck") is not True
+                        or c.get("pair") != pair or c.get("timeframe") not in BOT_TIMEFRAMES):
+                    continue
+                candidates.append((pair, c))
+        candidates.sort(key=lambda pc: (-float(pc[1].get("desk_score") or 0), pc[0], pc[1]["id"]))
+        by: dict[str, Sleeve] = {}
+        active: dict[str, dict] = {}
+        for pair, c in candidates:
+            sid = c["id"]
+            if sid in by or (pair not in active and len(active) >= self.lc.max_whitelist):
+                continue
+            try:
+                params = screen.to_params(c)
+                if params is None:
+                    raise ValueError("no supported twin")
+                r = self.ensure_universe_strategy(c)
+                if (r["family"] != c["family"] or r.get("params") != params
+                        or r.get("pairs") != [pair] or self.strategy_tf(r) != c["timeframe"]):
+                    raise ValueError("frozen strategy identity does not match the latest exam")
+            except (KeyError, TypeError, ValueError) as e:
+                log.warning("green demo admission %s: %s", sid, e)
+                continue
+            by[sid] = Sleeve(id=sid, family=r["family"], params=r["params"], pairs=[pair], lead=[pair],
+                             stage="exploration", risk=round(self.risk_for("exploration") * scale, 6),
+                             leverage=self.lc.leverage, sides=r.get("sides") or ["long", "short"],
+                             score=float(c.get("desk_score") or 0), timeframe=c["timeframe"],
+                             note=f"green exam: {D.coin_name(pair)}")
+            active.setdefault(pair, {"picks": []})["picks"].append({"strategy": sid})
+        self.sync_desk_stages(active)
+        return list(by.values())
+
     def focus(self) -> set[str] | None:
         """Owner, 30.11.2026: new entries only on the flow lab's top-100 (+ the champions' coins); None = no limit."""
         if not self.lc.focus_top:
@@ -1040,6 +1087,8 @@ class Lifecycle:
         signal takes a free coin; per (strategy, coin) the statistics stay separate."""
         lc = self.lc
         st = self.ensure_desks(excluded)
+        if lc.demo_passed_only:
+            return self.passed_desk_sleeves(excluded, scale)
         by: dict[str, Sleeve] = {}
         picks: dict[str, dict] = {}
         focus = self.focus()
