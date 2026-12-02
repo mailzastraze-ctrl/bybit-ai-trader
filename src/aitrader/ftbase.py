@@ -26,6 +26,7 @@ from freqtrade.strategy import (
     stoploss_from_absolute,
 )
 
+from aitrader import demo_allocation as DA
 from aitrader import indicators as ta
 from aitrader import oi as oimod
 from aitrader import reconcile, tradfi
@@ -880,6 +881,14 @@ class AIBase(IStrategy):
         px = self._cross_price(pair, closing_long=not long)  # opening a long buys like closing a short
         return px if px is not None else proposed_rate * (1.002 if long else 0.998)
 
+    def _five_champions_mode(self) -> bool:
+        return (DA.enabled() and self.config.get("runmode") == RunMode.LIVE
+                and self.config.get("exchange", {}).get("demo_trading") is True)
+
+    def _five_champions_target(self) -> float:
+        return DA.target_margin(float(self.wallets.get_total_stake_amount()),
+                                float(self.config.get("tradable_balance_ratio", 0.9)))
+
     # ------------------------------------------------------------------ portfolio limits
     def confirm_trade_entry(self, pair: str, order_type: str, amount: float, rate: float,
                             time_in_force: str, current_time: datetime, entry_tag: str | None,
@@ -889,6 +898,23 @@ class AIBase(IStrategy):
         if (entry_tag or "").startswith(EXEC_TEST_TAG):
             return True
         if self.config.get("runmode") not in (RunMode.LIVE, RunMode.DRY_RUN):
+            return True
+        if self._five_champions_mode():
+            sleeve = self.sleeve_by_tag(pair, entry_tag)
+            trades = Trade.get_open_trades()
+            if not DA.admitted(pair, sleeve) or self.entries_paused():
+                return self._decline(entry_tag, pair, side, "five_champions_admission")
+            if len(trades) >= DA.SLOTS or any(t.pair == pair for t in trades):
+                return self._decline(entry_tag, pair, side, "five_champions_slots")
+            try:
+                required = float(amount) * float(rate) / DA.LEVERAGE
+                target = self._five_champions_target()
+                if not 0 < required <= target * 1.000001:
+                    return self._decline(entry_tag, pair, side, "five_champions_margin")
+            except Exception:  # noqa: BLE001
+                return self._decline(entry_tag, pair, side, "five_champions_wallet")
+            # Fixed margin replaces the old stop-distance risk budgets ONLY in this demo mode.
+            self._journal("cfm", entry_tag, pair, side, "accepted")
             return True
         cfg = self.config.get("aitrader", {})
         max_risk = float(cfg.get("max_open_risk", 0.03))
@@ -1063,6 +1089,20 @@ class AIBase(IStrategy):
         sleeve = self.sleeve_by_tag(pair, entry_tag)
         if sleeve is None:
             return 0.0
+        if self._five_champions_mode():
+            if not DA.admitted(pair, sleeve) or leverage != DA.LEVERAGE or self.entries_paused():
+                return 0.0
+            try:
+                self.wallets.update()
+                stake = DA.margin(float(self.wallets.get_total_stake_amount()),
+                                  float(self.config.get("tradable_balance_ratio", 0.9)),
+                                  float(self.wallets.get_available_stake_amount()),
+                                  float(max_stake), min_stake)
+            except Exception:  # noqa: BLE001 – never fall back to an arbitrary stake
+                logger.exception("five champions: wallet sizing failed for %s", pair)
+                return 0.0
+            logger.info("five champions: %s stake=%.8f at 2x", pair, stake)
+            return stake
         p = get_family(sleeve.family).normalize(sleeve.params)
         df, _ = self.dp.get_analyzed_dataframe(pair, self.timeframe)
         if df is None or df.empty:
@@ -1087,8 +1127,10 @@ class AIBase(IStrategy):
     def leverage(self, pair: str, current_time: datetime, current_rate: float,
                  proposed_leverage: float, max_leverage: float, entry_tag: str | None,
                  side: str, **kwargs) -> float:
-        # Owner's rule: no leverage. Every position is fully margined (1x); risk is set by the
-        # stop distance and position size, which leverage never changed anyway.
+        if self._five_champions_mode() and not (entry_tag or "").startswith(EXEC_TEST_TAG):
+            sleeve = self.sleeve_by_tag(pair, entry_tag)
+            return DA.LEVERAGE if DA.admitted(pair, sleeve) and max_leverage >= DA.LEVERAGE else 1.0
+        # Ordinary mode and research retain the original 1x cap.
         cap = min(float(self.config.get("aitrader", {}).get("max_leverage", MAX_LEVERAGE)), MAX_LEVERAGE)
         if entry_tag and entry_tag.startswith(EXEC_TEST_TAG):
             return 1.0
