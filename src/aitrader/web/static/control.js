@@ -567,7 +567,7 @@ function renderDesks() {
   const nDemo = all.reduce((a, k) => a + (k.picks || []).reduce((b, p) => b + (p.demo?.trades || 0), 0), 0);
   $("#deskSub").textContent = `${all.length} монет · ${nLuck} прошли проверку на везение · в позиции ${nPos} · сделок на демо ${nDemo}` +
     (d.created ? ` · эксперимент №${d.epoch} с ${new Date(d.created).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})}` : "") +
-    (d.passed_only ? ` · на демо сделки открывают все стратегии с галочкой «✓ прошла» (сейчас: ${(d.trading_now || []).map(pair).join(", ") || "ни одной"}); остальные доживают открытые сделки` : "");
+    (d.passed_only ? ` · на демо торгует одна лучшая стратегия с галочкой «✓ прошла» на монету (сейчас: ${(d.trading_now || []).map(pair).join(", ") || "ни одной"}); остальные доживают открытые сделки` : "");
   const q = (S.deskQ || "").trim().toUpperCase(), f = S.deskF || "all";
   safe(() => renderTradfi(d.tradfi || [], q, f));
   const keep = (k) => (!q || k.coin.toUpperCase().includes(q)) && (f === "all" || (f === "pos" && k.position) ||
@@ -586,12 +586,12 @@ function renderDesks() {
     <th class="r">Демо<br><span class="dim">сделок · P&L</span></th><th>Сейчас</th><th class="nosort"></th></tr></thead><tbody>${rows.map(({k, p, first}) => {
       const pos = k.position;
       const now = pos ? `${pill(pos.side === "short" ? "шорт" : "лонг", pos.side === "short" ? "crit" : "good")} <span class="${cls(pos.profit_abs)}">${sgnUsd(+pos.profit_abs || 0)}</span>` +
-        (pos.tag && p && pos.tag !== p.id ? `<div class="dim">${pos.guest ? "гость" : "позиция"} ${esc(pos.code ? "#" + pos.code : pos.method || pos.tag)}</div>` : "") : p && d.passed_only && !p.demo_active ? `<span class="dim">${p.luck ? "ожидает допуска" : "новых входов нет"}</span>` : `<span class="dim">ждёт вход</span>`;
+        (pos.tag && p && pos.tag !== p.id ? `<div class="dim">${pos.guest ? "гость" : "позиция"} ${esc(pos.code ? "#" + pos.code : pos.method || pos.tag)}</div>` : "") : p && d.passed_only && !p.demo_active ? `<span class="dim">${p.luck ? ((k.picks || []).some(x => x.demo_active) ? "резерв" : "нет допуска") : "новых входов нет"}</span>` : `<span class="dim">ждёт вход</span>`;
       const tf = p?.timeframe || "1h";
       if (!p) return `<tr class="click" data-chart="${esc(k.pair)}" data-tf="1h"><td><b>${esc(k.coin)}</b></td><td class="dim">не торгует (выбрано: ничего)</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td>—</td><td class="r">—</td><td>${now}</td>
         <td><button class="btn" data-pick="${esc(k.pair)}">Выбрать</button></td></tr>`;
       return `<tr class="click" data-chart="${esc(k.pair)}" data-tf="${esc(tf)}" data-sid="${esc(p.id)}"><td data-v="${esc(k.coin)}"><b>${esc(k.coin)}</b>${p.manual ? ` ${pill("ваш выбор", "good")}` : ""}</td>
-        <td data-v="${esc(p.code ?? "")}"><a class="mono" href="/explorer#${esc(p.id)}">${code(p) || "—"}</a> ${esc(p.method)}${d.passed_only && p.demo_active ? ` ${pill("Demo", "good")}` : ""}</td>
+        <td data-v="${esc(p.code ?? "")}"><a class="mono" href="/explorer#${esc(p.id)}">${code(p) || "—"}</a> ${esc(p.method)}${d.passed_only && p.demo_active ? ` ${pill("Demo · лучшая", "good")}` : d.passed_only && p.luck && (k.picks || []).some(x => x.demo_active) ? ` ${pill("резерв")}` : ""}</td>
         <td class="r num ${p.pf != null && p.pf >= 1 ? "" : "neg"}" data-v="${p.pf ?? -1}">${p.pf != null ? nf(p.pf, 2) : "—"}</td>
         <td class="r num ${cls(p.ret_year)}" data-v="${p.ret_year ?? -1e9}">${p.ret_year != null ? (p.ret_year > 0 ? "+" : "") + nf(p.ret_year, 1) + "%" : "—"}</td>
         <td class="r num" data-v="${p.win ?? -1}">${p.win != null ? Math.round(p.win) + "%" : "—"}</td>
