@@ -1,0 +1,520 @@
+{
+  "frozen": "2026-12-02",
+  "state": "research_only",
+  "excluded_existing": [
+    "MNT original",
+    "UMA original",
+    "DOGE optimized 2h",
+    "CAKE MACD 4h",
+    "1000BONK MACD 4h"
+  ],
+  "notes": "No green assignment or trading. Source metrics are historical, different execution models; initial native test is an adaptation with native ATR trail, native sizing and bar resolution. Do not claim identical source replication. Fixed candidate nulls are preliminary; no official pass until full company selection/luck and execution parity checks. New evidence begins after freeze.",
+  "candidates": [
+    {
+      "id": "dec02-mnt-macd_adx-2h-1",
+      "coin": "MNT",
+      "pair": "MNT/USDT:USDT",
+      "timeframe": "2h",
+      "model": "macd_adx",
+      "params": {
+        "fast": 14,
+        "slow": 34,
+        "signal": 9,
+        "zero": 1,
+        "adx": 20
+      },
+      "sl_atr": 2,
+      "tp_atr": 4,
+      "trail_atr": 3,
+      "source": "Market Lab 9.2; 2024–26, 1% risk",
+      "reported": {
+        "pf": 2.78,
+        "return_pct": 102.48,
+        "drawdown_pct": 3.85
+      }
+    },
+    {
+      "id": "dec02-wld-macd-4h-2",
+      "coin": "WLD",
+      "pair": "WLD/USDT:USDT",
+      "timeframe": "4h",
+      "model": "macd",
+      "params": {
+        "fast": 14,
+        "slow": 34,
+        "signal": 9,
+        "zero": 1
+      },
+      "sl_atr": 1.5,
+      "tp_atr": 4,
+      "trail_atr": 4,
+      "source": "Bybit shortlist 02 Dec; 2024–26, 100% allocation",
+      "reported": {
+        "pf": 1.601,
+        "return_pct": 440.24,
+        "drawdown_pct": 27.31
+      }
+    },
+    {
+      "id": "dec02-grt-macd_ema-2h-3",
+      "coin": "GRT",
+      "pair": "GRT/USDT:USDT",
+      "timeframe": "2h",
+      "model": "macd_ema",
+      "params": {
+        "fast": 14,
+        "slow": 34,
+        "signal": 9,
+        "zero": 1,
+        "ema": 200
+      },
+      "sl_atr": 2,
+      "tp_atr": 8,
+      "trail_atr": 3,
+      "source": "Bybit shortlist 02 Dec; 2024–26, 100% allocation",
+      "reported": {
+        "pf": 1.478,
+        "return_pct": 536.4,
+        "drawdown_pct": 41.45
+      }
+    },
+    {
+      "id": "dec02-trb-false-4h-4",
+      "coin": "TRB",
+      "pair": "TRB/USDT:USDT",
+      "timeframe": "4h",
+      "model": "false",
+      "params": {
+        "lookback": 10,
+        "volume_ema": 20,
+        "hold": 12
+      },
+      "sl_atr": 1.25,
+      "tp_atr": 2,
+      "trail_atr": 0,
+      "source": "Bybit shortlist 02 Dec; 2024–26, 100% allocation",
+      "reported": {
+        "pf": 1.405,
+        "return_pct": 334.38,
+        "drawdown_pct": 38.2
+      }
+    },
+    {
+      "id": "dec02-sui-macd_adx-2h-5",
+      "coin": "SUI",
+      "pair": "SUI/USDT:USDT",
+      "timeframe": "2h",
+      "model": "macd_adx",
+      "params": {
+        "fast": 14,
+        "slow": 34,
+        "signal": 9,
+        "zero": 1,
+        "adx": 20
+      },
+      "sl_atr": 2,
+      "tp_atr": 4,
+      "trail_atr": 3,
+      "source": "Market Lab initial Gate.io 2025–26; 1% risk; requires Bybit replication",
+      "reported": {
+        "pf": 1.508,
+        "return_pct": 10.12,
+        "drawdown_pct": 5.55
+      }
+    },
+    {
+      "id": "dec02-sol-macd_adx-2h-6",
+      "coin": "SOL",
+      "pair": "SOL/USDT:USDT",
+      "timeframe": "2h",
+      "model": "macd_adx",
+      "params": {
+        "fast": 14,
+        "slow": 34,
+        "signal": 9,
+        "zero": 1,
+        "adx": 20
+      },
+      "sl_atr": 2,
+      "tp_atr": 4,
+      "trail_atr": 3,
+      "source": "Market Lab initial Gate.io 2025–26; 1% risk; requires Bybit replication",
+      "reported": {
+        "pf": 1.507,
+        "return_pct": 9.82,
+        "drawdown_pct": 4.71
+      }
+    },
+    {
+      "id": "dec02-link-macd_adx-2h-7",
+      "coin": "LINK",
+      "pair": "LINK/USDT:USDT",
+      "timeframe": "2h",
+      "model": "macd_adx",
+      "params": {
+        "fast": 14,
+        "slow": 34,
+        "signal": 9,
+        "zero": 1,
+        "adx": 20
+      },
+      "sl_atr": 2,
+      "tp_atr": 4,
+      "trail_atr": 3,
+      "source": "Market Lab initial Gate.io 2025–26; 1% risk; requires Bybit replication",
+      "reported": {
+        "pf": 1.485,
+        "return_pct": 8.4,
+        "drawdown_pct": 5.47
+      }
+    },
+    {
+      "id": "dec02-eth-macd_adx-2h-8",
+      "coin": "ETH",
+      "pair": "ETH/USDT:USDT",
+      "timeframe": "2h",
+      "model": "macd_adx",
+      "params": {
+        "fast": 14,
+        "slow": 34,
+        "signal": 9,
+        "zero": 1,
+        "adx": 20
+      },
+      "sl_atr": 2,
+      "tp_atr": 4,
+      "trail_atr": 3,
+      "source": "Market Lab initial Gate.io 2025–26; 1% risk; requires Bybit replication",
+      "reported": {
+        "pf": 1.435,
+        "return_pct": 8.26,
+        "drawdown_pct": 4.93
+      }
+    },
+    {
+      "id": "dec02-doge-macd_adx-2h-9",
+      "coin": "DOGE",
+      "pair": "DOGE/USDT:USDT",
+      "timeframe": "2h",
+      "model": "macd_adx",
+      "params": {
+        "fast": 14,
+        "slow": 34,
+        "signal": 9,
+        "zero": 1,
+        "adx": 20
+      },
+      "sl_atr": 2,
+      "tp_atr": 4,
+      "trail_atr": 3,
+      "source": "Bybit 2024–26; 1% risk",
+      "reported": {
+        "pf": 1.32,
+        "return_pct": 18.09,
+        "drawdown_pct": 6.03
+      }
+    },
+    {
+      "id": "dec02-zec-macd_adx-2h-10",
+      "coin": "ZEC",
+      "pair": "ZEC/USDT:USDT",
+      "timeframe": "2h",
+      "model": "macd_adx",
+      "params": {
+        "fast": 14,
+        "slow": 34,
+        "signal": 9,
+        "zero": 1,
+        "adx": 20
+      },
+      "sl_atr": 2,
+      "tp_atr": 4,
+      "trail_atr": 3,
+      "source": "Market Lab initial Gate.io 2025–26; 1% risk; requires Bybit replication",
+      "reported": {
+        "pf": 1.288,
+        "return_pct": 4.14,
+        "drawdown_pct": 4.16
+      }
+    },
+    {
+      "id": "dec02-zec-grok_macd-1h-11",
+      "coin": "ZEC",
+      "pair": "ZEC/USDT:USDT",
+      "timeframe": "1h",
+      "model": "grok_macd",
+      "params": {
+        "fast": 14,
+        "slow": 34,
+        "signal": 9,
+        "zero": 1
+      },
+      "sl_atr": 2,
+      "tp_atr": 4,
+      "trail_atr": 2,
+      "source": "Grok Gate.io prior report; 1% risk, 5x cap",
+      "reported": {
+        "pf": 1.562,
+        "return_pct": 36,
+        "drawdown_pct": 5.5
+      }
+    },
+    {
+      "id": "dec02-zec-grok_don-1h-12",
+      "coin": "ZEC",
+      "pair": "ZEC/USDT:USDT",
+      "timeframe": "1h",
+      "model": "grok_don",
+      "params": {
+        "n": 55
+      },
+      "sl_atr": 2,
+      "tp_atr": 6,
+      "trail_atr": 2,
+      "source": "Grok Gate.io prior report; 1% risk, 5x cap",
+      "reported": {
+        "pf": 1.436,
+        "return_pct": 36.2,
+        "drawdown_pct": 6.1
+      }
+    },
+    {
+      "id": "dec02-wld-grok_don-1h-13",
+      "coin": "WLD",
+      "pair": "WLD/USDT:USDT",
+      "timeframe": "1h",
+      "model": "grok_don",
+      "params": {
+        "n": 55
+      },
+      "sl_atr": 2,
+      "tp_atr": 4,
+      "trail_atr": 2,
+      "source": "Grok latest uploaded CSV; Bybit label; 1% risk, 5x cap",
+      "reported": {
+        "pf": 1.302,
+        "return_pct": 66.5,
+        "drawdown_pct": 13.4
+      }
+    },
+    {
+      "id": "dec02-sui-grok_don-1h-14",
+      "coin": "SUI",
+      "pair": "SUI/USDT:USDT",
+      "timeframe": "1h",
+      "model": "grok_don",
+      "params": {
+        "n": 55
+      },
+      "sl_atr": 2,
+      "tp_atr": 6,
+      "trail_atr": 2,
+      "source": "Grok latest uploaded CSV; Bybit label; 1% risk, 5x cap",
+      "reported": {
+        "pf": 1.277,
+        "return_pct": 55.5,
+        "drawdown_pct": 9.4
+      }
+    },
+    {
+      "id": "dec02-mnt-grok_macd-4h-15",
+      "coin": "MNT",
+      "pair": "MNT/USDT:USDT",
+      "timeframe": "4h",
+      "model": "grok_macd",
+      "params": {
+        "fast": 12,
+        "slow": 26,
+        "signal": 9,
+        "zero": 1
+      },
+      "sl_atr": 2,
+      "tp_atr": 4,
+      "trail_atr": 2,
+      "source": "Grok latest uploaded CSV; Bybit label; 1% risk, 5x cap",
+      "reported": {
+        "pf": 2.211,
+        "return_pct": 61.6,
+        "drawdown_pct": 3.6
+      }
+    },
+    {
+      "id": "dec02-uma-grok_rsi-4h-16",
+      "coin": "UMA",
+      "pair": "UMA/USDT:USDT",
+      "timeframe": "4h",
+      "model": "grok_rsi",
+      "params": {
+        "n": 14,
+        "lo": 25,
+        "hi": 75
+      },
+      "sl_atr": 1.5,
+      "tp_atr": 2,
+      "trail_atr": 1.5,
+      "source": "Grok latest uploaded CSV; Bybit label; 1% risk, 5x cap",
+      "reported": {
+        "pf": 2.458,
+        "return_pct": 37.4,
+        "drawdown_pct": 3
+      }
+    },
+    {
+      "id": "dec02-sei-grok_don-4h-17",
+      "coin": "SEI",
+      "pair": "SEI/USDT:USDT",
+      "timeframe": "4h",
+      "model": "grok_don",
+      "params": {
+        "n": 20
+      },
+      "sl_atr": 2,
+      "tp_atr": 6,
+      "trail_atr": 2,
+      "source": "Grok latest uploaded CSV; Bybit label; 1% risk, 5x cap",
+      "reported": {
+        "pf": 1.434,
+        "return_pct": 50,
+        "drawdown_pct": 7.1
+      }
+    },
+    {
+      "id": "dec02-ada-grok_don-4h-18",
+      "coin": "ADA",
+      "pair": "ADA/USDT:USDT",
+      "timeframe": "4h",
+      "model": "grok_don",
+      "params": {
+        "n": 40
+      },
+      "sl_atr": 2,
+      "tp_atr": 6,
+      "trail_atr": 2,
+      "source": "Grok latest uploaded CSV; Bybit label; 1% risk, 5x cap",
+      "reported": {
+        "pf": 1.487,
+        "return_pct": 69.4,
+        "drawdown_pct": 11.8
+      }
+    },
+    {
+      "id": "dec02-apt-grok_ema-4h-19",
+      "coin": "APT",
+      "pair": "APT/USDT:USDT",
+      "timeframe": "4h",
+      "model": "grok_ema",
+      "params": {
+        "fast": 12,
+        "slow": 26
+      },
+      "sl_atr": 1.5,
+      "tp_atr": 3,
+      "trail_atr": 1.5,
+      "source": "Grok latest uploaded CSV; Bybit label; 1% risk, 5x cap",
+      "reported": {
+        "pf": 1.453,
+        "return_pct": 49.1,
+        "drawdown_pct": 9.9
+      }
+    },
+    {
+      "id": "dec02-atom-grok_macd-4h-20",
+      "coin": "ATOM",
+      "pair": "ATOM/USDT:USDT",
+      "timeframe": "4h",
+      "model": "grok_macd",
+      "params": {
+        "fast": 14,
+        "slow": 34,
+        "signal": 9,
+        "zero": 1
+      },
+      "sl_atr": 2,
+      "tp_atr": 4,
+      "trail_atr": 2,
+      "source": "Grok latest uploaded CSV; Bybit label; 1% risk, 5x cap",
+      "reported": {
+        "pf": 1.507,
+        "return_pct": 47.1,
+        "drawdown_pct": 5.8
+      }
+    },
+    {
+      "id": "dec02-uni-grok_don-4h-21",
+      "coin": "UNI",
+      "pair": "UNI/USDT:USDT",
+      "timeframe": "4h",
+      "model": "grok_don",
+      "params": {
+        "n": 40
+      },
+      "sl_atr": 2,
+      "tp_atr": 6,
+      "trail_atr": 2,
+      "source": "Grok latest uploaded CSV; Bybit label; 1% risk, 5x cap",
+      "reported": {
+        "pf": 1.438,
+        "return_pct": 48.5,
+        "drawdown_pct": 8.6
+      }
+    },
+    {
+      "id": "dec02-tia-grok_don-4h-22",
+      "coin": "TIA",
+      "pair": "TIA/USDT:USDT",
+      "timeframe": "4h",
+      "model": "grok_don",
+      "params": {
+        "n": 55
+      },
+      "sl_atr": 2,
+      "tp_atr": 6,
+      "trail_atr": 2,
+      "source": "Grok latest uploaded CSV; Bybit label; 1% risk, 5x cap",
+      "reported": {
+        "pf": 1.416,
+        "return_pct": 21.2,
+        "drawdown_pct": 4.2
+      }
+    },
+    {
+      "id": "dec02-arb-grok_ema-4h-23",
+      "coin": "ARB",
+      "pair": "ARB/USDT:USDT",
+      "timeframe": "4h",
+      "model": "grok_ema",
+      "params": {
+        "fast": 12,
+        "slow": 26
+      },
+      "sl_atr": 2,
+      "tp_atr": 4,
+      "trail_atr": 2,
+      "source": "Grok latest uploaded CSV; Bybit label; 1% risk, 5x cap",
+      "reported": {
+        "pf": 1.384,
+        "return_pct": 36,
+        "drawdown_pct": 7.9
+      }
+    },
+    {
+      "id": "dec02-op-grok_don-4h-24",
+      "coin": "OP",
+      "pair": "OP/USDT:USDT",
+      "timeframe": "4h",
+      "model": "grok_don",
+      "params": {
+        "n": 55
+      },
+      "sl_atr": 2,
+      "tp_atr": 6,
+      "trail_atr": 2,
+      "source": "Grok latest uploaded CSV; Bybit label; 1% risk, 5x cap",
+      "reported": {
+        "pf": 1.374,
+        "return_pct": 33.5,
+        "drawdown_pct": 8.8
+      }
+    }
+  ]
+}
