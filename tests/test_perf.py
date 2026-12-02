@@ -69,3 +69,25 @@ def test_company_panel_promise_of_history_next_to_the_demo(tmp_path):
     assert al["month_usdt"] == round(1.86 * 50) and al["r_per_trade"] == round(1.86 / 7, 3)
     assert lu["month_usdt"] == 50 and lu["pf_median"] == 2.0 and al["dd95_usdt"] >= al["dd_median_usdt"] > 0
     assert de["closed"] == 26 and de["pf"] == 0.96 and de["trades_month"] > 26 and de["max_dd_pct"] == round(315 / 50_000, 4)
+
+
+def test_company_green_projection_uses_manifest_not_frozen_desks(tmp_path):
+    s = Settings(data_dir=tmp_path, app_dir=Path(__file__).resolve().parents[1])
+    s.ensure_dirs()
+    reg = Registry(s.registry_path)
+    a, b = "A/USDT:USDT", "B/USDT:USDT"
+    def candidate(sid, tpm, green=True):
+        return {"id": sid, "A": {"tpm": tpm, "pf": 2, "win": 50, "dd": 10}, "beats_luck": green}
+    reg.kv_set("universe_screen", {"ts": "same", "coins": {
+        a: [candidate("old", 20, False), candidate("winner", 2), candidate("reserve", 100)],
+        b: [candidate("new-coin", 3)]}})
+    reg.kv_set("desks", {"updated": "same", "coins": {a: {"strategy": "old"}}})
+    co = perf.company(reg, active={(a, "winner"), (b, "new-coin")})
+    assert co["active_count"] == co["active_covered"] == co["lucky"]["strategies"] == 2
+    assert co["lucky"]["trades_month"] == 5
+    assert co["all"]["trades_month"] == 20
+    # Cache invalidation must follow the manifest even when the research timestamp is unchanged.
+    co = perf.company(reg, active={(a, "winner")})
+    assert co["lucky"]["trades_month"] == 2
+    co = perf.company(reg, active=set())
+    assert co["active_count"] == 0 and co["lucky"] is None

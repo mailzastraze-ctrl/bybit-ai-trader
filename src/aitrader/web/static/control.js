@@ -65,9 +65,9 @@ function renderKpis() {
   const ch = now && dayAgo ? now / dayAgo - 1 : null;
   const open = ov.open_trades || [], upnl = open.reduce((a, t) => a + (+t.profit_abs || 0), 0);
   const fw = S.fw || {}, rd = S.ready || {}, rsg = (G.goals || []).find((g) => g.id === "research");
-  const nTrading = (ov.manifest?.sleeves || []).filter((s) => s.stage !== "closing").length;
+  const nTrading = new Set((ov.manifest?.sleeves || []).filter((s) => ["exploration", "incubation", "production"].includes(s.stage) && s.pairs?.length).map(s => s.id)).size;
   const fwLabel = {works: "Работает", not_working: "Не работает", inconclusive: "Неясно", early_positive: "Скорее +", early_negative: "Скорее −", too_early: "Сбор данных"}[fw.verdict] || "Сбор данных";
-  const coins = new Set((ov.manifest?.sleeves || []).filter((s) => s.stage !== "closing").flatMap((s) => s.pairs)).size;
+  const coins = new Set((ov.manifest?.sleeves || []).filter((s) => ["exploration", "incubation", "production"].includes(s.stage)).flatMap((s) => s.pairs)).size;
   const tr = S.trades?.closed || [], wins = tr.filter((t) => +t.profit_abs > 0).length;
   const sy = ov.system;
   const dShort = (iso) => new Date(iso).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
@@ -118,11 +118,11 @@ function renderCompany() {
     <td><span class="big ${cls(d.total)}">${sgnUsd(d.total).replace(/,\d\d \$/, " $")}</span><span class="s">итого с запуска</span></td>
     <td><span class="big neg">${d.max_dd_usdt ? "−" + nf(d.max_dd_usdt, 0) + " $" : "—"}</span><span class="s">${d.max_dd_pct != null ? P(-d.max_dd_pct, 2) + " капитала" : "максимальная"}</span></td></tr>`;
   $("#company").innerHTML = `<div class="scroll"><table class="co"><thead><tr><th></th><th>Сделок</th><th>PF</th><th>Прибыльных</th><th>Доход в месяц</th><th>Доход</th><th>Просадка</th></tr></thead><tbody>
-    ${promiseRow("Обещание истории — все стратегии", `${co.all?.strategies ?? 0} стратегий на ${co.coins} монетах: как они торговали на истории`, co.all)}
-    ${promiseRow("Обещание — только прошедшие проверку на везение", `${co.lucky?.strategies ?? 0} — их результат на истории лучше, чем у стратегий, найденных на перемешанной истории`, co.lucky)}
+    ${promiseRow("История — исследовательская база", `${co.all?.strategies ?? 0} стратегий на ${co.coins} монетах (не текущий торговый состав)`, co.all)}
+    ${promiseRow(co.active_only ? "История — текущий состав Demo" : "История — прошедшие проверку на везение", co.active_only ? `${co.active_covered} из ${co.active_count} активных стратегий с историческими метриками; резерв не учитывается` : `${co.lucky?.strategies ?? 0} прошли проверку на везение`, co.lucky)}
     ${fact}</tbody></table></div>
     <div class="conote">Риск ${nf(co.risk * 100, 1)}% капитала на сделку (≈ ${usd(co.all?.risk_usdt, 0)} до стопа), убыток — полный стоп (на демо в среднем −1,06 R). Просадка — моделирование года сделок при независимых стратегиях; реальная больше: монеты часто входят в одну сторону одновременно.
-      <b>История завышает:</b> лучшую из ~1,5 млн вариантов видно задним числом — у ${co.coins - co.luck_ok} из ${co.coins} монет она не лучше случайности. Ориентир — строка «Демо — факт».</div>`;
+      <b>История завышает:</b> лучшую из ~1,5 млн вариантов видно задним числом — результаты исследовательской базы не гарантируют результат демо. Ориентир — строка «Демо — факт».</div>`;
   if ($("#coSub")) $("#coSub").textContent = co.equity ? `капитал ${usd(co.equity, 0)}` : "";
 }
 
@@ -131,7 +131,7 @@ function renderBrief() {
   if (S.tab !== "overview") return;
   const ov = S.ov || {}, rs = S.rs || {}, fw = S.fw || {}, sc = S.scr || {}, ctx = S.ctx || {};
   const open = ov.open_trades || [], upnl = open.reduce((a, t) => a + (+t.profit_abs || 0), 0);
-  const sl = (ov.manifest?.sleeves || []).filter((s) => s.stage !== "closing");
+  const sl = (ov.manifest?.sleeves || []).filter((s) => ["exploration", "incubation", "production"].includes(s.stage) && s.pairs?.length);
   const coins = new Set(sl.flatMap((s) => s.pairs)).size;
   const att = [];
   if (S.err) att.push(["crit", `Пульт не получает данные с сервера (${esc(S.err)}). Торговля на сервере от этого не зависит.`]);
@@ -565,7 +565,8 @@ function renderDesks() {
   const all = d.desks || [];
   const nPos = all.filter((k) => k.position).length, nLuck = all.filter((k) => (k.picks || []).some((p) => p.luck)).length;
   const nDemo = all.reduce((a, k) => a + (k.picks || []).reduce((b, p) => b + (p.demo?.trades || 0), 0), 0);
-  $("#deskSub").textContent = `${all.length} монет · ${nLuck} прошли проверку на везение · в позиции ${nPos} · сделок на демо ${nDemo}` +
+  const nActive = all.reduce((a, k) => a + (k.picks || []).filter(p => p.demo_active).length, 0);
+  $("#deskSub").textContent = `${all.length} монет · ${nLuck} прошли проверку на везение · в позиции ${nPos} · активных стратегий ${nActive} · сделок на демо за весь эксперимент №2 ${nDemo}` +
     (d.created ? ` · эксперимент №${d.epoch} с ${new Date(d.created).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})}` : "") +
     (d.passed_only ? ` · на демо торгует одна лучшая стратегия с галочкой «✓ прошла» на монету (сейчас: ${(d.trading_now || []).map(pair).join(", ") || "ни одной"}); остальные доживают открытые сделки` : "");
   const q = (S.deskQ || "").trim().toUpperCase(), f = S.deskF || "all";
