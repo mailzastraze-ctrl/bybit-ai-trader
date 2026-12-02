@@ -7,6 +7,7 @@ from __future__ import annotations
 import logging
 from datetime import timedelta
 
+from aitrader import demo_allocation as DA
 from aitrader import desks as D
 from aitrader import evidence as EV
 from aitrader import tradfi
@@ -719,6 +720,11 @@ class Lifecycle:
         if self.lc.demo_passed_only:  # owner 01.12: only strategies that passed every check open trades
             ok = self.passed_all_checks()  # owner 01.12 13:43: «все стратегии с этой галочкой сразу допускаются к торговле»
             sleeves = [x for x in sleeves if x.id in ok]
+        if DA.enabled():
+            # The experiment has five fixed coin slots; the existing green exam still selects the winner.
+            sleeves = [s for s in sleeves if len(s.pairs) == 1 and DA.admitted(s.pairs[0], s)]
+            for sleeve in sleeves:
+                sleeve.leverage = DA.LEVERAGE
         # retired sleeves that still hold positions keep managing them (no new entries)
         live_ids = {s.id for s in sleeves}
         tf_cfg = self.reg.kv_get("tradfi_cfg") or {}
