@@ -404,7 +404,7 @@ def test_start_over_closes_every_bot_trade_once_and_restarts_the_record(env):
     assert life.start_over(FT(), trades) == []                          # once
 
 
-def test_green_admission_ignores_frozen_desk_and_refreshes_all_candidates(env, monkeypatch):
+def test_green_admission_selects_one_best_per_coin(env, monkeypatch):
     from aitrader.web import desks_api
 
     s, reg = env
@@ -433,22 +433,40 @@ def test_green_admission_ignores_frozen_desk_and_refreshes_all_candidates(env, m
     monkeypatch.setattr(life, "focus", lambda: {pair})  # green-only exception to the old focus list
     man = life.build_manifest([{"enter_tag": old, "pair": pair}], set(), False)
     active = {x.id: x.pairs for x in man.sleeves if x.accept_entries}
-    assert set(active) == green
-    assert len(man.sleeves_for(pair)) == 2
+    winner = max((c for c in u["coins"][pair] if c["beats_luck"]),
+                 key=lambda c: (c["desk_score"], -int(c["id"].removeprefix("uni-"), 16)))["id"]
+    reserve = next(c["id"] for c in u["coins"][pair] if c["beats_luck"] and c["id"] != winner)
+    other_winner = u["coins"][other][0]["id"]
+    assert set(active) == {winner, other_winner}
+    assert len(man.sleeves_for(pair)) == 1
+    assert man.sleeves_for(pair)[0].id == winner
+    assert man.by_id(reserve) is None
     assert man.by_id(old).stage == "closing"
     assert all(x.leverage == 1 and x.risk == life.lc.risk_exploration for x in man.sleeves if x.accept_entries)
     assert reg.kv_get("desks")["coins"][pair]["strategy"] == old
     view = desks_api.overview(reg, [], active, passed_only=True)
-    assert {x["id"] for d in view["desks"] for x in d["picks"] if x["demo_active"]} == green
+    assert {x["id"] for d in view["desks"] for x in d["picks"] if x["demo_active"]} == {winner, other_winner}
     assert {x["id"] for d in view["desks"] for x in d["picks"] if x["luck"]} == green
     excluded = life.build_manifest([], {other}, False)
     assert all(other not in x.pairs for x in excluded.sleeves)
     # Losing the mark stops new entries, but never discards the trade's exit rules.
-    lost = next(c for c in u["coins"][pair] if c["beats_luck"])
+    lost = next(c for c in u["coins"][pair] if c["id"] == winner)
     lost["beats_luck"] = False
     reg.kv_set("universe_screen", u)
     after = life.build_manifest([{"enter_tag": lost["id"], "pair": pair}], set(), True)
     assert after.entries_paused
     assert after.by_id(lost["id"]).stage == "closing"
     assert not after.by_id(lost["id"]).pairs
-    assert {x.id for x in after.sleeves if x.accept_entries} == green - {lost["id"]}
+    assert {x.id for x in after.sleeves if x.accept_entries} == {reserve, other_winner}
+    assert len(after.sleeves_for(pair)) == 1
+    # A still-green incumbent that is overtaken by a better strategy keeps exits only.
+    lost["beats_luck"] = True
+    reg.kv_set("universe_screen", u)
+    replaced = life.build_manifest([{"enter_tag": reserve, "pair": pair}], set(), False)
+    assert replaced.by_id(reserve).stage == "closing"
+    assert replaced.sleeves_for(pair)[0].id == winner
+    # With no green candidate on a coin, it opens nothing.
+    for c in u["coins"][pair]:
+        c["beats_luck"] = False
+    reg.kv_set("universe_screen", u)
+    assert not life.build_manifest([], set(), False).sleeves_for(pair)

@@ -1023,12 +1023,12 @@ class Lifecycle:
         return {c["id"] for xs in coins.values() for c in xs or [] if isinstance(c, dict) and c.get("id") and c.get("beats_luck")}
 
     def passed_desk_sleeves(self, excluded: set[str], scale: float) -> list[Sleeve]:
-        """Owner 02.12: every latest green universe configuration gets its own demo sleeve.
+        """Owner 02.12: only the best latest green configuration per coin opens demo trades.
 
-        Frozen desk assignments are not a prerequisite. A green configuration may replace or
-        coexist with an old desk on the same coin; the bot still permits one position per coin.
-        The old top-100 focus cannot hide a green strategy; the hard whitelist cap, excluded
-        instruments, exploration risk, leverage cap and global kill switch remain unchanged.
+        Rank by the existing desk_score (CAGR / drawdown * equity R²), descending.
+        Frozen desk assignments are not a prerequisite. Other green configurations remain
+        research candidates; existing trades retain their own exit rules.
+        The old top-100 focus cannot hide a green coin; existing hard limits remain unchanged.
         """
         from aitrader.research import screen
 
@@ -1047,7 +1047,7 @@ class Lifecycle:
         active: dict[str, dict] = {}
         for pair, c in candidates:
             sid = c["id"]
-            if sid in by or (pair not in active and len(active) >= self.lc.max_whitelist):
+            if sid in by or pair in active or len(active) >= self.lc.max_whitelist:
                 continue
             try:
                 params = screen.to_params(c)

@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-02 — one green winner per coin
+Owner clarified that automatic admission must select exactly one best passed configuration per coin, not every green variant. Rank by existing desk_score (CAGR / DD × equity R²); other green variants remain in research reserve. A displaced strategy's open trade continues under its own rules. No changes to research gates, risk, leverage, stops or experiment history.
+
 ## 2026-12-02 — automatic green-only demo admission
 Owner explicitly requests every strategy with the green «✓ прошла» mark to open demo trades automatically. In green-only desk mode, the manifest is built from the latest universe-screen configurations, not frozen desk picks; all supported green IDs on each coin are admitted, including outside the earlier top-100 focus, within the existing whitelist and exclusion limits. One open position per coin, exploration sizing, 1x, exchange stops and account limits are unchanged. Losing the mark stops new entries, while existing trades keep their own exits. The control room displays all green configurations and actual manifest admission; no experiment reset.
 
