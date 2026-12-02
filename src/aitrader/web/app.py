@@ -136,7 +136,10 @@ def overview() -> dict:
         # account balance – other projects on the same demo key move that one too
         "system": (system := _safe(lambda: perf.overview(reg(), open_trades), None)),
         # the company as a whole: what history promises for today's strategies vs the demo (perf.company)
-        "company": _safe(lambda: perf.company(reg(), system, S.lifecycle.risk_exploration), None),
+        "company": _safe(lambda: perf.company(
+            reg(), system, S.lifecycle.risk_exploration,
+            active={(p, sl.id) for sl in man.sleeves if sl.accept_entries for p in sl.pairs}
+            if S.lifecycle.demo_passed_only else None), None),
         "bot_up": up,
         "balance": _safe(c.balance) if up else None,
         "profit": _safe(c.profit) if up else None,
@@ -240,7 +243,9 @@ def desks_overview() -> dict:
                              _safe(lambda: desks_api.evidence(_life()), {}), passed_only=S.lifecycle.demo_passed_only)
     # owner 01.12.2026: only strategies that passed every check open trades on demo
     out["passed_only"] = S.lifecycle.demo_passed_only
-    out["trading_now"] = sorted({p for sl in man.sleeves if sl.stage != "closing" for p in sl.pairs})
+    out["trading_now"] = sorted({p for sl in man.sleeves if sl.accept_entries for p in sl.pairs})
+    out["manifest_version"] = man.version
+    out["manifest_updated"] = man.updated
     return out
 
 

@@ -192,6 +192,22 @@ def _desk_inputs(reg) -> list[dict]:
     return [x for x in out if x["tpm"] > 0 and x["pf"] > 0 and 0 < x["win"] < 1]
 
 
+def _active_screen_inputs(reg, active: set[tuple[str, str]]) -> list[dict]:
+    """Use the manifest's actual (pair, strategy) assignments, never the frozen desks."""
+    out = []
+    coins = (reg.kv_get("universe_screen") or {}).get("coins") or {}
+    for pair, configs in coins.items():
+        for c in configs or []:
+            if not isinstance(c, dict) or (pair, c.get("id")) not in active or c.get("beats_luck") is not True:
+                continue
+            a = c.get("A") or {}
+            out.append({"pair": pair, "id": c["id"], "tpm": float(a.get("tpm") or 0),
+                        "pf": float(a.get("pf") or 0), "win": float(a.get("win") or 0) / 100,
+                        "dd": float(a.get("dd") or 0) / 100, "ret_year": c.get("cagr"),
+                        "luck": True, "source": "screen"})
+    return [x for x in out if x["tpm"] > 0 and x["pf"] > 0 and 0 < x["win"] < 1]
+
+
 def promise(inputs: list[dict], risk_usdt: float, equity: float | None, sims: int = 400, seed: int = 7) -> dict | None:
     """What history promises at the bot's sizing (every trade risks `risk_usdt` at its stop):
     a loss is taken as the full stop (−1 R, as on the demo: −1.06 R on average), a win then follows
@@ -242,22 +258,27 @@ def actual(system: dict | None, equity: float | None) -> dict | None:
             "avg_win": system.get("avg_win"), "avg_loss": system.get("avg_loss"), "closed": system.get("closed")}
 
 
-def company(reg, system: dict | None = None, risk: float = 0.001) -> dict:
+def company(reg, system: dict | None = None, risk: float = 0.001,
+            active: set[tuple[str, str]] | None = None) -> dict:
     """The panel: history's promise for all traded strategies, for those that beat luck, and the demo."""
     st = reg.kv_get("desks") or {}
     uni = reg.kv_get("universe_screen") or {}
     row = reg.one("SELECT equity FROM equity ORDER BY ts DESC LIMIT 1")
     equity = float(row["equity"]) if row and row.get("equity") else None
-    key = (st.get("updated"), uni.get("ts"), round(equity or 0, -2))
+    key = (st.get("updated"), uni.get("ts"), round(equity or 0, -2), risk,
+           tuple(sorted(active)) if active is not None else None)
     hit = _company_cache.get("v")
     if hit and hit[0] == key and (datetime.now(UTC) - hit[1]).total_seconds() < 600:
         res = dict(hit[2])
     else:
         inputs = _desk_inputs(reg)
         risk_usdt = (equity or 50_000.0) * risk
-        res = {"all": promise(inputs, risk_usdt, equity), "lucky": promise([x for x in inputs if x["luck"]], risk_usdt, equity),
-               "coins": len({x["pair"] for x in inputs}), "luck_ok": len({x["pair"] for x in inputs if x["luck"]}),
-               "equity": equity, "risk": risk}
+        green = _active_screen_inputs(reg, active) if active is not None else [x for x in inputs if x["luck"]]
+        res = {"all": promise(inputs, risk_usdt, equity), "lucky": promise(green, risk_usdt, equity),
+               "coins": len({x["pair"] for x in inputs}), "luck_ok": len({x["pair"] for x in green}),
+               "equity": equity, "risk": risk, "active_only": active is not None,
+               "active_count": len(active) if active is not None else None,
+               "active_covered": len(green) if active is not None else None}
         _company_cache["v"] = (key, datetime.now(UTC), res)
     res["demo"] = actual(system, equity)
     return res

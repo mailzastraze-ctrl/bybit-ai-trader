@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-02 — demo dashboard consistency
+The historical projection for green-only trading uses actual active manifest assignments, not frozen desk picks; reserve strategies are excluded. The research baseline and historical experiment trade counts are separately labelled. No changes to trading, trade history or gates.
+
 ## 2026-12-02 — one green winner per coin
 Owner clarified that automatic admission must select exactly one best passed configuration per coin, not every green variant. Rank by existing desk_score (CAGR / DD × equity R²); other green variants remain in research reserve. A displaced strategy's open trade continues under its own rules. No changes to research gates, risk, leverage, stops or experiment history.
 
