@@ -68,6 +68,8 @@ function audit(c,d,iv){
  const st=strat(c), p=c.params, settings=S.settings({sl:c.sl_atr,tp:c.tp_atr/c.sl_atr,tr:c.trail_atr},d);
  if(c.model==='false')settings.maxBars=p.hold;
  const fund=E.prepare(d,f.t,f.r,String(iv)).fundBar;
+ if(!fund||fund.length!==d.t.length||Array.from(fund).some(x=>!Number.isFinite(x)))throw Error('invalid funding alignment');
+ settings.funding=true;
  const end=d.c.length-1, hold=d.t.findIndex(t=>t>=d.t[end]-90*86400000), year=d.t.findIndex(t=>t>=d.t[hold]-365*86400000), warm=300;
  if(d.t[end]-d.t[0]<900*86400000||year<=warm||hold<=year)throw Error('insufficient history for native exam');
  const run=(data,params,from,to,stress=1)=>E.run(data,st,params,{...settings,takerFee:settings.takerFee*stress,makerFee:settings.makerFee*stress,slippage:settings.slippage*stress},{from,to,iv:String(iv),fundBar:fund});
@@ -78,16 +80,16 @@ function audit(c,d,iv){
  const checks={stability:A.m.trades>=20&&A.m.tradesPerMonth>=.5&&A.m.tradesPerMonth<=12&&A.m.pf>=1.4&&A.m.netPct>0&&A.m.maxDD<=25&&r2>=.75&&parts,neighbors:robust>=.7,last90:B.m.trades>=1&&B.m.netPct>=0&&B.m.maxDD<=25,fixed_year:wf.m.trades>=1&&wf.m.pf>=1.1&&wf.m.netPct>0,monte_carlo:mc.ddQ[4]<=35&&mc.probLoss<=10,stress:stress.m.netPct>0};
  const score=A.m.sharpe*r2*robust, passed=Object.values(checks).every(Boolean);
  // Frozen candidate-specific null test, not the company's full-search luck test.
- // All candidates that reach this step are tested on 200 identical-seed null histories.
+ // All candidates that reach this step are tested on 999 identical-seed null histories.
  let nulls=null;
  if(passed){
   let exceed=0;
-  for(let seed=1;seed<=200;seed++){
+  for(let seed=1;seed<=999;seed++){
    const nd=R.nullHistory(d,seed), q=run(nd,p,warm,hold-1);
    const sc=q.m.sharpe*S.steadiness(q.bt.eq,0).r2*robust;
    if(sc>=score)exceed++;
   }
-  nulls={n:200,exceed,p:(exceed+1)/201};
+  nulls={n:999,exceed,p:(exceed+1)/1000};
  }
  return {id:c.id,pair,config:c,history:{from:d.t[0],to:d.t[end],bars:d.t.length,funding:f.t.length},native_full:full.m,train:A.m,last90:B.m,fixed_year:wf.m,stress:stress.m,r2,robust,mc:{dd95:mc.ddQ[4],loss:mc.probLoss},checks,preliminary_pass:passed,score,nulls,green:false,note:'Native execution adaptation; historical replication only. Fixed-null p is not the full-search green gate.'};
 }

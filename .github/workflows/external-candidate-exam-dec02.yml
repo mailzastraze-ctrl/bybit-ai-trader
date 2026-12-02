@@ -3,14 +3,14 @@ name: external-candidate-exam-dec02
 on:
   push:
     branches: [main]
-    paths: ['research/market-audit-next/candidates.json', '.github/workflows/external-candidate-exam-dec02.yml']
+    paths: ['research/market-audit-next/candidates.json', 'screener/external-candidate-exam.js', 'research/market-audit-next/data.py', '.github/workflows/external-candidate-exam-dec02.yml']
   workflow_dispatch:
 permissions:
   contents: read
   id-token: write
 concurrency:
   group: external-candidate-exam-dec02
-  cancel-in-progress: false
+  cancel-in-progress: true
 env:
   LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
   PYTHONPATH: src:.
