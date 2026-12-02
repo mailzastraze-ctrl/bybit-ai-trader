@@ -1,9 +1,6 @@
 name: external-candidate-exam-dec02
 # Research only. New configs are not imported into active desks by this workflow.
 on:
-  push:
-    branches: [main]
-    paths: ['research/market-audit-next/candidates.json', 'screener/external-candidate-exam.js', 'research/market-audit-next/data.py', '.github/workflows/external-candidate-exam-dec02.yml']
   workflow_dispatch:
 permissions:
   contents: read

@@ -8,6 +8,7 @@ import pandas as pd
 from aitrader.families import FAMILIES, get_family
 from aitrader.research.screen import to_params
 
+
 def test_frozen_candidates_map_without_clipping():
     registry = json.loads(Path("research/market-audit-next/candidates.json").read_text())
     assert "external_frozen" not in FAMILIES

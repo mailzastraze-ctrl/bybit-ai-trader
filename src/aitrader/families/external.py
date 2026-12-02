@@ -7,8 +7,8 @@ from dataclasses import replace
 import numpy as np
 import pandas as pd
 
-from aitrader.families.base import Family, Param
 from aitrader import indicators as ta
+from aitrader.families.base import Family, Param
 
 MODELS = ["macd_adx","macd","macd_ema","false","grok_macd","grok_don","grok_rsi","grok_ema"]
 
