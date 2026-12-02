@@ -28,6 +28,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: "22"}
       - run: pip install -q requests
+      - name: Validate research script
+        run: node --check screener/market-audit-four.js
       - name: Native history
         run: python -m intraday recheck-data --pairs "${{ matrix.coin }}" --shard 0 --shards 1 --out work/audit
       - name: Fixed configuration native exam
@@ -54,7 +56,10 @@ jobs:
               if vals:
                   e=sum(x>=score for x in vals)
                   prob=(1+e)/(1+len(vals))
-                  d["native_null"]={"n":len(vals),"exceed_fixed":e,"p_empirical":prob,"p_adj_223":min(1,223*prob),"stopped_early":n.get("stopped_early"),"passed":223*prob<=0.05 and not n.get("stopped_early")}
+                  from intraday.recheck import tail_p
+                  tail=tail_p(vals,score) if e==0 else None
+                  native_p=tail if tail is not None else prob
+                  d["native_null"]={"n":len(vals),"exceed_fixed":e,"p_empirical":prob,"p_tail_native":tail,"p_adj_223_native":min(1,223*native_p),"p_adj_223_empirical":min(1,223*prob),"stopped_early":n.get("stopped_early"),"passed_native":223*native_p<=0.05 and not n.get("stopped_early")}
           p.write_text(json.dumps(d,indent=2))
           with open(__import__("os").environ["GITHUB_STEP_SUMMARY"],"a") as o:
               o.write("## "+d["pair"]+"\n\n```json\n"+json.dumps(d,indent=2)+"\n```\n")
