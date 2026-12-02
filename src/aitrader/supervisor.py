@@ -16,6 +16,7 @@ import threading
 import time
 from dataclasses import dataclass, field
 
+from aitrader import demo_allocation as DA
 from aitrader import observe
 from aitrader.lifecycle import Lifecycle
 from aitrader.registry import Registry
@@ -128,7 +129,9 @@ def main() -> None:
                  "FREQTRADE__API_SERVER__USERNAME": s.ft_api_user,
                  "FREQTRADE__API_SERVER__PASSWORD": api_pw,
                  "FREQTRADE__API_SERVER__JWT_SECRET_KEY": jwt,
-                 "FREQTRADE__API_SERVER__WS_TOKEN": ws}))
+                 "FREQTRADE__API_SERVER__WS_TOKEN": ws,
+                 **({"FREQTRADE__TRADABLE_BALANCE_RATIO": str(DA.BALANCE_RATIO)}
+                    if DA.enabled() else {})}))
     else:
         reg.event("supervisor", "BYBIT_API_KEY / BYBIT_API_SECRET not set – trading bot NOT started", "error")
     lite = os.environ.get("AITRADER_PROFILE", "").lower() == "lite"
