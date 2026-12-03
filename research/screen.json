@@ -1,10 +1,10 @@
 {
-  "created": "2026-12-03T17:30:09.562Z",
+  "created": "2026-12-03T20:27:39.390Z",
   "engine": "Bybit Strategy Lab engine.js (owner)",
-  "evaluated": 1152414,
+  "evaluated": 1182558,
   "expected_false": 0,
   "fdr_q": 0.2,
-  "holdout_tests": 23,
+  "holdout_tests": 24,
   "mode": "pooled,swing",
   "n_survivors": 0,
   "rules": {
@@ -13,14 +13,14 @@
     "search": "first 60% of history",
     "swing": "2h\u201312h, ~3 years + last 3 months: 0.5\u201312 trades/month, PF>=1.4, every third profitable, R\u00b2>=0.75, DD<=25%; neighbours >=70% profitable; walk-forward year profitable; last 3 months not losing; Monte Carlo DD95<=35%, P(loss)<=10%"
   },
-  "seconds": 430,
-  "series": 124,
+  "seconds": 447,
+  "series": 130,
   "swing_coins_covered": 0,
-  "swing_decoy_survivors": 36,
+  "swing_decoy_survivors": 38.5,
   "swing_decoys": 2,
-  "swing_passed_checks": 67,
+  "swing_passed_checks": 94,
   "swing_survivors": 0,
-  "swing_tested": 454,
+  "swing_tested": 497,
   "tasks": 140,
   "top": []
 }
