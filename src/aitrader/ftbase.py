@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import time
 from datetime import UTC, datetime
@@ -45,9 +46,10 @@ from aitrader.riskcore import (
     closed_best,
     signal_row,
     size_multiplier,
+    stake_for_equal_margin,
     stake_for_risk,
 )
-from aitrader.settings import MAX_LEVERAGE
+from aitrader.settings import EQUAL_DEMO_LEVERAGE, MAX_LEVERAGE, equal_demo_margin
 from aitrader.util import write_json_atomic
 
 logger = logging.getLogger(__name__)
@@ -1053,6 +1055,9 @@ class AIBase(IStrategy):
         return getattr(sl, "stage", None)
 
     # ------------------------------------------------------------------ sizing
+    def _equal_margin_pair_count(self) -> int | None:
+        return None
+
     def custom_stake_amount(self, pair: str, current_time: datetime, current_rate: float,
                             proposed_stake: float, min_stake: float | None, max_stake: float,
                             leverage: float, entry_tag: str | None, side: str,
@@ -1069,10 +1074,13 @@ class AIBase(IStrategy):
             return 0.0
         last = df.iloc[-1]
         atr = float(last.get(f"at:{sleeve.id}", last.get("atr", float("nan"))))
-        if not atr or atr != atr or current_rate <= 0:
+        if not math.isfinite(atr) or atr <= 0 or current_rate <= 0:
             return 0.0
         conviction = float(last.get(f"cv:{sleeve.id}", last.get("conviction", 1.0)) or 1.0)
         equity = float(self.wallets.get_total_stake_amount())
+        count = self._equal_margin_pair_count()
+        if count is not None:
+            return stake_for_equal_margin(equity, count, min_stake, max_stake)
         return stake_for_risk(
             equity=equity,
             risk=sleeve.risk,
@@ -1087,13 +1095,13 @@ class AIBase(IStrategy):
     def leverage(self, pair: str, current_time: datetime, current_rate: float,
                  proposed_leverage: float, max_leverage: float, entry_tag: str | None,
                  side: str, **kwargs) -> float:
-        # Owner's rule: no leverage. Every position is fully margined (1x); risk is set by the
-        # stop distance and position size, which leverage never changed anyway.
-        cap = min(float(self.config.get("aitrader", {}).get("max_leverage", MAX_LEVERAGE)), MAX_LEVERAGE)
         if entry_tag and entry_tag.startswith(EXEC_TEST_TAG):
             return 1.0
         sleeve = self.sleeve_by_tag(pair, entry_tag)
-        lev = sleeve.leverage if sleeve else 1.0
+        equal_demo = sleeve is not None and bool(self._equal_margin_pair_count())
+        ceiling = EQUAL_DEMO_LEVERAGE if equal_demo else MAX_LEVERAGE
+        cap = min(float(self.config.get("aitrader", {}).get("max_leverage", ceiling)), ceiling)
+        lev = ceiling if equal_demo else sleeve.leverage if sleeve else 1.0
         return float(max(1.0, min(lev, max_leverage, cap)))
 
 
@@ -1176,10 +1184,26 @@ class PortfolioBase(AIBase):
         return w
 
     def bot_loop_start(self, current_time: datetime, **kwargs) -> None:
-        if self._watcher().refresh():
-            m = self._watcher().manifest
+        watcher = self._watcher()
+        changed = watcher.refresh()
+        if changed:
+            m = watcher.manifest
             logger.info("Manifest v%s loaded: %d sleeves", m.version, len(m.sleeves))
+        if self._live():
+            now = time.monotonic()
+            if changed or now >= self.__dict__.get("_next_manifest_ack", 0):
+                self._next_manifest_ack = now + 25
+                try:
+                    watcher.acknowledge()
+                except OSError as exc:
+                    logger.warning("Could not acknowledge the trading manifest: %s", exc)
         self._positions_snapshot()
+
+    def _equal_margin_pair_count(self) -> int | None:
+        if self.config.get("runmode") != RunMode.LIVE or not equal_demo_margin(self.config):
+            return None
+        manifest = self._watcher().manifest
+        return 0 if manifest.entries_paused else len(manifest.entry_pairs())
 
     def _positions_snapshot(self) -> None:
         """Owner, 30.11.2026: a position closed by hand on Bybit must be told apart (`aitrader.reconcile`).

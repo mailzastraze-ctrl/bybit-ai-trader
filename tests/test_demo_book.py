@@ -1,0 +1,83 @@
+from types import SimpleNamespace
+
+import pandas as pd
+import pytest
+from freqtrade.enums import RunMode
+
+from aitrader.manifest import Manifest, ManifestWatcher, Sleeve, manifest_loaded
+from aitrader.registry import Registry
+from aitrader.web import demo, desks_api
+
+
+def sleeve(i: int, pair: str, stage: str = "exploration") -> Sleeve:
+    return Sleeve(f"s{i}", "trend_ema", {}, [pair] if pair else [], stage=stage, timeframe="2h")
+
+
+def test_equal_margin_uses_unique_pairs_and_reloads_as_assignments_change(tmp_path):
+    from AIPortfolio import AIPortfolio
+
+    pairs = [f"COIN{i}/USDT:USDT" for i in range(7)]
+    m = Manifest(sleeves=[sleeve(i, pair) for i, pair in enumerate(pairs)]
+                 + [sleeve(7, pairs[0]), sleeve(8, "OLD/USDT:USDT", "closing")])
+    path = tmp_path / "manifest.json"
+    m.save(path)
+    st = AIPortfolio({"aitrader": {"manifest_path": str(path), "stake_mode": "equal_demo_margin", "max_leverage": 2},
+                      "runmode": RunMode.LIVE, "exchange": {"demo_trading": True}})
+    st.dp = SimpleNamespace(get_analyzed_dataframe=lambda *args: (pd.DataFrame({"atr": [2.0]}), None))
+    st.wallets = SimpleNamespace(get_total_stake_amount=lambda: 49_000.)
+
+    def stake(cap=100_000., minimum=None):
+        return st.custom_stake_amount(pairs[0], None, 100, 10, minimum, cap, 2, "s0", "long")
+
+    assert stake() == pytest.approx(7000.)
+    assert stake(4000.) == pytest.approx(4000.)
+    assert stake(minimum=7100) == 0
+    assert st.leverage(pairs[0], None, 100, 1, 50, "s0", "long") == 2
+    assert st.leverage(pairs[0], None, 100, 1, 1.5, "s0", "long") == 1.5
+    assert st.leverage(pairs[0], None, 100, 1, 50, "exec-test-1", "long") == 1
+
+    m.sleeves.append(sleeve(9, "NEW/USDT:USDT"))
+    m.save(path)
+    st.bot_loop_start(None)
+    assert stake() == pytest.approx(6125.)
+    st.wallets.get_total_stake_amount = lambda: 56_000.
+    assert stake() == pytest.approx(7000.)
+    assert manifest_loaded(path, m)
+
+    m.entries_paused = True
+    m.save(path)
+    assert not manifest_loaded(path, m)
+    st.bot_loop_start(None)
+    assert stake() == 0
+    st.config["runmode"] = RunMode.BACKTEST
+    assert st._equal_margin_pair_count() is None
+    assert st.leverage(pairs[0], None, 100, 1, 50, "s0", "long") == 1
+
+
+def test_demo_book_exposes_active_coin_with_no_trades_and_old_exit_owner(tmp_path):
+    path = tmp_path / "manifest.json"
+    pair = "AAA/USDT:USDT"
+    active, closing = sleeve(0, pair), sleeve(1, "", "closing")
+    m = Manifest(sleeves=[active, closing])
+    m.save(path)
+    watcher = ManifestWatcher(path)
+    assert watcher.refresh()
+    assert not manifest_loaded(path, m)
+    watcher.acknowledge()
+    assert manifest_loaded(path, m)
+    reg = Registry(tmp_path / "registry.sqlite")
+    positions = [{"pair": pair, "enter_tag": "s1", "amount": 1.0, "is_short": False, "profit_abs": 12}]
+    options = {"exchange": {"demo_trading": True}, "aitrader": {"stake_mode": "equal_demo_margin"}}
+    book = demo.overview(reg, m, positions, True, True, options, 1000.)
+    assert (book["state"], book["pairs"], book["strategies"], book["closing"], book["open_positions"]) == ("ready", 1, 1, 1, 1)
+    assert book["target_margin"] == 1000. and book["target_notional"] == 2000.
+    a, b = book["rows"]
+    assert a["id"] == "s0" and a["admits_entry"] and a["position"] is None
+    assert b["id"] == "s1" and b["status"] == "closing" and b["position"]["profit_abs"] == 12
+    coin = desks_api.overview(reg, positions, {active.id: active.pairs}, passed_only=True, assignments=book["rows"])["desks"][0]
+    assert coin["picks"][0]["id"] == "s0" and coin["picks"][0]["demo"]["trades"] == 0
+    assert coin["picks"][1]["demo_position"]["profit_abs"] == 12
+    assert demo.overview(reg, m, None, False, False, options)["open_positions"] is None
+    assert demo.overview(reg, m, [], True, False, options)["state"] == "syncing"
+    m.entries_paused = True
+    assert demo.overview(reg, m, [], True, True, options)["rows"][0]["status"] == "paused"

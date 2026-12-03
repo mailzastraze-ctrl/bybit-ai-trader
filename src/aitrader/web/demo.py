@@ -1,0 +1,55 @@
+"""Read model for the bot's live assignments, shared by the Overview and Coins pages."""
+
+from aitrader.desks import coin_name
+from aitrader.lifecycle import OWNER_UMA_BB
+from aitrader.manifest import Manifest
+from aitrader.settings import EQUAL_DEMO_LEVERAGE, equal_demo_margin
+from aitrader.web.names import names
+
+
+def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool, loaded: bool,
+             config: dict, equity: float | None = None) -> dict:
+    current = {
+        (trade.get("enter_tag"), trade["pair"]): trade for trade in (positions or [])
+        if isinstance(trade, dict) and trade.get("pair")
+    }
+    equal = equal_demo_margin(config)
+    pairs = manifest.entry_pairs()
+    slots = len(pairs)
+    leverage = min(EQUAL_DEMO_LEVERAGE, float(config.get("aitrader", {}).get("max_leverage", EQUAL_DEMO_LEVERAGE)))
+    state = "offline" if not bot_up else "paused" if manifest.entries_paused else "syncing" if not loaded else "ready"
+    labels = names(reg)
+    rows = []
+
+    def assignment(sid: str | None, pair: str, sleeve, admits_entry: bool, position: dict | None) -> dict:
+        label = labels.get(sid) or {}
+        method = "Bollinger 20 / 2,75σ" if sid == OWNER_UMA_BB else label.get("method") or sid or "Позиция без стратегии"
+        return {
+            "id": sid, "pair": pair, "coin": coin_name(pair), "code": label.get("code"), "method": method,
+            "timeframe": sleeve.timeframe if sleeve else None, "manual": sid == OWNER_UMA_BB,
+            "admits_entry": admits_entry, "status": state if admits_entry else "closing",
+            "leverage": (leverage if equal else sleeve.leverage) if admits_entry else None,
+            "position": None if position is None else {
+                "side": "short" if position.get("is_short") else "long", "leverage": position.get("leverage"),
+                "profit_abs": position.get("profit_abs"), "is_filled": bool(position.get("amount", True)),
+            },
+        }
+
+    for sleeve in manifest.sleeves:
+        if not sleeve.accept_entries:
+            continue
+        for pair in sleeve.pairs:
+            rows.append(assignment(sleeve.id, pair, sleeve, True, current.pop((sleeve.id, pair), None)))
+    for (sid, pair), position in current.items():
+        rows.append(assignment(sid, pair, manifest.by_id(sid), False, position))
+    rows.sort(key=lambda r: (not r["admits_entry"], r["coin"], r["id"] or ""))
+    margin = equity / slots if equal and slots and equity is not None and equity > 0 else None
+    return {
+        "state": state, "manifest_loaded": loaded, "version": manifest.version, "updated": manifest.updated,
+        "pairs": slots, "strategies": len({r["id"] for r in rows if r["admits_entry"]}),
+        "closing": sum(not r["admits_entry"] for r in rows),
+        "open_positions": None if positions is None else sum(bool(t.get("amount", True)) for t in positions if isinstance(t, dict)),
+        "funding_mode": "equal_margin" if equal else "risk", "margin_fraction": 1 / slots if equal and slots else None,
+        "target_margin": margin, "target_notional": margin * leverage if margin is not None else None,
+        "target_leverage": leverage if equal else None, "rows": rows,
+    }

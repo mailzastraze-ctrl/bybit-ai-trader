@@ -11,7 +11,7 @@ import os
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from aitrader.util import iso, read_json, write_json_atomic
+from aitrader.util import iso, parse_dt, read_json, utcnow, write_json_atomic
 
 STAGES_TRADING = ("production", "incubation", "exploration")
 STAGE_PRIORITY = {"production": 3, "incubation": 2, "exploration": 1, "closing": 0}
@@ -75,6 +75,10 @@ class Manifest:
         xs = [s for s in self.sleeves if s.accept_entries and pair in s.pairs]
         return sorted(xs, key=lambda s: (STAGE_PRIORITY[s.stage], pair in s.lead, s.score), reverse=True)
 
+    def entry_pairs(self) -> set[str]:
+        """One capital allocation per pair, including pairs shared by several strategies."""
+        return {p for s in self.sleeves if s.accept_entries for p in s.pairs}
+
     def all_pairs(self) -> list[str]:
         seen: dict[str, None] = {}
         for s in sorted(self.sleeves, key=lambda x: -STAGE_PRIORITY.get(x.stage, 0)):
@@ -116,6 +120,23 @@ def write_pairlist(path: Path, pairs: list[str], refresh_period: int = 300) -> N
     write_json_atomic(path, {"pairs": list(pairs), "refresh_period": refresh_period})
 
 
+def manifest_receipt_path(path: Path) -> Path:
+    return path.with_name("manifest_loaded.json")
+
+
+def manifest_loaded(path: Path, manifest: Manifest) -> bool:
+    receipt = read_json(manifest_receipt_path(path), {})
+    if not isinstance(receipt, dict):
+        return False
+    try:
+        ts = parse_dt(receipt.get("ts"))
+    except (ValueError, OverflowError, OSError):
+        return False
+    return bool(manifest.updated and receipt.get("version") == manifest.version
+                and receipt.get("updated") == manifest.updated and ts
+                and 0 <= (utcnow() - ts).total_seconds() <= 90)
+
+
 class ManifestWatcher:
     """Cheap mtime-based reloader used inside the trading strategy."""
 
@@ -134,3 +155,8 @@ class ManifestWatcher:
             self._mtime = mtime
             return True
         return False
+
+    def acknowledge(self) -> None:
+        m = self.manifest
+        if m.updated:
+            write_json_atomic(manifest_receipt_path(self.path), {"version": m.version, "updated": m.updated, "ts": iso()})
