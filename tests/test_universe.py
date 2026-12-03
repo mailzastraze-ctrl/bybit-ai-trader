@@ -470,3 +470,43 @@ def test_green_admission_selects_one_best_per_coin(env, monkeypatch):
         c["beats_luck"] = False
     reg.kv_set("universe_screen", u)
     assert not life.build_manifest([], set(), False).sleeves_for(pair)
+
+
+def test_owner_uma_admission_keeps_open_trade_and_other_green_coin(env, monkeypatch):
+    from aitrader.lifecycle import OWNER_UMA_BB, UMA_PAIR
+    from aitrader.web import desks_api
+
+    s, reg = env
+    monkeypatch.setenv("DEMO_PASSED_ONLY", "1")
+    life = Lifecycle(Settings(data_dir=s.data_dir, app_dir=ROOT), reg)
+    other = "BTC/USDT:USDT"
+    apply_universe(s, reg, universe_doc(**merged(sv(UMA_PAIR, 3.0, 60, 10, 0.9), sv(other, 3.0, 60, 10, 0.9))))
+    uni = reg.kv_get("universe_screen")
+    for candidates in uni["coins"].values():
+        candidates[0]["beats_luck"] = True
+    reg.kv_set("universe_screen", uni)
+    before = life.build_manifest([], set(), False)
+    old_uma = before.sleeves_for(UMA_PAIR)[0]
+    other_id = before.sleeves_for(other)[0].id
+
+    life.import_external(ROOT / "research" / "external")
+    open_trades = [{"enter_tag": old_uma.id, "pair": UMA_PAIR}]
+    after = life.build_manifest(open_trades, set(), False)
+    assert [sl.id for sl in after.sleeves_for(UMA_PAIR)] == [OWNER_UMA_BB]
+    uma = after.by_id(OWNER_UMA_BB)
+    assert (uma.timeframe, uma.sides, uma.leverage, uma.risk, uma.score) == (
+        "2h", ["long", "short"], 1, life.lc.risk_exploration, 0,
+    )
+    assert (uma.params["sl_atr"], uma.params["lab_tp"], uma.params["lab_trail"], uma.params["max_hold"]) == (2.8, 4, 2.8, 1000)
+    closing = after.by_id(old_uma.id)
+    assert closing.stage == "closing" and closing.params == old_uma.params and closing.timeframe == old_uma.timeframe
+    assert not closing.pairs
+    assert after.sleeves_for(other)[0].id == other_id
+    assert life.passed_all_checks() == {old_uma.id, other_id}
+    active = {x.id: x.pairs for x in after.sleeves if x.accept_entries}
+    view = desks_api.overview(reg, open_trades, active, passed_only=True)
+    pick = next(x for desk in view["desks"] for x in desk["picks"] if x["id"] == OWNER_UMA_BB)
+    assert pick["demo_active"] and pick["manual"] and not pick["luck"]
+    excluded = life.build_manifest(open_trades, {UMA_PAIR}, True)
+    assert excluded.entries_paused and not excluded.sleeves_for(UMA_PAIR)
+    assert excluded.by_id(old_uma.id).stage == "closing"

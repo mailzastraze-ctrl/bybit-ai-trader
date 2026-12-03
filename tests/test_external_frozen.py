@@ -26,3 +26,21 @@ def test_frozen_candidates_map_without_clipping():
         s = get_family("external_frozen").populate(d,p)
         assert len(s) == len(d)
         assert all(k in s for k in ("long_sig","short_sig","exit_long_sig","exit_short_sig"))
+
+
+def test_demo_uma_uses_native_bollinger_signals_and_preserves_hold():
+    from aitrader.families.external import MODELS
+
+    data = json.loads(Path("research/external/owner-uma-2h-bb20-275.json").read_text())
+    family = get_family(data["family"])
+    p = family.normalize(data["params"])
+    assert {name: p[name] for name in data["params"]} == data["params"]
+    assert MODELS[p["ext_model"]] == "bb_revert_275"
+    close = pd.Series(100.0 + np.sin(np.arange(100) / 3))
+    close.iloc[31], close.iloc[67] = 88, 111
+    frame = pd.DataFrame({"close": close, "open": close, "high": close + 0.5, "low": close - 0.5})
+    actual = family.populate(frame, p)
+    want = get_family("bb_revert").populate(frame, {"br_len": 20, "br_mult": 2.75})
+    cols = ["long_sig", "short_sig", "exit_long_sig", "exit_short_sig"]
+    pd.testing.assert_frame_equal(actual[cols], want[cols])
+    assert actual["long_sig"].any() and actual["short_sig"].any()

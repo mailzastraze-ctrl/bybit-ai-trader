@@ -10,7 +10,7 @@ from datetime import timedelta
 from aitrader import desks as D
 from aitrader import evidence as EV
 from aitrader import tradfi
-from aitrader.families import FAMILIES
+from aitrader.families import FAMILIES, get_family
 from aitrader.learner import live_metrics
 from aitrader.manifest import STAGE_PRIORITY, Manifest, Sleeve, write_pairlist
 from aitrader.realism import real_pnl
@@ -26,6 +26,8 @@ BOT_TIMEFRAMES = ("15m", "1h", "2h", "4h", "6h", "12h")
 BOOT_PAIRS = ["BTC/USDT:USDT", "ETH/USDT:USDT", "SOL/USDT:USDT", "XRP/USDT:USDT",
               "DOGE/USDT:USDT", "BNB/USDT:USDT", "ADA/USDT:USDT", "LINK/USDT:USDT"]
 DEPLOYED = ("production", "eligible", "incubation", "exploration")
+OWNER_UMA_BB = "owner-uma-2h-bb20-275"
+UMA_PAIR = "UMA/USDT:USDT"
 
 
 def _days_since(ts: str | None) -> float:
@@ -90,8 +92,9 @@ class Lifecycle:
         for f in sorted(Path(directory).glob("*.json")):
             try:
                 d = json.loads(f.read_text())
-                fam = FAMILIES[d["family"]]
-            except (OSError, json.JSONDecodeError, KeyError):
+                family = d["family"]
+                fam = get_family(family) if d.get("id") == OWNER_UMA_BB else FAMILIES[family]
+            except (OSError, ValueError, KeyError):
                 continue
             old = d.get("supersedes")  # a corrected version of an earlier import (e.g. exact exits)
             if old and self.reg.one("SELECT id FROM strategies WHERE id=? AND stage != 'retired'", (old,)):
@@ -718,7 +721,7 @@ class Lifecycle:
         sleeves += self.tradfi_sleeves(excluded, scale)  # independent lane: its own instruments, outside the crypto slots
         if self.lc.demo_passed_only:  # owner 01.12: only strategies that passed every check open trades
             ok = self.passed_all_checks()  # owner 01.12 13:43: «все стратегии с этой галочкой сразу допускаются к торговле»
-            sleeves = [x for x in sleeves if x.id in ok]
+            sleeves = [x for x in sleeves if x.id in ok or (x.id == OWNER_UMA_BB and x.pairs == [UMA_PAIR])]
         # retired sleeves that still hold positions keep managing them (no new entries)
         live_ids = {s.id for s in sleeves}
         tf_cfg = self.reg.kv_get("tradfi_cfg") or {}
@@ -1045,6 +1048,21 @@ class Lifecycle:
         candidates.sort(key=lambda pc: (-float(pc[1].get("desk_score") or 0), pc[0], pc[1]["id"]))
         by: dict[str, Sleeve] = {}
         active: dict[str, dict] = {}
+
+        def admit(pair: str, row: dict, timeframe: str, note: str) -> None:
+            sid = row["id"]
+            by[sid] = Sleeve(id=sid, family=row["family"], params=row["params"], pairs=[pair], lead=[pair],
+                             stage="exploration", risk=round(self.risk_for("exploration") * scale, 6),
+                             leverage=self.lc.leverage, sides=row.get("sides") or ["long", "short"],
+                             score=float(row.get("score") or 0), timeframe=timeframe, note=note)
+            active[pair] = {"picks": [{"strategy": sid}]}
+
+        # Owner's explicit Demo assignment, kept separate from the lab's green exam.
+        if UMA_PAIR not in excluded and self.lc.max_whitelist > 0:
+            manual = self.reg.one("SELECT * FROM strategies WHERE id=? AND stage != 'retired'", (OWNER_UMA_BB,))
+            if manual and manual["family"] == "external_frozen" and manual["pairs"] == [UMA_PAIR]:
+                admit(UMA_PAIR, manual, "2h", "owner demo: UMA Bollinger 20 / 2.75σ")
+
         for pair, c in candidates:
             sid = c["id"]
             if sid in by or pair in active or len(active) >= self.lc.max_whitelist:
@@ -1060,12 +1078,7 @@ class Lifecycle:
             except (KeyError, TypeError, ValueError) as e:
                 log.warning("green demo admission %s: %s", sid, e)
                 continue
-            by[sid] = Sleeve(id=sid, family=r["family"], params=r["params"], pairs=[pair], lead=[pair],
-                             stage="exploration", risk=round(self.risk_for("exploration") * scale, 6),
-                             leverage=self.lc.leverage, sides=r.get("sides") or ["long", "short"],
-                             score=float(c.get("desk_score") or 0), timeframe=c["timeframe"],
-                             note=f"green exam: {D.coin_name(pair)}")
-            active.setdefault(pair, {"picks": []})["picks"].append({"strategy": sid})
+            admit(pair, {**r, "score": c.get("desk_score")}, c["timeframe"], f"green exam: {D.coin_name(pair)}")
         self.sync_desk_stages(active)
         return list(by.values())
 
@@ -1226,6 +1239,10 @@ class Lifecycle:
             return False
         manifest.version = old.version
         manifest.save(self.s.manifest_path)
+        uma = next((sl for sl in manifest.sleeves if sl.id == OWNER_UMA_BB and UMA_PAIR in sl.pairs), None)
+        if uma and not any(sl.id == OWNER_UMA_BB and UMA_PAIR in sl.pairs for sl in old.sleeves):
+            log.info("Bybit Demo activated %s on %s (%s), risk=%g, leverage=%g, entries_paused=%s",
+                     uma.id, UMA_PAIR, uma.timeframe, uma.risk, uma.leverage, manifest.entries_paused)
         self.reg.event("lifecycle", f"manifest v{manifest.version}: "
                        + ", ".join(f"{s.id}[{s.stage}:{len(s.pairs)}]" for s in manifest.sleeves))
         return True

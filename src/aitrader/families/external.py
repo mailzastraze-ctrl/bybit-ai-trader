@@ -8,9 +8,10 @@ import numpy as np
 import pandas as pd
 
 from aitrader import indicators as ta
+from aitrader.families import BB_REVERT
 from aitrader.families.base import Family, Param
 
-MODELS = ["macd_adx","macd","macd_ema","false","grok_macd","grok_don","grok_rsi","grok_ema"]
+MODELS = ["macd_adx","macd","macd_ema","false","grok_macd","grok_don","grok_rsi","grok_ema","bb_revert_275"]
 
 def _seeded(s: pd.Series, n: int, alpha: float) -> pd.Series:
     """Native engine EMA/Wilder: SMA seed, then recursive update."""
@@ -54,6 +55,8 @@ def _rsi(c, n):
 
 def signals(df, p):
     model = MODELS[int(p["ext_model"])]
+    if model == "bb_revert_275":
+        return BB_REVERT.signal_fn(df, {"br_len": p["ext_n"], "br_mult": 2.75})
     c = df.close
     no = pd.Series(False,index=df.index)
     le, se, lx, sx = no.copy(), no.copy(), no.copy(), no.copy()
@@ -104,4 +107,8 @@ EXTERNAL = Family(name="external_frozen",title="Frozen external candidate",
                                 _param("n",2,500,55),_param("lo",1,99,25),_param("hi",1,99,75)),
                   signal_fn=signals)
 # These are fixed configurations, not hyperoptable; keep full imported stop/target precision.
-object.__setattr__(EXTERNAL, "params", tuple(replace(p,decimals=6) if p.name in {"sl_atr","lab_tp","lab_trail"} else p for p in EXTERNAL.params))
+object.__setattr__(EXTERNAL, "params", tuple(
+    replace(p, high=1000) if p.name == "max_hold"
+    else replace(p, decimals=6) if p.name in {"sl_atr", "lab_tp", "lab_trail"}
+    else p for p in EXTERNAL.params
+))
