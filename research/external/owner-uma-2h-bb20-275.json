@@ -1,0 +1,33 @@
+{
+  "id": "owner-uma-2h-bb20-275",
+  "source": "Independent Bybit/Binance backtest, owner approved for Demo on 2026-12-03",
+  "family": "external_frozen",
+  "timeframe": "2h",
+  "pairs": ["UMA/USDT:USDT"],
+  "sides": ["long", "short"],
+  "owner": true,
+  "params": {
+    "ext_model": 8,
+    "ext_n": 20,
+    "exit_mode": 1,
+    "sl_atr": 2.8,
+    "lab_tp": 4,
+    "lab_trail": 2.8,
+    "max_hold": 1000,
+    "conv_w": 0,
+    "htf_trend": 0,
+    "vol_regime": 0,
+    "session": 0,
+    "no_weekend": 0,
+    "event_guard": 0
+  },
+  "provenance": {
+    "selected_on": "The 2.75σ band was selected in the Bybit UMA sensitivity check after comparing four neighbors of the 2.5σ variant.",
+    "frozen": "2026-12-03",
+    "seen_data": [
+      {"what": "Bybit UMAUSDT historical replay, including the early validation window", "from": "2024-01-01", "to": "2026-11-30"},
+      {"what": "Binance UMAUSDT replication for the same market regime", "from": "2025-01-01", "to": "2026-10-31"}
+    ],
+    "clean_evidence": "Clean evidence is the Demo forward test from the freeze only. Historical replications can reject, never confirm performance on new data."
+  }
+}

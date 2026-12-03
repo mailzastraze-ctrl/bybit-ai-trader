@@ -6,7 +6,7 @@ from __future__ import annotations
 import time
 
 from aitrader import desks as D
-from aitrader.lifecycle import Lifecycle
+from aitrader.lifecycle import OWNER_UMA_BB, UMA_PAIR, Lifecycle
 from aitrader.registry import Registry
 from aitrader.util import parse_dt
 from aitrader.web import names as N
@@ -80,6 +80,11 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
                 seen.add(c["id"])
             if picks:
                 coin_rows[pair] = {**d, "picks": picks}
+        if UMA_PAIR in sleeve_pairs.get(OWNER_UMA_BB, []):
+            d = coin_rows.get(UMA_PAIR) or {"pair": UMA_PAIR}
+            picks = [x for x in D.picks(d) if x["strategy"] != OWNER_UMA_BB]
+            picks.insert(0, {"strategy": OWNER_UMA_BB, "timeframe": "2h", "manual": True})
+            coin_rows[UMA_PAIR] = {**d, "picks": picks}
     mine = {x["strategy"] for d in coin_rows.values() for x in D.picks(d)}
     # history per strategy on its coin: the universe screen (PF, yearly return, luck) or the walk-forward record
     uni = {c["id"]: c for xs in screen_coins.values()
