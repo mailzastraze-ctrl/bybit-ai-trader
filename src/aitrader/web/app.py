@@ -14,11 +14,11 @@ from fastapi.staticfiles import StaticFiles
 
 from aitrader import lab as labsync
 from aitrader.ftclient import FtClient
-from aitrader.manifest import Manifest
+from aitrader.manifest import Manifest, manifest_loaded
 from aitrader.registry import Registry
 from aitrader.research.generator import Generator
 from aitrader.settings import get_settings
-from aitrader.util import parse_dt, utcnow
+from aitrader.util import parse_dt, read_json, utcnow
 
 S = get_settings()
 STATIC = Path(__file__).parent / "static"
@@ -96,7 +96,13 @@ def _safe(fn, default=None):
 
 @app.get("/healthz")
 def healthz() -> dict:
-    return {"ok": True}
+    return {"ok": True, "demo_manifest_loaded": manifest_loaded(S.manifest_path, Manifest.load(S.manifest_path))}
+
+
+def demo_book(man: Manifest, positions: list[dict] | None, up: bool, equity: float | None = None) -> dict:
+    from aitrader.web import demo
+    cfg = read_json(S.config_dir / "trade.json", {})
+    return demo.overview(reg(), man, positions, up, manifest_loaded(S.manifest_path, man), cfg, equity)
 
 
 @app.get("/", dependencies=[Depends(auth)])
@@ -128,7 +134,8 @@ def overview() -> dict:
     since = (reg().kv_get("desks") or {}).get("created")
     exp = [r for r in closed if since and (parse_dt(r.get("open_date")) or parse_dt("1970-01-01")) >= parse_dt(since)]
     from aitrader import perf
-    open_trades = _safe(c.status, []) if up else []
+    positions = _safe(c.status) if up else None
+    open_trades = positions or []
     return {
         "experiment": {"since": since, "epoch": (reg().kv_get("desks") or {}).get("epoch"), "closed_count": len(exp),
                        "closed_pnl": round(sum(float(r["profit_abs"] or 0) for r in exp), 2)},
@@ -146,6 +153,7 @@ def overview() -> dict:
         "kill_switch": reg().kv_get("kill_since"),
         "entries_paused": man.entries_paused,
         "manifest": man.to_dict(),
+        "demo_book": demo_book(man, positions, up, eq[-1]["equity"] if eq else None),
         "closed_count": len(closed),
         "closed_pnl": round(sum(float(r["profit_abs"] or 0) for r in closed), 2),
         "events": reg().q("SELECT * FROM events ORDER BY id DESC LIMIT 12"),
@@ -235,12 +243,18 @@ def desks_overview() -> dict:
     from aitrader.web import desks_api
     c = ft()
     man = Manifest.load(S.manifest_path)
-    out = desks_api.overview(reg(), _safe(c.status, []) if c.ping() else [],
-                             {sl.id: sl.pairs for sl in man.sleeves if sl.stage != "closing"},
-                             _safe(lambda: desks_api.evidence(_life()), {}), passed_only=S.lifecycle.demo_passed_only)
+    up = c.ping()
+    positions = _safe(c.status) if up else None
+    eq = reg().one("SELECT equity FROM equity ORDER BY ts DESC LIMIT 1")
+    book = demo_book(man, positions, up, eq.get("equity") if eq else None)
+    out = desks_api.overview(reg(), positions or [],
+                             {sl.id: sl.pairs for sl in man.sleeves if sl.accept_entries},
+                             _safe(lambda: desks_api.evidence(_life()), {}), passed_only=S.lifecycle.demo_passed_only,
+                             assignments=book["rows"])
     # owner 01.12.2026: only strategies that passed every check open trades on demo
     out["passed_only"] = S.lifecycle.demo_passed_only
-    out["trading_now"] = sorted({p for sl in man.sleeves if sl.stage != "closing" for p in sl.pairs})
+    out["trading_now"] = sorted(man.entry_pairs()) if book["state"] == "ready" else []
+    out["demo_book"] = book
     return out
 
 
@@ -356,6 +370,8 @@ def desk_coins() -> dict:
 async def desk_set(request: Request) -> dict:
     """The owner's choice for one coin: any strategies from its list of best (empty = no entries)."""
     from aitrader.web import desks_api
+    if S.lifecycle.demo_passed_only:
+        raise HTTPException(409, "В этом режиме состав демо обновляется по результатам экзамена.")
     body = await request.json()
     pair, ids = body.get("pair"), body.get("strategies")
     if not isinstance(pair, str) or not isinstance(ids, list) or not all(isinstance(x, str) for x in ids) or len(ids) > 10:

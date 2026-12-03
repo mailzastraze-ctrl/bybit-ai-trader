@@ -22,7 +22,7 @@ def client(tmp_path, monkeypatch):
 
 
 def test_auth_and_endpoints(client):
-    assert client.get("/healthz").json() == {"ok": True}
+    assert client.get("/healthz").json() == {"ok": True, "demo_manifest_loaded": False}
     assert client.get("/api/overview").status_code == 401
     assert client.get("/api/overview", auth=("admin", "wrong")).status_code == 401
     a = ("admin", "pw")

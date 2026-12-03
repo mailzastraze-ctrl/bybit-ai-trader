@@ -248,8 +248,12 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--card2)}
     <h2>Надёжные сигналы по всему рынку · лаборатория <span class="sub">одно правило на всех монетах Bybit, только сильные сигналы, 6 проверок на везение</span></h2>
     <div id="evOverview"><div class="empty">Загрузка…</div></div>
   </section>
+  <section class="card c12" data-tab="overview strategies">
+    <h2>Стратегии на Bybit Demo <span class="sub" id="demoNowSub"></span></h2>
+    <div class="scroll" id="demoNow"><div class="empty">Загрузка…</div></div>
+  </section>
   <section class="card c12 company" data-tab="overview strategies">
-    <h2>Компания в целом — чего ждать и что есть <span class="sub" id="coSub"></span></h2>
+    <h2>Результаты на истории и на демо <span class="sub" id="coSub"></span></h2>
     <div id="company"><div class="empty">Считаю…</div></div>
   </section>
   <section class="card c12" data-tab="overview">
@@ -268,7 +272,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--card2)}
     <h2>Монеты и их стратегии <span class="sub" id="deskSub"></span></h2>
     <p class="dim" style="margin:0 0 10px;font-size:12.5px">Все цифры — на этой монете. Нажмите на строку — график монеты со сделками демо и бэктеста на истории.</p>
     <div class="toolbar"><input id="deskQ" class="search" placeholder="Поиск монеты…" autocomplete="off">
-      <span class="seg" id="deskF"><button data-f="all" class="on">Все</button><button data-f="pos">В позиции</button><button data-f="luck">Прошли проверку</button><button data-f="demo">С демо-сделками</button></span>
+      <span class="seg" id="deskF"><button data-f="all" class="on">Все</button><button data-f="demo">На демо сейчас</button><button data-f="pos">В позиции</button><button data-f="luck">Прошли проверку</button><button data-f="closed">С закрытыми сделками</button></span>
       <span style="flex:1"></span><button class="btn" id="addCoin">+ Добавить монету</button><a class="btn" href="/explorer">Вся база стратегий ↗</a></div>
     <div id="desks"></div>
     <h2 style="margin:22px 0 4px" id="tradfiH">TradFi — акции, ETF, металлы, нефть</h2>

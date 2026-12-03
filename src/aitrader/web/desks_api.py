@@ -53,7 +53,7 @@ def _on_coin(ev: dict, pair: str) -> dict[str, D.Option]:
 
 
 def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, list[str]] | None = None,
-             ev: dict | None = None, passed_only: bool = False) -> dict:
+             ev: dict | None = None, passed_only: bool = False, assignments: list[dict] | None = None) -> dict:
     """Each coin: its strategy (or the owner's strategies) and the guests trading it, every number
     on THIS coin only (owner, 23.11: figures across all of a strategy's coins blur the picture)."""
     st = reg.kv_get("desks") or {}
@@ -61,6 +61,7 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
     live = _live(reg, st.get("created"))
     pos = {t.get("pair"): t for t in open_trades or [] if isinstance(t, dict)}
     sleeve_pairs = sleeve_pairs or {}
+    runtime = {(r["id"], r["pair"]): r for r in assignments or []}
     # In green-only mode the latest exam, not the frozen assignment, decides admission.
     # Keep old desk rows visible for their history, and append new green rows without writing desks.
     coin_rows = dict(st.get("coins") or {})
@@ -80,11 +81,20 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
                 seen.add(c["id"])
             if picks:
                 coin_rows[pair] = {**d, "picks": picks}
-        if UMA_PAIR in sleeve_pairs.get(OWNER_UMA_BB, []):
-            d = coin_rows.get(UMA_PAIR) or {"pair": UMA_PAIR}
-            picks = [x for x in D.picks(d) if x["strategy"] != OWNER_UMA_BB]
-            picks.insert(0, {"strategy": OWNER_UMA_BB, "timeframe": "2h", "manual": True})
-            coin_rows[UMA_PAIR] = {**d, "picks": picks}
+    from aitrader import tradfi
+    for (sid, pair), active in runtime.items():
+        if not sid or tradfi.is_tradfi(pair):
+            continue
+        d = coin_rows.get(pair) or {"pair": pair}
+        picks = list(D.picks(d))
+        if not any(p["strategy"] == sid for p in picks):
+            picks.insert(0, {"strategy": sid, "timeframe": active["timeframe"], "manual": active["manual"]})
+            coin_rows[pair] = {**d, "picks": picks}
+    if assignments is None and UMA_PAIR in sleeve_pairs.get(OWNER_UMA_BB, []):
+        d = coin_rows.get(UMA_PAIR) or {"pair": UMA_PAIR}
+        picks = [x for x in D.picks(d) if x["strategy"] != OWNER_UMA_BB]
+        picks.insert(0, {"strategy": OWNER_UMA_BB, "timeframe": "2h", "manual": True})
+        coin_rows[UMA_PAIR] = {**d, "picks": picks}
     mine = {x["strategy"] for d in coin_rows.values() for x in D.picks(d)}
     # history per strategy on its coin: the universe screen (PF, yearly return, luck) or the walk-forward record
     uni = {c["id"]: c for xs in screen_coins.values()
@@ -110,11 +120,17 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
         here = _on_coin(ev, pair)
         ps = []
         for x in D.picks(d):
-            ps.append({"id": x["strategy"], **_label(nm, x["strategy"]), "timeframe": x.get("timeframe"),
+            sid = x["strategy"]
+            state = runtime.get((sid, pair)) or {}
+            label = _label(nm, sid)
+            if state.get("method"):
+                label["method"] = state["method"]
+            ps.append({"id": sid, **label, "timeframe": state.get("timeframe") or x.get("timeframe"),
                        "bucket": x.get("bucket"), "per_month": x.get("per_month"), "pnl_month": x.get("pnl_month"),
-                       "max_dd": x.get("max_dd"), "oos_trades": x.get("oos_trades"), "manual": bool(x.get("manual")),
-                       "demo": demo(x["strategy"], pair), "demo_active": pair in sleeve_pairs.get(x["strategy"], []),
-                       **hist(x["strategy"])})
+                       "max_dd": x.get("max_dd"), "oos_trades": x.get("oos_trades"), "manual": bool(state.get("manual") or x.get("manual")),
+                       "demo": demo(sid, pair), "demo_active": pair in sleeve_pairs.get(sid, []),
+                       "demo_status": state.get("status"), "demo_position": state.get("position"), **hist(sid)})
+        ps.sort(key=lambda p: (not p["demo_active"], not p["demo_position"]))
         own = {p["id"] for p in ps}
         guests = []
         for sid in sorted(s for s, cs in sleeve_pairs.items() if pair in (cs or []) and s not in own and s in mine):

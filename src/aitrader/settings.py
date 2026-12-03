@@ -7,6 +7,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 MAX_LEVERAGE = 1.0  # owner's rule (2026-11-20): never trade with leverage
+EQUAL_DEMO_LEVERAGE = 2.0
+
+
+def equal_demo_margin(config: dict) -> bool:
+    return (config.get("exchange", {}).get("demo_trading") is True
+            and config.get("aitrader", {}).get("stake_mode") == "equal_demo_margin")
 
 
 def _env(name: str, default: str) -> str:

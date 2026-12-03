@@ -51,7 +51,7 @@ document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => setTa
 // ---------------------------------------------------------------------------- шапка + KPI
 function renderHeader() {
   const ov = S.ov || {}, rs = S.rs || {};
-  chip("#chBot", ov.bot_up ? "good live" : "crit", ov.bot_up ? "Бот торгует · Bybit Demo" : "Бот не отвечает");
+  chip("#chBot", ov.bot_up ? "good live" : "crit", ov.bot_up ? "Бот онлайн · Bybit Demo" : "Бот не отвечает");
   const running = (rs.experiments || []).filter((e) => e.status === "running" && e.progress?.stage !== "evaluated").length;
   chip("#chLab", labActive() ? "good live" : rs.paused ? "warn" : "", labActive() ? `Лаборатория: ${running} ${plural(running, "опыт идёт", "опыта идут", "опытов идут")}` : rs.paused ? "Лаборатория на паузе" : "Лаборатория между прогонами");
   const ks = ov.kill_switch, paused = ov.entries_paused;
@@ -65,9 +65,9 @@ function renderKpis() {
   const ch = now && dayAgo ? now / dayAgo - 1 : null;
   const open = ov.open_trades || [], upnl = open.reduce((a, t) => a + (+t.profit_abs || 0), 0);
   const fw = S.fw || {}, rd = S.ready || {}, rsg = (G.goals || []).find((g) => g.id === "research");
-  const nTrading = (ov.manifest?.sleeves || []).filter((s) => s.stage !== "closing").length;
+  const nTrading = ov.demo_book?.strategies ?? 0;
   const fwLabel = {works: "Работает", not_working: "Не работает", inconclusive: "Неясно", early_positive: "Скорее +", early_negative: "Скорее −", too_early: "Сбор данных"}[fw.verdict] || "Сбор данных";
-  const coins = new Set((ov.manifest?.sleeves || []).filter((s) => s.stage !== "closing").flatMap((s) => s.pairs)).size;
+  const coins = ov.demo_book?.pairs ?? 0;
   const tr = S.trades?.closed || [], wins = tr.filter((t) => +t.profit_abs > 0).length;
   const sy = ov.system;
   const dShort = (iso) => new Date(iso).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
@@ -94,6 +94,33 @@ const span = (ms) => { const m = Math.max(0, Math.round(ms / 60000)); if (m < 60
 const whenRu = (iso) => new Date(iso).toLocaleString("ru-RU", {weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
 
 // ---------------------------------------------------------------------------- компания в целом
+const BOOK_STATUS = {ready: ["Допущена · ждёт сигнал", "good"], paused: ["Входы на паузе", "warn"],
+  syncing: ["Бот загружает список", "warn"], offline: ["Бот не отвечает", "crit"], closing: ["Только выход", "warn"]};
+function demoPosition(pos) {
+  if (!pos) return "—";
+  if (!pos.is_filled) return pill("Ордер ждёт исполнения", "warn");
+  const short = pos.side === "short";
+  return `${pill(short ? "Шорт" : "Лонг", short ? "crit" : "good")}${pos.leverage != null ? ` ${nf(pos.leverage, 1)}×` : ""}` +
+    (pos.profit_abs != null ? ` <span class="${cls(pos.profit_abs)}">${sgnUsd(+pos.profit_abs)}</span>` : "");
+}
+function renderDemoNow() {
+  const el = $("#demoNow");
+  if (!el || !["overview", "strategies"].includes(S.tab)) return;
+  const book = (S.tab === "strategies" ? S.desks?.demo_book : null) || S.ov?.demo_book;
+  if (!book) { el.innerHTML = `<div class="empty">Загрузка…</div>`; return; }
+  $("#demoNowSub").textContent = `${book.strategies} стратегий · ${book.pairs} монет с допуском · ` +
+    (book.open_positions == null ? "позиции недоступны" : `открыто позиций ${book.open_positions}`);
+  const {rows = []} = book;
+  const sizing = book.funding_mode === "equal_margin" && book.pairs > 0
+    ? `<div class="conote">На новый вход 1/${book.pairs} капитала (${pct(book.margin_fraction, 2)}) в марже при плече до ${nf(book.target_leverage, 1)}×` +
+      (book.target_margin == null ? "" : ` · маржа около ${usd(book.target_margin, 0)} · номинал до ${usd(book.target_notional, 0)}`) +
+      `.</div>` : "";
+  el.innerHTML = rows.length ? `<table><thead><tr><th>Монета</th><th>Стратегия</th><th>Таймфрейм</th><th>Новые входы</th><th>Позиция</th></tr></thead><tbody>` +
+    rows.map((r) => `<tr><td><b>${esc(r.coin)}</b></td><td>${r.id ? `<a href="/explorer#${encodeURIComponent(r.id)}">${esc(r.method)}</a>` : esc(r.method)}</td>` +
+      `<td>${esc(r.timeframe || "—")}</td><td>${pill(...(BOOK_STATUS[r.status] || ["Нет допуска", ""]))}</td><td>${demoPosition(r.position)}</td></tr>`).join("") +
+    `</tbody></table>${sizing}` : `<div class="empty">${book.state === "offline" ? "Бот не отвечает" : "В списке демо пока нет стратегий"}.</div>`;
+}
+
 // Owner, 29.11: the averages the system promises (trades a month, PF, return, drawdown) for the
 // strategies that trade, taken together – next to what the demo has actually delivered.
 function renderCompany() {
@@ -118,11 +145,10 @@ function renderCompany() {
     <td><span class="big ${cls(d.total)}">${sgnUsd(d.total).replace(/,\d\d \$/, " $")}</span><span class="s">итого с запуска</span></td>
     <td><span class="big neg">${d.max_dd_usdt ? "−" + nf(d.max_dd_usdt, 0) + " $" : "—"}</span><span class="s">${d.max_dd_pct != null ? P(-d.max_dd_pct, 2) + " капитала" : "максимальная"}</span></td></tr>`;
   $("#company").innerHTML = `<div class="scroll"><table class="co"><thead><tr><th></th><th>Сделок</th><th>PF</th><th>Прибыльных</th><th>Доход в месяц</th><th>Доход</th><th>Просадка</th></tr></thead><tbody>
-    ${promiseRow("Обещание истории — все стратегии", `${co.all?.strategies ?? 0} стратегий на ${co.coins} монетах: как они торговали на истории`, co.all)}
-    ${promiseRow("Обещание — только прошедшие проверку на везение", `${co.lucky?.strategies ?? 0} — их результат на истории лучше, чем у стратегий, найденных на перемешанной истории`, co.lucky)}
+    ${promiseRow("Бэктест — вся выборка", `${co.all?.strategies ?? 0} стратегий на ${co.coins} монетах`, co.all)}
+    ${promiseRow("Бэктест — прошли проверку на везение", `${co.lucky?.strategies ?? 0} стратегий отобрано на истории`, co.lucky)}
     ${fact}</tbody></table></div>
-    <div class="conote">Риск ${nf(co.risk * 100, 1)}% капитала на сделку (≈ ${usd(co.all?.risk_usdt, 0)} до стопа), убыток — полный стоп (на демо в среднем −1,06 R). Просадка — моделирование года сделок при независимых стратегиях; реальная больше: монеты часто входят в одну сторону одновременно.
-      <b>История завышает:</b> лучшую из ~1,5 млн вариантов видно задним числом — у ${co.coins - co.luck_ok} из ${co.coins} монет она не лучше случайности. Ориентир — строка «Демо — факт».</div>`;
+    <div class="conote">Строки бэктеста рассчитаны при фиксированном риске ${nf(co.risk * 100, 1)}% капитала на сделку. Ниже них показан фактический результат демо.</div>`;
   if ($("#coSub")) $("#coSub").textContent = co.equity ? `капитал ${usd(co.equity, 0)}` : "";
 }
 
@@ -156,7 +182,8 @@ function renderBrief() {
   const labLine = labActive() ? `идёт прогон лаборатории (${(rs.experiments || []).filter((e) => e.status === "running").length} опытов одновременно)` : "лаборатория между прогонами, следующий запустится сам";
   const auto = sc.swing_tested != null ? ` Автопоиск: принято ${sc.swing_survivors ?? 0} стратегий на ${sc.swing_coins_covered ?? 0} монетах.` : "";
   $("#brief").innerHTML = `<div class="head"><span class="dot ${status}"></span>${head}</div>
-    <p>Бот торгует на <b>Bybit Demo</b> (без плеча): ${sl.length} стратегий на ${coins} монетах, открыто ${open.length} ${plural(open.length, "позиция", "позиции", "позиций")}${open.length ? ` (<span class="${cls(upnl)}">${sgnUsd(upnl)}</span>)` : ""}.</p>
+    <p>На <b>Bybit Demo</b> в списке допуска ${ov.demo_book?.strategies ?? sl.length} стратегий на ${ov.demo_book?.pairs ?? coins} монетах.
+      ${ov.demo_book?.open_positions == null ? "Данные об открытых позициях недоступны." : `Открыто позиций ${ov.demo_book.open_positions}${open.length ? ` (<span class="${cls(upnl)}">${sgnUsd(upnl)}</span>)` : ""}.`}</p>
     <p>Исследования: ${labLine}; за 7 дней — ${(S.goals?.goals || []).find((g) => g.id === "research")?.value ?? 0} строгих проверок.${auto}</p>
     <p>Главный вопрос «может ли система зарабатывать»: ${fw.verdict === "works" ? "<b class=pos>да, форвард-тест подтвердил</b>" : fw.verdict === "not_working" ? "<b class=neg>пока нет</b>" : `копим данные — ${fw.top?.trades || 0} из ${fw.rules?.final_trades ?? 200} сделок форвард-теста`}.</p>
     <div class="upd">обновлено ${S.updated ? S.updated.toLocaleTimeString("ru-RU") : "—"} · данные обновляются каждые 10 секунд</div>`;
@@ -563,17 +590,20 @@ function renderDesks() {
   const d = S.desks;
   if (!d) { $("#desks").innerHTML = `<div class="empty">Загрузка…</div>`; return; }
   const all = d.desks || [];
-  const nPos = all.filter((k) => k.position).length, nLuck = all.filter((k) => (k.picks || []).some((p) => p.luck)).length;
-  const nDemo = all.reduce((a, k) => a + (k.picks || []).reduce((b, p) => b + (p.demo?.trades || 0), 0), 0);
-  $("#deskSub").textContent = `${all.length} монет · ${nLuck} прошли проверку на везение · в позиции ${nPos} · сделок на демо ${nDemo}` +
-    (d.created ? ` · эксперимент №${d.epoch} с ${new Date(d.created).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})}` : "") +
-    (d.passed_only ? ` · на демо торгует одна лучшая стратегия с галочкой «✓ прошла» на монету (сейчас: ${(d.trading_now || []).map(pair).join(", ") || "ни одной"}); остальные доживают открытые сделки` : "");
+  const nLuck = all.filter((k) => (k.picks || []).some((p) => p.luck)).length;
+  $("#deskSub").textContent = `${all.length} монет в базе · ${nLuck} с отметкой экзамена · ${d.demo_book?.pairs ?? 0} с допуском на демо`;
+  if ($("#addCoin")) $("#addCoin").hidden = !!d.passed_only;
   const q = (S.deskQ || "").trim().toUpperCase(), f = S.deskF || "all";
   safe(() => renderTradfi(d.tradfi || [], q, f));
   const keep = (k) => (!q || k.coin.toUpperCase().includes(q)) && (f === "all" || (f === "pos" && k.position) ||
-    (f === "luck" && (k.picks || []).some((p) => p.luck)) || (f === "demo" && (k.picks || []).some((p) => p.demo?.trades)));
+    (f === "luck" && (k.picks || []).some((p) => p.luck)) ||
+    (f === "demo" && ((k.picks || []).some((p) => p.demo_active || p.demo_position) || k.position)) ||
+    (f === "closed" && (k.picks || []).some((p) => p.demo?.trades)));
   const rows = [];
-  for (const k of all.filter(keep)) (k.picks.length ? k.picks : [null]).forEach((p, i) => rows.push({k, p, first: i === 0}));
+  for (const k of all.filter(keep)) {
+    const picks = k.picks.filter((p) => (f !== "demo" || p.demo_active || p.demo_position) && (f !== "closed" || p.demo?.trades));
+    (picks.length ? picks : [null]).forEach((p) => rows.push({k, p}));
+  }
   if (!rows.length) { $("#desks").innerHTML = `<div class="empty">${all.length ? "Ничего не найдено." : "Столы ещё не назначены."}</div>`; return; }
   const code = (x) => x.code != null ? `#${esc(x.code)}` : "";
   const demoTxt = (dm) => dm && dm.trades ? `${dm.trades} · <span class="${cls(dm.pnl)}">${sgnUsd(dm.pnl)}</span>` : `<span class="dim">0</span>`;
@@ -583,15 +613,16 @@ function renderDesks() {
     <th class="r">PF<br><span class="dim">история</span></th><th class="r">Доход в год<br><span class="dim">история</span></th>
     <th class="r">Прибыльных<br><span class="dim">история</span></th><th class="r">Просадка<br><span class="dim">история</span></th>
     <th class="r">Сделок в месяц<br><span class="dim">на монете</span></th><th>Проверка<br><span class="dim">на везение</span></th>
-    <th class="r">Демо<br><span class="dim">сделок · P&L</span></th><th>Сейчас</th><th class="nosort"></th></tr></thead><tbody>${rows.map(({k, p, first}) => {
-      const pos = k.position;
-      const now = pos ? `${pill(pos.side === "short" ? "шорт" : "лонг", pos.side === "short" ? "crit" : "good")} <span class="${cls(pos.profit_abs)}">${sgnUsd(+pos.profit_abs || 0)}</span>` +
-        (pos.tag && p && pos.tag !== p.id ? `<div class="dim">${pos.guest ? "гость" : "позиция"} ${esc(pos.code ? "#" + pos.code : pos.method || pos.tag)}</div>` : "") : p && d.passed_only && !p.demo_active ? `<span class="dim">${p.luck ? ((k.picks || []).some(x => x.demo_active) ? "резерв" : "нет допуска") : "новых входов нет"}</span>` : `<span class="dim">ждёт вход</span>`;
+    <th class="r">Демо<br><span class="dim">сделок · P&L</span></th><th>Сейчас</th><th class="nosort"></th></tr></thead><tbody>${rows.map(({k, p}) => {
+      const pos = p?.demo_position || (!p && k.position ? {...k.position, is_filled: true} : null);
+      const now = (p?.demo_status ? pill(...(BOOK_STATUS[p.demo_status] || ["Нет допуска", ""])) : `<span class="dim">Нет допуска</span>`) +
+        (pos ? ` ${demoPosition(pos)}` : "");
+      const choose = d.passed_only ? "" : `<button class="btn" data-pick="${esc(k.pair)}">Выбрать</button>`;
       const tf = p?.timeframe || "1h";
       if (!p) return `<tr class="click" data-chart="${esc(k.pair)}" data-tf="1h"><td><b>${esc(k.coin)}</b></td><td class="dim">не торгует (выбрано: ничего)</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td>—</td><td class="r">—</td><td>${now}</td>
-        <td><button class="btn" data-pick="${esc(k.pair)}">Выбрать</button></td></tr>`;
+        <td>${choose}</td></tr>`;
       return `<tr class="click" data-chart="${esc(k.pair)}" data-tf="${esc(tf)}" data-sid="${esc(p.id)}"><td data-v="${esc(k.coin)}"><b>${esc(k.coin)}</b>${p.manual ? ` ${pill("ваш выбор", "good")}` : ""}</td>
-        <td data-v="${esc(p.code ?? "")}"><a class="mono" href="/explorer#${esc(p.id)}">${code(p) || "—"}</a> ${esc(p.method)}${d.passed_only && p.demo_active ? ` ${pill("Demo · лучшая", "good")}` : d.passed_only && p.luck && (k.picks || []).some(x => x.demo_active) ? ` ${pill("резерв")}` : ""}</td>
+        <td data-v="${esc(p.code ?? "")}"><a class="mono" href="/explorer#${esc(p.id)}">${code(p) || "—"}</a> ${esc(p.method)}${d.passed_only && !p.demo_active && p.luck && (k.picks || []).some(x => x.demo_active) ? ` ${pill("резерв")}` : ""}</td>
         <td class="r num ${p.pf != null && p.pf >= 1 ? "" : "neg"}" data-v="${p.pf ?? -1}">${p.pf != null ? nf(p.pf, 2) : "—"}</td>
         <td class="r num ${cls(p.ret_year)}" data-v="${p.ret_year ?? -1e9}">${p.ret_year != null ? (p.ret_year > 0 ? "+" : "") + nf(p.ret_year, 1) + "%" : "—"}</td>
         <td class="r num" data-v="${p.win ?? -1}">${p.win != null ? Math.round(p.win) + "%" : "—"}</td>
@@ -599,7 +630,7 @@ function renderDesks() {
         <td class="r num" data-v="${p.per_month ?? -1}">${p.per_month != null ? nf(p.per_month, 1) : "—"}</td>
         <td data-v="${p.luck ? 1 : 0}">${luckTxt(p)}</td>
         <td class="r num" data-v="${p.demo?.pnl ?? 0}">${demoTxt(p.demo)}</td><td>${now}</td>
-        <td><button class="btn" data-pick="${esc(k.pair)}">Выбрать</button></td></tr>`;
+        <td>${choose}</td></tr>`;
     }).join("")}</tbody></table>`;
   document.querySelectorAll("#desks [data-pick]").forEach((b) => b.onclick = (e) => { e.stopPropagation(); openDeskChooser(b.dataset.pick); });
   document.querySelectorAll("#desks a").forEach((a) => a.onclick = (e) => e.stopPropagation());
@@ -613,7 +644,7 @@ function renderDesks() {
 function renderTradfi(all, q, f) {
   const el = $("#tradfiDesks"); if (!el) return;
   const keep = (r) => (!q || r.coin.toUpperCase().includes(q) || String(r.name || "").toUpperCase().includes(q)) &&
-    (f === "all" || (f === "pos" && r.position) || (f === "demo" && r.demo?.trades));
+    (f === "all" || (f === "pos" && r.position) || f === "demo" || (f === "closed" && r.demo?.trades));
   const rows = all.filter(keep);
   $("#tradfiH").style.display = all.length ? "" : "none";
   if (!rows.length) { el.innerHTML = all.length ? `<div class="empty">Ничего не найдено.</div>` : ""; return; }
@@ -731,7 +762,7 @@ function renderEventLab() { if (window.EventLab) EventLab.render(); }
 function renderSearch3() { if (window.Search3) Search3.render(); }
 function renderFlow() { if (window.Flow) Flow.render(); }
 function renderClassic() { if (window.Classic) Classic.render(); }
-function renderAll() { [renderHeader, renderKpis, renderCompany, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderEventLab, renderSearch3, renderFlow, renderClassic, renderTrades].forEach(safe); }
+function renderAll() { [renderHeader, renderKpis, renderDemoNow, renderCompany, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderEventLab, renderSearch3, renderFlow, renderClassic, renderTrades].forEach(safe); }
 async function fast() {
   try {
     const [ov, rs, desks] = await Promise.all([api("/api/overview"), api("/api/research"),

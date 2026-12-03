@@ -182,6 +182,14 @@ def size_multiplier(conviction: float, conv_w: float) -> float:
     return (1.0 - w) + w * c
 
 
+def stake_for_equal_margin(equity: float, count: int, min_stake: float | None, max_stake: float) -> float:
+    """Return collateral, not position notional. Leave room for Freqtrade's exchange/wallet cap."""
+    if count <= 0 or not math.isfinite(equity) or equity <= 0 or math.isnan(max_stake):
+        return 0.0
+    stake = min(equity / count, max_stake)
+    return stake if stake > 0 and stake >= (min_stake or 0.0) else 0.0
+
+
 def stake_for_risk(
     *,
     equity: float,
