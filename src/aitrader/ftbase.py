@@ -411,6 +411,8 @@ class AIBase(IStrategy):
             ex = getattr(dp, "_exchange", None) if dp is not None else None
             n = sum(demoguard.guard(getattr(ex, a, None)) for a in ("_api", "_api_async"))
             logger.info("demo guard: %d Bybit client(s) may sign requests only for the demo host", n)
+            if equal_demo_margin(self.config):
+                logger.info("Bybit Demo equal-margin active: 1/N collateral, %.0fx target leverage", EQUAL_DEMO_LEVERAGE)
 
     # ------------------------------------------------------------------ signals
     def populate_indicators(self, dataframe: pd.DataFrame, metadata: dict) -> pd.DataFrame:
@@ -892,6 +894,15 @@ class AIBase(IStrategy):
             return True
         if self.config.get("runmode") not in (RunMode.LIVE, RunMode.DRY_RUN):
             return True
+        count = self._equal_margin_pair_count()
+        if count is not None:
+            # This Demo experiment allocates one share of wallet collateral to each admitted
+            # asset. A stop-risk or direction cap would veto that sizing for simultaneous signals.
+            sleeve = self.sleeve_by_tag(pair, entry_tag) if entry_tag else None
+            if not count or sleeve is None or side not in sleeve.sides:
+                return self._decline(entry_tag, pair, side, "inactive_pair")
+            self._journal("cfm", entry_tag, pair, side, "accepted")
+            return True
         cfg = self.config.get("aitrader", {})
         max_risk = float(cfg.get("max_open_risk", 0.03))
         max_side = int(cfg.get("max_same_side", 7))
@@ -916,15 +927,15 @@ class AIBase(IStrategy):
             sleeve = self.sleeve_by_tag(pair, entry_tag)
             new_risk = self._entry_risk(pair, sleeve, amount, equity)
             if open_risk + new_risk > max_risk * equity:
-                logger.info("portfolio limit: %s %s skipped (open risk %.2f%% of equity, cap %.1f%%)", side, pair,
-                            100 * open_risk / equity, 100 * max_risk)
+                logger.info("portfolio limit: %s %s skipped (open risk %.2f%% + order %.2f%%, cap %.1f%%)", side, pair,
+                            100 * open_risk / equity, 100 * new_risk / equity, 100 * max_risk)
                 return self._decline(entry_tag, pair, side, "open_risk")
             # one direction is close to one bet (crypto moves together): cap the risk per side too
             side_risk = sum(self._trade_risk(t, equity) for t in trades if bool(t.is_short) == short)
             max_side_risk = float(cfg.get("max_side_risk", max_risk / 2))
             if side_risk + new_risk > max_side_risk * equity:
-                logger.info("portfolio limit: %s %s skipped (%s risk %.2f%% of equity, cap %.1f%% per side)", side, pair,
-                            side, 100 * side_risk / equity, 100 * max_side_risk)
+                logger.info("portfolio limit: %s %s skipped (%s risk %.2f%% + order %.2f%%, cap %.1f%%)", side, pair,
+                            side, 100 * side_risk / equity, 100 * new_risk / equity, 100 * max_side_risk)
                 return self._decline(entry_tag, pair, side, "side_risk")
             if new_sleeve is not None and new_sleeve.stage == "exploration":
                 max_ex_risk = float(cfg.get("max_explore_risk", max_risk * 0.375))

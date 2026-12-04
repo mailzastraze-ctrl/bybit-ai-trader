@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-04 — equal-margin entries on Bybit Demo
+
+The equal-margin Demo experiment sizes a new signal at one share of the current wallet collateral per admitted asset, with target leverage 2×. In this mode an entry confirmed for the current manifest no longer runs through the separate directional, total stop-risk and exploration caps for risk-sized accounts. The exchange-backed wallet check, one-position-per-pair rule, pause and protective stops still apply. The signal check reports an explicit portfolio refusal separately from a signal with no recorded entry.
+
 ## 2026-12-02 — one green winner per coin
 Owner clarified that automatic admission must select exactly one best passed configuration per coin, not every green variant. Rank by existing desk_score (CAGR / DD × equity R²); other green variants remain in research reserve. A displaced strategy's open trade continues under its own rules. No changes to research gates, risk, leverage, stops or experiment history.
 

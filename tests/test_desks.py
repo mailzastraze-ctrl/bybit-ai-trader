@@ -275,6 +275,14 @@ def test_signal_check_finds_signals_the_bot_never_acted_on(env):
     assert "signals not acted on 3" in observe.red_flags(reg, now)
     assert observe.sigcheck_line(reg).startswith("SIGCHECK since=") and "SOL:c 3" in observe.sigcheck_line(reg)
 
+    decision = {"s": "c", "p": "SOL/USDT:USDT", "d": "long", "k": "cfm"}
+    blocked = decision | {"ts": iso(now - timedelta(minutes=44)), "o": "side_risk"}
+    retried = decision | {"ts": iso(now - timedelta(minutes=43)), "o": "accepted"}
+    checked = observe.signal_check(candles, trades, iso(start), now, journal=[blocked])
+    assert (checked["missed"], checked["blocked"], checked["blocked_by"]) == (2, 1, {"side_risk": 1})
+    checked = observe.signal_check(candles, trades, iso(start), now, journal=[blocked, retried])
+    assert (checked["missed"], checked["blocked"]) == (3, 0)
+
     class FT:
         def pair_candles(self, pair, tf, limit):
             assert tf == "15m" and 8 < limit <= 700
