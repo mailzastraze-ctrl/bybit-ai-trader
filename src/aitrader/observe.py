@@ -34,9 +34,10 @@ MISSED_RU = {
     "open_risk": "лимит общего риска",
     "side_risk": "лимит риска на сторону",
     "explore_risk": "лимит риска разведки",
+    "inactive_pair": "стратегия больше не допущена к входу",
     "not_entered": "не вошёл (лимит бота, размер, заявка)",
 }
-REJECTS = {"side_count", "explore_count", "open_risk", "side_risk", "explore_risk"}
+REJECTS = {"side_count", "explore_count", "open_risk", "side_risk", "explore_risk", "inactive_pair"}
 
 
 # ---------------------------------------------------------------------- signal journal
@@ -475,12 +476,13 @@ SIGNAL_GAP_ALARM = 3  # entry signals the bot's own strategy shows on its own ca
 
 
 def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, grace_min: int = 40,
-                 active_since: dict | None = None) -> dict:
+                 active_since: dict | None = None, journal: list[dict] | None = None) -> dict:
     """Owner, 23.11: "entries must happen actively, without stalls". The bot's analysed 15m candles
     (Freqtrade /pair_candles: what its strategies signal on its own data) against the entries it
     actually made since `since`. A signal counts as taken if a trade with that strategy opened on
     that coin within `grace_min` minutes after it, as busy if the coin already held a position,
-    otherwise as missed. Observation only.
+    or as blocked if the entry journal records an explicit refusal. A signal without a trade
+    or a documented refusal counts as missed.
 
     `active_since[(strategy, coin)]`: when that strategy started on that coin. The bot's candles are
     analysed with TODAY's strategies, so a strategy the owner (or a new desk) put on a coin later
@@ -489,6 +491,11 @@ def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, 
     now = now or utcnow()
     active_since = active_since or {}
     since = parse_dt(since) or now - timedelta(days=1)
+    decisions: dict[tuple, list[tuple]] = {}
+    for entry in journal or []:
+        if entry.get("k") == "cfm" and (ts := parse_dt(entry.get("ts"))) is not None:
+            key = (entry.get("s"), entry.get("p"), entry.get("d"))
+            decisions.setdefault(key, []).append((ts, entry.get("o")))
     spans: dict[str, list[tuple]] = {}
     for t in trades or []:
         od = parse_dt(t.get("open_date"))
@@ -496,8 +503,8 @@ def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, 
             continue
         spans.setdefault(t.get("pair"), []).append((od, parse_dt(t.get("close_date")) or now,  # closed by hand:
                                                     reconcile.strategy_of(t.get("enter_tag") or t.get("sleeve_id"))))
-    out = {"ts": iso(now), "since": iso(since), "signals": 0, "taken": 0, "busy": 0, "missed": 0, "missed_by": {},
-           "coins": len(candles)}
+    out = {"ts": iso(now), "since": iso(since), "signals": 0, "taken": 0, "busy": 0, "blocked": 0,
+           "blocked_by": {}, "missed": 0, "missed_by": {}, "coins": len(candles)}
     for pair, data in (candles or {}).items():
         cols = (data or {}).get("columns") or []
         if not {"date", "enter_tag"} <= set(cols):
@@ -521,11 +528,22 @@ def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, 
                 continue  # the strategy did not trade this coin yet
             out["signals"] += 1
             sp = spans.get(pair, [])
-            if any(t == tag and close - timedelta(minutes=1) <= od <= close + timedelta(minutes=grace_min) for od, _c, t in sp):
+            start, end = close - timedelta(minutes=1), close + timedelta(minutes=grace_min)
+            if any(t == tag and start <= od <= end for od, _c, t in sp):
                 out["taken"] += 1
             elif any(od < close <= c for od, c, _t in sp):
                 out["busy"] += 1
             else:
+                # Use the signal's own 15-minute candle for refusals. A later signal on the
+                # same coin must not hide this one. An accepted retry without a trade stays missed.
+                events = decisions.get((tag, pair, "long" if el else "short"), ())
+                recent = sorted((ts, reason) for ts, reason in events if close <= ts < close + timedelta(minutes=15)
+                                and (reason in REJECTS or reason == "accepted"))
+                if recent and recent[-1][1] in REJECTS and not any(reason == "accepted" for _, reason in recent):
+                    reason = recent[-1][1]
+                    out["blocked"] += 1
+                    out["blocked_by"][reason] = out["blocked_by"].get(reason, 0) + 1
+                    continue
                 out["missed"] += 1
                 k = f"{str(pair).split('/')[0]}:{tag}"
                 out["missed_by"][k] = out["missed_by"].get(k, 0) + 1
@@ -564,7 +582,8 @@ def run_signal_check(reg, ft, pairs: list[str], open_trades: list[dict], now=Non
                                      (iso(since - timedelta(days=1)),))]
     trades += [{"enter_tag": t.get("enter_tag"), "pair": t.get("pair"), "open_date": t.get("open_date"), "close_date": None}
                for t in open_trades or []]
-    out = signal_check(candles, trades, since, now, active_since=desk_starts(reg))
+    journal = read_journal(journal_path(reg.path.parent), since)
+    out = signal_check(candles, trades, since, now, active_since=desk_starts(reg), journal=journal)
     reg.kv_set("sigcheck", out)
     return out
 
@@ -572,8 +591,10 @@ def run_signal_check(reg, ft, pairs: list[str], open_trades: list[dict], now=Non
 def sigcheck_line(reg) -> str:
     s = reg.kv_get("sigcheck") or {}
     top = ", ".join(f"{k} {v}" for k, v in sorted((s.get("missed_by") or {}).items(), key=lambda kv: -kv[1])[:8])
+    blocked = ", ".join(f"{k} {v}" for k, v in sorted((s.get("blocked_by") or {}).items()))
     return (f"SIGCHECK since={s.get('since')} coins={s.get('coins', 0)} signals={s.get('signals', 0)} taken={s.get('taken', 0)} "
-            f"busy={s.get('busy', 0)} missed={s.get('missed', 0)} missed_by=[{top or 'none'}]")
+            f"busy={s.get('busy', 0)} blocked={s.get('blocked', 0)} blocked_by=[{blocked or 'none'}] "
+            f"missed={s.get('missed', 0)} missed_by=[{top or 'none'}]")
 
 
 def red_flags(reg, now=None) -> list[str]:

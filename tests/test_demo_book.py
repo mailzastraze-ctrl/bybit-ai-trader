@@ -3,6 +3,7 @@ from types import SimpleNamespace
 import pandas as pd
 import pytest
 from freqtrade.enums import RunMode
+from freqtrade.persistence import Trade
 
 from aitrader.manifest import Manifest, ManifestWatcher, Sleeve, manifest_loaded
 from aitrader.registry import Registry
@@ -52,6 +53,48 @@ def test_equal_margin_uses_unique_pairs_and_reloads_as_assignments_change(tmp_pa
     st.config["runmode"] = RunMode.BACKTEST
     assert st._equal_margin_pair_count() is None
     assert st.leverage(pairs[0], None, 100, 1, 50, "s0", "long") == 1
+
+
+@pytest.mark.parametrize("count", [6, 20, 30])
+def test_equal_demo_entries_accept_same_side_at_full_share(tmp_path, monkeypatch, count):
+    from AIPortfolio import AIPortfolio
+
+    pairs = ["1000000MOG/USDT:USDT"] + [f"COIN{i}/USDT:USDT" for i in range(1, count)]
+    path = tmp_path / "manifest.json"
+    manifest = Manifest(sleeves=[sleeve(i, pair) for i, pair in enumerate(pairs)])
+    manifest.save(path)
+    st = AIPortfolio({"aitrader": {"manifest_path": str(path), "stake_mode": "equal_demo_margin",
+                                   "max_leverage": 2, "max_same_side": 1, "max_explore_trades": 1,
+                                   "max_side_risk": 0.04, "max_open_risk": 0.08},
+                      "runmode": RunMode.LIVE, "exchange": {"demo_trading": True}})
+    st.dp = SimpleNamespace(get_analyzed_dataframe=lambda *args: (pd.DataFrame({"atr": [0.005]}), None))
+    equity, price = 54_000.0, 0.0772
+    st.wallets = SimpleNamespace(get_total_stake_amount=lambda: equity)
+    # An existing long used to veto this side, including valid MOG signals.
+    opened = [SimpleNamespace(is_short=False)]
+    monkeypatch.setattr(Trade, "get_open_trades", staticmethod(lambda: opened), raising=False)
+
+    def confirm(pair, tag, amount):
+        return st.confirm_trade_entry(pair, "limit", amount, price, "GTC", None, tag, "long")
+
+    margin_left = equity
+    for i, pair in enumerate(pairs):
+        tag = f"s{i}"
+        leverage = st.leverage(pair, None, price, 1.0, 25.0, tag, "long")
+        stake = st.custom_stake_amount(pair, None, price, 0.0, 5.0, margin_left, leverage, tag, "long")
+        size = stake * leverage / price
+        assert (stake, size * price) == pytest.approx((equity / count, 2 * equity / count))
+        assert confirm(pair, tag, size)
+        margin_left -= stake
+
+    assert margin_left == pytest.approx(0.0)
+    assert not confirm(pairs[0], "old-tag", 100)
+    manifest.entries_paused = True
+    manifest.save(path)
+    st.bot_loop_start(None)
+    assert not confirm(pairs[0], "s0", 100)
+    st.config["runmode"] = RunMode.DRY_RUN
+    assert not confirm(pairs[0], "s0", 100)
 
 
 def test_demo_book_exposes_active_coin_with_no_trades_and_old_exit_owner(tmp_path):
