@@ -47,16 +47,21 @@ body{overflow-x:hidden}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .search{background:var(--card2);border:1px solid var(--line);border-radius:7px;color:var(--text);font:inherit;font-size:12.5px;padding:5px 10px;min-width:190px}
 .search:focus{outline:none;border-color:var(--blue)}
-.co{width:100%;border-collapse:separate;border-spacing:0}
-.co th{font-size:11px;font-weight:500;color:var(--muted);text-align:right;padding:4px 10px;white-space:nowrap}
-.co th:first-child{text-align:left}
-.co td{padding:9px 10px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
-.co td:first-child{text-align:left;white-space:normal}
-.co td .big{font-size:16px;font-weight:650;letter-spacing:-.2px}
-.co td .s{display:block;font-size:11px;color:var(--muted);margin-top:1px}
-.co tr.fact td{background:rgba(57,135,229,.07)}
-.co tr.fact td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
-.co .lbl b{font-weight:600}.co .lbl .s{max-width:360px}
+.result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0}
+.result-stat{padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card2);min-width:0}
+.result-stat dt{color:var(--text2);font-size:11.5px}
+.result-stat dd{margin:3px 0 0;font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
+.result-hint,.result-method,.result-outside,.result-coverage{color:var(--muted);font-size:11.5px}
+.result-hint{display:block;font-weight:400}
+.result-outside{margin:8px 0 0}
+.result-history{margin-top:12px;border-top:1px solid var(--line)}
+.result-history summary{cursor:pointer;padding:9px 0 1px;color:var(--text2);font-weight:600}
+.result-coverage{margin-inline-start:8px;font-weight:450}
+.result-history table{margin-top:7px}
+.result-history :is(th,td){text-align:right;white-space:nowrap}
+.result-history :is(th,td):first-child{text-align:left;white-space:normal}
+.result-method{display:block}
+@media (max-width:480px){.result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.result-stat{padding:8px}.result-stat dd{font-size:16px}}
 .conote{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:8px}
 .luck{color:var(--good-t);font-weight:600}
 .mission p{margin:0;color:var(--text2);font-size:13.5px;flex:1}
@@ -252,9 +257,9 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--card2)}
     <h2>Стратегии на Bybit Demo <span class="sub" id="demoNowSub"></span></h2>
     <div class="scroll" id="demoNow"><div class="empty">Загрузка…</div></div>
   </section>
-  <section class="card c12 company" data-tab="overview strategies">
-    <h2>Результаты на истории и на демо <span class="sub" id="coSub"></span></h2>
-    <div id="company"><div class="empty">Считаю…</div></div>
+  <section class="card c12" data-tab="overview strategies">
+    <h2>Результаты Bybit Demo <span class="sub" id="coSub"></span></h2>
+    <div id="company"><div class="empty">Загрузка…</div></div>
   </section>
   <section class="card c12" data-tab="overview">
     <h2>Доходность системы (USDT, только её сделки) <span class="sub"><span id="eqSub"></span> <span class="seg" id="eqRange"><button data-h="24">24ч</button><button data-h="168" class="on">7д</button><button data-h="0">Всё</button></span></span></h2>

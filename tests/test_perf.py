@@ -42,30 +42,36 @@ def test_only_the_systems_trades_since_the_clean_start(tmp_path):
     assert ov["base"] == 50_000.0 and ov["excluded"] == 5 and ov["closed"] == 3
 
 
-def test_company_panel_promise_of_history_next_to_the_demo(tmp_path):
-    """Owner, 29.11: the averages the company of traded strategies promises (trades a month, PF,
-    return, drawdown), with those that beat luck apart, next to the demo's facts."""
-    s = Settings(data_dir=tmp_path, app_dir=Path(__file__).resolve().parents[1])
-    s.ensure_dirs()
-    reg = Registry(s.registry_path)
-    reg.upsert("equity", {"ts": "2026-11-29T10:00", "equity": 50_000.0, "free": 0.0, "open_trades": 0}, key="ts")
-    a = {"id": "uni-a", "A": {"tpm": 2.0, "pf": 2.0, "win": 50.0, "dd": 10.0}, "cagr": 20.0, "beats_luck": True}
-    b = {"id": "uni-b", "A": {"tpm": 4.0, "pf": 1.5, "win": 60.0, "dd": 20.0}, "cagr": 30.0, "beats_luck": False}
-    reg.kv_set("universe_screen", {"ts": "t", "coins": {"A/USDT:USDT": [a], "B/USDT:USDT": [b]}})
-    reg.upsert("strategies", {"id": "wf", "experiment_id": "", "family": "rsi_revert", "params": {}, "pairs": [], "sides": [],
-                              "stage": "exploration", "score": 1.0, "oos": {"profit_factor": 1.2, "win_rate": 0.7}, "gates": {},
-                              "live": {}, "created": "x", "updated": "x", "stage_since": "x", "history": []})
-    reg.kv_set("desks", {"epoch": 2, "updated": "u", "coins": {
-        "A/USDT:USDT": {"pair": "A/USDT:USDT", "strategy": "uni-a", "per_month": 2.0},
-        "B/USDT:USDT": {"pair": "B/USDT:USDT", "strategy": "uni-b", "per_month": 4.0},
-        "C/USDT:USDT": {"pair": "C/USDT:USDT", "strategy": "wf", "per_month": 1.0, "max_dd": 0.05}}})
-    system = {"since": "2026-11-23T15:57:00Z", "closed": 26, "pf": 0.96, "win_rate": 0.654, "total": -16.2, "max_dd": 315.0,
-              "avg_win": 24.7, "avg_loss": -51.3}
-    co = perf.company(reg, system, risk=0.001)
-    al, lu, de = co["all"], co["lucky"], co["demo"]
-    assert co["coins"] == 3 and co["luck_ok"] == 1 and al["strategies"] == 3 and lu["strategies"] == 1
-    assert al["trades_month"] == 7.0 and al["risk_usdt"] == 50.0
-    # expected R per trade (1−p)(PF−1): a 0.5, b 0.2, wf 0.06 → per month 2·0.5 + 4·0.2 + 1·0.06 = 1.86 R
-    assert al["month_usdt"] == round(1.86 * 50) and al["r_per_trade"] == round(1.86 / 7, 3)
-    assert lu["month_usdt"] == 50 and lu["pf_median"] == 2.0 and al["dd95_usdt"] >= al["dd_median_usdt"] > 0
-    assert de["closed"] == 26 and de["pf"] == 0.96 and de["trades_month"] > 26 and de["max_dd_pct"] == round(315 / 50_000, 4)
+def test_results_panel_uses_actual_demo_positions_and_the_exact_admitted_assignments(tmp_path):
+    reg = Registry(tmp_path / "db.sqlite")
+    a, b, c = "A/USDT:USDT", "B/USDT:USDT", "C/USDT:USDT"
+    good = {"id": "uni-a", "A": {"tpm": 1.2, "pf": 2.0, "dd": 12.3}, "B": {"trades": 3, "pf": 1.5}}
+    other = {"id": "uni-b", "A": {"tpm": 55.0, "pf": 8.0, "dd": 15.0}}
+    reg.kv_set("universe_screen", {"coins": {a: [other, good], b: [other], c: [other]}})
+    book = {"manifest_loaded": True, "state": "ready", "rows": [
+        {"id": "uni-a", "pair": a, "coin": "A", "admits_entry": True, "timeframe": "4h", "method": "MACD"},
+        {"id": "owner", "pair": b, "coin": "B", "admits_entry": True, "method": "Bollinger"},
+        {"id": "uni-b", "pair": c, "coin": "C", "admits_entry": False, "method": "MACD"},
+    ]}
+    system = perf.summary([], [
+        {"enter_tag": "uni-a", "profit_abs": 88.0, "nr_of_successful_entries": 1},
+        # Unfilled entries can still have a requested quantity.
+        {"enter_tag": "owner", "profit_abs": 44.0, "amount": 300.0, "nr_of_successful_entries": 0},
+        {"enter_tag": "exec-test-1", "profit_abs": 999.0, "nr_of_successful_entries": 1},
+    ])
+    system["manual"] = {"n": 1, "pnl": -27.6}
+    co = perf.company(reg, system, book, positions_available=True)
+    demo = co["demo"]
+    assert set(co) == {"demo", "roster_confirmed", "rows", "tested"}
+    assert (demo["closed"], demo["closed_pnl"], demo["open_positions"], demo["open_pnl"]) == (0, 0, 1, 88)
+    assert demo["pf"] is None and demo["closed_drawdown"] is None and (demo["outside_count"], demo["outside_pnl"]) == (1, -27.6)
+    assert co["tested"] == 1 and [row["coin"] for row in co["rows"]] == ["A", "B"]
+    assert co["rows"][0]["test"] == {"trades_month": 1.2, "pf": 2.0, "drawdown_pct": 12.3,
+                                       "recent_trades": 3, "recent_pf": 1.5}
+    assert co["rows"][1]["test"] is None
+    unavailable = perf.company(reg, system, {**book, "state": "offline"}, positions_available=False)
+    assert unavailable["rows"] == [] and not unavailable["roster_confirmed"]
+    assert unavailable["demo"]["open_pnl"] is None and unavailable["demo"]["open_positions"] is None
+    assert unavailable["demo"]["closed_pnl"] == 0
+    assert perf.entry_filled({"nr_of_successful_entries": 0,
+                             "orders": [{"ft_is_entry": True, "filled": 2.0}]})

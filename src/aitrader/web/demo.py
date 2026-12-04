@@ -3,6 +3,7 @@
 from aitrader.desks import coin_name
 from aitrader.lifecycle import OWNER_UMA_BB
 from aitrader.manifest import Manifest
+from aitrader.perf import entry_filled
 from aitrader.settings import EQUAL_DEMO_LEVERAGE, equal_demo_margin
 from aitrader.web.names import names
 
@@ -31,7 +32,7 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
             "leverage": (leverage if equal else sleeve.leverage) if admits_entry else None,
             "position": None if position is None else {
                 "side": "short" if position.get("is_short") else "long", "leverage": position.get("leverage"),
-                "profit_abs": position.get("profit_abs"), "is_filled": bool(position.get("amount", True)),
+                "profit_abs": position.get("profit_abs"), "is_filled": entry_filled(position),
             },
         }
 
@@ -48,7 +49,7 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
         "state": state, "manifest_loaded": loaded, "version": manifest.version, "updated": manifest.updated,
         "pairs": slots, "strategies": len({r["id"] for r in rows if r["admits_entry"]}),
         "closing": sum(not r["admits_entry"] for r in rows),
-        "open_positions": None if positions is None else sum(bool(t.get("amount", True)) for t in positions if isinstance(t, dict)),
+        "open_positions": None if positions is None else sum(entry_filled(t) for t in positions if isinstance(t, dict)),
         "funding_mode": "equal_margin" if equal else "risk", "margin_fraction": 1 / slots if equal and slots else None,
         "target_margin": margin, "target_notional": margin * leverage if margin is not None else None,
         "target_leverage": leverage if equal else None, "rows": rows,

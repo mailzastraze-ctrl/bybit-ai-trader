@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-04 — Bybit Demo results panel
+
+The results card shows booked P&L and unrealized P&L separately, closed-trade statistics from the experiment start, and individual backtests for the exact confirmed Demo assignments. Missing position data and strategies without a matching test are visible. The research roster, balance-based projections and extrapolated monthly income have been removed from the card.
+
 ## 2026-12-04 — equal-margin entries on Bybit Demo
 
 The equal-margin Demo experiment sizes a new signal at one share of the current wallet collateral per admitted asset, with target leverage 2×. In this mode an entry confirmed for the current manifest no longer runs through the separate directional, total stop-risk and exploration caps for risk-sized accounts. The exchange-backed wallet check, one-position-per-pair rule, pause and protective stops still apply. The signal check reports an explicit portfolio refusal separately from a signal with no recorded entry.

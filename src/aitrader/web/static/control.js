@@ -121,35 +121,55 @@ function renderDemoNow() {
     `</tbody></table>${sizing}` : `<div class="empty">${book.state === "offline" ? "Бот не отвечает" : "В списке демо пока нет стратегий"}.</div>`;
 }
 
-// Owner, 29.11: the averages the system promises (trades a month, PF, return, drawdown) for the
-// strategies that trade, taken together – next to what the demo has actually delivered.
 function renderCompany() {
-  if (!$("#company") || !["overview", "strategies"].includes(S.tab)) return;
-  const co = S.ov?.company;
-  if (!co || (!co.all && !co.demo)) { $("#company").innerHTML = `<div class="empty">Считаю…</div>`; return; }
-  const P = (v, d = 1) => v == null ? "—" : pct(v, d);
-  const money = (u, p) => u == null ? "—" : `<span class="big ${cls(u)}">${sgnUsd(u).replace(/,\d\d \$/, " $")}</span><span class="s">${P(p, 2)} капитала</span>`;
-  const promiseRow = (label, sub, x) => !x ? "" : `<tr><td class="lbl"><b>${label}</b><span class="s">${sub}</span></td>
-    <td><span class="big">${nf(x.trades_month, 0)}</span><span class="s">в месяц</span></td>
-    <td><span class="big">${nf(x.pf_median, 2)}</span><span class="s">медиана · среднее ${nf(x.pf_avg, 2)}</span></td>
-    <td><span class="big">${Math.round(x.win_rate * 100)}%</span><span class="s">${nf(x.r_per_trade, 2)} R на сделку</span></td>
-    <td>${money(x.month_usdt, x.month_pct)}</td>
-    <td><span class="big ${cls(x.year_pct)}">${P(x.year_pct, 0)}</span><span class="s">за год</span></td>
-    <td><span class="big neg">−${nf(x.dd_median_usdt, 0)} $</span><span class="s">в плохой год до −${nf(x.dd95_usdt, 0)} $ (${P(-x.dd95_pct, 1)})</span></td></tr>`;
-  const d = co.demo;
-  const fact = !d ? "" : `<tr class="fact"><td class="lbl"><b>Демо — факт</b><span class="s">${d.closed} закрытых сделок за ${nf(d.days, 1)} дн. с запуска эксперимента</span></td>
-    <td><span class="big">${nf(d.trades_month, 0)}</span><span class="s">в месяц</span></td>
-    <td><span class="big ${d.pf != null && d.pf >= 1 ? "pos" : "neg"}">${d.pf != null ? nf(d.pf, 2) : "—"}</span><span class="s">ср. плюс ${d.avg_win != null ? usd(d.avg_win, 0) : "—"} · минус ${d.avg_loss != null ? usd(d.avg_loss, 0) : "—"}</span></td>
-    <td><span class="big">${d.win_rate != null ? Math.round(d.win_rate * 100) + "%" : "—"}</span><span class="s">прибыльных</span></td>
-    <td>${money(d.month_usdt, d.month_pct)}</td>
-    <td><span class="big ${cls(d.total)}">${sgnUsd(d.total).replace(/,\d\d \$/, " $")}</span><span class="s">итого с запуска</span></td>
-    <td><span class="big neg">${d.max_dd_usdt ? "−" + nf(d.max_dd_usdt, 0) + " $" : "—"}</span><span class="s">${d.max_dd_pct != null ? P(-d.max_dd_pct, 2) + " капитала" : "максимальная"}</span></td></tr>`;
-  $("#company").innerHTML = `<div class="scroll"><table class="co"><thead><tr><th></th><th>Сделок</th><th>PF</th><th>Прибыльных</th><th>Доход в месяц</th><th>Доход</th><th>Просадка</th></tr></thead><tbody>
-    ${promiseRow("Бэктест — вся выборка", `${co.all?.strategies ?? 0} стратегий на ${co.coins} монетах`, co.all)}
-    ${promiseRow("Бэктест — прошли проверку на везение", `${co.lucky?.strategies ?? 0} стратегий отобрано на истории`, co.lucky)}
-    ${fact}</tbody></table></div>
-    <div class="conote">Строки бэктеста рассчитаны при фиксированном риске ${nf(co.risk * 100, 1)}% капитала на сделку. Ниже них показан фактический результат демо.</div>`;
-  if ($("#coSub")) $("#coSub").textContent = co.equity ? `капитал ${usd(co.equity, 0)}` : "";
+  const panel = $("#company");
+  if (!panel || !["overview", "strategies"].includes(S.tab)) return;
+  const report = S.ov?.company;
+  if (!report) {
+    panel.innerHTML = `<div class="empty">${S.ov ? "Данные недоступны" : "Загрузка…"}</div>`;
+    return;
+  }
+  const {demo, rows, tested, roster_confirmed: confirmed} = report;
+  const num = (value, digits = 2) => value == null ? "—" : nf(value, digits);
+  const usdt = (value, signed = true) => value == null ? "—" :
+    `${value < 0 ? "−" : signed && value > 0 ? "+" : ""}${nf(Math.abs(value), 2)} USDT`;
+  const stat = (label, value, hint = "", style = "") =>
+    `<div class="result-stat"><dt>${label}</dt><dd class="${style}">${value}${hint ? `<span class="result-hint">${hint}</span>` : ""}</dd></div>`;
+  const period = demo?.since ? new Date(demo.since).toLocaleString("ru-RU", {
+    day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
+  }) : null;
+  $("#coSub").textContent = period ? `С ${period}` : "";
+  const summary = !demo ? '<div class="empty">Результаты сделок недоступны</div>' :
+    `<dl class="result-grid">
+      ${stat("Реализованный P&L", usdt(demo.closed_pnl), "По закрытым сделкам", cls(demo.closed_pnl))}
+      ${stat("Открытый P&L", usdt(demo.open_pnl), demo.open_positions == null ? "Данные позиций недоступны" :
+        `${demo.open_positions} ${plural(demo.open_positions, "позиция", "позиции", "позиций")}`, cls(demo.open_pnl))}
+      ${stat("Закрыто сделок", num(demo.closed, 0), demo.closed ? `${demo.wins} в плюс` : "")}
+      ${stat("Профит-фактор", num(demo.pf), demo.pf == null && demo.closed ? "Нет убыточных сделок" : "")}
+      ${stat("Доля прибыльных", demo.win_rate == null ? "—" : `${num(demo.win_rate * 100, 1)}%`)}
+      ${stat("Просадка по закрытиям", usdt(demo.closed_drawdown, false))}
+    </dl>
+    ${demo.outside_count ? `<p class="result-outside">Сделки с внешним вмешательством · ${demo.outside_count} · ${usdt(demo.outside_pnl)}</p>` : ""}`;
+  const expanded = panel.querySelector("details")?.open ?? false;
+  let history = '<p class="result-outside">Состав портфеля ожидает подтверждения от бота.</p>';
+  if (confirmed) {
+    history = rows.length ? `<details class="result-history"${expanded ? " open" : ""}>
+      <summary>Бэктесты текущих стратегий<span class="result-coverage">${tested} из ${rows.length} с данными</span></summary>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Монета · стратегия</th><th scope="col">ТФ</th>
+          <th scope="col">Сделок/мес.</th><th scope="col">PF</th><th scope="col">Просадка</th>
+          <th scope="col">Сделок за 90 дней</th><th scope="col">PF за 90 дней</th></tr></thead>
+        <tbody>${rows.map((row) => {
+          const test = row.test;
+          return `<tr><td><strong>${esc(row.coin)}</strong><span class="result-method">${esc(row.method)}</span></td>
+            <td>${esc(row.timeframe || "—")}</td>
+            <td>${num(test?.trades_month, 1)}</td><td>${num(test?.pf)}</td>
+            <td>${test?.drawdown_pct == null ? "—" : `${num(test.drawdown_pct, 1)}%`}</td>
+            <td>${num(test?.recent_trades, 0)}</td><td>${num(test?.recent_pf)}</td></tr>`;
+        }).join("")}</tbody></table></div>
+    </details>` : '<p class="result-outside">У бота пока нет допущенных стратегий.</p>';
+  }
+  panel.innerHTML = summary + history;
 }
 
 // ---------------------------------------------------------------------------- сводка + внимание
