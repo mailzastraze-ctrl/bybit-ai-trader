@@ -136,14 +136,15 @@ def overview() -> dict:
     from aitrader import perf
     positions = _safe(c.status) if up else None
     open_trades = positions or []
+    system = _safe(lambda: perf.overview(reg(), open_trades), None)
+    book = demo_book(man, positions, up, eq[-1]["equity"] if eq else None)
     return {
         "experiment": {"since": since, "epoch": (reg().kv_get("desks") or {}).get("epoch"), "closed_count": len(exp),
                        "closed_pnl": round(sum(float(r["profit_abs"] or 0) for r in exp), 2)},
         # the system's own result since the clean start (aitrader.perf): its own trades only, never the
         # account balance – other projects on the same demo key move that one too
-        "system": (system := _safe(lambda: perf.overview(reg(), open_trades), None)),
-        # the company as a whole: what history promises for today's strategies vs the demo (perf.company)
-        "company": _safe(lambda: perf.company(reg(), system, S.lifecycle.risk_exploration), None),
+        "system": system,
+        "company": _safe(lambda: perf.company(reg(), system, book, positions is not None), None),
         "bot_up": up,
         "balance": _safe(c.balance) if up else None,
         "profit": _safe(c.profit) if up else None,
@@ -153,7 +154,7 @@ def overview() -> dict:
         "kill_switch": reg().kv_get("kill_since"),
         "entries_paused": man.entries_paused,
         "manifest": man.to_dict(),
-        "demo_book": demo_book(man, positions, up, eq[-1]["equity"] if eq else None),
+        "demo_book": book,
         "closed_count": len(closed),
         "closed_pnl": round(sum(float(r["profit_abs"] or 0) for r in closed), 2),
         "events": reg().q("SELECT * FROM events ORDER BY id DESC LIMIT 12"),
