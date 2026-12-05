@@ -99,6 +99,7 @@ def to_params(sv: dict) -> dict | None:
         try:
             model = p["model"]
             allowed = {"macd_adx": {"fast","slow","signal","zero","adx"},
+                       "macd_adaptive_adx": {"fast","slow","signal","zero","adx","n","hold"},
                        "macd": {"fast","slow","signal","zero"},
                        "macd_ema": {"fast","slow","signal","zero","ema"},
                        "false": {"lookback","volume_ema","hold"},
@@ -107,7 +108,9 @@ def to_params(sv: dict) -> dict | None:
                        "grok_ema": {"fast","slow"}}
             if set(p)-{"model"} != allowed[model]:
                 return None
-            if model == "false" and p["hold"] != x["hold"]:
+            if model in {"false","macd_adaptive_adx"} and p["hold"] != x["hold"]:
+                return None
+            if model == "macd_adaptive_adx" and sv.get("timeframe", "6h") != "6h":
                 return None
             entry = {"ext_model": MODELS.index(model)}
             entry.update({"ext_"+k: v for k,v in p.items() if k not in {"model","hold"}})

@@ -11,7 +11,7 @@ from aitrader import indicators as ta
 from aitrader.families import BB_REVERT
 from aitrader.families.base import Family, Param
 
-MODELS = ["macd_adx","macd","macd_ema","false","grok_macd","grok_don","grok_rsi","grok_ema","bb_revert_275"]
+MODELS = ["macd_adx","macd","macd_ema","false","grok_macd","grok_don","grok_rsi","grok_ema","bb_revert_275","macd_adaptive_adx"]
 
 def _seeded(s: pd.Series, n: int, alpha: float) -> pd.Series:
     """Native engine EMA/Wilder: SMA seed, then recursive update."""
@@ -60,7 +60,25 @@ def signals(df, p):
     c = df.close
     no = pd.Series(False,index=df.index)
     le, se, lx, sx = no.copy(), no.copy(), no.copy(), no.copy()
-    if model.startswith("macd") or model == "grok_macd":
+    if model == "macd_adaptive_adx":
+        # Exact frozen entry convention: six-hour candles, no opposite-signal exit.
+        fast, slow, signal = (int(p["ext_"+k]) for k in ("fast","slow","signal"))
+        m = c.ewm(span=fast,adjust=False,min_periods=slow).mean() - c.ewm(span=slow,adjust=False,min_periods=slow).mean()
+        sig = m.ewm(span=signal,adjust=False,min_periods=signal).mean()
+        u, d = df.high.diff(), -df.low.diff()
+        tr = pd.concat([df.high-df.low,(df.high-c.shift()).abs(),(df.low-c.shift()).abs()],axis=1).max(axis=1)
+        w = lambda x: x.ewm(alpha=1/14,adjust=False,min_periods=14).mean()
+        atr = w(tr)
+        plus = 100*w(u.where((u>d)&(u>0),0))/atr
+        minus = 100*w(d.where((d>u)&(d>0),0))/atr
+        adx = w(100*(plus-minus).abs()/(plus+minus))
+        days = int(p["ext_n"])
+        threshold = adx.rolling(days*4,min_periods=days*2).quantile(p["ext_adx"]/100)
+        liquid = (c*df.volume).rolling(120,min_periods=60).mean()*4 >= 1e6
+        ok = (adx>threshold) & liquid
+        le = ta.crossed_above(m,sig) & ((m>0) | (not p["ext_zero"])) & ok
+        se = ta.crossed_below(m,sig) & ((m<0) | (not p["ext_zero"])) & ok
+    elif model.startswith("macd") or model == "grok_macd":
         m = _ema(c,int(p["ext_fast"]))-_ema(c,int(p["ext_slow"]))
         sig = _ema(m,int(p["ext_signal"]))
         up, dn = ta.crossed_above(m,sig), ta.crossed_below(m,sig)
@@ -108,7 +126,7 @@ EXTERNAL = Family(name="external_frozen",title="Frozen external candidate",
                   signal_fn=signals)
 # These are fixed configurations, not hyperoptable; keep full imported stop/target precision.
 object.__setattr__(EXTERNAL, "params", tuple(
-    replace(p, high=1000) if p.name == "max_hold"
+    replace(p, low=1, high=1000) if p.name == "max_hold"
     else replace(p, decimals=6) if p.name in {"sl_atr", "lab_tp", "lab_trail"}
     else p for p in EXTERNAL.params
 ))

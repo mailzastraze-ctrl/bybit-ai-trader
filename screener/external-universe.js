@@ -30,7 +30,7 @@ const pick=m=>({trades:m.trades,pf:m.pf,net:m.netPct,dd:m.maxDD,sharpe:m.sharpe,
 function audit(c,d,iv,fund,full){
  const st=strat(c),p=c.params,end=d.c.length-1,warm=300,hold=d.t.findIndex(t=>t>=d.t[end]-90*day),year=d.t.findIndex(t=>t>=d.t[hold]-365*day);
  if(d.t[end]-d.t[0]<900*day||year-warm<365*day/(iv*60000)||hold<=year)throw Error('insufficient history for native exam');
- const exits={sl:c.sl_atr,tp:+(c.tp_atr/c.sl_atr).toFixed(6),tr:c.trail_atr,hold:c.model==='false'?p.hold:500};
+ const exits={sl:c.sl_atr,tp:+(c.tp_atr/c.sl_atr).toFixed(6),tr:c.trail_atr,hold:(c.model==='false'||c.model==='macd_adaptive_adx')?p.hold:500};
  const settings={...S.settings(exits,d),funding:true};
  const run=(data,params,from,to,stress=1)=>E.run(data,st,params,{...settings,takerFee:settings.takerFee*stress,makerFee:settings.makerFee*stress,slippage:settings.slippage*stress},{from,to,iv:String(iv),fundBar:fund});
  const a=run(d,p,warm,hold-1),A=pick(a.m),r2=S.steadiness(a.bt.eq,0).r2;

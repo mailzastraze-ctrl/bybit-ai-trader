@@ -515,6 +515,31 @@
         "return_pct": 33.5,
         "drawdown_pct": 8.8
       }
+    },
+    {
+      "id": "dec05-floki-adaptive-adx-6h",
+      "coin": "1000FLOKI",
+      "pair": "1000FLOKI/USDT:USDT",
+      "timeframe": "6h",
+      "model": "macd_adaptive_adx",
+      "params": {
+        "fast": 24,
+        "slow": 72,
+        "signal": 6,
+        "zero": 1,
+        "adx": 40,
+        "n": 60,
+        "hold": 8
+      },
+      "sl_atr": 1.5,
+      "tp_atr": 3,
+      "trail_atr": 2,
+      "source": "Frozen original 2026-12-05; 60-day rolling ADX percentile 40, 6h; external 1h/2h execution and native 6h execution differ. No tuning on native exam.",
+      "reported": {
+        "pf": 5.06,
+        "return_pct": 325.79,
+        "drawdown_pct": 11.29
+      }
     }
   ]
 }

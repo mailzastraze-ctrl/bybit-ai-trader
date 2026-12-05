@@ -44,3 +44,23 @@ def test_demo_uma_uses_native_bollinger_signals_and_preserves_hold():
     cols = ["long_sig", "short_sig", "exit_long_sig", "exit_short_sig"]
     pd.testing.assert_frame_equal(actual[cols], want[cols])
     assert actual["long_sig"].any() and actual["short_sig"].any()
+
+
+def test_floki_adaptive_frozen_entry_and_hold():
+    from aitrader.families.external import MODELS
+    c = next(x for x in json.loads(Path("research/market-audit-next/candidates.json").read_text())["candidates"]
+             if x["id"] == "dec05-floki-adaptive-adx-6h")
+    row = {"strategy":"external_frozen","family":"external_frozen","timeframe":"6h",
+           "params":{"model":c["model"],**c["params"]},"exits":{"sl":1.5,"tp":2,"tr":2,"hold":8}}
+    p = to_params(row)
+    assert p is not None and p["max_hold"] == 8
+    assert MODELS[p["ext_model"]] == "macd_adaptive_adx"
+    t = np.arange(1600)
+    v = 100 + 0.02*t + 10*np.sin(t/17) + 3*np.sin(t/5)
+    df = pd.DataFrame({"close":v,"open":v-0.1,"high":v+0.5,"low":v-0.5,"volume":1e5})
+    family = get_family("external_frozen")
+    out = family.populate(df,p)
+    assert not out["exit_long_sig"].any() and not out["exit_short_sig"].any()
+    # Future candles must not change any already emitted signal.
+    pd.testing.assert_frame_equal(out.iloc[:1000],family.populate(df.iloc[:1000],p))
+    assert not out.iloc[:100]["long_sig"].any() and not out.iloc[:100]["short_sig"].any()
