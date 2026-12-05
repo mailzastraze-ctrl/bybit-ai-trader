@@ -39,7 +39,9 @@ function backtestOne(d, cfg, capital) {
   const n = d.c.length;
   if (n <= WARM + 10) return { ok: false, error: 'not enough candles' };
   const iv = String(tfMin);
-  const r = E.run(d, strat, cfg.params, S.settings(cfg.exits, d), { from: WARM, to: n - 1, iv, fundBar: d._fund });
+  const settings = {...S.settings(cfg.exits, d), timeExitAtOpen: cfg.exits.hold_at_open === true};
+  const options = {from: WARM, to: n - 1, iv, fundBar: d._fund};
+  const r = E.run(d, strat, cfg.params, settings, options);
   const cap = capital || 10000;
   // [entry ms, exit ms, short, entry px, exit px, return % of capital, reason, fees %, funding %, bars]
   // fees and funding as a share of the position (≈ of capital: the engine trades 100 % of it)
@@ -49,8 +51,15 @@ function backtestOne(d, cfg, capital) {
   for (let i = 0; i < eq.length; i += step) curve.push([d.t[WARM + i], r3((eq[i] / cap - 1) * 100)]);
   curve.push([d.t[n - 1], r3((eq[eq.length - 1] / cap - 1) * 100)]);
   const m = r.m;
+  let recent;
+  if (cfg.id?.startsWith('owner-')) {
+    const cutoff = d.t[n - 1] + tfMin * 60_000 - 90 * 86_400_000;
+    const from = Math.max(WARM, d.t.findIndex(t => t >= cutoff));
+    const last = E.run(d, strat, cfg.params, settings, {...options, from}).m;
+    recent = {trades: last.trades, pf: r3(last.pf)};
+  }
   return {
-    ok: true, from: d.t[WARM], to: d.t[n - 1], bars: n - WARM, trades, curve,
+    ok: true, from: d.t[WARM], to: d.t[n - 1], bars: n - WARM, trades, curve, recent,
     metrics: { trades: m.trades, pf: r3(m.pf), net: r2(m.netPct), cagr: r2(m.cagr), dd: r2(m.maxDD), win: r2(m.winRate),
       sharpe: r3(m.sharpe), tpm: r2(m.tradesPerMonth), days: r2(m.days), avg: r3(m.expectancyPct), best: r2(m.best),
       worst: r2(m.worst), long_n: m.longN, short_n: m.shortN, fees: r2(m.fees / cap * 100),

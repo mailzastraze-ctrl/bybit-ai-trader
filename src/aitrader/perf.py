@@ -176,12 +176,18 @@ def company(reg, system: dict | None, book: dict | None, positions_available: bo
     confirmed = bool(book.get("manifest_loaded")) and book.get("state") in {"ready", "paused"}
     rows = []
     if confirmed:
+        from aitrader.web.chart import EH_INDEX
+
         tested = (reg.kv_get("universe_screen") or {}).get("coins") or {}
+        histories = (reg.kv_get(EH_INDEX) or {}).get("configs") or {}
         for row in book.get("rows") or []:
             if not row.get("admits_entry"):
                 continue
             match = next((c for c in tested.get(row["pair"], []) if c.get("id") == row["id"]), {})
             main, recent = match.get("A") or {}, match.get("B") or {}
+            history = histories.get(row["id"]) or {}
+            if not main and history.get("pair") == row["pair"] and history.get("timeframe") == row.get("timeframe"):
+                main, recent = history.get("metrics") or {}, history.get("recent") or {}
             rows.append({
                 "coin": row["coin"], "id": row["id"], "method": row["method"], "timeframe": row.get("timeframe"),
                 "test": {"trades_month": main.get("tpm"), "pf": main.get("pf"), "drawdown_pct": main.get("dd"),

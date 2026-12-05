@@ -228,6 +228,7 @@ def engine_book(reg: Registry) -> list[dict]:
     """Universe configurations whose engine backtest the charts need (desk-history.yml): every one on
     the screen's list of best per coin and every one a desk trades (a later screen may have dropped it)."""
     from aitrader import desks as D
+    from aitrader.lifecycle import OWNER_DEMO
     keys = ("id", "pair", "timeframe", "strategy", "name", "params", "exits", "holdout_from")
     uni = reg.kv_get("universe_screen") or {}
     at = uni.get("created") or uni.get("ts")
@@ -248,6 +249,12 @@ def engine_book(reg: Registry) -> list[dict]:
                 out[sid] = {"id": sid, "pair": pair, "timeframe": o["timeframe"], "strategy": eng["strategy"],
                             "name": eng.get("name"), "params": eng.get("params") or {}, "exits": eng.get("exits") or {},
                             "screen_at": r.get("created")}
+    for sid, (pair, timeframe, _method) in OWNER_DEMO.items():
+        row = reg.one("SELECT oos, pairs FROM strategies WHERE id=? AND stage != 'retired'", (sid,))
+        if row and row["pairs"] == [pair]:
+            eng = (row.get("oos") or {}).get("engine") or {}
+            if eng.get("strategy"):
+                out[sid] = {**eng, "id": sid, "pair": pair, "timeframe": timeframe}
     return sorted(out.values(), key=lambda c: (c["pair"], c["id"]))
 
 

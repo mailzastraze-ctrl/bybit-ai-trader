@@ -67,11 +67,14 @@ def signals(df, p):
         sig = m.ewm(span=signal,adjust=False,min_periods=signal).mean()
         u, d = df.high.diff(), -df.low.diff()
         tr = pd.concat([df.high-df.low,(df.high-c.shift()).abs(),(df.low-c.shift()).abs()],axis=1).max(axis=1)
-        w = lambda x: x.ewm(alpha=1/14,adjust=False,min_periods=14).mean()
-        atr = w(tr)
-        plus = 100*w(u.where((u>d)&(u>0),0))/atr
-        minus = 100*w(d.where((d>u)&(d>0),0))/atr
-        adx = w(100*(plus-minus).abs()/(plus+minus))
+
+        def wilder(series: pd.Series) -> pd.Series:
+            return series.ewm(alpha=1 / 14, adjust=False, min_periods=14).mean()
+
+        atr = wilder(tr)
+        plus = 100*wilder(u.where((u>d)&(u>0),0))/atr
+        minus = 100*wilder(d.where((d>u)&(d>0),0))/atr
+        adx = wilder(100*(plus-minus).abs()/(plus+minus))
         days = int(p["ext_n"])
         threshold = adx.rolling(days*4,min_periods=days*2).quantile(p["ext_adx"]/100)
         liquid = (c*df.volume).rolling(120,min_periods=60).mean()*4 >= 1e6

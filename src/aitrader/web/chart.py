@@ -173,10 +173,10 @@ def engine_record(reg: Registry, sid: str) -> dict | None:
 
 
 META = ("pair", "timeframe", "strategy", "name", "params", "exits", "from", "to", "bars", "holdout_from", "screen_at",
-        "metrics", "run_id")
+        "metrics", "recent", "run_id")
 
 
-def store_engine_history(reg: Registry, doc: dict | None) -> int:
+def store_engine_history(reg: Registry, doc: dict | None, *, only_missing: bool = False) -> int:
     """Lab import (desk-history.yml): every universe configuration's engine backtest – trades and
     equity curve per configuration (`eh:<id>`), an index with each one's figures (`engine_history`).
     A configuration missing from a run keeps its last record (a desk may trade a configuration a later
@@ -185,17 +185,26 @@ def store_engine_history(reg: Registry, doc: dict | None) -> int:
     if not rows:
         return 0
     ts = iso(datetime.now(UTC))
-    idx = reg.kv_get(EH_INDEX) or {}
-    configs = idx.get("configs") or {}
+    count = 0
+    upsert = "INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value"
     with reg.conn() as c:
+        c.execute("BEGIN IMMEDIATE")
+        current = c.execute("SELECT value FROM kv WHERE key=?", (EH_INDEX,)).fetchone()
+        index = json.loads(current["value"]) if current else {}
+        configs = index.get("configs") or {}
         for r in rows:
-            c.execute("INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
-                      (EH_PREFIX + r["id"], json.dumps({"trades": r.get("trades") or [], "curve": r.get("curve") or []},
-                                                        separators=(",", ":"))))
+            if only_missing and r["id"] in configs:
+                continue
+            c.execute(upsert, (EH_PREFIX + r["id"], json.dumps({"trades": r.get("trades") or [],
+                      "curve": r.get("curve") or []}, separators=(",", ":"))))
             configs[r["id"]] = {k: r.get(k) for k in META} | {"ts": ts, "n": len(r.get("trades") or [])}
-    reg.kv_set(EH_INDEX, {"ts": ts, "created": (doc or {}).get("created"), "best_created": (doc or {}).get("best_created"),
-                          "configs": configs})
-    return len(rows)
+            count += 1
+        if count:
+            if not only_missing or not current:
+                index.update(created=(doc or {}).get("created"), best_created=(doc or {}).get("best_created"))
+            index.update(ts=ts, configs=configs)
+            c.execute(upsert, (EH_INDEX, json.dumps(index)))
+    return count
 
 
 # ---------------------------------------------------------------------------- a strategy's backtest

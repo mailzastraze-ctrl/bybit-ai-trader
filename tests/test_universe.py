@@ -473,7 +473,7 @@ def test_green_admission_selects_one_best_per_coin(env, monkeypatch):
 
 
 def test_owner_uma_admission_keeps_open_trade_and_other_green_coin(env, monkeypatch):
-    from aitrader.lifecycle import OWNER_UMA_BB, UMA_PAIR
+    from aitrader.lifecycle import FLOKI_PAIR, OWNER_FLOKI_ADX, OWNER_UMA_BB, UMA_PAIR
     from aitrader.web import desks_api
 
     s, reg = env
@@ -503,10 +503,14 @@ def test_owner_uma_admission_keeps_open_trade_and_other_green_coin(env, monkeypa
     assert not closing.pairs
     assert after.sleeves_for(other)[0].id == other_id
     assert life.passed_all_checks() == {old_uma.id, other_id}
+    assert [sl.id for sl in after.sleeves_for(FLOKI_PAIR)] == [OWNER_FLOKI_ADX]
+    floki = after.by_id(OWNER_FLOKI_ADX)
+    assert (floki.timeframe, floki.params["sl_atr"], floki.params["lab_tp"], floki.params["lab_trail"],
+            floki.params["max_hold"]) == ("6h", 1.5, 2, 2, 8)
     active = {x.id: x.pairs for x in after.sleeves if x.accept_entries}
     view = desks_api.overview(reg, open_trades, active, passed_only=True)
     pick = next(x for desk in view["desks"] for x in desk["picks"] if x["id"] == OWNER_UMA_BB)
     assert pick["demo_active"] and pick["manual"] and not pick["luck"]
-    excluded = life.build_manifest(open_trades, {UMA_PAIR}, True)
-    assert excluded.entries_paused and not excluded.sleeves_for(UMA_PAIR)
+    excluded = life.build_manifest(open_trades, {UMA_PAIR, FLOKI_PAIR}, True)
+    assert excluded.entries_paused and not excluded.sleeves_for(UMA_PAIR) and not excluded.sleeves_for(FLOKI_PAIR)
     assert excluded.by_id(old_uma.id).stage == "closing"
