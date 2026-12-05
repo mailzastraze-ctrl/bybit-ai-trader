@@ -522,8 +522,21 @@ def main() -> None:
             if not res:
                 raise SystemExit("server import failed")
         return
-    raws = [json.loads(f.read_text()) for f in sorted((a.raw or a.out).rglob("raw-*.json"))]
+    raw_files = sorted((a.raw or a.out).rglob("raw-*.json"))
     listing = json.loads((a.out / "list.json").read_text()) if (a.out / "list.json").exists() else {}
+    if a.do_import:
+        shard_count = listing.get("shards")
+        if not isinstance(shard_count, int) or shard_count < 1:
+            raise SystemExit("Cannot publish the universe screen without a valid shard count in list.json")
+        expected = {f"raw-{i}.json" for i in range(shard_count)}
+        received = {f.name for f in raw_files}
+        if received != expected or len(raw_files) != len(received):
+            missing = ", ".join(sorted(expected - received)) or "none"
+            unexpected = ", ".join(sorted(received - expected)) or "none"
+            duplicates = len(raw_files) - len(received)
+            raise SystemExit(f"Cannot publish an incomplete universe screen (missing {missing}, "
+                             f"unexpected {unexpected}, duplicate files {duplicates})")
+    raws = [json.loads(f.read_text()) for f in raw_files]
     doc = merge(raws, listing, a.run_id)
     (a.out / "best.json").write_text(json.dumps(doc, indent=1))
     st = doc["stats"]

@@ -4,8 +4,10 @@ coin desks of experiment 2, every TradFi perpetual in the lane, and the demo-hos
 import json
 import shutil
 import subprocess
+import sys
 from datetime import timedelta
 from pathlib import Path
+from unittest.mock import Mock
 
 import pandas as pd
 import pytest
@@ -55,6 +57,39 @@ def test_target_decoy_acceptance_over_all_shards():
     # k=4 (score 7): 1 decoy ≥ 7 over 2 copies → 0.5 / 4 = 0.125 ≤ 0.2; from k=5 on the share stays above 0.2
     assert [x["score"] for x in acc] == [10, 9, 8, 7] and acc[-1]["luck_share"] == 0.125
     assert U.accept(real, [99.0] * 20, decoys=2) == []  # decoys beat everything: nothing is accepted
+
+
+@pytest.mark.parametrize(("raw_paths", "publish", "error"), [
+    (["raw-0.json"], True, "missing raw-1.json"),
+    (["raw-0.json", "raw-1.json", "duplicate/raw-0.json"], True, "duplicate files 1"),
+    (["raw-0.json", "raw-1.json"], True, None),
+    (["raw-0.json"], False, None),
+])
+def test_only_a_complete_universe_screen_can_be_published(tmp_path, monkeypatch, raw_paths, publish, error):
+    from aitrader.research import labclient
+
+    (tmp_path / "list.json").write_text(json.dumps({"shards": 2, "crypto": []}))
+    for raw_path in raw_paths:
+        path = tmp_path / raw_path
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"survivors": [], "decoy_scores": [], "decoys": 3}))
+    client = Mock()
+    monkeypatch.setattr(labclient, "LabClient", client)
+    flags = ["--import"] if publish else []
+    monkeypatch.setattr(sys, "argv", ["universe", "merge", "--out", str(tmp_path),
+                                      "--server", "https://example.invalid", *flags])
+    if error:
+        with pytest.raises(SystemExit, match=error):
+            U.main()
+        assert not (tmp_path / "best.json").exists()
+        client.assert_not_called()
+        return
+    U.main()
+    report = json.loads((tmp_path / "best.json").read_text())
+    if publish:
+        client.return_value.import_batch.assert_called_once_with({"universe_screen": report})
+    else:
+        client.assert_not_called()
 
 
 def sv(pair, score, net, dd, r2, years=2.7, tf="12h", strategy="macd", family="macd_cross", **kw):
