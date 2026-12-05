@@ -1,0 +1,44 @@
+{
+  "id": "owner-floki-6h-adaptive-adx",
+  "source": "Fixed dec05-floki-adaptive-adx-6h rules, owner approved for Bybit Demo on 2026-12-05",
+  "family": "external_frozen",
+  "timeframe": "6h",
+  "pairs": ["1000FLOKI/USDT:USDT"],
+  "sides": ["long", "short"],
+  "owner": true,
+  "params": {
+    "ext_model": 9,
+    "ext_fast": 24,
+    "ext_slow": 72,
+    "ext_signal": 6,
+    "ext_zero": 1,
+    "ext_adx": 40,
+    "ext_n": 60,
+    "exit_mode": 1,
+    "sl_atr": 1.5,
+    "lab_tp": 2,
+    "lab_trail": 2,
+    "max_hold": 8,
+    "conv_w": 0,
+    "htf_trend": 0,
+    "vol_regime": 0,
+    "session": 0,
+    "no_weekend": 0,
+    "event_guard": 0
+  },
+  "engine": {
+    "strategy": "external_frozen",
+    "name": "MACD 24/72/6 + адаптивный ADX",
+    "params": {"model": "macd_adaptive_adx", "fast": 24, "slow": 72, "signal": 6, "zero": 1, "adx": 40, "n": 60, "hold": 8},
+    "exits": {"sl": 1.5, "tp": 2, "tr": 2, "hold": 8, "hold_at_open": true},
+    "screen_at": "2026-12-05T00:00:00Z"
+  },
+  "provenance": {
+    "frozen": "2026-12-05",
+    "selected_on": "Fixed FLOKI 6h test 47474968828. Approved by the owner as a Demo experiment.",
+    "seen_data": [
+      {"what": "Bybit 1000FLOKIUSDT 6h candle and funding replay, including the fixed universe exam and owner dashboard history", "from": "2023-08-23", "to": "2026-12-04"}
+    ],
+    "clean_evidence": "Clean evidence is the Demo forward test from the freeze only, starting after activation. Historical replays can reject, never confirm performance on new data."
+  }
+}

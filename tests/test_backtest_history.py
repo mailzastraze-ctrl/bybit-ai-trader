@@ -99,6 +99,24 @@ def test_merge_never_replaces_a_good_result_with_a_failed_one():
     assert doc["stats"] == {"configs": 2, "ok": 1, "failed": 1, "trades": 1} and doc["best_created"] == "b"
 
 
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_owner_time_exit_at_open_keeps_earlier_stop_and_legacy_close(tmp_path):
+    js = """
+    const engine = require(process.argv[1]);
+    const bars = {t: [0, 1, 2, 3, 4], o: [100, 100, 102, 105, 110], h: [101, 101, 104, 130, 111],
+      l: [99, 99, 101, 92, 109], c: [100, 100, 102, 115, 110], v: [1, 1, 1, 1, 1]};
+    const strategy = {signals: () => ({longEntry: [1, 0, 0, 0, 0]})};
+    const cfg = {maxBars: 2, takerFee: 0, slippage: 0};
+    const old = engine.run(bars, strategy, {}, cfg, {}).bt.trades[0];
+    const timed = engine.run(bars, strategy, {}, {...cfg, timeExitAtOpen: true}, {}).bt.trades[0];
+    const gap = {...bars, o: [100, 100, 102, 95, 110]};
+    const stopped = engine.run(gap, strategy, {}, {...cfg, timeExitAtOpen: true, slType: 'pct', slValue: 4}, {}).bt.trades[0];
+    console.log(JSON.stringify([old, timed, stopped].map(t => [t.xt, t.xp, t.reason])));
+    """
+    out = subprocess.check_output(["node", "-e", js, str(ROOT / "screener" / "engine.js")], cwd=tmp_path, text=True)
+    assert json.loads(out) == [[3, 115, "time"], [3, 105, "time"], [3, 95, "sl"]]
+
+
 def eh_doc(holdout, screen, t0=1_000 * DAY, t1=1_400 * DAY):
     trades = [[t0 + 10 * DAY, t0 + 12 * DAY, 0, 100.0, 110.0, 10.0, "tp", 0.11, 0.0, 12],    # search
               [holdout + DAY, holdout + 2 * DAY, 1, 110.0, 115.5, -5.0, "sl", 0.11, -0.01, 6],  # the 3-month check
@@ -115,6 +133,10 @@ def test_server_keeps_every_trade_and_serves_the_whole_backtest(reg):
     hold, scr = 1_300 * DAY, 1_390 * DAY
     assert chart.store_engine_history(reg, eh_doc(hold, scr)) == 1
     assert chart.store_engine_history(reg, {"results": []}) == 0
+    seed = eh_doc(hold, scr)
+    seed["results"][0]["metrics"]["pf"] = 1.0
+    assert chart.store_engine_history(reg, seed, only_missing=True) == 0
+    assert chart.backtest(reg, "uni-a", AAA)["engine"]["pf"] == 6.0
     h = chart.history_trades(reg, AAA, ["uni-a", "other"])
     assert h["uni-a"]["source"] == "engine" and len(h["uni-a"]["trades"]) == 3  # the whole record, not one year
     assert h["uni-a"]["trades"][1] == {"sid": "uni-a", "short": True, "t0": hold + DAY, "t1": hold + 2 * DAY, "p0": 110.0,

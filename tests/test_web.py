@@ -166,6 +166,46 @@ def test_backtest_endpoint_and_page_scripts(client):
     assert "TBacktest" in client.get("/static/backtest.js").text and "/static/backtest.js" in client.get("/", auth=a).text
 
 
+def test_owner_backtests_show_up_under_the_active_demo_rules(client, monkeypatch):
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    import aitrader.web.app as webapp
+    from aitrader.lifecycle import OWNER_DEMO, Lifecycle
+    from aitrader.manifest import manifest_receipt_path
+    from aitrader.util import iso, read_json, write_json_atomic
+    from aitrader.web.chart import store_engine_history
+
+    monkeypatch.setattr(webapp.S, "app_dir", Path(__file__).resolve().parents[1])
+    monkeypatch.setattr(webapp.S.lifecycle, "demo_mode", "desks")
+    monkeypatch.setattr(webapp.S.lifecycle, "demo_passed_only", True)
+    stub = SimpleNamespace(ping=lambda: True, status=list, balance=dict, profit=dict, daily=lambda _days: [])
+    monkeypatch.setattr(webapp, "ft", lambda: stub)
+    reg = webapp.reg()
+    life = Lifecycle(webapp.S, reg)
+    life.import_external(webapp.S.app_dir / "research" / "external")
+    manifest = life.build_manifest([], set(), False)
+    life.write(manifest, [])
+    write_json_atomic(manifest_receipt_path(webapp.S.manifest_path),
+                      {"version": manifest.version, "updated": manifest.updated, "ts": iso()})
+    seed = read_json(webapp.S.app_dir / "research" / "owner-demo-history.json")
+    assert store_engine_history(reg, seed, only_missing=True) == len(OWNER_DEMO)
+    expected = {r["id"]: r for r in seed["results"]}
+    auth = ("admin", "pw")
+    view = client.get("/api/overview", auth=auth).json()
+    assert view["demo_book"]["state"] == "ready" and view["company"]["tested"] == len(OWNER_DEMO)
+    desks = client.get("/api/desks", auth=auth).json()
+    picks = {p["id"]: p for d in desks["desks"] for p in d["picks"]}
+    for row in view["company"]["rows"]:
+        sid = row["id"]
+        data = expected[sid]
+        assert row["test"]["pf"] == data["metrics"]["pf"] and row["test"]["recent_pf"] == data["recent"]["pf"]
+        assert picks[sid]["manual"] and picks[sid]["demo_active"] and not picks[sid]["luck"]
+        assert picks[sid]["pf"] == data["metrics"]["pf"]
+        result = client.get("/api/backtest", params={"sid": sid, "pair": data["pair"]}, auth=auth).json()
+        assert result["source"] == "engine" and len(result["trades"]) == data["metrics"]["trades"] and result["curve"]
+
+
 def test_event_lab_page_api_and_chart(client):
     """Owner, 29.11: every result of the market-wide event lab in the control room – hypotheses,
     every variant, a variant's curve, coins and trades, and its trades on the coin's candle chart."""

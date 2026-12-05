@@ -16,7 +16,8 @@ from aitrader.manifest import Manifest, write_pairlist
 from aitrader.registry import Registry
 from aitrader.scanner import Scanner
 from aitrader.settings import get_settings
-from aitrader.util import iso, parse_dt, setup_logging, utcnow
+from aitrader.util import iso, parse_dt, read_json, setup_logging, utcnow
+from aitrader.web.chart import store_engine_history
 
 log = setup_logging("manager")
 
@@ -140,6 +141,9 @@ def main() -> None:
     life.bootstrap()
     life.import_offline_candidates(s.app_dir / "research" / "imports")
     life.import_external(s.app_dir / "research" / "external")
+    seed_history = read_json(s.app_dir / "research" / "owner-demo-history.json", {})
+    if loaded := store_engine_history(reg, seed_history, only_missing=True):
+        log.info("Loaded %d owner-approved Demo backtests", loaded)
     life.import_hypotheses(s.app_dir / "research" / "hypotheses")  # shadow: the forward book's own copies
     life.import_core(s.app_dir / "research" / "external", s.app_dir / "research" / "hypotheses")  # demo core
     life.import_tradfi(s.app_dir / "research" / "tradfi")  # TradFi lane: gold, S&P 500 (pre-registered)

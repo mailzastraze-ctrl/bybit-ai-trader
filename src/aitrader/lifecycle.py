@@ -28,6 +28,12 @@ BOOT_PAIRS = ["BTC/USDT:USDT", "ETH/USDT:USDT", "SOL/USDT:USDT", "XRP/USDT:USDT"
 DEPLOYED = ("production", "eligible", "incubation", "exploration")
 OWNER_UMA_BB = "owner-uma-2h-bb20-275"
 UMA_PAIR = "UMA/USDT:USDT"
+OWNER_FLOKI_ADX = "owner-floki-6h-adaptive-adx"
+FLOKI_PAIR = "1000FLOKI/USDT:USDT"
+OWNER_DEMO = {
+    OWNER_UMA_BB: (UMA_PAIR, "2h", "Bollinger 20 / 2,75σ"),
+    OWNER_FLOKI_ADX: (FLOKI_PAIR, "6h", "MACD 24/72/6 + адаптивный ADX"),
+}
 
 
 def _days_since(ts: str | None) -> float:
@@ -93,13 +99,26 @@ class Lifecycle:
             try:
                 d = json.loads(f.read_text())
                 family = d["family"]
-                fam = get_family(family) if d.get("id") == OWNER_UMA_BB else FAMILIES[family]
+                sid = d["id"]
+                owner_demo = OWNER_DEMO.get(sid)
+                if owner_demo and (family != "external_frozen" or d.get("pairs") != [owner_demo[0]]
+                                   or d.get("timeframe") != owner_demo[1]):
+                    continue
+                fam = get_family(family) if owner_demo else FAMILIES[family]
             except (OSError, ValueError, KeyError):
                 continue
             old = d.get("supersedes")  # a corrected version of an earlier import (e.g. exact exits)
             if old and self.reg.one("SELECT id FROM strategies WHERE id=? AND stage != 'retired'", (old,)):
                 self.reg.set_stage(old, "retired", f"superseded by {d['id']} ({d.get('supersede_reason', 'corrected import')})")
-            if self.reg.one("SELECT id FROM strategies WHERE id=?", (d["id"],)):
+            existing = self.reg.one("SELECT family, params, pairs, oos FROM strategies WHERE id=?", (sid,))
+            engine = d.get("engine") if owner_demo else None
+            if existing:
+                if (engine and existing["family"] == fam.name and existing["pairs"] == d["pairs"]
+                        and existing["params"] == fam.normalize(d.get("params"))):
+                    oos = existing.get("oos") or {}
+                    if oos.get("engine") != engine:
+                        with self.reg.conn() as conn:
+                            conn.execute("UPDATE strategies SET oos=? WHERE id=?", (json.dumps({**oos, "engine": engine}), sid))
                 continue
             now = iso()
             note = f"external: {d.get('source', 'outside')} – frozen at import, forward test from now"
@@ -109,6 +128,7 @@ class Lifecycle:
                 "score": 0.0, "oos": {"timeframe": d.get("timeframe") or "1h", "external": True,
                                       "benchmark": bool(d.get("benchmark")), "owner": bool(d.get("owner")),
                                       "claimed": d.get("claimed") or {}, "source": d.get("source"),
+                                      **({"engine": engine} if engine else {}),
                                       "variant": f"{fam.name} (external, {', '.join(p.split('/')[0] for p in d.get('pairs') or [])} "
                                                  f"{d.get('timeframe') or '1h'})"},
                 "gates": {}, "live": {}, "created": now, "updated": now, "stage_since": now,
@@ -721,7 +741,7 @@ class Lifecycle:
         sleeves += self.tradfi_sleeves(excluded, scale)  # independent lane: its own instruments, outside the crypto slots
         if self.lc.demo_passed_only:  # owner 01.12: only strategies that passed every check open trades
             ok = self.passed_all_checks()  # owner 01.12 13:43: «все стратегии с этой галочкой сразу допускаются к торговле»
-            sleeves = [x for x in sleeves if x.id in ok or (x.id == OWNER_UMA_BB and x.pairs == [UMA_PAIR])]
+            sleeves = [x for x in sleeves if x.id in ok or (x.id in OWNER_DEMO and x.pairs == [OWNER_DEMO[x.id][0]])]
         # retired sleeves that still hold positions keep managing them (no new entries)
         live_ids = {s.id for s in sleeves}
         tf_cfg = self.reg.kv_get("tradfi_cfg") or {}
@@ -1057,11 +1077,14 @@ class Lifecycle:
                              score=float(row.get("score") or 0), timeframe=timeframe, note=note)
             active[pair] = {"picks": [{"strategy": sid}]}
 
-        # Owner's explicit Demo assignment, kept separate from the lab's green exam.
-        if UMA_PAIR not in excluded and self.lc.max_whitelist > 0:
-            manual = self.reg.one("SELECT * FROM strategies WHERE id=? AND stage != 'retired'", (OWNER_UMA_BB,))
-            if manual and manual["family"] == "external_frozen" and manual["pairs"] == [UMA_PAIR]:
-                admit(UMA_PAIR, manual, "2h", "owner demo: UMA Bollinger 20 / 2.75σ")
+        # Explicit allocations approved by the owner are independent of the lab's green exam.
+        for sid, (pair, timeframe, method) in OWNER_DEMO.items():
+            if pair in excluded or len(active) >= self.lc.max_whitelist:
+                continue
+            manual = self.reg.one("SELECT * FROM strategies WHERE id=? AND stage != 'retired'", (sid,))
+            if (manual and manual["family"] == "external_frozen" and manual["pairs"] == [pair]
+                    and self.strategy_tf(manual) == timeframe):
+                admit(pair, manual, timeframe, f"owner demo: {method}")
 
         for pair, c in candidates:
             sid = c["id"]
@@ -1239,10 +1262,12 @@ class Lifecycle:
             return False
         manifest.version = old.version
         manifest.save(self.s.manifest_path)
-        uma = next((sl for sl in manifest.sleeves if sl.id == OWNER_UMA_BB and UMA_PAIR in sl.pairs), None)
-        if uma and not any(sl.id == OWNER_UMA_BB and UMA_PAIR in sl.pairs for sl in old.sleeves):
-            log.info("Bybit Demo activated %s on %s (%s), risk=%g, leverage=%g, entries_paused=%s",
-                     uma.id, UMA_PAIR, uma.timeframe, uma.risk, uma.leverage, manifest.entries_paused)
+        for sid, (pair, timeframe, _method) in OWNER_DEMO.items():
+            active, previous = manifest.by_id(sid), old.by_id(sid)
+            if (active and active.accept_entries and pair in active.pairs
+                    and not (previous and previous.accept_entries and pair in previous.pairs)):
+                log.info("Bybit Demo activated %s on %s (%s), entries_paused=%s",
+                         sid, pair, timeframe, manifest.entries_paused)
         self.reg.event("lifecycle", f"manifest v{manifest.version}: "
                        + ", ".join(f"{s.id}[{s.stage}:{len(s.pairs)}]" for s in manifest.sleeves))
         return True

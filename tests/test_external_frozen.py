@@ -55,6 +55,10 @@ def test_floki_adaptive_frozen_entry_and_hold():
     p = to_params(row)
     assert p is not None and p["max_hold"] == 8
     assert MODELS[p["ext_model"]] == "macd_adaptive_adx"
+    owner = json.loads(Path("research/external/owner-floki-6h-adaptive-adx.json").read_text())
+    assert owner["engine"]["params"] == row["params"]
+    assert owner["engine"]["exits"] == {**row["exits"], "hold_at_open": True}
+    assert get_family(owner["family"]).normalize(owner["params"]) == p
     t = np.arange(1600)
     v = 100 + 0.02*t + 10*np.sin(t/17) + 3*np.sin(t/5)
     df = pd.DataFrame({"close":v,"open":v-0.1,"high":v+0.5,"low":v-0.5,"volume":1e5})

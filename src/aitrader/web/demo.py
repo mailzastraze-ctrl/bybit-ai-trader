@@ -1,7 +1,7 @@
 """Read model for the bot's live assignments, shared by the Overview and Coins pages."""
 
 from aitrader.desks import coin_name
-from aitrader.lifecycle import OWNER_UMA_BB
+from aitrader.lifecycle import OWNER_DEMO
 from aitrader.manifest import Manifest
 from aitrader.perf import entry_filled
 from aitrader.settings import EQUAL_DEMO_LEVERAGE, equal_demo_margin
@@ -24,10 +24,11 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
 
     def assignment(sid: str | None, pair: str, sleeve, admits_entry: bool, position: dict | None) -> dict:
         label = labels.get(sid) or {}
-        method = "Bollinger 20 / 2,75σ" if sid == OWNER_UMA_BB else label.get("method") or sid or "Позиция без стратегии"
+        owner = OWNER_DEMO.get(sid)
+        method = owner[2] if owner else label.get("method") or sid or "Позиция без стратегии"
         return {
             "id": sid, "pair": pair, "coin": coin_name(pair), "code": label.get("code"), "method": method,
-            "timeframe": sleeve.timeframe if sleeve else None, "manual": sid == OWNER_UMA_BB,
+            "timeframe": sleeve.timeframe if sleeve else None, "manual": owner is not None,
             "admits_entry": admits_entry, "status": state if admits_entry else "closing",
             "leverage": (leverage if equal else sleeve.leverage) if admits_entry else None,
             "position": None if position is None else {

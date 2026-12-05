@@ -667,8 +667,8 @@ function backtest(d, sg, st, o) {
     return entryPx - pos * (coll - mmr * notional0) / qty;
   }
 
-  function checkExits(i) {
-    const o_ = O[i], h_ = H[i], l_ = Lw[i];
+  function checkExits(i, openOnly = false) {
+    const o_ = O[i], h_ = openOnly ? o_ : H[i], l_ = openOnly ? o_ : Lw[i];
     let stop = sl, why = 'sl';
     if (isNum(trail) && (!isNum(stop) || (pos > 0 ? trail > stop : trail < stop))) { stop = trail; why = 'trail'; }
     const liq = liqOn ? liqPrice() : NaN;
@@ -704,14 +704,19 @@ function backtest(d, sg, st, o) {
     pendExit = false; pendEnter = 0;
     // 3) внутрибарные выходы
     if (pos !== 0) {
-      if (H[i] > hiW) hiW = H[i];
-      if (Lw[i] < loW) loW = Lw[i];
-      if (!checkExits(i)) {
-        if (isNum(trailK)) {
-          if (s.trailType === 'pct') trail = pos > 0 ? Math.max(trail, hiW * (1 - trailK)) : Math.min(trail, loW * (1 + trailK));
-          else if (atr && isNum(atr[i])) trail = pos > 0 ? Math.max(trail, hiW - trailK * atr[i]) : Math.min(trail, loW + trailK * atr[i]);
+      const timed = s.maxBars > 0 && i - entryIdx >= s.maxBars;
+      if (timed && s.timeExitAtOpen) {
+        if (!checkExits(i, true)) closePos(pos > 0 ? sell(O[i]) : buy(O[i]), i, 'time', false);
+      } else {
+        if (H[i] > hiW) hiW = H[i];
+        if (Lw[i] < loW) loW = Lw[i];
+        if (!checkExits(i)) {
+          if (isNum(trailK)) {
+            if (s.trailType === 'pct') trail = pos > 0 ? Math.max(trail, hiW * (1 - trailK)) : Math.min(trail, loW * (1 + trailK));
+            else if (atr && isNum(atr[i])) trail = pos > 0 ? Math.max(trail, hiW - trailK * atr[i]) : Math.min(trail, loW + trailK * atr[i]);
+          }
+          if (timed) closePos(pos > 0 ? sell(C[i]) : buy(C[i]), i, 'time', false);
         }
-        if (s.maxBars > 0 && i - entryIdx >= s.maxBars) closePos(pos > 0 ? sell(C[i]) : buy(C[i]), i, 'time', false);
       }
     }
     // 4) сигналы на закрытии бара

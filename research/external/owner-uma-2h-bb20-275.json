@@ -21,6 +21,13 @@
     "no_weekend": 0,
     "event_guard": 0
   },
+  "engine": {
+    "strategy": "bb_revert",
+    "name": "Bollinger 20 / 2,75σ",
+    "params": {"len": 20, "mult": 2.75},
+    "exits": {"sl": 2.8, "tp": 4, "tr": 2.8, "hold": 1000},
+    "screen_at": "2026-12-03T00:00:00Z"
+  },
   "provenance": {
     "selected_on": "The 2.75σ band was selected in the Bybit UMA sensitivity check after comparing four neighbors of the 2.5σ variant.",
     "frozen": "2026-12-03",

@@ -6,7 +6,7 @@ from __future__ import annotations
 import time
 
 from aitrader import desks as D
-from aitrader.lifecycle import OWNER_UMA_BB, UMA_PAIR, Lifecycle
+from aitrader.lifecycle import OWNER_DEMO, Lifecycle
 from aitrader.registry import Registry
 from aitrader.util import parse_dt
 from aitrader.web import names as N
@@ -90,22 +90,34 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
         if not any(p["strategy"] == sid for p in picks):
             picks.insert(0, {"strategy": sid, "timeframe": active["timeframe"], "manual": active["manual"]})
             coin_rows[pair] = {**d, "picks": picks}
-    if assignments is None and UMA_PAIR in sleeve_pairs.get(OWNER_UMA_BB, []):
-        d = coin_rows.get(UMA_PAIR) or {"pair": UMA_PAIR}
-        picks = [x for x in D.picks(d) if x["strategy"] != OWNER_UMA_BB]
-        picks.insert(0, {"strategy": OWNER_UMA_BB, "timeframe": "2h", "manual": True})
-        coin_rows[UMA_PAIR] = {**d, "picks": picks}
+    if assignments is None:
+        for sid, (pair, timeframe, _method) in OWNER_DEMO.items():
+            if pair in sleeve_pairs.get(sid, []):
+                d = coin_rows.get(pair) or {"pair": pair}
+                picks = [x for x in D.picks(d) if x["strategy"] != sid]
+                picks.insert(0, {"strategy": sid, "timeframe": timeframe, "manual": True})
+                coin_rows[pair] = {**d, "picks": picks}
     mine = {x["strategy"] for d in coin_rows.values() for x in D.picks(d)}
     # history per strategy on its coin: the universe screen (PF, yearly return, luck) or the walk-forward record
     uni = {c["id"]: c for xs in screen_coins.values()
            for c in xs or [] if isinstance(c, dict) and c.get("id")}
+    from aitrader.web.chart import EH_INDEX
+    histories = (reg.kv_get(EH_INDEX) or {}).get("configs") or {}
 
-    def hist(sid: str) -> dict:
+    def hist(sid: str, pair: str) -> dict:
         c = uni.get(sid)
         if c:
             a = c.get("A") or {}
             return {"pf": a.get("pf"), "ret_year": c.get("cagr"), "win": a.get("win"), "luck": bool(c.get("beats_luck")),
                     "luck_x": c.get("luck"), "source": "screen", "tf_name": c.get("name")}
+        history = histories.get(sid) or {}
+        if sid in OWNER_DEMO and history.get("pair") == pair:
+            metrics = history.get("metrics") or {}
+            dd = metrics.get("dd")
+            return {"pf": metrics.get("pf"), "ret_year": metrics.get("cagr"), "win": metrics.get("win"),
+                    "per_month": metrics.get("tpm"), "max_dd": dd / 100 if dd is not None else None,
+                    "oos_trades": metrics.get("trades"), "luck": False, "luck_x": None, "source": "engine",
+                    "tf_name": history.get("name")}
         o = (reg.one("SELECT oos FROM strategies WHERE id=?", (sid,)) or {}).get("oos") or {}
         w = o.get("win_rate")
         return {"pf": o.get("profit_factor"), "ret_year": round(o["annual_return"] * 100, 2) if o.get("annual_return") is not None else None,
@@ -129,7 +141,7 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
                        "bucket": x.get("bucket"), "per_month": x.get("per_month"), "pnl_month": x.get("pnl_month"),
                        "max_dd": x.get("max_dd"), "oos_trades": x.get("oos_trades"), "manual": bool(state.get("manual") or x.get("manual")),
                        "demo": demo(sid, pair), "demo_active": pair in sleeve_pairs.get(sid, []),
-                       "demo_status": state.get("status"), "demo_position": state.get("position"), **hist(sid)})
+                       "demo_status": state.get("status"), "demo_position": state.get("position"), **hist(sid, pair)})
         ps.sort(key=lambda p: (not p["demo_active"], not p["demo_position"]))
         own = {p["id"] for p in ps}
         guests = []
