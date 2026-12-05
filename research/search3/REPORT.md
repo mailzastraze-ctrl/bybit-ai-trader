@@ -1,6 +1,6 @@
 # «Поиск v3» — selection exam and market-wide grid
 
-Updated 2026-12-04T03:12:07Z. Protocol `research/search3/protocol.json` (hash `6542844a8e26`). Research only: nothing here trades.
+Updated 2026-12-05T03:57:46Z. Protocol `research/search3/protocol.json` (hash `6542844a8e26`). Research only: nothing here trades.
 
 ## Step 0 — data inventory
 
@@ -17,9 +17,9 @@ Updated 2026-12-04T03:12:07Z. Protocol `research/search3/protocol.json` (hash `6
 | 2023-01-01 | 1 | 168 |
 | 2023-04-01 | 1 | 175 |
 | 2023-07-01 | 5 | 180 |
-| 2023-10-01 | 8 | 203 |
-| 2024-01-01 | 16 | 218 |
-| 2024-04-01 | 33 | 247 |
+| 2023-10-01 | 8 | 202 |
+| 2024-01-01 | 16 | 217 |
+| 2024-04-01 | 33 | 246 |
 | 2024-07-01 | 102 | 283 |
 | 2024-10-01 | 141 | 315 |
 | 2025-01-01 | 154 | 351 |
