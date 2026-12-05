@@ -99,10 +99,16 @@ def healthz() -> dict:
     return {"ok": True, "demo_manifest_loaded": manifest_loaded(S.manifest_path, Manifest.load(S.manifest_path))}
 
 
-def demo_book(man: Manifest, positions: list[dict] | None, up: bool, equity: float | None = None) -> dict:
+def demo_book(man: Manifest, positions: list[dict] | None, up: bool) -> dict:
+    from aitrader import reconcile
     from aitrader.web import demo
+
     cfg = read_json(S.config_dir / "trade.json", {})
-    return demo.overview(reg(), man, positions, up, manifest_loaded(S.manifest_path, man), cfg, equity)
+    snap = reconcile.read_snapshot(reconcile.snapshot_path(S.state_dir))
+    capital = snap.get("sizing_capital") if reconcile.fresh_snapshot(snap, utcnow()) else None
+    book = demo.overview(reg(), man, positions, up, manifest_loaded(S.manifest_path, man), cfg, capital)
+    book["sizing_ts"] = snap["ts"] if capital is not None else None
+    return book
 
 
 @app.get("/", dependencies=[Depends(auth)])
@@ -124,7 +130,9 @@ def terminal() -> Response:
 
 
 @app.get("/api/overview", dependencies=[Depends(auth)])
-def overview() -> dict:
+def overview(compact: bool = False) -> dict:
+    if compact:
+        return dashboard()
     c = ft()
     up = c.ping()
     eq = reg().q("SELECT ts, equity, open_trades FROM equity ORDER BY ts DESC LIMIT 4000")[::-1]
@@ -137,7 +145,7 @@ def overview() -> dict:
     positions = _safe(c.status) if up else None
     open_trades = positions or []
     system = _safe(lambda: perf.overview(reg(), open_trades), None)
-    book = demo_book(man, positions, up, eq[-1]["equity"] if eq else None)
+    book = demo_book(man, positions, up)
     return {
         "experiment": {"since": since, "epoch": (reg().kv_get("desks") or {}).get("epoch"), "closed_count": len(exp),
                        "closed_pnl": round(sum(float(r["profit_abs"] or 0) for r in exp), 2)},
@@ -167,21 +175,61 @@ def overview() -> dict:
     }
 
 
+def dashboard() -> dict:
+    from aitrader import perf, reconcile
+    from aitrader.web import demo
+
+    r = reg()
+    positions = _safe(ft().status)
+    available = isinstance(positions, list)
+    now = utcnow()
+    man = Manifest.load(S.manifest_path)
+    book = demo_book(man, positions if available else None, available)
+    trades = perf.system_trades(r)
+    system = perf.overview(r, positions if available else None, closed_trades=trades)
+    company = perf.company(r, system, book, available)
+    stats = perf.strategy_periods(trades, parse_dt(system["since"]), now)
+    signals = r.kv_get("signals") or {}
+    latest = signals.get("latest") or {}
+    for row in book["rows"]:
+        row["periods"] = stats.get((row["id"], row["pair"]), {})
+        row["signal"] = latest.get(row["pair"], {}).get(row["id"])
+    return {
+        "ts": now.isoformat(), "bot_up": available, "positions_available": available,
+        "open_trades": demo.positions(positions, r.kv_get("manual_closes") or {}) if available else [],
+        "balance": r.kv_get("dashboard_balance"), "history_sync": r.kv_get("trade_history_sync"),
+        "manifest": {"sleeves": [{"id": s.id, "timeframe": s.timeframe, "family": s.family} for s in man.sleeves]},
+        "system": system, "company": company, "demo_book": book,
+        "entries_paused": man.entries_paused, "kill_switch": r.kv_get("kill_since"),
+        "reconciliation": r.kv_get("reconcile"), "reconciliation_flags": reconcile.flags(r, now),
+        "sigcheck": r.kv_get("sigcheck"), "signal_ts": signals.get("ts"),
+        "disk": r.kv_get("disk"), "parity": r.kv_get("parity"),
+    }
+
+
 @app.get("/api/trades", dependencies=[Depends(auth)])
-def trades(limit: int = 300, all: int = 0) -> dict:  # noqa: A002 – query parameter name
+def trades(limit: int = 300, all: int = 0, offset: int = 0, include_open: bool = True,
+           costs: bool = False) -> dict:  # noqa: A002 – query parameter name
     """Closed trades of the system since the clean start (`aitrader.perf`); `all=1` – every trade
     the bot ever made, including the previous stages and execution tests."""
     from aitrader import perf
+    from aitrader.web import demo
+    limit, offset = min(max(limit, 1), 500), max(offset, 0)
+    total = (reg().one("SELECT COUNT(*) n FROM live_trades") or {}).get("n") or 0
     if all:
         rows = reg().q("SELECT trade_id, sleeve_id, pair, is_short, open_date, close_date, open_rate, "
                        "close_rate, profit_ratio, profit_abs, exit_reason, leverage, stake_amount "
-                       "FROM live_trades ORDER BY close_date DESC LIMIT ?", (limit,))
+                       "FROM live_trades ORDER BY datetime(close_date) DESC, trade_id DESC LIMIT ? OFFSET ?", (limit, offset))
+        matching = int(total)
     else:
-        rows = perf.system_trades(reg())[::-1][:limit]
-    total = (reg().one("SELECT COUNT(*) n FROM live_trades") or {}).get("n") or 0
-    c = ft()
-    return {"closed": rows, "open": _safe(c.status, []) if c.ping() else [], "system_since": perf.since().isoformat(),
-            "all": bool(all), "hidden": 0 if all else int(total) - len(rows)}
+        system = perf.system_trades(reg())
+        matching = len(system)
+        rows = system[::-1][offset:offset + limit]
+    if costs:
+        demo.add_costs(reg(), rows)
+    return {"closed": rows, "open": _safe(lambda: ft().status(), []) if include_open else [],
+            "system_since": perf.since().isoformat(), "offset": offset, "total": matching,
+            "all": bool(all), "hidden": 0 if all else int(total) - matching}
 
 
 @app.get("/explorer", dependencies=[Depends(auth)])
@@ -246,8 +294,7 @@ def desks_overview() -> dict:
     man = Manifest.load(S.manifest_path)
     up = c.ping()
     positions = _safe(c.status) if up else None
-    eq = reg().one("SELECT equity FROM equity ORDER BY ts DESC LIMIT 1")
-    book = demo_book(man, positions, up, eq.get("equity") if eq else None)
+    book = demo_book(man, positions, up)
     out = desks_api.overview(reg(), positions or [],
                              {sl.id: sl.pairs for sl in man.sleeves if sl.accept_entries},
                              _safe(lambda: desks_api.evidence(_life()), {}), passed_only=S.lifecycle.demo_passed_only,

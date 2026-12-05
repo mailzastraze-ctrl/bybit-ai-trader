@@ -210,9 +210,13 @@ def download(relay: Relay, coin: dict, tf: str, folder: Path, now_ms: int) -> in
                                               "interval": str(TIMEFRAMES[tf]), "start": s, "end": e, "limit": 1000})
         rows += res.get("list") or []
         s = e + iv
-    if not rows and old:
-        return len(old["t"])
+    # Strip a forming bar even when it came from a restored cache or a newer run.
     d = merge_rows(old, [r for r in rows if int(r[0]) <= last_closed], since)
+    end = next((i for i, ts in enumerate(d["t"]) if ts > last_closed), len(d["t"]))
+    if end < len(d["t"]):
+        d = {key: values[:end] for key, values in d.items()}
+    if d == old:
+        return len(d["t"])
     folder.mkdir(parents=True, exist_ok=True)
     f.write_text(json.dumps(d, separators=(",", ":")))
     return len(d["t"])
@@ -255,6 +259,29 @@ def download_funding(relay: Relay, coin: dict, folder: Path, now_ms: int) -> int
 
 
 # ---------------------------------------------------------------------------- merge
+def load_screen_shards(raw_dir: Path, shards: int) -> list[dict]:
+    """Acceptance uses the full target and decoy populations from one run."""
+    paths: dict[str, Path] = {}
+    for path in raw_dir.rglob("raw-*.json"):
+        if path.name in paths:
+            raise ValueError(f"duplicate universe shard {path.name}")
+        paths[path.name] = path
+    expected = {f"raw-{i}.json" for i in range(shards)}
+    if paths.keys() != expected:
+        missing = ", ".join(sorted(expected - paths.keys()))
+        unexpected = ", ".join(sorted(paths.keys() - expected))
+        raise ValueError(f"incomplete universe screen: missing [{missing}], unexpected [{unexpected}]")
+    docs = []
+    for i in range(shards):
+        path = paths[f"raw-{i}.json"]
+        doc = json.loads(path.read_text())
+        if (not isinstance(doc, dict) or doc.get("decoys") != 3 or not doc.get("series")
+                or any(not isinstance(doc.get(key), list) for key in ("survivors", "decoy_scores"))):
+            raise ValueError(f"invalid universe shard {path.name}")
+        docs.append(doc)
+    return docs
+
+
 def accept(survivors: list[dict], decoy_scores: list[float], decoys: int, q: float = FDR_Q) -> list[dict]:
     """Target–decoy control over all shards (as `screen.js` within one run): the largest list of
     the best-scoring real configurations whose expected share of decoy-level luck is ≤ q."""
@@ -522,9 +549,13 @@ def main() -> None:
             if not res:
                 raise SystemExit("server import failed")
         return
-    raws = [json.loads(f.read_text()) for f in sorted((a.raw or a.out).rglob("raw-*.json"))]
-    listing = json.loads((a.out / "list.json").read_text()) if (a.out / "list.json").exists() else {}
+    try:
+        raws = load_screen_shards(a.raw or a.out, a.shards)
+        listing = json.loads((a.out / "list.json").read_text())
+    except (ValueError, OSError) as exc:
+        raise SystemExit(str(exc)) from exc
     doc = merge(raws, listing, a.run_id)
+    doc["stats"].update(shards=len(raws), expected_shards=a.shards)
     (a.out / "best.json").write_text(json.dumps(doc, indent=1))
     st = doc["stats"]
     log.info("universe: %d shards, %d passed all seven checks, decoys %.1f per copy → %d accepted on %d coins",
@@ -533,6 +564,8 @@ def main() -> None:
         from aitrader.research.labclient import LabClient
         res = LabClient(a.server, a.run_id).import_batch({"universe_screen": doc})
         log.info("server import: %s", res)
+        if not res or (res.get("universe") or {}).get("skipped"):
+            raise SystemExit("universe screen was not imported")
 
 
 if __name__ == "__main__":

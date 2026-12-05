@@ -20,6 +20,7 @@ from pathlib import Path
 
 from aitrader import desks as D
 from aitrader import reconcile
+from aitrader.perf import entry_filled
 from aitrader.util import iso, parse_dt, utcnow
 
 log = logging.getLogger(__name__)
@@ -62,8 +63,8 @@ def read_journal(path: Path, since=None) -> list[dict]:
 
 
 def summarize_signals(path: Path, days: int = 7, now=None, window_min: int = 30) -> dict:
-    """Per strategy and in total: signals, executed, missed by reason (last `days` days).
-    Each new signal gets one outcome: executed if the bot accepted it within `window_min`
+    """Per strategy and in total: signals, bot confirmations, refusals (last `days` days).
+    The legacy `executed` counter measures acceptance by the bot within `window_min`
     minutes, else the last refusal, else 'not entered'. An accepted entry without a new signal
     (a signal state that lasted until the coin was free) counts as a signal that was executed."""
     now = now or utcnow()
@@ -114,7 +115,13 @@ def summarize_signals(path: Path, days: int = 7, now=None, window_min: int = 30)
         for k, v in b["missed"].items():
             total["missed"][k] = total["missed"].get(k, 0) + v
     first = min((r.get("ts") for r in rows if r.get("ts")), default=None)
-    return {"ts": iso(now), "days": days, "since": first, "total": total, "per_sleeve": per}
+    latest: dict[str, dict] = {}
+    for r in rows:
+        if r.get("p") and r.get("ts") and r.get("k") in {"sig", "cfm"}:
+            by_strategy = latest.setdefault(r["p"], {})
+            if r["ts"] >= by_strategy.get(r["s"], {}).get("ts", ""):
+                by_strategy[r["s"]] = {key: r.get(key) for key in ("ts", "d", "o", "c")}
+    return {"ts": iso(now), "days": days, "since": first, "total": total, "per_sleeve": per, "latest": latest}
 
 
 def trim_journal(path: Path, keep_days: int = 30, now=None) -> int:
@@ -395,8 +402,8 @@ STOP_GRACE_S = 180  # a fresh position gets its exchange stop within a minute or
 ENTRY_STUCK_S = 15 * 60  # config/trade.json unfilledtimeout entry 12 min + the stop grace
 
 
-def _has_exchange_stop(t: dict) -> bool:
-    return any(o.get("ft_order_side") == "stoploss" and o.get("status") in ("open", "new", None)
+def has_exchange_stop(t: dict) -> bool:
+    return any(o.get("ft_order_side") == "stoploss" and o.get("status") in ("open", "new", None) and o.get("is_open") is not False
                for o in t.get("orders") or [])
 
 
@@ -432,7 +439,7 @@ def health(open_trades: list[dict], equity: float | None, now=None) -> dict:
         if working and not (od is not None and (now - od).total_seconds() > ENTRY_STUCK_S):
             continue  # the entry order is still working: no position yet (or a stuck one after 15 min)
         young = began is not None and (now - began).total_seconds() < STOP_GRACE_S
-        if not young and not _has_exchange_stop(t):
+        if not young and not has_exchange_stop(t):
             bare.append(t.get("pair"))
     return {"ts": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "positions": len(open_trades or []), "no_exchange_stop": bare,
             "risk_pct": round(100 * risk / equity, 2) if equity else None}
@@ -497,18 +504,25 @@ def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, 
             key = (entry.get("s"), entry.get("p"), entry.get("d"))
             decisions.setdefault(key, []).append((ts, entry.get("o")))
     spans: dict[str, list[tuple]] = {}
+    working: dict[str, list[tuple]] = {}
     for t in trades or []:
         od = parse_dt(t.get("open_date"))
         if od is None or str(t.get("enter_tag") or t.get("sleeve_id") or "").startswith("exec-test"):
             continue
-        spans.setdefault(t.get("pair"), []).append((od, parse_dt(t.get("close_date")) or now,  # closed by hand:
-                                                    reconcile.strategy_of(t.get("enter_tag") or t.get("sleeve_id"))))
+        tag = reconcile.strategy_of(t.get("enter_tag") or t.get("sleeve_id"))
+        side = None if t.get("is_short") is None else "short" if t["is_short"] else "long"
+        if not entry_filled(t):
+            working.setdefault(t.get("pair"), []).append((od, tag, side))
+            continue
+        filled_at = parse_dt(t.get("open_fill_date") or t.get("open_fill_timestamp")) or od
+        spans.setdefault(t.get("pair"), []).append((filled_at, parse_dt(t.get("close_date")) or now, tag, side))
     out = {"ts": iso(now), "since": iso(since), "signals": 0, "taken": 0, "busy": 0, "blocked": 0,
-           "blocked_by": {}, "missed": 0, "missed_by": {}, "coins": len(candles)}
+           "blocked_by": {}, "pending": 0, "missed": 0, "missed_by": {}, "coins": 0}
     for pair, data in (candles or {}).items():
         cols = (data or {}).get("columns") or []
-        if not {"date", "enter_tag"} <= set(cols):
+        if not {"date", "enter_tag"} <= set(cols) or not (data or {}).get("data"):
             continue
+        out["coins"] += 1
         ix = {c: cols.index(c) for c in cols}
         for row in (data or {}).get("data") or []:
             try:
@@ -529,10 +543,13 @@ def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, 
             out["signals"] += 1
             sp = spans.get(pair, [])
             start, end = close - timedelta(minutes=1), close + timedelta(minutes=grace_min)
-            if any(t == tag and start <= od <= end for od, _c, t in sp):
+            side = "long" if el else "short"
+            if any(t == tag and d in (None, side) and start <= od <= end for od, _c, t, d in sp):
                 out["taken"] += 1
-            elif any(od < close <= c for od, c, _t in sp):
+            elif any(od < close <= c for od, c, _t, _d in sp):
                 out["busy"] += 1
+            elif any(t == tag and d in (None, side) and start <= od <= end for od, t, d in working.get(pair, [])):
+                out["pending"] += 1
             else:
                 # Use the signal's own 15-minute candle for refusals. A later signal on the
                 # same coin must not hide this one. An accepted retry without a trade stays missed.
@@ -578,12 +595,14 @@ def run_signal_check(reg, ft, pairs: list[str], open_trades: list[dict], now=Non
             candles[p] = ft.pair_candles(p, "15m", rows)
         except Exception as e:  # noqa: BLE001 – one coin failing never stops the check
             log.info("signal check: candles for %s unavailable: %s", p, e)
-    trades = [dict(r) for r in reg.q("SELECT sleeve_id, pair, open_date, close_date FROM live_trades WHERE open_date >= ?",
-                                     (iso(since - timedelta(days=1)),))]
-    trades += [{"enter_tag": t.get("enter_tag"), "pair": t.get("pair"), "open_date": t.get("open_date"), "close_date": None}
-               for t in open_trades or []]
+    # Freqtrade stores dates with spaces while older imports used ISO. Compare parsed times
+    # and include trades that were opened earlier but still occupied a coin during the check.
+    trades = [r for r in reg.q("SELECT sleeve_id, pair, is_short, open_date, close_date FROM live_trades")
+              if (parse_dt(r.get("close_date")) or now) >= since]
+    trades += open_trades or []
     journal = read_journal(journal_path(reg.path.parent), since)
     out = signal_check(candles, trades, since, now, active_since=desk_starts(reg), journal=journal)
+    out["requested_coins"] = len(pairs)
     reg.kv_set("sigcheck", out)
     return out
 

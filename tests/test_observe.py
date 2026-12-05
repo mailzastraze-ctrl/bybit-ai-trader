@@ -29,8 +29,26 @@ def test_every_signal_gets_one_outcome(tmp_path):
     assert a == {"signals": 2, "executed": 1, "missed": {"pair_busy": 1}}
     assert b == {"signals": 3, "executed": 1, "missed": {"side_risk": 1, "not_entered": 1}}
     assert out["total"]["signals"] == 5 and out["total"]["executed"] == 2
+    assert out["latest"]["BTC"]["a"]["o"] == "accepted"
     assert observe.trim_journal(p, keep_days=7, now=now) == 9 and "old" not in p.read_text()
     assert observe.summarize_signals(tmp_path / "missing.jsonl")["total"]["signals"] == 0
+
+
+def test_signal_check_reports_an_unfilled_order_and_requires_the_same_side():
+    now = utcnow().replace(second=0, microsecond=0)
+    start = now - timedelta(hours=2)
+    close = now - timedelta(minutes=12)
+    pair = "MNT/USDT:USDT"
+    data = {pair: {"columns": ["date", "enter_tag", "enter_long", "enter_short"],
+                   "data": [[iso(close - timedelta(minutes=15)), "uni-exact", 0, 1]]}}
+    t = {"enter_tag": "uni-exact", "pair": pair, "open_date": iso(close), "amount": 100,
+         "is_short": True, "nr_of_successful_entries": 0}
+    waiting = observe.signal_check(data, [t], start, now)
+    assert (waiting["taken"], waiting["pending"], waiting["missed"]) == (0, 1, 0)
+    filled = observe.signal_check(data, [t | {"nr_of_successful_entries": 1}], start, now)
+    assert (filled["taken"], filled["pending"], filled["missed"]) == (1, 0, 0)
+    other_side = observe.signal_check(data, [t | {"nr_of_successful_entries": 1, "is_short": False}], start, now)
+    assert other_side["taken"] == 0 and other_side["missed"] == 1
 
 
 def test_ten_correlated_shorts_are_about_one_bet():

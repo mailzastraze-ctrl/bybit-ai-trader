@@ -72,8 +72,16 @@ def make_snapshot(positions: dict, now: datetime | None = None) -> dict:
 
 
 def read_snapshot(path: Path) -> dict | None:
-    d = read_json(Path(path))
-    return d if isinstance(d, dict) and parse_dt(d.get("ts")) and isinstance(d.get("positions"), dict) else None
+    try:
+        d = read_json(Path(path))
+        return d if isinstance(d, dict) and parse_dt(d.get("ts")) and isinstance(d.get("positions"), dict) else None
+    except (ValueError, TypeError, OverflowError, OSError):
+        return None
+
+
+def fresh_snapshot(snap: dict | None, now: datetime) -> bool:
+    ts = parse_dt(snap["ts"]) if snap else None
+    return ts is not None and 0 <= (now - ts).total_seconds() <= SNAPSHOT_MAX_AGE_S
 
 
 def _last_fill(t: dict) -> datetime | None:
@@ -121,12 +129,16 @@ def run(reg, ft, path: Path, open_trades: list[dict], now: datetime | None = Non
     manual = reg.kv_get("manual_closes") or {}
     out: dict = {"ts": iso(now), "snapshot": snap.get("ts") if snap else None, "checked": len(open_trades or []),
                  "pending": {}, "unresolved": [], "bigger": [], "acted": []}
-    age = (now - parse_dt(snap["ts"])).total_seconds() if snap else None
-    if snap is None or age is None or age > SNAPSHOT_MAX_AGE_S:
+    previous_ts = parse_dt(prev.get("snapshot"))
+    if not fresh_snapshot(snap, now) or (previous_ts and parse_dt(snap["ts"]) < previous_ts):
         out["stale"] = True
+        # Keep the last usable observations across transient failures; a replay cannot confirm a change.
+        out["snapshot"] = prev.get("snapshot")
+        out["pending"] = prev.get("pending") or {}
         reg.kv_set("reconcile", out)
         return out
-    seen_before = prev.get("pending") or {}
+    continuous = previous_ts and (parse_dt(snap["ts"]) - previous_ts).total_seconds() <= SNAPSHOT_MAX_AGE_S
+    seen_before = (prev.get("pending") or {}) if continuous else {}
     for tid, m in compare(open_trades, snap).items():
         p = dict(seen_before.get(tid) or {})
         snaps = list(p.get("snaps") or []) if p.get("kind") == m["kind"] else []
@@ -190,7 +202,9 @@ def flags(reg, now: datetime | None = None) -> list[str]:
     r = reg.kv_get("reconcile") or {}
     out = []
     ts = parse_dt(r.get("ts"))
-    if ts is not None and (now - ts) < timedelta(minutes=30):
+    if ts is not None and (now - ts) >= timedelta(minutes=30):
+        out.append("position reconciliation has not run for 30 min")
+    elif ts is not None:
         if r.get("stale"):
             out.append("positions snapshot stale")
         if r.get("unresolved"):

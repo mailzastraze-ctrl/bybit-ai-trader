@@ -229,7 +229,7 @@ function renderDetail(pairs) {
       ${box("Форвард-тест (данные после заморозки)", [["сделок", r.forward.trades || 0], ["profit factor", pf(r.forward.pf)], ["итог", r.forward.pnl_pct == null ? "—" : sg(r.forward.pnl_pct, 2, "%")],
         ["доля прибыльных", r.forward.win_rate == null ? "—" : nf(r.forward.win_rate * 100, 0) + "%"], ["вероятность, что в плюсе", r.forward.p_pos == null ? "—" : nf(r.forward.p_pos * 100, 0) + "%"]])}
       ${box("Демо-счёт (настоящие сделки)", [
-        ["сигналов за 7 дней", r.signals ? `${r.signals.signals}, исполнено ${r.signals.executed}` + (Object.keys(r.signals.missed || {}).length
+        ["сигналов за 7 дней", r.signals ? `${r.signals.signals}, допущено ботом ${r.signals.executed}` + (Object.keys(r.signals.missed || {}).length
           ? ` (пропущено: ${Object.entries(r.signals.missed).map(([k, v]) => `${MISSED[k] || k} ${v}`).join(", ")})` : "") : "—"],
         ["сделок", r.demo.trades || 0], ["profit factor", pf(r.demo.pf)], ["прибыль с поправкой", r.demo.trades ? sg(r.demo.pnl, 2, " $") : "—"],
         ["доля прибыльных", r.demo.win_rate == null ? "—" : nf(r.demo.win_rate * 100, 0) + "%"],

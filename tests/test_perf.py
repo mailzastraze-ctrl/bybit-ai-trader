@@ -75,3 +75,9 @@ def test_results_panel_uses_actual_demo_positions_and_the_exact_admitted_assignm
     assert unavailable["demo"]["closed_pnl"] == 0
     assert perf.entry_filled({"nr_of_successful_entries": 0,
                              "orders": [{"ft_is_entry": True, "filled": 2.0}]})
+
+
+def test_an_unpriced_position_does_not_create_a_zero_open_pnl():
+    summary = perf.summary([], [{"enter_tag": "uni-x", "nr_of_successful_entries": 1, "profit_abs": None}])
+    assert summary["open"] == 1 and summary["open_pnl"] is None
+    assert summary["total"] is None and len(summary["curve"]) == 1
