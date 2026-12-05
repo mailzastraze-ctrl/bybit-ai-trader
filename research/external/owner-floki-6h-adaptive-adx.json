@@ -36,6 +36,9 @@
   "provenance": {
     "frozen": "2026-12-05",
     "selected_on": "Fixed FLOKI 6h test 47474968828. Approved by the owner as a Demo experiment.",
-    "clean_evidence": "The universe exam did not authorize this configuration. Use trades after admission as forward observations."
+    "seen_data": [
+      {"what": "Bybit 1000FLOKIUSDT 6h candle and funding replay, including the fixed universe exam and owner dashboard history", "from": "2023-08-23", "to": "2026-12-04"}
+    ],
+    "clean_evidence": "Clean evidence is the Demo forward test from the freeze only, starting after activation. Historical replays can reject, never confirm performance on new data."
   }
 }
