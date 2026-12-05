@@ -141,6 +141,7 @@ def test_bot_equity():
     eq, free = bot_equity({"total_bot": 5000, "stake": "USDT",
                            "currencies": [{"currency": "USDT", "free": 4000}]})
     assert eq == 5000 and free == 4000
+    assert bot_equity({"total_bot": 0, "total": 15_000}) == (0.0, 0.0)
 
 
 # ------------------------------------------------------------------ pipeline e2e

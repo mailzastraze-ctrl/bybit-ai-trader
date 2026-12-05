@@ -24,6 +24,45 @@ DAY = 86_400_000
 NOW = 1_800_000_000_000
 
 
+def test_universe_merge_requires_unique_complete_shards(tmp_path):
+    raw = {"series": 6, "decoys": 3, "survivors": [], "decoy_scores": []}
+    (tmp_path / "raw-0.json").write_text(json.dumps(raw))
+    with pytest.raises(ValueError, match="missing.*raw-1.json"):
+        U.load_screen_shards(tmp_path, 2)
+    (tmp_path / "raw-1.json").write_text(json.dumps(raw | {"decoys": 0}))
+    with pytest.raises(ValueError, match="invalid universe shard raw-1.json"):
+        U.load_screen_shards(tmp_path, 2)
+    (tmp_path / "raw-1.json").write_text(json.dumps(raw))
+    assert U.load_screen_shards(tmp_path, 2) == [raw, raw]
+    duplicate = tmp_path / "duplicate"
+    duplicate.mkdir()
+    (duplicate / "raw-0.json").write_text(json.dumps(raw))
+    with pytest.raises(ValueError, match="duplicate universe shard"):
+        U.load_screen_shards(tmp_path, 2)
+
+
+def test_incomplete_and_stale_import_keep_the_current_roster(tmp_path):
+    s = Settings(data_dir=tmp_path)
+    reg = Registry(s.registry_path)
+    current = {"run_id": "250", "coins": {"MNT/USDT:USDT": [{"id": "incumbent"}]}}
+    reg.kv_set("universe_screen", current)
+    assert apply_universe(s, reg, {"run_id": "260", "stats": {"shards": 11, "expected_shards": 12}}) == {
+        "skipped": "incomplete_shards",
+    }
+    assert apply_universe(s, reg, {"run_id": "249"}) == {"skipped": "older_run"}
+    assert reg.kv_get("universe_screen") == current
+
+
+def test_closed_candles_only_even_when_a_restored_cache_contains_a_forming_bar(tmp_path):
+    coin = {"pair": "MNT/USDT:USDT", "symbol": "MNTUSDT"}
+    interval = U.TIMEFRAMES["2h"] * 60_000
+    forming = NOW // interval * interval
+    f = tmp_path / U.series_file(coin["pair"], "2h")
+    f.write_text(json.dumps({"t": [forming - interval, forming], **{k: [1, 2] for k in "ohlcv"}}))
+    assert U.download(None, coin, "2h", tmp_path, NOW) == 1
+    assert json.loads(f.read_text())["t"] == [forming - interval]
+
+
 def inst(sym, base, days, **kw):
     return {"symbol": sym, "baseCoin": base, "quoteCoin": "USDT", "settleCoin": "USDT", "contractType": "LinearPerpetual",
             "status": "Trading", "launchTime": str(NOW - days * DAY), **kw}

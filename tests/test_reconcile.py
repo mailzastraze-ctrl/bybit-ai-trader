@@ -168,3 +168,36 @@ def test_the_bot_writes_the_positions_it_sees():
                "SOL/USDT:USDT": SimpleNamespace(position=0.0, side="long")}
     d = reconcile.make_snapshot(wallets, T0)
     assert d == {"ts": "2026-11-30T16:00:00Z", "positions": {"CRWV/USDT:USDT": {"side": "short", "size": 12.0}}}
+
+
+def test_a_future_or_replayed_snapshot_cannot_confirm_a_missing_position(tmp_path):
+    s, reg = setup(tmp_path)
+    path = reconcile.snapshot_path(s.state_dir)
+    tr = [trade(51, "MU/USDT:USDT")]
+    ft = FakeFt({"trade_id": 51, "is_open": False})
+    now = T0 + timedelta(hours=2)
+    for offset in (0, 300, -300, 0):
+        snap(path, now + timedelta(seconds=offset), {})
+        result = reconcile.run(reg, ft, path, tr, now=now)
+        assert len(result["pending"]["51"]["snaps"]) == 1
+        assert ft.calls == []
+    later = now + timedelta(minutes=5)
+    snap(path, later, {})
+    assert reconcile.run(reg, ft, path, tr, later)["acted"] == ["51"]
+
+
+def test_history_repairs_funding_corrections_and_late_external_attribution(tmp_path):
+    s, reg = setup(tmp_path)
+    learner = Learner(s, reg)
+    t = trade(54, "MNT/USDT:USDT") | {"is_open": False, "close_date": "2026-11-30 21:00:00",
+                                    "profit_abs": 10.0, "profit_ratio": .05, "exit_reason": "take_profit"}
+    assert learner.sync_trades([t]) == 1
+    assert learner.sync_trades([t]) == 0
+    assert perf.system_trades(reg)[0]["profit_abs"] == 10.0
+    reg.kv_set("manual_closes", {"54": {"partial": True}})
+    assert learner.sync_trades([t | {"profit_abs": 8.25}]) == 1
+    assert not perf.system_trades(reg)
+    assert perf.manual(reg)["pnl"] == 8.25
+    reg.kv_set("manual_closes", {})
+    assert learner.sync_trades([t | {"profit_abs": 8.25}]) == 0
+    assert not perf.system_trades(reg)

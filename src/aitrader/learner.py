@@ -32,7 +32,7 @@ from datetime import timedelta
 import numpy as np
 
 from aitrader.realism import real_pnl, real_ratio
-from aitrader.reconcile import MANUAL_PREFIX, is_manual
+from aitrader.reconcile import MANUAL_PREFIX, is_manual, strategy_of
 from aitrader.registry import Registry
 from aitrader.research.metrics import max_drawdown_from_pnl, profit_factor
 from aitrader.settings import Settings
@@ -104,17 +104,26 @@ class Learner:
 
     # ------------------------------------------------------------------ live trades
     def sync_trades(self, trades: list[dict]) -> int:
-        known = {r["trade_id"] for r in self.reg.q("SELECT trade_id FROM live_trades")}
+        known = {r["trade_id"]: r for r in self.reg.q(
+            "SELECT trade_id, sleeve_id, close_date, close_rate, exit_reason, profit_abs, profit_ratio FROM live_trades"
+        )}
         manual = self.reg.kv_get("manual_closes") or {}
         n = 0
         for t in trades:
             tid = t.get("trade_id")
-            if tid is None or tid in known or t.get("is_open"):
+            if tid is None or t.get("is_open") or not t.get("close_date"):
                 continue
             if (t.get("enter_tag") or "").startswith("exec-test"):
                 continue  # execution self-test trades are not strategy evidence
             # closed or changed by hand (on Bybit or through the bot): no strategy's result (owner, 30.11)
-            tag = (MANUAL_PREFIX if is_manual(t, manual) else "") + (t.get("enter_tag") or "")
+            old = known.get(tid) or {}
+            was_manual = str(old.get("sleeve_id") or "").startswith(MANUAL_PREFIX)
+            strategy = t.get("enter_tag") or strategy_of(old.get("sleeve_id"))
+            tag = (MANUAL_PREFIX if was_manual or is_manual(t, manual) else "") + strategy
+            if old and tag == old["sleeve_id"] and all(t.get(k) == old[k] for k in (
+                "close_date", "close_rate", "exit_reason", "profit_abs", "profit_ratio",
+            )):
+                continue
             self.reg.upsert("live_trades", {
                 "trade_id": tid, "sleeve_id": tag, "pair": t.get("pair"),
                 "is_short": int(bool(t.get("is_short"))), "open_date": t.get("open_date"),
@@ -126,7 +135,7 @@ class Learner:
             }, key="trade_id")
             n += 1
         if n:
-            self.reg.event("learner", f"synced {n} new closed demo trades")
+            self.reg.event("learner", f"synced {n} new or corrected closed demo trades")
         return n
 
     def trades_for(self, sleeve_id: str) -> list[dict]:

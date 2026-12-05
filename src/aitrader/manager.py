@@ -22,12 +22,22 @@ log = setup_logging("manager")
 
 
 def bot_equity(bal: dict) -> tuple[float, float]:
-    total = float(bal.get("total_bot") or bal.get("total") or 0.0)
+    total = bal.get("total_bot")
+    total = float((bal.get("total") if total is None else total) or 0.0)
     free = 0.0
     for c in bal.get("currencies", []):
         if c.get("currency") == bal.get("stake", "USDT"):
             free = float(c.get("free") or 0.0)
     return total, free
+
+
+def record_balance(reg: Registry, balance: dict) -> tuple[float, float]:
+    equity, free = bot_equity(balance)
+    now = iso()
+    reg.kv_set("last_equity", equity)
+    reg.kv_set("dashboard_balance", {"ts": now, "account_equity": balance.get("total"),
+                                    "bot_equity": equity, "free": free, "currency": balance.get("stake", "USDT")})
+    return equity, free
 
 
 def kill_switch(reg: Registry, equity: float, limit: float, cooldown_h: float) -> bool:
@@ -151,7 +161,7 @@ def main() -> None:
         liqrec.start(reg)
     except Exception as e:  # noqa: BLE001
         log.info("liquidation recorder not started: %s", e)
-    last_learn = last_ready = last_ctx = last_disk = last_tradfi = 0.0
+    last_learn = last_ready = last_ctx = last_disk = last_tradfi = last_full_sync = 0.0
     while True:
         t0 = time.time()
         detail: dict = {}
@@ -167,11 +177,20 @@ def main() -> None:
                         open_trades = ft.status()
                 except Exception as e:  # noqa: BLE001 – the check must never stop the loop
                     log.warning("reconcile failed: %s", e)
-                equity, free = bot_equity(ft.balance())
-                reg.kv_set("last_equity", equity)
+                equity, free = record_balance(reg, ft.balance())
                 reg.upsert("equity", {"ts": iso()[:15] + "0", "equity": equity, "free": free,
                                       "open_trades": len(open_trades)}, key="ts")
-                learner.sync_trades(ft.all_closed_trades())
+                try:
+                    full_sync = not last_full_sync or time.monotonic() - last_full_sync >= 3600
+                    closed = ft.all_closed_trades() if full_sync else ft.trades(limit=100)["trades"]
+                    learner.sync_trades(closed)
+                    reg.kv_set("trade_history_sync", {"ts": iso(), "ok": True})
+                    if full_sync:
+                        last_full_sync = time.monotonic()
+                except Exception as e:  # noqa: BLE001 – history failures must not interrupt the risk loop
+                    prev_sync = reg.kv_get("trade_history_sync") or {}
+                    reg.kv_set("trade_history_sync", {**prev_sync, "ok": False})
+                    log.warning("closed trade sync failed: %s", e)
                 detail.update(equity=round(equity, 2), open_trades=len(open_trades))
                 try:  # one-line health for the supervisor's STATUS (observation only)
                     reg.kv_set("health", observe.health(open_trades, equity))
@@ -245,7 +264,7 @@ def main() -> None:
                 last_sc = parse_dt((reg.kv_get("sigcheck") or {}).get("ts"))
                 if up and man is not None and (last_sc is None or (utcnow() - last_sc).total_seconds() >= 3600):
                     try:  # hourly: every signal on the bot's own candles since the experiment start vs entries made
-                        observe.run_signal_check(reg, ft, man.all_pairs(), open_trades)
+                        observe.run_signal_check(reg, ft, sorted(man.entry_pairs()), open_trades)
                     except Exception as e:  # noqa: BLE001 – observation must never break the loop
                         log.info("signal check failed: %s", e)
                 try:  # observation only: missed signals and how many independent bets are open

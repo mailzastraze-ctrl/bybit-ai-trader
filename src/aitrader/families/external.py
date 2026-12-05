@@ -67,7 +67,8 @@ def signals(df, p):
         sig = m.ewm(span=signal,adjust=False,min_periods=signal).mean()
         u, d = df.high.diff(), -df.low.diff()
         tr = pd.concat([df.high-df.low,(df.high-c.shift()).abs(),(df.low-c.shift()).abs()],axis=1).max(axis=1)
-        w = lambda x: x.ewm(alpha=1/14,adjust=False,min_periods=14).mean()
+        def w(x):
+            return x.ewm(alpha=1/14, adjust=False, min_periods=14).mean()
         atr = w(tr)
         plus = 100*w(u.where((u>d)&(u>0),0))/atr
         minus = 100*w(d.where((d>u)&(d>0),0))/atr

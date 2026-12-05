@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import os
 from datetime import UTC, datetime
+from math import isfinite
 
 from aitrader.util import iso, parse_dt
 
@@ -74,12 +75,13 @@ def system_trades(reg, start: datetime | None = None) -> list[dict]:
     skip = set(DEFECT_TRADES) | {str(k) for k in (reg.kv_get("perf_exclude") or {})}
     out = []
     for r in reg.q("SELECT trade_id, sleeve_id, pair, is_short, open_date, close_date, open_rate, close_rate, "
-                   "profit_ratio, profit_abs, exit_reason, stake_amount FROM live_trades ORDER BY close_date"):
+                   "profit_ratio, profit_abs, exit_reason, stake_amount, leverage FROM live_trades"):
         od = parse_dt(r.get("open_date"))
-        if od is None or od < start or not is_system(r.get("sleeve_id")) or str(r.get("trade_id")) in skip:
+        if (od is None or od < start or not r.get("close_date") or not is_system(r.get("sleeve_id"))
+                or str(r.get("trade_id")) in skip):
             continue
         out.append(r)
-    return out
+    return sorted(out, key=lambda r: (parse_dt(r["close_date"]), r["trade_id"]))
 
 
 def _pf(wins: float, losses: float) -> float | None:
@@ -98,6 +100,35 @@ def entry_filled(trade: dict) -> bool:
     return amount is None or float(amount) > 0
 
 
+def strategy_periods(trades: list[dict], start: datetime, now: datetime) -> dict[tuple, dict]:
+    """Realized results for the exact strategy/pair, ordered by fill close in UTC."""
+    from collections import defaultdict
+    from datetime import timedelta
+
+    grouped = defaultdict(list)
+    for t in trades:
+        grouped[t["sleeve_id"], t["pair"]].append((parse_dt(t["close_date"]), float(t.get("profit_abs") or 0)))
+    periods = {"7d": max(start, now - timedelta(days=7)), "30d": max(start, now - timedelta(days=30)), "all": start}
+    out = {}
+    for key, rows in grouped.items():
+        out[key] = {}
+        for label, begin in periods.items():
+            pnl = [p for dt, p in rows if begin <= dt <= now]
+            closed, wins = len(pnl), [p for p in pnl if p > 0]
+            losses = -sum(p for p in pnl if p < 0)
+            total = peak = dd = 0.0
+            for p in pnl:
+                total += p
+                peak = max(peak, total)
+                dd = max(dd, peak - total)
+            days = (now - begin).total_seconds() / 86_400
+            out[key][label] = {"closed": closed, "pnl": round(total, 2), "win_rate": len(wins) / closed if closed else None,
+                               "pf": _pf(sum(wins), losses), "no_losses": bool(wins) and not losses,
+                               "drawdown": round(dd, 2) if closed else None,
+                               "trades_month": round(closed * 30 / days, 2) if days >= 1 else None}
+    return out
+
+
 def summary(trades: list[dict], open_trades: list[dict] | None = None, start: datetime | None = None,
             base: float | None = None, epochs: dict | None = None) -> dict:
     """Result, hit rate, payoff, drawdown and the curve of the system's trades."""
@@ -107,14 +138,15 @@ def summary(trades: list[dict], open_trades: list[dict] | None = None, start: da
     losses = [-p for p in pnl if p < 0]
     own_open = [t for t in open_trades or [] if is_system(t.get("enter_tag")) and entry_filled(t) and
                 (parse_dt(t.get("open_date")) or start) >= start]
-    upnl = round(sum(float(t.get("profit_abs") or 0.0) for t in own_open), 2)
+    marked = [t.get("profit_abs") for t in own_open]
+    upnl = round(sum(map(float, marked)), 2) if all(p is not None and isfinite(float(p)) for p in marked) else None
     curve, cum, peak, dd = [[iso(start), 0.0]], 0.0, 0.0, 0.0
     for t, p in zip(trades, pnl, strict=True):
         cum += p
         peak = max(peak, cum)
         dd = max(dd, peak - cum)
         curve.append([iso(parse_dt(t["close_date"])), round(cum, 2)])
-    if own_open:
+    if own_open and upnl is not None:
         curve.append([iso(datetime.now(UTC)), round(cum + upnl, 2)])
     by_reason: dict[str, dict] = {}
     by_side = {"long": {"n": 0, "pnl": 0.0}, "short": {"n": 0, "pnl": 0.0}}
@@ -126,26 +158,29 @@ def summary(trades: list[dict], open_trades: list[dict] | None = None, start: da
         s["n"] += 1
         s["pnl"] = round(s["pnl"] + p, 2)
     n = len(pnl)
+    total = sum(pnl) + upnl if upnl is not None else None
     return {
         "since": iso(start), "closed": n, "wins": len(wins), "win_rate": round(len(wins) / n, 3) if n else None,
-        "pnl": round(sum(pnl), 2), "open": len(own_open), "open_pnl": upnl, "total": round(sum(pnl) + upnl, 2),
-        "pct": round((sum(pnl) + upnl) / base, 5) if base else None, "base": round(base, 2) if base else None,
+        "pnl": round(sum(pnl), 2), "open": len(own_open), "open_pnl": upnl, "total": round(total, 2) if total is not None else None,
+        "pct": round(total / base, 5) if total is not None and base else None, "base": round(base, 2) if base else None,
         "pf": _pf(sum(wins), sum(losses)), "avg_win": round(sum(wins) / len(wins), 2) if wins else None,
         "avg_loss": round(-sum(losses) / len(losses), 2) if losses else None,
         "max_dd": round(dd, 2), "by_reason": by_reason, "by_side": by_side, "curve": curve, "epochs": epochs or {},
     }
 
 
-def overview(reg, open_trades: list[dict] | None = None) -> dict:
+def overview(reg, open_trades: list[dict] | None = None, *, closed_trades: list[dict] | None = None) -> dict:
     """What the control room shows as the system's result (`/api/overview` → `system`)."""
     start = since()
-    trades = system_trades(reg, start)
+    trades = system_trades(reg, start) if closed_trades is None else closed_trades
     row = reg.one("SELECT equity FROM equity WHERE ts <= ? ORDER BY ts DESC LIMIT 1", (iso(start)[:16],)) \
         or reg.one("SELECT equity FROM equity ORDER BY ts LIMIT 1")
     base = float(row["equity"]) if row and row.get("equity") else None
     desks = reg.kv_get("desks") or {}
     epochs = {str(desks.get("epoch")): desks.get("created")} if desks.get("epoch") else {}
-    out = summary(trades, open_trades, start, base, epochs)
+    manual_closes = reg.kv_get("manual_closes") or {}
+    own_open = [t for t in (open_trades or []) if not (manual_closes.get(str(t.get("trade_id"))) or {}).get("partial")]
+    out = summary(trades, own_open, start, base, epochs)
     n_all = (reg.one("SELECT COUNT(*) n FROM live_trades") or {}).get("n") or 0
     out["excluded"] = int(n_all) - len(trades)
     out["manual"] = manual(reg, start)

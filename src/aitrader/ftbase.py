@@ -1230,8 +1230,12 @@ class PortfolioBase(AIBase):
             self.wallets.update()
             mpath = self.config.get("aitrader", {}).get("manifest_path") or os.environ.get(
                 "AITRADER_MANIFEST", "/data/aitrader/manifest.json")
-            write_json_atomic(reconcile.snapshot_path(Path(mpath).parent),
-                              reconcile.make_snapshot(self.wallets.get_all_positions()))
+            snap = reconcile.make_snapshot(self.wallets.get_all_positions())
+            if equal_demo_margin(self.config):
+                capital = float(self.wallets.get_total_stake_amount())
+                if math.isfinite(capital) and capital >= 0:
+                    snap["sizing_capital"] = capital
+            write_json_atomic(reconcile.snapshot_path(Path(mpath).parent), snap)
         except Exception as e:  # noqa: BLE001 – the manager sees a stale snapshot and does nothing
             logger.warning("positions snapshot failed: %s", e)
 

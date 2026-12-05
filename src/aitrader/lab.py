@@ -34,6 +34,7 @@ REVALIDATE_DAYS = 14
 STALE_RUNNING_H = 3
 _jwk_client = None
 _jwk_lock = threading.Lock()
+_universe_lock = threading.Lock()
 
 
 class LabAuthError(Exception):
@@ -360,11 +361,18 @@ def apply_universe(s: Settings, reg: Registry, doc: dict) -> dict:
     """The universe screen (`research/universe.py`): every Bybit perpetual, per coin the accepted
     configurations ranked by stability × return. Stored for the coin desks; the TradFi perpetuals it
     found go to the TradFi lane (`tradfi.save_instruments`, read by the manager and the bot)."""
+    st = doc.get("stats") or {}
+    if "expected_shards" in st and (not st["expected_shards"] or st.get("shards") != st["expected_shards"]):
+        return {"skipped": "incomplete_shards"}
     now = iso()
     coins = {p: xs for p, xs in (doc.get("coins") or {}).items() if isinstance(xs, list) and xs and not tradfi.is_tradfi(p)}
-    reg.kv_set("universe_screen", {k: v for k, v in doc.items() if k != "tradfi"} | {"coins": coins, "ts": now})
-    n_tf = tradfi.save_instruments(s.manifest_path.parent, doc.get("tradfi") or [], reg) if doc.get("tradfi") else 0
-    st = doc.get("stats") or {}
+    with _universe_lock:
+        current = reg.kv_get("universe_screen") or {}
+        incoming_run, current_run = str(doc.get("run_id") or ""), str(current.get("run_id") or "")
+        if incoming_run.isdecimal() and current_run.isdecimal() and int(incoming_run) < int(current_run):
+            return {"skipped": "older_run"}
+        reg.kv_set("universe_screen", {k: v for k, v in doc.items() if k != "tradfi"} | {"coins": coins, "ts": now})
+        n_tf = tradfi.save_instruments(s.manifest_path.parent, doc.get("tradfi") or [], reg) if doc.get("tradfi") else 0
     reg.event("research", f"universe screen: {st.get('crypto_screened', '?')} coins with ≥ 2.5 years of history screened, "
               f"{st.get('passed_seven', 0)} configurations passed all seven checks (decoys alone "
               f"{st.get('decoy_survivors_per_copy', 0)} per copy, {st.get('accepted', 0)} beat them) → a best strategy on "

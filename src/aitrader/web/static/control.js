@@ -2,8 +2,21 @@
 // Пульт управления: вся компания на одном экране, только реальные данные.
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-const api = async (p) => { const r = await fetch(p, {cache: "no-store"}); if (!r.ok) throw new Error(`${p} → ${r.status}`); return r.json(); };
-const S = {eqHours: 168, filter: "all", tab: "overview"};
+const api = async (path) => {
+  const r = await fetch(path, {cache: "no-store", signal: AbortSignal.timeout(16000)});
+  if (!r.ok) throw new Error(r.status === 401 ? "Требуется вход" : "HTTP " + r.status);
+  return r.json();
+};
+const S = {eqHours: 168, tab: "overview", period: "all", tradeAll: 0, tradeOffset: 0};
+const tradePageSize = 50;
+const timeZone = "Europe/Oslo";
+const dateOf = (v) => {
+  if (typeof v !== "string") return new Date(v ?? NaN);
+  const iso = v.replace(" ", "T");
+  return new Date(/[zZ]|[+-][0-9]{2}:[0-9]{2}$/.test(iso) ? iso : iso + (iso.length <= 10 ? "T00:00:00Z" : "Z"));
+};
+const timeOf = (v) => v == null ? "—" : dateOf(v).toLocaleTimeString("ru-RU", {timeZone, hour: "2-digit", minute: "2-digit"});
+const dateTime = (v) => v == null ? "—" : dateOf(v).toLocaleString("ru-RU", {timeZone, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"});
 const FAM = {trend_ema: "EMA-тренд + откат", meanrev_bb: "Боллинджер (с фильтрами)", donchian_breakout: "Пробой канала",
   squeeze_momentum: "Сжатие → импульс", tsmom: "Импульс за дни", funding_reversal: "Перекос фандинга",
   zscore_revert: "Z-score: возврат", supertrend: "SuperTrend", macd_cross: "MACD", adx_di: "ADX + DI",
@@ -21,222 +34,178 @@ const ago = (ts) => {
   if (s < 60) return "только что"; if (s < 3600) return `${Math.round(s / 60)} мин назад`;
   if (s < 86400) return `${nf(s / 3600, 1)} ч назад`; return `${nf(s / 86400, 1)} дн назад`;
 };
-const dur = (ts) => { if (!ts) return "—"; const m = (Date.now() - new Date(ts).getTime()) / 60000; return m < 60 ? `${Math.round(m)} мин` : m < 1440 ? `${Math.floor(m / 60)} ч ${Math.round(m % 60)} мин` : `${nf(m / 1440, 1)} дн`; };
 const tip = $("#tip");
 function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px"; }
 const hideTip = () => { tip.style.display = "none"; };
 function chip(id, state, text) { const c = $(id); c.className = "chip " + (state || ""); c.querySelector("span").textContent = text; }
 const pill = (t, k = "") => `<span class="pill ${k}">${esc(t)}</span>`;
-const STAGE = {production: ["основная", "good"], eligible: ["доказала себя", "good"], incubation: ["испытание", "blue"], exploration: ["разведка", "warn"],
-  exploratory: ["кандидат", "warn"], validated: ["прошла проверки", "blue"], closing: ["закрывает", ""], rejected: ["отсеяна", "crit"], retired: ["снята", ""]};
-const stagePill = (st) => pill(...(STAGE[st] || [st, ""]));
 const labActive = () => { const lab = S.rs?.lab || {}; return lab.status && lab.status !== "end" && Date.now() - new Date(lab.ts || 0).getTime() < 4 * 3600e3; };
 
 // ---------------------------------------------------------------------------- вкладки
+function markSelection(selector, button) {
+  document.querySelectorAll(selector + " button").forEach((b) => {
+    b.classList.toggle("on", b === button);
+    b.setAttribute("aria-pressed", String(b === button));
+  });
+}
 function setTab(t) {
-  S.tab = t; document.body.className = "t-" + t;
-  const fr = $("#officeFrame");  // the 3D office loads only when its tab is opened (GPU/CPU heavy)
-  if (t === "office" && !fr.src) fr.src = "/hq";
-  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
+  S.tab = t;
+  document.body.className = "t-" + t;
+  const fr = $("#officeFrame");
+  if (t === "office" && !fr.getAttribute("src")) fr.src = "/hq";
+  document.querySelectorAll("#tabs button").forEach((b) => {
+    const active = b.dataset.t === t;
+    b.classList.toggle("on", active);
+    if (active) b.setAttribute("aria-current", "page");
+    else b.removeAttribute("aria-current");
+  });
   try { history.replaceState(null, "", "#" + t); } catch (e) { /* ignore */ }
-  if (t === "strategies") api("/api/desks").then((d) => { S.desks = d; safe(renderDesks); }).catch(() => {});
-  if ((t === "lab" || t === "overview") && window.EventLab) EventLab.load(true);
-  if ((t === "lab" || t === "overview") && window.Search3) Search3.load(true);
-  if ((t === "lab" || t === "overview") && window.Flow) Flow.load(true);
-  if ((t === "lab" || t === "overview") && window.Classic) Classic.load(true);
+  window.scrollTo(0, 0);
   renderAll();
+  tick();
 }
 document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => setTab(b.dataset.t));
+document.querySelectorAll("[data-lab-target]").forEach((b) => b.onclick = () =>
+  document.getElementById(b.dataset.labTarget)?.scrollIntoView({block: "start"}));
 
-// ---------------------------------------------------------------------------- шапка + KPI
 function renderHeader() {
-  const ov = S.ov || {}, rs = S.rs || {};
-  chip("#chBot", ov.bot_up ? "good live" : "crit", ov.bot_up ? "Бот онлайн · Bybit Demo" : "Бот не отвечает");
-  const running = (rs.experiments || []).filter((e) => e.status === "running" && e.progress?.stage !== "evaluated").length;
-  chip("#chLab", labActive() ? "good live" : rs.paused ? "warn" : "", labActive() ? `Лаборатория: ${running} ${plural(running, "опыт идёт", "опыта идут", "опытов идут")}` : rs.paused ? "Лаборатория на паузе" : "Лаборатория между прогонами");
-  const ks = ov.kill_switch, paused = ov.entries_paused;
-  chip("#chRisk", ks ? "crit" : paused ? "warn" : "good", ks ? "Аварийный стоп" : paused ? "Входы на паузе" : "Риск в норме");
-  S.updated = new Date();
+  const ov = S.ov;
+  chip("#chBot", S.err ? "warn" : ov?.bot_up ? "good" : ov ? "crit" : "",
+    S.err ? "Данные недоступны" : ov?.bot_up ? "Бот онлайн" : ov ? "Бот не отвечает" : "Подключение");
+  const rs = S.rs;
+  const running = (rs?.experiments || []).filter((e) => e.status === "running" && e.progress?.stage !== "evaluated").length;
+  $("#chLab").hidden = S.tab !== "lab";
+  if (S.tab === "lab") chip("#chLab", labActive() ? "good" : rs?.paused ? "warn" : "",
+    rs?.paused ? "Исследования на паузе" : labActive() ? "Опытов в работе: " + running : "Исследования");
+  const paused = ov?.entries_paused, syncing = ov?.demo_book?.state === "syncing";
+  $("#chRisk").hidden = !ov || !ov.bot_up || S.tab === "lab" || S.tab === "office";
+  chip("#chRisk", ov?.kill_switch ? "crit" : paused || syncing ? "warn" : "good",
+    ov?.kill_switch ? "Аварийная пауза" : paused ? "Входы на паузе" : syncing ? "Сверка списка" : "Входы разрешены");
 }
-function kpi(label, value, sub, k = "") { return `<div class="kpi"><div class="l">${esc(label)}</div><div class="v num ${k}">${value}</div><div class="s">${sub}</div></div>`; }
+const ageMs = (ts) => ts ? Math.max(0, Date.now() - dateOf(ts).getTime()) : Infinity;
+const stale = (ts, minutes) => !(ageMs(ts) <= minutes * 60000);
+const quote = (v, digits = 2) => v == null || !Number.isFinite(+v) ? "—" : nf(+v, digits) + " USDT";
+const pnl = (v, digits = 2) => v == null || !Number.isFinite(+v) ? "—" :
+  (v > 0 ? "+" : v < 0 ? "−" : "") + quote(Math.abs(v), digits);
+const valueText = (n, d = 2) => n == null ? "—" : nf(n, d);
+const percent = (v) => v == null ? "—" : nf(v * 100, 1) + "%";
+function kpi(label, value, sub, tone = "") {
+  return '<article class="kpi"><div class="l">' + esc(label) + '</div><div class="v num ' + tone + '">' +
+    value + '</div><div class="s">' + esc(sub) + '</div></article>';
+}
 function renderKpis() {
-  const ov = S.ov || {}, eq = (ov.equity || []).filter((r) => r.equity > 0), G = S.goals || {};
-  const now = eq.at(-1)?.equity, dayAgo = eq.find((r) => new Date(r.ts).getTime() >= Date.now() - 864e5)?.equity;
-  const ch = now && dayAgo ? now / dayAgo - 1 : null;
-  const open = ov.open_trades || [], upnl = open.reduce((a, t) => a + (+t.profit_abs || 0), 0);
-  const fw = S.fw || {}, rd = S.ready || {}, rsg = (G.goals || []).find((g) => g.id === "research");
-  const nTrading = ov.demo_book?.strategies ?? 0;
-  const fwLabel = {works: "Работает", not_working: "Не работает", inconclusive: "Неясно", early_positive: "Скорее +", early_negative: "Скорее −", too_early: "Сбор данных"}[fw.verdict] || "Сбор данных";
-  const coins = ov.demo_book?.pairs ?? 0;
-  const tr = S.trades?.closed || [], wins = tr.filter((t) => +t.profit_abs > 0).length;
-  const sy = ov.system;
-  const dShort = (iso) => new Date(iso).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
+  if (S.tab !== "overview") return;
+  const o = S.ov, d = o?.company?.demo, b = o?.balance;
+  const bd = b?.ts ? (stale(b.ts, 5) ? "Снимок устарел · " : "Снимок в ") + timeOf(b.ts) : "Ожидаем снимок от менеджера";
+  const sync = o?.history_sync;
   $("#kpis").innerHTML = [
-    sy ? kpi("Результат системы", `<span class="${cls(sy.total)}">${sgnUsd(sy.total)}</span>${sy.pct != null ? ` <span class="dim" style="font-size:.6em">${pct(sy.pct, 2)}</span>` : ""}`,
-             `${sy.closed} ${plural(sy.closed, "сделка", "сделки", "сделок")} с ${dShort(sy.since)} · ${sy.win_rate != null ? Math.round(sy.win_rate * 100) + "% в плюс · " : ""}PF ${sy.pf ?? "—"}` +
-             `${sy.open ? ` · открыто ${sy.open} (${sgnUsd(sy.open_pnl)})` : ""}` +
-             `${sy.manual?.n ? `<br>вне статистики: закрыто вручную ${sy.manual.n} (${sgnUsd(sy.manual.pnl)})` : ""}` +
-             `${sy.manual?.pending?.length ? ` · найдено вручную закрытых позиций, ещё не сверено: ${sy.manual.pending.length}` : ""}` +
-             `<br><span class="dim">только сделки системы с запуска эксперимента: без прошлого этапа, тестов, 2 сделок ошибки (исправлена 23.11), сделок, закрытых вручную, и чужих проектов на демо-счёте</span>`)
-       : kpi("Торговый капитал", usd(now, 0), ch == null ? "копим снимки" : `<span class="${cls(ch)}">${pct(ch)}</span> за 24ч`),
-    sy ? kpi("Демо-счёт целиком", usd(now, 0), "баланс всего счёта: в него входят и другие проекты на том же ключе — это не результат системы") : "",
-    sy ? "" : ov.experiment?.since
-      ? kpi("Эксперимент «монеты»", `<span class="${cls(ov.experiment.closed_pnl)}">${sgnUsd(ov.experiment.closed_pnl)}</span>`,
-            `${ov.experiment.closed_count} закрытых сделок с ${new Date(ov.experiment.since).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})} · за всё время ${sgnUsd(ov.closed_pnl)}`)
-      : kpi("Результат на демо", `<span class="${cls(ov.closed_pnl)}">${sgnUsd(ov.closed_pnl)}</span>`, `${ov.closed_count ?? 0} закрытых сделок${tr.length ? ` · ${Math.round(wins / tr.length * 100)}% в плюс` : ""}`),
-    kpi("Сейчас в рынке", `${open.length} ${plural(open.length, "позиция", "позиции", "позиций")}`, `<span class="${cls(upnl)}">${sgnUsd(upnl)}</span> · ${nTrading} стратегий на ${coins} монетах`),
-  ].filter(Boolean).join("");
-  const gs = G.goals || [];
-  if ($("#mission")) $("#mission").textContent = `Миссия: найти, доказать и масштабировать реальные торговые преимущества на Bybit Demo — без подгонки и без выдуманных результатов.${gs.length ? ` Целей достигнуто: ${gs.filter((g) => g.progress >= 1).length} из ${gs.length}.` : ""}`;
+    kpi("Реализованный P&L", pnl(d?.closed_pnl), d ? d.closed + " " + plural(d.closed, "сделка", "сделки", "сделок") +
+      " · с " + dateTime(d.since) : "Загрузка истории", cls(d?.closed_pnl)),
+    kpi("Открытый P&L", pnl(S.err ? null : d?.open_pnl), d?.open_positions == null || S.err ? "Позиции недоступны" :
+      d.open_positions + " " + plural(d.open_positions, "позиция", "позиции", "позиций") + " системы", cls(S.err ? null : d?.open_pnl)),
+    kpi("Оценка демо-счёта", quote(b?.account_equity, 0), bd),
+    kpi("Свободно в USDT", quote(b?.free, 0), sync?.ok === false ? "Синхронизация истории задержана" : bd),
+  ].join("");
 }
 const plural = (n, a, b, c) => { const m = Math.abs(n) % 100, k = m % 10; return m > 10 && m < 20 ? c : k === 1 ? a : k >= 2 && k <= 4 ? b : c; };
-const span = (ms) => { const m = Math.max(0, Math.round(ms / 60000)); if (m < 60) return `${m} мин`; const h = Math.floor(m / 60); if (h < 24) return `${h} ч ${m % 60 ? (m % 60) + " мин" : ""}`.trim(); return `${Math.floor(h / 24)} дн ${h % 24 ? (h % 24) + " ч" : ""}`.trim(); };
-const whenRu = (iso) => new Date(iso).toLocaleString("ru-RU", {weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
 
 // ---------------------------------------------------------------------------- компания в целом
-const BOOK_STATUS = {ready: ["Допущена · ждёт сигнал", "good"], paused: ["Входы на паузе", "warn"],
-  syncing: ["Бот загружает список", "warn"], offline: ["Бот не отвечает", "crit"], closing: ["Только выход", "warn"]};
+const BOOK_STATUS = {ready: ["Допущена", "good"], paused: ["Пауза", "warn"], syncing: ["Сверка списка", "warn"],
+  offline: ["Связь потеряна", "crit"], closing: ["Только выход", "warn"]};
+const SIGNAL_REASON = {
+  emitted: "Сигнал сформирован", accepted: "Допущен к отправке", pair_busy: "Актив занят", same_candle: "Конкурирующий сигнал",
+  paused: "Входы на паузе", side_count: "Лимит на сторону", explore_count: "Лимит разведки", open_risk: "Лимит риска",
+  side_risk: "Лимит риска на сторону", explore_risk: "Лимит риска разведки", inactive_pair: "Вход запрещён",
+  not_entered: "Вход не подтверждён",
+};
+const EXIT_REASON = {
+  stop_loss: "Стоп", stoploss_on_exchange: "Биржевой стоп", trailing_stop_loss: "Трейлинг-стоп",
+  managed_stop: "Защитный стоп", take_profit: "Тейк-профит", exit_signal: "Сигнал выхода",
+  time_exit: "Выход по времени", force_exit: "Вручную через бота", sold_on_exchange: "Закрытие на Bybit",
+  emergency_exit: "Аварийное закрытие", liquidation: "Ликвидация", roi: "Выход по ROI",
+};
 function demoPosition(pos) {
   if (!pos) return "—";
-  if (!pos.is_filled) return pill("Ордер ждёт исполнения", "warn");
+  if (!pos.is_filled) return pill("Заявка в работе", "warn");
   const short = pos.side === "short";
-  return `${pill(short ? "Шорт" : "Лонг", short ? "crit" : "good")}${pos.leverage != null ? ` ${nf(pos.leverage, 1)}×` : ""}` +
-    (pos.profit_abs != null ? ` <span class="${cls(pos.profit_abs)}">${sgnUsd(+pos.profit_abs)}</span>` : "");
+  return `${pill(short ? "Шорт" : "Лонг", short ? "blue" : "good")} ${pos.leverage != null ? valueText(pos.leverage, 1) + "×" : ""}`;
 }
 function renderDemoNow() {
-  const el = $("#demoNow");
-  if (!el || !["overview", "strategies"].includes(S.tab)) return;
-  const book = (S.tab === "strategies" ? S.desks?.demo_book : null) || S.ov?.demo_book;
-  if (!book) { el.innerHTML = `<div class="empty">Загрузка…</div>`; return; }
-  $("#demoNowSub").textContent = `${book.strategies} стратегий · ${book.pairs} монет с допуском · ` +
-    (book.open_positions == null ? "позиции недоступны" : `открыто позиций ${book.open_positions}`);
-  const {rows = []} = book;
-  const sizing = book.funding_mode === "equal_margin" && book.pairs > 0
-    ? `<div class="conote">На новый вход 1/${book.pairs} капитала (${pct(book.margin_fraction, 2)}) в марже при плече до ${nf(book.target_leverage, 1)}×` +
-      (book.target_margin == null ? "" : ` · маржа около ${usd(book.target_margin, 0)} · номинал до ${usd(book.target_notional, 0)}`) +
-      `.</div>` : "";
-  el.innerHTML = rows.length ? `<table><thead><tr><th>Монета</th><th>Стратегия</th><th>Таймфрейм</th><th>Новые входы</th><th>Позиция</th></tr></thead><tbody>` +
-    rows.map((r) => `<tr><td><b>${esc(r.coin)}</b></td><td>${r.id ? `<a href="/explorer#${encodeURIComponent(r.id)}">${esc(r.method)}</a>` : esc(r.method)}</td>` +
-      `<td>${esc(r.timeframe || "—")}</td><td>${pill(...(BOOK_STATUS[r.status] || ["Нет допуска", ""]))}</td><td>${demoPosition(r.position)}</td></tr>`).join("") +
-    `</tbody></table>${sizing}` : `<div class="empty">${book.state === "offline" ? "Бот не отвечает" : "В списке демо пока нет стратегий"}.</div>`;
+  if (!["overview", "strategies"].includes(S.tab)) return;
+  const el = $("#demoNow"), book = S.ov?.demo_book;
+  $("#demoNowSub").textContent = book ? `${book.strategies} с допуском · ${book.pairs} ${plural(book.pairs, "актив", "актива", "активов")}` : "";
+  if (!book) { el.innerHTML = '<div class="empty">Загрузка…</div>'; return; }
+  if (!book.rows.length) el.innerHTML = '<div class="empty">В списке нет стратегий с допуском или открытых позиций.</div>';
+  else el.innerHTML = `<table><thead><tr><th>Актив · правило</th><th>Состояние</th><th>Последний сигнал</th>
+    <th class="r">Сделок</th><th class="r">PnL</th><th class="r">PF</th><th class="r">Win Rate</th>
+    <th class="r">Просадка</th><th class="r">Сделок/мес.</th></tr></thead><tbody>${book.rows.map((r) => {
+      const v = r.periods[S.period] || {}, s = r.signal;
+      const signal = s ? `<strong>${s.d === "short" ? "Шорт" : "Лонг"} · ${dateTime(s.ts)}</strong><div class="dim">${esc(SIGNAL_REASON[s.o] || s.o)}</div>` : '<span class="dim">—</span>';
+      const scope = r.sides?.length ? r.sides.map((x) => x === "short" ? "шорт" : "лонг").join(" / ") : "";
+      const rState = S.err ? "offline" : r.status;
+      return `<tr><td><button class="link-button" data-pair="${esc(r.pair)}" data-sid="${esc(r.id)}" data-tf="${esc(r.timeframe)}"><strong>${esc(r.coin)}</strong></button>
+        <div class="dim">${r.id ? `<a href="/explorer#${encodeURIComponent(r.id)}">${esc(r.method)}</a>` : esc(r.method)}
+        ${scope ? " · " + esc(scope) : ""}</div></td>
+        <td>${pill(...(BOOK_STATUS[rState] || ["Неизвестно", ""]))}${r.position && !S.err ? `<div class="table-note">${demoPosition(r.position)}</div>` : ""}</td>
+        <td>${signal}</td><td class="r num">${v.closed ?? 0}</td><td class="r num ${cls(v.pnl)}">${pnl(v.pnl ?? 0)}</td>
+        <td class="r num">${v.no_losses ? "∞" : valueText(v.pf)}</td><td class="r num">${percent(v.win_rate)}</td>
+        <td class="r num">${quote(v.drawdown)}</td><td class="r num">${valueText(v.trades_month, 1)}</td></tr>`;
+    }).join("")}</tbody></table>`;
+  el.querySelectorAll("button[data-pair]").forEach((b) => b.onclick = () =>
+    openChart(b.dataset.pair, {sid: b.dataset.sid || null, tf: b.dataset.tf || "1h"}));
+  $("#strategyNote").textContent = "Показатели рассчитаны по закрытым сделкам системы. Просадка в USDT." +
+    (S.ov.signal_ts ? " Журнал входов · " + dateTime(S.ov.signal_ts) : "");
 }
+document.querySelectorAll("#strategyPeriod button").forEach((button) => button.onclick = () => {
+  S.period = button.dataset.period;
+  markSelection("#strategyPeriod", button);
+  renderDemoNow();
+});
 
 function renderCompany() {
-  const panel = $("#company");
-  if (!panel || !["overview", "strategies"].includes(S.tab)) return;
-  const report = S.ov?.company;
-  if (!report) {
-    panel.innerHTML = `<div class="empty">${S.ov ? "Данные недоступны" : "Загрузка…"}</div>`;
+  const report = S.ov?.company, d = report?.demo, b = S.ov?.demo_book;
+  if (S.tab === "overview") {
+    const stat = (label, value) => `<div><dt>${label}</dt><dd class="num">${value}</dd></div>`;
+    if (d && b) $("#company").innerHTML = `<dl class="history-summary">
+      ${stat("Profit Factor", d.pf == null && d.wins ? "∞" : valueText(d.pf))}
+      ${stat("Win Rate", percent(d.win_rate))}
+      ${stat("Просадка по закрытиям", quote(d.closed_drawdown))}
+      ${stat("Выделение на вход", b.margin_fraction ? `1/${b.pairs} · до ${valueText(b.target_leverage, 1)}×` : "—")}
+      ${stat("Расчётная маржа", quote(b.target_margin, 0))}
+      ${stat("Расчётный номинал", quote(b.target_notional, 0))}
+    </dl><p class="table-note">${b.sizing_ts ? "База — капитал из кошелька бота · " + timeOf(b.sizing_ts) : "Ожидаем снимок капитала для расчёта маржи."}</p>`;
+  }
+  const el = $("#strategyTests");
+  if (S.tab !== "strategies") { el.innerHTML = ""; return; }
+  if (!report?.roster_confirmed || !report.rows.length) {
+    el.innerHTML = '<p class="table-note">Бэктесты появятся после подтверждения списка стратегий ботом.</p>';
     return;
   }
-  const {demo, rows, tested, roster_confirmed: confirmed} = report;
-  const num = (value, digits = 2) => value == null ? "—" : nf(value, digits);
-  const usdt = (value, signed = true) => value == null ? "—" :
-    `${value < 0 ? "−" : signed && value > 0 ? "+" : ""}${nf(Math.abs(value), 2)} USDT`;
-  const stat = (label, value, hint = "", style = "") =>
-    `<div class="result-stat"><dt>${label}</dt><dd class="${style}">${value}${hint ? `<span class="result-hint">${hint}</span>` : ""}</dd></div>`;
-  const period = demo?.since ? new Date(demo.since).toLocaleString("ru-RU", {
-    day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
-  }) : null;
-  $("#coSub").textContent = period ? `С ${period}` : "";
-  const summary = !demo ? '<div class="empty">Результаты сделок недоступны</div>' :
-    `<dl class="result-grid">
-      ${stat("Реализованный P&L", usdt(demo.closed_pnl), "По закрытым сделкам", cls(demo.closed_pnl))}
-      ${stat("Открытый P&L", usdt(demo.open_pnl), demo.open_positions == null ? "Данные позиций недоступны" :
-        `${demo.open_positions} ${plural(demo.open_positions, "позиция", "позиции", "позиций")}`, cls(demo.open_pnl))}
-      ${stat("Закрыто сделок", num(demo.closed, 0), demo.closed ? `${demo.wins} в плюс` : "")}
-      ${stat("Профит-фактор", num(demo.pf), demo.pf == null && demo.closed ? "Нет убыточных сделок" : "")}
-      ${stat("Доля прибыльных", demo.win_rate == null ? "—" : `${num(demo.win_rate * 100, 1)}%`)}
-      ${stat("Просадка по закрытиям", usdt(demo.closed_drawdown, false))}
-    </dl>
-    ${demo.outside_count ? `<p class="result-outside">Сделки с внешним вмешательством · ${demo.outside_count} · ${usdt(demo.outside_pnl)}</p>` : ""}`;
-  const expanded = panel.querySelector("details")?.open ?? false;
-  let history = '<p class="result-outside">Состав портфеля ожидает подтверждения от бота.</p>';
-  if (confirmed) {
-    history = rows.length ? `<details class="result-history"${expanded ? " open" : ""}>
-      <summary>Бэктесты текущих стратегий<span class="result-coverage">${tested} из ${rows.length} с данными</span></summary>
-      <div class="scroll"><table>
-        <thead><tr><th scope="col">Монета · стратегия</th><th scope="col">ТФ</th>
-          <th scope="col">Сделок/мес.</th><th scope="col">PF</th><th scope="col">Просадка</th>
-          <th scope="col">Сделок за 90 дней</th><th scope="col">PF за 90 дней</th></tr></thead>
-        <tbody>${rows.map((row) => {
-          const test = row.test;
-          return `<tr><td><strong>${esc(row.coin)}</strong><span class="result-method">${esc(row.method)}</span></td>
-            <td>${esc(row.timeframe || "—")}</td>
-            <td>${num(test?.trades_month, 1)}</td><td>${num(test?.pf)}</td>
-            <td>${test?.drawdown_pct == null ? "—" : `${num(test.drawdown_pct, 1)}%`}</td>
-            <td>${num(test?.recent_trades, 0)}</td><td>${num(test?.recent_pf)}</td></tr>`;
-        }).join("")}</tbody></table></div>
-    </details>` : '<p class="result-outside">У бота пока нет допущенных стратегий.</p>';
-  }
-  panel.innerHTML = summary + history;
+  const opened = el.querySelector("details")?.open;
+  el.innerHTML = `<details class="result-history"${opened ? " open" : ""}><summary>Бэктесты допущенных стратегий <span class="dim">${report.tested} из ${report.rows.length}</span></summary>
+    <div class="scroll"><table><thead><tr><th>Стратегия</th><th>ТФ</th><th>Сделок/мес.</th><th>PF</th><th>Просадка</th><th>Сделок за 90 дней</th><th>PF за 90 дней</th></tr></thead>
+    <tbody>${report.rows.map((row) => `<tr><td><b>${esc(row.coin)}</b><span class="result-method">${esc(row.method)}</span></td>
+      <td>${esc(row.timeframe || "—")}</td><td>${valueText(row.test?.trades_month, 1)}</td><td>${valueText(row.test?.pf)}</td>
+      <td>${row.test?.drawdown_pct == null ? "—" : valueText(row.test.drawdown_pct, 1) + "%"}</td>
+      <td>${valueText(row.test?.recent_trades, 0)}</td><td>${valueText(row.test?.recent_pf)}</td></tr>`).join("")}</tbody></table></div></details>`;
 }
 
-// ---------------------------------------------------------------------------- сводка + внимание
 function renderBrief() {
   if (S.tab !== "overview") return;
-  const ov = S.ov || {}, rs = S.rs || {}, fw = S.fw || {}, sc = S.scr || {}, ctx = S.ctx || {};
-  const open = ov.open_trades || [], upnl = open.reduce((a, t) => a + (+t.profit_abs || 0), 0);
-  const sl = (ov.manifest?.sleeves || []).filter((s) => s.stage !== "closing");
-  const coins = new Set(sl.flatMap((s) => s.pairs)).size;
-  const att = [];
-  if (S.err) att.push(["crit", `Пульт не получает данные с сервера (${esc(S.err)}). Торговля на сервере от этого не зависит.`]);
-  if (!ov.bot_up && S.ov) att.push(["crit", "Бот не отвечает. Менеджер перезапустит его сам; если это длится больше 10 минут — напишите мне."]);
-  if (ov.kill_switch) att.push(["crit", `Сработал аварийный стоп: ${esc(ov.kill_switch.reason || "просадка счёта")}. Новые входы закрыты до остывания.`]);
-  else if (ov.entries_paused) att.push(["warn", "Новые входы на паузе (риск-контроль). Открытые позиции защищены стопами."]);
-  const dk = ov.disk || {};
-  if (dk.free_pct != null && dk.free_pct < 0.2) att.push([dk.free_pct < 0.08 ? "crit" : "warn", `Диск сервера почти заполнен: свободно ${dk.free_mb} МБ из ${dk.total_mb}. Система сама чистит старые данные исследований; если предупреждение держится сутки — напишите мне.`]);
-  const par = ov.parity || {};
-  if (par.alarm && par.ts && Date.now() - new Date(par.ts).getTime() < 2 * 86400e3)
-    att.push([par.like_for_like ? "crit" : "warn", par.like_for_like
-      ? `Бот не повторяет стратегии автопоиска на их собственной монете: ${par.broken} из ${par.checked} (сигналы расходятся: ${par.signals_broken || 0}, прибыль: ${par.profit_gaps || 0}) за то же время, что и движок Strategy Lab. Нужна проверка исполнения — напишите мне.`
-      : `Сверка бота с движком Strategy Lab: ${par.broken} из ${par.checked} не совпадают (старый способ сравнения, по всем монетам сразу — до 22.11 он завышал расхождения). Ждём следующий прогон лаборатории.`]);
-  const imp = rs.lab?.last_import ? Date.now() - new Date(rs.lab.last_import).getTime() : null;
-  if (imp != null && imp > 10 * 3600e3) att.push(["warn", `Лаборатория не присылала результаты ${span(imp)}. Прогоны перезапускаются сами по расписанию.`]);
-  for (const d of ctx.delistings || []) att.push(["warn", `Bybit объявил делистинг ${esc(pair(d.pair))} — новые входы по этой монете закрыты автоматически.`]);
-  const soon = (ctx.events || []).find((e) => { const dt = new Date(e.ts).getTime() - Date.now(); return dt > -3600e3 && dt < 24 * 3600e3; });
-  if (soon) att.push(["", `${esc(soon.name)} — ${new Date(soon.ts) > new Date() ? "через " + span(new Date(soon.ts) - Date.now()) : "только что"}. Возможны резкие движения.`]);
-  if (S.ready?.ready) att.push(["good", "Все проверки готовности к реальному счёту пройдены. Решение — только за вами."]);
-  const status = att.some((a) => a[0] === "crit") ? "crit" : att.some((a) => a[0] === "warn") ? "warn" : "";
-  const head = status === "crit" ? "Нужно ваше внимание" : status === "warn" ? "Работает, есть замечания" : "Всё работает";
-  const labLine = labActive() ? `идёт прогон лаборатории (${(rs.experiments || []).filter((e) => e.status === "running").length} опытов одновременно)` : "лаборатория между прогонами, следующий запустится сам";
-  const auto = sc.swing_tested != null ? ` Автопоиск: принято ${sc.swing_survivors ?? 0} стратегий на ${sc.swing_coins_covered ?? 0} монетах.` : "";
-  $("#brief").innerHTML = `<div class="head"><span class="dot ${status}"></span>${head}</div>
-    <p>На <b>Bybit Demo</b> в списке допуска ${ov.demo_book?.strategies ?? sl.length} стратегий на ${ov.demo_book?.pairs ?? coins} монетах.
-      ${ov.demo_book?.open_positions == null ? "Данные об открытых позициях недоступны." : `Открыто позиций ${ov.demo_book.open_positions}${open.length ? ` (<span class="${cls(upnl)}">${sgnUsd(upnl)}</span>)` : ""}.`}</p>
-    <p>Исследования: ${labLine}; за 7 дней — ${(S.goals?.goals || []).find((g) => g.id === "research")?.value ?? 0} строгих проверок.${auto}</p>
-    <p>Главный вопрос «может ли система зарабатывать»: ${fw.verdict === "works" ? "<b class=pos>да, форвард-тест подтвердил</b>" : fw.verdict === "not_working" ? "<b class=neg>пока нет</b>" : `копим данные — ${fw.top?.trades || 0} из ${fw.rules?.final_trades ?? 200} сделок форвард-теста`}.</p>
-    <div class="upd">обновлено ${S.updated ? S.updated.toLocaleTimeString("ru-RU") : "—"} · данные обновляются каждые 10 секунд</div>`;
-  $("#attention").innerHTML = `<div class="t">Требует внимания</div>` + (att.length
-    ? att.map(([k, t]) => `<div class="it ${k}">${t}</div>`).join("")
-    : `<div class="it good">Ничего — компания работает сама. Можно просто заглядывать.</div>`);
+  const o = S.ov, a = $("#attention");
+  $("#freshness").textContent = o?.ts ? `Снимок в ${timeOf(o.ts)} · Осло${S.err ? " · связь потеряна" : ""}` : "Загрузка данных…";
+  const notes = [];
+  if (S.err) notes.push(S.err);
+  if (o && !o.positions_available) notes.push("Freqtrade не вернул позиции. Состояние позиций неизвестно.");
+  if (o?.history_sync?.ok === false || (o?.history_sync?.ts && stale(o.history_sync.ts, 5))) notes.push("История закрытых сделок ожидает сверки.");
+  if (o?.reconciliation?.stale || o?.reconciliation_flags?.length) notes.push("Есть замечания к сверке с Bybit. Проверьте данные позиций.");
+  const unprotected = (o?.open_trades || []).filter((t) => t.is_filled && t.exchange_stop === false);
+  if (!S.err && unprotected.length) notes.push("Freqtrade не видит биржевые стопы: " + unprotected.map((t) => pair(t.pair)).join(", ") + ".");
+  if (o?.parity?.alarm) notes.push("Лаборатория зафиксировала расхождения между движком и исполнителем.");
+  a.innerHTML = notes.map((t) => '<div class="it warn">' + esc(t) + '</div>').join("");
+  a.hidden = !notes.length;
 }
 
-// ---------------------------------------------------------------------------- мир сейчас
-function renderWorld() {
-  if (S.tab !== "overview") return;
-  const c = S.ctx;
-  const now = new Date();
-  $("#worldNow").textContent = now.toLocaleString("ru-RU", {weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"});
-  if (!c) { $("#world").innerHTML = `<div class="empty">Загрузка…</div>`; return; }
-  const mk = (c.markets || []).map((m) => {
-    const left = new Date(m.next) - now;
-    return `<div class="mk"><i class="${m.open ? "on" : ""}"></i><span>${esc(m.name)} <span class="dim">${esc(m.local)}</span></span><span class="r">${m.open ? `открыта · закроется через ${span(left)}` : `закрыта · откроется через ${span(left)}`}</span></div>`;
-  }).join("");
-  const ev = (c.events || []).slice(0, 4).map((e) => {
-    const left = new Date(e.ts) - now, soon = left < 24 * 3600e3;
-    return `<div class="ev ${soon ? "soon" : ""}"><span>${esc(e.name)}</span><span class="when">${left > 0 ? `${whenRu(e.ts)} · через ${span(left)}` : "только что"}</span></div>`;
-  }).join("") || `<div class="dim" style="font-size:12px">В ближайшие 3 недели крупных публикаций США нет.</div>`;
-  const fg = c.fear_greed, dv = c.dvol, ls = c.long_short || {};
-  const FG = {"Extreme Fear": "сильный страх", Fear: "страх", Neutral: "нейтрально", Greed: "жадность", "Extreme Greed": "сильная жадность"};
-  const mood = [
-    fg ? [`Страх и жадность`, `<b>${fg.value}</b> · ${FG[fg.label] || esc(fg.label || "")}${fg.week_ago != null ? ` <span class="dim">(неделю назад ${fg.week_ago})</span>` : ""}`] : null,
-    dv ? [`Нервность опционов BTC (DVOL)`, `<b>${nf(dv.value, 0)}</b> <span class="dim">· ${dv.pct30 >= 80 ? "высокая" : dv.pct30 <= 20 ? "низкая" : "обычная"} для месяца</span>`] : null,
-    ls.BTC != null ? [`Толпа на Bybit (BTC)`, `<b>${nf(ls.BTC, 0)}%</b> <span class="dim">счетов в лонге</span>`] : null,
-  ].filter(Boolean).map(([k, v]) => `<div class="mood"><span>${k}</span><span>${v}</span></div>`).join("") || `<div class="dim" style="font-size:12px">Данные настроения появятся после первого обновления сервера.</div>`;
-  $("#world").innerHTML = `${mk}<h3>Важные события (время ваше)</h3>${ev}<h3>Настроение рынка</h3>${mood}
-    <div class="note">Это контекст, а не сигналы. Часы торгов, выходные и макро-события лаборатория проверяет как условия стратегий — в торговлю попадает только то, что прошло проверку. Делистинг на Bybit сразу закрывает новые входы по монете.</div>`;
-}
 function renderPipeline() {
   const sc = S.scr || {}, rs = S.rs || {}, st = S.strats?.strategies || [], fw = S.fw || {};
   const c = (s) => st.filter((x) => x.stage === s).length;
@@ -251,22 +220,25 @@ function renderPipeline() {
 }
 
 // ---------------------------------------------------------------------------- графики
-function lineChart(el, pts, fmtV, fmtT, label) {
+function lineChart(el, pts, fmtV, fmtT, label, step = false) {
   if (pts.length < 2) { el.innerHTML = `<div class="empty">${esc(label)}</div>`; return; }
   const W = el.clientWidth || 700, H = el.clientHeight || 260, L = 70, R = 12, T = 10, B = 26;
   let lo = Math.min(...pts.map((p) => p.v)), hi = Math.max(...pts.map((p) => p.v));
   const pad = Math.max((hi - lo) * 0.15, Math.abs(hi) * 0.0005 || 0.001); lo -= pad; hi += pad;
   const t0 = pts[0].t, t1 = pts.at(-1).t;
   const X = (t) => L + (t - t0) / Math.max(t1 - t0, 1) * (W - L - R), Y = (v) => T + (hi - v) / (hi - lo) * (H - T - B);
-  const line = pts.map((p, i) => `${i ? "L" : "M"}${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join("");
+  const line = pts.map((p, i) => {
+    const x = X(p.t).toFixed(1), y = Y(p.v).toFixed(1);
+    return i ? (step ? `H${x}V${y}` : `L${x},${y}`) : `M${x},${y}`;
+  }).join("");
   const area = `${line}L${X(t1).toFixed(1)},${H - B}L${X(t0).toFixed(1)},${H - B}Z`;
-  const col = "#3987e5", gid = "g" + Math.random().toString(36).slice(2, 7);
+  const col = "#65d4ba", gid = "g" + Math.random().toString(36).slice(2, 7);
   const ticks = [0, 1, 2, 3].map((k) => lo + (hi - lo) * (k + 0.5) / 4);
-  const xt = [0, 0.25, 0.5, 0.75, 1].map((f) => t0 + (t1 - t0) * f);
+  const xt = (W < 500 ? [0, 0.5, 1] : [0, .25, .5, .75, 1]).map((f) => t0 + (t1 - t0) * f);
   el.innerHTML = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(label)}">
     <defs><linearGradient id="${gid}" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>
-    ${ticks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2c2c2a"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" class="num">${fmtV(v)}</text>`).join("")}
-    ${xt.map((t, i) => `<text x="${X(t)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === 4 ? "end" : "middle"}">${fmtT(t, t1 - t0)}</text>`).join("")}
+    ${ticks.map((v) => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" class="num">${fmtV(v)}</text>`).join("")}
+    ${xt.map((t, i) => `<text x="${X(t)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === xt.length - 1 ? "end" : "middle"}">${fmtT(t, t1 - t0)}</text>`).join("")}
     <path d="${area}" fill="url(#${gid})"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>
     <line class="vx" y1="${T}" y2="${H - B}" stroke="#8f8e86" stroke-dasharray="3 3" visibility="hidden"/>
     <circle class="dot" r="4.5" fill="${col}" stroke="#1a1a19" stroke-width="2" visibility="hidden"/>
@@ -277,85 +249,72 @@ function lineChart(el, pts, fmtV, fmtT, label) {
     let best = pts[0]; for (const p of pts) if (Math.abs(p.t - t) < Math.abs(best.t - t)) best = p;
     vx.setAttribute("x1", X(best.t)); vx.setAttribute("x2", X(best.t)); vx.setAttribute("visibility", "visible");
     dot.setAttribute("cx", X(best.t)); dot.setAttribute("cy", Y(best.v)); dot.setAttribute("visibility", "visible");
-    showTip(e, `<b class="num">${fmtV(best.v)}</b><br><span class="dim">${new Date(best.t).toLocaleString("ru-RU")}</span>`);
+    showTip(e, `<b class="num">${fmtV(best.v)}</b><br><span class="dim">${dateTime(best.t)}</span>`);
   });
   hit.addEventListener("mouseleave", () => { hideTip(); vx.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); });
 }
-const fmtDate = (t, span) => { const d = new Date(t); return span > 2 * 864e5 ? d.toLocaleDateString("ru-RU", {day: "numeric", month: "short"}) : d.toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit"}); };
+const fmtDate = (t, range) => range > 2 * 864e5
+  ? new Date(t).toLocaleDateString("ru-RU", {timeZone, day: "numeric", month: "short"}) : timeOf(t);
 function renderEquity() {
   if (S.tab !== "overview") return;
-  const since = S.eqHours ? Date.now() - S.eqHours * 3600e3 : 0, sy = S.ov?.system;
-  if (sy?.curve?.length) {  // the system's own trades, cumulative (never the account balance)
-    const pts = sy.curve.map(([t, v]) => ({t: new Date(t).getTime(), v: +v})).filter((p) => p.t >= since || !S.eqHours);
-    lineChart($("#eqChart"), pts.length > 1 ? pts : sy.curve.map(([t, v]) => ({t: new Date(t).getTime(), v: +v})), (v) => sgnUsd(v), fmtDate,
-              "Сделок системы пока нет.");
-    if ($("#eqSub")) $("#eqSub").textContent = `с ${new Date(sy.since).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})} · просадка ${sgnUsd(-sy.max_dd)} · средняя прибыль ${sy.avg_win != null ? sgnUsd(sy.avg_win) : "—"}, средний убыток ${sy.avg_loss != null ? sgnUsd(sy.avg_loss) : "—"}`;
-    return;
-  }
-  const all = (S.ov?.equity || []).filter((r) => r.equity > 0);
-  const pts = all.filter((r) => new Date(r.ts).getTime() >= since).map((r) => ({t: new Date(r.ts).getTime(), v: +r.equity}));
-  lineChart($("#eqChart"), pts, (v) => nf(v, 0), fmtDate, "Копим снимки капитала (каждые 10 минут).");
+  const sy = S.ov?.system, now = dateOf(S.ov?.ts).getTime() || Date.now();
+  const start = dateOf(sy?.since).getTime();
+  const cutoff = S.eqHours ? Math.max(start, now - S.eqHours * 3600e3) : start;
+  const pts = curvePts(sy?.open && sy.open_pnl != null && sy.curve?.length ? sy.curve.slice(0, -1) : sy?.curve);
+  const selected = pts.filter((p) => p.t > cutoff && p.t <= now);
+  const base = pts.findLast((p) => p.t <= cutoff)?.v ?? 0;
+  const hasHistory = sy?.closed > 0 && Number.isFinite(cutoff) && now > cutoff;
+  const points = hasHistory ? [{t: cutoff, v: base}, ...selected, {t: now, v: selected.at(-1)?.v ?? base}] : [];
+  lineChart($("#eqChart"), points, (v) => nf(v, 2), fmtDate,
+    S.ov ? "Закрытых сделок на текущем этапе пока нет." : "Загрузка истории…", true);
+  $("#eqSub").textContent = hasHistory ? "Реализованный P&L, USDT · с " + dateTime(sy.since) : "";
 }
 document.querySelectorAll("#eqRange button").forEach((b) => b.onclick = () => {
-  document.querySelectorAll("#eqRange button").forEach((x) => x.classList.toggle("on", x === b)); S.eqHours = +b.dataset.h; renderEquity();
+  markSelection("#eqRange", b);
+  S.eqHours = +b.dataset.h;
+  renderEquity();
 });
 
-// ---------------------------------------------------------------------------- позиции
-function sleeveOf(tag) { return (S.ov?.manifest?.sleeves || []).find((s) => s.id === tag) || (S.strats?.strategies || []).find((s) => s.id === tag); }
+function sleeveOf(tag) { return (S.ov?.manifest?.sleeves || []).find((s) => s.id === tag); }
 function renderPositions() {
-  if (S.tab !== "overview" && S.tab !== "trades") return;
-  const open = S.ov?.open_trades || [];
-  const ex = S.ov?.exposure || {};
-  const bets = open.length && ex.eff_bets != null ? ` · ≈${ex.eff_bets.toLocaleString("ru-RU", {maximumFractionDigits: 1})} независимых ставок` +
-    (ex.one_side_share != null ? `, ${Math.round(ex.one_side_share * 100)}% риска в одну сторону` : "") : "";
-  $("#posSub").textContent = open.length ? `${open.length} открыто · стоп у каждой позиции${bets}` : "";
-  const sg = S.ov?.signals, MR = {pair_busy: "монета занята другой стратегией", same_candle: "два сигнала на одной свече", paused: "пауза",
-    side_count: "лимит позиций в одну сторону", explore_count: "лимит позиций разведки", open_risk: "лимит общего риска",
-    side_risk: "лимит риска на сторону", explore_risk: "лимит риска разведки", not_entered: "не вошёл (лимит бота/размер)"};
-  if ($("#sigLine")) $("#sigLine").textContent = sg && sg.signals ? `Сигналы за 7 дней: ${sg.signals}, исполнено ${sg.executed} (${Math.round(100 * sg.executed / sg.signals)}%)` +
-    (Object.keys(sg.missed || {}).length ? ". Пропущены: " + Object.entries(sg.missed).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${MR[k] || k} — ${v}`).join(", ") : "") + "."
-    : (S.ov?.signals_since ? "" : "Журнал сигналов начат — первые цифры появятся с первыми сигналами стратегий.");
-  const pm = S.ov?.postmortem;
-  if ($("#pmLine")) {
-    const parts = [], usd = (v) => `${v >= 0 ? "+" : "−"}${Math.abs(v).toLocaleString("ru-RU", {maximumFractionDigits: 0})} $`;
-    if (pm?.stop?.n) parts.push(`стоп сработал ${pm.stop.n} раз, после этого цена развернулась к цели ${pm.stop.reversed}, стоп был прав ${pm.stop.confirmed}` +
-      (pm.stop.open ? `, ещё неясно ${pm.stop.open}` : "") + (pm.stop.slipped ? `; исполнено хуже стопа ${pm.stop.slipped} раз (${usd(-pm.stop.slip_usd)})` : ""));
-    for (const [k, name] of [["protective", "защитные выходы (стоп сдвинут в безубыток/прибыль)"], ["rule", "выходы по сигналу/времени"]]) {
-      const b = pm?.[k];
-      if (b?.n) parts.push(`${name} ${b.n}: ` + (b.done ? `против «держать до стопа или тейка» ${usd(b.saved_usd)} (лучше ${b.better}, хуже ${b.worse})` : "ещё неясно"));
-    }
-    if (pm?.take_profit?.n && pm.take_profit.avg_further_r != null) parts.push(`после тейка цена уходила дальше в среднем на ${pm.take_profit.avg_further_r.toLocaleString("ru-RU")}R`);
-    $("#pmLine").textContent = parts.length ? `Работа над ошибками (30 дней): ${parts.join("; ")}. Выводы — от 30 случаев.` : "";
+  if (!["overview", "trades"].includes(S.tab)) return;
+  const o = S.ov, open = o?.open_trades || [], available = o?.positions_available && !S.err;
+  const positions = open.filter((t) => t.is_filled).length;
+  const pending = open.length - positions;
+  $("#posSub").textContent = available ? `${positions} ${plural(positions, "позиция", "позиции", "позиций")} · ` +
+    `${pending} ${plural(pending, "заявка", "заявки", "заявок")} в работе` : "";
+  const check = o?.sigcheck, sig = $("#sigLine");
+  sig.hidden = !check?.ts;
+  if (check?.ts) {
+    const covered = check.requested_coins == null ? String(check.coins) : check.coins + "/" + check.requested_coins;
+    sig.textContent = `Сверка сигналов за 24 ч · ${covered} активов · исполнено ${check.taken} · занято ${check.busy} · отклонено ${check.blocked ?? 0} · ждут ${check.pending ?? 0} · пропущено ${check.missed} · ${dateTime(check.ts)}`;
   }
-  if (!open.length) { $("#positions").innerHTML = `<div class="empty">Открытых позиций нет. ${(S.ov?.manifest?.sleeves || []).filter((s) => s.stage !== "closing").length} стратегий ждут своих условий входа.</div>`; return; }
-  $("#positions").innerHTML = `<table><thead><tr><th>Монета</th><th>Стратегия</th><th class="r">P&L</th><th>Защита</th><th class="r">В сделке</th></tr></thead><tbody>${open.map((t) => {
-    const sl = sleeveOf(t.enter_tag), short = !!t.is_short, entry = +t.open_rate, stop = +t.stop_loss_abs, amt = +t.amount || 0;
-    const locked = stop && (short ? stop <= entry : stop >= entry);
-    const atStop = stop ? (short ? entry - stop : stop - entry) * amt : null;
-    const prot = !stop ? pill("нет данных о стопе", "warn") : locked ? pill(`прибыль зафиксирована ${sgnUsd(atStop)}`, "good") : pill(`риск до стопа ${usd(Math.abs(atStop))}`, "");
-    const pr = +(t.profit_ratio ?? 0);
-    return `<tr class="click" data-chart="${esc(t.pair)}" data-sid="${esc(t.enter_tag || "")}" data-tf="${esc(sl?.timeframe || "1h")}" data-t0="${new Date(t.open_date || 0).getTime() || ""}"><td><b>${esc(pair(t.pair))}</b> ${pill(short ? "шорт" : "лонг", short ? "crit" : "good")}<div class="dim mono">вход ${entry}</div></td>
-      <td data-v="${esc(UI.code(t.enter_tag) || UI.method(t.enter_tag))}">${esc(UI.method(t.enter_tag, famName(sl?.family)))}<div class="dim mono">${UI.code(t.enter_tag) ? "#" + esc(UI.code(t.enter_tag)) : esc(t.enter_tag || "")}</div></td>
-      <td class="r num"><span class="${cls(t.profit_abs)}">${sgnUsd(+t.profit_abs)}</span><div class="dim">${pct(pr)}</div></td>
-      <td>${prot}<div class="dim mono">стоп ${stop || "—"}</div></td><td class="r num" data-v="${new Date(t.open_date || 0).getTime() ? (Date.now() - new Date(t.open_date).getTime()) / 6e4 : ""}">${dur(t.open_date)}</td></tr>`;
+  if (!available || !open.length) {
+    $("#positions").innerHTML = '<div class="empty">' + (available ? "Открытых позиций и заявок нет." :
+      (o ? "Текущие позиции недоступны." : "Загрузка позиций…")) + '</div>';
+    return;
+  }
+  $("#positions").innerHTML = `<table><thead><tr><th>Актив · сторона</th><th>Стратегия · время</th><th class="r">Плечо · маржа</th>
+    <th class="r">Цена входа</th><th>Стоп</th><th>Ордер выхода</th><th class="r">Открытый P&L</th></tr></thead><tbody>${open.map((t) => {
+    const sl = sleeveOf(t.enter_tag), short = !!t.is_short;
+    const when = dateOf(t.open_date).getTime();
+    const order = t.exit_order_price != null
+      ? `${esc(EXIT_REASON[t.exit_order_reason] || t.exit_order_reason || "Заявка")} <div class="dim num">${esc(t.exit_order_price)}</div>` : "—";
+    const stop = !t.is_filled ? "—" : t.exchange_stop ? pill("На бирже", "good") : pill("Не подтверждён", "warn");
+    const mark = t.is_filled ? pnl(t.profit_abs) : "—";
+    return `<tr class="click" data-chart="${esc(t.pair)}" data-sid="${esc(t.enter_tag)}" data-tf="${esc(sl?.timeframe || "1h")}" data-t0="${when || ""}">
+      <td><b>${esc(pair(t.pair))}</b> ${pill(short ? "Шорт" : "Лонг", short ? "blue" : "good")}
+        ${t.is_filled ? "" : `<div class="dim">Заявка в работе</div>`}</td>
+      <td>${esc(UI.method(t.enter_tag, famName(sl?.family)))}<div class="dim">${dateTime(t.open_date)}${t.external_intervention ? " · внешнее изменение" : ""}</div></td>
+      <td class="r num">${t.leverage == null ? "—" : valueText(t.leverage, 1) + "×"}<div class="dim">${quote(t.stake_amount)}</div></td>
+      <td class="r num">${esc(t.open_rate ?? "—")}</td><td>${stop}${t.is_filled && t.stop_loss_abs > 0 ? `<div class="dim num">${esc(t.stop_loss_abs)}</div>` : ""}</td>
+      <td>${order}</td><td class="r num ${cls(t.profit_abs)}">${mark}<div class="dim">${t.is_filled ? pct(t.profit_ratio) : ""}</div></td></tr>`;
   }).join("")}</tbody></table>`;
   bindCharts("#positions");
 }
 
 // ---------------------------------------------------------------------------- стратегии (карточки)
-const KIND = {trading: "Торгуют на демо", candidate: "Кандидаты", screen: "Автопоиск"};
-const CHECK_SHORT = ["3 года", "соседи", "walk-fwd", "3 мес.", "Монте-Карло", "монеты", "не случайность"];
 const curvePts = (curve) => (curve || []).map(([t, v]) => ({t: typeof t === "number" ? t : new Date(t).getTime(), v: +v})).filter((p) => isFinite(p.t) && isFinite(p.v));
-function spark(curve) {
-  const pts = curvePts(curve);
-  if (pts.length < 2) return `<div class="spark dim" style="display:grid;place-items:center;font-size:11.5px">график появится после строгой проверки</div>`;
-  const W = 300, H = 46, lo = Math.min(...pts.map((p) => p.v)), hi = Math.max(...pts.map((p) => p.v)), t0 = pts[0].t, t1 = pts.at(-1).t;
-  const X = (t) => (t - t0) / Math.max(t1 - t0, 1) * W, Y = (v) => 3 + (hi - v) / Math.max(hi - lo, 1e-9) * (H - 6);
-  const d = pts.map((p, i) => `${i ? "L" : "M"}${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join("");
-  const col = pts.at(-1).v >= pts[0].v ? "#3fc23f" : "#e66767";
-  return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" width="100%"><path d="${d}" fill="none" stroke="${col}" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>`;
-}
-const met = (l, v, k = "") => `<div><span>${l}</span><b class="num ${k}">${v}</b></div>`;
 function renderAutopilot() {
   const a = S.cards?.autopilot || {}, n = S.cards?.counts || {};
   const off = n.rejected ? ` Отсеяно строгой проверкой и не показано: ${n.rejected}.` : "";
@@ -365,73 +324,6 @@ function renderAutopilot() {
       `Все 7 проверок прошли <b class="num">${a.swing_passed_checks ?? 0}</b>; для сравнения, на перемешанной истории (где закономерностей нет) тот же поиск «находит» <b class="num">${a.swing_decoy_survivors ?? 0}</b>. ` +
       `Принято (лучше случайности): <b class="num">${a.swing_survivors ?? 0}</b>, они покрывают <b class="num">${a.swing_coins_covered ?? 0}</b> монет. ` +
       `Принятые идут в строгую проверку с реальными издержками, затем торгуют на демо по всем монетам, где прошли.${off}`;
-}
-function renderCards() {
-  if (S.tab !== "strategies" || !$("#cards")) return;  // the strategy base lives at /explorer
-  renderAutopilot();
-  const cs = S.cards?.cards || [], counts = S.cards?.counts || {};
-  $("#filters").innerHTML = [["all", `Все · ${cs.length}`], ...Object.entries(KIND).map(([k, l]) => [k, `${l} · ${counts[k] || 0}`])]
-    .map(([k, l]) => `<button data-f="${k}" class="${S.filter === k ? "on" : ""}">${esc(l)}</button>`).join("");
-  document.querySelectorAll("#filters button").forEach((b) => b.onclick = () => { S.filter = b.dataset.f; renderCards(); });
-  const list = cs.filter((c) => S.filter === "all" || c.kind === S.filter);
-  if (!list.length) { $("#cards").innerHTML = `<div class="card empty">${S.filter === "screen" ? "Скринер запустится с ближайшим прогоном лаборатории и покажет здесь выживших." : "Пока пусто."}</div>`; return; }
-  $("#cards").innerHTML = list.map((c) => {
-    const o = c.oos || {};
-    const ap = c.autopilot;
-    if (ap) return `<div class="scard auto" data-i="${cs.indexOf(c)}">
-      <div class="top"><div><div class="nm">${esc(c.title)}</div><div class="sub">${esc(c.pairs.slice(0, 5).map(pair).join(", "))}${c.pairs.length > 5 ? " +" + (c.pairs.length - 5) : ""} · ${esc(c.timeframe)}</div></div>${pill("автопоиск", "good")}</div>
-      ${spark(c.curve)}
-      <div class="mets">${met("Сделок/мес", ap.tpm ?? "—")}${met("PF 3 года", o.profit_factor ?? "—", (o.profit_factor || 0) >= 1 ? "pos" : "neg")}${met("За 3 года", o.total_return != null ? pct(o.total_return, 0) : "—", cls(o.total_return))}${met("3 мес.", o.last90_return != null ? pct(o.last90_return, 1) : "—", cls(o.last90_return))}</div>
-      <div class="checks">${CHECK_SHORT.map((k) => pill("✓ " + k, "good")).join("")}</div>
-      <div class="sub">${esc(c.status)}</div>
-    </div>`;
-    return `<div class="scard" data-i="${cs.indexOf(c)}">
-      <div class="top"><div><div class="nm">${esc(c.title)}</div><div class="sub">${esc(c.pairs.slice(0, 4).map(pair).join(", "))}${c.pairs.length > 4 ? " +" + (c.pairs.length - 4) : ""} · ${esc(c.timeframe)}${c.external ? " · ваша" : ""}</div></div>${stagePill(c.kind === "screen" ? "exploratory" : c.stage)}</div>
-      <div class="idea">${esc(c.idea)}</div>
-      ${spark(c.curve)}
-      <div class="mets">${met("Сделок", o.trades ?? "—")}${met("PF", o.profit_factor ?? "—", (o.profit_factor || 0) >= 1 ? "pos" : "neg")}${met("Доходность", o.total_return != null ? pct(o.total_return, 1) : "—", cls(o.total_return))}${met("Ровность", o.curve_r2 != null ? nf(o.curve_r2, 2) : "—")}</div>
-      <div class="sub">${c.kind === "trading" ? `на демо: ${c.live?.trades ?? 0} сделок · ${c.live?.pnl != null ? sgnUsd(c.live.pnl) : "—"}` : c.why_not?.length ? "не прошла: " + esc(c.why_not.slice(0, 2).join("; ")) : esc(c.status)}</div>
-    </div>`;
-  }).join("");
-  document.querySelectorAll(".scard").forEach((el) => el.onclick = () => openCard(cs[+el.dataset.i]));
-}
-function openAutopilot(c) {
-  const ap = c.autopilot, o = c.oos || {};
-  $("#dbody").innerHTML = `<h3>${esc(c.title)}</h3><div class="dim">${esc(c.pairs.map(pair).join(", "))} · ${esc(c.timeframe)} · ${pill("автопоиск", "good")} ${esc(c.status)}</div>
-    <div class="box"><b>Суть стратегии.</b> ${esc(c.idea)}<br><b>Выходы и риск:</b> ${esc(c.exits)}; без плеча, на демо — малый риск на сделку.</div>
-    <h2 style="margin:14px 0 6px">Капитал: ~3 года + последние 3 месяца</h2><div id="dChart" style="height:240px"></div>
-    <div class="dim" style="font-size:12px;margin-top:4px">Серым — последний год (walk-forward) и последние 3 месяца: их подбор параметров не видел.</div>
-    <h2 style="margin:14px 0 6px">Все проверки пройдены</h2>${ap.checks.map(([k, v]) => `<div class="chk"><i>✓</i><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}
-    <h2 style="margin:14px 0 6px">Параметры входа</h2><div class="kv2">${Object.entries(c.params || {}).map(([k, v]) => `<div><span>${esc(k)}</span><b class="num">${esc(v)}</b></div>`).join("")}</div>
-    <p class="howto">Что дальше: стратегия проходит строгую проверку во freqtrade (реальные комиссии и фандинг, 4 невиданных окна по 90 дней), затем торгует на демо по всем монетам из списка и проходит форвард-тест. Реальные деньги — только по вашему решению после всех проверок готовности.</p>`;
-  $("#drawer").classList.add("open");
-  lineChart($("#dChart"), curvePts(c.curve), (v) => pct(v - 1, 0), fmtDate, "Нет данных графика.");
-  const svg = $("#dChart svg");
-  if (svg && ap.wf_from) {  // shade the periods no search had seen
-    const pts = curvePts(c.curve), t0 = pts[0].t, t1 = pts.at(-1).t, W = +svg.getAttribute("width"), H = +svg.getAttribute("height");
-    const X = (t) => 70 + (t - t0) / Math.max(t1 - t0, 1) * (W - 82);
-    const mk = (a, op) => `<rect x="${X(a)}" y="10" width="${Math.max(0, X(t1) - X(a))}" height="${H - 36}" fill="#8f8e86" opacity="${op}" pointer-events="none"/>`;
-    svg.insertAdjacentHTML("afterbegin", mk(ap.wf_from, 0.08) + mk(ap.holdout_from, 0.12));
-  }
-}
-function openCard(c) {
-  if (c.autopilot) return openAutopilot(c);
-  const o = c.oos || {}, cl = c.claimed;
-  $("#dbody").innerHTML = `<h3>${esc(c.title)}</h3><div class="dim">${esc(c.pairs.map(pair).join(", "))} · ${esc(c.timeframe)} · ${stagePill(c.kind === "screen" ? "exploratory" : c.stage)} ${esc(c.status)}</div>
-    <div class="box"><b>Суть стратегии.</b> ${esc(c.idea)}<br><b>Выходы и риск:</b> ${esc(c.exits)}; без плеча, риск на сделку на демо 0,1% капитала.</div>
-    <h2 style="margin:14px 0 6px">Капитал на данных, которых подбор не видел</h2><div id="dChart" style="height:240px"></div>
-    <div class="kv2">${[["Сделок", o.trades ?? "—"], ["Profit factor", o.profit_factor ?? "—"], ["Доходность", o.total_return != null ? pct(o.total_return, 1) : "—"],
-      ["Макс. просадка", o.max_drawdown != null ? nf(o.max_drawdown * 100, 1) + "%" : "—"], ["Прибыльных сделок", o.win_rate != null ? nf(o.win_rate * 100, 0) + "%" : "—"],
-      ["Шарп", o.sharpe ?? "—"], ["Ровность кривой (R²)", o.curve_r2 ?? "—"], ["Последние 3 мес.", o.last90_return != null ? pct(o.last90_return, 1) : "—"]]
-      .map(([k, v]) => `<div><span>${k}</span><b class="num">${v}</b></div>`).join("")}</div>
-    ${c.folds?.length ? `<h2 style="margin:14px 0 6px">Окна проверки (по 90 дней)</h2><div>${c.folds.map((f) => `<span class="pill ${f.ret > 0 ? "good" : "crit"}" style="margin:0 6px 6px 0">${esc(f.test || "")}: ${pct(f.ret, 1)} · ${f.trades ?? 0} сд.</span>`).join("")}</div>` : ""}
-    ${c.why_not?.length ? `<div class="box" style="border-left-color:var(--crit)"><b>Почему не допущена к капиталу:</b> ${esc(c.why_not.join("; "))}.</div>` : ""}
-    ${c.kind === "trading" ? `<div class="box" style="border-left-color:var(--good)"><b>На демо-счёте:</b> ${c.live?.trades ?? 0} сделок, P&L ${c.live?.pnl != null ? sgnUsd(c.live.pnl) : "—"}, PF ${c.live?.profit_factor ?? "—"}.</div>` : ""}
-    ${cl ? `<div class="box" style="border-left-color:var(--warn)"><b>Ваш анализатор показывал:</b> ${pct(cl.total_return, 0)} за ${esc(cl.period)}, PF ${cl.profit_factor}, ${cl.trades} сделок, просадка ${nf(cl.max_drawdown * 100, 1)}% (плечо ${cl.leverage}×). Здесь — честная проверка той же логики без плеча.</div>` : ""}
-    <h2 style="margin:14px 0 6px">Параметры входа</h2><div class="kv2">${Object.entries(c.params || {}).map(([k, v]) => `<div><span>${esc(k)}</span><b class="num">${esc(v)}</b></div>`).join("")}</div>
-    <p class="howto">Как читать: «доходность» и «PF» — только по периоду, который подбор параметров не видел, после комиссий Bybit. Ровность 1,0 — идеально ровная линия вверх. На демо стратегия торгует, если прошла строгую проверку; на реальный счёт — только после форвард-теста и всех проверок готовности, и только по вашему решению.</p>`;
-  $("#drawer").classList.add("open");
-  lineChart($("#dChart"), curvePts(c.curve), (v) => pct(v - 1, 1), fmtDate, "График появится после строгой проверки этой стратегии.");
 }
 function closeDrawer() { $("#drawer").classList.remove("open", "wide"); if (S.chart) { S.chart.destroy(); S.chart = null; } if (S.bt) { S.bt.destroy(); S.bt = null; } }
 $("#dx").onclick = closeDrawer;
@@ -551,15 +443,6 @@ function renderForward() {
     ${t.alpha_t != null ? `<p class="dim" style="margin:8px 0 0;font-size:12px">Без учёта движения рынка: бета к BTC <b class="num">${t.beta}</b>, альфа <b class="num">${t.alpha_bp} bp/день</b> (t ${t.alpha_t}). Прибыль, которую объясняет рынок, — не заслуга стратегии.</p>` : ""}
     <p class="dim" style="margin:10px 0 0;font-size:12px">${f.book_size ?? 0} замороженных стратегий каждый прогон проверяются на свечах Bybit только после момента заморозки, с комиссиями и проскальзыванием. Правило решения записано заранее: «работает» = у лучшей четверти ≥ ${need} сделок за ≥ ${f.rules?.final_days ?? 90} дней, PF ≥ ${f.rules?.pf_works ?? 1.15} и t по дням ≥ ${f.t_needed ?? f.rules?.t_works ?? 2} (порог учитывает, что результат проверяется после каждого прогона: без этого «работает» выпадало бы случайно). ${pers}</p>`;
 }
-function renderGoals() {
-  if (S.tab !== "overview") return;
-  const RU = {forward: "Форвард-тест: лучшие стратегии в плюсе на новых данных", readiness: "Готовность к реальному счёту (все проверки)", validated: "Найти стратегию, прошедшую все строгие проверки",
-    evidence: "Набрать сделки на демо", research: "Исследования: строгих проверок за 7 дней", pf: "Profit factor на демо ≥ 1,3 (≥ 30 сделок)", production: "Стратегий в основной торговле", return: "Капитал демо +10% (просадка < 15%)"};
-  const U = (u) => u === "%" ? "%" : u === "trades" ? " сделок" : "";
-  $("#goals").innerHTML = (S.goals?.goals || []).map((g) => `<div class="goal"><span class="t">${esc(RU[g.id] || g.title)}</span><b class="num">${esc(String(g.value).replace(" trades", ""))}<span class="dim"> / ${esc(String(g.target).replace(" trades", ""))}${String(g.target).includes("trades") ? " сделок" : U(g.unit)}</span></b>
-    <div class="bar"><i style="width:${Math.round(Math.max(0, Math.min(1, g.progress)) * 100)}%;background:${g.progress >= 1 ? "var(--good)" : g.warning ? "var(--crit)" : "var(--blue)"}"></i></div></div>`).join("");
-}
-// журнал: сервер пишет по-английски (для отладки), пульт показывает по-русски
 const famRe = (f) => famName(f.trim());
 const RU_EVENTS = [
   [/^lab: experiment (\S+) started — (\S+) on (\d+) pairs \((.+)\)$/, (m) => `опыт ${m[1]} начат — ${famRe(m[2])} на ${m[3]} монетах (${m[4].replace("new search", "новый поиск").replace("refines", "доработка").replace("revalidates", "перепроверка")})`],
@@ -741,76 +624,130 @@ async function openAddCoin() {
 if ($("#addCoin")) $("#addCoin").onclick = openAddCoin;
 
 // ---------------------------------------------------------------------------- сделки
+function executionCosts(t) {
+  const c = t.costs || {};
+  const amount = (v, currency) => v == null ? null : valueText(v, 4) + (currency ? " " + esc(currency) : "");
+  const fees = [amount(c.fee_open_cost, c.fee_open_currency), amount(c.fee_close_cost, c.fee_close_currency)];
+  const parts = [];
+  if (fees.some(Boolean)) parts.push("Комиссии " + (fees[0] || "—") + " / " + (fees[1] || "—"));
+  if (c.funding_fees != null) parts.push("Funding " + pnl(c.funding_fees, 4));
+  const deviation = (fill, requested, buy) => {
+    if (!(fill > 0 && requested > 0)) return "—";
+    const bps = (fill / requested - 1) * 10000 * (buy ? 1 : -1);
+    return (bps > 0 ? "+" : "") + valueText(bps, 1);
+  };
+  if (c.open_rate_requested > 0 || c.close_rate_requested > 0) parts.push(`Откл. от заявки ${deviation(t.open_rate, c.open_rate_requested, !t.is_short)} / ${deviation(t.close_rate, c.close_rate_requested, t.is_short)} б.п.`);
+  return parts.length ? parts.join("<br>") : "—";
+}
+function tradeTable(rows, mode) {
+  if (!rows.length) return '<div class="empty">Сделок в этой выборке пока нет.</div>';
+  return `<table><thead><tr><th>Закрыта · Осло</th><th>Актив</th><th>Стратегия</th>
+    <th class="r nosort">Цена входа → выхода</th><th>Причина закрытия</th><th class="r">Чистый P&L</th>
+    ${mode === "costs" ? '<th class="nosort">Издержки · вход / выход</th>' : ""}</tr></thead><tbody>${rows.map((t) => {
+    const sid = t.strategy || t.sleeve_id || "", sl = sleeveOf(sid);
+    const closed = dateOf(t.close_date).getTime();
+    const opened = dateOf(t.open_date).getTime();
+    const method = UI.method(sid, sl ? famName(sl.family) : sid);
+    return `<tr class="click" data-chart="${esc(t.pair)}" data-sid="${esc(sid)}" data-tf="${esc(sl?.timeframe || UI.names[sid]?.tf || "1h")}"
+      data-t0="${opened || ""}" data-t1="${closed || ""}"><td class="num" data-v="${closed || ""}">${dateTime(t.close_date)}</td>
+      <td><b>${esc(pair(t.pair))}</b> ${pill(t.is_short ? "Шорт" : "Лонг", t.is_short ? "blue" : "good")}</td>
+      <td>${esc(method)}${t.leverage != null ? `<div class="dim">${valueText(t.leverage, 1)}×</div>` : ""}</td>
+      <td class="r num price">${esc(t.open_rate ?? "—")} → ${esc(t.close_rate ?? "—")}</td>
+      <td>${esc(EXIT_REASON[t.exit_reason] || t.exit_reason || "—")}</td>
+      <td class="r num ${cls(t.profit_abs)}">${pnl(t.profit_abs)}<div class="dim">${pct(t.profit_ratio)}</div></td>
+      ${mode === "costs" ? `<td class="dim num">${executionCosts(t)}</td>` : ""}</tr>`;
+  }).join("")}</tbody></table>`;
+}
 function renderTrades() {
   if (S.tab !== "trades") return;
-  const sl = (S.ov?.manifest?.sleeves || []).filter((s) => s.stage !== "closing");
-  const byId = Object.fromEntries((S.strats?.strategies || []).map((x) => [x.id, x]));
-  $("#slvSub").textContent = `${sl.length} стратегий · ${new Set(sl.flatMap((s) => s.pairs)).size} монет под наблюдением`;
-  $("#sleeves").innerHTML = sl.length ? `<table><thead><tr><th>Стратегия</th><th>Монеты</th><th class="r">Сделок на демо</th><th class="r">P&L</th></tr></thead><tbody>${sl.map((s) => {
-    const lv = byId[s.id]?.live || {};
-    return `<tr><td data-v="${esc(UI.code(s.id) || s.id)}"><span class="mono">${UI.code(s.id) ? "#" + esc(UI.code(s.id)) : esc(s.id)}</span> ${esc(UI.method(s.id, famName(s.family)))}</td>
-      <td class="dim">${s.pairs.map(pair).join(", ")}</td><td class="r num">${lv.trades ?? 0}</td><td class="r num ${cls(lv.pnl)}">${lv.pnl != null ? sgnUsd(lv.pnl) : "—"}</td></tr>`;
-  }).join("")}</tbody></table>` : `<div class="empty">Стратегии не развёрнуты.</div>`;
-  const tr = S.trades?.closed || [];
-  const tot = tr.reduce((a, t) => a + (+t.profit_abs || 0), 0), wins = tr.filter((t) => +t.profit_abs > 0).length;
-  const RS = {stop_loss: "стоп", stoploss_on_exchange: "стоп на бирже", managed_stop: "защитный стоп", take_profit: "тейк", exit_signal: "сигнал выхода", time_exit: "по времени", custom_exit: "фиксация прибыли", force_exit: "вручную через бота", sold_on_exchange: "вручную на Bybit"};
-  const hid = S.trades?.hidden || 0;
-  const man = S.ov?.system?.manual || {}, mt = man.trades || [], mp = man.pending || [];
-  $("#closedSub").textContent = (tr.length ? `${tr.length} сделок системы · ${Math.round(wins / tr.length * 100)}% прибыльных · ${sgnUsd(tot)}` : "") +
-    (hid ? ` · скрыто ${hid} (прошлый этап до 23.11 16:00, тесты, 2 сделки ошибки${mt.length ? `, ${mt.length} закрыты вручную` : ""})` : "");
-  $("#closed").innerHTML = tr.length ? `<table><thead><tr><th>Закрыта</th><th>Монета</th><th>Стратегия</th><th class="r nosort">Вход → выход</th><th>Причина</th><th class="r">P&L</th><th class="r">%</th></tr></thead><tbody>${tr.slice(0, 60).map((t) => {
-    const s = sleeveOf(t.sleeve_id);
-    return `<tr class="click" data-chart="${esc(t.pair)}" data-sid="${esc(t.sleeve_id || "")}" data-tf="${esc(s?.timeframe || "1h")}" data-t0="${new Date(t.open_date || 0).getTime() || ""}" data-t1="${new Date(t.close_date || 0).getTime() || ""}"><td class="num" data-v="${esc(t.close_date || "")}">${esc((t.close_date || "").slice(5, 16).replace("T", " "))}</td><td><b>${esc(pair(t.pair))}</b> ${pill(t.is_short ? "шорт" : "лонг", t.is_short ? "crit" : "good")}</td>
-      <td data-v="${esc(UI.code(t.sleeve_id) || t.sleeve_id)}">${esc(UI.method(t.sleeve_id, famName(s?.family)))}<div class="dim mono">${UI.code(t.sleeve_id) ? "#" + esc(UI.code(t.sleeve_id)) : esc(t.sleeve_id)}</div></td><td class="r num">${t.open_rate} → ${t.close_rate}</td><td>${esc(RS[t.exit_reason] || t.exit_reason)}</td>
-      <td class="r num ${cls(t.profit_abs)}">${sgnUsd(+t.profit_abs)}</td><td class="r num ${cls(t.profit_ratio)}">${pct(+t.profit_ratio)}</td></tr>`;
-  }).join("")}</tbody></table>` : `<div class="empty">Закрытых сделок пока нет.</div>`;
-  // Owner, 30.11: positions closed by hand are told apart and never counted – listed here, apart
-  if (mt.length || mp.length) $("#closed").innerHTML += `<h3 style="margin:14px 0 6px">Закрыты вручную — не входят ни в какую статистику <span class="sub">${mt.length} · ${sgnUsd(+man.pnl || 0)}</span></h3>` +
-    (mp.length ? `<div class="dim" style="margin-bottom:6px">Найдено на Bybit, сверяется с ботом: ${mp.map((p) => `${esc(pair(p.pair))} ${p.side === "short" ? "шорт" : "лонг"} (${p.kind === "gone" ? "позиция закрыта" : "позиция уменьшена"})`).join(", ")}</div>` : "") +
-    (mt.length ? `<table><thead><tr><th>Закрыта</th><th>Монета</th><th>Стратегия</th><th class="r nosort">Вход → выход</th><th>Как</th><th class="r">P&L</th><th class="r">%</th></tr></thead><tbody>${mt.map((t) => {
-      const sid = t.strategy || "", s = sleeveOf(sid);
-      return `<tr class="click" data-chart="${esc(t.pair)}" data-sid="${esc(sid)}" data-tf="${esc(s?.timeframe || "1h")}" data-t0="${new Date(t.open_date || 0).getTime() || ""}" data-t1="${new Date(t.close_date || 0).getTime() || ""}"><td class="num" data-v="${esc(t.close_date || "")}">${esc((t.close_date || "").slice(5, 16).replace("T", " "))}</td><td><b>${esc(pair(t.pair))}</b> ${pill(t.is_short ? "шорт" : "лонг", t.is_short ? "crit" : "good")}</td>
-        <td data-v="${esc(UI.code(sid) || sid)}">${esc(UI.method(sid, famName(s?.family)))}<div class="dim mono">${UI.code(sid) ? "#" + esc(UI.code(sid)) : esc(sid)}</div></td><td class="r num">${t.open_rate} → ${t.close_rate}</td><td>${esc(RS[t.exit_reason] || "вручную")}</td>
-        <td class="r num ${cls(t.profit_abs)}">${sgnUsd(+t.profit_abs)}</td><td class="r num ${cls(t.profit_ratio)}">${pct(+t.profit_ratio)}</td></tr>`;
-    }).join("")}</tbody></table>` : "");
+  const t = S.trades, ready = t && +t.all === S.tradeAll && t.offset === S.tradeOffset;
+  $("#closedSub").textContent = ready ? `${t.total} сделок${t.all ? "" : " · с " + dateTime(t.system_since)}` : "";
+  $("#closed").innerHTML = S.tradesErr ? '<div class="empty">Не удалось обновить историю.</div>' :
+    ready ? tradeTable(t.closed, "costs") : '<div class="empty">Загрузка истории…</div>';
+  $("#tradePrev").disabled = !ready || S.tradeOffset === 0;
+  $("#tradeNext").disabled = !ready || S.tradeOffset + tradePageSize >= t.total;
+  $("#tradeRange").textContent = ready && t.total ? `${S.tradeOffset + 1}–${Math.min(S.tradeOffset + tradePageSize, t.total)} из ${t.total}` : "";
   bindCharts("#closed");
+  const m = S.ov?.system?.manual, pending = S.ov?.reconciliation?.pending || {};
+  const waiting = Object.values(pending).filter((v) => v.kind === "gone" || v.kind === "smaller");
+  const manual = $("#manualTrades");
+  manual.innerHTML = !S.tradeAll && (m?.n || waiting.length) ? '<h3>Внешние вмешательства</h3>' +
+    (waiting.length ? `<p class="table-note">Сверяются с Bybit · ${waiting.map((v) => esc(pair(v.pair))).join(", ")}</p>` : "") +
+    (m?.n ? tradeTable(m.trades, "manual") : "") : "";
+  bindCharts("#manualTrades");
 }
+document.querySelectorAll("#tradeScope button").forEach((b) => b.onclick = () => {
+  markSelection("#tradeScope", b);
+  S.tradeAll = +b.dataset.all;
+  S.tradeOffset = 0;
+  S.tradesErr = null;
+  renderTrades();
+  tick();
+});
+$("#tradePrev").onclick = () => { S.tradeOffset = Math.max(0, S.tradeOffset - tradePageSize); renderTrades(); tick(); };
+$("#tradeNext").onclick = () => { S.tradeOffset += tradePageSize; renderTrades(); tick(); };
 
-// ---------------------------------------------------------------------------- опрос данных
 function safe(fn) { try { fn(); } catch (e) { console.warn(fn.name, e); } }
-function renderEventLab() { if (window.EventLab) EventLab.render(); }
-function renderSearch3() { if (window.Search3) Search3.render(); }
-function renderFlow() { if (window.Flow) Flow.render(); }
-function renderClassic() { if (window.Classic) Classic.render(); }
-function renderAll() { [renderHeader, renderKpis, renderDemoNow, renderCompany, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderEventLab, renderSearch3, renderFlow, renderClassic, renderTrades].forEach(safe); }
-async function fast() {
-  try {
-    const [ov, rs, desks] = await Promise.all([api("/api/overview"), api("/api/research"),
-      S.tab === "strategies" || !S.desks ? api("/api/desks").catch(() => null) : Promise.resolve(null)]);
-    Object.assign(S, {ov, rs}, desks ? {desks} : {}); renderAll();
+function renderAll() {
+  safe(renderHeader);
+  const panels = {
+    overview: [renderKpis, renderBrief, renderCompany, renderEquity, renderPositions, renderDemoNow],
+    strategies: [renderDemoNow, renderCompany, renderDesks],
+    trades: [renderPositions, renderTrades],
+    lab: [renderLab, renderPipeline, renderForward, renderLog],
+  };
+  (panels[S.tab] || []).forEach(safe);
+}
+const requests = new Map();
+function poll(key, interval, load, accept, fail) {
+  const prev = requests.get(key);
+  if (prev?.inFlight || (prev?.ts && Date.now() - prev.ts < interval)) return;
+  const task = {inFlight: true};
+  requests.set(key, task);
+  load().then((data) => {
+    task.data = data;
+    accept(data);
+  }).catch((err) => {
+    task.failed = true;
+    if (fail) fail(err);
+  }).finally(() => {
+    task.inFlight = false;
+    task.ts = task.failed ? Date.now() - Math.max(0, interval - 15000) : Date.now();
+  });
+}
+function tick() {
+  if (document.hidden || S.tab === "office") return;
+  const update = (key, path, wait) => poll(key, wait, () => api(path), (data) => { S[key] = data; renderAll(); });
+  if (S.tab === "lab") {
+    update("rs", "/api/research", 30000);
+    for (const [key, path] of Object.entries({ready: "/api/readiness", fw: "/api/forward",
+      ev: "/api/events?limit=60", ln: "/api/learnings", scr: "/api/screen", cards: "/api/cards"})) {
+      update(key, path, 120000);
+    }
+    poll("labs", 120000, () => Promise.allSettled([EventLab, Search3, Flow, Classic].map((lab) => lab.load(true))), () => {});
+    return;
   }
-  catch (e) { S.err = e.message; safe(renderBrief); return; }
-  S.err = null;
+  poll("overview", 15000, () => api("/api/overview?compact=true"),
+    (data) => { S.ov = data; S.err = null; renderAll(); },
+    (err) => { S.err = "Связь с сервером · " + err.message; renderAll(); });
+  if (S.tab === "strategies") update("desks", "/api/desks", 60000);
+  if (S.tab === "trades") {
+    const all = S.tradeAll, offset = S.tradeOffset;
+    poll("names", 300000, () => UI.loadNames(), renderTrades);
+    const current = () => all === S.tradeAll && offset === S.tradeOffset;
+    const key = "trades:" + all + ":" + offset;
+    const cached = requests.get(key)?.data;
+    if (cached && cached !== S.trades && !S.tradesErr) { S.trades = cached; renderTrades(); }
+    poll(key, 15000, () =>
+      api(`/api/trades?limit=${tradePageSize}&offset=${offset}&all=${all}&include_open=false&costs=true`),
+    (data) => { if (current()) { S.trades = data; S.tradesErr = null; renderTrades(); } },
+    (err) => { if (current()) { S.tradesErr = err; renderTrades(); } });
+  }
 }
-let lastSlow = 0;
-async function slow() {
-  if (Date.now() - lastSlow < 50000) return; lastSlow = Date.now();
-  const get = (p) => api(p).catch(() => null);
-  await UI.loadNames();  // code + method of every strategy for every table
-  const [goals, ready, strats, trades, ln, fw, ev, scr, cards, ctx] = await Promise.all([get("/api/goals"), get("/api/readiness"), get("/api/strategies"), get("/api/trades?limit=200"),
-    get("/api/learnings"), get("/api/forward"), get("/api/events?limit=60"), get("/api/screen"), get("/api/cards"), get("/api/context")]);
-  Object.assign(S, Object.fromEntries(Object.entries({goals, ready, strats, trades, ln, fw, ev, scr, cards, ctx}).filter(([, v]) => v)));
-  if (window.EventLab) await EventLab.load();
-  if (window.Search3) await Search3.load();
-  if (window.Flow) await Flow.load();
-  if (window.Classic) await Classic.load();
-  renderAll();
-}
-// a hidden tab (another tab in front, minimised window, phone screen off) does not poll:
-// Railway bills every byte sent, and nobody is looking. Back in front → refresh at once.
-async function tick() { if (document.hidden && window.__ready) return; await fast(); await slow(); window.__ready = true; }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
 const startTab = (location.hash || "").slice(1);
-if (["overview", "strategies", "lab", "trades", "office"].includes(startTab)) setTab(startTab);
-tick(); setInterval(tick, 10000);
+window.addEventListener("load", () => {
+  setTab(["overview", "strategies", "lab", "trades", "office"].includes(startTab) ? startTab : "overview");
+  setInterval(tick, 5000);
+}, {once: true});
 addEventListener("resize", () => safe(renderEquity));

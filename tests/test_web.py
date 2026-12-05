@@ -69,6 +69,87 @@ def test_api_json_is_gzipped_static_is_not(client):
     assert iso()  # registry + app share the test data dir
 
 
+def test_compact_dashboard_uses_sizing_wallet_and_distinguishes_pending_orders(client, monkeypatch):
+    from datetime import timedelta
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    import aitrader.web.app as webapp
+    from aitrader import reconcile
+    from aitrader.manifest import Manifest, ManifestWatcher, Sleeve
+    from aitrader.util import iso, utcnow, write_json_atomic
+
+    webapp.S.app_dir = Path(__file__).resolve().parents[1]
+    now = utcnow()
+    monkeypatch.setenv("SYSTEM_SINCE", iso(now - timedelta(days=8)))
+    symbol = "MNT/USDT:USDT"
+    sid = "uni-a"
+    man = Manifest(sleeves=[Sleeve(sid, "macd_cross", {}, [symbol], timeframe="2h"),
+                            Sleeve("uni-b", "ema_cross", {}, ["CAKE/USDT:USDT"])])
+    man.save(webapp.S.manifest_path)
+    watcher = ManifestWatcher(webapp.S.manifest_path)
+    watcher.refresh()
+    watcher.acknowledge()
+    write_json_atomic(reconcile.snapshot_path(webapp.S.state_dir), {"ts": iso(now), "positions": {}, "sizing_capital": 6000})
+    reg = webapp.reg()
+    reg.kv_set("dashboard_balance", {"ts": iso(now), "account_equity": 12_500, "bot_equity": 7000, "free": 3000})
+    reg.kv_set("signals", {"latest": {symbol: {sid: {"ts": iso(now), "d": "long", "o": "accepted"}}}})
+    for i, delta in enumerate((3, 2, 1), 1):
+        closed = now - timedelta(days=delta)
+        reg.upsert("live_trades", {"trade_id": i, "sleeve_id": sid, "pair": symbol,
+                                   "open_date": iso(closed - timedelta(hours=1)), "close_date": iso(closed),
+                                   "profit_abs": {1: 16, 2: -8, 3: 4}[i]}, key="trade_id")
+    working = {"trade_id": 9, "pair": symbol, "enter_tag": sid, "profit_abs": 93, "amount": 5,
+               "open_date": iso(now), "nr_of_successful_entries": 0}
+    calls = []
+
+    def status():
+        calls.append("status")
+        return [working]
+
+    monkeypatch.setattr(webapp, "ft", lambda: SimpleNamespace(status=status))
+    auth = ("admin", "pw")
+    data = client.get("/api/overview?compact=true", auth=auth).json()
+    assert calls == ["status"]
+    assert data["positions_available"] and not data["open_trades"][0]["is_filled"]
+    assert data["company"]["demo"]["open_pnl"] == 0
+    assert data["balance"]["account_equity"] == 12_500
+    assert data["demo_book"]["target_margin"] == 3000 and data["demo_book"]["target_notional"] == 6000
+    strategy = next(x for x in data["demo_book"]["rows"] if x["id"] == sid)
+    assert strategy["signal"]["o"] == "accepted"
+    assert strategy["periods"]["7d"] == {"closed": 3, "pnl": 12, "pf": 2.5, "win_rate": 2 / 3,
+                                         "no_losses": False, "drawdown": 8, "trades_month": 12.86}
+
+    def unavailable():
+        raise RuntimeError("bot offline")
+
+    monkeypatch.setattr(webapp, "ft", lambda: SimpleNamespace(status=unavailable))
+    offline = client.get("/api/overview?compact=true", auth=auth).json()
+    assert not offline["positions_available"] and offline["company"]["demo"]["open_pnl"] is None
+    assert offline["company"]["demo"]["closed_pnl"] == 12
+
+
+def test_trade_history_pages_preserve_manual_records_and_fill_costs(client, monkeypatch):
+    import aitrader.web.app as webapp
+
+    monkeypatch.setenv("SYSTEM_SINCE", "2026-11-20T00:00:00Z")
+    reg = webapp.reg()
+    a = ("admin", "pw")
+    for tid, (tag, closed) in enumerate([("uni-mnt", "2026-11-30T08:30:00Z"), ("manual-uni-mnt", "2026-11-30 21:15:00")], 1):
+        reg.upsert("live_trades", {"trade_id": tid, "sleeve_id": tag, "pair": "MNT/USDT:USDT",
+                                   "open_date": "2026-11-29 20:00:00", "close_date": closed,
+                                   "raw": {"fee_open_cost": 0.25, "fee_open_currency": "USDT", "funding_fees": -0.1}}, key="trade_id")
+    params = "&include_open=false&costs=true&limit=1"
+    manual = client.get("/api/trades?all=1" + params, auth=a).json()
+    assert manual["total"] == 2 and manual["closed"][0]["trade_id"] == 2
+    second = client.get("/api/trades?all=1&offset=1" + params, auth=a).json()
+    assert second["closed"][0]["trade_id"] == 1
+    system = client.get("/api/trades?all=0" + params, auth=a).json()
+    assert system["total"] == 1 and system["hidden"] == 1
+    assert system["closed"][0]["costs"]["funding_fees"] == -0.1
+    assert system["closed"][0]["costs"]["fee_open_currency"] == "USDT"
+
+
 def test_explorer_page_and_api(client):
     a = ("admin", "pw")
     assert client.get("/explorer").status_code == 401

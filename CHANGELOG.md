@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-05 — Demo reconciliation and trading terminal
+
+Signal reconciliation now separates working orders from fills, checks the fill side, includes older trades that occupied an asset and reports candle coverage. Closed-trade sync repairs exchange corrections and late external attribution while the risk loop can continue during a history API failure. The terminal shows dated balance and sizing snapshots, realized and open P&L, exchange stops, strategy results by period and recorded fill costs. It refreshes data for the visible section. The universe merge requires every shard and refuses older results on import. Research caches and acceptance thresholds are retained.
+
 ## 2026-12-04 — Bybit Demo results panel
 
 The results card shows booked P&L and unrealized P&L separately, closed-trade statistics from the experiment start, and individual backtests for the exact confirmed Demo assignments. Missing position data and strategies without a matching test are visible. The research roster, balance-based projections and extrapolated monthly income have been removed from the card.
