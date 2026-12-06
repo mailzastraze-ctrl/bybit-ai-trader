@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-06 — shadow of MACD 12h on the top-80 (research only)
+
+Owner: «Вкратце пусть пока торгует то что у меня торговало. Но новые результаты нужно придумать как использовать во
+благо развития компании и эффективности торговли» → chose «Тень MACD 12h» and «Поиск правил для всего рынка». The demo
+keeps its roster. `shadow.yml` (daily, slot 05:41 UTC in `scripts/daily_labs.py`, after the universe screen refreshes
+the candles) records the five MACD 12h rules that held on other coins' early history and recent Bybit years, frozen
+(`research/shadow/protocol.json`, start 07.12.2026 00:00 UTC, flat), on the daily screen's own 12h candles with
+Bybit funding, without trading; the 80 coins with the highest 30-day turnover are frozen at the first run
+(`research/shadow/universe.json`). `research/shadow/REPORT.md`: entries, closed and open trades, the portfolio result
+(1/80 per coin, 1x) since the start against its backtest's expectation. Judged after ≥ 60 days and ≥ 100 closed trades;
+nothing reaches the demo without the owner.
+
 ## 2026-12-06 — control room: «Массовый поиск · ранняя история · одно правило на всём рынке» (read-only)
 
 Owner: «Занимайся массовым поиском прибыльных алгоритмов, новых чемпионов»; every new part visible in the control room.

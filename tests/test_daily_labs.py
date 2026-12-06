@@ -29,4 +29,4 @@ def test_plan_dispatches_missing_labs_once_and_respects_their_inputs():
     assert due == [] and why["search3.yml"] == "ran since its slot"
     done = {**running, "universe-screen.yml": [{"status": "completed", "conclusion": "failure"}]}
     due, _ = dl.plan(done, now)
-    assert due == ["portfolio-lab.yml"]  # a failed screen leaves yesterday's output: the day still runs
+    assert due == ["portfolio-lab.yml", "shadow.yml"]  # a failed screen leaves yesterday's output: the day still runs
