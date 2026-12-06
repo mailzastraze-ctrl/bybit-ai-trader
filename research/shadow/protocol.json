@@ -1,8 +1,8 @@
 {
  "name": "Shadow of MACD 12h on the top-80 («тень MACD 12h»)",
- "registered": "2026-12-06 ~12:45 UTC (MACD 12h of the prehistory exam) and ~13:05 UTC (the market-wide search's survivors), both before the shadow's start; ~13:45 UTC (the reverse search's survivors)",
+ "registered": "2026-12-06 ~12:45 UTC (MACD 12h of the prehistory exam) and ~13:05 UTC (the market-wide search's survivors), both before the shadow's start; ~13:45 UTC (the reverse search's survivors); ~15:10 UTC (the new-asset searches' survivors)",
  "owner": "06.12.2026: «Вкратце пусть пока торгует то что у меня торговало. Но новые результаты нужно придумать как использовать во благо развития компании и эффективности торговли» → chose «Тень MACD 12h» and «Поиск правил для всего рынка»",
- "what": "the MACD 12h rules (zero line, both directions) that held on other coins' early history (2018–2023) and recent Bybit years (research/prehistory/*), frozen, recorded forward on Bybit candles without trading; added 06.12 ~13:05 UTC, before the start: every rule of the market-wide search that held on the early history (research/marketwide/RESULT.md, 12 of 40) as secondary variants; added 06.12 ~13:45 UTC, before the start: every rule of the reverse market-wide search that held on the recent Bybit years (research/marketwide/reverse/RESULT.md, 16 of 40; Hull MA 12h 175 held in both directions)",
+ "what": "the MACD 12h rules (zero line, both directions) that held on other coins' early history (2018–2023) and recent Bybit years (research/prehistory/*), frozen, recorded forward on Bybit candles without trading; added 06.12 ~13:05 UTC, before the start: every rule of the market-wide search that held on the early history (research/marketwide/RESULT.md, 12 of 40) as secondary variants; added 06.12 ~13:45 UTC, before the start: every rule of the reverse market-wide search that held on the recent Bybit years (research/marketwide/reverse/RESULT.md, 16 of 40; Hull MA 12h 175 held in both directions); added 06.12 ~15:10 UTC, before the start: the new-asset searches' picks that held on the established coins in both windows (research/marketwide/new-*/RESULT-*.md)",
  "start": "2026-12-07T00:00:00Z – only trades entered at or after it count (the shadow starts flat)",
  "universe": "the 80 Bybit perpetuals of the daily screen with the highest 30-day turnover at the first run, frozen in research/shadow/universe.json; all screened coins as a secondary view",
  "sizing": "every coin an equal share (1/80) of the capital at 1x; a trade's portfolio result = its result on the coin ÷ 80",
@@ -161,7 +161,7 @@
   },
   {
    "id": "mw-macd-6h-301",
-   "found_on": "весь рынок",
+   "found_on": "весь рынок; также поиск на новых активах (young)",
    "strategy": "macd",
    "timeframe": "6h",
    "params": {
@@ -929,6 +929,121 @@
      "cagr": 26.35,
      "dd": 37.19,
      "trades_day": 2.07
+    }
+   }
+  },
+  {
+   "id": "mw-macd-6h-189",
+   "found_on": "новые активы (молодые монеты)",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 25,
+    "slow": 66,
+    "signal": 18,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 25.39,
+     "dd": 10.46,
+     "trades_day": 2.12
+    },
+    "recent_top80": {
+     "cagr": 19.36,
+     "dd": 9.38,
+     "trades_day": 4.16
+    }
+   }
+  },
+  {
+   "id": "mw-macd-6h-762",
+   "found_on": "новые активы (молодые монеты)",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 29,
+    "slow": 56,
+    "signal": 16,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 29.44,
+     "dd": 17.06,
+     "trades_day": 2.21
+    },
+    "recent_top80": {
+     "cagr": 20.62,
+     "dd": 10.63,
+     "trades_day": 4.21
+    }
+   }
+  },
+  {
+   "id": "mw-macd-6h-761",
+   "found_on": "новые активы (молодые монеты)",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 26,
+    "slow": 70,
+    "signal": 13,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 31.69,
+     "dd": 14.5,
+     "trades_day": 2.44
+    },
+    "recent_top80": {
+     "cagr": 19.54,
+     "dd": 11.54,
+     "trades_day": 4.77
+    }
+   }
+  },
+  {
+   "id": "mw-ema_cross-2h-840",
+   "found_on": "новые активы (акции)",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 12,
+    "slow": 120,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 34.59,
+     "dd": 25.63,
+     "trades_day": 4.35
+    },
+    "recent_top80": {
+     "cagr": 31.71,
+     "dd": 25.59,
+     "trades_day": 8.47
     }
    }
   }

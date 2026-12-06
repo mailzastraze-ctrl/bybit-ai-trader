@@ -1,0 +1,84 @@
+name: shadow-stocks
+# Shadow of the stock rules on Bybit's stocks (owner, 06.12.2026: «продолжай вычисления и поиск новых стратегий на новых
+# активах…»; research/shadow-stocks/protocol.json). The stock search's 10 best rules, frozen, recorded forward on every
+# Bybit stock perpetual of the new assets lab without trading: Bybit's stocks have only 4–7 months of history, so only
+# the forward record can test them. Daily (scripts/daily_labs.py). Research only: nothing trades, no redeploy.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: shadow-stocks
+  cancel-in-progress: false
+
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/na/candles
+          key: na-candles-${{ matrix.shard }}-${{ github.run_id }}
+          restore-keys: na-candles-${{ matrix.shard }}-
+      - name: The new assets' 2h candles (incremental through the relay)
+        run: |
+          mkdir -p work/na && cp research/newassets/list.json work/na/list.json
+          python scripts/newassets.py candles --out work/na --shard ${{ matrix.shard }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: work/na/candles
+          key: na-candles-${{ matrix.shard }}-${{ github.run_id }}
+      - name: The frozen stock rules on the shard's stocks
+        run: |
+          node screener/shadow.js --protocol research/shadow-stocks/protocol.json --data work/na/data --source recent \
+            --list work/na/list.json --kinds stock --out work/shadow/shadow-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shs-${{ matrix.shard }}
+          path: work/shadow/shadow-${{ matrix.shard }}.json
+          retention-days: 14
+
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: shs-*
+          path: work/shadow
+      - name: Report (the stocks are frozen at the first run)
+        run: |
+          python scripts/shadow_report.py research/shadow-stocks/protocol.json work/shadow research/newassets/list.json research/shadow-stocks "${{ github.run_id }}"
+          cat research/shadow-stocks/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/shadow-stocks/REPORT.md research/shadow-stocks/report.json research/shadow-stocks/universe.json
+          git commit -q -m "shadow-stocks: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done

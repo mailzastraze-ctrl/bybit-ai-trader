@@ -13,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const E = require('./engine.js');
 const S = require('./screen.js');
+const P = require('./prehistory.js');
 
 const WARM = 300;
 
@@ -23,20 +24,37 @@ function main() {
   const start = Date.parse(proto.start.slice(0, 20));
   const out = { created: new Date().toISOString(), start, pairs: {} };
   const TF = { '2h': 120, '4h': 240, '6h': 360, '12h': 720 };
-  const bases = fs.readdirSync(o.data).filter((f) => f.endsWith('__12h.json')).map((f) => f.replace(/__12h\.json$/, ''));
+  // --source recent: the new assets lab's 2h files (PAIR__recent.json with funding), other timeframes built from them;
+  // --list/--kinds keep one kind of asset (the stock shadow)
+  const recent = o.source === 'recent';
+  let bases = fs.readdirSync(o.data).filter((f) => f.endsWith(recent ? '__recent.json' : '__12h.json')).map((f) => f.replace(/__(recent|12h)\.json$/, ''));
+  if (o.list) {
+    const kinds = new Set(String(o.kinds || 'stock').split(','));
+    const keep = new Set((JSON.parse(fs.readFileSync(o.list, 'utf8')).assets || []).filter((x) => kinds.has(x.kind)).map((x) => P.base(x.pair)));
+    bases = bases.filter((b) => keep.has(b));
+  }
   for (const b of bases) {
     const series = {};   // timeframe → candles with funding (each rule runs on its own timeframe)
+    let raw2h = null;
     const load = (tf) => {
       if (series[tf] !== undefined) return series[tf];
-      const file = path.join(o.data, `${b}__${tf}.json`);
       let d = null;
-      try { d = JSON.parse(fs.readFileSync(file, 'utf8')); S.withFunding(d, file, String(TF[tf])); } catch (e) { d = null; }
+      if (recent) {
+        try {
+          raw2h = raw2h || JSON.parse(fs.readFileSync(path.join(o.data, `${b}__recent.json`), 'utf8'));
+          d = P.aggregate(raw2h, TF[tf] / 120);
+          if (raw2h.fund && raw2h.fund.t && raw2h.fund.t.length) d._fund = E.prepare(d, raw2h.fund.t, raw2h.fund.r, String(TF[tf])).fundBar;
+        } catch (e) { d = null; }
+      } else {
+        const file = path.join(o.data, `${b}__${tf}.json`);
+        try { d = JSON.parse(fs.readFileSync(file, 'utf8')); S.withFunding(d, file, String(TF[tf])); } catch (e) { d = null; }
+      }
       series[tf] = d && d.c.length > WARM + 2 ? d : null;
       return series[tf];
     };
-    const d12 = load('12h');
+    const d12 = load('12h') || load('6h') || load('4h') || load('2h');   // young stocks may have no 12h history yet
     if (!d12) continue;
-    const f2 = path.join(o.data, `${b}__2h.json`);
+    const f2 = path.join(o.data, `${b}__${recent ? 'recent' : '2h'}.json`);
     let turnover = null;
     if (fs.existsSync(f2)) {   // USDT a day over the last 30 days (as scripts/prehistory_data.py)
       const h = JSON.parse(fs.readFileSync(f2, 'utf8')), k = Math.max(0, h.c.length - 360);
