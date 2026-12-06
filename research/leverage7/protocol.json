@@ -1,0 +1,18 @@
+{
+ "name": "The 12 demo strategies at 7x leverage on history («плечо 7x»)",
+ "registered": "2026-12-07 ~00:05 UTC, before the run",
+ "owner": "07.12.2026 00:49: «Протестируй систему из 12 стратегий при 7 плече на истории, если всё в норме ставь 7 плечо.»",
+ "system": "config/demo-approvals.json (12 strategies), each with 1/12 of the capital as isolated margin at the leverage tested (the bot's equal-margin mode), frozen parameters and exits, nothing re-fitted",
+ "data": "the Bybit window (the screen's cache start, ~08.2023, to the last complete month): 1h candles of the same asset from Binance's archive (scripts/single1h_data.py --bybit-funding: Bybit's funding) for the 1h–12h strategies, Bybit's own 2h candles and funding for MNT (no Binance market); each strategy on its own timeframe",
+ "engine": "screener/engine.js as every project exam: signal on the bar's close, entry on the next open, ATR stop / R target / ATR trail, taker 0.055 %, maker 0.02 %, slippage 0.02 %, funding charged; leverage L, isolated margin, liquidation when the bar's extreme reaches the liquidation price with the symbol's tier-1 maintenance margin from Bybit's risk-limit table (2 % if unknown). The bar's last-price extreme is harsher than Bybit's mark price, so liquidations are counted conservatively",
+ "portfolio": "the 12 sleeves start with equal capital and compound on their own (a liquidated sleeve stays dead – harsher than the bot's pooled wallet); daily equity; the common window where all 12 have data",
+ "leverages": [1, 2, 5, 7],
+ "normal_at_7x": {
+  "liquidations": "none in any of the 12 strategies",
+  "max_drawdown": "portfolio worst drawdown ≤ 50 %",
+  "better_than_2x": "the 7x portfolio ends above the 2x portfolio",
+  "no_sleeve_wiped": "no strategy loses ≥ 90 % of its sleeve"
+ },
+ "decision": "all four hold → the demo's leverage becomes 7x (owner's word «если всё в норме ставь 7 плечо»); otherwise it stays 2x and the report says which condition failed and the highest leverage that meets all four",
+ "caveats": "the Bybit window contains the test years of our strategies and ChatGPT's selection years; the risk-limit tiers above tier 1 (very large positions) are not modelled; market impact is the fixed slippage"
+}

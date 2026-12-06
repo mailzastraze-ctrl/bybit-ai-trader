@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-07 — the 12 demo strategies at 1x–7x on history (research only)
+
+Owner, 07.12.2026 00:49: «Протестируй систему из 12 стратегий при 7 плече на истории, если всё в норме ставь 7 плечо.»
+`leverage.yml` (protocol `research/leverage7/protocol.json`, registered before the run, with the four conditions of
+«в норме»): every approved strategy on its own timeframe with 1/12 of the capital as isolated margin at 1x, 2x, 5x and
+7x – fees, slippage, Bybit funding, liquidation at the symbol's tier-1 maintenance margin from Bybit's risk-limit table
+(`scripts/leverage_mmr.py`, server relay) on the bar's extreme – a liquidated sleeve stays dead; the portfolio day by
+day (`screener/leverage.js`), the verdict and the tier-1 position limits (`scripts/leverage_report.py`). Nothing
+trades, no redeploy; the demo's leverage changes only if the verdict is «в норме».
+
 ## 2026-12-07 — Demo roster: our 10 + ChatGPT's MNT and SUI, and a stable roster policy (owner's decision; deploy)
 
 Owner, 07.12.2026 00:29 Oslo: «Ты снова поставил только 3 монеты торговать, было же 10 чемпионов … Сделай уже нормальную
