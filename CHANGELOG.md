@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-06 — luck recheck: hand-picked coins are corrected for every screened coin
+
+Owner: «проведи анализ почему … многие стратегии с галочками слетели … перепроверь всё». The luck recheck (200 null histories per coin) of the eight coins that had the «✓ прошла» mark this week (run 47634300695) reported seven of them "confirmed": the code counted only MEW/MNT/UMA as a targeted recheck, so any other hand-picked set got Benjamini–Hochberg over itself – over coins picked because they looked good. The protocol's targeted rule now applies to every subset: p × N ≤ 0.05 with N = the coins the universe screen searched (225); BH only when every desk coin is rechecked. Under it none of the eight is confirmed (best: MNT p ≈ 0.006 → × 225 > 1); the per-coin p-values are unchanged and shown. Amendment recorded in `research/recheck/protocol.json`. Research only, stricter, no `src/**` change, no redeploy. Tests: `tests/test_recheck.py` (eight picked coins at p = 2/201 are not confirmed; a recheck of every desk coin keeps BH).
+
 ## 2026-12-04 — Bybit Demo results panel
 
 The results card shows booked P&L and unrealized P&L separately, closed-trade statistics from the experiment start, and individual backtests for the exact confirmed Demo assignments. Missing position data and strategies without a matching test are visible. The research roster, balance-based projections and extrapolated monthly income have been removed from the card.
