@@ -1,0 +1,1049 @@
+{
+"created": "2026-12-06T13:31:52+00:00",
+"run_id": "47655182195",
+"picks": [
+{
+"id": "mw-macd-6h-904",
+"strategy": "macd",
+"timeframe": "6h",
+"params": {
+"fast": 16,
+"slow": 60,
+"signal": 9,
+"zero": 1
+},
+"exits": {
+"sl": 4,
+"tp": 2,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 128,
+"mean_cagr": 33.94,
+"median_cagr": 32.47,
+"profitable": 0.773,
+"mean_trades": 92.2,
+"trades_day": 10.97,
+"mean_dd": 56.2
+},
+"eligible": true
+},
+{
+"id": "mw-macd-12h-3",
+"strategy": "macd",
+"timeframe": "12h",
+"params": {
+"fast": 19,
+"slow": 32,
+"signal": 3,
+"zero": 1
+},
+"exits": {
+"sl": 4,
+"tp": 1.5,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 124,
+"mean_cagr": 33.7,
+"median_cagr": 31.13,
+"profitable": 0.79,
+"mean_trades": 79.6,
+"trades_day": 9.82,
+"mean_dd": 54.3
+},
+"eligible": true
+},
+{
+"id": "mw-macd-6h-526",
+"strategy": "macd",
+"timeframe": "6h",
+"params": {
+"fast": 30,
+"slow": 76,
+"signal": 12,
+"zero": 1
+},
+"exits": {
+"sl": 4,
+"tp": 4,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 128,
+"mean_cagr": 33.59,
+"median_cagr": 27.46,
+"profitable": 0.773,
+"mean_trades": 61.5,
+"trades_day": 7.38,
+"mean_dd": 56.8
+},
+"eligible": true
+},
+{
+"id": "mw-macd-12h-485",
+"strategy": "macd",
+"timeframe": "12h",
+"params": {
+"fast": 14,
+"slow": 28,
+"signal": 8,
+"zero": 1
+},
+"exits": {
+"sl": 2.5,
+"tp": 2,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 124,
+"mean_cagr": 33.4,
+"median_cagr": 32.36,
+"profitable": 0.774,
+"mean_trades": 54.8,
+"trades_day": 6.75,
+"mean_dd": 51.4
+},
+"eligible": true
+},
+{
+"id": "mw-macd-4h-339",
+"strategy": "macd",
+"timeframe": "4h",
+"params": {
+"fast": 26,
+"slow": 56,
+"signal": 20,
+"zero": 1
+},
+"exits": {
+"sl": 4,
+"tp": 4,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 129,
+"mean_cagr": 33.39,
+"median_cagr": 25.49,
+"profitable": 0.752,
+"mean_trades": 76.5,
+"trades_day": 9.01,
+"mean_dd": 59.3
+},
+"eligible": true
+},
+{
+"id": "mw-macd-4h-360",
+"strategy": "macd",
+"timeframe": "4h",
+"params": {
+"fast": 29,
+"slow": 56,
+"signal": 7,
+"zero": 1
+},
+"exits": {
+"sl": 2.5,
+"tp": 4,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 129,
+"mean_cagr": 32.81,
+"median_cagr": 23.94,
+"profitable": 0.713,
+"mean_trades": 128.6,
+"trades_day": 15.08,
+"mean_dd": 59.8
+},
+"eligible": true
+},
+{
+"id": "mw-macd-4h-399",
+"strategy": "macd",
+"timeframe": "4h",
+"params": {
+"fast": 11,
+"slow": 46,
+"signal": 16,
+"zero": 1
+},
+"exits": {
+"sl": 4,
+"tp": 2,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 129,
+"mean_cagr": 32.45,
+"median_cagr": 16.84,
+"profitable": 0.698,
+"mean_trades": 135.2,
+"trades_day": 15.86,
+"mean_dd": 61.8
+},
+"eligible": true
+},
+{
+"id": "mw-macd-4h-925",
+"strategy": "macd",
+"timeframe": "4h",
+"params": {
+"fast": 26,
+"slow": 48,
+"signal": 14,
+"zero": 1
+},
+"exits": {
+"sl": 4,
+"tp": 4,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 129,
+"mean_cagr": 32.37,
+"median_cagr": 26.34,
+"profitable": 0.752,
+"mean_trades": 94.4,
+"trades_day": 11.07,
+"mean_dd": 60.0
+},
+"eligible": true
+},
+{
+"id": "mw-macd-6h-763",
+"strategy": "macd",
+"timeframe": "6h",
+"params": {
+"fast": 12,
+"slow": 80,
+"signal": 17,
+"zero": 1
+},
+"exits": {
+"sl": 3,
+"tp": 3,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 128,
+"mean_cagr": 32.11,
+"median_cagr": 28.4,
+"profitable": 0.789,
+"mean_trades": 78.1,
+"trades_day": 9.42,
+"mean_dd": 56.9
+},
+"eligible": true
+},
+{
+"id": "mw-macd-12h-719",
+"strategy": "macd",
+"timeframe": "12h",
+"params": {
+"fast": 22,
+"slow": 46,
+"signal": 4,
+"zero": 1
+},
+"exits": {
+"sl": 2,
+"tp": 2,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 124,
+"mean_cagr": 31.91,
+"median_cagr": 27.06,
+"profitable": 0.823,
+"mean_trades": 61.6,
+"trades_day": 7.53,
+"mean_dd": 48.8
+},
+"eligible": true
+},
+{
+"id": "mw-macd-12h-113",
+"strategy": "macd",
+"timeframe": "12h",
+"params": {
+"fast": 12,
+"slow": 36,
+"signal": 10,
+"zero": 1
+},
+"exits": {
+"sl": 2.5,
+"tp": 1.5,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 124,
+"mean_cagr": 31.86,
+"median_cagr": 26.41,
+"profitable": 0.823,
+"mean_trades": 51.3,
+"trades_day": 6.25,
+"mean_dd": 48.7
+},
+"eligible": true
+},
+{
+"id": "mw-macd-6h-863",
+"strategy": "macd",
+"timeframe": "6h",
+"params": {
+"fast": 30,
+"slow": 76,
+"signal": 20,
+"zero": 1
+},
+"exits": {
+"sl": 3,
+"tp": 2,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 128,
+"mean_cagr": 31.43,
+"median_cagr": 30.2,
+"profitable": 0.82,
+"mean_trades": 47.8,
+"trades_day": 5.75,
+"mean_dd": 49.8
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-2h-497",
+"strategy": "ema_cross",
+"timeframe": "2h",
+"params": {
+"fast": 25,
+"slow": 48,
+"trend": 400
+},
+"exits": {
+"sl": 4,
+"tp": 4,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 129,
+"mean_cagr": 27.47,
+"median_cagr": 13.99,
+"profitable": 0.636,
+"mean_trades": 117.7,
+"trades_day": 13.54,
+"mean_dd": 68.9
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-2h-646",
+"strategy": "ema_cross",
+"timeframe": "2h",
+"params": {
+"fast": 13,
+"slow": 64,
+"trend": 300
+},
+"exits": {
+"sl": 3,
+"tp": 4,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 129,
+"mean_cagr": 25.59,
+"median_cagr": 24.91,
+"profitable": 0.729,
+"mean_trades": 144.4,
+"trades_day": 16.58,
+"mean_dd": 68.0
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-2h-723",
+"strategy": "ema_cross",
+"timeframe": "2h",
+"params": {
+"fast": 24,
+"slow": 58,
+"trend": 250
+},
+"exits": {
+"sl": 4,
+"tp": 3,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 129,
+"mean_cagr": 25.46,
+"median_cagr": 20.27,
+"profitable": 0.643,
+"mean_trades": 122.3,
+"trades_day": 14.09,
+"mean_dd": 68.8
+},
+"eligible": true
+},
+{
+"id": "mw-macd-2h-631",
+"strategy": "macd",
+"timeframe": "2h",
+"params": {
+"fast": 9,
+"slow": 22,
+"signal": 19,
+"zero": 1
+},
+"exits": {
+"sl": 3,
+"tp": 2,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 129,
+"mean_cagr": 24.43,
+"median_cagr": 13.59,
+"profitable": 0.62,
+"mean_trades": 341.7,
+"trades_day": 39.65,
+"mean_dd": 65.6
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-4h-186",
+"strategy": "ema_cross",
+"timeframe": "4h",
+"params": {
+"fast": 6,
+"slow": 20,
+"trend": 50
+},
+"exits": {
+"sl": 4,
+"tp": 2,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 129,
+"mean_cagr": 23.43,
+"median_cagr": 12.91,
+"profitable": 0.597,
+"mean_trades": 242.2,
+"trades_day": 28.63,
+"mean_dd": 79.0
+},
+"eligible": true
+},
+{
+"id": "mw-macd-2h-853",
+"strategy": "macd",
+"timeframe": "2h",
+"params": {
+"fast": 9,
+"slow": 28,
+"signal": 15,
+"zero": 1
+},
+"exits": {
+"sl": 2.5,
+"tp": 2,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 129,
+"mean_cagr": 22.98,
+"median_cagr": 14.62,
+"profitable": 0.643,
+"mean_trades": 343.5,
+"trades_day": 39.88,
+"mean_dd": 63.8
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-2h-279",
+"strategy": "ema_cross",
+"timeframe": "2h",
+"params": {
+"fast": 19,
+"slow": 40,
+"trend": 200
+},
+"exits": {
+"sl": 4,
+"tp": 0,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 129,
+"mean_cagr": 22.21,
+"median_cagr": 5.49,
+"profitable": 0.535,
+"mean_trades": 160.0,
+"trades_day": 18.4,
+"mean_dd": 78.6
+},
+"eligible": true
+},
+{
+"id": "mw-macd-2h-783",
+"strategy": "macd",
+"timeframe": "2h",
+"params": {
+"fast": 9,
+"slow": 12,
+"signal": 15,
+"zero": 1
+},
+"exits": {
+"sl": 1.5,
+"tp": 4,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 129,
+"mean_cagr": 22.05,
+"median_cagr": 7.2,
+"profitable": 0.535,
+"mean_trades": 452.4,
+"trades_day": 52.4,
+"mean_dd": 64.3
+},
+"eligible": true
+},
+{
+"id": "mw-hma_trend-12h-33",
+"strategy": "hma_trend",
+"timeframe": "12h",
+"params": {
+"len": 175
+},
+"exits": {
+"sl": 4,
+"tp": 3,
+"tr": 0
+},
+"name": "Разворот Hull MA",
+"stage1": {
+"coins": 124,
+"mean_cagr": 21.94,
+"median_cagr": 7.29,
+"profitable": 0.605,
+"mean_trades": 33.9,
+"trades_day": 4.14,
+"mean_dd": 74.8
+},
+"eligible": true
+},
+{
+"id": "mw-macd-2h-49",
+"strategy": "macd",
+"timeframe": "2h",
+"params": {
+"fast": 6,
+"slow": 54,
+"signal": 16,
+"zero": 1
+},
+"exits": {
+"sl": 4,
+"tp": 1.5,
+"tr": 0
+},
+"name": "MACD",
+"stage1": {
+"coins": 129,
+"mean_cagr": 21.83,
+"median_cagr": 9.78,
+"profitable": 0.605,
+"mean_trades": 381.8,
+"trades_day": 44.26,
+"mean_dd": 72.7
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-4h-113",
+"strategy": "ema_cross",
+"timeframe": "4h",
+"params": {
+"fast": 9,
+"slow": 34,
+"trend": 200
+},
+"exits": {
+"sl": 4,
+"tp": 0,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 129,
+"mean_cagr": 20.18,
+"median_cagr": 1.68,
+"profitable": 0.535,
+"mean_trades": 115.5,
+"trades_day": 13.62,
+"mean_dd": 73.2
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-4h-579",
+"strategy": "ema_cross",
+"timeframe": "4h",
+"params": {
+"fast": 36,
+"slow": 154,
+"trend": 200
+},
+"exits": {
+"sl": 2.5,
+"tp": 0,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 129,
+"mean_cagr": 19.67,
+"median_cagr": 4.15,
+"profitable": 0.535,
+"mean_trades": 43.2,
+"trades_day": 5.08,
+"mean_dd": 76.1
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-12h-910",
+"strategy": "ema_cross",
+"timeframe": "12h",
+"params": {
+"fast": 25,
+"slow": 44,
+"trend": 0
+},
+"exits": {
+"sl": 4,
+"tp": 1.5,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 124,
+"mean_cagr": 19.49,
+"median_cagr": 14.02,
+"profitable": 0.629,
+"mean_trades": 31.0,
+"trades_day": 3.76,
+"mean_dd": 69.5
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-6h-894",
+"strategy": "ema_cross",
+"timeframe": "6h",
+"params": {
+"fast": 5,
+"slow": 14,
+"trend": 100
+},
+"exits": {
+"sl": 2.5,
+"tp": 0,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 128,
+"mean_cagr": 19.25,
+"median_cagr": 6.7,
+"profitable": 0.547,
+"mean_trades": 154.4,
+"trades_day": 18.48,
+"mean_dd": 76.3
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-4h-263",
+"strategy": "ema_cross",
+"timeframe": "4h",
+"params": {
+"fast": 43,
+"slow": 154,
+"trend": 200
+},
+"exits": {
+"sl": 4,
+"tp": 0,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 129,
+"mean_cagr": 19.01,
+"median_cagr": 0.86,
+"profitable": 0.527,
+"mean_trades": 39.1,
+"trades_day": 4.63,
+"mean_dd": 80.1
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-12h-948",
+"strategy": "ema_cross",
+"timeframe": "12h",
+"params": {
+"fast": 27,
+"slow": 50,
+"trend": 50
+},
+"exits": {
+"sl": 4,
+"tp": 4,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 124,
+"mean_cagr": 17.54,
+"median_cagr": 14.94,
+"profitable": 0.597,
+"mean_trades": 27.4,
+"trades_day": 3.33,
+"mean_dd": 72.9
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-12h-478",
+"strategy": "ema_cross",
+"timeframe": "12h",
+"params": {
+"fast": 22,
+"slow": 70,
+"trend": 100
+},
+"exits": {
+"sl": 4,
+"tp": 0,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 124,
+"mean_cagr": 16.18,
+"median_cagr": 0.96,
+"profitable": 0.508,
+"mean_trades": 24.5,
+"trades_day": 2.98,
+"mean_dd": 77.2
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-6h-435",
+"strategy": "ema_cross",
+"timeframe": "6h",
+"params": {
+"fast": 56,
+"slow": 104,
+"trend": 0
+},
+"exits": {
+"sl": 4,
+"tp": 0,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 128,
+"mean_cagr": 15.75,
+"median_cagr": -7.59,
+"profitable": 0.453,
+"mean_trades": 28.1,
+"trades_day": 3.35,
+"mean_dd": 78.8
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-6h-375",
+"strategy": "ema_cross",
+"timeframe": "6h",
+"params": {
+"fast": 11,
+"slow": 136,
+"trend": 100
+},
+"exits": {
+"sl": 4,
+"tp": 0,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 128,
+"mean_cagr": 15.46,
+"median_cagr": 3.74,
+"profitable": 0.508,
+"mean_trades": 50.7,
+"trades_day": 6.02,
+"mean_dd": 81.8
+},
+"eligible": true
+},
+{
+"id": "mw-hma_trend-12h-35",
+"strategy": "hma_trend",
+"timeframe": "12h",
+"params": {
+"len": 185
+},
+"exits": {
+"sl": 1.5,
+"tp": 0,
+"tr": 0
+},
+"name": "Разворот Hull MA",
+"stage1": {
+"coins": 124,
+"mean_cagr": 15.45,
+"median_cagr": 1.48,
+"profitable": 0.508,
+"mean_trades": 31.5,
+"trades_day": 3.86,
+"mean_dd": 70.3
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-12h-280",
+"strategy": "ema_cross",
+"timeframe": "12h",
+"params": {
+"fast": 10,
+"slow": 102,
+"trend": 0
+},
+"exits": {
+"sl": 2.5,
+"tp": 3,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 124,
+"mean_cagr": 15.4,
+"median_cagr": 13.8,
+"profitable": 0.597,
+"mean_trades": 30.3,
+"trades_day": 3.7,
+"mean_dd": 65.4
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-6h-854",
+"strategy": "ema_cross",
+"timeframe": "6h",
+"params": {
+"fast": 35,
+"slow": 116,
+"trend": 100
+},
+"exits": {
+"sl": 4,
+"tp": 0,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 128,
+"mean_cagr": 12.97,
+"median_cagr": 0.47,
+"profitable": 0.508,
+"mean_trades": 32.9,
+"trades_day": 3.94,
+"mean_dd": 80.0
+},
+"eligible": true
+},
+{
+"id": "mw-hma_trend-6h-21",
+"strategy": "hma_trend",
+"timeframe": "6h",
+"params": {
+"len": 115
+},
+"exits": {
+"sl": 2.5,
+"tp": 3,
+"tr": 0
+},
+"name": "Разворот Hull MA",
+"stage1": {
+"coins": 128,
+"mean_cagr": 12.65,
+"median_cagr": 0.12,
+"profitable": 0.508,
+"mean_trades": 105.7,
+"trades_day": 12.71,
+"mean_dd": 81.5
+},
+"eligible": true
+},
+{
+"id": "mw-hma_trend-12h-12",
+"strategy": "hma_trend",
+"timeframe": "12h",
+"params": {
+"len": 70
+},
+"exits": {
+"sl": 1.5,
+"tp": 1.5,
+"tr": 0
+},
+"name": "Разворот Hull MA",
+"stage1": {
+"coins": 124,
+"mean_cagr": 11.2,
+"median_cagr": 6.62,
+"profitable": 0.565,
+"mean_trades": 76.7,
+"trades_day": 9.35,
+"mean_dd": 62.0
+},
+"eligible": true
+},
+{
+"id": "mw-hma_trend-12h-14",
+"strategy": "hma_trend",
+"timeframe": "12h",
+"params": {
+"len": 80
+},
+"exits": {
+"sl": 1.5,
+"tp": 2,
+"tr": 0
+},
+"name": "Разворот Hull MA",
+"stage1": {
+"coins": 124,
+"mean_cagr": 10.99,
+"median_cagr": 5.25,
+"profitable": 0.565,
+"mean_trades": 66.5,
+"trades_day": 8.11,
+"mean_dd": 65.9
+},
+"eligible": true
+},
+{
+"id": "mw-supertrend-12h-139",
+"strategy": "supertrend",
+"timeframe": "12h",
+"params": {
+"len": 11,
+"mult": 4.25
+},
+"exits": {
+"sl": 3,
+"tp": 3,
+"tr": 0
+},
+"name": "SuperTrend",
+"stage1": {
+"coins": 124,
+"mean_cagr": 8.17,
+"median_cagr": 3.29,
+"profitable": 0.516,
+"mean_trades": 22.2,
+"trades_day": 2.71,
+"mean_dd": 70.8
+},
+"eligible": true
+},
+{
+"id": "mw-donchian-12h-925",
+"strategy": "donchian",
+"timeframe": "12h",
+"params": {
+"entry": 20,
+"exit": 42
+},
+"exits": {
+"sl": 3,
+"tp": 0,
+"tr": 0
+},
+"name": "Пробой Дончиана",
+"stage1": {
+"coins": 124,
+"mean_cagr": 7.69,
+"median_cagr": -7.25,
+"profitable": 0.46,
+"mean_trades": 24.2,
+"trades_day": 2.98,
+"mean_dd": 80.1
+},
+"eligible": true
+},
+{
+"id": "mw-donchian-12h-787",
+"strategy": "donchian",
+"timeframe": "12h",
+"params": {
+"entry": 45,
+"exit": 42
+},
+"exits": {
+"sl": 4,
+"tp": 0,
+"tr": 0
+},
+"name": "Пробой Дончиана",
+"stage1": {
+"coins": 124,
+"mean_cagr": 7.47,
+"median_cagr": -10.93,
+"profitable": 0.427,
+"mean_trades": 20.3,
+"trades_day": 2.51,
+"mean_dd": 80.8
+},
+"eligible": true
+}
+]
+}
