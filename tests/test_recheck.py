@@ -56,11 +56,34 @@ def test_p_values_and_multiplicity():
         "MEW/USDT:USDT": {"real_best": 3.5, "nulls": 200, "exceed": 0, "null_best": nb, "real_survivors": [{"name": "MACD", "timeframe": "4h", "score": 3.5}]},
         "MNT/USDT:USDT": {"real_best": 1.2, "nulls": 20, "exceed": 5, "null_best": nb[:20], "stopped_early": True},
         "UMA/USDT:USDT": {"real_best": 0.0, "nulls": 0, "exceed": 0, "null_best": []}}}]
-    doc = recheck.merge(docs)
+    doc = recheck.merge(docs, desks={f"C{i}/USDT:USDT" for i in range(150)}, screened=223)
     by = {r["pair"]: r for r in doc["coins"]}
+    assert doc["rule"] == "targeted"
     assert by["MNT/USDT:USDT"]["p_emp"] == pytest.approx(6 / 21, abs=1e-4) and not by["MNT/USDT:USDT"]["confirmed"]
     assert by["UMA/USDT:USDT"]["p"] == 1.0 and not by["UMA/USDT:USDT"]["confirmed"]
     assert by["MEW/USDT:USDT"]["p_adj"] == pytest.approx(min(1.0, 223 * by["MEW/USDT:USDT"]["p"]))
     assert by["MEW/USDT:USDT"]["confirmed"] is (by["MEW/USDT:USDT"]["p_adj"] <= 0.05)
     md = recheck.markdown(doc, "now")
-    assert "MEW" in md and "Protocol" in md
+    assert "MEW" in md and "Protocol" in md and "p × 223" in md
+
+
+def _coin(e, k=200):
+    return {"real_best": 2.2, "nulls": k, "exceed": e, "null_best": [1.0] * k}
+
+
+def test_hand_picked_coins_are_corrected_for_every_screened_coin():
+    # 06.12.2026: eight coins picked because they had the green mark; each beats 199 of 200 null searches.
+    # BH over the eight alone "confirmed" them all; they were chosen among 225 screened coins → p × 225.
+    picked = {f"P{i}/USDT:USDT": _coin(1) for i in range(8)}
+    doc = recheck.merge([{"coins": picked}], desks={f"C{i}/USDT:USDT" for i in range(155)}, screened=225)
+    assert doc["rule"] == "targeted" and doc["confirmed"] == []
+    assert all(r["bh"] for r in doc["coins"])                          # what the old rule would have confirmed
+    assert all(r["p_adj"] == pytest.approx(min(1.0, 225 * 2 / 201)) for r in doc["coins"])
+
+
+def test_every_desk_coin_rechecked_uses_bh():
+    allc = {f"C{i}/USDT:USDT": _coin(1 if i < 2 else 150) for i in range(10)}
+    doc = recheck.merge([{"coins": allc}], desks=set(allc), screened=225)
+    assert doc["rule"] == "all"
+    assert {r["pair"] for r in doc["coins"] if r["confirmed"]} == {r["pair"] for r in doc["coins"] if r["bh"]}
+    assert "Benjamini" in recheck.markdown(doc, "now")

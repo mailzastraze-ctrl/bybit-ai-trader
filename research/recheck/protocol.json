@@ -9,8 +9,11 @@
   "p_value": "p_emp = (1 + null searches ≥ real) / (1 + null searches); when none is ≥ real and ≥ 100 nulls ran, also a Gumbel tail p fitted to the positive null bests × their share; p = the tail p then, else p_emp",
   "multiplicity": {
     "targeted": "MEW, MNT, UMA were picked from 223 screened coins: p_adj = min(1, 223 × p) must be <= 0.05",
-    "all": "every rechecked coin: Benjamini–Hochberg at q = 0.10 over all rechecked coins"
+    "all": "every rechecked coin: Benjamini–Hochberg at q = 0.10 over all rechecked coins",
+    "amended_2026_12_06": "Stricter, before the report of run 47634300695 was read as a verdict: any recheck of hand-picked coins (not every desk coin of the universe screen) is targeted – p_adj = min(1, N × p) ≤ 0.05 with N = the coins the screen searched (≥ 223). The code had counted only MEW/MNT/UMA as targeted, so the 06.12 subset of eight green coins got Benjamini–Hochberg over itself."
   },
   "confirmed": "passes its multiplicity rule above; the label never removes a desk by itself (owner's rule) – the owner decides what trades",
-  "never": ["the null, the statistic or the thresholds are changed after a run"]
+  "never": [
+    "the null, the statistic or the thresholds are changed after a run"
+  ]
 }

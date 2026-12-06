@@ -11,8 +11,24 @@ from pathlib import Path
 from aitrader.research.universe import download, download_funding
 
 ROOT = Path(__file__).resolve().parents[1]
-SCREENED = 223            # coins in the 29.11 universe screen (the targeted coins were picked among them)
-TARGETED = ("MEW/USDT:USDT", "MNT/USDT:USDT", "UMA/USDT:USDT")
+SCREENED = 223            # coins in the 29.11 universe screen (the floor of the targeted correction)
+BEST = ROOT / "research/universe/best.json"
+
+
+def screened_count() -> int:
+    """Coins the universe screen searched – the family a hand-picked coin was chosen from."""
+    try:
+        return max(SCREENED, int(json.loads(BEST.read_text())["stats"]["crypto_screened"]))
+    except (OSError, KeyError, TypeError, ValueError):
+        return SCREENED
+
+
+def desk_pairs() -> set[str]:
+    """Every coin with a desk in the universe screen – what `--pairs all` rechecks."""
+    try:
+        return set(json.loads(BEST.read_text())["coins"])
+    except (OSError, KeyError, TypeError, ValueError):
+        return set()
 
 
 def coins(spec: str) -> list[dict]:
@@ -52,7 +68,13 @@ def tail_p(null_best: list[float], real: float) -> float | None:
     return len(pos) / len(null_best) * surv
 
 
-def merge(docs: list[dict]) -> dict:
+def merge(docs: list[dict], desks: set[str] | None = None, screened: int | None = None) -> dict:
+    """Protocol (amended 06.12.2026, stricter): a recheck of hand-picked coins is targeted – the coins were chosen
+    among all screened coins, so p × screened ≤ 0.05; Benjamini–Hochberg at q 0.10 only when every desk coin of the
+    universe screen is rechecked. Before, only MEW/MNT/UMA counted as targeted and any other subset got BH over
+    itself – a selection the subset was picked for."""
+    desks = desk_pairs() if desks is None else desks
+    screened = screened or screened_count()
     rows = []
     for d in docs:
         for pair, c in (d.get("coins") or {}).items():
@@ -77,11 +99,13 @@ def merge(docs: list[dict]) -> dict:
     for i, r in enumerate(ok, 1):              # Benjamini–Hochberg at q = 0.10
         if r["p"] <= i / m * 0.10:
             cut = i
+    every = bool(desks) and desks <= {r["pair"] for r in rows}
     for i, r in enumerate(ok, 1):
         r["bh"] = i <= cut
-        r["p_adj"] = min(1.0, SCREENED * r["p"])
-        r["confirmed"] = (r["p_adj"] <= 0.05) if r["pair"] in TARGETED and m <= len(TARGETED) else r["bh"]
+        r["p_adj"] = min(1.0, screened * r["p"])
+        r["confirmed"] = r["bh"] if every else r["p_adj"] <= 0.05
     return {"coins": rows, "rechecked": m, "confirmed": [r["pair"] for r in ok if r["confirmed"]],
+            "rule": "all" if every else "targeted", "screened": screened,
             "protocol": json.loads((ROOT / "research/recheck/protocol.json").read_text())}
 
 
@@ -90,7 +114,11 @@ def markdown(doc: dict, created: str) -> str:
     out = ["# Luck recheck of the coin desks — null markets", "",
            f"Updated {created}. Protocol: `research/recheck/protocol.json`. Coins rechecked: {doc['rechecked']}. "
            f"Confirmed: **{', '.join(p.split('/')[0] for p in doc['confirmed']) or 'none'}**.", "",
-           "| Coin | Real best score | Best configuration (real search) | Null searches | ≥ real | p (emp / tail) | ×223 | BH q 0.10 | Confirmed |",
+           ("Rule: every desk coin rechecked → Benjamini–Hochberg at q 0.10 over them." if doc.get("rule") == "all" else
+            f"Rule: these coins were picked among the {doc.get('screened', SCREENED)} coins the universe screen searched → "
+            f"a coin is confirmed only if p × {doc.get('screened', SCREENED)} ≤ 0.05 (BH over the picked coins alone is "
+            "shown for information: they were picked because they looked good)."), "",
+           f"| Coin | Real best score | Best configuration (real search) | Null searches | ≥ real | p (emp / tail) | ×{doc.get('screened', SCREENED)} | BH q 0.10 | Confirmed |",
            "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         b = r.get("best") or {}
