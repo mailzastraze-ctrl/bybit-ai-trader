@@ -1217,31 +1217,47 @@
       -0.168342,
       -0.139304,
       50
+     ],
+     [
+      "2026-12-05",
+      0.001502,
+      0.001522,
+      -0.0,
+      -2e-05,
+      0.019549,
+      0.176582,
+      -0.166675,
+      -0.053006,
+      50
      ]
     ],
     "revisions": 0
    },
    "forward_stats": {
-    "days": 5,
-    "total": 0.0379,
-    "ann_mean": 2.7663,
-    "ann_vol": 0.3113,
-    "sharpe": 8.89,
+    "days": 6,
+    "total": 0.0395,
+    "ann_mean": 2.3967,
+    "ann_vol": 0.2824,
+    "sharpe": 8.49,
     "max_dd": 0.0039,
-    "t_nw": 1.17,
-    "t_needed": 9.409,
+    "t_nw": 1.33,
+    "beta_btc": -0.203,
+    "alpha_ann": -1.4808,
+    "alpha_t": -2.74,
+    "btc_total": -0.2821,
+    "t_needed": 8.644,
     "verdict_from": "2027-02-28"
    },
    "stop": {
     "dd": 0.0039,
-    "dd_limit_99": 0.0319,
+    "dd_limit_99": 0.0458,
     "stopped": false
    },
    "now": {
-    "gross_exp": 0.181,
-    "net_exp": -0.168,
+    "gross_exp": 0.177,
+    "net_exp": -0.167,
     "positions": 50,
-    "data_to": "2026-12-04"
+    "data_to": "2026-12-05"
    }
   },
   "H4": {
@@ -2461,31 +2477,47 @@
       -0.011819,
       -0.139304,
       50
+     ],
+     [
+      "2026-12-05",
+      0.003193,
+      0.003571,
+      -6.4e-05,
+      -0.000313,
+      0.312964,
+      0.386363,
+      -0.013644,
+      -0.053006,
+      50
      ]
     ],
     "revisions": 0
    },
    "forward_stats": {
-    "days": 5,
-    "total": -0.0024,
-    "ann_mean": -0.1656,
-    "ann_vol": 0.142,
-    "sharpe": -1.17,
+    "days": 6,
+    "total": 0.0008,
+    "ann_mean": 0.0563,
+    "ann_vol": 0.1302,
+    "sharpe": 0.43,
     "max_dd": 0.0117,
-    "t_nw": -0.18,
-    "t_needed": 9.409,
+    "t_nw": 0.07,
+    "beta_btc": -0.059,
+    "alpha_ann": -1.0615,
+    "alpha_t": -2.42,
+    "btc_total": -0.2821,
+    "t_needed": 8.644,
     "verdict_from": "2027-02-28"
    },
    "stop": {
     "dd": 0.0117,
-    "dd_limit_99": 0.0317,
+    "dd_limit_99": 0.0298,
     "stopped": false
    },
    "now": {
-    "gross_exp": 0.375,
-    "net_exp": -0.012,
+    "gross_exp": 0.386,
+    "net_exp": -0.014,
     "positions": 20,
-    "data_to": "2026-12-04"
+    "data_to": "2026-12-05"
    }
   },
   "H5": {
@@ -3705,31 +3737,47 @@
       -0.004406,
       -0.139304,
       50
+     ],
+     [
+      "2026-12-05",
+      0.017456,
+      0.017574,
+      6.4e-05,
+      -0.000182,
+      0.182416,
+      0.351376,
+      0.003081,
+      -0.053006,
+      50
      ]
     ],
     "revisions": 0
    },
    "forward_stats": {
-    "days": 5,
-    "total": -0.0092,
-    "ann_mean": -0.664,
-    "ann_vol": 0.1334,
-    "sharpe": -4.98,
+    "days": 6,
+    "total": 0.0081,
+    "ann_mean": 0.5086,
+    "ann_vol": 0.1919,
+    "sharpe": 2.65,
     "max_dd": 0.0108,
-    "t_nw": -1.36,
-    "t_needed": 9.409,
+    "t_nw": 0.47,
+    "beta_btc": 0.004,
+    "alpha_ann": 0.5784,
+    "alpha_t": 0.53,
+    "btc_total": -0.2821,
+    "t_needed": 8.644,
     "verdict_from": "2027-02-28"
    },
    "stop": {
     "dd": 0.0108,
-    "dd_limit_99": 0.0419,
+    "dd_limit_99": 0.0503,
     "stopped": false
    },
    "now": {
-    "gross_exp": 0.373,
-    "net_exp": -0.004,
+    "gross_exp": 0.351,
+    "net_exp": 0.003,
     "positions": 20,
-    "data_to": "2026-12-04"
+    "data_to": "2026-12-05"
    }
   },
   "H8": {
@@ -4949,40 +4997,56 @@
       -0.031623,
       -0.139304,
       50
+     ],
+     [
+      "2026-12-05",
+      -0.014676,
+      -0.014653,
+      -0.0,
+      -2.2e-05,
+      0.022344,
+      0.453741,
+      -0.036849,
+      -0.053006,
+      50
      ]
     ],
     "revisions": 0
    },
    "forward_stats": {
-    "days": 5,
-    "total": -0.0252,
-    "ann_mean": -1.8405,
-    "ann_vol": 0.2299,
-    "sharpe": -8.0,
-    "max_dd": 0.0296,
-    "t_nw": -2.19,
-    "t_needed": 9.409,
+    "days": 6,
+    "total": -0.0396,
+    "ann_mean": -2.4265,
+    "ann_vol": 0.219,
+    "sharpe": -11.08,
+    "max_dd": 0.0396,
+    "t_nw": -2.83,
+    "beta_btc": 0.041,
+    "alpha_ann": -1.6524,
+    "alpha_t": -2.52,
+    "btc_total": -0.2821,
+    "t_needed": 8.644,
     "verdict_from": "2027-02-28"
    },
    "stop": {
-    "dd": 0.0296,
-    "dd_limit_99": 0.0365,
-    "stopped": false
+    "dd": 0.0396,
+    "dd_limit_99": 0.0384,
+    "stopped": true
    },
    "now": {
-    "gross_exp": 0.465,
-    "net_exp": -0.032,
+    "gross_exp": 0.454,
+    "net_exp": -0.037,
     "positions": 49,
-    "data_to": "2026-12-04"
+    "data_to": "2026-12-05"
    }
   }
  },
- "updated": "2026-12-05T06:13:34+00:00",
+ "updated": "2026-12-06T08:40:24+00:00",
  "data": {
   "coins": 817,
   "closed": 303,
   "from": "2023-08-18",
-  "to": "2026-12-04",
+  "to": "2026-12-05",
   "refresh": {
    "coins": 833,
    "closed": 317,
