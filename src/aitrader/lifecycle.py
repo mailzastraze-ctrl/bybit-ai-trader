@@ -36,7 +36,7 @@ OWNER_DEMO = {
 }
 # The owner's own strategies that may open new Demo trades. Owner, 06.12.2026 22:42: «Ставь новый состав» – the demo
 # trades only the 11 single-asset strategies of config/demo-approvals.json; UMA Bollinger and FLOKI stay known (history,
-# charts, their open trades end on their own rules) but open nothing new.
+# charts, their open trades end on their own rules) but open nothing new. Sizing: 1/N of the wallet at 2x, N = 11.
 OWNER_DEMO_ENTRIES: frozenset[str] = frozenset()
 
 

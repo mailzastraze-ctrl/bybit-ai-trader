@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-06 — rebuild for the new Demo roster
+
+Railway's image build of #117 failed on its side (no build log; the same Dockerfile builds in CI). A comment-only
+change in `lifecycle.py` triggers a fresh build of the same code.
+
 ## 2026-12-06 — Demo roster: the 11 most reliable single-asset strategies (owner's decision; deploy)
 
 Owner, 06.12.2026 22:42 Oslo: «Ставь новый состав» (after «Поставь на торговлю только исключительно самые лучшие стратегии»
