@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-06 — prehistory exam: the recent Bybit window for configurations taken to other coins (research only)
+
+Cross-coin run (47644002670): the slow MACD 12h rules confirmed on ROSE, TRX, BNB and ETH also hold on the other
+coins' unseen early history – profitable on 63–80 % of ~123 coins and at a luck chance ≤ 10 % on 28–46 % of them
+(pure luck: 10 %); EMA cross 12h of BTC 60 % / 26 %, MACD 6h of ETH 61 % / 20 %. The mean-reversion finds (UMA,
+POWR, JST) do not carry over (22–43 % profitable, 6–15 % at ≤ 10 %). `window: recent` runs the same cross-coin
+configurations on the other coins' own Bybit candles of the screen's ~3.3 years (the origin coin is left out: that
+window is its search), so the families are judged on the recent market as well. Report: `research/prehistory/recent/`.
+
 ## 2026-12-06 — prehistory exam: confirmed strategies on every other coin's early history (research only)
 
 First run (47642779314, 226 strategies judged on 84 coins): the daily screen's picks are barely better than luck on

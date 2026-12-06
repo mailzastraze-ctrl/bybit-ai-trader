@@ -1,6 +1,6 @@
 """Report of the prehistory exam (prehistory.yml; research/prehistory/protocol.json) in plain words for the owner.
 
-    python scripts/prehistory_report.py CONFIGS RAW_DIR OUT_DIR RUN_ID NULLS
+    python scripts/prehistory_report.py CONFIGS RAW_DIR OUT_DIR RUN_ID NULLS [early|recent]
 """
 
 from __future__ import annotations
@@ -54,7 +54,7 @@ def bh(ps: list[float], q: float) -> float:
     return thr
 
 
-def build(configs: list[dict], raw_dir: Path, run_id: str, nulls: str) -> dict:
+def build(configs: list[dict], raw_dir: Path, run_id: str, nulls: str, window: str = "early") -> dict:
     res: dict[str, dict] = {}
     cover: dict[str, dict] = {}
     for f in sorted(raw_dir.rglob("prehistory-*.json")):
@@ -103,20 +103,21 @@ def build(configs: list[dict], raw_dir: Path, run_id: str, nulls: str) -> dict:
     families = []
     for origin in dict.fromkeys(x["origin"] for x in cross):
         xs = [x for x in cross if x["origin"] == origin and is_judged(x)]
-        o = next((r for r in rows if r["id"] == origin), {})
+        o = next((r for r in rows if r["id"] == origin), None) or next(x for x in cross if x["origin"] == origin)
         ps = sorted(x["prehistory"]["p_null"] for x in xs)
         families.append({
-            "origin": origin, "pair": o.get("pair") or (xs[0]["origin_pair"] if xs else ""), "strategy": o.get("strategy"),
+            "origin": origin, "pair": o.get("origin_pair") or o.get("pair") or "", "strategy": o.get("strategy"),
             "name": o.get("name"), "timeframe": o.get("timeframe"), "params": o.get("params"), "exits": o.get("exits"),
-            "own_p": (o.get("prehistory") or {}).get("p_null"), "coins": len(xs),
+            "own_p": (o.get("prehistory") or {}).get("p_null") if o.get("id") == origin else None, "coins": len(xs),
             "profitable": sum(1 for x in xs if (x["prehistory"]["pre"].get("net") or 0) > 0),
             "p10": sum(1 for p in ps if p <= 0.1), "median_p": ps[len(ps) // 2] if ps else None,
+            "mean_cagr": (sum(x["prehistory"]["pre"].get("cagr") or 0 for x in xs) / len(xs)) if xs else None,
             "best": [{"pair": x["pair"], "p": x["prehistory"]["p_null"], "cagr": x["prehistory"]["pre"].get("cagr"),
                       "pf": x["prehistory"]["pre"].get("pf"), "trades": x["prehistory"]["pre"].get("trades")}
                      for x in sorted(xs, key=lambda x: x["prehistory"]["p_null"])[:8]]})
     families.sort(key=lambda f: -(f["p10"] / f["coins"] if f["coins"] else 0))
     stats["cross"] = {"configs": len(cross), "judged": sum(1 for x in cross if is_judged(x))}
-    return {"created": datetime.now(UTC).isoformat(timespec="seconds"), "run_id": run_id, "nulls": nulls,
+    return {"created": datetime.now(UTC).isoformat(timespec="seconds"), "run_id": run_id, "nulls": nulls, "window": window,
             "stats": stats, "rows": rows, "families": families,
             "cross_rows": [{k: x.get(k) for k in ("id", "pair", "origin", "origin_pair")} | {
                 "prehistory": {k: (x.get("prehistory") or {}).get(k) for k in ("status", "pre", "p_null", "years", "judged_from", "to")}}
@@ -152,7 +153,34 @@ def _params(f: dict) -> str:
     return "(" + ", ".join(f"{k} {v}" for k, v in p.items() if k not in ("model",)) + ")"
 
 
+def markdown_recent(doc: dict) -> str:
+    out = [
+        "# Подтверждённые стратегии на других монетах: последние ~3,3 года Bybit",
+        "",
+        f"Прогон {doc['run_id'] or '–'}, {doc['created']}. Только исследование: ничего не торгует, сервер не меняется.",
+        "",
+        "Стратегии, подтверждённые на ранней истории своей монеты, без изменений на свечах Bybit всех остальных монет за "
+        "те же ~3,3 года, что видит поиск (на своей монете это окно поиска, поэтому её здесь нет). Мерило то же: "
+        f"{doc['nulls']} «пустых» копий истории каждой монеты. Одно везение дало бы «шанс везения ≤ 10 %» примерно на 1 "
+        "монете из 10.",
+        "",
+        "| Стратегия | Найдена на | Монет | В плюсе | Шанс везения ≤ 10 % | Средний доход в год на монету | Лучшие монеты (шанс везения) |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for f in doc.get("families") or []:
+        if not f["coins"]:
+            continue
+        best = ", ".join(f"{b['pair'].split('/')[0]} {_num(b['p'] * 100, 1)} %" for b in f["best"][:5] if b["p"] <= 0.1) or "–"
+        out.append(f"| {f.get('name') or f.get('strategy')} {f.get('timeframe', '')} {_params(f)} | {f['pair'].split('/')[0]} | "
+                   f"{f['coins']} | {f['profitable']} ({_num(f['profitable'] / f['coins'] * 100, 0)} %) | "
+                   f"{f['p10']} ({_num(f['p10'] / f['coins'] * 100, 0)} %) | {_num(f.get('mean_cagr'))} % | {best} |")
+    out += ["", "На демо ничего не попадает без решения владельца."]
+    return "\n".join(out) + "\n"
+
+
 def markdown(doc: dict) -> str:
+    if doc.get("window") == "recent":
+        return markdown_recent(doc)
     st, rows = doc["stats"], doc["rows"]
     n = st["judged"]
     out = [
@@ -215,7 +243,8 @@ def markdown(doc: dict) -> str:
 
 def main() -> None:
     configs, raw, out, run_id, nulls = sys.argv[1:6]
-    doc = build(json.loads(Path(configs).read_text()), Path(raw), run_id, nulls)
+    window = sys.argv[6] if len(sys.argv) > 6 else "early"
+    doc = build(json.loads(Path(configs).read_text()), Path(raw), run_id, nulls, window)
     o = Path(out)
     o.mkdir(parents=True, exist_ok=True)
     (o / "report.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
