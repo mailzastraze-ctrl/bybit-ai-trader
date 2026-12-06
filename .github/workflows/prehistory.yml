@@ -10,8 +10,11 @@ on:
         description: "Which configurations: universe (daily screen), deep (mass search), champions (demo + owner)"
         default: "universe,deep,champions"
       nulls:
-        description: "Null early histories per coin"
+        description: "Null histories per coin"
         default: "1000"
+      window:
+        description: "early (Binance before Bybit) or recent (the screen's Bybit window; use with sources=cross)"
+        default: "early"
 
 permissions:
   contents: write
@@ -58,12 +61,13 @@ jobs:
       - name: Early history from Binance's archive (before the first Bybit candle)
         run: |
           python scripts/prehistory_data.py --configs work/pre/configs.json --instruments research/universe/instruments.json \
-            --shard ${{ matrix.shard }} --candles work/uni/candles --out work/pre/data
+            --shard ${{ matrix.shard }} --candles work/uni/candles --out work/pre/data --window ${{ inputs.window }}
       - name: Frozen configurations on the real and on the null early histories
         run: |
           mkdir -p work/pre/raw
+          SUFFIX=pre; [ "${{ inputs.window }}" = "recent" ] && SUFFIX=recent
           node screener/prehistory.js --configs work/pre/configs.json --data work/pre/data --nulls ${{ inputs.nulls }} \
-            --workers $(nproc) --out work/pre/raw/prehistory-${{ matrix.shard }}.json
+            --workers $(nproc) --suffix $SUFFIX --out work/pre/raw/prehistory-${{ matrix.shard }}.json
           cp work/pre/data/coverage-${{ matrix.shard }}.json work/pre/raw/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         with:
@@ -88,12 +92,14 @@ jobs:
       - name: Report
         run: |
           python scripts/prehistory_configs.py work/pre/configs.json "${{ inputs.sources }}"
-          python scripts/prehistory_report.py work/pre/configs.json work/pre/raw research/prehistory "${{ github.run_id }}" "${{ inputs.nulls }}"
-          cat research/prehistory/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          OUT=research/prehistory; [ "${{ inputs.window }}" = "recent" ] && OUT=research/prehistory/recent
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          python scripts/prehistory_report.py work/pre/configs.json work/pre/raw $OUT "${{ github.run_id }}" "${{ inputs.nulls }}" "${{ inputs.window }}"
+          cat $OUT/REPORT.md >> "$GITHUB_STEP_SUMMARY"
       - name: Commit the report
         run: |
           git config user.name "aitrader-research-lab"
           git config user.email "aitrader-research-lab@users.noreply.github.com"
-          git add research/prehistory/REPORT.md research/prehistory/report.json
-          git commit -q -m "prehistory: run ${{ github.run_id }} [skip ci]" || exit 0
+          git add $OUT/REPORT.md $OUT/report.json
+          git commit -q -m "prehistory (${{ inputs.window }}): run ${{ github.run_id }} [skip ci]" || exit 0
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done

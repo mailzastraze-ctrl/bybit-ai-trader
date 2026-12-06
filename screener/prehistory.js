@@ -17,6 +17,7 @@
  *
  *   node screener/prehistory.js --configs FILE --data DIR --out FILE [--nulls 200] [--workers 4]
  *   DIR: PAIR__pre.json  { t, o, h, l, c, v (2h candles before the cutoff), cutoff, fund: {t, r}, source }
+ *   --suffix recent: PAIR__recent.json, the screen's own Bybit window (for configurations taken to other coins)
  */
 'use strict';
 const fs = require('fs');
@@ -131,7 +132,7 @@ function examJob(job, opt) {
 }
 
 function parse() {
-  const a = process.argv.slice(2), o = { nulls: 200, workers: os.cpus().length };
+  const a = process.argv.slice(2), o = { nulls: 200, workers: os.cpus().length, suffix: 'pre' };
   for (let i = 0; i < a.length; i += 2) o[a[i].replace(/^--/, '')] = isNaN(+a[i + 1]) ? a[i + 1] : +a[i + 1];
   return o;
 }
@@ -141,7 +142,7 @@ if (isMainThread && require.main === module) {
   const configs = JSON.parse(fs.readFileSync(opt.configs, 'utf8'));
   const groups = new Map();
   for (const c of configs) {
-    const file = path.join(opt.data, `${base(c.pair)}__pre.json`);
+    const file = path.join(opt.data, `${base(c.pair)}__${opt.suffix}.json`);
     if (!TFK[c.timeframe] || !fs.existsSync(file)) continue;
     if (!groups.has(c.pair)) groups.set(c.pair, { pair: c.pair, file, configs: [] });
     groups.get(c.pair).configs.push(c);

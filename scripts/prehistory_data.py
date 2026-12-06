@@ -267,6 +267,8 @@ def main() -> None:
     ap.add_argument("--shard", type=int, required=True)
     ap.add_argument("--candles", required=True, help="the universe screen's Bybit candle cache of this shard")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--window", default="early", choices=["early", "recent"],
+                    help="early: Binance before Bybit; recent: the screen's own Bybit candles (cross-coin configurations)")
     a = ap.parse_args()
     configs = json.loads(Path(a.configs).read_text())
     inst = {c["pair"]: c for c in json.loads(Path(a.instruments).read_text()).get("crypto", [])}
@@ -279,6 +281,14 @@ def main() -> None:
         f = Path(a.candles) / series_file(pair, "2h")
         if not f.exists():
             return {"pair": pair, "ok": False, "why": "no Bybit 2h candles in the cache"}
+        if a.window == "recent":
+            d = json.loads(f.read_text())
+            ff = Path(a.candles) / series_file(pair, "funding")
+            fund = json.loads(ff.read_text()) if ff.exists() else {"t": [], "r": []}
+            (out / series_file(pair, "recent")).write_text(json.dumps(
+                {k: d[k] for k in ("t", "o", "h", "l", "c", "v")} | {"fund": fund, "cutoff": d["t"][-1], "source": "bybit"},
+                separators=(",", ":")))
+            return {"pair": pair, "ok": True, "bars": len(d["t"]), "first": d["t"][0], "source": "bybit"}
         try:
             doc = coin_history(pair, inst[pair]["base"], json.loads(f.read_text()), now_ms)
         except Exception as e:  # noqa: BLE001 – one coin never stops the shard
