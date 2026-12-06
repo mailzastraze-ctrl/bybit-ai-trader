@@ -6,14 +6,18 @@
 //   research/prehistory/report.json         стратегии на ранней истории (Binance до Bybit) и на других монетах
 //   research/prehistory/recent/report.json  те же правила на последних ~3,3 годах Bybit других монет
 //   research/deep/best.json                 массовый поиск (3000 вариантов на правило и монету)
+//   research/shadow/report.json             тень: правила записываются вперёд без сделок
+//   research/marketwide/{picks,early/report,recent/report}.json  поиск правил для всего рынка
+//   research/marketwide/reverse/{picks,recent/report,early/report}.json  обратный поиск (выбор на ранней истории)
+//   research/marketwide/portfolio.json      портфель чемпионов: все выдержавшие правила вместе
 (() => {
   const RAW = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/main/";
-  const X = {early: null, recent: null, deep: null, err: "", sig: "", sort: "recent", at: 0};
+  const X = {early: null, recent: null, deep: null, shadow: null, picks: null, mwEarly: null, mwRecent: null, rvPicks: null, rvRecent: null, rvEarly: null, book: null, err: "", sig: "", sort: "recent", at: 0};
   const p1 = (v) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v), 1) + " %";
   const pc = (v) => v == null || isNaN(v) ? "—" : nf(v * 100, 1) + " %";
   const day = (ms) => new Date(ms).toLocaleDateString("ru-RU", {month: "short", year: "numeric"});
   const coin = (pair) => String(pair || "").split("/")[0];
-  const params = (p) => Object.entries(p || {}).filter(([k]) => k !== "model").map(([, v]) => v).join("/");
+  const params = (p) => Object.entries(p || {}).filter(([k]) => k !== "model" && k !== "zero").map(([, v]) => v).join("/");
 
   async function get(path) {
     const r = await fetch(RAW + path + "?t=" + Math.floor(Date.now() / 300000), {cache: "no-store"});
@@ -25,11 +29,15 @@
     if (!force && !["lab", "overview"].includes(S.tab)) return;
     if (!force && Date.now() - X.at < 5 * 60e3 && X.early) return render();
     X.at = Date.now();
-    const [e, r, d] = await Promise.allSettled([get("research/prehistory/report.json"),
-      get("research/prehistory/recent/report.json"), get("research/deep/best.json")]);
-    X.early = e.status === "fulfilled" ? e.value : X.early;
-    X.recent = r.status === "fulfilled" ? r.value : X.recent;
-    X.deep = d.status === "fulfilled" ? d.value : X.deep;
+    const [e, r, d, sh, pk, me, mr, rp, rr, re, bk] = await Promise.allSettled([get("research/prehistory/report.json"),
+      get("research/prehistory/recent/report.json"), get("research/deep/best.json"), get("research/shadow/report.json"),
+      get("research/marketwide/picks.json"), get("research/marketwide/early/report.json"), get("research/marketwide/recent/report.json"),
+      get("research/marketwide/reverse/picks.json"), get("research/marketwide/reverse/recent/report.json"),
+      get("research/marketwide/reverse/early/report.json"), get("research/marketwide/portfolio.json")]);
+    const ok = (x, old) => x.status === "fulfilled" ? x.value : old;
+    X.early = ok(e, X.early); X.recent = ok(r, X.recent); X.deep = ok(d, X.deep); X.shadow = ok(sh, X.shadow);
+    X.picks = ok(pk, X.picks); X.mwEarly = ok(me, X.mwEarly); X.mwRecent = ok(mr, X.mwRecent);
+    X.rvPicks = ok(rp, X.rvPicks); X.rvRecent = ok(rr, X.rvRecent); X.rvEarly = ok(re, X.rvEarly); X.book = ok(bk, X.book);
     X.err = e.status === "rejected" ? e.reason.message : "";
     X.sig = "";
     render();
@@ -89,10 +97,71 @@
       Галочку получили ${st.accepted} на ${st.coins_beating_luck} монетах. Все его находки прогоняются через раннюю историю — они в таблицах ниже с пометкой «массовый поиск».</div>`;
   }
 
+  function shadowHtml(short) {
+    const d = X.shadow;
+    if (!d || !d.variants) return `<div class="dim">Тень ещё не прислала первый отчёт.</div>`;
+    const list = short ? d.variants.filter((v) => v.primary) : d.variants;
+    const name = (v) => `${{macd: "MACD", hma_trend: "Разворот Hull MA"}[v.strategy] || v.strategy || "MACD"} ${v.timeframe || "12h"} ${params(v.params)}`;
+    const rows = list.map((v) => {
+      const b = v.top80 || {}, e = v.expected || {};
+      return `<tr><td><b>${esc(name(v))}</b>${v.primary ? " " + pill("основной", "good") : ""}<div class="dim">найден на ${esc(coin(v.found_on))}</div></td>
+        <td class="r num">${nf(b.days || 0, 1)}</td><td class="r num">${b.entries ?? 0}</td><td class="r num">${b.closed ?? 0} (${b.wins ?? 0})</td>
+        <td class="r num">${b.open ?? 0}</td><td class="r num ${cls(b.total_pct)}"><b>${p1(b.total_pct)}</b></td>
+        <td class="r num">${p1(e.to_date_pct)}</td><td class="r num">${b.entries_day != null ? nf(b.entries_day, 1) : "—"} <span class="dim">(${e.trades_day != null ? nf(e.trades_day, 1) : "—"})</span></td></tr>`;
+    }).join("");
+    return `<div class="dim" style="margin-bottom:6px">Запись вперёд без сделок с ${esc(String(d.start || "").slice(0, 10))} на 80 самых оборотных монетах (1/80 депозита на монету, плечо 1).
+      Свечи до ${d.data_to ? new Date(d.data_to + 12 * 3600e3).toLocaleString("ru-RU", {day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"}) : "—"}. Решение о демо — после 60 дней и 100 закрытых сделок, только твоё.</div>
+      <div class="scroll"><table><thead><tr><th>Правило</th><th class="r">Дней</th><th class="r">Входов</th><th class="r">Закрыто (в плюсе)</th><th class="r">Открыто</th>
+      <th class="r">Итог с начала</th><th class="r">Ожидание по бэктесту</th><th class="r">Входов в день (бэктест)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  function marketwideHtml(reverse) {
+    const picks = ((reverse ? X.rvPicks : X.picks) || {}).picks || [];
+    if (!picks.length) return `<div class="dim">${reverse ? "Обратный поиск" : "Поиск правил для всего рынка"} ещё не прислал результат.</div>`;
+    const e = new Map((((reverse ? X.rvEarly : X.mwEarly) || {}).families || []).map((f) => [f.origin, f]));
+    const r = new Map((((reverse ? X.rvRecent : X.mwRecent) || {}).families || []).map((f) => [f.origin, f]));
+    const exam = (x) => reverse ? x.r : x.e;
+    const holds = (f) => f && f.coins && ((f.portfolio_top || {}).cagr > 0) && f.profitable / f.coins >= 0.55 && f.p10 / f.coins >= 0.2;
+    const list = picks.map((p) => ({p, e: e.get(p.id), r: r.get(p.id)})).sort((a, b) =>
+      (holds(exam(b)) - holds(exam(a))) || (((exam(b) || {}).portfolio_top || {}).cagr || -1e9) - (((exam(a) || {}).portfolio_top || {}).cagr || -1e9));
+    const n = list.filter((x) => holds(exam(x))).length;
+    const rows = list.map((x) => {
+      const {p, e: f0, r: g} = x, f = exam(x);
+      const et = (f0 || {}).portfolio_top || {}, rt = (g || {}).portfolio_top || {};
+      return `<tr><td><b>${esc(p.name)} ${esc(p.timeframe)}</b><div class="dim">${esc(params(p.params))} · стоп ${esc(p.exits.sl)} ATR${p.exits.tp ? `, цель ${esc(p.exits.tp)} R` : ""}${p.exits.tr ? `, трейлинг ${esc(p.exits.tr)} ATR` : ""}</div></td>
+        <td class="r num ${cls(et.cagr)}"><b>${p1(et.cagr)}</b><div class="dim">просадка ${nf(et.dd || 0, 1)} %</div></td>
+        <td class="r num ${cls(rt.cagr)}">${p1(rt.cagr)}<div class="dim">просадка ${nf(rt.dd || 0, 1)} %</div></td>
+        <td class="r num">${rt.trades_day != null ? nf(rt.trades_day, 1) : "—"}</td>
+        <td class="r num">${f ? `${f.profitable} из ${f.coins}` : "—"}<div class="dim">${f ? `везение ≤ 10 %: ${f.p10}` : ""}</div></td>
+        <td>${holds(f) ? pill("держится", "good") : pill("не держится", "crit")}</td></tr>`;
+    }).join("");
+    const intro = reverse
+      ? `Шаг 1: ${picks.length} лучших из ~30 000 правил по ранней истории всех монет (2018–2023). Шаг 2: те же правила на последних годах Bybit, которых этот поиск не видел.`
+      : `Шаг 1: ${picks.length} лучших из ~13 000 правил, каждое сразу на всём топ-80 последних лет Bybit. Шаг 2: те же правила на ранней истории монет, которую поиск не видел.`;
+    return `<div class="dim" style="margin-bottom:6px">${intro} <b>Держатся ${n} из ${picks.length}</b> — они добавлены в тень.</div>
+      <div class="scroll" style="max-height:460px"><table><thead><tr><th>Правило</th>
+      <th class="r">2018–2023, ранняя история<br><span class="dim">топ-80, % в год${reverse ? " (здесь его выбирали)" : ""}</span></th>
+      <th class="r">2024–2026, Bybit<br><span class="dim">топ-80, % в год${reverse ? "" : " (здесь его выбирали)"}</span></th><th class="r">Сделок в день</th>
+      <th class="r">Монет в плюсе (${reverse ? "Bybit" : "ранняя"})</th><th>Итог</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  function bookHtml() {
+    const b = X.book;
+    if (!b || !b.books) return "";
+    const rows = Object.entries(b.books).map(([name, x]) => `<tr><td><b>${esc(name)}</b><div class="dim">${x.rules.length} правил</div></td>
+      <td class="r num ${cls(x.early.cagr)}"><b>${p1(x.early.cagr)}</b><div class="dim">просадка ${nf(x.early.dd || 0, 1)} %</div></td>
+      <td class="r num ${cls(x.recent.cagr)}"><b>${p1(x.recent.cagr)}</b><div class="dim">просадка ${nf(x.recent.dd || 0, 1)} %</div></td>
+      <td class="dim">${Object.entries(x.recent.years || {}).map(([y, v]) => `${y}: ${p1(v)}`).join(" · ")}</td></tr>`).join("");
+    return `<div class="dim" style="margin-bottom:6px">Все правила, выдержавшие свою невиданную проверку, вместе: депозит поровну между правилами, внутри правила — 1/80 на монету, плечо 1.
+      Средняя корреляция правил ${nf(b.mean_corr_recent || 0, 2)}: они похожи, поэтому выигрыш от сочетания умеренный.</div>
+      <div class="scroll"><table><thead><tr><th>Портфель</th><th class="r">2018–2023<br><span class="dim">% в год</span></th><th class="r">2024–2026<br><span class="dim">% в год</span></th><th>По годам 2024–2026</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
   function render() {
     const ov = $("#msOverview"), lab = $("#msLab");
     if (!ov && !lab) return;
-    const sig = JSON.stringify([(X.early || {}).created, (X.recent || {}).created, (X.deep || {}).created, X.sort, S.tab, X.err]);
+    const sig = JSON.stringify([(X.early || {}).created, (X.recent || {}).created, (X.deep || {}).created, (X.shadow || {}).created,
+      (X.mwEarly || {}).created, (X.mwRecent || {}).created, (X.rvRecent || {}).created, (X.book || {}).created, X.sort, S.tab, X.err]);
     if (sig === X.sig) return;
     X.sig = sig;
     if (!X.early) {
@@ -106,7 +175,9 @@
     if (ov) {
       ov.innerHTML = `<div class="dim" style="margin-bottom:8px">Правило, которое держится и на годах до Bybit (их не видел ни один поиск), и на последних годах Bybit — на 80 самых
         оборотных монетах сразу, каждой 1/80 депозита, плечо 1. Нажмите на строку — подробности по годам.</div>` +
-        (good.length ? table(good.slice(0, 6)) : `<div class="empty">Пока ни одно правило не держится в оба периода.</div>`);
+        (good.length ? table(good.slice(0, 6)) : `<div class="empty">Пока ни одно правило не держится в оба периода.</div>`) +
+        `<h2 style="margin:14px 0 4px">Портфель чемпионов</h2>${bookHtml()}` +
+        `<h2 style="margin:14px 0 4px">Тень · запись вперёд без сделок</h2>${shadowHtml(true)}`;
     }
     if (lab) {
       const rows = X.early.rows || [];
@@ -119,7 +190,11 @@
         <b>«Шанс, что это везение»</b> — доля пустых копий, где стратегия заработала не меньше. Если бы поиск находил одно везение, около 10 % его стратегий
         показали бы шанс везения ≤ 10 %; у ежедневного отбора таких ${st.p10} из ${st.judged} — почти везение. Зато правила ниже держатся на десятках монет сразу.</div>
         ${deepHtml()}
-        <h2 style="margin:14px 0 4px">Одно правило на всём рынке <span class="sub">нажмите на заголовок — сортировка, на строку — по годам</span></h2>${table(fam)}
+        <h2 style="margin:14px 0 4px">Тень · запись вперёд без сделок <span class="sub">правила, выдержавшие раннюю историю, — на живых свечах с 07.12</span></h2>${shadowHtml(false)}
+        <h2 style="margin:18px 0 4px">Портфель чемпионов <span class="sub">все выдержавшие правила вместе</span></h2>${bookHtml()}
+        <h2 style="margin:18px 0 4px">Поиск правил для всего рынка <span class="sub">выбор на последних годах Bybit, проверка на ранней истории</span></h2>${marketwideHtml(false)}
+        <h2 style="margin:18px 0 4px">Обратный поиск <span class="sub">выбор на ранней истории, проверка на последних годах Bybit</span></h2>${marketwideHtml(true)}
+        <h2 style="margin:18px 0 4px">Одно правило на всём рынке <span class="sub">нажмите на заголовок — сортировка, на строку — по годам</span></h2>${table(fam)}
         <h2 style="margin:18px 0 4px">Чемпионы демо и твои стратегии на ранней истории</h2>
         <div class="scroll"><table>${OHEAD}<tbody>${ownRows(champs)}</tbody></table></div>
         <h2 style="margin:18px 0 4px">Подтверждены ранней историей своей монеты <span class="sub">в плюсе, прибыль ÷ убытки ≥ 1,2, шанс везения ≤ 5 %</span></h2>

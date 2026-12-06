@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-06 — control room: the shadow, both market-wide searches and the champions portfolio in the mass-search card (read-only)
+
+The card «Массовый поиск · ранняя история» now also shows the shadow (17 rules recorded forward without trading from
+07.12: entries, closed and open trades, result since the start against the backtest's expectation; the primary rule
+on «Обзор» too), both market-wide searches (forward and reverse: 40 picks each with their early-history and recent
+top-80 portfolios and the verdict on the window they were not chosen on) and the champions portfolio (all surviving
+rules together, also on «Обзор»). Same source: the lab's committed reports read from the repository in the browser. Static file only.
 ## 2026-12-06 — reverse search results, the champions portfolio, 15 more rules in the shadow (research only)
 
 Reverse market-wide search: stage 1 (47655182195, 29 836 configurations on every coin's early history) put MACD with the
