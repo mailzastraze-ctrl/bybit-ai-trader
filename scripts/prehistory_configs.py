@@ -2,7 +2,7 @@
 checks in the daily universe screen and in the mass search, the demo's approved champions and the owner's own demo
 strategies. One row per configuration id, with the sources it came from.
 
-    python scripts/prehistory_configs.py OUT [universe,deep,champions,cross,picks,reverse,newyoung,newstock]
+    python scripts/prehistory_configs.py OUT [universe,deep,champions,cross,picks,reverse,newyoung,newstock,single]
 
 cross: every configuration the last report confirmed on its own coin («✓ подтверждена»), every marked one of the mass
 search and the daily screen, the demo's champions and the owner's demo strategies, frozen, on every other coin of the
@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 KEEP = ("id", "pair", "timeframe", "strategy", "family", "name", "params", "exits", "A", "B", "cagr", "calmar",
-        "desk_score", "beats_luck", "luck", "r2", "robust")
+        "desk_score", "beats_luck", "luck", "r2", "robust", "early")
 
 
 def _load(path: str) -> dict:
@@ -50,6 +50,9 @@ def collect(sources: set[str]) -> list[dict]:
         for xs in (_load("research/deep/best.json").get("coins") or {}).values():
             for r in xs or []:
                 add(r, "deep")
+    if "single" in sources:   # the single-asset champions' picks, each on its own asset
+        for r in _load("research/single/picks.json").get("picks") or []:
+            add(r | {"id": f"single-{r['id']}@{r['pair'].split('/')[0]}"}, "single")
     if "universe" in sources:
         for xs in (_load("research/universe/best.json").get("coins") or {}).values():
             for r in xs or []:

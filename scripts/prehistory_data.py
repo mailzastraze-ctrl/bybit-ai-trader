@@ -265,14 +265,20 @@ def main() -> None:
     ap.add_argument("--configs", required=True)
     ap.add_argument("--instruments", required=True)
     ap.add_argument("--shard", type=int, required=True)
-    ap.add_argument("--candles", required=True, help="the universe screen's Bybit candle cache of this shard")
+    ap.add_argument("--candles", required=True, help="the Bybit candle cache(s) of this shard, comma-separated")
     ap.add_argument("--out", required=True)
     ap.add_argument("--all", action="store_true", help="every coin of the shard, not only those with a configuration")
+    ap.add_argument("--extra", default="", help="the new assets lab's list.json: its young coins join the instruments")
     ap.add_argument("--window", default="early", choices=["early", "recent"],
                     help="early: Binance before Bybit; recent: the screen's own Bybit candles (cross-coin configurations)")
     a = ap.parse_args()
     configs = json.loads(Path(a.configs).read_text())
     inst = {c["pair"]: c for c in json.loads(Path(a.instruments).read_text()).get("crypto", [])}
+    if a.extra and Path(a.extra).exists():
+        for c in json.loads(Path(a.extra).read_text()).get("assets", []):
+            if c.get("kind") == "young" and c["pair"] not in inst:
+                inst[c["pair"]] = c
+    folders = [Path(x) for x in str(a.candles).split(",") if x]
     wanted = set(inst) if a.all else {c["pair"] for c in configs}
     pairs = sorted(p for p in wanted if p in inst and inst[p].get("shard") == a.shard)
     out = Path(a.out)
@@ -280,15 +286,15 @@ def main() -> None:
     now_ms = int(time.time() * 1000)
 
     def one(pair: str) -> dict:
-        f = Path(a.candles) / series_file(pair, "2h")
-        if not f.exists():
+        f = next((d / series_file(pair, "2h") for d in folders if (d / series_file(pair, "2h")).exists()), None)
+        if f is None:
             return {"pair": pair, "ok": False, "why": "no Bybit 2h candles in the cache"}
         bybit = json.loads(f.read_text())
         k = max(0, len(bybit["t"]) - 360)   # the last 30 days of 2h candles: turnover in USDT a day
         turnover = sum(float(c) * float(v) for c, v in zip(bybit["c"][k:], bybit["v"][k:], strict=False)) / 30
         if a.window == "recent":
             d = bybit
-            ff = Path(a.candles) / series_file(pair, "funding")
+            ff = f.parent / series_file(pair, "funding")
             fund = json.loads(ff.read_text()) if ff.exists() else {"t": [], "r": []}
             (out / series_file(pair, "recent")).write_text(json.dumps(
                 {k: d[k] for k in ("t", "o", "h", "l", "c", "v")} | {"fund": fund, "cutoff": d["t"][-1], "source": "bybit"},

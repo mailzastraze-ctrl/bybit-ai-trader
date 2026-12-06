@@ -18,6 +18,9 @@ on:
       out:
         description: "Report folder; empty = research/prehistory (early) or research/prehistory/recent (recent)"
         default: ""
+      min_days:
+        description: "Judged days needed per asset (365; the single-asset exam uses 180)"
+        default: "365"
 
 permissions:
   contents: write
@@ -55,6 +58,11 @@ jobs:
           path: work/uni/candles
           key: uni-candles-${{ matrix.shard }}-none
           restore-keys: uni-candles-${{ matrix.shard }}-
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/na/candles
+          key: na-candles-${{ matrix.shard }}-none
+          restore-keys: na-candles-${{ matrix.shard }}-
       - name: Bybit candles only if the cache is missing
         run: |
           if [ -z "$(ls -A work/uni/candles 2>/dev/null)" ]; then
@@ -64,13 +72,14 @@ jobs:
       - name: Early history from Binance's archive (before the first Bybit candle)
         run: |
           python scripts/prehistory_data.py --configs work/pre/configs.json --instruments research/universe/instruments.json \
-            --shard ${{ matrix.shard }} --candles work/uni/candles --out work/pre/data --window ${{ inputs.window }}
+            --shard ${{ matrix.shard }} --candles work/uni/candles,work/na/candles --extra research/newassets/list.json \
+            --out work/pre/data --window ${{ inputs.window }}
       - name: Frozen configurations on the real and on the null early histories
         run: |
           mkdir -p work/pre/raw
           SUFFIX=pre; [ "${{ inputs.window }}" = "recent" ] && SUFFIX=recent
           node screener/prehistory.js --configs work/pre/configs.json --data work/pre/data --nulls ${{ inputs.nulls }} \
-            --workers $(nproc) --suffix $SUFFIX --curves 1 --out work/pre/raw/prehistory-${{ matrix.shard }}.json
+            --workers $(nproc) --suffix $SUFFIX --curves 1 --min-days ${{ inputs.min_days || '365' }} --out work/pre/raw/prehistory-${{ matrix.shard }}.json
           cp work/pre/data/coverage-${{ matrix.shard }}.json work/pre/raw/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         with:
@@ -104,6 +113,10 @@ jobs:
             python scripts/marketwide_report.py research/marketwide/picks.json $OUT/report.json research/marketwide/RESULT.md
             cat research/marketwide/RESULT.md >> "$GITHUB_STEP_SUMMARY"
           fi
+          if [ "$OUT" = "research/single/recent" ] && [ -f research/single/picks.json ]; then
+            python scripts/single_report.py research/single/picks.json $OUT/report.json research/single/RESULT.md
+            cat research/single/RESULT.md >> "$GITHUB_STEP_SUMMARY"
+          fi
           case "$OUT" in research/marketwide/new-*/recent|research/marketwide/new-*/early)
             D=$(dirname "$OUT"); W=$(basename "$OUT")
             python scripts/marketwide_report.py $D/picks.json $OUT/report.json $D/RESULT-$W.md new-$W
@@ -121,5 +134,6 @@ jobs:
           [ -f research/marketwide/RESULT.md ] && git add research/marketwide/RESULT.md
           [ -f research/marketwide/reverse/RESULT.md ] && git add research/marketwide/reverse/RESULT.md
           git add research/marketwide/new-*/RESULT-*.md 2>/dev/null || true
+          [ -f research/single/RESULT.md ] && git add research/single/RESULT.md
           git commit -q -m "prehistory (${{ inputs.window }}): run ${{ github.run_id }} [skip ci]" || exit 0
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done
