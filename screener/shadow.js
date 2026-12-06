@@ -65,6 +65,7 @@ function main() {
     const n12 = d12.c.length;
     const row = { turnover, last: d12.t[n12 - 1], last_close: d12.c[n12 - 1], variants: {} };
     for (const v of proto.variants) {
+      if (v.pair && P.base(v.pair) !== b) continue;   // a single-asset champion runs only on its own asset
       const d = load(v.timeframe);
       if (!d) continue;
       const n = d.c.length, strat = E.STRATEGIES.find((x) => x.id === v.strategy);

@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-06 — single-asset champions: first verdicts, a precise re-test, single-asset variants in the shadow (research only)
+
+Stage 1 (47682676870): 104 assets with ≥ 2 years of early history, ~22 000 variants each, 312 picks. Stage 2
+(47683145349) on each asset's own Bybit years: 10 picks earn with a luck chance ≤ 1 % (pure luck would give about 3) –
+UMA Z-score 4h and 2h, JST Bollinger and Z-score 2h, ZEC MACD 6h and 4h, CHZ MACD 4h, IOTX RSI 2h, BNB MACD 12h, WAVES EMA
+2h – and 20 more ≤ 5 % (luck: about 15). None passes the correction for ~300 checks yet, but 1000 nulls cannot measure a
+luck chance under 0.1 %: source `single-top` runs the picks ≤ 5 % again against 10 000 nulls (`out: research/single/precise`),
+and `scripts/single_report.py` uses their precise chance, the correction still counting every judged pick. The shadow
+takes single-asset variants (a `pair` in the protocol: run and booked on that asset alone).
+
 ## 2026-12-06 — single-asset champions: search on each asset's early history, test on its own Bybit years (research only)
 
 Owner: «Продолжай работу в направлении что мне нужно, поиск единичных очень сильных алгоритмов на разных активах». The

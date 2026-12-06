@@ -113,8 +113,8 @@ jobs:
             python scripts/marketwide_report.py research/marketwide/picks.json $OUT/report.json research/marketwide/RESULT.md
             cat research/marketwide/RESULT.md >> "$GITHUB_STEP_SUMMARY"
           fi
-          if [ "$OUT" = "research/single/recent" ] && [ -f research/single/picks.json ]; then
-            python scripts/single_report.py research/single/picks.json $OUT/report.json research/single/RESULT.md
+          if { [ "$OUT" = "research/single/recent" ] || [ "$OUT" = "research/single/precise" ]; } && [ -f research/single/picks.json ]; then
+            python scripts/single_report.py research/single/picks.json research/single/recent/report.json research/single/RESULT.md research/single/precise/report.json
             cat research/single/RESULT.md >> "$GITHUB_STEP_SUMMARY"
           fi
           case "$OUT" in research/marketwide/new-*/recent|research/marketwide/new-*/early)
