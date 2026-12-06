@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-06 — market-wide rule search (research only)
+
+Owner chose «Поиск правил для всего рынка» (06.12.2026). The prehistory exam showed that «the best strategy on one coin»
+is barely better than luck on unseen years, while one MACD 12h rule held on dozens of coins. `marketwide.yml` (stage 1,
+`screener/marketwide.js`): the screen's ten rules × 2h–12h × 400 random draws, the same in every shard, each judged on
+the whole frozen top-80 (`research/shadow/universe.json`) over the daily screen's Bybit candles; the 40 best by mean
+% a year (at most 4 per rule × timeframe) → `research/marketwide/picks.json`. Stage 2: `prehistory.yml` with source
+`picks` and `out: research/marketwide/early` runs them on the coins' early Binance history, which the search never saw,
+and `scripts/marketwide_report.py` writes the verdicts (`research/marketwide/RESULT.md`, rules registered in
+`research/marketwide/protocol.json` before the run). Also: the shadow report reads the protocol's start without its
+note (the first run failed on it).
+
 ## 2026-12-06 — shadow of MACD 12h on the top-80 (research only)
 
 Owner: «Вкратце пусть пока торгует то что у меня торговало. Но новые результаты нужно придумать как использовать во

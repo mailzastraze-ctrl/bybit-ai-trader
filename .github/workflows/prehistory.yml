@@ -15,6 +15,9 @@ on:
       window:
         description: "early (Binance before Bybit) or recent (the screen's Bybit window; use with sources=cross)"
         default: "early"
+      out:
+        description: "Report folder; empty = research/prehistory (early) or research/prehistory/recent (recent)"
+        default: ""
 
 permissions:
   contents: write
@@ -93,13 +96,19 @@ jobs:
         run: |
           python scripts/prehistory_configs.py work/pre/configs.json "${{ inputs.sources }}"
           OUT=research/prehistory; [ "${{ inputs.window }}" = "recent" ] && OUT=research/prehistory/recent
+          [ -n "${{ inputs.out }}" ] && OUT="${{ inputs.out }}"
           echo "OUT=$OUT" >> "$GITHUB_ENV"
           python scripts/prehistory_report.py work/pre/configs.json work/pre/raw $OUT "${{ github.run_id }}" "${{ inputs.nulls }}" "${{ inputs.window }}"
           cat $OUT/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$OUT" = "research/marketwide/early" ] && [ -f research/marketwide/picks.json ]; then
+            python scripts/marketwide_report.py research/marketwide/picks.json $OUT/report.json research/marketwide/RESULT.md
+            cat research/marketwide/RESULT.md >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Commit the report
         run: |
           git config user.name "aitrader-research-lab"
           git config user.email "aitrader-research-lab@users.noreply.github.com"
           git add $OUT/REPORT.md $OUT/report.json
+          [ -f research/marketwide/RESULT.md ] && git add research/marketwide/RESULT.md
           git commit -q -m "prehistory (${{ inputs.window }}): run ${{ github.run_id }} [skip ci]" || exit 0
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done

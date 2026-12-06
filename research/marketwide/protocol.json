@@ -1,0 +1,11 @@
+{
+  "name": "Market-wide rule search («поиск правил для всего рынка»)",
+  "registered": "2026-12-06 ~13:00 UTC, before the first run",
+  "owner": "06.12.2026: «новые результаты нужно придумать как использовать во благо развития компании и эффективности торговли» → chose «Поиск правил для всего рынка»",
+  "why": "the prehistory exam: «the best strategy on one coin» is barely better than luck on unseen years (12 % and 10 % at a luck chance ≤ 10 % against 10 %), while one MACD 12h rule held on dozens of coins in both windows",
+  "stage1": "screener/marketwide.js: the screen's ten rules × 2h/4h/6h/12h × 400 random parameter draws with the screen's exits (the same draws in every shard), each run, frozen, on every coin of the frozen top-80 (research/shadow/universe.json) over the daily screen's Bybit candles (fees, slippage, funding). Figures per configuration: mean % a year over the coins (≈ the 1/80 portfolio at 1x), share of coins in profit, trades a day on the 80 coins. Eligible: ≥ 60 coins, ≥ 10 trades per coin on average, ≥ 0.5 trades a day. Picks: the 40 eligible with the highest mean % a year, at most 4 per rule × timeframe",
+  "stage2": "prehistory.yml, source `picks`, window early, 1000 nulls: each pick, frozen, on every coin's early Binance history (before the first Bybit candle; no search has seen it) with the top-80 portfolio and per-coin luck chances; report research/marketwide/early/",
+  "verdict": "a pick «держится на ранней истории» when its early top-80 portfolio earns > 0 % a year, ≥ 55 % of the coins with early history are in profit and ≥ 20 % of them have a luck chance ≤ 10 % (pure luck: about 10 %)",
+  "reference": "the MACD 12h shadow rules (research/shadow/protocol.json) are not part of the search; they are shown next to the picks for comparison",
+  "not_decided_here": "nothing trades; the demo roster is the owner's"
+}
