@@ -74,7 +74,7 @@ def book(trades: list[tuple[str, list]], coins: int, start: int, now_ms: int) ->
 
 
 def build(proto: dict, raw_pairs: dict, names: dict[str, str], uni: dict, run_id: str) -> dict:
-    start = int(datetime.fromisoformat(proto["start"].replace("Z", "+00:00")).timestamp() * 1000)
+    start = int(datetime.fromisoformat(proto["start"][:20].replace("Z", "+00:00")).timestamp() * 1000)
     now_ms = max((r.get("last") or 0) for r in raw_pairs.values()) + 12 * 3600 * 1000 if raw_pairs else start
     top = set(uni.get("pairs") or [])
     out = []
@@ -95,7 +95,7 @@ def build(proto: dict, raw_pairs: dict, names: dict[str, str], uni: dict, run_id
                     "primary": v["id"] == proto.get("primary", "").split(" ")[0], "top80": bt, "expected": expected,
                     "all": {k: x for k, x in book(rows_all, max(len(raw_pairs), 1), start, now_ms).items() if k != "curve"},
                     "trades": [[p, *t] for p, t in sorted(rows_top, key=lambda x: x[1][0])][-400:]})
-    return {"created": datetime.now(UTC).isoformat(timespec="seconds"), "run_id": run_id, "start": proto["start"],
+    return {"created": datetime.now(UTC).isoformat(timespec="seconds"), "run_id": run_id, "start": proto["start"][:20],
             "data_to": now_ms - 12 * 3600 * 1000 if raw_pairs else None, "coins_with_data": len(raw_pairs),
             "universe": {"frozen": uni.get("frozen"), "coins": len(top)}, "variants": out}
 

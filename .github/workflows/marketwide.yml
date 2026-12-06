@@ -1,0 +1,87 @@
+name: marketwide
+# Market-wide rule search, stage 1 (owner, 06.12.2026: «новые результаты нужно придумать как использовать во благо
+# развития компании и эффективности торговли» → «Поиск правил для всего рынка»; research/marketwide/protocol.json).
+# Every configuration judged on the whole frozen top-80 at once over the daily screen's Bybit candles; the 40 best go
+# to stage 2 (prehistory.yml, source picks: the early history this search never sees). Research only: no server import,
+# nothing trades, no redeploy.
+on:
+  workflow_dispatch:
+    inputs:
+      per:
+        description: "Random parameter draws per rule and timeframe"
+        default: "400"
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: marketwide
+  cancel-in-progress: false
+
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests
+      - name: The daily screen's coin list
+        run: mkdir -p work/uni && cp research/universe/instruments.json work/uni/list.json
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/uni/candles
+          key: uni-candles-${{ matrix.shard }}-none
+          restore-keys: uni-candles-${{ matrix.shard }}-
+      - name: Candles only if the cache is missing
+        run: |
+          if [ -z "$(ls -A work/uni/candles 2>/dev/null)" ]; then
+            python -m aitrader.research.universe candles --out work/uni --shard ${{ matrix.shard }}
+          fi
+      - name: Every configuration on the top-80 coins of this shard
+        run: |
+          node screener/marketwide.js --data work/uni/candles --universe research/shadow/universe.json --per ${{ inputs.per }} \
+            --workers $(nproc) --out work/mw/marketwide-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mw-${{ matrix.shard }}
+          path: work/mw/marketwide-${{ matrix.shard }}.json
+          retention-days: 14
+
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: mw-*
+          path: work/mw
+      - name: Market-wide figures and the picks for stage 2
+        run: |
+          python scripts/marketwide_merge.py work/mw research/marketwide "${{ github.run_id }}"
+          cat research/marketwide/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/marketwide/REPORT.md research/marketwide/picks.json research/marketwide/stage1.json
+          git commit -q -m "marketwide: stage 1 run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done

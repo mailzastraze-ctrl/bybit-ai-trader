@@ -2,7 +2,7 @@
 checks in the daily universe screen and in the mass search, the demo's approved champions and the owner's own demo
 strategies. One row per configuration id, with the sources it came from.
 
-    python scripts/prehistory_configs.py OUT [universe,deep,champions,cross]
+    python scripts/prehistory_configs.py OUT [universe,deep,champions,cross,picks]
 
 cross: every configuration the last report confirmed on its own coin («✓ подтверждена»), every marked one of the mass
 search and the daily screen, the demo's champions and the owner's demo strategies, frozen, on every other coin of the
@@ -80,6 +80,13 @@ def collect(sources: set[str]) -> list[dict]:
                 if cid not in rows:
                     rows[cid] = {k: r[k] for k in ("strategy", "family", "name", "timeframe", "params", "exits") if k in r} | {
                         "id": cid, "pair": pair, "sources": ["cross"], "origin": r["id"], "origin_pair": r["pair"]}
+    if "picks" in sources:   # the market-wide search's picks (research/marketwide/picks.json) on every coin
+        pairs = [c["pair"] for c in _load("research/universe/instruments.json").get("crypto") or []]
+        for r in _load("research/marketwide/picks.json").get("picks") or []:
+            for pair in pairs:
+                cid = f"{r['id']}@{pair.split('/')[0]}"
+                rows[cid] = {k: r[k] for k in ("strategy", "name", "timeframe", "params", "exits") if k in r} | {
+                    "id": cid, "pair": pair, "sources": ["cross"], "origin": r["id"], "origin_pair": "весь рынок"}
     return list(rows.values())
 
 
