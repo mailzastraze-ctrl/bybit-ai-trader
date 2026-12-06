@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-07 — Demo roster: only the strategies of maximum confidence (owner's decision; deploy)
+
+Owner, 07.12.2026 00:11 Oslo: «Оставь только те стратегии в которых ты максимально уверен в надёжности, проверь лучшие
+находки chat gpt, если его находки сопоставимы-добавь их в систему». `config/demo-approvals.json` keeps the three
+strategies that pass the Benjamini–Hochberg correction over every single-asset check of every direction together
+(1 831 checks, `research/single-pooled.json` «all»): UMA Z-score 4h 10/2.75/1.25 (luck 0.01 %), SKL Z-score 1h
+20/3.5/0.25 (0.01 %), JST Bollinger 2h 52/3.5 (0.02 %, the same configuration best in both directions). LIT (another
+coin's data), VET, OG, BEL, ARPA, CHZ, ZEC and BNB open nothing new; open trades end on their own rules. 1/3 of the
+wallet at 2x each. ChatGPT's candidates are checked separately (`research/candidates/`).
+
 ## 2026-12-07 — data fix: no Binance history before a young coin's Bybit listing; LIT result invalid (research)
 
 Bybit's LIT is Lighter, listed 30.12.2025; Binance traded Litentry under the same ticker for years. The identity check
