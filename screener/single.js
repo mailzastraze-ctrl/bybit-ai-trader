@@ -19,6 +19,7 @@
  *
  * v2, 1h (--base 60 --tfs 1h; research/single1h/protocol.json): the data are 1h candles (scripts/single1h_data.py), the
  * one timeframe is 1h – about twice the trades of a 2h strategy in the same years.
+ * v3 (--base 15 --tfs 15m; --max-days N: only assets with fewer judged days than N, e.g. 1–2 early years).
  */
 'use strict';
 const fs = require('fs');
@@ -31,12 +32,12 @@ const P = require('./prehistory.js');
 const M = require('./marketwide.js');
 
 const WARM = 300;
-const TFS = { '1h': 60, '2h': 120, '4h': 240, '6h': 360, '12h': 720 };
+const TFS = { '15m': 15, '1h': 60, '2h': 120, '4h': 240, '6h': 360, '12h': 720 };
 const EXITS = [];   // the screen's exits (as marketwide.js)
 for (const sl of [1.5, 2, 2.5, 3, 4]) for (const tp of [0, 1.5, 2, 3, 4]) for (const tr of [0, 2, 3]) EXITS.push({ sl, tp, tr });
 
 function configs(strat, tf, per) {   // marketwide.js configs; 1h has its own seed (marketwide.js knows 2h–12h only)
-  if (tf !== '1h') return M.configs(strat, tf, per);
+  if (tf !== '1h' && tf !== '15m') return M.configs(strat, tf, per);
   const ranges = strat.params.map((q) => ({ key: q.key, min: q.min, max: q.max, step: q.step, type: q.type }));
   const seed = 6151 + Object.keys(S.FAMILY).indexOf(strat.id) * 1009 + TFS[tf];
   let rnd = seed;
@@ -60,8 +61,8 @@ function coinJob(j, opt) {
   for (const tf of tfs) {
     const iv = String(TFS[tf]);
     const k = TFS[tf] / baseMin;
-    if (k !== 1 && (baseMin !== 120 || !Number.isInteger(k))) continue;   // prehistory.js aggregates 2h candles only
-    const d = P.aggregate(raw, k);
+    if (!Number.isInteger(k) || k < 1) continue;
+    const d = P.aggregate(raw, k, baseMin * 60e3);
     if (raw.fund && raw.fund.t && raw.fund.t.length) d._fund = E.prepare(d, raw.fund.t, raw.fund.r, iv).fundBar;
     let n = d.c.length;
     if (split) {   // the search sees only the candles before the split
@@ -73,6 +74,7 @@ function coinJob(j, opt) {
     const days = (d.t[n - 1] - d.t[WARM]) / 864e5;
     out.days = Math.max(out.days, days);
     if (days < minDays) continue;
+    if (+opt['max-days'] && days >= +opt['max-days']) continue;   // v3: only the assets the first runs could not search
     const mid = d.t[WARM] + (d.t[n - 1] - d.t[WARM]) / 2;
     const o = { from: WARM, to: n - 1, iv, fundBar: d._fund };
     for (const sid of Object.keys(S.FAMILY)) {

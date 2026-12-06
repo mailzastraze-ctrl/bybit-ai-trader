@@ -11,7 +11,10 @@ The verdicts are those of the first search (scripts/single_report.py), unchanged
 Extra, stricter view for the forward direction: the correction over this run and the first search's forward picks together
 (research/single/result.json) – the same years were the test there.
 
-    python scripts/single1h_report.py WORK_DIR OUT_DIR RUN_ID forward|split|reverse
+    python scripts/single1h_report.py WORK_DIR OUT_DIR RUN_ID forward|split|reverse [INTERVAL] [LABEL]
+
+INTERVAL: the data's candles (1h or 15m); LABEL: the run's name in the title (default «v2 (1h)»). The correction over
+every single-asset run together is scripts/single_pooled.py.
 """
 
 from __future__ import annotations
@@ -35,18 +38,18 @@ def coin(pair: str) -> str:
     return pair.split("/")[0]
 
 
-def load(work: Path, mode: str) -> tuple[list[dict], dict, list[dict]]:
+def load(work: Path, mode: str, prefix: str = "single1h") -> tuple[list[dict], dict, list[dict]]:
     picks, exam, precise, cover = [], {}, {}, []
     for f in sorted(work.rglob(f"picks-{mode}-*.json")):
         for c in json.loads(f.read_text()).get("coins") or []:
             for p in c.get("picks") or []:
-                picks.append({**p, "id": f"single1h-{mode}-{p['id']}@{coin(p['pair'])}"})
+                picks.append({**p, "id": f"{prefix}-{mode}-{p['id']}@{coin(p['pair'])}"})
     for name, into in ((f"exam-{mode}-", exam), (f"precise-{mode}-", precise)):
         for f in sorted(work.rglob(f"{name}*.json")):
             doc = json.loads(f.read_text())
             for job in doc.get("jobs") or []:
                 for r in job.get("results") or []:
-                    into[f"single1h-{mode}-{r['id']}@{coin(job['pair'])}"] = r | {"nulls_used": doc.get("nulls")}
+                    into[f"{prefix}-{mode}-{r['id']}@{coin(job['pair'])}"] = r | {"nulls_used": doc.get("nulls")}
     for f in sorted(work.rglob("coverage-*.json")):
         cover += json.loads(f.read_text())
     for p in picks:
@@ -95,20 +98,22 @@ def pooled(judged: list[dict]) -> dict | None:
 
 def main() -> None:
     work, out, run_id, mode = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3], sys.argv[4]
-    rows, info, cover = load(work, mode)
+    interval = sys.argv[5] if len(sys.argv) > 5 else "1h"
+    label = sys.argv[6] if len(sys.argv) > 6 else "v2 (1h)"
+    rows, info, cover = load(work, mode, out.name.removesuffix("-split").removesuffix("-rev"))
     judged, thr = judge(rows)
     n = len(judged)
     cnt = {k: sum(1 for r in rows if r["single"] == k) for k in ORDER}
-    pool = pooled(judged) if mode == "forward" else None
+    pool = pooled(judged) if mode == "forward" and label == "v2 (1h)" else None   # later runs: scripts/single_pooled.py
     have = [c for c in cover if c.get("ok")]
     split, rev = mode == "split", mode == "reverse"
-    chose = ("его свечам 1h до 01.12.2025" if split else "его годам Bybit (на ценах Binance, тот же актив)" if rev
+    chose = (f"его свечам {interval} до 01.12.2025" if split else "его годам Bybit (на ценах Binance, тот же актив)" if rev
              else "его ранней истории (Binance, до Bybit)")
-    test = ("свечах 1h после 01.12.2025" if split else "ранней истории Binance" if rev
+    test = (f"свечах {interval} после 01.12.2025" if split else "ранней истории Binance" if rev
             else "годах Bybit (на ценах Binance, тот же актив)")
     out.mkdir(parents=True, exist_ok=True)
-    lines = [f"# Одиночные чемпионы v2 (1h){' без ранней истории' if split else ', обратное направление' if rev else ''} — итог", "",
-             f"Прогон {run_id}. Данные 1h с Binance есть у {len(have)} активов. На каждом активе поиск выбрал до 3 стратегий 1h "
+    lines = [f"# Одиночные чемпионы {label}{' без ранней истории' if split else ', обратное направление' if rev else ''} — итог", "",
+             f"Прогон {run_id}. Данные {interval} с Binance есть у {len(have)} активов. На каждом активе поиск выбрал до 3 стратегий "
              f"по {chose}; каждая без изменений проверена на {test} того же актива, которых поиск не видел, против 1000 "
              f"«пустых» копий истории (лучшие {info['precise']} — ещё раз против 10 000). Проверено {n} стратегий на "
              f"{len({r['pair'] for r in judged})} активах. Правила вердиктов — те же, что в первом поиске.", "",
@@ -127,7 +132,7 @@ def main() -> None:
         e, t = r.get("early") or {}, r["test"]
         pre = t.get("pre") or {}
         x = r["exits"]
-        lines.append(f"| {coin(r['pair'])} | {NAMES.get(r['strategy'], r['strategy'])} 1h {'/'.join(str(v) for v in r['params'].values())}; "
+        lines.append(f"| {coin(r['pair'])} | {NAMES.get(r['strategy'], r['strategy'])} {r['timeframe']} {'/'.join(str(v) for v in r['params'].values())}; "
                      f"стоп {x['sl']}" + (f", цель {x['tp']}" if x.get("tp") else "") + (f", трейлинг {x['tr']}" if x.get("tr") else "") +
                      f" | {_num(e.get('cagr'))} % / {_num(e.get('dd'))} % | {_day(t.get('judged_from'))}–{_day(t.get('to'))} | {pre.get('trades')} | "
                      f"{_num(pre.get('cagr'))} % | {_num(pre.get('pf'), 2)} | {_num(pre.get('dd'))} % | "
@@ -138,7 +143,7 @@ def main() -> None:
     (out / "RESULT.md").write_text("\n".join(lines) + "\n")
     keep = ("id", "pair", "strategy", "timeframe", "params", "exits", "early", "single")
     (out / "result.json").write_text(json.dumps({
-        "run": run_id, "mode": mode, "judged": n, "counts": cnt, "bh_threshold": thr, "pooled": pool, "assets_with_data": len(have),
+        "run": run_id, "mode": mode, "label": label, "interval": interval, "judged": n, "counts": cnt, "bh_threshold": thr, "pooled": pool, "assets_with_data": len(have),
         "rows": [{k: r.get(k) for k in keep} | {"name": NAMES.get(r["strategy"], r["strategy"]),
                                                "bybit": {k: r["test"].get(k) for k in ("pre", "p_null", "judged_from", "to", "years")}}
                  for r in sorted(rows, key=lambda r: (ORDER[r["single"]], r["test"].get("p_null") or 1))]},

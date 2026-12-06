@@ -1,0 +1,15 @@
+{
+ "name": "Single-asset champions v3 («одиночные чемпионы v3»)",
+ "registered": "2026-12-06 ~23:20 UTC, before both runs",
+ "owner": "06.12.2026 23:51: «Доделывай это. Продолжай искать крутые стратегии как 11 текущих.»",
+ "why": "the 1h forward search gave 7 very strong strategies where 2h–12h gave 2: more trades in the same test years. Two forward searches not yet run: (A) the assets and timeframes with 1–2 judged early years, which every forward run so far left out (≥ 730 days were needed); (B) the 15m timeframe on assets with ≥ 2 early years (about four times the trades of 1h)",
+ "A": {"out": "research/single-y1", "workflow": "single1h.yml interval 1h, tfs 1h,2h,4h,6h,12h, directions forward, early_days 365, max_days 730, per 3000",
+       "stage1": "screener/single.js --base 60: each timeframe built from the 1h candles; only asset × timeframe with 365 ≤ judged early days < 730 (the rest was searched by research/single and research/single1h); candidate rules and 3 picks per asset as before"},
+ "B": {"out": "research/single15m", "workflow": "single1h.yml interval 15m, tfs 15m, directions forward, early_days 730, per 2000",
+       "stage1": "screener/single.js --base 15 on the 15m candles of Binance's archive (scripts/single1h_data.py --interval 15m); candidate rules and 3 picks per asset as before"},
+ "stage2": "both: the frozen picks on the asset's candles from the cutoff on (the Bybit years, Binance prices of the same asset), 1 000 null histories built from the base candles, ≤ 5 % again with 10 000",
+ "verdicts": "unchanged (research/single/protocol.json), Benjamini–Hochberg q = 0.1 over each run's judged picks",
+ "pooled": "after every run scripts/single_pooled.py applies the same correction over every single-asset run together: «forward» (all runs tested on the Bybit years) and «all» (every direction, the strictest); research/single-pooled.json",
+ "caveats": "the Bybit years were the test of earlier runs (for other strategies); Binance prices stand in for Bybit's; 15m pays the most fees and slippage (the engine's costs as in every lab)",
+ "not_decided_here": "nothing trades; the demo roster is the owner's"
+}

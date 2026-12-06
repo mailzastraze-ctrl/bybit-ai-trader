@@ -14,9 +14,11 @@
 //   research/shadow-stocks/report.json      тень акций
 //   research/single/result.json             одиночные чемпионы: поиск на ранней истории актива, проверка на его годах Bybit
 //   research/single1h{,-split,-rev}/result.json  одиночные чемпионы v2 на свечах 1h (поиск и проверка те же, правила вердикта те же)
+//   research/single-y1/result.json, research/single15m/result.json  v3: активы с 1–2 ранними годами (1h–12h) и свечи 15m
+//   research/single-pooled.json           одна поправка на все поиски одиночных стратегий вместе (scripts/single_pooled.py)
 (() => {
   const RAW = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/main/";
-  const X = {early: null, recent: null, deep: null, shadow: null, picks: null, mwEarly: null, mwRecent: null, rvPicks: null, rvRecent: null, rvEarly: null, book: null, na: null, shStocks: null, single: null, singleRev: null, singleSplit: null, s1h: null, s1hSplit: null, s1hRev: null, err: "", sig: "", sort: "recent", at: 0};
+  const X = {early: null, recent: null, deep: null, shadow: null, picks: null, mwEarly: null, mwRecent: null, rvPicks: null, rvRecent: null, rvEarly: null, book: null, na: null, shStocks: null, single: null, singleRev: null, singleSplit: null, s1h: null, s1hSplit: null, s1hRev: null, sY1: null, s15: null, pooled: null, err: "", sig: "", sort: "recent", at: 0};
   const p1 = (v) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v), 1) + " %";
   const pc = (v) => v == null || isNaN(v) ? "—" : nf(v * 100, 1) + " %";
   const day = (ms) => new Date(ms).toLocaleDateString("ru-RU", {month: "short", year: "numeric"});
@@ -33,20 +35,22 @@
     if (!force && !["lab", "overview"].includes(S.tab)) return;
     if (!force && Date.now() - X.at < 5 * 60e3 && X.early) return render();
     X.at = Date.now();
-    const [e, r, d, sh, pk, me, mr, rp, rr, re, bk, na, ss, sg, sgr, sgs, h1, h1s, h1r] = await Promise.allSettled([get("research/prehistory/report.json"),
+    const [e, r, d, sh, pk, me, mr, rp, rr, re, bk, na, ss, sg, sgr, sgs, h1, h1s, h1r, y1, m15, pl] = await Promise.allSettled([get("research/prehistory/report.json"),
       get("research/prehistory/recent/report.json"), get("research/deep/best.json"), get("research/shadow/report.json"),
       get("research/marketwide/picks.json"), get("research/marketwide/early/report.json"), get("research/marketwide/recent/report.json"),
       get("research/marketwide/reverse/picks.json"), get("research/marketwide/reverse/recent/report.json"),
       get("research/marketwide/reverse/early/report.json"), get("research/marketwide/portfolio.json"),
       get("research/newassets/report.json"), get("research/shadow-stocks/report.json"), get("research/single/result.json"),
       get("research/single-rev/result.json"), get("research/single-split/result.json"), get("research/single1h/result.json"),
-      get("research/single1h-split/result.json"), get("research/single1h-rev/result.json")]);
+      get("research/single1h-split/result.json"), get("research/single1h-rev/result.json"), get("research/single-y1/result.json"),
+      get("research/single15m/result.json"), get("research/single-pooled.json")]);
     const ok = (x, old) => x.status === "fulfilled" ? x.value : old;
     X.early = ok(e, X.early); X.recent = ok(r, X.recent); X.deep = ok(d, X.deep); X.shadow = ok(sh, X.shadow);
     X.picks = ok(pk, X.picks); X.mwEarly = ok(me, X.mwEarly); X.mwRecent = ok(mr, X.mwRecent);
     X.rvPicks = ok(rp, X.rvPicks); X.rvRecent = ok(rr, X.rvRecent); X.rvEarly = ok(re, X.rvEarly); X.book = ok(bk, X.book);
     X.na = ok(na, X.na); X.shStocks = ok(ss, X.shStocks); X.single = ok(sg, X.single); X.singleRev = ok(sgr, X.singleRev); X.singleSplit = ok(sgs, X.singleSplit);
     X.s1h = ok(h1, X.s1h); X.s1hSplit = ok(h1s, X.s1hSplit); X.s1hRev = ok(h1r, X.s1hRev);
+    X.sY1 = ok(y1, X.sY1); X.s15 = ok(m15, X.s15); X.pooled = ok(pl, X.pooled);
     X.err = e.status === "rejected" ? e.reason.message : "";
     X.sig = "";
     render();
@@ -178,14 +182,14 @@
   }
   const pcS = (p) => p == null ? "—" : p < 0.0001 ? "< 0,01 %" : nf(p * 100, 2) + " %";
 
-  function singleHtml(short, rev, split, h1) {
-    const d = h1 ? (split ? X.s1hSplit : rev ? X.s1hRev : X.s1h) : split ? X.singleSplit : rev ? X.singleRev : X.single;
+  function singleHtml(short, rev, split, h1, dx, hx) {
+    const d = dx || (h1 ? (split ? X.s1hSplit : rev ? X.s1hRev : X.s1h) : split ? X.singleSplit : rev ? X.singleRev : X.single);
     if (!d || !d.rows) return `<div class="dim">Поиск одиночных чемпионов ещё не прислал итог.</div>`;
     const rank = {"✓✓ очень сильный": 0, "✓ сильный": 1, "~ кандидат": 2};
     const rows = d.rows.filter((r) => r.single in rank && (!short || rank[r.single] <= 1));
     const pc2 = (p) => p == null ? "—" : p < 0.0001 ? "< 0,01 %" : nf(p * 100, 2) + " %";
     const c = d.counts || {};
-    const how = h1
+    const how = hx ? hx : h1
       ? (split ? `Свечи 1h, активы без двух ранних лет: выбор до 01.12.2025, проверка на годе после (${d.judged} на проверке).`
         : rev ? `Свечи 1h, обратное направление: выбор по годам Bybit, проверка на ранней истории (${d.judged} на проверке).`
         : `Свечи 1h (вдвое больше сделок, чем у 2h): выбор по ранней истории, проверка на годах Bybit — на ценах Binance того же актива (${d.judged} на проверке), против 1000–10 000 «пустых» копий.`)
@@ -197,7 +201,7 @@
       лучшие проверены на годах Bybit этого же актива, которых поиск не видел, против 1000–10 000 «пустых» копий.`;
     return `<div class="dim" style="margin-bottom:6px">${how}
       <b>Очень сильных — ${c["✓✓ очень сильный"] || 0}</b> (проходят поправку на число проверок), сильных — ${c["✓ сильный"] || 0} (везение дало бы ~${Math.round((d.judged || 0) / 100)}), кандидатов — ${c["~ кандидат"] || 0}.
-      ${h1 ? "Стратегии 1h в тень пока не добавлены." : "Все сильные записываются в тени с 07.12 — каждый на своём активе."}</div>
+      ${h1 || hx ? "Эти стратегии в тень пока не добавлены." : "Все сильные записываются в тени с 07.12 — каждый на своём активе."}</div>
       <div class="scroll"><table><thead><tr><th>Актив</th><th>Стратегия</th><th class="r">${split ? "Bybit до 12.2025 (выбор)" : rev ? "Bybit (выбор)" : "Ранняя история"}<br><span class="dim">% в год · просадка</span></th>
       <th class="r">${split ? "Последний год (проверка)" : rev ? "Ранняя история (проверка)" : "Bybit (проверка)"}<br><span class="dim">% в год · просадка</span></th><th class="r">Сделок</th><th class="r">Прибыль ÷ убытки</th><th class="r">Шанс, что это везение</th><th>Итог</th></tr></thead><tbody>${rows.map((r) => {
         const e = r.early || {}, b = (r.bybit || {}).pre || {};
@@ -213,18 +217,21 @@
   function reliableHtml() {
     const runs = [[X.single, "2h–12h · ранние годы → Bybit"], [X.singleRev, "2h–12h · Bybit → ранние годы"],
       [X.singleSplit, "2h–12h · до 12.2025 → после"], [X.s1h, "1h · ранние годы → Bybit"], [X.s1hSplit, "1h · до 12.2025 → после"],
-      [X.s1hRev, "1h · Bybit → ранние годы"]];
-    const pool = (X.s1h || {}).pooled || null;
+      [X.s1hRev, "1h · Bybit → ранние годы"], [X.sY1, "1h–12h · 1–2 ранних года → Bybit"], [X.s15, "15m · ранние годы → Bybit"]];
+    const P = X.pooled || null;   // research/single-pooled.json: forward runs together, and every run of every direction
+    const pool = P ? {checks: P.forward.checks, threshold: P.forward.threshold} : (X.s1h || {}).pooled || null;
+    const strictIds = new Set(P ? P.all.passing.map((r) => r.id) : []);
     const by = new Map();
     const fine = (r) => { const b = (r.bybit || {}).pre || {}, p = (r.bybit || {}).p_null;
       return p != null && (b.trades || 0) >= 20 && (b.net || 0) > 0 && (b.pf || 0) >= 1.3 && p <= 0.01; };
     for (const [d, where] of runs) for (const r of (d || {}).rows || []) {
       const own = r.single === "✓✓ очень сильный";
-      const pooled = pool && (d === X.single || d === X.s1h) && fine(r) && r.bybit.p_null <= pool.threshold;
-      if (!own && !pooled) continue;
+      const forwardRun = d === X.single || d === X.s1h || d === X.sY1 || d === X.s15;
+      const pooled = pool && forwardRun && fine(r) && r.bybit.p_null <= pool.threshold;
+      if (!own && !pooled && !strictIds.has(r.id)) continue;
       const k = r.id || JSON.stringify([r.pair, r.strategy, r.timeframe, r.params, r.exits]);
-      const x = by.get(k) || {r, where, own: false, pooled: false};
-      x.own = x.own || own; x.pooled = x.pooled || !!pooled;
+      const x = by.get(k) || {r, where, own: false, pooled: false, strict: false};
+      x.own = x.own || own; x.pooled = x.pooled || !!pooled; x.strict = x.strict || strictIds.has(r.id);
       by.set(k, x);
     }
     const list = [...by.values()].sort((a, b) => a.r.bybit.p_null - b.r.bybit.p_null);
@@ -232,15 +239,16 @@
     const coins = new Set(list.map((x) => x.r.pair)).size;
     return `<div class="dim" style="margin-bottom:6px">Стратегии, которые выбраны на одной части истории своего актива, без изменений держатся на другой
       и проходят поправку на число проверок: <b>${list.length} на ${coins} активах</b>.
-      «Своя поправка» — внутри своего поиска; «общая» — сразу на ${pool ? pool.checks : "все"} проверок поисков 2h–12h и 1h вместе (там, где годы проверки одни и те же).
+      «Своя поправка» — внутри своего поиска; «общая» — сразу на ${pool ? pool.checks : "все"} проверок всех поисков с одними и теми же годами проверки;
+      ${P ? `«строже всех» — на все ${P.all.checks} проверок всех поисков во всех направлениях (её проходят ${P.all.passing.length}).` : ""}
       При такой поправке около 1 из 10 может оказаться везением. На демо — только по решению владельца.</div>
       <div class="scroll"><table><thead><tr><th>Актив</th><th>Стратегия</th><th>Поиск</th><th class="r">Проверка<br><span class="dim">% в год · просадка</span></th>
-      <th class="r">Сделок</th><th class="r">Прибыль ÷ убытки</th><th class="r">Шанс, что это везение</th><th>Поправка</th></tr></thead><tbody>${list.map(({r, where, own, pooled}) => {
+      <th class="r">Сделок</th><th class="r">Прибыль ÷ убытки</th><th class="r">Шанс, что это везение</th><th>Поправка</th></tr></thead><tbody>${list.map(({r, where, own, pooled, strict}) => {
         const b = r.bybit.pre || {};
         return `<tr><td><b>${esc(coin(r.pair))}</b></td><td>${esc(r.name || r.strategy)} ${esc(r.timeframe)}<div class="dim">${esc(params(r.params))} · стоп ${esc(r.exits.sl)} ATR${r.exits.tp ? `, цель ${esc(r.exits.tp)} R` : ""}${r.exits.tr ? `, трейлинг ${esc(r.exits.tr)} ATR` : ""}</div></td>
           <td class="dim">${esc(where)}</td><td class="r num ${cls(b.cagr)}"><b>${p1(b.cagr)}</b><div class="dim">${nf(b.dd || 0, 1)} %</div></td>
           <td class="r num">${b.trades ?? "—"}</td><td class="r num">${b.pf != null ? nf(b.pf, 2) : "—"}</td><td class="r num">${pcS(r.bybit.p_null)}</td>
-          <td>${own ? pill("своя", "good") : ""} ${pooled ? pill("общая", "good") : ""}</td></tr>`;
+          <td>${own ? pill("своя", "good") : ""} ${pooled ? pill("общая", "good") : ""} ${strict ? pill("строже всех", "good") : ""}</td></tr>`;
       }).join("")}</tbody></table></div>`;
   }
 
@@ -281,7 +289,7 @@
     const ov = $("#msOverview"), lab = $("#msLab");
     if (!ov && !lab) return;
     const sig = JSON.stringify([(X.early || {}).created, (X.recent || {}).created, (X.deep || {}).created, (X.shadow || {}).created,
-      (X.mwEarly || {}).created, (X.mwRecent || {}).created, (X.rvRecent || {}).created, (X.book || {}).created, (X.na || {}).created, (X.shStocks || {}).created, (X.single || {}).exam_run, (X.singleRev || {}).exam_run, (X.singleSplit || {}).exam_run, (X.s1h || {}).run, (X.s1hSplit || {}).run, (X.s1hRev || {}).run, X.sort, S.tab, X.err]);
+      (X.mwEarly || {}).created, (X.mwRecent || {}).created, (X.rvRecent || {}).created, (X.book || {}).created, (X.na || {}).created, (X.shStocks || {}).created, (X.single || {}).exam_run, (X.singleRev || {}).exam_run, (X.singleSplit || {}).exam_run, (X.s1h || {}).run, (X.s1hSplit || {}).run, (X.s1hRev || {}).run, (X.sY1 || {}).run, (X.s15 || {}).run, (X.pooled || {}).forward && X.pooled.forward.checks, X.sort, S.tab, X.err]);
     if (sig === X.sig) return;
     X.sig = sig;
     if (!X.early) {
@@ -322,6 +330,11 @@
         <h3 style="margin:10px 0 4px">Выбор по ранним годам → проверка на годах Bybit</h3>${X.s1h ? singleHtml(false, false, false, true) : `<div class="dim">Поиск 1h ещё не прислал итог.</div>`}
         ${X.s1hRev ? `<h3 style="margin:10px 0 4px">Выбор по годам Bybit → проверка на ранних годах</h3>${singleHtml(false, true, false, true)}` : ""}
         ${X.s1hSplit ? `<h3 style="margin:10px 0 4px">Без двух ранних лет: выбор до 12.2025 → проверка после</h3>${singleHtml(false, false, true, true)}` : ""}
+        <h2 style="margin:18px 0 4px">Одиночные чемпионы v3 <span class="sub">новые активы и таймфреймы, те же правила вердикта</span></h2>
+        <h3 style="margin:10px 0 4px">1–2 ранних года, 1h–12h → проверка на годах Bybit</h3>${X.sY1 ? singleHtml(false, false, false, false, X.sY1,
+          `Активы и таймфреймы, у которых 1–2 ранних года (прежние поиски требовали ≥ 2): выбор по ранней истории, проверка на годах Bybit (${X.sY1.judged} на проверке).`) : `<div class="dim">Поиск ещё не прислал итог.</div>`}
+        <h3 style="margin:10px 0 4px">Свечи 15m → проверка на годах Bybit</h3>${X.s15 ? singleHtml(false, false, false, false, X.s15,
+          `Свечи 15m (вчетверо больше сделок, чем у 1h, и больше комиссий): выбор по ранней истории, проверка на годах Bybit (${X.s15.judged} на проверке).`) : `<div class="dim">Поиск ещё не прислал итог.</div>`}
         <h2 style="margin:18px 0 4px">Портфель чемпионов <span class="sub">все выдержавшие правила вместе</span></h2>${bookHtml()}
         <h2 style="margin:18px 0 4px">Новые активы <span class="sub">молодые монеты и акции Bybit, которых поиск не видел</span></h2>${newAssetsHtml()}
         <h2 style="margin:18px 0 4px">Тень акций <span class="sub">10 лучших правил поиска на акциях — на живых свечах с 07.12</span></h2>${X.shStocks ? shadowHtml(false, X.shStocks) : `<div class="dim">Тень акций ещё не прислала отчёт.</div>`}

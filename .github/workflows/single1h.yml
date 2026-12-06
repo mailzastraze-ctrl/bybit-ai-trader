@@ -14,6 +14,24 @@ on:
       directions:
         description: "forward, split and/or reverse (comma-separated)"
         default: "forward,split"
+      interval:
+        description: "Data candles: 1h or 15m (v3)"
+        default: "1h"
+      tfs:
+        description: "Timeframes searched (1h data: 1h,2h,4h,6h,12h; 15m data: 15m)"
+        default: "1h"
+      early_days:
+        description: "Forward: judged early days needed"
+        default: "730"
+      max_days:
+        description: "Forward: only assets/timeframes with fewer judged early days (0 = no limit; 730 = those the first runs could not search)"
+        default: "0"
+      out:
+        description: "Results folder under research/ (forward; -split and -rev appended)"
+        default: "single1h"
+      label:
+        description: "Run name in the reports"
+        default: "v2 (1h)"
 
 permissions:
   contents: write
@@ -50,43 +68,43 @@ jobs:
       - name: 1h candles from Binance's archive (same asset as on Bybit)
         run: |
           python scripts/single1h_data.py --instruments research/universe/instruments.json --extra research/newassets/list.json \
-            --shard ${{ matrix.shard }} --candles work/uni/candles,work/na/candles --out work/h1
+            --shard ${{ matrix.shard }} --candles work/uni/candles,work/na/candles --out work/h1 --interval ${{ inputs.interval }}
           mkdir -p work/out && cp work/h1/coverage-${{ matrix.shard }}.json work/out/
       - name: Forward – search on the early history, test on the Bybit years
         if: contains(inputs.directions, 'forward')
         run: |
-          S=${{ matrix.shard }}
-          node screener/single.js --data work/h1 --window early --base 60 --tfs 1h --min-days 730 \
+          S=${{ matrix.shard }}; B=60; [ "${{ inputs.interval }}" = "15m" ] && B=15
+          node screener/single.js --data work/h1 --window early --base $B --tfs ${{ inputs.tfs }} --min-days ${{ inputs.early_days }} --max-days ${{ inputs.max_days }} \
             --per ${{ inputs.per }} --keep 3 --workers $(nproc) --out work/out/picks-forward-$S.json
           python scripts/single1h_pick.py picks work/out/picks-forward-$S.json work/cfg-f.json
-          node screener/prehistory.js --configs work/cfg-f.json --data work/h1 --suffix recent --base 60 --min-days 180 \
+          node screener/prehistory.js --configs work/cfg-f.json --data work/h1 --suffix recent --base $B --min-days 180 \
             --nulls 1000 --workers $(nproc) --out work/out/exam-forward-$S.json
           python scripts/single1h_pick.py precise work/out/picks-forward-$S.json work/out/exam-forward-$S.json work/cfg-fp.json
-          node screener/prehistory.js --configs work/cfg-fp.json --data work/h1 --suffix recent --base 60 --min-days 180 \
+          node screener/prehistory.js --configs work/cfg-fp.json --data work/h1 --suffix recent --base $B --min-days 180 \
             --nulls 10000 --workers $(nproc) --out work/out/precise-forward-$S.json
       - name: Split – assets without two early years, search before 01.12.2025, test after
         if: contains(inputs.directions, 'split')
         run: |
-          S=${{ matrix.shard }}
-          node screener/single.js --data work/h1 --window split --split 2025-12-01 --base 60 --tfs 1h --min-days 365 \
+          S=${{ matrix.shard }}; B=60; [ "${{ inputs.interval }}" = "15m" ] && B=15
+          node screener/single.js --data work/h1 --window split --split 2025-12-01 --base $B --tfs ${{ inputs.tfs }} --min-days 365 \
             --skip work/out/picks-forward-$S.json --per ${{ inputs.per }} --keep 3 --workers $(nproc) --out work/out/picks-split-$S.json
           python scripts/single1h_pick.py picks work/out/picks-split-$S.json work/cfg-s.json
-          node screener/prehistory.js --configs work/cfg-s.json --data work/h1 --suffix recent --base 60 --min-days 180 \
+          node screener/prehistory.js --configs work/cfg-s.json --data work/h1 --suffix recent --base $B --min-days 180 \
             --judge-from 2025-12-01 --nulls 1000 --workers $(nproc) --out work/out/exam-split-$S.json
           python scripts/single1h_pick.py precise work/out/picks-split-$S.json work/out/exam-split-$S.json work/cfg-sp.json
-          node screener/prehistory.js --configs work/cfg-sp.json --data work/h1 --suffix recent --base 60 --min-days 180 \
+          node screener/prehistory.js --configs work/cfg-sp.json --data work/h1 --suffix recent --base $B --min-days 180 \
             --judge-from 2025-12-01 --nulls 10000 --workers $(nproc) --out work/out/precise-split-$S.json
       - name: Reverse – search on the Bybit years, test on the early history
         if: contains(inputs.directions, 'reverse')
         run: |
-          S=${{ matrix.shard }}
-          node screener/single.js --data work/h1 --window recent --base 60 --tfs 1h --min-days 730 \
+          S=${{ matrix.shard }}; B=60; [ "${{ inputs.interval }}" = "15m" ] && B=15
+          node screener/single.js --data work/h1 --window recent --base $B --tfs ${{ inputs.tfs }} --min-days 730 \
             --per ${{ inputs.per }} --keep 3 --workers $(nproc) --out work/out/picks-reverse-$S.json
           python scripts/single1h_pick.py picks work/out/picks-reverse-$S.json work/cfg-r.json
-          node screener/prehistory.js --configs work/cfg-r.json --data work/h1 --suffix pre --base 60 --min-days 365 \
+          node screener/prehistory.js --configs work/cfg-r.json --data work/h1 --suffix pre --base $B --min-days 365 \
             --nulls 1000 --workers $(nproc) --out work/out/exam-reverse-$S.json
           python scripts/single1h_pick.py precise work/out/picks-reverse-$S.json work/out/exam-reverse-$S.json work/cfg-rp.json
-          node screener/prehistory.js --configs work/cfg-rp.json --data work/h1 --suffix pre --base 60 --min-days 365 \
+          node screener/prehistory.js --configs work/cfg-rp.json --data work/h1 --suffix pre --base $B --min-days 365 \
             --nulls 10000 --workers $(nproc) --out work/out/precise-reverse-$S.json
       - uses: actions/upload-artifact@v4
         if: always()
@@ -111,17 +129,22 @@ jobs:
           path: work/single1h
       - name: Verdicts
         run: |
-          D="${{ inputs.directions }}"
-          case "$D" in *forward*) python scripts/single1h_report.py work/single1h research/single1h "${{ github.run_id }}" forward
-            cat research/single1h/RESULT.md >> "$GITHUB_STEP_SUMMARY";; esac
-          case "$D" in *split*) python scripts/single1h_report.py work/single1h research/single1h-split "${{ github.run_id }}" split
-            cat research/single1h-split/RESULT.md >> "$GITHUB_STEP_SUMMARY";; esac
-          case "$D" in *reverse*) python scripts/single1h_report.py work/single1h research/single1h-rev "${{ github.run_id }}" reverse
-            cat research/single1h-rev/RESULT.md >> "$GITHUB_STEP_SUMMARY";; esac
+          D="${{ inputs.directions }}"; O="research/${{ inputs.out }}"; IV="${{ inputs.interval }}"; L="${{ inputs.label }}"
+          case "$D" in *forward*) python scripts/single1h_report.py work/single1h $O "${{ github.run_id }}" forward "$IV" "$L"
+            cat $O/RESULT.md >> "$GITHUB_STEP_SUMMARY";; esac
+          case "$D" in *split*) python scripts/single1h_report.py work/single1h $O-split "${{ github.run_id }}" split "$IV" "$L"
+            cat $O-split/RESULT.md >> "$GITHUB_STEP_SUMMARY";; esac
+          case "$D" in *reverse*) python scripts/single1h_report.py work/single1h $O-rev "${{ github.run_id }}" reverse "$IV" "$L"
+            cat $O-rev/RESULT.md >> "$GITHUB_STEP_SUMMARY";; esac
+          echo "OUT=$O" >> "$GITHUB_ENV"
       - name: Commit
         run: |
           git config user.name "aitrader-research-lab"
           git config user.email "aitrader-research-lab@users.noreply.github.com"
-          for d in research/single1h research/single1h-split research/single1h-rev; do [ -f $d/RESULT.md ] && git add $d/RESULT.md $d/result.json; done
-          git commit -q -m "single1h: verdicts run ${{ github.run_id }} [skip ci]" || exit 0
+          for d in $OUT $OUT-split $OUT-rev; do [ -f $d/RESULT.md ] && git add $d/RESULT.md $d/result.json; done
+          git commit -q -m "single (${{ inputs.label }}): verdicts run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done
+          # one correction over every single-asset run, recomputed on the merged main (scripts/single_pooled.py)
+          python scripts/single_pooled.py && git add research/single-pooled.json
+          git commit -q -m "single: pooled correction after run ${{ github.run_id }} [skip ci]" || exit 0
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done
