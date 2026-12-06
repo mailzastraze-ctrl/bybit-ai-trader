@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-06 — the system's statistics start at the MNT trade (read-only)
+
+Owner: «Должна начинаться точнее, со сделки mnt — это первая в данном проекте (данной конфигурации)». `perf.since` now
+counts from `CONFIG_START` = 04.12.2026 18:00 UTC – trade 85, MNT short at 2x, opened 18:00:02, the first trade of the
+current setup (found in the deploy log of its exit) – or from a later start over (kv `system_since`). Every figure of
+the system follows: the result tile, closed trades, results card and the hourly return chart (UMA trade 84 of 03.12,
+already outside as closed by hand, and the empty days from 01.12 drop out). Web only, demo trading unchanged; deployed
+right away under the owner's rule of 06.12.
+
 ## 2026-12-06 — control room design patch and the system's return hour by hour (read-only)
 
 Owner: «Проработай весь проект в плане дизайна и интерфейса, сделай большой качественный патч улучшения визуала» and,
