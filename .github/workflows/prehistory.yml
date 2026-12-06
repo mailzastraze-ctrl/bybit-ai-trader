@@ -67,7 +67,7 @@ jobs:
           mkdir -p work/pre/raw
           SUFFIX=pre; [ "${{ inputs.window }}" = "recent" ] && SUFFIX=recent
           node screener/prehistory.js --configs work/pre/configs.json --data work/pre/data --nulls ${{ inputs.nulls }} \
-            --workers $(nproc) --suffix $SUFFIX --out work/pre/raw/prehistory-${{ matrix.shard }}.json
+            --workers $(nproc) --suffix $SUFFIX --curves 1 --out work/pre/raw/prehistory-${{ matrix.shard }}.json
           cp work/pre/data/coverage-${{ matrix.shard }}.json work/pre/raw/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         with:

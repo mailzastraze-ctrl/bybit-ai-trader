@@ -281,23 +281,26 @@ def main() -> None:
         f = Path(a.candles) / series_file(pair, "2h")
         if not f.exists():
             return {"pair": pair, "ok": False, "why": "no Bybit 2h candles in the cache"}
+        bybit = json.loads(f.read_text())
+        k = max(0, len(bybit["t"]) - 360)   # the last 30 days of 2h candles: turnover in USDT a day
+        turnover = sum(float(c) * float(v) for c, v in zip(bybit["c"][k:], bybit["v"][k:], strict=False)) / 30
         if a.window == "recent":
-            d = json.loads(f.read_text())
+            d = bybit
             ff = Path(a.candles) / series_file(pair, "funding")
             fund = json.loads(ff.read_text()) if ff.exists() else {"t": [], "r": []}
             (out / series_file(pair, "recent")).write_text(json.dumps(
                 {k: d[k] for k in ("t", "o", "h", "l", "c", "v")} | {"fund": fund, "cutoff": d["t"][-1], "source": "bybit"},
                 separators=(",", ":")))
-            return {"pair": pair, "ok": True, "bars": len(d["t"]), "first": d["t"][0], "source": "bybit"}
+            return {"pair": pair, "ok": True, "bars": len(d["t"]), "first": d["t"][0], "source": "bybit", "turnover": round(turnover)}
         try:
-            doc = coin_history(pair, inst[pair]["base"], json.loads(f.read_text()), now_ms)
+            doc = coin_history(pair, inst[pair]["base"], bybit, now_ms)
         except Exception as e:  # noqa: BLE001 – one coin never stops the shard
             return {"pair": pair, "ok": False, "why": str(e)[:200]}
         if doc.get("ok"):
             (out / series_file(pair, "pre")).write_text(json.dumps(
                 {k: doc[k] for k in ("t", "o", "h", "l", "c", "v", "fund", "cutoff", "source")}, separators=(",", ":")))
         return {k: v for k, v in doc.items() if k not in ("t", "o", "h", "l", "c", "v", "fund")} | {
-            "bars": len(doc.get("t") or []), "first": (doc.get("t") or [None])[0]}
+            "bars": len(doc.get("t") or []), "first": (doc.get("t") or [None])[0], "turnover": round(turnover)}
 
     with ThreadPoolExecutor(8) as ex:
         docs = list(ex.map(one, pairs))
