@@ -31,7 +31,8 @@ def verdict(f: dict | None) -> str:
 def main() -> None:
     picks = json.loads(Path(sys.argv[1]).read_text()).get("picks") or []
     early = json.loads(Path(sys.argv[2]).read_text())
-    reverse = len(sys.argv) > 4 and sys.argv[4] == "recent"
+    mode = sys.argv[4] if len(sys.argv) > 4 else "early"
+    reverse = mode == "recent"
     fam = {f["origin"]: f for f in early.get("families") or []}
     rows = []
     for p in picks:
@@ -39,7 +40,16 @@ def main() -> None:
         rows.append((p, f, verdict(f)))
     rows.sort(key=lambda r: (not r[2].startswith("✓"), -((r[1] or {}).get("portfolio_top") or {}).get("cagr", -1e9)))
     held = sum(1 for r in rows if r[2].startswith("✓"))
-    if reverse:
+    if mode.startswith("new-"):
+        where = "последних годах Bybit устоявшихся монет" if mode.endswith("recent") else "ранней истории устоявшихся монет (Binance, 2018–2023)"
+        out = [f"# Поиск правил на новых активах — проверка на {where}", "",
+               f"Шаг 1 выбрал {len(picks)} правил на новых активах (молодые монеты или акции Bybit); проверка (прогон {early.get('run_id')}) — "
+               f"на {where}, которых этот поиск не видел. «Держится» — портфель топ-80 в плюсе, ≥ 55 % монет в плюсе и ≥ 20 % монет "
+               "с шансом везения ≤ 10 % (одно везение — около 10 %).", "",
+               f"**Держатся: {held} из {len(picks)}.**", "",
+               "| Правило | Параметры | Новые активы: средний доход в год | Проверка: топ-80, доход в год | Худшая просадка | "
+               "Монет в плюсе | Шанс везения ≤ 10 % | Итог |", "|---|---|---|---|---|---|---|---|"]
+    elif reverse:
         out = ["# Обратный поиск правил для всего рынка — итог", "",
                f"Шаг 1 выбрал {len(picks)} правил по ранней истории всех монет (Binance, 2018–2023); шаг 2 (прогон {early.get('run_id')}) "
                "проверил их на последних годах Bybit, которых этот поиск не видел. «Держится» — портфель топ-80 в плюсе, ≥ 55 % монет "

@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-06 — rule search on the new assets (research only)
+
+Owner: «продолжай вычисления и поиск новых стратегий на новых активах». `marketwide.yml` with `window: new` and
+`kinds: young|stock` runs the market-wide search on the new assets lab's candles (young coins or Bybit's stocks, at least
+60 days judged, `screener/marketwide.js --window new`) → `research/marketwide/new-<kind>/picks.json`; `prehistory.yml`
+with source `newyoung`/`newstock` examines the picks on the established coins, which this search never sees – the recent
+Bybit years and the early Binance history (`out: research/marketwide/new-<kind>/recent|early` →
+`RESULT-recent.md` / `RESULT-early.md`).
+
 ## 2026-12-06 — new assets lab: the champion rules on young coins and TradFi (research only)
 
 Owner: «продолжай вычисления и поиск новых стратегий на новых активах, не может быть такого что только представленные
