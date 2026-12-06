@@ -1,0 +1,101 @@
+name: deep-screen
+# Mass search for strategies like the champions (owner, 06.12.2026: «начинай массовые вычисление новых стратегий
+# подобных нашим чемпионам по показателям надёжности и доходности»). The daily universe screen's own search
+# (screener/screen.js swing: the same 10 rules on 2h–12h, the same seven checks, the same target–decoy acceptance at
+# a luck share ≤ 20 %, ranked by yearly return ÷ max drawdown × equity R²) with many more parameter draws per coin and
+# more decoy copies, so the luck mark is steadier. Research only: no server import, nothing trades, no redeploy;
+# the result goes to research/deep/. Candles come from the daily screen's cache (restore only, never saved here),
+# so the bot's relay is not used unless a shard's cache is missing.
+on:
+  workflow_dispatch:
+    inputs:
+      combos:
+        description: "Parameter draws per rule and coin (daily screen: 500)"
+        default: "3000"
+      decoys:
+        description: "Decoy copies of history (daily screen: 3)"
+        default: "10"
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: deep-screen
+  cancel-in-progress: false
+
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests
+      - name: The daily screen's coin list and shard layout
+        run: mkdir -p work/uni && cp research/universe/instruments.json work/uni/list.json
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/uni/candles
+          key: uni-candles-${{ matrix.shard }}-none
+          restore-keys: uni-candles-${{ matrix.shard }}-
+      - name: Candles only if the cache is missing
+        run: |
+          if [ -z "$(ls -A work/uni/candles 2>/dev/null)" ]; then
+            python -m aitrader.research.universe candles --out work/uni --shard ${{ matrix.shard }}
+          fi
+          ls work/uni/candles | wc -l
+      - name: The screen's search with more draws and more decoys
+        run: |
+          mkdir -p work/deep
+          node screener/screen.js --mode swing --data work/uni/candles --out work/deep/raw-${{ matrix.shard }}.json \
+            --top 5 --workers $(nproc) --decoys ${{ inputs.decoys }} --swing-combos ${{ inputs.combos }} \
+            --coins 0 --raw 1 2>&1 | tail -n 20
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deep-raw-${{ matrix.shard }}
+          path: work/deep/raw-${{ matrix.shard }}.json
+          retention-days: 14
+
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q requests
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: deep-raw-*
+          path: work/deep/raw
+      - name: Acceptance over all shards (no server import)
+        run: |
+          mkdir -p work/deep && cp research/universe/instruments.json work/deep/list.json
+          python -m aitrader.research.universe merge --out work/deep --raw work/deep/raw
+      - name: Report and commit
+        run: |
+          mkdir -p research/deep
+          cp work/deep/best.json research/deep/best.json
+          python scripts/deep_report.py research/deep/best.json research/universe/best.json config/demo-approvals.json \
+            "${{ inputs.combos }}" "${{ inputs.decoys }}" "${{ github.run_id }}" > research/deep/REPORT.md
+          cat research/deep/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/deep
+          git commit -q -m "deep-screen: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
