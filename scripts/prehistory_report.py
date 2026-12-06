@@ -59,9 +59,9 @@ def portfolio(curves: list[dict], trades_per_day: float) -> dict | None:
         rets = []
         for c in curves:
             k = day - c["d0"]
-            if 1 <= k < len(c["eq"]) and c["eq"][k - 1] and c["eq"][k] is not None:
-                rets.append(c["eq"][k] / c["eq"][k - 1] - 1)
-        r = sum(rets) / len(rets) if rets else 0.0
+            if 1 <= k < len(c["eq"]) and c["eq"][k - 1] and c["eq"][k - 1] > 0 and c["eq"][k] is not None:
+                rets.append(max(c["eq"][k] / c["eq"][k - 1] - 1, -1.0))   # a coin that lost everything stays at zero
+        r = max(sum(rets) / len(rets), -0.99) if rets else 0.0   # a coin's capital can cross zero (no liquidation in the engine)
         counts.append(len(rets))
         y = datetime.fromtimestamp(day * 86400, UTC).year
         years[y] = years.get(y, 1.0) * (1 + r)
@@ -71,7 +71,8 @@ def portfolio(curves: list[dict], trades_per_day: float) -> dict | None:
         eq.append(value)
     span = max((end - start) / 365.0, 1e-9)
     return {"coins": len(curves), "days": end - start, "from": start * 86_400_000, "to": end * 86_400_000,
-            "cagr": round((value ** (1 / span) - 1) * 100, 2), "dd": round(dd * 100, 2), "total": round((value - 1) * 100, 2),
+            "cagr": round((value ** (1 / span) - 1) * 100, 2) if value > 0 else -100.0, "dd": round(dd * 100, 2),
+            "total": round((value - 1) * 100, 2),
             "avg_coins": round(sum(counts) / len(counts), 1) if counts else 0, "trades_day": round(trades_per_day, 2),
             "years": {str(y): round((v - 1) * 100, 1) for y, v in sorted(years.items())},
             "curve": [[(start + 1 + i) * 86_400_000, round(v, 4)] for i, v in enumerate(eq) if i % 7 == 0 or i == len(eq) - 1]}
