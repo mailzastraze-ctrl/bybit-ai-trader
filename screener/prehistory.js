@@ -17,6 +17,7 @@
  *
  *   node screener/prehistory.js --configs FILE --data DIR --out FILE [--nulls 200] [--workers 4]
  *   DIR: PAIR__pre.json  { t, o, h, l, c, v (2h candles before the cutoff), cutoff, fund: {t, r}, source }
+ *   --judge-from YYYY-MM-DD: only the candles after it are judged (the single-asset split test)
  *   --min-days N: judged days needed (default 365; the new-assets lab uses 60 for young coins and stocks)
  *   --suffix recent: PAIR__recent.json, the screen's own Bybit window (for configurations taken to other coins)
  */
@@ -89,20 +90,23 @@ function examJob(job, opt) {
     const strat = E.STRATEGIES.find((x) => x.id === c.strategy);
     const x = { ...c.exits };
     const r = real[c.timeframe], n = r.n, d = r.d;
-    const span = n > WARM ? (d.t[n - 1] - d.t[WARM]) / 864e5 : 0;
-    const info = { id: c.id, from: n ? d.t[0] : null, judged_from: n > WARM ? d.t[WARM] : null, to: n ? d.t[n - 1] : null,
+    // --judge-from: only the candles after a split date count (the search saw the ones before it)
+    let from = WARM;
+    if (opt['judge-from']) { const jf = Date.parse(opt['judge-from'] + 'T00:00:00Z'); while (from < n - 1 && d.t[from] < jf) from++; }
+    const span = n > from ? (d.t[n - 1] - d.t[from]) / 864e5 : 0;
+    const info = { id: c.id, from: n ? d.t[0] : null, judged_from: n > from ? d.t[from] : null, to: n ? d.t[n - 1] : null,
       days: r2(span), cutoff: raw.cutoff, source: raw.source || null };
     if (!strat) return { c, info, status: 'unknown rule' };
-    if (n <= WARM || span < (+opt['min-days'] || MIN_DAYS)) return { c, info, status: 'short' };
+    if (n <= from || span < (+opt['min-days'] || MIN_DAYS)) return { c, info, status: 'short' };
     const settings = (dd) => ({ ...S.settings(x, dd), timeExitAtOpen: x.hold_at_open === true });
     const params = S.FAMILY[strat.id] ? S.symmetric(strat.id, { ...c.params }) : { ...c.params };
-    return { c, info, strat, settings, params, status: 'ok' };
+    return { c, info, strat, settings, params, status: 'ok', from };
   });
   for (const q of prep) {
     if (q.status !== 'ok') continue;
     const r = real[q.c.timeframe];
     try {
-      const run = E.run(r.d, q.strat, q.params, q.settings(r.d), r.o);
+      const run = E.run(r.d, q.strat, q.params, q.settings(r.d), { ...r.o, from: q.from });
       q.m = run.m; q.trades = run.bt.trades; q.eq = run.bt.eq; q.better = 0; q.nulls = 0; q.nullSharpe = [];
     } catch (e) { q.status = 'error'; q.error = String(e.message || e).slice(0, 160); }
   }
@@ -111,7 +115,7 @@ function examJob(job, opt) {
     const nul = build(R.nullHistory(raw, 9001 + s));
     for (const q of live) {
       const r = nul[q.c.timeframe];
-      const m = E.evaluate(r.d, q.strat, q.params, q.settings(r.d), r.o);
+      const m = E.evaluate(r.d, q.strat, q.params, q.settings(r.d), { ...r.o, from: q.from });
       if (!m) continue;
       q.nulls++; q.nullSharpe.push(m.sharpe);
       if (m.sharpe >= q.m.sharpe) q.better++;
@@ -126,9 +130,9 @@ function examJob(job, opt) {
     let curve;
     if (opt.curves) {   // daily equity (capital = 1) for the report's portfolio of one rule on many coins
       const d = real[q.c.timeframe].d, eq = q.eq, day = (t) => Math.floor(t / 864e5);
-      curve = { d0: day(d.t[WARM]), eq: [] };
+      curve = { d0: day(d.t[q.from]), eq: [] };
       for (let i = 0; i < eq.length; i++) {
-        const k = day(d.t[WARM + i]) - curve.d0;
+        const k = day(d.t[q.from + i]) - curve.d0;
         curve.eq[k] = +(eq[i] / 10000).toFixed(5);
       }
       for (let k = 1; k < curve.eq.length; k++) if (curve.eq[k] == null) curve.eq[k] = curve.eq[k - 1];

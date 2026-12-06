@@ -10,8 +10,11 @@ on:
         description: "Random parameter draws per rule and timeframe"
         default: "1000"
       window:
-        description: "early (search the early Binance history, test on Bybit) or recent (reverse: search the Bybit years, test on the early history)"
+        description: "early (search the early Binance history, test on Bybit), recent (reverse) or split (assets without early history: search Bybit before the split date)"
         default: "early"
+      split:
+        description: "window split only: the date that divides search and test"
+        default: "2025-12-01"
 
 permissions:
   contents: write
@@ -55,9 +58,13 @@ jobs:
           echo '[]' > work/none.json
           python scripts/prehistory_data.py --configs work/none.json --all --extra research/newassets/list.json \
             --instruments research/universe/instruments.json --shard ${{ matrix.shard }} \
-            --candles work/uni/candles,work/na/candles --out work/pre/data --window ${{ inputs.window }}
+            --candles work/uni/candles,work/na/candles --out work/pre/data \
+            --window ${{ inputs.window == 'split' && 'recent' || inputs.window }}
       - name: Search each asset on its early history
-        run: node screener/single.js --data work/pre/data --window ${{ inputs.window }} --per ${{ inputs.per }} --keep 3 --workers $(nproc) --out work/single/single-${{ matrix.shard }}.json
+        run: |
+          node screener/single.js --data work/pre/data --window ${{ inputs.window }} --split ${{ inputs.split }} \
+            --min-days ${{ inputs.window == 'split' && '365' || '730' }} --skip ${{ inputs.window == 'split' && 'research/single/picks.json' || 'none' }} \
+            --per ${{ inputs.per }} --keep 3 --workers $(nproc) --out work/single/single-${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
         with:
           name: single-${{ matrix.shard }}
@@ -81,6 +88,7 @@ jobs:
       - name: The picks for stage 2
         run: |
           OUT=research/single; [ "${{ inputs.window }}" = "recent" ] && OUT=research/single-rev
+          [ "${{ inputs.window }}" = "split" ] && OUT=research/single-split
           echo "OUT=$OUT" >> "$GITHUB_ENV"
           python scripts/single_merge.py work/single $OUT "${{ github.run_id }}" "${{ inputs.window }}"
           cat $OUT/REPORT.md >> "$GITHUB_STEP_SUMMARY"

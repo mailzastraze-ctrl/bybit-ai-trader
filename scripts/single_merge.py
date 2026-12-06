@@ -26,6 +26,7 @@ def _num(v, nd: int = 1) -> str:
 def main() -> None:
     raw, out, run_id = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
     rev = len(sys.argv) > 4 and sys.argv[4] == "recent"
+    split = len(sys.argv) > 4 and sys.argv[4] == "split"
     coins = []
     for f in sorted(raw.rglob("single-*.json")):
         coins += json.loads(f.read_text()).get("coins") or []
@@ -36,8 +37,10 @@ def main() -> None:
     (out / "picks.json").write_text(json.dumps({"created": now, "run_id": run_id, "picks": picks,
                                                 "coins": [{k: c.get(k) for k in ("pair", "days", "tested", "passed")} for c in coins]},
                                                ensure_ascii=False, indent=0))
-    lines = [("# Одиночные чемпионы, обратное направление — шаг 1: поиск на годах Bybit каждого актива" if rev else
-              "# Одиночные чемпионы — шаг 1: поиск на ранней истории каждого актива"), "",
+    title = ("# Одиночные чемпионы, обратное направление — шаг 1: поиск на годах Bybit каждого актива" if rev else
+             "# Одиночные чемпионы без ранней истории — шаг 1: поиск на годах Bybit до 01.12.2025" if split else
+             "# Одиночные чемпионы — шаг 1: поиск на ранней истории каждого актива")
+    lines = [title, "",
              f"Прогон {run_id}, {now}. Только исследование. Активов с ≥ 2 годами {'на Bybit' if rev else 'ранней истории'}: {len(searched)} "
              f"(из {len(coins)}). На каждом — {searched[0]['tested'] if searched else 0} вариантов. "
              "Кандидат: ≥ 30 сделок, в плюсе, прибыль ÷ убытки ≥ 1,3, просадка ≤ 35 %, в плюсе в обеих половинах периода. "

@@ -2,7 +2,7 @@
 checks in the daily universe screen and in the mass search, the demo's approved champions and the owner's own demo
 strategies. One row per configuration id, with the sources it came from.
 
-    python scripts/prehistory_configs.py OUT [universe,deep,champions,cross,picks,reverse,newyoung,newstock,single]
+    python scripts/prehistory_configs.py OUT [universe,deep,champions,cross,picks,reverse,newyoung,newstock,single,single-rev,single-split (+ -top)]
 
 cross: every configuration the last report confirmed on its own coin («✓ подтверждена»), every marked one of the mass
 search and the daily screen, the demo's champions and the owner's demo strategies, frozen, on every other coin of the
@@ -51,7 +51,8 @@ def collect(sources: set[str]) -> list[dict]:
             for r in xs or []:
                 add(r, "deep")
     for d, pre, exam_p in (("single", "single", "research/single/recent/report.json"),
-                           ("single-rev", "singlerev", "research/single-rev/early/report.json")):
+                           ("single-rev", "singlerev", "research/single-rev/early/report.json"),
+                           ("single-split", "singlesplit", "research/single-split/test/report.json")):
         if f"{d}-top" in sources:   # the picks with a luck chance ≤ 5 % in the first exam: again, with more nulls
             exam = {r["id"]: r for r in _load(exam_p).get("rows") or []}
             for r in _load(f"research/{d}/picks.json").get("picks") or []:
