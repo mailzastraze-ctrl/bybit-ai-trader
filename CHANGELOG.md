@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-06 — prehistory exam: the luck chance keeps 6 decimals; single-asset verdicts as data (research only)
+
+`screener/prehistory.js` rounded the luck chance to 3 decimals – harmless with 1000 nulls, but with 10 000 nulls a
+chance of 0.0014 became 0.001, slightly in the strategy's favour. It now keeps 6 decimals. `scripts/single_report.py`
+also writes `research/single/result.json` (every pick with its verdict) for the control room. First precise re-test
+(47683683612): 6 single-asset strategies pass the correction for ~300 checks – UMA Z-score 4h, JST Bollinger 2h and
+Z-score 2h, CHZ MACD 4h, ZEC MACD 6h, BNB MACD 12h; it is run again with the unrounded chance.
+
 ## 2026-12-06 — single-asset champions: first verdicts, a precise re-test, single-asset variants in the shadow (research only)
 
 Stage 1 (47682676870): 104 assets with ≥ 2 years of early history, ~22 000 variants each, 312 picks. Stage 2
