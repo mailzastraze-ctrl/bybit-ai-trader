@@ -34,9 +34,10 @@ OWNER_DEMO = {
     OWNER_UMA_BB: (UMA_PAIR, "2h", "Bollinger 20 / 2,75σ"),
     OWNER_FLOKI_ADX: (FLOKI_PAIR, "6h", "MACD 24/72/6 + адаптивный ADX"),
 }
-# The owner's own strategies that may open new Demo trades. Owner, 06.12.2026 22:42: «Ставь новый состав» – the demo
-# trades only the 11 single-asset strategies of config/demo-approvals.json; UMA Bollinger and FLOKI stay known (history,
-# charts, their open trades end on their own rules) but open nothing new. Sizing: 1/N of the wallet at 2x, N = 11.
+# The owner's own strategies that may open new Demo trades. Owner, 06.12.2026 22:42: «Ставь новый состав»; 07.12 00:11:
+# «Оставь только те стратегии в которых ты максимально уверен» – the demo trades only the single-asset strategies of
+# config/demo-approvals.json; UMA Bollinger and FLOKI stay known (history, charts, their open trades end on their own
+# rules) but open nothing new. Sizing: 1/N of the wallet at 2x, N = the approved strategies.
 OWNER_DEMO_ENTRIES: frozenset[str] = frozenset()
 
 
