@@ -27,12 +27,13 @@ The owner runs several Claude sessions on this project (trading system, 3D offic
   4 % stop-risk caps of the risk-sized mode do not apply in it. Real money: 1x, 8 % total / 4 % per side and the daily
   loss limit stay required unless he decides otherwise.
 - Switch the daily loss limit back on during the demo, or leave it off for real money. The owner switched it off on demo on 22.11; it is required before real money.
-- Change what trades on demo without the owner. **Since 07.12.2026 00:11 Oslo** (owner: «Оставь только те стратегии в которых ты
-  максимально уверен в надёжности») new entries only for `config/demo-approvals.json`: UMA Z-score 4h, SKL Z-score 1h, JST
-  Bollinger 2h – the strategies that pass the correction over every single-asset check of every direction together
-  (`research/single-pooled.json` «all»). Before (06.12 22:42, «Ставь новый состав»): 11 incl. LIT, whose result proved
-  to be another coin's data. ChatGPT's candidates join only if the owner's condition holds («если его находки
-  сопоставимы-добавь их»): the same clean out-of-sample evidence. The owner's `OWNER_DEMO`
+- Change what trades on demo without the owner. **Since 07.12.2026 00:29 Oslo** (owner: «Сделай уже нормальную систему сохрани
+  и количество монет чтобы торговля не была редкой … К 10 имеющимся нашим добавь минимум 2 стратегии от chat gpt») new
+  entries only for `config/demo-approvals.json`, 12 strategies: our 10 (UMA Z-score 4h, SKL Z-score 1h, JST Bollinger 2h,
+  VET, OG, BEL RSI 1h, ARPA Z-score 1h, CHZ MACD 4h, ZEC MACD 6h, BNB MACD 12h) and ChatGPT's MNT MACD 2h and SUI RSI 12h.
+  **Roster policy (same decision): the roster is stable.** New strategies are added on top after the same exam and the
+  owner's word, never swapped in; a strategy leaves only by the owner's word or for a proven data error (LIT, 07.12:
+  another coin's candles). Earlier: 07.12 00:11 three strategies; 06.12 22:42 the 11 incl. LIT. The owner's `OWNER_DEMO`
   (UMA Bollinger, FLOKI) open nothing new (`OWNER_DEMO_ENTRIES` empty). A new screen or search updates the evidence, never
   the roster. Before (06.12, «б) Закрепить вчерашний состав»): CAKE, MNT, ATH, ETHFI plus UMA and FLOKI. Earlier: since 29.11 the coin desks of experiment 2 (`aitrader/desks.py`,
   every Bybit coin with its best strategy from the universe screen, frozen; a new choice = `DESK_EPOCH`, only with his OK). The monthly core (`core-*`) is off on demo by his
