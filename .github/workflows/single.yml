@@ -9,6 +9,9 @@ on:
       per:
         description: "Random parameter draws per rule and timeframe"
         default: "1000"
+      window:
+        description: "early (search the early Binance history, test on Bybit) or recent (reverse: search the Bybit years, test on the early history)"
+        default: "early"
 
 permissions:
   contents: write
@@ -52,9 +55,9 @@ jobs:
           echo '[]' > work/none.json
           python scripts/prehistory_data.py --configs work/none.json --all --extra research/newassets/list.json \
             --instruments research/universe/instruments.json --shard ${{ matrix.shard }} \
-            --candles work/uni/candles,work/na/candles --out work/pre/data
+            --candles work/uni/candles,work/na/candles --out work/pre/data --window ${{ inputs.window }}
       - name: Search each asset on its early history
-        run: node screener/single.js --data work/pre/data --per ${{ inputs.per }} --keep 3 --workers $(nproc) --out work/single/single-${{ matrix.shard }}.json
+        run: node screener/single.js --data work/pre/data --window ${{ inputs.window }} --per ${{ inputs.per }} --keep 3 --workers $(nproc) --out work/single/single-${{ matrix.shard }}.json
       - uses: actions/upload-artifact@v4
         with:
           name: single-${{ matrix.shard }}
@@ -77,12 +80,14 @@ jobs:
           path: work/single
       - name: The picks for stage 2
         run: |
-          python scripts/single_merge.py work/single research/single "${{ github.run_id }}"
-          cat research/single/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          OUT=research/single; [ "${{ inputs.window }}" = "recent" ] && OUT=research/single-rev
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          python scripts/single_merge.py work/single $OUT "${{ github.run_id }}" "${{ inputs.window }}"
+          cat $OUT/REPORT.md >> "$GITHUB_STEP_SUMMARY"
       - name: Commit
         run: |
           git config user.name "aitrader-research-lab"
           git config user.email "aitrader-research-lab@users.noreply.github.com"
-          git add research/single/REPORT.md research/single/picks.json
-          git commit -q -m "single: stage 1 run ${{ github.run_id }} [skip ci]" || exit 0
+          git add $OUT/REPORT.md $OUT/picks.json
+          git commit -q -m "single (${{ inputs.window }}): stage 1 run ${{ github.run_id }} [skip ci]" || exit 0
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done

@@ -12,5 +12,13 @@
   "~ кандидат": "net > 0 and luck chance ≤ 5 %",
   "✗ не держится": "otherwise"
  },
- "not_decided_here": "nothing trades; the demo roster is the owner's"
+ "not_decided_here": "nothing trades; the demo roster is the owner's",
+ "reverse": {
+  "registered": "2026-12-06 ~18:40 UTC, before its first run",
+  "owner": "06.12.2026: «Продолжай работу»",
+  "why": "the opposite direction: each asset searched on its own Bybit years, the picks tested on its early Binance history; an asset where the same kind of strategy wins in both directions has the strongest evidence",
+  "stage1": "single.yml window recent: the same search and candidate rules on the asset's Bybit candles (≥ 730 days judged) → research/single-rev/picks.json",
+  "stage2": "prehistory.yml, source single-rev, window early, 1000 nulls, min_days 365 → research/single-rev/early; the picks ≤ 5 % again with 10 000 nulls (single-rev-top) → research/single-rev/precise; verdicts as in the forward direction → research/single-rev/RESULT.md",
+  "both": "an asset counts as confirmed in both directions when a ✓ or ✓✓ strategy of the same rule family appears in both research/single/RESULT.md and research/single-rev/RESULT.md"
+ }
 }

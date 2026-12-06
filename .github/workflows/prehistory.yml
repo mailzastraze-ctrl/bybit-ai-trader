@@ -113,6 +113,10 @@ jobs:
             python scripts/marketwide_report.py research/marketwide/picks.json $OUT/report.json research/marketwide/RESULT.md
             cat research/marketwide/RESULT.md >> "$GITHUB_STEP_SUMMARY"
           fi
+          if { [ "$OUT" = "research/single-rev/early" ] || [ "$OUT" = "research/single-rev/precise" ]; } && [ -f research/single-rev/picks.json ]; then
+            python scripts/single_report.py research/single-rev/picks.json research/single-rev/early/report.json research/single-rev/RESULT.md research/single-rev/precise/report.json rev
+            cat research/single-rev/RESULT.md >> "$GITHUB_STEP_SUMMARY"
+          fi
           if { [ "$OUT" = "research/single/recent" ] || [ "$OUT" = "research/single/precise" ]; } && [ -f research/single/picks.json ]; then
             python scripts/single_report.py research/single/picks.json research/single/recent/report.json research/single/RESULT.md research/single/precise/report.json
             cat research/single/RESULT.md >> "$GITHUB_STEP_SUMMARY"
@@ -135,5 +139,6 @@ jobs:
           [ -f research/marketwide/reverse/RESULT.md ] && git add research/marketwide/reverse/RESULT.md
           git add research/marketwide/new-*/RESULT-*.md 2>/dev/null || true
           [ -f research/single/RESULT.md ] && git add research/single/RESULT.md research/single/result.json
+          [ -f research/single-rev/RESULT.md ] && git add research/single-rev/RESULT.md research/single-rev/result.json
           git commit -q -m "prehistory (${{ inputs.window }}): run ${{ github.run_id }} [skip ci]" || exit 0
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done

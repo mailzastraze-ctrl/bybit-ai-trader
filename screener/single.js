@@ -9,6 +9,9 @@
  * years, which this search never sees (prehistory.yml, source single, window recent).
  *
  *   node screener/single.js --data work/pre/data --per 1000 --keep 3 --out FILE [--workers 4]
+ *
+ * Reverse direction (--window recent): the same search on each asset's own Bybit years (PAIR__recent.json); the picks
+ * go to the asset's early Binance history, which that search never sees (prehistory.yml, source single-rev, window early).
  */
 'use strict';
 const fs = require('fs');
@@ -28,6 +31,7 @@ const RULES = { trades: 30, pf: 1.3, dd: 35 };
 function coinJob(j, opt) {
   const raw = JSON.parse(fs.readFileSync(j.file, 'utf8'));
   const out = { pair: j.pair, days: 0, tested: 0, passed: 0, picks: [] };
+  const minDays = +opt['min-days'] || MIN_DAYS;
   const cands = [];
   for (const tf of Object.keys(TFS)) {
     const iv = String(TFS[tf]);
@@ -37,7 +41,7 @@ function coinJob(j, opt) {
     if (n <= WARM + 50) continue;
     const days = (d.t[n - 1] - d.t[WARM]) / 864e5;
     out.days = Math.max(out.days, days);
-    if (days < MIN_DAYS) continue;
+    if (days < minDays) continue;
     const mid = d.t[WARM] + (d.t[n - 1] - d.t[WARM]) / 2;
     const o = { from: WARM, to: n - 1, iv, fundBar: d._fund };
     for (const sid of Object.keys(S.FAMILY)) {
@@ -74,16 +78,17 @@ function coinJob(j, opt) {
 }
 
 function parse() {
-  const a = process.argv.slice(2), o = { per: 1000, keep: 3, workers: os.cpus().length };
+  const a = process.argv.slice(2), o = { per: 1000, keep: 3, workers: os.cpus().length, window: 'early' };
   for (let i = 0; i < a.length; i += 2) o[a[i].replace(/^--/, '')] = isNaN(+a[i + 1]) ? a[i + 1] : +a[i + 1];
   return o;
 }
 
 if (isMainThread && require.main === module) {
   const opt = parse();
-  const jobs = fs.readdirSync(opt.data).filter((f) => f.endsWith('__pre.json')).map((f) => {
+  const suffix = opt.window === 'recent' ? '__recent.json' : '__pre.json';
+  const jobs = fs.readdirSync(opt.data).filter((f) => f.endsWith(suffix)).map((f) => {
     const file = path.join(opt.data, f);
-    return { file, pair: JSON.parse(fs.readFileSync(file, 'utf8')).pair || f.replace(/__pre\.json$/, '') };
+    return { file, pair: JSON.parse(fs.readFileSync(file, 'utf8')).pair || f.replace(suffix, '') };
   });
   const out = { created: new Date().toISOString(), per: opt.per, keep: opt.keep, coins: [] };
   const t0 = Date.now();

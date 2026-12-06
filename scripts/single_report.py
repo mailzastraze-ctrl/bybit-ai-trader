@@ -1,7 +1,7 @@
 """Single-asset champions, stage 2 verdicts (research/single/protocol.json): each pick of stage 1 (chosen on the
 asset's early Binance history) on the same asset's Bybit years, which the search never saw.
 
-    python scripts/single_report.py PICKS EXAM_REPORT OUT_MD [PRECISE_REPORT]
+    python scripts/single_report.py PICKS EXAM_REPORT OUT_MD [PRECISE_REPORT] [rev]
 
 PRECISE_REPORT: the picks with a luck chance ≤ 5 % run again against 10 000 nulls (prehistory.yml, source single-top);
 1 000 nulls cannot show a luck chance under 0.1 %, which the correction for ~300 checks needs. Their precise luck chance
@@ -27,6 +27,7 @@ def main() -> None:
     picks = json.loads(Path(sys.argv[1]).read_text())
     exam = json.loads(Path(sys.argv[2]).read_text())
     rows = [r for r in exam.get("rows") or [] if "single" in r.get("sources", [])]
+    rev = len(sys.argv) > 5 and sys.argv[5] == "rev"
     precise = {}
     if len(sys.argv) > 4 and Path(sys.argv[4]).exists():
         doc = json.loads(Path(sys.argv[4]).read_text())
@@ -51,17 +52,18 @@ def main() -> None:
             r["single"] = "мало данных"
     n = len(judged)
     cnt = {k: sum(1 for r in rows if r["single"] == k) for k in ("✓✓ очень сильный", "✓ сильный", "~ кандидат", "✗ не держится", "мало данных")}
-    out = ["# Одиночные чемпионы — итог", "",
-           f"Шаг 1 ({picks.get('run_id')}) выбрал до 3 стратегий на каждом активе по его ранней истории (Binance, до Bybit). Шаг 2 "
-           f"(прогон {exam.get('run_id')}) проверил каждую на годах Bybit этого же актива, которых поиск не видел, против "
+    out = [("# Одиночные чемпионы, обратное направление — итог" if rev else "# Одиночные чемпионы — итог"), "",
+           f"Шаг 1 ({picks.get('run_id')}) выбрал до 3 стратегий на каждом активе по " + ("его годам Bybit" if rev else "его ранней истории (Binance, до Bybit)") +
+           f". Шаг 2 (прогон {exam.get('run_id')}) проверил каждую на " + ("ранней истории Binance" if rev else "годах Bybit") + " этого же актива, которых поиск не видел, против "
            f"{exam.get('nulls')} «пустых» копий истории" + (f" (лучшие {len(precise)} — ещё раз против 10 000 копий, чтобы шанс везения "
            "можно было измерить точнее 0,1 %)" if precise else "") + f". Проверено {n} стратегий на {len({r['pair'] for r in judged})} активах.", "",
            f"- **✓✓ очень сильный** — в плюсе, прибыль ÷ убытки ≥ 1,3, шанс везения ≤ 1 % и проходит поправку на число проверок: **{cnt['✓✓ очень сильный']}**;",
            f"- ✓ сильный — то же без поправки: {cnt['✓ сильный']} (одно везение дало бы около {_num(n * STRONG_P, 0)});",
            f"- ~ кандидат — в плюсе, шанс везения ≤ 5 %: {cnt['~ кандидат']} (везение — около {_num(n * CAND_P, 0)});",
            f"- ✗ не держится: {cnt['✗ не держится']}; мало сделок на Bybit: {cnt['мало данных']}.", "",
-           "| Актив | Стратегия | Ранняя история: доход в год / просадка | Bybit (проверка): период | Сделок | Доход в год | Прибыль ÷ убытки | "
-           "Просадка | Шанс везения | Итог |", "|---|---|---|---|---|---|---|---|---|---|"]
+           ("| Актив | Стратегия | Bybit (выбор): доход в год / просадка | Ранняя история (проверка): период | Сделок | Доход в год | Прибыль ÷ убытки | "
+            if rev else "| Актив | Стратегия | Ранняя история: доход в год / просадка | Bybit (проверка): период | Сделок | Доход в год | Прибыль ÷ убытки | ")
+           + "Просадка | Шанс везения | Итог |", "|---|---|---|---|---|---|---|---|---|---|"]
     order = {"✓✓ очень сильный": 0, "✓ сильный": 1, "~ кандидат": 2, "✗ не держится": 3, "мало данных": 4}
     show = sorted((r for r in rows if order[r["single"]] <= 2), key=lambda r: (order[r["single"]], r["prehistory"]["p_null"]))
     for r in show:

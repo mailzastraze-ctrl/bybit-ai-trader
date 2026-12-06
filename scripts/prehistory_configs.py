@@ -50,16 +50,18 @@ def collect(sources: set[str]) -> list[dict]:
         for xs in (_load("research/deep/best.json").get("coins") or {}).values():
             for r in xs or []:
                 add(r, "deep")
-    if "single-top" in sources:   # the picks with a luck chance ≤ 5 % in the first exam: again, with more nulls
-        exam = {r["id"]: r for r in _load("research/single/recent/report.json").get("rows") or []}
-        for r in _load("research/single/picks.json").get("picks") or []:
-            cid = f"single-{r['id']}@{r['pair'].split('/')[0]}"
-            p = ((exam.get(cid) or {}).get("prehistory") or {}).get("p_null")
-            if p is not None and p <= 0.05:
-                add(r | {"id": cid}, "single")
-    if "single" in sources:   # the single-asset champions' picks, each on its own asset
-        for r in _load("research/single/picks.json").get("picks") or []:
-            add(r | {"id": f"single-{r['id']}@{r['pair'].split('/')[0]}"}, "single")
+    for d, pre, exam_p in (("single", "single", "research/single/recent/report.json"),
+                           ("single-rev", "singlerev", "research/single-rev/early/report.json")):
+        if f"{d}-top" in sources:   # the picks with a luck chance ≤ 5 % in the first exam: again, with more nulls
+            exam = {r["id"]: r for r in _load(exam_p).get("rows") or []}
+            for r in _load(f"research/{d}/picks.json").get("picks") or []:
+                cid = f"{pre}-{r['id']}@{r['pair'].split('/')[0]}"
+                p = ((exam.get(cid) or {}).get("prehistory") or {}).get("p_null")
+                if p is not None and p <= 0.05:
+                    add(r | {"id": cid}, "single")
+        if d in sources:   # the single-asset champions' picks, each on its own asset
+            for r in _load(f"research/{d}/picks.json").get("picks") or []:
+                add(r | {"id": f"{pre}-{r['id']}@{r['pair'].split('/')[0]}"}, "single")
     if "universe" in sources:
         for xs in (_load("research/universe/best.json").get("coins") or {}).values():
             for r in xs or []:
