@@ -1,0 +1,165 @@
+/* Единый стиль всех страниц компании (пульт, база стратегий, графики монет, бэктесты).
+   Здесь — цвета, шрифты и общие элементы; раскладка пульта — в control.css.
+   Цвета данных: синий — итог, зелёный/красный — прибыль/убыток (всегда вместе со знаком + / −). */
+:root {
+  color-scheme: dark;
+  /* поверхности */
+  --bg: #0c0d0f;
+  --surface: #141619;
+  --surface-2: #1a1d21;
+  --surface-3: #23272c;
+  --line: #24282d;
+  --line-2: #33383f;
+  /* текст */
+  --text: #eef0f3;
+  --text-2: #b7bdc6;
+  --muted: #838b96;
+  --faint: #5c636d;
+  /* акцент и данные */
+  --accent: #338ced;
+  --accent-text: #6aabf1;
+  --accent-soft: rgba(51, 140, 237, .14);
+  --violet: #9887ef;
+  --aqua: #00a888;
+  --pos: #30c552;
+  --neg: #f0646a;
+  --pos-soft: rgba(48, 197, 82, .13);
+  --neg-soft: rgba(240, 100, 106, .13);
+  /* состояния (только со значком или словом) */
+  --good: #0aac23;
+  --warn: #fbb315;
+  --serious: #f18a59;
+  --crit: #dc3c3d;
+  --warn-soft: rgba(251, 179, 21, .13);
+  /* графики на холсте */
+  --chart-bg: #101215;
+  --chart-grid: #1d2126;
+  --chart-text: #7f8792;
+  /* форма */
+  --r-sm: 6px;
+  --r: 10px;
+  --r-lg: 14px;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .025) inset, 0 8px 24px -16px rgba(0, 0, 0, .6);
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* старые имена, на которые опираются скрипты страниц */
+  --card: var(--surface);
+  --card2: var(--surface-2);
+  --text2: var(--text-2);
+  --line2: var(--line-2);
+  --blue: var(--accent);
+  --blue-soft: var(--accent-soft);
+  --good-t: var(--pos);
+  --crit-t: var(--neg);
+  --panel: var(--surface);
+  --panel2: var(--surface-2);
+  --dim: var(--muted);
+}
+
+/* ------------------------------------------------------------------ основа */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 13.5px/1.5 var(--font); font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+a { color: var(--accent-text); text-decoration: none; }
+a:hover { color: var(--text); }
+::selection { background: rgba(51, 140, 237, .35); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+* { scrollbar-width: thin; scrollbar-color: var(--line-2) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--faint); }
+::-webkit-scrollbar-track { background: transparent; }
+
+.num, td.r, th.r { font-variant-numeric: tabular-nums; font-feature-settings: "tnum", "cv11"; }
+.mono { font-family: var(--mono); font-size: 12px; }
+.pos { color: var(--pos); }
+.neg { color: var(--neg); }
+.dim { color: var(--muted); }
+.warn-t { color: var(--warn); }
+b, strong { font-weight: 600; }
+
+/* ------------------------------------------------------------------ элементы */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+  border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface-2); color: var(--text);
+  font: inherit; font-size: 12.5px; font-weight: 500; line-height: 1.3; cursor: pointer; text-decoration: none;
+  transition: border-color .15s, background .15s;
+}
+.btn:hover { border-color: var(--faint); background: var(--surface-3); color: var(--text); }
+.btn.on { background: var(--pos-soft); border-color: rgba(48, 197, 82, .55); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--text-2); }
+.btn-ghost:hover { background: var(--surface-2); border-color: var(--line); }
+.btn[hidden] { display: none; }
+
+.seg {
+  display: inline-flex; gap: 2px; padding: 2px; background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 9px; vertical-align: middle;
+}
+.seg button {
+  background: none; border: 0; color: var(--muted); font: inherit; font-size: 12px; font-weight: 500;
+  padding: 4px 10px; border-radius: 7px; cursor: pointer; white-space: nowrap; transition: color .15s, background .15s;
+}
+.seg button:hover { color: var(--text); }
+.seg button.on { background: var(--surface-3); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, .35); }
+
+.pill {
+  display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 99px;
+  font-size: 11.5px; font-weight: 500; line-height: 1.45; white-space: nowrap;
+  background: var(--surface-3); color: var(--text-2); border: 0;
+}
+.pill.good, .pill.live { background: var(--pos-soft); color: var(--pos); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.crit { background: var(--neg-soft); color: var(--neg); }
+.pill.blue, .pill.wait { background: var(--accent-soft); color: var(--accent-text); }
+.pill.off { background: var(--surface-2); color: var(--muted); }
+
+input, select, textarea {
+  background: var(--surface-2); color: var(--text); border: 1px solid var(--line-2); border-radius: 8px;
+  font: inherit; font-size: 13px; padding: 6px 10px; transition: border-color .15s;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+input::placeholder { color: var(--faint); }
+
+table { width: 100%; border-collapse: collapse; }
+th { font-weight: 500; color: var(--muted); font-size: 11.5px; text-align: left; letter-spacing: .1px; }
+td { vertical-align: middle; }
+
+.empty { color: var(--muted); padding: 22px 6px; text-align: center; font-size: 13px; }
+.tip {
+  position: fixed; pointer-events: none; z-index: 60; display: none; white-space: nowrap;
+  background: rgba(16, 18, 21, .97); border: 1px solid var(--line-2); border-radius: 9px; padding: 7px 10px;
+  font-size: 12px; color: var(--text); box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+}
+
+/* ------------------------------------------------------------------ шапка (общая для страниц) */
+.app-head {
+  position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 18px;
+  padding: 0 22px; min-height: 58px; background: rgba(12, 13, 15, .86);
+  -webkit-backdrop-filter: saturate(140%) blur(12px); backdrop-filter: saturate(140%) blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 14.5px; letter-spacing: .1px; white-space: nowrap; color: var(--text); }
+.brand small { display: block; font-weight: 450; font-size: 11px; color: var(--muted); letter-spacing: 0; }
+.logo {
+  width: 30px; height: 30px; border-radius: 9px; flex: none; display: grid; place-items: center;
+  background: linear-gradient(140deg, #3a8ff0 0%, #6f6ee8 55%, #9887ef 100%);
+  font-size: 12px; font-weight: 800; color: #fff; letter-spacing: .3px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .08) inset, 0 4px 14px -4px rgba(51, 140, 237, .6);
+}
+.navlinks { display: flex; gap: 2px; align-items: center; }
+.navlinks a, .navlinks button {
+  background: none; border: 0; color: var(--text-2); font: inherit; font-size: 13px; font-weight: 500;
+  padding: 7px 12px; border-radius: 8px; cursor: pointer; white-space: nowrap; transition: color .15s, background .15s;
+}
+.navlinks a:hover, .navlinks button:hover { color: var(--text); background: var(--surface-2); }
+.navlinks .on { color: var(--text); background: var(--surface-3); }
+.navlinks .ext::after { content: " ↗"; color: var(--muted); font-size: 11px; }
+
+/* ------------------------------------------------------------------ свечной график и бэктест (chart.js, backtest.js) */
+.tc-wrap, .bt-cv { border: 1px solid var(--line); }
+.tc-bar button, .bt-f button { transition: border-color .15s, background .15s; }

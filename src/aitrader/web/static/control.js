@@ -57,6 +57,7 @@ function renderHeader() {
   const ks = ov.kill_switch, paused = ov.entries_paused;
   chip("#chRisk", ks ? "crit" : paused ? "warn" : "good", ks ? "Аварийный стоп" : paused ? "Входы на паузе" : "Риск в норме");
   S.updated = new Date();
+  if ($("#updClock")) $("#updClock").textContent = `обновлено ${S.updated.toLocaleTimeString("ru-RU")}`;
 }
 function kpi(label, value, sub, k = "") { return `<div class="kpi"><div class="l">${esc(label)}</div><div class="v num ${k}">${value}</div><div class="s">${sub}</div></div>`; }
 function renderKpis() {
@@ -284,21 +285,11 @@ function lineChart(el, pts, fmtV, fmtT, label) {
 const fmtDate = (t, span) => { const d = new Date(t); return span > 2 * 864e5 ? d.toLocaleDateString("ru-RU", {day: "numeric", month: "short"}) : d.toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit"}); };
 function renderEquity() {
   if (S.tab !== "overview") return;
-  const since = S.eqHours ? Date.now() - S.eqHours * 3600e3 : 0, sy = S.ov?.system;
-  if (sy?.curve?.length) {  // the system's own trades, cumulative (never the account balance)
-    const pts = sy.curve.map(([t, v]) => ({t: new Date(t).getTime(), v: +v})).filter((p) => p.t >= since || !S.eqHours);
-    lineChart($("#eqChart"), pts.length > 1 ? pts : sy.curve.map(([t, v]) => ({t: new Date(t).getTime(), v: +v})), (v) => sgnUsd(v), fmtDate,
-              "Сделок системы пока нет.");
-    if ($("#eqSub")) $("#eqSub").textContent = `с ${new Date(sy.since).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})} · просадка ${sgnUsd(-sy.max_dd)} · средняя прибыль ${sy.avg_win != null ? sgnUsd(sy.avg_win) : "—"}, средний убыток ${sy.avg_loss != null ? sgnUsd(sy.avg_loss) : "—"}`;
-    return;
-  }
-  const all = (S.ov?.equity || []).filter((r) => r.equity > 0);
-  const pts = all.filter((r) => new Date(r.ts).getTime() >= since).map((r) => ({t: new Date(r.ts).getTime(), v: +r.equity}));
-  lineChart($("#eqChart"), pts, (v) => nf(v, 0), fmtDate, "Копим снимки капитала (каждые 10 минут).");
+  // the system's own result marked to market every hour, with its drawdown (static/equity.js, /api/system/curve)
+  if (window.EquityChart) { EquityChart.mount($("#eqChart")); return; }
+  const sy = S.ov?.system;
+  if (sy?.curve?.length) lineChart($("#eqChart"), sy.curve.map(([t, v]) => ({t: new Date(t).getTime(), v: +v})), (v) => sgnUsd(v), fmtDate, "Сделок системы пока нет.");
 }
-document.querySelectorAll("#eqRange button").forEach((b) => b.onclick = () => {
-  document.querySelectorAll("#eqRange button").forEach((x) => x.classList.toggle("on", x === b)); S.eqHours = +b.dataset.h; renderEquity();
-});
 
 // ---------------------------------------------------------------------------- позиции
 function sleeveOf(tag) { return (S.ov?.manifest?.sleeves || []).find((s) => s.id === tag) || (S.strats?.strategies || []).find((s) => s.id === tag); }
@@ -435,6 +426,7 @@ function openCard(c) {
 }
 function closeDrawer() { $("#drawer").classList.remove("open", "wide"); if (S.chart) { S.chart.destroy(); S.chart = null; } if (S.bt) { S.bt.destroy(); S.bt = null; } }
 $("#dx").onclick = closeDrawer;
+if ($("#shade")) $("#shade").onclick = closeDrawer;
 addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
 // one candle chart for a coin: demo trades + each strategy's backtest on history (static/chart.js)
 function bindCharts(root) {  // rows with data-chart open the coin's chart focused on that trade

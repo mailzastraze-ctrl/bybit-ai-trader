@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 2026-12-06 — control room design patch and the system's return hour by hour (read-only)
+
+Owner: «Проработай весь проект в плане дизайна и интерфейса, сделай большой качественный патч улучшения визуала» and,
+about the return chart, «почему он не сложный с почасовыми изменениями и скачками, чтобы видеть полностью объективно
+доходно-просадочные показатели». The old chart had one point per closed trade joined by straight lines, so a position's
+dip between two closes never showed (its drawdown counted closes only). New `/api/system/curve` (`web/syscurve.py`):
+the system's own trades (same filter as every figure) marked to market on every 1h or 15m Bybit candle since the clean
+start – closed P&L + open positions at the candle close minus the taker fee both ways, plus the deepest point inside each
+candle (adverse extreme), and "now" from the bot's own open P&L; cached a minute, read-only. New card «Доходность
+системы по часам» (`static/equity.js`): curve with closed-only line, inside-the-hour band, entries and exits, the change
+of every step, the drawdown from peak, 8 figures for the window (result, max drawdown by hour vs by closes, deepest
+inside a step, now from peak, longest below peak, best/worst step and day, return to drawdown), 24 h / 7 / 30 days / all,
+1 h / 15 min, drag to zoom, a step table and CSV. One design for every page: `static/theme.css` (colours, type,
+controls; the candle chart and backtest canvases take their colours from it) and `static/control.css` (the control
+room's layout, moved out of `control.html`); new header, overview order (status → figures → return → positions →
+roster → results → research), group titles, drawer with backdrop, the strategy base on the same theme. Demo trading
+unchanged; deployed right away under the owner's rule of 06.12.
 ## 2026-12-06 — the 12 single-asset champions join the shadow before its start (research only)
 
 Precise re-test with unrounded luck chances (47684241837): 2 single-asset strategies pass the correction for ~300 checks –

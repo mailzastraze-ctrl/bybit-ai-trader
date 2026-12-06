@@ -169,6 +169,18 @@ def overview() -> dict:
     }
 
 
+@app.get("/api/system/curve", dependencies=[Depends(auth)])
+def system_curve(tf: str = "1h") -> dict:
+    """The system's result step by step (owner, 06.12): closed trades plus open positions marked to market on
+    every candle, and the deepest point inside each candle – the honest return and drawdown (web/syscurve.py)."""
+    from aitrader.web import syscurve
+    if tf not in syscurve.STEPS:
+        raise HTTPException(400, f"step must be one of {', '.join(syscurve.STEPS)}")
+    c = ft()
+    positions = (_safe(c.status) or []) if c.ping() else []
+    return syscurve.cached(reg(), positions, tf)
+
+
 @app.get("/api/trades", dependencies=[Depends(auth)])
 def trades(limit: int = 300, all: int = 0) -> dict:  # noqa: A002 – query parameter name
     """Closed trades of the system since the clean start (`aitrader.perf`); `all=1` – every trade

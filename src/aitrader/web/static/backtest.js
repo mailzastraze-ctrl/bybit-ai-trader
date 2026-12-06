@@ -4,7 +4,9 @@
 // table – a click on a trade shows it on the candle chart above (static/chart.js). Read-only.
 (() => {
   "use strict";
-  const C = {bg: "#13171c", grid: "#20262e", text: "#8b95a1", up: "#2fbf71", down: "#ef5350", line: "#7aa7ff", gold: "#f0b429"};
+  const tv = (n, f) => (getComputedStyle(document.documentElement).getPropertyValue(n).trim() || f);  // colours of theme.css
+  const C = {bg: tv("--chart-bg", "#13171c"), grid: tv("--chart-grid", "#20262e"), text: tv("--chart-text", "#8b95a1"), up: tv("--pos", "#2fbf71"),
+             down: tv("--neg", "#ef5350"), line: tv("--accent-text", "#7aa7ff"), gold: tv("--warn", "#f0b429")};
   const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const nf = (v, d = 2) => (v == null || !isFinite(+v)) ? "—" : (+v).toLocaleString("ru-RU", {minimumFractionDigits: d, maximumFractionDigits: d});
   const pc = (v, d = 1) => (v == null || !isFinite(+v)) ? "—" : `${+v > 0 ? "+" : ""}${nf(v, d)}%`;
@@ -189,23 +191,23 @@
     return {destroy() { alive = false; ro.disconnect(); el.innerHTML = ""; }};
   }
 
-  const css = `.bt{margin-top:14px}.bt-msg{color:#8b95a1;font-size:13px;padding:14px 0}
-  .bt-src{font-size:12px;color:#8b95a1;line-height:1.5;margin-bottom:10px}
+  const css = `.bt{margin-top:14px}.bt-msg{color:var(--muted,#8b95a1);font-size:13px;padding:14px 0}
+  .bt-src{font-size:12px;color:var(--muted,#8b95a1);line-height:1.5;margin-bottom:10px}
   .bt-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px}
-  .bt-tiles>div{background:#1b2129;border:1px solid #2a313b;border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
-  .bt-tiles span{font-size:11px;color:#8b95a1}.bt-tiles b{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums;color:#e6e9ed}.bt-tiles i{font-style:normal;font-size:11px;color:#8b95a1}
-  .bt .pos{color:#2fbf71}.bt .neg{color:#ef5350}.bt .dim{color:#8b95a1}
-  .bt table{width:100%;border-collapse:collapse;font-size:12.5px}.bt th{font-weight:500;color:#8b95a1;text-align:left;padding:5px 8px;border-bottom:1px solid #2a313b;white-space:nowrap;position:sticky;top:0;background:#141413}
-  .bt td{padding:5px 8px;border-bottom:1px solid #1f252d;white-space:nowrap;font-variant-numeric:tabular-nums}.bt .r{text-align:right}
-  .bt-seg{margin-bottom:4px}.bt-note{font-size:11.5px;color:#8b95a1;margin:4px 0 12px;line-height:1.5}
-  .bt-h{font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:#c3c2b7;margin:12px 0 6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+  .bt-tiles>div{background:var(--surface-2,#1b2129);border:1px solid var(--line-2,#2a313b);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+  .bt-tiles span{font-size:11px;color:var(--muted,#8b95a1)}.bt-tiles b{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums;color:var(--text,#e6e9ed)}.bt-tiles i{font-style:normal;font-size:11px;color:var(--muted,#8b95a1)}
+  .bt .pos{color:#2fbf71}.bt .neg{color:#ef5350}.bt .dim{color:var(--muted,#8b95a1)}
+  .bt table{width:100%;border-collapse:collapse;font-size:12.5px}.bt th{font-weight:500;color:var(--muted,#8b95a1);text-align:left;padding:5px 8px;border-bottom:1px solid var(--line-2,#2a313b);white-space:nowrap;position:sticky;top:0;background:var(--surface,#141413)}
+  .bt td{padding:5px 8px;border-bottom:1px solid var(--line,#1f252d);white-space:nowrap;font-variant-numeric:tabular-nums}.bt .r{text-align:right}
+  .bt-seg{margin-bottom:4px}.bt-note{font-size:11.5px;color:var(--muted,#8b95a1);margin:4px 0 12px;line-height:1.5}
+  .bt-h{font-size:12px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--text-2,#c3c2b7);margin:12px 0 6px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
   .bt-h .dim{text-transform:none;letter-spacing:0;font-weight:400}
   .bt-f{margin-left:auto;display:inline-flex;gap:3px;flex-wrap:wrap;text-transform:none;letter-spacing:0}
-  .bt-f button{background:#1b2129;border:1px solid #2a313b;color:#b8c0ca;font:inherit;font-size:12px;font-weight:400;padding:3px 9px;border-radius:6px;cursor:pointer}.bt-f button.on{border-color:#3987e5;color:#fff;background:#1d3150}
+  .bt-f button{background:var(--surface-2,#1b2129);border:1px solid var(--line-2,#2a313b);color:var(--text-2,#b8c0ca);font:inherit;font-size:12px;font-weight:400;padding:3px 9px;border-radius:6px;cursor:pointer}.bt-f button.on{border-color:var(--accent,#3987e5);color:#fff;background:var(--accent-soft,#1d3150)}
   .bt-cv{position:relative;border-radius:8px;overflow:hidden;background:${C.bg}}.bt-cv canvas{display:block;width:100%;cursor:pointer}
-  .bt-tip{position:absolute;display:none;background:#0f1216;border:1px solid #2f3742;border-radius:7px;padding:6px 9px;font-size:12px;color:#e6e9ed;pointer-events:none;white-space:nowrap}
-  .bt-tw{max-height:460px;overflow:auto;border:1px solid #2a313b;border-radius:8px}
-  .bt tr.click{cursor:pointer}.bt tr.click:hover td{background:#1b2129}.bt tr.sel td{background:#2a2410}`;
+  .bt-tip{position:absolute;display:none;background:var(--chart-bg,#0f1216);border:1px solid var(--line-2,#2f3742);border-radius:7px;padding:6px 9px;font-size:12px;color:var(--text,#e6e9ed);pointer-events:none;white-space:nowrap}
+  .bt-tw{max-height:460px;overflow:auto;border:1px solid var(--line-2,#2a313b);border-radius:8px}
+  .bt tr.click{cursor:pointer}.bt tr.click:hover td{background:var(--surface-2,#1b2129)}.bt tr.sel td{background:#2a2410}`;
   const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
   window.TBacktest = {mount};
 })();

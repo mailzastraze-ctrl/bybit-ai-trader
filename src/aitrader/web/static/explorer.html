@@ -4,56 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>База стратегий · AI Trader</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23338ced'/%3E%3Ctext x='16' y='21' font-size='14' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/theme.css">
 <style>
-  :root { --bg:#0f1216; --panel:#171b21; --panel2:#1e232b; --line:#2a313b; --text:#e7ebf0; --dim:#8c97a6;
-          --pos:#2fbf71; --neg:#ef5350; --warn:#f0b429; --blue:#4f8cff; --r:10px; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; }
-  a { color:var(--blue); text-decoration:none; }
-  header { position:sticky; top:0; z-index:5; background:rgba(15,18,22,.96); border-bottom:1px solid var(--line); padding:12px 18px;
-           display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
-  h1 { font-size:18px; margin:0 12px 0 0; }
-  .seg { display:flex; background:var(--panel); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-  .seg button { background:none; border:0; color:var(--dim); padding:7px 12px; cursor:pointer; font:inherit; }
-  .seg button.on { background:var(--panel2); color:var(--text); }
-  input, select { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px 10px; font:inherit; }
-  main { padding:14px 18px 40px; }
+  /* цвета и общие элементы — theme.css; здесь только раскладка базы стратегий */
+  :root { --r:12px; }
+  .ex-tools { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:0 0 12px; }
+  h1 { font-size:20px; font-weight:650; letter-spacing:-.3px; margin:0 8px 0 0; }
+  main { padding:20px 22px 48px; max-width:1720px; margin:0 auto; }
   .hint { color:var(--dim); font-size:12.5px; margin:0 0 10px; }
   table { width:100%; border-collapse:collapse; }
-  th, td { padding:8px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; white-space:nowrap; }
-  th { color:var(--dim); font-weight:500; font-size:12px; background:var(--bg); }
+  th, td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; white-space:nowrap; }
+  th { color:var(--dim); font-weight:500; font-size:11.5px; background:var(--panel); position:sticky; top:0; z-index:1; }
+  thead tr:first-child th { top:auto; position:static; border-bottom:0; }
   th.grp { text-align:center; border-bottom:0; }
   td.r, th.r { text-align:right; }
   tbody tr { cursor:pointer; }
-  tbody tr:hover { background:var(--panel); }
+  tbody tr:hover { background:var(--panel2); }
   .name b { display:block; } .name small { color:var(--dim); }
-  .pill { display:inline-block; padding:2px 8px; border-radius:20px; font-size:12px; background:var(--panel2); color:var(--dim); }
-  .pill.live { background:rgba(47,191,113,.15); color:var(--pos); } .pill.wait { background:rgba(79,140,255,.15); color:var(--blue); }
-  .pill.off { background:rgba(140,151,166,.12); }
-  .pos { color:var(--pos); } .neg { color:var(--neg); } .dim { color:var(--dim); }
-  .num { font-variant-numeric:tabular-nums; }
   .tag { font-size:11px; padding:1px 6px; border-radius:5px; background:var(--panel2); color:var(--dim); margin-left:4px; }
-  .wrap { overflow-x:auto; border:1px solid var(--line); border-radius:var(--r); }
+  .wrap { overflow:auto; max-height:calc(100vh - 190px); border:1px solid var(--line); border-radius:var(--r); background:var(--panel); box-shadow:var(--shadow); }
   /* detail drawer */
-  #shade { position:fixed; inset:0; background:rgba(0,0,0,.45); display:none; z-index:9; }
-  #drawer { position:fixed; top:0; right:0; bottom:0; width:min(1100px, 100%); background:var(--bg); border-left:1px solid var(--line);
-            overflow-y:auto; transform:translateX(100%); transition:transform .18s; z-index:10; }
+  #shade { position:fixed; inset:0; background:rgba(4,5,6,.55); backdrop-filter:blur(2px); display:none; z-index:39; }
+  #drawer { position:fixed; top:0; right:0; bottom:0; width:min(1160px, 100%); background:var(--bg); border-left:1px solid var(--line-2);
+            overflow-y:auto; transform:translateX(100%); transition:transform .22s cubic-bezier(.2,.8,.2,1); z-index:40; box-shadow:-24px 0 60px rgba(0,0,0,.5); }
   body.open #shade { display:block; } body.open #drawer { transform:none; }
-  .dh { position:sticky; top:0; background:var(--bg); border-bottom:1px solid var(--line); padding:14px 18px; display:flex; gap:12px; align-items:center; z-index:2; }
-  .dh h2 { margin:0; font-size:18px; flex:1; }
+  .dh { position:sticky; top:0; background:rgba(12,13,15,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); padding:14px 20px; display:flex; gap:12px; align-items:center; z-index:2; }
+  .dh h2 { margin:0; font-size:19px; font-weight:650; letter-spacing:-.3px; flex:1; }
   .close { background:var(--panel); border:1px solid var(--line); color:var(--text); border-radius:8px; padding:6px 12px; cursor:pointer; font:inherit; }
   .db { padding:16px 18px 40px; display:grid; grid-template-columns:minmax(0, 1fr); gap:14px; }
   .db > *, .grid2 > *, .grid21 > *, .grid3 > * { min-width:0; }  /* wide tables scroll inside their card, not the page */
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:14px; }
-  .card h3 { margin:0 0 10px; font-size:14px; color:var(--dim); font-weight:500; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:15px 16px; box-shadow:var(--shadow); }
+  .card h3 { margin:0 0 10px; font-size:13.5px; color:var(--text); font-weight:600; }
   .grid3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; }
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:12px; } .grid21 { display:grid; grid-template-columns:2fr 1fr; gap:12px; }
   .kv { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; font-size:13px; }
   .kv span:nth-child(odd) { color:var(--dim); }
   .chips { display:flex; flex-wrap:wrap; gap:6px; }
   .chips button { background:var(--panel2); border:1px solid var(--line); color:var(--text); border-radius:20px; padding:4px 10px; cursor:pointer; font:inherit; font-size:12.5px; }
-  .chips button.on { border-color:var(--blue); color:var(--blue); }
+  .chips button.on { border-color:var(--blue); color:var(--text); background:var(--blue-soft); }
   svg { display:block; width:100%; }
   .checks div { display:flex; gap:8px; padding:4px 0; border-bottom:1px dashed var(--line); font-size:13px; }
   .checks i { font-style:normal; width:18px; } .checks .v { margin-left:auto; color:var(--dim); }
@@ -65,28 +56,31 @@
   .sc .three div { background:var(--panel2); border-radius:8px; padding:6px 8px; } .sc .three b { display:block; font-size:11px; color:var(--dim); font-weight:500; }
   @media (max-width: 800px) {
     .grid3, .grid2, .grid21 { grid-template-columns:minmax(0, 1fr); } .hide-m { display:none; }
-    header { position:static; padding:10px 12px; gap:8px; } h1 { font-size:16px; width:100%; }
-    .seg { width:100%; } .seg button { flex:1; padding:7px 4px; font-size:12.5px; } #q, #sort { flex:1; min-width:0; }
-    main { padding:10px 12px 30px; } #tableWrap { display:none; } #cards { display:grid; }
+    .app-head { padding:8px 12px; flex-wrap:wrap; gap:6px 12px; } .app-head .navlinks { width:100%; overflow-x:auto; } h1 { font-size:17px; width:100%; }
+    #q, #sort, #view { flex:1; min-width:0; } .wrap { max-height:none; }
+    main { padding:12px 10px 30px; } #tableWrap { display:none; } #cards { display:grid; }
     .dh { padding:10px 12px; } .db { padding:12px 12px 30px; } .card { padding:12px; }
   }
 </style>
 </head>
 <body>
-<header>
-  <h1>База стратегий</h1>
-  <select id="view" title="Какие стратегии показать">
-    <option value="all">Все стратегии</option><option value="live">Торгуют сейчас</option>
-    <option value="base">В базе (прошли проверки)</option><option value="off">Отсеянные и снятые</option>
-  </select>
-  <input id="q" placeholder="Поиск: код, метод, монета…" size="24">
-  <select id="sort" title="Порядок (на телефоне; в таблице — клик по заголовку)">
-    <option value="stage">Сначала торгующие</option><option value="code">По коду</option><option value="demo_pnl">По прибыли на демо</option>
-    <option value="per_month">По частоте сделок</option><option value="res_pf">По PF на истории</option><option value="dd">По просадке</option>
-  </select>
-  <a href="/#strategies" style="margin-left:auto">Монеты</a><a href="/">← Пульт</a>
+<header class="app-head">
+  <a class="brand" href="/"><div class="logo">AI</div><div>AI Trader<small>Bybit Demo · торговая исследовательская компания</small></div></a>
+  <nav class="navlinks"><a href="/#overview">Обзор</a><a href="/#strategies">Монеты</a><a href="/#lab">Лаборатория</a><a href="/#trades">Сделки</a><a class="on" href="/explorer">База стратегий</a></nav>
 </header>
 <main>
+  <div class="ex-tools">
+    <h1>База стратегий</h1>
+    <select id="view" title="Какие стратегии показать">
+      <option value="all">Все стратегии</option><option value="live">Торгуют сейчас</option>
+      <option value="base">В базе (прошли проверки)</option><option value="off">Отсеянные и снятые</option>
+    </select>
+    <input id="q" placeholder="Поиск: код, метод, монета…" size="24">
+    <select id="sort" title="Порядок (на телефоне; в таблице — клик по заголовку)">
+      <option value="stage">Сначала торгующие</option><option value="code">По коду</option><option value="demo_pnl">По прибыли на демо</option>
+      <option value="per_month">По частоте сделок</option><option value="res_pf">По PF на истории</option><option value="dd">По просадке</option>
+    </select>
+  </div>
   <p class="hint" id="hint">Загрузка…</p>
   <div id="cards"></div>
   <div class="wrap" id="tableWrap"><table>
