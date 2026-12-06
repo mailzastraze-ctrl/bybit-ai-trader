@@ -10,6 +10,10 @@
  *
  *   node screener/single.js --data work/pre/data --per 1000 --keep 3 --out FILE [--workers 4]
  *
+ * Split (--window split --split YYYY-MM-DD): assets without early history – each asset's Bybit candles up to the split
+ * date are searched (≥ 365 days, ≥ 20 trades); the picks are tested on the candles after it, which the search never sees
+ * (prehistory.yml, source single-split, window recent, judge_from = the split).
+ *
  * Reverse direction (--window recent): the same search on each asset's own Bybit years (PAIR__recent.json); the picks
  * go to the asset's early Binance history, which that search never sees (prehistory.yml, source single-rev, window early).
  */
@@ -32,12 +36,19 @@ function coinJob(j, opt) {
   const raw = JSON.parse(fs.readFileSync(j.file, 'utf8'));
   const out = { pair: j.pair, days: 0, tested: 0, passed: 0, picks: [] };
   const minDays = +opt['min-days'] || MIN_DAYS;
+  const split = opt.window === 'split' ? Date.parse(opt.split + 'T00:00:00Z') : null;
+  const minTrades = split ? 20 : RULES.trades;
   const cands = [];
   for (const tf of Object.keys(TFS)) {
     const iv = String(TFS[tf]);
     const d = P.aggregate(raw, TFS[tf] / 120);
     if (raw.fund && raw.fund.t && raw.fund.t.length) d._fund = E.prepare(d, raw.fund.t, raw.fund.r, iv).fundBar;
-    const n = d.c.length;
+    let n = d.c.length;
+    if (split) {   // the search sees only the candles before the split
+      let k = n;
+      while (k > 0 && d.t[k - 1] >= split) k--;
+      n = k;
+    }
     if (n <= WARM + 50) continue;
     const days = (d.t[n - 1] - d.t[WARM]) / 864e5;
     out.days = Math.max(out.days, days);
@@ -50,7 +61,7 @@ function coinJob(j, opt) {
         out.tested++;
         const settings = S.settings(c.exits, d);
         const m = E.evaluate(d, strat, c.params, settings, o);
-        if (!m || m.trades < RULES.trades || !(m.netPct > 0) || m.pf < RULES.pf || m.maxDD > RULES.dd) continue;
+        if (!m || m.trades < minTrades || !(m.netPct > 0) || m.pf < RULES.pf || m.maxDD > RULES.dd) continue;
         // both halves of the early window must earn (one lucky stretch is not an algorithm)
         const r = E.run(d, strat, c.params, settings, o);
         let a = 0, b = 0;
@@ -85,11 +96,14 @@ function parse() {
 
 if (isMainThread && require.main === module) {
   const opt = parse();
-  const suffix = opt.window === 'recent' ? '__recent.json' : '__pre.json';
+  const suffix = opt.window === 'recent' || opt.window === 'split' ? '__recent.json' : '__pre.json';
+  // --skip FILE: assets that already had the early-history test (research/single/picks.json, ≥ 730 days) are left out
+  const skip = new Set();
+  if (opt.skip && fs.existsSync(opt.skip)) for (const c of JSON.parse(fs.readFileSync(opt.skip, 'utf8')).coins || []) if (c.tested) skip.add(c.pair);
   const jobs = fs.readdirSync(opt.data).filter((f) => f.endsWith(suffix)).map((f) => {
     const file = path.join(opt.data, f);
     return { file, pair: JSON.parse(fs.readFileSync(file, 'utf8')).pair || f.replace(suffix, '') };
-  });
+  }).filter((j) => !skip.has(j.pair));
   const out = { created: new Date().toISOString(), per: opt.per, keep: opt.keep, coins: [] };
   const t0 = Date.now();
   const finish = () => {

@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-06 — single-asset champions for assets without early history: a time split (research only)
+
+Owner: «Продолжай работу». Assets without ≥ 2 years of early Binance history (MNT, ATH, ETHFI, most young coins) cannot
+take the early-history test. `single.yml` with `window: split` (split 2025-12-01) searches each such asset on its Bybit
+candles before the split (≥ 365 days, ≥ 20 trades) → `research/single-split/picks.json`; `prehistory.yml` with source
+`single-split`, window recent and `judge_from: 2025-12-01` judges the picks only on the year after the split, which the
+search never saw (new `--judge-from` in `screener/prehistory.js`; without it nothing changes) → `research/single-split/`.
+Registered before the run: `research/single/protocol.json`, `split`.
+
 ## 2026-12-06 — single-asset champions, reverse results; 9 more single-asset rules in the shadow (research only)
 
 Reverse direction: stage 1 (47686317472) searched 257 assets on their own Bybit years (771 picks); stage 2 on their early
