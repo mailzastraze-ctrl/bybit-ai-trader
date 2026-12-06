@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-06 — rule search on new assets: results; 4 more rules in the crypto shadow; a stock shadow (research only)
+
+Young coins (47660509238, typical-return ranking): the best of 29 836 rules earn a typical 0–4 % a year there, but the
+search picked MACD 6h 26/40/15 – already in the shadow – and three close MACD 6h variants that hold on the established
+coins in both windows (`research/marketwide/new-young/RESULT-*.md`). Stocks (47660517691): MACD 6h/4h without the zero
+line earn a typical +71–77 % a year on 68–71 % of Bybit's stocks over their 4–7 months – chosen there, no unseen stock
+history exists – and do not carry over to crypto; EMA cross 2h 12/120/350 found on stocks holds on crypto in both
+windows. Before the shadow's start the 3 MACD 6h variants and the EMA 2h joined the crypto shadow (36 rules). A stock
+shadow (`shadow-stocks.yml`, `research/shadow-stocks/`, daily slot 06:11 UTC) records the stock search's 10 best rules
+forward on every Bybit stock from 07.12 (`screener/shadow.js --source recent` on the new assets lab's 2h candles).
+
 ## 2026-12-06 — new assets: a robust yearly figure for the rule search; first results (research only)
 
 New assets lab (47659489023, 509 assets: 276 young coins, 230 stocks, 2 metals, 1 energy): the champion rules earn as a

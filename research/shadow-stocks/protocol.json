@@ -1,0 +1,256 @@
+{
+ "name": "Shadow of the stock rules on Bybit's stocks («тень акций»)",
+ "registered": "2026-12-06 ~15:10 UTC, before the shadow's start",
+ "owner": "06.12.2026: «продолжай вычисления и поиск новых стратегий на новых активах, не может быть такого что только представленные альткоины годятся для стратегий чемпионов»",
+ "what": "the 10 best rules of the rule search on Bybit's stocks (research/marketwide/new-stock/, stage 1: typical +20…77 % a year on 4–7 months of history, chosen there – no unseen test exists for stocks), frozen, recorded forward on every Bybit stock perpetual without trading",
+ "start": "2026-12-07T00:00:00Z – only trades entered at or after it count (the shadow starts flat)",
+ "universe": "every Bybit stock/ETF perpetual of the new assets lab (research/newassets/list.json, kind stock) with candles at the first run, frozen in research/shadow-stocks/universe.json",
+ "top": 1000,
+ "sizing": "every stock an equal share of the capital at 1x",
+ "engine": "screener/engine.js with the screen's settings on the stocks' Bybit 2h candles (4h/6h/12h built from them), with Bybit funding",
+ "primary": "mw-macd-6h-940 (the stock search's best)",
+ "variants": [
+  {
+   "id": "mw-macd-6h-940",
+   "found_on": "поиск на акциях Bybit",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 19,
+    "slow": 20,
+    "signal": 7,
+    "zero": 0
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "expected": {
+    "recent_top80": {
+     "cagr": 77.36,
+     "dd": null,
+     "trades_day": 39.39
+    }
+   }
+  },
+  {
+   "id": "mw-macd-6h-491",
+   "found_on": "поиск на акциях Bybit",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 14,
+    "slow": 16,
+    "signal": 12,
+    "zero": 0
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "expected": {
+    "recent_top80": {
+     "cagr": 75.09,
+     "dd": null,
+     "trades_day": 37.74
+    }
+   }
+  },
+  {
+   "id": "mw-macd-6h-107",
+   "found_on": "поиск на акциях Bybit",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 13,
+    "slow": 28,
+    "signal": 8,
+    "zero": 0
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 3
+   },
+   "expected": {
+    "recent_top80": {
+     "cagr": 74.31,
+     "dd": null,
+     "trades_day": 38.86
+    }
+   }
+  },
+  {
+   "id": "mw-macd-6h-937",
+   "found_on": "поиск на акциях Bybit",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 20,
+    "slow": 22,
+    "signal": 7,
+    "zero": 0
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 3
+   },
+   "expected": {
+    "recent_top80": {
+     "cagr": 71.07,
+     "dd": null,
+     "trades_day": 38.1
+    }
+   }
+  },
+  {
+   "id": "mw-macd-4h-184",
+   "found_on": "поиск на акциях Bybit",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 19,
+    "slow": 28,
+    "signal": 17,
+    "zero": 0
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 0
+   },
+   "expected": {
+    "recent_top80": {
+     "cagr": 40.69,
+     "dd": null,
+     "trades_day": 56.85
+    }
+   }
+  },
+  {
+   "id": "mw-macd-4h-314",
+   "found_on": "поиск на акциях Bybit",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 23,
+    "slow": 26,
+    "signal": 11,
+    "zero": 0
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "expected": {
+    "recent_top80": {
+     "cagr": 40.26,
+     "dd": null,
+     "trades_day": 64.79
+    }
+   }
+  },
+  {
+   "id": "mw-macd-4h-173",
+   "found_on": "поиск на акциях Bybit",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 21,
+    "slow": 34,
+    "signal": 12,
+    "zero": 0
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "expected": {
+    "recent_top80": {
+     "cagr": 37.14,
+     "dd": null,
+     "trades_day": 59.35
+    }
+   }
+  },
+  {
+   "id": "mw-macd-4h-259",
+   "found_on": "поиск на акциях Bybit",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 30,
+    "slow": 32,
+    "signal": 10,
+    "zero": 0
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 0
+   },
+   "expected": {
+    "recent_top80": {
+     "cagr": 34.1,
+     "dd": null,
+     "trades_day": 58.3
+    }
+   }
+  },
+  {
+   "id": "mw-rsi_revert-6h-606",
+   "found_on": "поиск на акциях Bybit",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 6,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 75,
+    "exitS": 25,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 0
+   },
+   "expected": {
+    "recent_top80": {
+     "cagr": 31.47,
+     "dd": null,
+     "trades_day": 22.26
+    }
+   }
+  },
+  {
+   "id": "mw-supertrend-6h-799",
+   "found_on": "поиск на акциях Bybit",
+   "strategy": "supertrend",
+   "timeframe": "6h",
+   "params": {
+    "len": 43,
+    "mult": 1.25
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "expected": {
+    "recent_top80": {
+     "cagr": 24.87,
+     "dd": null,
+     "trades_day": 44.73
+    }
+   }
+  }
+ ],
+ "judge": "after ≥ 60 days and ≥ 100 closed trades: the result against the search's figure; nothing reaches the demo without the owner",
+ "not_decided_here": "nothing trades; the demo roster is the owner's"
+}
