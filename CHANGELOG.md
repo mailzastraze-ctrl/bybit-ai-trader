@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-06 — control room: new assets and the stock shadow in the mass-search card (read-only)
+
+The card «Массовый поиск · ранняя история» also shows the new assets lab (the champion rules on young coins and Bybit's
+stocks: assets judged, share in profit, share with a luck chance ≤ 10 %, portfolio) and the stock shadow. Static file
+only; deployed right away under the owner's rule of 06.12 («…улучшениях не меняющих текущую демо торговлю, всегда деплой
+сразу»).
+
 ## 2026-12-06 — rule search on new assets: results; 4 more rules in the crypto shadow; a stock shadow (research only)
 
 Young coins (47660509238, typical-return ranking): the best of 29 836 rules earn a typical 0–4 % a year there, but the
