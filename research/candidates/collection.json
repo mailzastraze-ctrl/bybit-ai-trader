@@ -1,0 +1,145 @@
+{
+ "updated": "47716055936",
+ "strategies": [
+  {
+   "id": "gpt-sol-macd-12h",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 12,
+    "slow": 48,
+    "signal": 15,
+    "zero": 0
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "source": "ChatGPT, 791 200 configurations on 72 Bybit assets; chosen on 2024–2025, checked on 2026",
+   "verdict": "не держится",
+   "shadow": true
+  },
+  {
+   "id": "gpt-dot-macd-6h",
+   "pair": "DOT/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 18,
+    "slow": 30,
+    "signal": 15,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "source": "ChatGPT, 791 200 configurations on 72 Bybit assets; chosen on 2024–2025, checked on 2026",
+   "verdict": "не держится",
+   "shadow": true
+  },
+  {
+   "id": "gpt-apt-bb_revert-4h",
+   "pair": "APT/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 72,
+    "mult": 2.5
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 3,
+    "tr": 3
+   },
+   "source": "ChatGPT, 791 200 configurations on 72 Bybit assets; chosen on 2024–2025, checked on 2026",
+   "verdict": "не держится",
+   "shadow": true
+  },
+  {
+   "id": "gpt-arb-macd-4h",
+   "pair": "ARB/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 24,
+    "slow": 30,
+    "signal": 15,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "source": "ChatGPT, 791 200 configurations on 72 Bybit assets; chosen on 2024–2025, checked on 2026",
+   "verdict": "не держится",
+   "shadow": true
+  },
+  {
+   "id": "gpt-mnt-macd-2h",
+   "pair": "MNT/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "2h",
+   "params": {
+    "fast": 18,
+    "slow": 48,
+    "signal": 9,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 3,
+    "tr": 3
+   },
+   "source": "ChatGPT, 791 200 configurations on 72 Bybit assets; chosen on 2024–2025, checked on 2026",
+   "verdict": "наблюдение",
+   "shadow": true
+  },
+  {
+   "id": "gpt-1000bonk-macd-6h",
+   "pair": "1000BONK/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 24,
+    "slow": 48,
+    "signal": 9,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "source": "ChatGPT, 791 200 configurations on 72 Bybit assets; chosen on 2024–2025, checked on 2026",
+   "verdict": "наблюдение",
+   "shadow": true
+  },
+  {
+   "id": "gpt-sui-rsi_revert-12h",
+   "pair": "SUI/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 5,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 4,
+    "tr": 0
+   },
+   "source": "ChatGPT, 791 200 configurations on 72 Bybit assets; chosen on 2024–2025, checked on 2026",
+   "verdict": "наблюдение",
+   "shadow": true
+  }
+ ]
+}
