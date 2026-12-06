@@ -3,11 +3,13 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
-import deep_report  # noqa: E402
+deep_report = pytest.importorskip("deep_report")   # the Freqtrade image carries no scripts/
 
 
 def _row(pair, sid, score, green=True):
