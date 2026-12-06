@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-06 — prehistory exam: the mass search's and the demo's marked strategies on other coins (research only)
+
+Mass search (47639303813: 3000 parameter draws, 10 decoys): 1070 configurations passed the seven checks against 688
+per decoy copy; 14 marked on CAKE, MNT, 1000000MOG, RAYDIUM and JUP. Most of those coins are too young for early
+history, so the `cross` source now also takes every marked strategy of the mass search and the daily screen, the
+demo's champions and the owner's demo strategies to every other coin (33 origins) – early and recent window alike.
+
 ## 2026-12-06 — prehistory exam: one rule on many coins as a portfolio (research only)
 
 Recent-window run (47644712441, 224 coins): ETH's MACD 12h (11/18/19, zero line) is profitable on 77 % of the other
