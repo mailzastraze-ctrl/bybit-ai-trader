@@ -97,7 +97,7 @@
    "seconds": 514,
    "bh": true,
    "p_adj": 1.0,
-   "confirmed": true
+   "confirmed": false
   },
   {
    "pair": "UMA/USDT:USDT",
@@ -179,7 +179,7 @@
    "seconds": 968,
    "bh": true,
    "p_adj": 1.0,
-   "confirmed": true
+   "confirmed": false
   },
   {
    "pair": "ATH/USDT:USDT",
@@ -267,7 +267,7 @@
    "seconds": 659,
    "bh": true,
    "p_adj": 1.0,
-   "confirmed": true
+   "confirmed": false
   },
   {
    "pair": "CAKE/USDT:USDT",
@@ -355,7 +355,7 @@
    "seconds": 862,
    "bh": true,
    "p_adj": 1.0,
-   "confirmed": true
+   "confirmed": false
   },
   {
    "pair": "ETHFI/USDT:USDT",
@@ -388,7 +388,7 @@
    "seconds": 604,
    "bh": true,
    "p_adj": 1.0,
-   "confirmed": true
+   "confirmed": false
   },
   {
    "pair": "1000000MOG/USDT:USDT",
@@ -477,7 +477,7 @@
    "seconds": 203,
    "bh": true,
    "p_adj": 1.0,
-   "confirmed": true
+   "confirmed": false
   },
   {
    "pair": "MEW/USDT:USDT",
@@ -608,19 +608,13 @@
    "seconds": 737,
    "bh": true,
    "p_adj": 1.0,
-   "confirmed": true
+   "confirmed": false
   }
  ],
  "rechecked": 8,
- "confirmed": [
-  "MNT/USDT:USDT",
-  "UMA/USDT:USDT",
-  "CAKE/USDT:USDT",
-  "ARB/USDT:USDT",
-  "ATH/USDT:USDT",
-  "ETHFI/USDT:USDT",
-  "1000000MOG/USDT:USDT"
- ],
+ "confirmed": [],
+ "rule": "targeted",
+ "screened": 225,
  "protocol": {
   "registered": "2026-11-30T00:30:00+01:00",
   "registered_before": "any run of the recheck",
@@ -632,12 +626,13 @@
   "p_value": "p_emp = (1 + null searches \u2265 real) / (1 + null searches); when none is \u2265 real and \u2265 100 nulls ran, also a Gumbel tail p fitted to the positive null bests \u00d7 their share; p = the tail p then, else p_emp",
   "multiplicity": {
    "targeted": "MEW, MNT, UMA were picked from 223 screened coins: p_adj = min(1, 223 \u00d7 p) must be <= 0.05",
-   "all": "every rechecked coin: Benjamini\u2013Hochberg at q = 0.10 over all rechecked coins"
+   "all": "every rechecked coin: Benjamini\u2013Hochberg at q = 0.10 over all rechecked coins",
+   "amended_2026_12_06": "Stricter, before the report of run 47634300695 was read as a verdict: any recheck of hand-picked coins (not every desk coin of the universe screen) is targeted \u2013 p_adj = min(1, N \u00d7 p) \u2264 0.05 with N = the coins the screen searched (\u2265 223). The code had counted only MEW/MNT/UMA as targeted, so the 06.12 subset of eight green coins got Benjamini\u2013Hochberg over itself."
   },
   "confirmed": "passes its multiplicity rule above; the label never removes a desk by itself (owner's rule) \u2013 the owner decides what trades",
   "never": [
    "the null, the statistic or the thresholds are changed after a run"
   ]
  },
- "created": "2026-12-06T09:56:52+00:00"
+ "created": "2026-12-06T10:03:39+00:00"
 }
