@@ -446,11 +446,14 @@ def test_exam_import_keeps_demo_admission_and_pass_history(env, monkeypatch):
 
 
 def test_owner_uma_admission_keeps_open_trade_and_other_approved_coin(env, monkeypatch):
+    from aitrader import lifecycle as L
     from aitrader.lifecycle import FLOKI_PAIR, OWNER_FLOKI_ADX, OWNER_UMA_BB, UMA_PAIR
     from aitrader.web import desks_api
 
     s, reg = env
     monkeypatch.setenv("DEMO_PASSED_ONLY", "1")
+    # the admission path for the owner's own strategies (off on Demo since 06.12.2026 22:42, «Ставь новый состав»)
+    monkeypatch.setattr(L, "OWNER_DEMO_ENTRIES", frozenset({OWNER_UMA_BB, OWNER_FLOKI_ADX}))
     life = Lifecycle(Settings(data_dir=s.data_dir, app_dir=ROOT), reg)
     other = "BTC/USDT:USDT"
     apply_universe(s, reg, universe_doc(**merged(sv(UMA_PAIR, 3.0, 60, 10, 0.9), sv(other, 3.0, 60, 10, 0.9))))
@@ -489,3 +492,28 @@ def test_owner_uma_admission_keeps_open_trade_and_other_approved_coin(env, monke
     excluded = life.build_manifest(open_trades, {UMA_PAIR, FLOKI_PAIR}, True)
     assert excluded.entries_paused and not excluded.sleeves_for(UMA_PAIR) and not excluded.sleeves_for(FLOKI_PAIR)
     assert excluded.by_id(old_uma.id).stage == "closing"
+
+
+def test_owner_strategies_open_nothing_new_by_default(env, monkeypatch):
+    """Owner, 06.12.2026 22:42: «Ставь новый состав» – only config/demo-approvals.json opens Demo trades; the owner's
+    UMA Bollinger and FLOKI stay known, an open trade of theirs ends on its own rules."""
+    from aitrader.lifecycle import FLOKI_PAIR, OWNER_DEMO_ENTRIES, OWNER_UMA_BB, UMA_PAIR
+
+    assert OWNER_DEMO_ENTRIES == frozenset()
+    s, reg = env
+    monkeypatch.setenv("DEMO_PASSED_ONLY", "1")
+    life = Lifecycle(Settings(data_dir=s.data_dir, app_dir=ROOT), reg)
+    apply_universe(s, reg, universe_doc(**merged(sv(UMA_PAIR, 3.0, 60, 10, 0.9))))
+    uni = reg.kv_get("universe_screen")
+    for candidates in uni["coins"].values():
+        candidates[0]["beats_luck"] = True
+    reg.kv_set("universe_screen", uni)
+    approved = uni["coins"][UMA_PAIR][0]["id"]
+    monkeypatch.setattr(demo_approvals, "snapshot", lambda _config: {**uni, "approved": {UMA_PAIR: approved}})
+    life.import_external(ROOT / "research" / "external")
+    after = life.build_manifest([{"enter_tag": OWNER_UMA_BB, "pair": UMA_PAIR}], set(), False)
+    assert after.entry_pairs() == {UMA_PAIR}
+    assert [x.id for x in after.sleeves_for(UMA_PAIR)] == [approved]
+    assert not after.sleeves_for(FLOKI_PAIR)
+    owner = after.by_id(OWNER_UMA_BB)
+    assert owner is not None and owner.stage == "closing" and not owner.pairs

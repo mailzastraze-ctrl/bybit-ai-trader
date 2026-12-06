@@ -27,9 +27,11 @@ The owner runs several Claude sessions on this project (trading system, 3D offic
   4 % stop-risk caps of the risk-sized mode do not apply in it. Real money: 1x, 8 % total / 4 % per side and the daily
   loss limit stay required unless he decides otherwise.
 - Switch the daily loss limit back on during the demo, or leave it off for real money. The owner switched it off on demo on 22.11; it is required before real money.
-- Change what trades on demo without the owner. **Since 06.12.2026** (owner: «б) Закрепить вчерашний состав: CAKE, MNT, ATH, ETHFI плюс твои UMA и FLOKI») new entries only for
-  `config/demo-approvals.json` (the 05.12 exam: CAKE, MNT, ATH, ETHFI) and the owner's `OWNER_DEMO` (UMA, FLOKI); a new
-  universe screen updates the evidence, never the roster. Earlier: since 29.11 the coin desks of experiment 2 (`aitrader/desks.py`,
+- Change what trades on demo without the owner. **Since 06.12.2026 22:42 Oslo** (owner: «Ставь новый состав») new entries only
+  for `config/demo-approvals.json`: the 11 single-asset strategies that pass the correction for the number of checks (SKL, LIT,
+  VET, OG, BEL, ARPA on 1h; UMA Z-score 4h, JST Bollinger 2h, CHZ MACD 4h, ZEC MACD 6h, BNB MACD 12h). The owner's `OWNER_DEMO`
+  (UMA Bollinger, FLOKI) open nothing new (`OWNER_DEMO_ENTRIES` empty). A new screen or search updates the evidence, never
+  the roster. Before (06.12, «б) Закрепить вчерашний состав»): CAKE, MNT, ATH, ETHFI plus UMA and FLOKI. Earlier: since 29.11 the coin desks of experiment 2 (`aitrader/desks.py`,
   every Bybit coin with its best strategy from the universe screen, frozen; a new choice = `DESK_EPOCH`, only with his OK). The monthly core (`core-*`) is off on demo by his
   decision of 23.11; it stays the forward benchmark and H1. Since 01.12.2026 (owner, 30.11: «оставим только топ 100 активов»)
   new entries only on the flow lab's top-100 + the four champions' coins (`aitrader/flowlab.py`, `FOCUS_TOP`).

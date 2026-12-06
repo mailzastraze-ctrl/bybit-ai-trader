@@ -34,6 +34,10 @@ OWNER_DEMO = {
     OWNER_UMA_BB: (UMA_PAIR, "2h", "Bollinger 20 / 2,75σ"),
     OWNER_FLOKI_ADX: (FLOKI_PAIR, "6h", "MACD 24/72/6 + адаптивный ADX"),
 }
+# The owner's own strategies that may open new Demo trades. Owner, 06.12.2026 22:42: «Ставь новый состав» – the demo
+# trades only the 11 single-asset strategies of config/demo-approvals.json; UMA Bollinger and FLOKI stay known (history,
+# charts, their open trades end on their own rules) but open nothing new.
+OWNER_DEMO_ENTRIES: frozenset[str] = frozenset()
 
 
 def _days_since(ts: str | None) -> float:
@@ -1078,7 +1082,7 @@ class Lifecycle:
 
         # Explicit allocations approved by the owner are independent of the lab's green exam.
         for sid, (pair, timeframe, method) in OWNER_DEMO.items():
-            if pair in excluded or len(active) >= self.lc.max_whitelist:
+            if sid not in OWNER_DEMO_ENTRIES or pair in excluded or len(active) >= self.lc.max_whitelist:
                 continue
             manual = self.reg.one("SELECT * FROM strategies WHERE id=? AND stage != 'retired'", (sid,))
             if (manual and manual["family"] == "external_frozen" and manual["pairs"] == [pair]
