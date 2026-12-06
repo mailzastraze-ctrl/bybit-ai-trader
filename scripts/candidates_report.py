@@ -41,12 +41,12 @@ def fine(r: dict | None, trades: int, p: float) -> bool:
 def main() -> None:
     work, out, run_id = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
     cfgs = json.loads(Path("research/candidates/configs.json").read_text())
-    clean, full = load(work / "clean.json"), load(work / "full.json")
+    clean, full, bybit = load(work / "clean.json"), load(work / "full.json"), load(work / "bybit.json")
     rows = []
     for c in cfgs:
         cr = clean.get(c["id"])
         ok = cr and cr.get("status") == "ok" and ((cr.get("pre") or {}).get("trades") or 0) >= 20 and cr.get("p_null") is not None
-        rows.append({**c, "clean": cr, "full": full.get(c["id"]), "clean_result": cr if ok else None})
+        rows.append({**c, "clean": cr, "full": full.get(c["id"]), "bybit": bybit.get(c["id"]), "clean_result": cr if ok else None})
     # the correction counts every candidate with a clean window long enough to judge
     judged = [r for r in rows if r["clean_result"]]
     thr = bh([r["clean_result"]["p_null"] for r in judged], Q) if judged else -1
@@ -77,13 +77,13 @@ def main() -> None:
              f"- **сопоставим с демо** (≥ 30 сделок, в плюсе, прибыль ÷ убытки ≥ 1,3, везение ≤ 0,1 %, поправка на 7): **{counts['сопоставим с демо']}**;",
              f"- сильный кандидат (≥ 20 сделок, везение ≤ 1 %): {counts['сильный кандидат']};",
              f"- не держится: {counts['не держится']}; наблюдение (нет чистого окна): {counts['наблюдение']}.", "",
-             "| Актив | Стратегия | Чистое окно: до 2024 | Годы Bybit (здесь выбирал ChatGPT) | Итог |",
-             "|---|---|---|---|---|"]
+             "| Актив | Стратегия | Чистое окно: до 2024 | Годы Bybit, цены Binance (здесь выбирал ChatGPT) | Годы Bybit, свечи и фандинг Bybit | Итог |",
+             "|---|---|---|---|---|---|"]
     for r in rows:
         x = r["exits"]
         lines.append(f"| {r['pair'].split('/')[0]} | {r['name']} {r['timeframe']} {'/'.join(str(v) for v in r['params'].values())}; стоп {x['sl']}"
                      + (f", цель {x['tp']}" if x.get("tp") else "") + (f", трейлинг {x['tr']}" if x.get("tr") else "")
-                     + f" | {cell(r['clean'])} | {cell(r['full'])} | {r['verdict']} |")
+                     + f" | {cell(r['clean'])} | {cell(r['full'])} | {cell(r['bybit'])} | {r['verdict']} |")
     lines += ["", "Все семь записываются в тени с 07.12.2026 (запись вперёд без сделок): для MNT и BONK это единственное чистое "
               "доказательство. На демо — только «сопоставим с демо» (условие владельца от 07.12 00:11)."]
     out.mkdir(parents=True, exist_ok=True)
@@ -91,7 +91,7 @@ def main() -> None:
     keep = ("id", "pair", "strategy", "name", "timeframe", "params", "exits", "source", "verdict")
     doc = {"run": run_id, "bh_threshold": thr, "counts": counts,
            "rows": [{k: r.get(k) for k in keep} | {w: {k: (r[w] or {}).get(k) for k in ("status", "pre", "p_null", "judged_from", "to", "years")}
-                                                    for w in ("clean", "full")} for r in rows]}
+                                                    for w in ("clean", "full", "bybit")} for r in rows]}
     (out / "result.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
     (out / "collection.json").write_text(json.dumps({"updated": run_id, "strategies": [
         {k: r.get(k) for k in ("id", "pair", "strategy", "timeframe", "params", "exits", "source", "verdict")} | {"shadow": True}

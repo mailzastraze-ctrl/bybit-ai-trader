@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-07 — candidates: the Bybit window on Bybit's own candles too (research only)
+
+MNT and 1000BONK have no Binance market of the same asset, so the recheck had no figures for them at all. `candidates.yml`
+also runs the seven on Bybit's own 2h candles and funding of the screen's cache (the whole Bybit window – ChatGPT's
+selection years, comparison only); the verdicts are unchanged.
+
 ## 2026-12-07 — ChatGPT's 7 candidates: independent recheck on the candles its search never saw; all 7 into the shadow (research only)
 
 Owner, 07.12.2026 00:04: «Проведи независимую перепроверку 7 стратегий, найденных ChatGPT … Не оптимизируй исходные
