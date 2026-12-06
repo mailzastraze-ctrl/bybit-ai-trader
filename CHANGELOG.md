@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-06 — single-asset champions v3: 15m and the assets with 1–2 early years; one correction over every run (research only)
+
+Owner, 23:51: «Доделывай это. Продолжай искать крутые стратегии как 11 текущих.» `single1h.yml` takes the data's
+interval (1h or 15m), the timeframes (1h data: 1h–12h built from it), the early days needed and a maximum (`--max-days`:
+only what earlier runs could not search) and the results folder. Two forward runs, registered in
+`research/single-v3/protocol.json`: (A) 1h–12h on assets/timeframes with 1–2 judged early years (`research/single-y1/`);
+(B) 15m on assets with ≥ 2 early years (`research/single15m/`). `scripts/single_pooled.py` applies the same
+Benjamini–Hochberg correction over every single-asset run together – forward runs (same test years) and all directions
+(strictest) – into `research/single-pooled.json` after each run; the control room's «Самые надёжные стратегии» shows both
+(«общая», «строже всех») and the v3 runs in «Лаборатория» (static `masssearch.js`, deployed under the owner's rule of 06.12). `prehistory.js`/`single.js` aggregate from any base
+candle (2h behaviour unchanged). Nothing trades, no redeploy.
+
 ## 2026-12-06 — rebuild for the new Demo roster
 
 Railway's image build of #117 failed on its side (no build log; the same Dockerfile builds in CI). A comment-only

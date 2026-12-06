@@ -26,7 +26,7 @@ from pathlib import Path
 
 import prehistory_data as P
 
-IV = "1h"
+IV = "1h"   # --interval 15m: the 15m archive (single-asset champions v3)
 
 
 def klines(market: str, sym: str, month: str) -> list[tuple]:
@@ -112,7 +112,11 @@ def main() -> None:
     ap.add_argument("--shard", type=int, required=True)
     ap.add_argument("--candles", required=True, help="the Bybit 2h candle cache(s) of this shard, comma-separated")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--interval", default="1h", choices=["1h", "15m"])
     a = ap.parse_args()
+    global IV
+    IV = a.interval
+    base_min = 60 if IV == "1h" else 15
     inst = {c["pair"]: c for c in json.loads(Path(a.instruments).read_text()).get("crypto", [])}
     if a.extra and Path(a.extra).exists():
         for c in json.loads(Path(a.extra).read_text()).get("assets", []):
@@ -138,16 +142,16 @@ def main() -> None:
             info[key] = len(d["t"]) if d else 0
             if d and d["t"]:
                 (out / P.series_file(pair, key)).write_text(json.dumps(
-                    d | {"cutoff": doc["cutoff"], "source": "binance-1h", "pair": pair, "base_minutes": 60},
+                    d | {"cutoff": doc["cutoff"], "source": f"binance-{IV}", "pair": pair, "base_minutes": base_min},
                     separators=(",", ":")))
         return info
 
     with ThreadPoolExecutor(8) as ex:
         docs = list(ex.map(one, pairs))
     (out / f"coverage-{a.shard}.json").write_text(json.dumps(docs, ensure_ascii=False))
-    print(f"shard {a.shard}: {len(pairs)} assets, 1h history for {sum(1 for d in docs if d.get('ok'))}")
+    print(f"shard {a.shard}: {len(pairs)} assets, {IV} history for {sum(1 for d in docs if d.get('ok'))}")
     for d in docs:
-        print(f"  {d['pair']}: " + (f"{d['pre']} early + {d['recent']} recent 1h bars, cutoff "
+        print(f"  {d['pair']}: " + (f"{d['pre']} early + {d['recent']} recent {IV} bars, cutoff "
                                      f"{datetime.fromtimestamp(d['cutoff'] / 1000, UTC):%Y-%m-%d}" if d.get("ok")
                                      else f"none ({d.get('why')})"))
 
