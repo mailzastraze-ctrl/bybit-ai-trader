@@ -1,15 +1,19 @@
 # PROJECT_STATUS
 
-_Last updated: 2026-12-01 (flow lab «Поток и стакан»; demo limited to the top-100 + the four champions; experiment 2: every Bybit asset, on each coin only its best strategy by stability × return; every TradFi perpetual on the trend rule). History: `CHANGELOG.md`. Forward-test rules: `docs/DECISIONS.md`. Rules for Claude sessions: `CLAUDE.md`._
+_Last updated: 2026-12-06 (demo roster pinned to the 05.12 exam, 1/N of the wallet at 2x per strategy; flow lab «Поток и стакан»; demo limited to the top-100 + the four champions; experiment 2: every Bybit asset, on each coin only its best strategy by stability × return; every TradFi perpetual on the trend rule). History: `CHANGELOG.md`. Forward-test rules: `docs/DECISIONS.md`. Rules for Claude sessions: `CLAUDE.md`._
 
 ## What runs
-- **Railway** (one container, volume `/data`, EU West, Hobby plan): Freqtrade on **Bybit Demo only** (`demo_trading` is hard-required, 1x), the manager (lifecycle, learning, manifest) and the web control room. No research on the server.
+- **Railway** (one container, volume `/data`, EU West, Hobby plan): Freqtrade on **Bybit Demo only** (`demo_trading` is hard-required; 2x equal margin on demo since 06.12, owner), the manager (lifecycle, learning, manifest) and the web control room. No research on the server.
 - **GitHub Actions research lab** (`research-lab`, public repo, 4 runners, a run every ~3 h): walk-forward, screener/autopilot, forward test of frozen strategies. It sends compact results to the server.
 - Web: https://aitrader-production-cf456409.up.railway.app (basic auth: `WEB_USER` / `WEB_PASSWORD` in Railway). `/` control room («Монеты»: coin desks and the owner's choice, every figure on that coin; a click opens the coin's candle chart with demo and backtest trades and, under it, the strategy's whole backtest: figures, seen-by-search / check / after-the-screen split, equity curve, every trade; a TradFi table), `/explorer` the one strategy base (codes, trades per month on one coin), `/hq` 3D office (owner-maintained).
 - No profitability is claimed. Numbers come from demo fills or walk-forward / forward tests after costs.
 - **The system's result** = its own trades since the experiment's start 23.11 15:57 UTC (`aitrader.perf`, `SYSTEM_SINCE`; without the 2 trades of the defect fixed in #33), never the account balance (other projects use the same demo key). At 29.11: 26 closed, −16.2 USDT, PF 0.96.
 
-## What trades on demo (01.12, owner)
+## What trades on demo (06.12, owner)
+- **Pinned roster** (owner 06.12: «б) Закрепить вчерашний состав: CAKE, MNT, ATH, ETHFI плюс твои UMA и FLOKI»): new entries only for `config/demo-approvals.json` – CAKE Z-score 12h, MNT MACD 2h (frozen candidate), ATH Z-score 4h, ETHFI RSI 2h, all green in the 05.12 exam – and the owner's UMA Bollinger 2h and FLOKI MACD + adaptive ADX 6h. A new universe screen updates the evidence only (the daily luck mark with three decoy copies flickered: 06.12 left only MNT). Luck recheck with 200 null histories (06.12): MNT, UMA, CAKE, ARB, ATH, ETHFI beat 196–200 of 200; none proven after the correction for 225 coins.
+- **Size** (owner 06.12: «Оставить 2x и правила о размере ордеров»; «Пусть всё так и будет работать, все надёжные стратегии нашей торговой демо компании пусть торгуют депозитом 1/количество торгующих стратегий умножить на 2 плечо»): each admitted strategy gets 1/N of the wallet at 2x; the 8 % / 4 % stop-risk caps do not apply in this mode. Exchange stops and the kill-switch stay.
+
+### Before 06.12
 - **Start over 01.12** (owner: «начинаем всё заново … первый подопытный mnt»): every bot trade closed at market, the system's record counts from that moment (kv `system_since`).
 - **Only strategies that passed every check open trades** (owner 01.12, `DEMO_PASSED_ONLY`): the coin desks whose strategy beat luck in the latest universe screen (today MNT); all others, the TradFi lane included, only finish their open trades. A strategy that gets the mark later trades at once (owner 01.12 13:43; reaffirmed 02.12): only the highest-ranked latest green configuration per coin (desk_score = CAGR / DD × equity R²) is admitted independently of frozen picks and the old top-100 focus, within the existing hard whitelist and exclusions; other passers remain in reserve. One open position per coin, 1x and exploration sizing unchanged.
 
@@ -28,7 +32,7 @@ _Last updated: 2026-12-01 (flow lab «Поток и стакан»; demo limited
 - **Strictly by strategy** (owner, 23.11 night): every entry is a strategy's signal and every exit its own stop, target, trail, time or exit signal; no market-shock guard, no execution-test trades (`EXEC_TEST=1` to run them), a restart never repeats a signal. Skipped, by design: a signal on a coin another strategy holds or takes on the same candle (one trade per coin), entries refused by the limits below.
 - **Limits:**
   - no daily loss limit on demo (owner); up to 80 open trades, 40 per side, exploration 80 / 7.5 %;
-  - account limits stay: 8 % open risk, 4 % per side (a new entry counts at its sized risk), 1x, exchange stops, 25 % kill-switch.
+  - account limits before 06.12: 8 % open risk, 4 % per side (a new entry counts at its sized risk), 1x, exchange stops, 25 % kill-switch (since 06.12: 1/N of the wallet at 2x, see above).
 
 ## Where the evidence stands (23.11)
 - **«Классика»** (01.12, owner: «доработай мой проект»; `classic/`, `classic-lab.yml` daily): known rules written down once on the longest history (Binance archive: BTC/ETH since 2017, gold/PAXG since 2019; Bybit coins since listing) with Bybit costs; pass = profit in each quarter of the history and with the neighbouring parameters, worst drop ≤ 30 %; random charts pass ~4 in 100. Control room «Классика» in plain units.

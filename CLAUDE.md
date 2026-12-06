@@ -15,9 +15,15 @@ The owner runs several Claude sessions on this project (trading system, 3D offic
 
 ## Never
 - Weaken a research gate (gates only get stricter).
-- Change demo-only, 1x leverage, risk limits (8 % total, 4 % per side), exchange stops or the kill-switch.
+- Change demo-only, exchange stops or the kill-switch.
+- Change leverage or sizing without the owner. **Demo, owner 06.12.2026:** «Оставить 2x и правила о размере ордеров»; «Пусть всё так и будет работать, все надёжные стратегии нашей торговой демо компании пусть торгуют депозитом 1/количество торгующих стратегий умножить на 2 плечо». Each admitted strategy
+  gets 1/N of the wallet (N = the strategies admitted to new entries) at 2x – the equal-margin mode of #75/#76; the 8 % /
+  4 % stop-risk caps of the risk-sized mode do not apply in it. Real money: 1x, 8 % total / 4 % per side and the daily
+  loss limit stay required unless he decides otherwise.
 - Switch the daily loss limit back on during the demo, or leave it off for real money. The owner switched it off on demo on 22.11; it is required before real money.
-- Change what trades on demo without the owner: since 29.11 the coin desks of experiment 2 (`aitrader/desks.py`,
+- Change what trades on demo without the owner. **Since 06.12.2026** (owner: «б) Закрепить вчерашний состав: CAKE, MNT, ATH, ETHFI плюс твои UMA и FLOKI») new entries only for
+  `config/demo-approvals.json` (the 05.12 exam: CAKE, MNT, ATH, ETHFI) and the owner's `OWNER_DEMO` (UMA, FLOKI); a new
+  universe screen updates the evidence, never the roster. Earlier: since 29.11 the coin desks of experiment 2 (`aitrader/desks.py`,
   every Bybit coin with its best strategy from the universe screen, frozen; a new choice = `DESK_EPOCH`, only with his OK). The monthly core (`core-*`) is off on demo by his
   decision of 23.11; it stays the forward benchmark and H1. Since 01.12.2026 (owner, 30.11: «оставим только топ 100 активов»)
   new entries only on the flow lab's top-100 + the four champions' coins (`aitrader/flowlab.py`, `FOCUS_TOP`).
