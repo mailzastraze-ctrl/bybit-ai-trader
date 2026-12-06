@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-06 — luck recheck for the mass search's coins (research only)
+
+`luck-recheck.yml` takes the configurations whose score is the statistic (`configs`, default the daily screen's), the
+parameter draws of every search, real and null (`combos`, default 500; the mass search used 3000, so its nulls must
+too) and the report folder (`out`, so the daily recheck's report stays). First use: the mass search's marked coins
+(1000000MOG, RAYDIUM, JUP, CAKE, MNT) with 200 null histories each → `research/recheck/deep/`.
+
 ## 2026-12-06 — prehistory exam: the mass search's and the demo's marked strategies on other coins (research only)
 
 Mass search (47639303813: 3000 parameter draws, 10 decoys): 1070 configurations passed the seven checks against 688
