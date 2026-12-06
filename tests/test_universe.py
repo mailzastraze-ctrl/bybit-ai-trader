@@ -10,7 +10,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from aitrader import demoguard, observe, tradfi
+from aitrader import demo_approvals, demoguard, observe, tradfi
 from aitrader import desks as D
 from aitrader.lab import apply_universe
 from aitrader.lifecycle import Lifecycle
@@ -346,10 +346,7 @@ def test_top100_focus_limits_new_entries_and_keeps_the_champions(env, monkeypatc
     assert {"SOL/USDT:USDT"} <= {p for x in Lifecycle(s2, reg).build_manifest([], set(), False).sleeves for p in x.pairs}
 
 
-def test_demo_trades_only_strategies_that_passed_every_check(env, monkeypatch):
-    """Owner, 01.12.2026: «на демо … только прошедшие все проверки стратегии»: only coin desks whose strategy beat
-    luck in the universe screen open trades; the others (and the TradFi lane) keep their open trades to the end."""
-    from aitrader.settings import Settings
+def test_demo_requires_approval_after_exam_pass(env, monkeypatch):
     s, reg = env
     coins = merged(sv("BTC/USDT:USDT", 3.0, 60, 10, 0.9), sv("MNT/USDT:USDT", 2.0, 50, 12, 0.8, tf="2h", strategy="macd", family="macd_cross"))
     apply_universe(s, reg, universe_doc(**coins))
@@ -358,7 +355,9 @@ def test_demo_trades_only_strategies_that_passed_every_check(env, monkeypatch):
     for xs in u["coins"].values():
         for c in xs:
             c["beats_luck"] = c["id"] == mnt
-    reg.kv_set("universe_screen", u)
+    approved = {**u, "approved": {"MNT/USDT:USDT": mnt}}
+    monkeypatch.setattr(demo_approvals, "snapshot", lambda _config: approved)
+    apply_universe(s, reg, u)
     monkeypatch.setenv("DEMO_PASSED_ONLY", "1")
     life = Lifecycle(Settings(data_dir=s.data_dir, app_dir=ROOT), reg)
     btc = u["coins"]["BTC/USDT:USDT"][0]["id"]
@@ -368,10 +367,12 @@ def test_demo_trades_only_strategies_that_passed_every_check(env, monkeypatch):
     assert set(trading) == {mnt} and trading[mnt].pairs == ["MNT/USDT:USDT"]
     closing = {x.id for x in man.sleeves if x.stage == "closing"}
     assert btc in closing                                              # its open trade ends on its own rules
-    for xs in u["coins"].values():                                     # BTC passes later: it trades at once
+    for xs in u["coins"].values():
         for c in xs:
             c["beats_luck"] = True
-    reg.kv_set("universe_screen", u)
+    apply_universe(s, reg, u)
+    assert {x.id for x in life.build_manifest([], set(), False).sleeves if x.accept_entries} == {mnt}
+    approved["approved"]["BTC/USDT:USDT"] = btc
     assert {x.id for x in life.build_manifest([], set(), False).sleeves if x.stage != "closing"} == {mnt, btc}
     monkeypatch.setenv("DEMO_PASSED_ONLY", "0")
     life2 = Lifecycle(Settings(data_dir=s.data_dir, app_dir=ROOT), reg)
@@ -404,75 +405,47 @@ def test_start_over_closes_every_bot_trade_once_and_restarts_the_record(env):
     assert life.start_over(FT(), trades) == []                          # once
 
 
-def test_green_admission_selects_one_best_per_coin(env, monkeypatch):
+def test_exam_import_keeps_demo_admission_and_pass_history(env, monkeypatch):
     from aitrader.web import desks_api
 
     s, reg = env
     pair, other = "BTC/USDT:USDT", "SOL/USDT:USDT"
-    original = merged(sv(pair, 3.0, 60, 10, 0.9))
-    apply_universe(s, reg, universe_doc(**original))
-    life = Lifecycle(s, reg)
-    life.build_manifest([], set(), False)
-    old = reg.kv_get("desks")["coins"][pair]["strategy"]
-    updated = merged(sv(pair, 3.0, 60, 10, 0.9),
-                     sv(pair, 2.8, 50, 12, 0.8, tf="2h"),
-                     sv(pair, 2.7, 50, 12, 0.8, tf="4h"),
-                     sv(other, 2.6, 50, 12, 0.8, tf="6h"))
-    apply_universe(s, reg, universe_doc(**updated))
-    u = reg.kv_get("universe_screen")
-    green = set()
-    for xs in u["coins"].values():
-        for c in xs:
-            c["beats_luck"] = c["id"] != old
-            if c["beats_luck"]:
-                green.add(c["id"])
-    assert len(green) == 3
-    reg.kv_set("universe_screen", u)
+    original = universe_doc(**merged(sv(pair, 3.0, 60, 10, 0.9), sv(other, 2.6, 50, 12, 0.8, tf="6h")))
+    old = original["coins"][pair][0]["id"]
+    other_id = original["coins"][other][0]["id"]
+    original.update(created="2026-12-05T03:55:00Z", approved={pair: old})
+    apply_universe(s, reg, original)
+    monkeypatch.setattr(demo_approvals, "snapshot", lambda _config: original)
     monkeypatch.setenv("DEMO_PASSED_ONLY", "1")
     life = Lifecycle(Settings(data_dir=s.data_dir, app_dir=ROOT), reg)
-    monkeypatch.setattr(life, "focus", lambda: {pair})  # green-only exception to the old focus list
-    man = life.build_manifest([{"enter_tag": old, "pair": pair}], set(), False)
-    active = {x.id: x.pairs for x in man.sleeves if x.accept_entries}
-    winner = max((c for c in u["coins"][pair] if c["beats_luck"]),
-                 key=lambda c: (c["desk_score"], -int(c["id"].removeprefix("uni-"), 16)))["id"]
-    reserve = next(c["id"] for c in u["coins"][pair] if c["beats_luck"] and c["id"] != winner)
-    other_winner = u["coins"][other][0]["id"]
-    assert set(active) == {winner, other_winner}
-    assert len(man.sleeves_for(pair)) == 1
-    assert man.sleeves_for(pair)[0].id == winner
-    assert man.by_id(reserve) is None
-    assert man.by_id(old).stage == "closing"
-    assert all(x.leverage == 1 and x.risk == life.lc.risk_exploration for x in man.sleeves if x.accept_entries)
-    assert reg.kv_get("desks")["coins"][pair]["strategy"] == old
-    view = desks_api.overview(reg, [], active, passed_only=True)
-    assert {x["id"] for d in view["desks"] for x in d["picks"] if x["demo_active"]} == {winner, other_winner}
-    assert {x["id"] for d in view["desks"] for x in d["picks"] if x["luck"]} == green
-    excluded = life.build_manifest([], {other}, False)
-    assert all(other not in x.pairs for x in excluded.sleeves)
-    # Losing the mark stops new entries, but never discards the trade's exit rules.
-    lost = next(c for c in u["coins"][pair] if c["id"] == winner)
-    lost["beats_luck"] = False
-    reg.kv_set("universe_screen", u)
-    after = life.build_manifest([{"enter_tag": lost["id"], "pair": pair}], set(), True)
-    assert after.entries_paused
-    assert after.by_id(lost["id"]).stage == "closing"
-    assert not after.by_id(lost["id"]).pairs
-    assert {x.id for x in after.sleeves if x.accept_entries} == {reserve, other_winner}
-    assert len(after.sleeves_for(pair)) == 1
-    # A still-green incumbent that is overtaken by a better strategy keeps exits only.
-    lost["beats_luck"] = True
-    reg.kv_set("universe_screen", u)
-    replaced = life.build_manifest([{"enter_tag": reserve, "pair": pair}], set(), False)
-    assert replaced.by_id(reserve).stage == "closing"
-    assert replaced.sleeves_for(pair)[0].id == winner
-    # With no green candidate on a coin, it opens nothing.
-    for c in u["coins"][pair]:
-        c["beats_luck"] = False
-    reg.kv_set("universe_screen", u)
-    assert not life.build_manifest([], set(), False).sleeves_for(pair)
+    before = life.build_manifest([], set(), False)
+    life.write(before, [])
+    updated = universe_doc(**merged(sv(pair, 9.0, 300, 2, 0.99, tf="2h")))
+    candidate = updated["coins"][pair][0]["id"]
+    updated["created"] = "2026-12-06T05:45:00Z"
+    apply_universe(s, reg, updated)
+    reg.kv_set("desks", {"epoch": life.lc.desk_epoch,
+                         "coins": {pair: {"pair": pair, "picks": [{"strategy": candidate, "manual": True}]}}})
+    after = life.build_manifest([], set(), False)
+    assert after.entry_pairs() == {pair} and after.sleeves_for(pair)[0].id == old
+    assert after.by_id(old).params == before.by_id(old).params
+    assert after.by_id(candidate) is None
+    assert not life.write(after, [])
+    view = desks_api.overview(reg, [], {old: [pair]}, passed_only=True)
+    picks = {x["id"]: x for d in view["desks"] for x in d["picks"]}
+    assert picks[old]["demo_active"] and not picks[old]["manual"]
+    assert not picks[old]["luck"] and picks[old]["passed_at"] == original["created"]
+    assert picks[candidate]["luck"] and picks[candidate]["previous_choice"]
+    assert not picks[candidate]["manual"] and not picks[candidate]["demo_active"]
+    assert not picks[other_id]["luck"] and picks[other_id]["passed_at"] == original["created"]
+    hard = life.build_manifest([{"enter_tag": old, "pair": pair}], {pair}, True)
+    assert hard.entries_paused and not hard.entry_pairs()
+    assert hard.by_id(old).stage == "closing" and hard.by_id(old).params == before.by_id(old).params
+    life.write(hard, [])
+    assert any("Допуск к новым входам 1 → 0" in row["message"] for row in reg.q("SELECT message FROM events"))
 
 
-def test_owner_uma_admission_keeps_open_trade_and_other_green_coin(env, monkeypatch):
+def test_owner_uma_admission_keeps_open_trade_and_other_approved_coin(env, monkeypatch):
     from aitrader.lifecycle import FLOKI_PAIR, OWNER_FLOKI_ADX, OWNER_UMA_BB, UMA_PAIR
     from aitrader.web import desks_api
 
@@ -485,6 +458,8 @@ def test_owner_uma_admission_keeps_open_trade_and_other_green_coin(env, monkeypa
     for candidates in uni["coins"].values():
         candidates[0]["beats_luck"] = True
     reg.kv_set("universe_screen", uni)
+    snapshot = {**uni, "approved": {p: candidates[0]["id"] for p, candidates in uni["coins"].items()}}
+    monkeypatch.setattr(demo_approvals, "snapshot", lambda _config: snapshot)
     before = life.build_manifest([], set(), False)
     old_uma = before.sleeves_for(UMA_PAIR)[0]
     other_id = before.sleeves_for(other)[0].id

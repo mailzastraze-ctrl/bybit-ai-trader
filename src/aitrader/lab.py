@@ -13,11 +13,12 @@ repository's main branch.
 
 from __future__ import annotations
 
+import json
 import logging
 import threading
 from datetime import timedelta
 
-from aitrader import forward, tradfi
+from aitrader import demo_approvals, forward, tradfi
 from aitrader.learner import Learner
 from aitrader.lifecycle import DEPLOYED, Lifecycle
 from aitrader.registry import Registry
@@ -369,7 +370,15 @@ def apply_universe(s: Settings, reg: Registry, doc: dict) -> dict:
     found go to the TradFi lane (`tradfi.save_instruments`, read by the manager and the bot)."""
     now = iso()
     coins = {p: xs for p, xs in (doc.get("coins") or {}).items() if isinstance(xs, list) and xs and not tradfi.is_tradfi(p)}
-    reg.kv_set("universe_screen", {k: v for k, v in doc.items() if k != "tradfi"} | {"coins": coins, "ts": now})
+    current = {k: v for k, v in doc.items() if k not in {"tradfi", "pass_history"}} | {"coins": coins, "ts": now}
+    with reg.conn() as conn:
+        conn.execute("BEGIN IMMEDIATE")
+        row = conn.execute("SELECT value FROM kv WHERE key = 'universe_screen'").fetchone()
+        previous = (json.loads(row["value"]) if row else {}) or {}
+        current["pass_history"] = demo_approvals.pass_history(previous, demo_approvals.snapshot(s.config_dir))
+        current["pass_history"] = demo_approvals.pass_history(current)
+        conn.execute("INSERT INTO kv (key, value) VALUES ('universe_screen', ?) "
+                     "ON CONFLICT(key) DO UPDATE SET value = excluded.value", (json.dumps(current, default=str),))
     n_tf = tradfi.save_instruments(s.manifest_path.parent, doc.get("tradfi") or [], reg) if doc.get("tradfi") else 0
     st = doc.get("stats") or {}
     reg.event("research", f"universe screen: {st.get('crypto_screened', '?')} coins with ≥ 2.5 years of history screened, "

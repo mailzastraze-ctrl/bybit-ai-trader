@@ -1,0 +1,763 @@
+{
+  "source_revision": "01a952b240e3b7e618916cc1de071e88df00a766",
+  "run_id": "47474968828",
+  "created": "2026-12-05T03:55:27.704498Z",
+  "approved": {
+    "CAKE/USDT:USDT": "uni-24e16294f2",
+    "MNT/USDT:USDT": "uni-eb93b51347",
+    "ATH/USDT:USDT": "uni-d41eea121d",
+    "ETHFI/USDT:USDT": "uni-66b4845786"
+  },
+  "coins": {
+    "UMA/USDT:USDT": [
+      {
+        "id": "uni-a3444e9ec7",
+        "pair": "UMA/USDT:USDT",
+        "family": "bb_revert",
+        "strategy": "bb_revert",
+        "name": "Полосы Боллинджера: возврат",
+        "timeframe": "4h",
+        "params": {
+          "len": 10,
+          "mult": 2.5
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 4,
+          "tr": 2
+        },
+        "A": {
+          "trades": 96,
+          "pf": 2.948,
+          "net": 892.03,
+          "dd": 16.84,
+          "sharpe": 2.581,
+          "win": 72.9,
+          "tpm": 2.76,
+          "years": 2.9
+        },
+        "B": {
+          "trades": 10,
+          "pf": 1.513,
+          "net": 6,
+          "dd": 4.48,
+          "sharpe": 1.22,
+          "win": 60
+        },
+        "r2": 0.897,
+        "robust": 1,
+        "wf": {
+          "trades": 11,
+          "pf": 1.495,
+          "net": 7.63,
+          "dd": 9.73,
+          "sharpe": 0.644,
+          "win": 54.5,
+          "params": {
+            "len": 50,
+            "mult": 3.5
+          },
+          "exits": {
+            "sl": 1.5,
+            "tp": 1.5,
+            "tr": 2
+          }
+        },
+        "mc": {
+          "dd95": 30.2,
+          "ploss": 0
+        },
+        "p": 0.195771424644363,
+        "luck": 0.33,
+        "cagr": 120.61,
+        "calmar": 7.162,
+        "desk_score": 6.425,
+        "beats_luck": true
+      }
+    ],
+    "CAKE/USDT:USDT": [
+      {
+        "id": "uni-24e16294f2",
+        "pair": "CAKE/USDT:USDT",
+        "family": "zscore_revert",
+        "strategy": "zscore",
+        "name": "Z-score: возврат к среднему",
+        "timeframe": "12h",
+        "params": {
+          "len": 160,
+          "entry": 1.75,
+          "exit": 0
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 3,
+          "tr": 2
+        },
+        "A": {
+          "trades": 28,
+          "pf": 3.399,
+          "net": 740.85,
+          "dd": 16.78,
+          "sharpe": 2.331,
+          "win": 64.3,
+          "tpm": 0.96,
+          "years": 2.4
+        },
+        "B": {
+          "trades": 2,
+          "pf": 1.672,
+          "net": 5.97,
+          "dd": 10.75,
+          "sharpe": 1.152,
+          "win": 50
+        },
+        "r2": 0.947,
+        "robust": 1,
+        "wf": {
+          "trades": 21,
+          "pf": 1.986,
+          "net": 61.12,
+          "dd": 21.57,
+          "sharpe": 1.637,
+          "win": 52.4,
+          "params": {
+            "len": 110,
+            "entry": 1.5,
+            "exit": 0.25
+          },
+          "exits": {
+            "sl": 1.5,
+            "tp": 3,
+            "tr": 2
+          }
+        },
+        "mc": {
+          "dd95": 32,
+          "ploss": 0.2
+        },
+        "p": 0.06381469379434881,
+        "luck": 1.0,
+        "cagr": 142.83,
+        "calmar": 8.512,
+        "desk_score": 8.061,
+        "beats_luck": true
+      },
+      {
+        "id": "uni-2cad57158d",
+        "pair": "CAKE/USDT:USDT",
+        "family": "macd_cross",
+        "strategy": "macd",
+        "name": "MACD",
+        "timeframe": "6h",
+        "params": {
+          "fast": 19,
+          "slow": 54,
+          "signal": 9,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 1.5,
+          "tp": 3,
+          "tr": 3
+        },
+        "A": {
+          "trades": 67,
+          "pf": 2.208,
+          "net": 568.67,
+          "dd": 20.62,
+          "sharpe": 2.253,
+          "win": 43.3,
+          "tpm": 2.12,
+          "years": 2.6
+        },
+        "B": {
+          "trades": 11,
+          "pf": 1.577,
+          "net": 12.58,
+          "dd": 12.18,
+          "sharpe": 1.435,
+          "win": 36.4
+        },
+        "r2": 0.944,
+        "robust": 1,
+        "wf": {
+          "trades": 22,
+          "pf": 1.55,
+          "net": 26.63,
+          "dd": 19.43,
+          "sharpe": 0.935,
+          "win": 31.8,
+          "params": {
+            "fast": 27,
+            "slow": 60,
+            "signal": 19,
+            "zero": 1
+          },
+          "exits": {
+            "sl": 2,
+            "tp": 3,
+            "tr": 3
+          }
+        },
+        "mc": {
+          "dd95": 34.4,
+          "ploss": 0.2
+        },
+        "p": 0.139118160401185,
+        "luck": 2.0,
+        "cagr": 107.68,
+        "calmar": 5.222,
+        "desk_score": 4.93,
+        "beats_luck": true
+      }
+    ],
+    "MNT/USDT:USDT": [
+      {
+        "id": "uni-eb93b51347",
+        "pair": "MNT/USDT:USDT",
+        "family": "external_frozen",
+        "strategy": "external_frozen",
+        "name": "macd_adx MNT (native)",
+        "timeframe": "2h",
+        "params": {
+          "model": "macd_adx",
+          "fast": 14,
+          "slow": 34,
+          "signal": 9,
+          "zero": 1,
+          "adx": 20
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 2,
+          "tr": 3,
+          "hold": 500
+        },
+        "A": {
+          "trades": 155,
+          "pf": 2.590781528690812,
+          "net": 723.5942200564658,
+          "dd": 12.396544609376111,
+          "sharpe": 2.667464568942772,
+          "win": 47.74193548387097,
+          "tpm": 4.516104331179708,
+          "years": 2.8623287671232878
+        },
+        "B": {
+          "trades": 15,
+          "pf": 3.2396762966198613,
+          "net": 21.293109489403463,
+          "dd": 5.751801794672774,
+          "sharpe": 3.056151726714473,
+          "win": 60,
+          "tpm": 5.0686401480111005,
+          "years": 0.24680365296803652
+        },
+        "r2": 0.8904228959769842,
+        "robust": 1,
+        "wf": {
+          "trades": 50,
+          "pf": 2.5594337506229055,
+          "net": 103.9547721265766,
+          "dd": 7.750832551821356,
+          "sharpe": 2.76456372901311,
+          "win": 54,
+          "tpm": 4.16986301369863,
+          "years": 1
+        },
+        "mc": {
+          "dd95": 22.91504705160009,
+          "ploss": 0
+        },
+        "p": 1,
+        "luck": 0.33,
+        "cagr": 108.89,
+        "calmar": 8.784,
+        "desk_score": 7.821,
+        "beats_luck": true
+      },
+      {
+        "id": "uni-352cdd929a",
+        "pair": "MNT/USDT:USDT",
+        "family": "macd_cross",
+        "strategy": "macd",
+        "name": "MACD",
+        "timeframe": "2h",
+        "params": {
+          "fast": 14,
+          "slow": 34,
+          "signal": 9,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 2,
+          "tr": 3
+        },
+        "A": {
+          "trades": 292,
+          "pf": 1.876,
+          "net": 1207.79,
+          "dd": 20.05,
+          "sharpe": 2.667,
+          "win": 42.8,
+          "tpm": 8.51,
+          "years": 2.9
+        },
+        "B": {
+          "trades": 21,
+          "pf": 2.742,
+          "net": 25.14,
+          "dd": 5.11,
+          "sharpe": 3.267,
+          "win": 57.1
+        },
+        "r2": 0.921,
+        "robust": 1,
+        "wf": {
+          "trades": 63,
+          "pf": 1.82,
+          "net": 70.42,
+          "dd": 17.62,
+          "sharpe": 1.621,
+          "win": 49.2,
+          "params": {
+            "fast": 18,
+            "slow": 44,
+            "signal": 18,
+            "zero": 1
+          },
+          "exits": {
+            "sl": 3,
+            "tp": 2,
+            "tr": 3
+          }
+        },
+        "mc": {
+          "dd95": 31.1,
+          "ploss": 0
+        },
+        "p": 0.011669592797967499,
+        "luck": 0.33,
+        "cagr": 142.67,
+        "calmar": 7.116,
+        "desk_score": 6.553,
+        "beats_luck": true
+      },
+      {
+        "id": "uni-9891763663",
+        "pair": "MNT/USDT:USDT",
+        "family": "macd_cross",
+        "strategy": "macd",
+        "name": "MACD",
+        "timeframe": "2h",
+        "params": {
+          "fast": 24,
+          "slow": 72,
+          "signal": 6,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 1.5,
+          "tr": 3
+        },
+        "A": {
+          "trades": 233,
+          "pf": 2.085,
+          "net": 800.66,
+          "dd": 17.11,
+          "sharpe": 2.704,
+          "win": 45.9,
+          "tpm": 6.79,
+          "years": 2.9
+        },
+        "B": {
+          "trades": 23,
+          "pf": 1.783,
+          "net": 15.96,
+          "dd": 6.56,
+          "sharpe": 2.244,
+          "win": 47.8
+        },
+        "r2": 0.861,
+        "robust": 1,
+        "wf": {
+          "trades": 63,
+          "pf": 1.82,
+          "net": 70.42,
+          "dd": 17.62,
+          "sharpe": 1.621,
+          "win": 49.2,
+          "params": {
+            "fast": 18,
+            "slow": 44,
+            "signal": 18,
+            "zero": 1
+          },
+          "exits": {
+            "sl": 3,
+            "tp": 2,
+            "tr": 3
+          }
+        },
+        "mc": {
+          "dd95": 25.9,
+          "ploss": 0
+        },
+        "p": 0.01941615891872168,
+        "luck": 0.33,
+        "cagr": 113.38,
+        "calmar": 6.627,
+        "desk_score": 5.706,
+        "beats_luck": true
+      },
+      {
+        "id": "uni-fb48d6d528",
+        "pair": "MNT/USDT:USDT",
+        "family": "macd_cross",
+        "strategy": "macd",
+        "name": "MACD",
+        "timeframe": "2h",
+        "params": {
+          "fast": 14,
+          "slow": 56,
+          "signal": 19,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 3,
+          "tr": 2
+        },
+        "A": {
+          "trades": 181,
+          "pf": 2.196,
+          "net": 740.86,
+          "dd": 19.95,
+          "sharpe": 2.456,
+          "win": 49.7,
+          "tpm": 5.27,
+          "years": 2.9
+        },
+        "B": {
+          "trades": 14,
+          "pf": 1.64,
+          "net": 7.33,
+          "dd": 7.75,
+          "sharpe": 1.307,
+          "win": 35.7
+        },
+        "r2": 0.958,
+        "robust": 1,
+        "wf": {
+          "trades": 63,
+          "pf": 1.82,
+          "net": 70.42,
+          "dd": 17.62,
+          "sharpe": 1.621,
+          "win": 49.2,
+          "params": {
+            "fast": 18,
+            "slow": 44,
+            "signal": 18,
+            "zero": 1
+          },
+          "exits": {
+            "sl": 3,
+            "tp": 2,
+            "tr": 3
+          }
+        },
+        "mc": {
+          "dd95": 25.1,
+          "ploss": 0
+        },
+        "p": 0.029301284576970968,
+        "luck": 0.33,
+        "cagr": 108.39,
+        "calmar": 5.433,
+        "desk_score": 5.205,
+        "beats_luck": true
+      },
+      {
+        "id": "uni-f0f8891ecc",
+        "pair": "MNT/USDT:USDT",
+        "family": "macd_cross",
+        "strategy": "macd",
+        "name": "MACD",
+        "timeframe": "2h",
+        "params": {
+          "fast": 23,
+          "slow": 46,
+          "signal": 13,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 1.5,
+          "tr": 3
+        },
+        "A": {
+          "trades": 181,
+          "pf": 2.182,
+          "net": 722.7,
+          "dd": 19.03,
+          "sharpe": 2.587,
+          "win": 53,
+          "tpm": 5.27,
+          "years": 2.9
+        },
+        "B": {
+          "trades": 14,
+          "pf": 1.336,
+          "net": 5.7,
+          "dd": 6.8,
+          "sharpe": 1.074,
+          "win": 42.9
+        },
+        "r2": 0.876,
+        "robust": 1,
+        "wf": {
+          "trades": 63,
+          "pf": 1.82,
+          "net": 70.42,
+          "dd": 17.62,
+          "sharpe": 1.621,
+          "win": 49.2,
+          "params": {
+            "fast": 18,
+            "slow": 44,
+            "signal": 18,
+            "zero": 1
+          },
+          "exits": {
+            "sl": 3,
+            "tp": 2,
+            "tr": 3
+          }
+        },
+        "mc": {
+          "dd95": 25.1,
+          "ploss": 0
+        },
+        "p": 0.03361853314436701,
+        "luck": 1.0,
+        "cagr": 106.82,
+        "calmar": 5.613,
+        "desk_score": 4.917,
+        "beats_luck": true
+      },
+      {
+        "id": "uni-f3e0be67d9",
+        "pair": "MNT/USDT:USDT",
+        "family": "macd_cross",
+        "strategy": "macd",
+        "name": "MACD",
+        "timeframe": "2h",
+        "params": {
+          "fast": 15,
+          "slow": 58,
+          "signal": 10,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 1.5,
+          "tr": 3
+        },
+        "A": {
+          "trades": 253,
+          "pf": 1.664,
+          "net": 684.17,
+          "dd": 20.95,
+          "sharpe": 2.487,
+          "win": 43.5,
+          "tpm": 7.37,
+          "years": 2.9
+        },
+        "B": {
+          "trades": 19,
+          "pf": 2.063,
+          "net": 15.37,
+          "dd": 6.71,
+          "sharpe": 2.251,
+          "win": 52.6
+        },
+        "r2": 0.917,
+        "robust": 1,
+        "wf": {
+          "trades": 63,
+          "pf": 1.82,
+          "net": 70.42,
+          "dd": 17.62,
+          "sharpe": 1.621,
+          "win": 49.2,
+          "params": {
+            "fast": 18,
+            "slow": 44,
+            "signal": 18,
+            "zero": 1
+          },
+          "exits": {
+            "sl": 3,
+            "tp": 2,
+            "tr": 3
+          }
+        },
+        "mc": {
+          "dd95": 30.5,
+          "ploss": 0
+        },
+        "p": 0.018661736943172323,
+        "luck": 1.0,
+        "cagr": 103.43,
+        "calmar": 4.937,
+        "desk_score": 4.527,
+        "beats_luck": true
+      }
+    ],
+    "ATH/USDT:USDT": [
+      {
+        "id": "uni-d41eea121d",
+        "pair": "ATH/USDT:USDT",
+        "family": "zscore_revert",
+        "strategy": "zscore",
+        "name": "Z-score: возврат к среднему",
+        "timeframe": "4h",
+        "params": {
+          "len": 60,
+          "entry": 3.25,
+          "exit": 0.75
+        },
+        "exits": {
+          "sl": 1.5,
+          "tp": 1.5,
+          "tr": 0
+        },
+        "A": {
+          "trades": 31,
+          "pf": 3.188,
+          "net": 290.58,
+          "dd": 18.55,
+          "sharpe": 2.36,
+          "win": 67.7,
+          "tpm": 1.23,
+          "years": 2.1
+        },
+        "B": {
+          "trades": 2,
+          "pf": 1.546,
+          "net": 3.36,
+          "dd": 7.42,
+          "sharpe": 0.727,
+          "win": 50
+        },
+        "r2": 0.92,
+        "robust": 1,
+        "wf": {
+          "trades": 62,
+          "pf": 1.246,
+          "net": 37.98,
+          "dd": 39.37,
+          "sharpe": 0.869,
+          "win": 71,
+          "params": {
+            "len": 20,
+            "entry": 2.5,
+            "exit": 1
+          },
+          "exits": {
+            "sl": 3,
+            "tp": 1.5,
+            "tr": 0
+          }
+        },
+        "mc": {
+          "dd95": 28.9,
+          "ploss": 0.5
+        },
+        "p": 0.1616788929489541,
+        "luck": 1.33,
+        "cagr": 91.32,
+        "calmar": 4.923,
+        "desk_score": 4.529,
+        "beats_luck": true
+      }
+    ],
+    "ETHFI/USDT:USDT": [
+      {
+        "id": "uni-66b4845786",
+        "pair": "ETHFI/USDT:USDT",
+        "family": "rsi_revert",
+        "strategy": "rsi_revert",
+        "name": "RSI: возврат к среднему",
+        "timeframe": "2h",
+        "params": {
+          "len": 10,
+          "lower": 25,
+          "upper": 75,
+          "exitL": 65,
+          "exitS": 35,
+          "trend": 200
+        },
+        "exits": {
+          "sl": 3,
+          "tp": 1.5,
+          "tr": 0
+        },
+        "A": {
+          "trades": 31,
+          "pf": 9.612,
+          "net": 324.28,
+          "dd": 13.8,
+          "sharpe": 2.339,
+          "win": 87.1,
+          "tpm": 1.08,
+          "years": 2.4
+        },
+        "B": {
+          "trades": 3,
+          "pf": 1.015,
+          "net": 0.15,
+          "dd": 14.71,
+          "sharpe": 0.133,
+          "win": 66.7
+        },
+        "r2": 0.937,
+        "robust": 1,
+        "wf": {
+          "trades": 16,
+          "pf": 1.105,
+          "net": 2.37,
+          "dd": 11.45,
+          "sharpe": 0.214,
+          "win": 68.8,
+          "params": {
+            "len": 15,
+            "lower": 30,
+            "upper": 70,
+            "exitL": 40,
+            "exitS": 60,
+            "trend": 350
+          },
+          "exits": {
+            "sl": 4,
+            "tp": 2,
+            "tr": 0
+          }
+        },
+        "mc": {
+          "dd95": 19.1,
+          "ploss": 0
+        },
+        "p": 0.4142678842431952,
+        "luck": 1.33,
+        "cagr": 82.61,
+        "calmar": 5.986,
+        "desk_score": 5.609,
+        "beats_luck": true
+      }
+    ]
+  }
+}

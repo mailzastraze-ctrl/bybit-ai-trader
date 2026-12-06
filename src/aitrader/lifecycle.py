@@ -7,9 +7,9 @@ from __future__ import annotations
 import logging
 from datetime import timedelta
 
+from aitrader import demo_approvals, tradfi
 from aitrader import desks as D
 from aitrader import evidence as EV
-from aitrader import tradfi
 from aitrader.families import FAMILIES, get_family
 from aitrader.learner import live_metrics
 from aitrader.manifest import STAGE_PRIORITY, Manifest, Sleeve, write_pairlist
@@ -736,12 +736,14 @@ class Lifecycle:
         scale = self.portfolio_scale()
         if self.lc.demo_mode == "desks":
             sleeves = self.desk_sleeves(excluded, scale)
+            if not self.lc.demo_passed_only:
+                sleeves += self.tradfi_sleeves(excluded, scale)
         else:
             sleeves = self.lane_sleeves(excluded, scale)
-        sleeves += self.tradfi_sleeves(excluded, scale)  # independent lane: its own instruments, outside the crypto slots
-        if self.lc.demo_passed_only:  # owner 01.12: only strategies that passed every check open trades
-            ok = self.passed_all_checks()  # owner 01.12 13:43: «все стратегии с этой галочкой сразу допускаются к торговле»
-            sleeves = [x for x in sleeves if x.id in ok or (x.id in OWNER_DEMO and x.pairs == [OWNER_DEMO[x.id][0]])]
+            sleeves += self.tradfi_sleeves(excluded, scale)
+            if self.lc.demo_passed_only:
+                ok = self.passed_all_checks()
+                sleeves = [x for x in sleeves if x.id in ok or (x.id in OWNER_DEMO and x.pairs == [OWNER_DEMO[x.id][0]])]
         # retired sleeves that still hold positions keep managing them (no new entries)
         live_ids = {s.id for s in sleeves}
         tf_cfg = self.reg.kv_get("tradfi_cfg") or {}
@@ -1046,25 +1048,22 @@ class Lifecycle:
         return {c["id"] for xs in coins.values() for c in xs or [] if isinstance(c, dict) and c.get("id") and c.get("beats_luck")}
 
     def passed_desk_sleeves(self, excluded: set[str], scale: float) -> list[Sleeve]:
-        """Owner 02.12: only the best latest green configuration per coin opens demo trades.
-
-        Rank by the existing desk_score (CAGR / drawdown * equity R²), descending.
-        Frozen desk assignments are not a prerequisite. Other green configurations remain
-        research candidates; existing trades retain their own exit rules.
-        The old top-100 focus cannot hide a green coin; existing hard limits remain unchanged.
-        """
+        """Open Demo entries only for the deployed approvals and explicit owner assignments."""
         from aitrader.research import screen
 
-        uni = (self.reg.kv_get("universe_screen") or {}).get("coins") or {}
+        doc = demo_approvals.snapshot(self.s.config_dir)
+        approved, uni = doc.get("approved"), doc.get("coins") or {}
+        if not isinstance(approved, dict):
+            raise ValueError("Missing or invalid config/demo-approvals.json")
         candidates = []
-        for pair, configs in uni.items():
+        for pair, sid in approved.items():
+            c = next((r for r in uni.get(pair) or [] if isinstance(r, dict) and r.get("id") == sid), None)
+            if (c is None or c.get("pair") != pair or c.get("beats_luck") is not True
+                    or c.get("timeframe") not in BOT_TIMEFRAMES):
+                raise ValueError(f"Invalid approval for {pair}: {sid}")
             if pair in excluded or tradfi.is_tradfi(pair) or not pair.endswith("/USDT:USDT"):
                 continue
-            for c in configs or []:
-                if (not isinstance(c, dict) or not c.get("id") or c.get("beats_luck") is not True
-                        or c.get("pair") != pair or c.get("timeframe") not in BOT_TIMEFRAMES):
-                    continue
-                candidates.append((pair, c))
+            candidates.append((pair, c))
         candidates.sort(key=lambda pc: (-float(pc[1].get("desk_score") or 0), pc[0], pc[1]["id"]))
         by: dict[str, Sleeve] = {}
         active: dict[str, dict] = {}
@@ -1097,11 +1096,10 @@ class Lifecycle:
                 r = self.ensure_universe_strategy(c)
                 if (r["family"] != c["family"] or r.get("params") != params
                         or r.get("pairs") != [pair] or self.strategy_tf(r) != c["timeframe"]):
-                    raise ValueError("frozen strategy identity does not match the latest exam")
+                    raise ValueError("frozen strategy identity does not match the approved configuration")
             except (KeyError, TypeError, ValueError) as e:
-                log.warning("green demo admission %s: %s", sid, e)
-                continue
-            admit(pair, {**r, "score": c.get("desk_score")}, c["timeframe"], f"green exam: {D.coin_name(pair)}")
+                raise ValueError(f"Invalid approved Demo strategy {sid}: {e}") from e
+            admit(pair, {**r, "score": c.get("desk_score")}, c["timeframe"], f"approved exam: {D.coin_name(pair)}")
         self.sync_desk_stages(active)
         return list(by.values())
 
@@ -1262,6 +1260,16 @@ class Lifecycle:
             return False
         manifest.version = old.version
         manifest.save(self.s.manifest_path)
+        before = {(p, s.id) for s in old.sleeves if s.accept_entries for p in s.pairs}
+        after = {(p, s.id) for s in manifest.sleeves if s.accept_entries for p in s.pairs}
+        if before != after:
+            added = ", ".join(f"{D.coin_name(p)} ({sid})" for p, sid in sorted(after - before))
+            removed = ", ".join(f"{D.coin_name(p)} ({sid})" for p, sid in sorted(before - after))
+            changes = ". ".join(msg for msg in (f"Добавлены {added}" if added else "",
+                                                f"Сняты {removed}" if removed else "") if msg)
+            message = f"Bybit Demo. Допуск к новым входам {len(before)} → {len(after)}. {changes}"
+            log.info(message)
+            self.reg.event("lifecycle", message)
         for sid, (pair, timeframe, _method) in OWNER_DEMO.items():
             active, previous = manifest.by_id(sid), old.by_id(sid)
             if (active and active.accept_entries and pair in active.pairs
