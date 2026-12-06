@@ -102,7 +102,7 @@ function examJob(job, opt) {
     const r = real[q.c.timeframe];
     try {
       const run = E.run(r.d, q.strat, q.params, q.settings(r.d), r.o);
-      q.m = run.m; q.trades = run.bt.trades; q.better = 0; q.nulls = 0; q.nullSharpe = [];
+      q.m = run.m; q.trades = run.bt.trades; q.eq = run.bt.eq; q.better = 0; q.nulls = 0; q.nullSharpe = [];
     } catch (e) { q.status = 'error'; q.error = String(e.message || e).slice(0, 160); }
   }
   const live = prep.filter((q) => q.status === 'ok');
@@ -122,7 +122,17 @@ function examJob(job, opt) {
     const years = {};
     for (const t of q.trades) { const y = new Date(t.xt).getUTCFullYear(); years[y] = (years[y] || 0) + t.pct; }
     const ns = q.nullSharpe.slice().sort((a, b) => a - b);
-    out.results.push({ ...q.info, status: 'ok', pre: metrics(m), p_trades: r3(pTrades(q.trades.map((t) => t.pct))),
+    let curve;
+    if (opt.curves) {   // daily equity (capital = 1) for the report's portfolio of one rule on many coins
+      const d = real[q.c.timeframe].d, eq = q.eq, day = (t) => Math.floor(t / 864e5);
+      curve = { d0: day(d.t[WARM]), eq: [] };
+      for (let i = 0; i < eq.length; i++) {
+        const k = day(d.t[WARM + i]) - curve.d0;
+        curve.eq[k] = +(eq[i] / 10000).toFixed(5);
+      }
+      for (let k = 1; k < curve.eq.length; k++) if (curve.eq[k] == null) curve.eq[k] = curve.eq[k - 1];
+    }
+    out.results.push({ ...q.info, status: 'ok', pre: metrics(m), p_trades: r3(pTrades(q.trades.map((t) => t.pct))), curve,
       fees: r2(m.fees / 100), funding: r2(m.funding / 100),
       years: Object.fromEntries(Object.entries(years).map(([y, v]) => [y, r2(v)])),
       nulls: q.nulls, null_median_sharpe: ns.length ? r3(ns[Math.floor(ns.length / 2)]) : null,
@@ -132,7 +142,7 @@ function examJob(job, opt) {
 }
 
 function parse() {
-  const a = process.argv.slice(2), o = { nulls: 200, workers: os.cpus().length, suffix: 'pre' };
+  const a = process.argv.slice(2), o = { nulls: 200, workers: os.cpus().length, suffix: 'pre', curves: 0 };
   for (let i = 0; i < a.length; i += 2) o[a[i].replace(/^--/, '')] = isNaN(+a[i + 1]) ? a[i + 1] : +a[i + 1];
   return o;
 }

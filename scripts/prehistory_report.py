@@ -46,6 +46,37 @@ def verdict(r: dict) -> str:
     return "✗ не держится"
 
 
+def portfolio(curves: list[dict], trades_per_day: float) -> dict | None:
+    """One rule on many coins at once: every active coin gets an equal share of the capital each day (1/N, 1x);
+    a coin's daily return comes from its own equity curve (capital = 1)."""
+    curves = [c for c in curves if c and c.get("eq")]
+    if not curves:
+        return None
+    start = min(c["d0"] for c in curves)
+    end = max(c["d0"] + len(c["eq"]) - 1 for c in curves)
+    eq, peak, dd, value, years, counts = [], 1.0, 0.0, 1.0, {}, []
+    for day in range(start + 1, end + 1):
+        rets = []
+        for c in curves:
+            k = day - c["d0"]
+            if 1 <= k < len(c["eq"]) and c["eq"][k - 1] and c["eq"][k] is not None:
+                rets.append(c["eq"][k] / c["eq"][k - 1] - 1)
+        r = sum(rets) / len(rets) if rets else 0.0
+        counts.append(len(rets))
+        y = datetime.fromtimestamp(day * 86400, UTC).year
+        years[y] = years.get(y, 1.0) * (1 + r)
+        value *= 1 + r
+        peak = max(peak, value)
+        dd = max(dd, 1 - value / peak)
+        eq.append(value)
+    span = max((end - start) / 365.0, 1e-9)
+    return {"coins": len(curves), "days": end - start, "from": start * 86_400_000, "to": end * 86_400_000,
+            "cagr": round((value ** (1 / span) - 1) * 100, 2), "dd": round(dd * 100, 2), "total": round((value - 1) * 100, 2),
+            "avg_coins": round(sum(counts) / len(counts), 1) if counts else 0, "trades_day": round(trades_per_day, 2),
+            "years": {str(y): round((v - 1) * 100, 1) for y, v in sorted(years.items())},
+            "curve": [[(start + 1 + i) * 86_400_000, round(v, 4)] for i, v in enumerate(eq) if i % 7 == 0 or i == len(eq) - 1]}
+
+
 def bh(ps: list[float], q: float) -> float:
     s, m, thr = sorted(ps), len(ps), -1.0
     for k in range(1, m + 1):
@@ -74,6 +105,8 @@ def build(configs: list[dict], raw_dir: Path, run_id: str, nulls: str, window: s
                 and x["prehistory"].get("p_null") is not None)
     cross = [x for x in rows if "cross" in x.get("sources", [])]
     rows = [x for x in rows if "cross" not in x.get("sources", [])]
+    for x in rows:
+        x["prehistory"] = {k: v for k, v in x["prehistory"].items() if k != "curve"}
     judged = [x for x in rows if is_judged(x)]
     thr = bh([x["prehistory"]["p_null"] for x in judged], STRICT_Q) if judged else -1
     judged_ids = {x["id"] for x in judged}
@@ -115,6 +148,14 @@ def build(configs: list[dict], raw_dir: Path, run_id: str, nulls: str, window: s
             "best": [{"pair": x["pair"], "p": x["prehistory"]["p_null"], "cagr": x["prehistory"]["pre"].get("cagr"),
                       "pf": x["prehistory"]["pre"].get("pf"), "trades": x["prehistory"]["pre"].get("trades")}
                      for x in sorted(xs, key=lambda x: x["prehistory"]["p_null"])[:8]]})
+    turn = {p: c.get("turnover") or 0 for p, c in cover.items() if c.get("turnover")}
+    top = set(sorted(turn, key=lambda p: -turn[p])[:80])
+    for f in families:
+        xs = [x for x in cross if x["origin"] == f["origin"] and is_judged(x)]
+        tpd = lambda ys: sum((y["prehistory"]["pre"].get("tpm") or 0) for y in ys) / 30.44  # noqa: E731
+        f["portfolio_all"] = portfolio([x["prehistory"].get("curve") for x in xs], tpd(xs))
+        xt = [x for x in xs if x["pair"] in top]
+        f["portfolio_top"] = portfolio([x["prehistory"].get("curve") for x in xt], tpd(xt)) if top else None
     families.sort(key=lambda f: -(f["p10"] / f["coins"] if f["coins"] else 0))
     stats["cross"] = {"configs": len(cross), "judged": sum(1 for x in cross if is_judged(x))}
     return {"created": datetime.now(UTC).isoformat(timespec="seconds"), "run_id": run_id, "nulls": nulls, "window": window,
@@ -153,6 +194,23 @@ def _params(f: dict) -> str:
     return "(" + ", ".join(f"{k} {v}" for k, v in p.items() if k not in ("model",)) + ")"
 
 
+def portfolio_table(fams: list[dict]) -> list[str]:
+    out = ["", "## Одно правило на многих монетах сразу", "",
+           "Каждая монета получает равную долю депозита (1/число монет, плечо 1), стратегия торгует на всех сразу. "
+           "«Топ-80» — 80 монет с наибольшим оборотом за последние 30 дней (как у фокуса демо).", "",
+           "| Стратегия | Монеты | Доход в год | Худшая просадка | Сделок в день (всего) | По годам |",
+           "|---|---|---|---|---|---|"]
+    for f in fams:
+        for key, label in (("portfolio_top", "топ-80"), ("portfolio_all", "все")):
+            pf = f.get(key)
+            if not pf:
+                continue
+            ys = ", ".join(f"{y}: {_num(v, 0)} %" for y, v in pf["years"].items())
+            out.append(f"| {f.get('name') or f.get('strategy')} {f.get('timeframe', '')} {_params(f)}, с {f['pair'].split('/')[0]} | "
+                       f"{label}: {pf['coins']} | {_num(pf['cagr'])} % | {_num(pf['dd'])} % | {_num(pf['trades_day'], 1)} | {ys} |")
+    return out
+
+
 def markdown_recent(doc: dict) -> str:
     out = [
         "# Подтверждённые стратегии на других монетах: последние ~3,3 года Bybit",
@@ -174,6 +232,7 @@ def markdown_recent(doc: dict) -> str:
         out.append(f"| {f.get('name') or f.get('strategy')} {f.get('timeframe', '')} {_params(f)} | {f['pair'].split('/')[0]} | "
                    f"{f['coins']} | {f['profitable']} ({_num(f['profitable'] / f['coins'] * 100, 0)} %) | "
                    f"{f['p10']} ({_num(f['p10'] / f['coins'] * 100, 0)} %) | {_num(f.get('mean_cagr'))} % | {best} |")
+    out += portfolio_table(doc.get("families") or [])
     out += ["", "На демо ничего не попадает без решения владельца."]
     return "\n".join(out) + "\n"
 
@@ -234,6 +293,7 @@ def markdown(doc: dict) -> str:
             out.append(f"| {f.get('name') or f.get('strategy')} {f.get('timeframe', '')} {_params(f)} | {f['pair'].split('/')[0]} | "
                        f"{f['coins']} | {f['profitable']} ({_num(f['profitable'] / f['coins'] * 100, 0)} %) | "
                        f"{f['p10']} ({_num(f['p10'] / f['coins'] * 100, 0)} %) | {best} |")
+        out += portfolio_table(fams)
     out += ["",
             "Правила записаны до прогона (`research/prehistory/protocol.json`). «✓ подтверждена» — ещё не допуск: на демо "
             "ничего не попадает без решения владельца. Стратегии одной монеты похожи друг на друга, поэтому их успехи "

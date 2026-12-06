@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-06 — prehistory exam: one rule on many coins as a portfolio (research only)
+
+Recent-window run (47644712441, 224 coins): ETH's MACD 12h (11/18/19, zero line) is profitable on 77 % of the other
+coins' last ~3.3 Bybit years and at a luck chance ≤ 10 % on 39 % (luck: 10 %); TRX's MACD 12h 65 % / 29 %, BNB's and
+ROSE's 58–67 % / 21–28 %. The report now adds the portfolio of each cross-coin rule – every coin an equal share of the
+capital (1/N, 1x), daily – on all coins and on the 80 with the highest 30-day turnover (return a year, worst drawdown,
+trades a day, years), from daily equity curves of the engine run (`prehistory.js --curves 1`).
+
 ## 2026-12-06 — prehistory exam: the recent Bybit window for configurations taken to other coins (research only)
 
 Cross-coin run (47644002670): the slow MACD 12h rules confirmed on ROSE, TRX, BNB and ETH also hold on the other
