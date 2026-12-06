@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-07 — ChatGPT's 7 candidates: independent recheck on the candles its search never saw; all 7 into the shadow (research only)
+
+Owner, 07.12.2026 00:04: «Проведи независимую перепроверку 7 стратегий, найденных ChatGPT … Не оптимизируй исходные
+параметры … Работай экономно»; 00:11: «проверь лучшие находки chat gpt, если его находки сопоставимы-добавь их в систему».
+791 200 configurations chosen on 2024–2025 and checked on 2026 leave only the candles before 2024 as clean evidence.
+`candidates.yml` (protocol `research/candidates/protocol.json`, registered before the run) runs the exact parameters on
+every 1h candle of the same asset before 01.01.2024 (Binance archive, `single1h_data.py --pairs --bybit-funding`) against
+10 000 null histories, and on the whole Bybit window for comparison; `prehistory.js --judge-to` limits the judged window.
+Verdicts: «сопоставим с демо» (≥ 30 trades, luck ≤ 0.1 %, corrected over the candidates) – the only one that may join
+the demo –, «сильный кандидат», «наблюдение» (no clean window: MNT, BONK). All seven join the shadow before its start
+(07.12 00:00 UTC; `research/shadow/protocol.json`), each on its own asset – the research collection is
+`research/candidates/collection.json`. Nothing trades, no redeploy.
 ## 2026-12-07 — Demo roster: only the strategies of maximum confidence (owner's decision; deploy)
 
 Owner, 07.12.2026 00:11 Oslo: «Оставь только те стратегии в которых ты максимально уверен в надёжности, проверь лучшие

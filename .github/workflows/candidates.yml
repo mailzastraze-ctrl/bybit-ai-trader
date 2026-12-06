@@ -1,0 +1,76 @@
+name: candidates
+# ChatGPT's 7 candidates – independent recheck (owner, 07.12.2026 00:04 and 00:11; research/candidates/protocol.json,
+# registered before the run). One job: 1h candles of the same assets from Binance's archive (Bybit funding in the Bybit
+# window), the frozen configurations on every candle before 01.01.2024 (never seen by ChatGPT's search) against 10 000
+# null histories, and on the whole Bybit window for comparison. Research only: nothing trades, no redeploy.
+on:
+  workflow_dispatch:
+    inputs:
+      nulls:
+        description: "Null histories for the clean window"
+        default: "10000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: candidates
+  cancel-in-progress: false
+
+jobs:
+  exam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests
+      # the Bybit 2h candle and funding caches of the candidates' shards (identity check, window start, Bybit funding)
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-1-none, restore-keys: uni-candles-1-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-3-none, restore-keys: uni-candles-3-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-5-none, restore-keys: uni-candles-5-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-7-none, restore-keys: uni-candles-7-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-8-none, restore-keys: uni-candles-8-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-10-none, restore-keys: uni-candles-10-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-11-none, restore-keys: uni-candles-11-}}
+      - name: 1h candles of the same assets (Binance archive), one series per asset
+        run: |
+          P=$(python -c "import json; print(','.join(c['pair'] for c in json.load(open('research/candidates/configs.json'))))")
+          python scripts/single1h_data.py --instruments research/universe/instruments.json --shard -1 --pairs "$P" \
+            --candles work/uni/candles --out work/h1 --interval 1h --bybit-funding
+          python - <<'EOF'
+          import json
+          from pathlib import Path
+          for f in Path("work/h1").glob("*__recent.json"):
+              rec = json.loads(f.read_text())
+              pf = f.with_name(f.name.replace("__recent", "__pre"))
+              pre = json.loads(pf.read_text()) if pf.exists() else {k: [] for k in ("t", "o", "h", "l", "c", "v")} | {"fund": {"t": [], "r": []}}
+              doc = {k: pre[k] + rec[k] for k in ("t", "o", "h", "l", "c", "v")}
+              doc["fund"] = {"t": pre["fund"]["t"] + rec["fund"]["t"], "r": pre["fund"]["r"] + rec["fund"]["r"]}
+              doc |= {"cutoff": rec["cutoff"], "source": "binance-1h", "pair": rec["pair"], "base_minutes": 60}
+              f.with_name(f.name.replace("__recent", "__all")).write_text(json.dumps(doc, separators=(",", ":")))
+              print(rec["pair"], len(pre["t"]), "+", len(rec["t"]), "1h bars")
+          EOF
+          cp work/h1/coverage--1.json work/coverage.json
+      - name: The clean window (before 01.01.2024) and the Bybit window
+        run: |
+          mkdir -p work/res
+          node screener/prehistory.js --configs research/candidates/configs.json --data work/h1 --suffix all --base 60 \
+            --judge-to 2024-01-01 --min-days 60 --nulls ${{ inputs.nulls }} --out work/res/clean.json
+          CUT=$(python -c "import json,datetime; d=json.load(open('work/coverage.json')); c=min(x['cutoff'] for x in d if x.get('ok')); print(datetime.datetime.fromtimestamp(c/1000, datetime.UTC).strftime('%Y-%m-%d'))")
+          node screener/prehistory.js --configs research/candidates/configs.json --data work/h1 --suffix all --base 60 \
+            --judge-from $CUT --min-days 365 --nulls 1000 --out work/res/full.json
+      - name: Verdicts
+        run: |
+          python scripts/candidates_report.py work/res research/candidates "${{ github.run_id }}"
+          cat research/candidates/RESULT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/candidates/RESULT.md research/candidates/result.json research/candidates/collection.json
+          git commit -q -m "candidates: ChatGPT's 7 rechecked, run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done
