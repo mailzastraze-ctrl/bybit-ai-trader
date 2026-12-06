@@ -15,7 +15,8 @@ def trade(reg, tid, tag, opened, closed, pnl, short=True, reason="exit_signal"):
                key="trade_id")
 
 
-def test_only_the_systems_trades_since_the_clean_start(tmp_path):
+def test_only_the_systems_trades_since_the_clean_start(tmp_path, monkeypatch):
+    monkeypatch.setenv("SYSTEM_SINCE", perf.SYSTEM_SINCE)  # the filter rules, on the November stage's trades
     s = Settings(data_dir=tmp_path, app_dir=Path(__file__).resolve().parents[1])
     s.ensure_dirs()
     reg = Registry(s.registry_path)
@@ -75,3 +76,18 @@ def test_results_panel_uses_actual_demo_positions_and_the_exact_admitted_assignm
     assert unavailable["demo"]["closed_pnl"] == 0
     assert perf.entry_filled({"nr_of_successful_entries": 0,
                              "orders": [{"ft_is_entry": True, "filled": 2.0}]})
+
+
+def test_statistics_start_at_the_first_trade_of_the_current_setup(tmp_path, monkeypatch):
+    """Owner, 06.12: «Должна начинаться точнее, со сделки mnt — это первая в данном проекте (данной конфигурации)»."""
+    monkeypatch.delenv("SYSTEM_SINCE", raising=False)
+    monkeypatch.setattr(perf, "_SINCE_CACHE", [1e18, None])           # no start over recorded
+    assert perf.since().isoformat() == "2026-12-04T18:00:00+00:00"
+    reg = Registry(tmp_path / "db.sqlite")
+    trade(reg, 84, "owner-uma-2h-bb20-275", "2026-12-03 01:40:00", "2026-12-03 12:10:00", -924.2)   # before MNT
+    trade(reg, 85, "uni-mnt", "2026-12-04 18:00:02", "2026-12-04 22:47:06", 1426.48)              # the first one
+    trade(reg, 86, "owner-uma-2h-bb20-275", "2026-12-04 23:00:00", "2026-12-05 12:55:00", -1311.64)
+    assert [r["trade_id"] for r in perf.system_trades(reg)] == [85, 86]
+    later = perf.parse_dt("2026-12-05T00:00:00Z")
+    monkeypatch.setattr(perf, "_SINCE_CACHE", [1e18, later])          # a later start over still moves it later
+    assert perf.since() == later

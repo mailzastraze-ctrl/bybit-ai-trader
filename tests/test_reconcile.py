@@ -57,7 +57,8 @@ def test_compare_finds_gone_smaller_and_bigger_positions_only():
     assert m["2"]["held"] == 4.0 and m["1"]["strategy"] == "uni-1060"
 
 
-def test_a_position_closed_by_hand_is_reloaded_after_two_snapshots_and_never_counted(tmp_path):
+def test_a_position_closed_by_hand_is_reloaded_after_two_snapshots_and_never_counted(tmp_path, monkeypatch):
+    monkeypatch.setenv("SYSTEM_SINCE", perf.SYSTEM_SINCE)  # trades of 30.11: count from the November start
     s, reg = setup(tmp_path)
     path = reconcile.snapshot_path(s.state_dir)
     open_trades = [trade(41, "CRWV/USDT:USDT", short=True), trade(42, "NVDA/USDT:USDT")]

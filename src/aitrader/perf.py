@@ -6,10 +6,10 @@ the fixes, part came from other projects on the demo account".
   whole demo account: other projects on the same API key (e.g. the 2x SOL position of 23.11 the
   bot never opened), manual orders and the funding of their positions move it too. The system's
   result is built from the bot's own trades alone (`live_trades`), never from the balance.
-* **Since the latest start over** (kv `system_since`, owner 01.12.2026: «Закрой все демо сделки и позиции, обнови
-  историю, начинаем всё заново»), else since the coin experiment started `SYSTEM_SINCE` (23.11.2026 15:57 UTC, right after the
-  flat start; owner, 29.11: "the first 8 winning trades in a row – that is the start"). Earlier
-  trades belong to the previous stage.
+* **Since the first trade of the current setup** (`CONFIG_START`, owner 06.12.2026: «Должна начинаться точнее, со сделки
+  mnt — это первая в данном проекте (данной конфигурации)»: trade 85, MNT, opened 04.12.2026 18:00 UTC), or a later start
+  over (kv `system_since`, owner 01.12.2026: «Закрой все демо сделки и позиции, обнови историю, начинаем всё заново»).
+  Earlier: since the coin experiment started `SYSTEM_SINCE` (23.11.2026 15:57 UTC). Earlier trades belong to previous stages.
 * Out: execution tests, the monthly core (closed at the flat start) and the trades a defect made
   (`DEFECT_TRADES`, plus any id in kv `perf_exclude`): trades 28 (BTC) and 36 (DOT) of 23.11 – a guest
   entered on a candle that already carried its own exit and left on the next 15m candle, a trade its
@@ -29,13 +29,18 @@ from aitrader.demo_approvals import pass_history
 from aitrader.util import iso, parse_dt
 
 SYSTEM_SINCE = "2026-11-23T15:57:00Z"
+# Owner, 06.12.2026: «Должна начинаться точнее, со сделки mnt — это первая в данном проекте (данной конфигурации)».
+# Trade 85, MNT short at 2x, opened 04.12.2026 18:00:02 UTC: the first trade of the current setup (1/N of the wallet
+# at 2x). Every figure of the system counts from it; a later start over (kv `system_since`) still moves it later.
+CONFIG_START = "2026-12-04T18:00:00Z"
 NOT_SYSTEM = ("exec-test", "core-", "manual-")
 DEFECT_TRADES = {"28": "guest entered on its own exit candle (fixed in PR #33, 23.11)",
                  "36": "guest entered on its own exit candle (fixed in PR #33, 23.11)"}
 
 
 def since() -> datetime:
-    """Env SYSTEM_SINCE, else the latest start over (kv `system_since`, owner 01.12.2026), else 23.11 15:57 UTC."""
+    """Env SYSTEM_SINCE, else the later of the current setup's first trade (`CONFIG_START`, owner 06.12.2026) and the
+    latest start over (kv `system_since`, owner 01.12.2026)."""
     env = os.environ.get("SYSTEM_SINCE")
     if env:
         return parse_dt(env) or datetime(2026, 11, 23, 15, 57, tzinfo=UTC)
@@ -59,7 +64,9 @@ def since() -> datetime:
                     _SINCE_CACHE[1] = parse_dt(json.loads(row[0]))
         except Exception:  # noqa: BLE001 – the default start is better than no record
             pass
-    return _SINCE_CACHE[1] or parse_dt(SYSTEM_SINCE) or datetime(2026, 11, 23, 15, 57, tzinfo=UTC)
+    floor = parse_dt(CONFIG_START) or parse_dt(SYSTEM_SINCE) or datetime(2026, 11, 23, 15, 57, tzinfo=UTC)
+    kv = _SINCE_CACHE[1]
+    return max(kv, floor) if kv else floor
 
 
 _SINCE_CACHE: list = [0.0, None]

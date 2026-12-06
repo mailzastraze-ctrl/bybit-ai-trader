@@ -78,7 +78,7 @@ function renderKpis() {
              `${sy.open ? ` · открыто ${sy.open} (${sgnUsd(sy.open_pnl)})` : ""}` +
              `${sy.manual?.n ? `<br>вне статистики: закрыто вручную ${sy.manual.n} (${sgnUsd(sy.manual.pnl)})` : ""}` +
              `${sy.manual?.pending?.length ? ` · найдено вручную закрытых позиций, ещё не сверено: ${sy.manual.pending.length}` : ""}` +
-             `<br><span class="dim">только сделки системы с запуска эксперимента: без прошлого этапа, тестов, 2 сделок ошибки (исправлена 23.11), сделок, закрытых вручную, и чужих проектов на демо-счёте</span>`)
+             `<br><span class="dim">только сделки системы с первой сделки текущей конфигурации (MNT, ${dShort(sy.since)}): без прошлых этапов, тестов, сделок, закрытых вручную, и чужих проектов на демо-счёте</span>`)
        : kpi("Торговый капитал", usd(now, 0), ch == null ? "копим снимки" : `<span class="${cls(ch)}">${pct(ch)}</span> за 24ч`),
     sy ? kpi("Демо-счёт целиком", usd(now, 0), "баланс всего счёта: в него входят и другие проекты на том же ключе — это не результат системы") : "",
     sy ? "" : ov.experiment?.since
@@ -759,7 +759,7 @@ function renderTrades() {
   const hid = S.trades?.hidden || 0;
   const man = S.ov?.system?.manual || {}, mt = man.trades || [], mp = man.pending || [];
   $("#closedSub").textContent = (tr.length ? `${tr.length} сделок системы · ${Math.round(wins / tr.length * 100)}% прибыльных · ${sgnUsd(tot)}` : "") +
-    (hid ? ` · скрыто ${hid} (прошлый этап до 23.11 16:00, тесты, 2 сделки ошибки${mt.length ? `, ${mt.length} закрыты вручную` : ""})` : "");
+    (hid ? ` · скрыто ${hid} (до первой сделки текущей конфигурации ${S.trades?.system_since ? new Date(S.trades.system_since).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}) : ""}, тесты, 2 сделки ошибки${mt.length ? `, ${mt.length} закрыты вручную` : ""})` : "");
   $("#closed").innerHTML = tr.length ? `<table><thead><tr><th>Закрыта</th><th>Монета</th><th>Стратегия</th><th class="r nosort">Вход → выход</th><th>Причина</th><th class="r">P&L</th><th class="r">%</th></tr></thead><tbody>${tr.slice(0, 60).map((t) => {
     const s = sleeveOf(t.sleeve_id);
     return `<tr class="click" data-chart="${esc(t.pair)}" data-sid="${esc(t.sleeve_id || "")}" data-tf="${esc(s?.timeframe || "1h")}" data-t0="${new Date(t.open_date || 0).getTime() || ""}" data-t1="${new Date(t.close_date || 0).getTime() || ""}"><td class="num" data-v="${esc(t.close_date || "")}">${esc((t.close_date || "").slice(5, 16).replace("T", " "))}</td><td><b>${esc(pair(t.pair))}</b> ${pill(t.is_short ? "шорт" : "лонг", t.is_short ? "crit" : "good")}</td>
