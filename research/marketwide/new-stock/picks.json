@@ -1,171 +1,69 @@
 {
-"created": "2026-12-06T14:20:33+00:00",
-"run_id": "47659829705",
+"created": "2026-12-06T14:27:27+00:00",
+"run_id": "47660517691",
 "picks": [
 {
-"id": "mw-supertrend-6h-672",
-"strategy": "supertrend",
-"timeframe": "6h",
-"params": {
-"len": 37,
-"mult": 1
-},
-"exits": {
-"sl": 1.5,
-"tp": 1.5,
-"tr": 2
-},
-"name": "SuperTrend",
-"stage1": {
-"coins": 134,
-"mean_cagr": 3369.97,
-"median_cagr": 3.05,
-"profitable": 0.522,
-"mean_trades": 39.6,
-"trades_day": 54.71,
-"mean_dd": 24.9
-},
-"eligible": true
-},
-{
-"id": "mw-macd-6h-620",
+"id": "mw-macd-6h-940",
 "strategy": "macd",
 "timeframe": "6h",
 "params": {
-"fast": 17,
-"slow": 32,
-"signal": 10,
+"fast": 19,
+"slow": 20,
+"signal": 7,
 "zero": 0
 },
 "exits": {
-"sl": 2,
-"tp": 0,
-"tr": 0
+"sl": 2.5,
+"tp": 1.5,
+"tr": 3
 },
 "name": "MACD",
 "stage1": {
 "coins": 134,
-"mean_cagr": 3044.81,
-"median_cagr": 14.11,
-"profitable": 0.537,
-"mean_trades": 22.5,
-"trades_day": 30.93,
-"mean_dd": 29.0
-},
-"eligible": true
-},
-{
-"id": "mw-supertrend-6h-799",
-"strategy": "supertrend",
-"timeframe": "6h",
-"params": {
-"len": 43,
-"mult": 1.25
-},
-"exits": {
-"sl": 1.5,
-"tp": 1.5,
-"tr": 0
-},
-"name": "SuperTrend",
-"stage1": {
-"coins": 134,
-"mean_cagr": 2939.95,
-"median_cagr": 7.92,
-"profitable": 0.552,
-"mean_trades": 32.2,
-"trades_day": 44.73,
-"mean_dd": 24.2
-},
-"eligible": true
-},
-{
-"id": "mw-macd-6h-994",
-"strategy": "macd",
-"timeframe": "6h",
-"params": {
-"fast": 27,
-"slow": 42,
-"signal": 3,
-"zero": 0
-},
-"exits": {
-"sl": 1.5,
-"tp": 1.5,
-"tr": 0
-},
-"name": "MACD",
-"stage1": {
-"coins": 134,
-"mean_cagr": 2675.81,
-"median_cagr": 29.0,
-"profitable": 0.612,
-"mean_trades": 30.7,
-"trades_day": 42.25,
-"mean_dd": 21.1
-},
-"eligible": true
-},
-{
-"id": "mw-macd-6h-184",
-"strategy": "macd",
-"timeframe": "6h",
-"params": {
-"fast": 8,
-"slow": 70,
-"signal": 9,
-"zero": 0
-},
-"exits": {
-"sl": 2,
-"tp": 1.5,
-"tr": 0
-},
-"name": "MACD",
-"stage1": {
-"coins": 134,
-"mean_cagr": 2464.36,
-"median_cagr": 45.66,
-"profitable": 0.627,
-"mean_trades": 29.1,
-"trades_day": 40.02,
+"mean_cagr": 77.36,
+"median_cagr": 74.38,
+"profitable": 0.679,
+"mean_trades": 28.5,
+"trades_day": 39.39,
 "mean_dd": 23.5
 },
 "eligible": true
 },
 {
-"id": "mw-supertrend-6h-756",
-"strategy": "supertrend",
+"id": "mw-macd-6h-491",
+"strategy": "macd",
 "timeframe": "6h",
 "params": {
-"len": 41,
-"mult": 1
+"fast": 14,
+"slow": 16,
+"signal": 12,
+"zero": 0
 },
 "exits": {
-"sl": 1.5,
+"sl": 2.5,
 "tp": 1.5,
 "tr": 3
 },
-"name": "SuperTrend",
+"name": "MACD",
 "stage1": {
 "coins": 134,
-"mean_cagr": 2083.26,
-"median_cagr": 14.79,
-"profitable": 0.53,
-"mean_trades": 39.6,
-"trades_day": 54.67,
-"mean_dd": 25.9
+"mean_cagr": 75.09,
+"median_cagr": 66.82,
+"profitable": 0.709,
+"mean_trades": 27.2,
+"trades_day": 37.74,
+"mean_dd": 23.2
 },
 "eligible": true
 },
 {
-"id": "mw-macd-6h-118",
+"id": "mw-macd-6h-107",
 "strategy": "macd",
 "timeframe": "6h",
 "params": {
-"fast": 7,
-"slow": 46,
-"signal": 15,
+"fast": 13,
+"slow": 28,
+"signal": 8,
 "zero": 0
 },
 "exits": {
@@ -176,37 +74,39 @@
 "name": "MACD",
 "stage1": {
 "coins": 134,
-"mean_cagr": 2023.69,
-"median_cagr": 31.62,
-"profitable": 0.657,
-"mean_trades": 26.0,
-"trades_day": 35.71,
+"mean_cagr": 74.31,
+"median_cagr": 73.5,
+"profitable": 0.687,
+"mean_trades": 28.2,
+"trades_day": 38.86,
 "mean_dd": 20.4
 },
 "eligible": true
 },
 {
-"id": "mw-supertrend-6h-546",
-"strategy": "supertrend",
+"id": "mw-macd-6h-937",
+"strategy": "macd",
 "timeframe": "6h",
 "params": {
-"len": 31,
-"mult": 1
+"fast": 20,
+"slow": 22,
+"signal": 7,
+"zero": 0
 },
 "exits": {
 "sl": 1.5,
-"tp": 1.5,
-"tr": 2
+"tp": 2,
+"tr": 3
 },
-"name": "SuperTrend",
+"name": "MACD",
 "stage1": {
 "coins": 134,
-"mean_cagr": 1825.36,
-"median_cagr": -2.54,
-"profitable": 0.478,
-"mean_trades": 39.7,
-"trades_day": 54.88,
-"mean_dd": 25.0
+"mean_cagr": 71.07,
+"median_cagr": 73.7,
+"profitable": 0.701,
+"mean_trades": 27.5,
+"trades_day": 38.1,
+"mean_dd": 20.3
 },
 "eligible": true
 },
@@ -228,7 +128,7 @@
 "name": "MACD",
 "stage1": {
 "coins": 198,
-"mean_cagr": 1242.94,
+"mean_cagr": 40.69,
 "median_cagr": 23.94,
 "profitable": 0.586,
 "mean_trades": 30.5,
@@ -238,318 +138,13 @@
 "eligible": true
 },
 {
-"id": "mw-hma_trend-4h-3",
-"strategy": "hma_trend",
-"timeframe": "4h",
-"params": {
-"len": 25
-},
-"exits": {
-"sl": 2.5,
-"tp": 2,
-"tr": 0
-},
-"name": "Разворот Hull MA",
-"stage1": {
-"coins": 198,
-"mean_cagr": 1082.57,
-"median_cagr": -30.06,
-"profitable": 0.364,
-"mean_trades": 58.0,
-"trades_day": 108.2,
-"mean_dd": 33.6
-},
-"eligible": true
-},
-{
-"id": "mw-supertrend-2h-42",
-"strategy": "supertrend",
-"timeframe": "2h",
-"params": {
-"len": 7,
-"mult": 1
-},
-"exits": {
-"sl": 2.5,
-"tp": 4,
-"tr": 0
-},
-"name": "SuperTrend",
-"stage1": {
-"coins": 230,
-"mean_cagr": 792.65,
-"median_cagr": -42.05,
-"profitable": 0.33,
-"mean_trades": 144.8,
-"trades_day": 268.98,
-"mean_dd": 38.7
-},
-"eligible": true
-},
-{
-"id": "mw-adx_di-6h-64",
-"strategy": "adx_di",
-"timeframe": "6h",
-"params": {
-"len": 16,
-"thr": 15
-},
-"exits": {
-"sl": 4,
-"tp": 2,
-"tr": 0
-},
-"name": "ADX + DI",
-"stage1": {
-"coins": 134,
-"mean_cagr": 758.89,
-"median_cagr": -31.59,
-"profitable": 0.313,
-"mean_trades": 21.2,
-"trades_day": 29.26,
-"mean_dd": 29.9
-},
-"eligible": true
-},
-{
-"id": "mw-macd-4h-129",
+"id": "mw-macd-4h-314",
 "strategy": "macd",
 "timeframe": "4h",
 "params": {
-"fast": 18,
-"slow": 52,
-"signal": 18,
-"zero": 0
-},
-"exits": {
-"sl": 2,
-"tp": 0,
-"tr": 0
-},
-"name": "MACD",
-"stage1": {
-"coins": 198,
-"mean_cagr": 751.35,
-"median_cagr": -6.75,
-"profitable": 0.46,
-"mean_trades": 26.0,
-"trades_day": 48.49,
-"mean_dd": 28.4
-},
-"eligible": true
-},
-{
-"id": "mw-supertrend-4h-674",
-"strategy": "supertrend",
-"timeframe": "4h",
-"params": {
-"len": 37,
-"mult": 1.5
-},
-"exits": {
-"sl": 3,
-"tp": 3,
-"tr": 0
-},
-"name": "SuperTrend",
-"stage1": {
-"coins": 198,
-"mean_cagr": 715.65,
-"median_cagr": -19.25,
-"profitable": 0.384,
-"mean_trades": 41.5,
-"trades_day": 77.12,
-"mean_dd": 33.9
-},
-"eligible": true
-},
-{
-"id": "mw-supertrend-2h-273",
-"strategy": "supertrend",
-"timeframe": "2h",
-"params": {
-"len": 18,
-"mult": 1
-},
-"exits": {
-"sl": 2.5,
-"tp": 3,
-"tr": 3
-},
-"name": "SuperTrend",
-"stage1": {
-"coins": 230,
-"mean_cagr": 708.06,
-"median_cagr": -30.2,
-"profitable": 0.361,
-"mean_trades": 141.2,
-"trades_day": 262.16,
-"mean_dd": 36.9
-},
-"eligible": true
-},
-{
-"id": "mw-donchian-4h-770",
-"strategy": "donchian",
-"timeframe": "4h",
-"params": {
-"entry": 5,
-"exit": 58
-},
-"exits": {
-"sl": 1.5,
-"tp": 4,
-"tr": 2
-},
-"name": "Пробой Дончиана",
-"stage1": {
-"coins": 198,
-"mean_cagr": 704.54,
-"median_cagr": -22.81,
-"profitable": 0.348,
-"mean_trades": 59.4,
-"trades_day": 110.49,
-"mean_dd": 28.6
-},
-"eligible": true
-},
-{
-"id": "mw-donchian-4h-732",
-"strategy": "donchian",
-"timeframe": "4h",
-"params": {
-"entry": 5,
-"exit": 41
-},
-"exits": {
-"sl": 2,
-"tp": 4,
-"tr": 2
-},
-"name": "Пробой Дончиана",
-"stage1": {
-"coins": 198,
-"mean_cagr": 663.44,
-"median_cagr": -26.84,
-"profitable": 0.333,
-"mean_trades": 56.5,
-"trades_day": 105.08,
-"mean_dd": 29.1
-},
-"eligible": true
-},
-{
-"id": "mw-supertrend-4h-548",
-"strategy": "supertrend",
-"timeframe": "4h",
-"params": {
-"len": 31,
-"mult": 1.5
-},
-"exits": {
-"sl": 3,
-"tp": 3,
-"tr": 0
-},
-"name": "SuperTrend",
-"stage1": {
-"coins": 198,
-"mean_cagr": 643.14,
-"median_cagr": -23.16,
-"profitable": 0.384,
-"mean_trades": 41.4,
-"trades_day": 77.0,
-"mean_dd": 34.0
-},
-"eligible": true
-},
-{
-"id": "mw-rsi_revert-2h-812",
-"strategy": "rsi_revert",
-"timeframe": "2h",
-"params": {
-"len": 18,
-"lower": 35,
-"upper": 65,
-"exitL": 70,
-"exitS": 30,
-"trend": 0
-},
-"exits": {
-"sl": 1.5,
-"tp": 0,
-"tr": 0
-},
-"name": "RSI: возврат к среднему",
-"stage1": {
-"coins": 230,
-"mean_cagr": 641.33,
-"median_cagr": -0.7,
-"profitable": 0.5,
-"mean_trades": 40.4,
-"trades_day": 75.0,
-"mean_dd": 28.9
-},
-"eligible": true
-},
-{
-"id": "mw-adx_di-6h-63",
-"strategy": "adx_di",
-"timeframe": "6h",
-"params": {
-"len": 16,
-"thr": 10
-},
-"exits": {
-"sl": 4,
-"tp": 0,
-"tr": 0
-},
-"name": "ADX + DI",
-"stage1": {
-"coins": 134,
-"mean_cagr": 628.35,
-"median_cagr": -40.31,
-"profitable": 0.321,
-"mean_trades": 26.7,
-"trades_day": 36.41,
-"mean_dd": 35.5
-},
-"eligible": true
-},
-{
-"id": "mw-donchian-4h-371",
-"strategy": "donchian",
-"timeframe": "4h",
-"params": {
-"entry": 5,
-"exit": 29
-},
-"exits": {
-"sl": 2,
-"tp": 3,
-"tr": 2
-},
-"name": "Пробой Дончиана",
-"stage1": {
-"coins": 198,
-"mean_cagr": 576.15,
-"median_cagr": -28.02,
-"profitable": 0.328,
-"mean_trades": 58.0,
-"trades_day": 107.97,
-"mean_dd": 29.3
-},
-"eligible": true
-},
-{
-"id": "mw-macd-4h-417",
-"strategy": "macd",
-"timeframe": "4h",
-"params": {
-"fast": 28,
-"slow": 38,
-"signal": 10,
+"fast": 23,
+"slow": 26,
+"signal": 11,
 "zero": 0
 },
 "exits": {
@@ -560,135 +155,39 @@
 "name": "MACD",
 "stage1": {
 "coins": 198,
-"mean_cagr": 538.05,
-"median_cagr": 7.68,
-"profitable": 0.556,
-"mean_trades": 30.4,
-"trades_day": 56.59,
-"mean_dd": 25.6
+"mean_cagr": 40.26,
+"median_cagr": 23.24,
+"profitable": 0.581,
+"mean_trades": 34.7,
+"trades_day": 64.79,
+"mean_dd": 26.1
 },
 "eligible": true
 },
 {
-"id": "mw-supertrend-2h-735",
-"strategy": "supertrend",
-"timeframe": "2h",
-"params": {
-"len": 40,
-"mult": 1
-},
-"exits": {
-"sl": 4,
-"tp": 2,
-"tr": 0
-},
-"name": "SuperTrend",
-"stage1": {
-"coins": 230,
-"mean_cagr": 529.5,
-"median_cagr": -41.64,
-"profitable": 0.387,
-"mean_trades": 140.8,
-"trades_day": 261.31,
-"mean_dd": 39.6
-},
-"eligible": true
-},
-{
-"id": "mw-hma_trend-4h-5",
-"strategy": "hma_trend",
+"id": "mw-macd-4h-173",
+"strategy": "macd",
 "timeframe": "4h",
 "params": {
-"len": 35
-},
-"exits": {
-"sl": 2,
-"tp": 2,
-"tr": 3
-},
-"name": "Разворот Hull MA",
-"stage1": {
-"coins": 198,
-"mean_cagr": 512.85,
-"median_cagr": -13.13,
-"profitable": 0.444,
-"mean_trades": 43.7,
-"trades_day": 81.19,
-"mean_dd": 26.6
-},
-"eligible": true
-},
-{
-"id": "mw-hma_trend-6h-3",
-"strategy": "hma_trend",
-"timeframe": "6h",
-"params": {
-"len": 25
+"fast": 21,
+"slow": 34,
+"signal": 12,
+"zero": 0
 },
 "exits": {
 "sl": 2.5,
-"tp": 3,
-"tr": 3
-},
-"name": "Разворот Hull MA",
-"stage1": {
-"coins": 134,
-"mean_cagr": 492.94,
-"median_cagr": 12.85,
-"profitable": 0.567,
-"mean_trades": 34.5,
-"trades_day": 47.72,
-"mean_dd": 29.0
-},
-"eligible": true
-},
-{
-"id": "mw-supertrend-4h-842",
-"strategy": "supertrend",
-"timeframe": "4h",
-"params": {
-"len": 45,
-"mult": 1.5
-},
-"exits": {
-"sl": 3,
-"tp": 3,
-"tr": 3
-},
-"name": "SuperTrend",
-"stage1": {
-"coins": 198,
-"mean_cagr": 492.08,
-"median_cagr": -28.48,
-"profitable": 0.384,
-"mean_trades": 41.5,
-"trades_day": 77.27,
-"mean_dd": 31.1
-},
-"eligible": true
-},
-{
-"id": "mw-supertrend-2h-231",
-"strategy": "supertrend",
-"timeframe": "2h",
-"params": {
-"len": 16,
-"mult": 1
-},
-"exits": {
-"sl": 1.5,
-"tp": 4,
+"tp": 1.5,
 "tr": 0
 },
-"name": "SuperTrend",
+"name": "MACD",
 "stage1": {
-"coins": 230,
-"mean_cagr": 487.88,
-"median_cagr": -31.88,
-"profitable": 0.374,
-"mean_trades": 141.0,
-"trades_day": 261.72,
-"mean_dd": 35.6
+"coins": 198,
+"mean_cagr": 37.14,
+"median_cagr": 28.81,
+"profitable": 0.596,
+"mean_trades": 31.9,
+"trades_day": 59.35,
+"mean_dd": 23.7
 },
 "eligible": true
 },
@@ -710,7 +209,7 @@
 "name": "MACD",
 "stage1": {
 "coins": 198,
-"mean_cagr": 470.21,
+"mean_cagr": 34.1,
 "median_cagr": 12.71,
 "profitable": 0.545,
 "mean_trades": 31.3,
@@ -720,74 +219,584 @@
 "eligible": true
 },
 {
-"id": "mw-hma_trend-6h-4",
-"strategy": "hma_trend",
+"id": "mw-rsi_revert-6h-606",
+"strategy": "rsi_revert",
 "timeframe": "6h",
 "params": {
-"len": 30
+"len": 6,
+"lower": 45,
+"upper": 55,
+"exitL": 75,
+"exitS": 25,
+"trend": 350
 },
 "exits": {
-"sl": 3,
-"tp": 2,
-"tr": 2
+"sl": 1.5,
+"tp": 4,
+"tr": 0
 },
-"name": "Разворот Hull MA",
+"name": "RSI: возврат к среднему",
 "stage1": {
 "coins": 134,
-"mean_cagr": 422.17,
-"median_cagr": 3.17,
-"profitable": 0.515,
-"mean_trades": 29.8,
-"trades_day": 41.14,
-"mean_dd": 22.8
+"mean_cagr": 31.47,
+"median_cagr": 20.76,
+"profitable": 0.612,
+"mean_trades": 16.2,
+"trades_day": 22.26,
+"mean_dd": 17.6
 },
 "eligible": true
 },
 {
-"id": "mw-hma_trend-4h-25",
-"strategy": "hma_trend",
-"timeframe": "4h",
+"id": "mw-supertrend-6h-799",
+"strategy": "supertrend",
+"timeframe": "6h",
 "params": {
-"len": 135
+"len": 43,
+"mult": 1.25
 },
 "exits": {
-"sl": 4,
+"sl": 1.5,
+"tp": 1.5,
+"tr": 0
+},
+"name": "SuperTrend",
+"stage1": {
+"coins": 134,
+"mean_cagr": 24.87,
+"median_cagr": 7.92,
+"profitable": 0.552,
+"mean_trades": 32.2,
+"trades_day": 44.73,
+"mean_dd": 24.2
+},
+"eligible": true
+},
+{
+"id": "mw-supertrend-6h-884",
+"strategy": "supertrend",
+"timeframe": "6h",
+"params": {
+"len": 47,
+"mult": 1.5
+},
+"exits": {
+"sl": 1.5,
+"tp": 1.5,
+"tr": 3
+},
+"name": "SuperTrend",
+"stage1": {
+"coins": 134,
+"mean_cagr": 24.45,
+"median_cagr": 10.12,
+"profitable": 0.567,
+"mean_trades": 26.4,
+"trades_day": 36.62,
+"mean_dd": 21.4
+},
+"eligible": true
+},
+{
+"id": "mw-supertrend-6h-882",
+"strategy": "supertrend",
+"timeframe": "6h",
+"params": {
+"len": 47,
+"mult": 1
+},
+"exits": {
+"sl": 1.5,
+"tp": 2,
+"tr": 0
+},
+"name": "SuperTrend",
+"stage1": {
+"coins": 134,
+"mean_cagr": 24.28,
+"median_cagr": 20.97,
+"profitable": 0.545,
+"mean_trades": 39.4,
+"trades_day": 54.47,
+"mean_dd": 27.8
+},
+"eligible": true
+},
+{
+"id": "mw-supertrend-6h-695",
+"strategy": "supertrend",
+"timeframe": "6h",
+"params": {
+"len": 38,
+"mult": 1.5
+},
+"exits": {
+"sl": 1.5,
+"tp": 1.5,
+"tr": 0
+},
+"name": "SuperTrend",
+"stage1": {
+"coins": 134,
+"mean_cagr": 22.63,
+"median_cagr": 10.45,
+"profitable": 0.552,
+"mean_trades": 26.4,
+"trades_day": 36.67,
+"mean_dd": 22.1
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-2h-603",
+"strategy": "ema_cross",
+"timeframe": "2h",
+"params": {
+"fast": 38,
+"slow": 108,
+"trend": 150
+},
+"exits": {
+"sl": 3,
+"tp": 2,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 230,
+"mean_cagr": 22.52,
+"median_cagr": 17.67,
+"profitable": 0.643,
+"mean_trades": 13.1,
+"trades_day": 24.11,
+"mean_dd": 18.2
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-4h-265",
+"strategy": "ema_cross",
+"timeframe": "4h",
+"params": {
+"fast": 21,
+"slow": 50,
+"trend": 0
+},
+"exits": {
+"sl": 2,
+"tp": 2,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 198,
+"mean_cagr": 22.5,
+"median_cagr": 17.19,
+"profitable": 0.626,
+"mean_trades": 11.3,
+"trades_day": 20.72,
+"mean_dd": 16.1
+},
+"eligible": true
+},
+{
+"id": "mw-hma_trend-6h-14",
+"strategy": "hma_trend",
+"timeframe": "6h",
+"params": {
+"len": 80
+},
+"exits": {
+"sl": 2,
 "tp": 2,
 "tr": 0
 },
 "name": "Разворот Hull MA",
 "stage1": {
-"coins": 198,
-"mean_cagr": 414.79,
-"median_cagr": -7.48,
-"profitable": 0.47,
-"mean_trades": 14.7,
-"trades_day": 27.09,
-"mean_dd": 28.7
+"coins": 134,
+"mean_cagr": 22.14,
+"median_cagr": 8.9,
+"profitable": 0.545,
+"mean_trades": 13.0,
+"trades_day": 17.85,
+"mean_dd": 21.9
 },
 "eligible": true
 },
 {
-"id": "mw-hma_trend-6h-2",
-"strategy": "hma_trend",
+"id": "mw-stoch-6h-853",
+"strategy": "stoch",
 "timeframe": "6h",
 "params": {
-"len": 20
+"k": 5,
+"smooth": 5,
+"dl": 6,
+"lo": 15,
+"hi": 85
+},
+"exits": {
+"sl": 2.5,
+"tp": 4,
+"tr": 2
+},
+"name": "Стохастик",
+"stage1": {
+"coins": 134,
+"mean_cagr": 22.09,
+"median_cagr": 13.71,
+"profitable": 0.657,
+"mean_trades": 11.2,
+"trades_day": 15.57,
+"mean_dd": 11.5
+},
+"eligible": true
+},
+{
+"id": "mw-stoch-6h-406",
+"strategy": "stoch",
+"timeframe": "6h",
+"params": {
+"k": 9,
+"smooth": 3,
+"dl": 2,
+"lo": 25,
+"hi": 75
 },
 "exits": {
 "sl": 1.5,
-"tp": 4,
+"tp": 0,
 "tr": 2
+},
+"name": "Стохастик",
+"stage1": {
+"coins": 134,
+"mean_cagr": 21.98,
+"median_cagr": 14.13,
+"profitable": 0.552,
+"mean_trades": 55.0,
+"trades_day": 76.45,
+"mean_dd": 23.0
+},
+"eligible": true
+},
+{
+"id": "mw-hma_trend-6h-17",
+"strategy": "hma_trend",
+"timeframe": "6h",
+"params": {
+"len": 95
+},
+"exits": {
+"sl": 1.5,
+"tp": 2,
+"tr": 0
 },
 "name": "Разворот Hull MA",
 "stage1": {
 "coins": 134,
-"mean_cagr": 400.19,
-"median_cagr": 4.25,
-"profitable": 0.522,
-"mean_trades": 41.7,
-"trades_day": 57.53,
-"mean_dd": 26.3
+"mean_cagr": 21.38,
+"median_cagr": 8.88,
+"profitable": 0.56,
+"mean_trades": 11.9,
+"trades_day": 16.22,
+"mean_dd": 17.6
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-4h-573",
+"strategy": "ema_cross",
+"timeframe": "4h",
+"params": {
+"fast": 18,
+"slow": 68,
+"trend": 50
+},
+"exits": {
+"sl": 2.5,
+"tp": 1.5,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 198,
+"mean_cagr": 21.13,
+"median_cagr": 18.32,
+"profitable": 0.646,
+"mean_trades": 10.1,
+"trades_day": 18.49,
+"mean_dd": 15.7
+},
+"eligible": true
+},
+{
+"id": "mw-rsi_revert-4h-472",
+"strategy": "rsi_revert",
+"timeframe": "4h",
+"params": {
+"len": 13,
+"lower": 45,
+"upper": 55,
+"exitL": 75,
+"exitS": 25,
+"trend": 300
+},
+"exits": {
+"sl": 2,
+"tp": 2,
+"tr": 3
+},
+"name": "RSI: возврат к среднему",
+"stage1": {
+"coins": 198,
+"mean_cagr": 20.73,
+"median_cagr": 14.21,
+"profitable": 0.576,
+"mean_trades": 18.4,
+"trades_day": 34.01,
+"mean_dd": 16.6
+},
+"eligible": true
+},
+{
+"id": "mw-rsi_revert-6h-700",
+"strategy": "rsi_revert",
+"timeframe": "6h",
+"params": {
+"len": 11,
+"lower": 30,
+"upper": 70,
+"exitL": 65,
+"exitS": 35,
+"trend": 0
+},
+"exits": {
+"sl": 2,
+"tp": 1.5,
+"tr": 3
+},
+"name": "RSI: возврат к среднему",
+"stage1": {
+"coins": 134,
+"mean_cagr": 20.58,
+"median_cagr": 17.91,
+"profitable": 0.612,
+"mean_trades": 17.4,
+"trades_day": 24.25,
+"mean_dd": 20.2
+},
+"eligible": true
+},
+{
+"id": "mw-hma_trend-6h-16",
+"strategy": "hma_trend",
+"timeframe": "6h",
+"params": {
+"len": 90
+},
+"exits": {
+"sl": 2,
+"tp": 2,
+"tr": 0
+},
+"name": "Разворот Hull MA",
+"stage1": {
+"coins": 134,
+"mean_cagr": 20.16,
+"median_cagr": 12.29,
+"profitable": 0.545,
+"mean_trades": 12.8,
+"trades_day": 17.43,
+"mean_dd": 22.1
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-4h-584",
+"strategy": "ema_cross",
+"timeframe": "4h",
+"params": {
+"fast": 10,
+"slow": 90,
+"trend": 100
+},
+"exits": {
+"sl": 3,
+"tp": 3,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 198,
+"mean_cagr": 20.1,
+"median_cagr": 16.8,
+"profitable": 0.626,
+"mean_trades": 11.2,
+"trades_day": 20.73,
+"mean_dd": 21.8
+},
+"eligible": true
+},
+{
+"id": "mw-rsi_revert-6h-464",
+"strategy": "rsi_revert",
+"timeframe": "6h",
+"params": {
+"len": 4,
+"lower": 40,
+"upper": 60,
+"exitL": 80,
+"exitS": 20,
+"trend": 350
+},
+"exits": {
+"sl": 1.5,
+"tp": 2,
+"tr": 0
+},
+"name": "RSI: возврат к среднему",
+"stage1": {
+"coins": 134,
+"mean_cagr": 19.97,
+"median_cagr": 16.62,
+"profitable": 0.575,
+"mean_trades": 20.2,
+"trades_day": 27.62,
+"mean_dd": 18.1
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-2h-533",
+"strategy": "ema_cross",
+"timeframe": "2h",
+"params": {
+"fast": 23,
+"slow": 146,
+"trend": 300
+},
+"exits": {
+"sl": 4,
+"tp": 1.5,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 230,
+"mean_cagr": 19.66,
+"median_cagr": 17.43,
+"profitable": 0.665,
+"mean_trades": 10.2,
+"trades_day": 18.69,
+"mean_dd": 18.0
+},
+"eligible": true
+},
+{
+"id": "mw-bb_revert-6h-126",
+"strategy": "bb_revert",
+"timeframe": "6h",
+"params": {
+"len": 32,
+"mult": 2.25
+},
+"exits": {
+"sl": 2.5,
+"tp": 3,
+"tr": 3
+},
+"name": "Полосы Боллинджера: возврат",
+"stage1": {
+"coins": 134,
+"mean_cagr": 19.03,
+"median_cagr": 14.1,
+"profitable": 0.59,
+"mean_trades": 11.4,
+"trades_day": 16.05,
+"mean_dd": 18.3
+},
+"eligible": true
+},
+{
+"id": "mw-stoch-6h-994",
+"strategy": "stoch",
+"timeframe": "6h",
+"params": {
+"k": 9,
+"smooth": 2,
+"dl": 3,
+"lo": 30,
+"hi": 70
+},
+"exits": {
+"sl": 3,
+"tp": 4,
+"tr": 3
+},
+"name": "Стохастик",
+"stage1": {
+"coins": 134,
+"mean_cagr": 18.62,
+"median_cagr": 9.04,
+"profitable": 0.567,
+"mean_trades": 55.4,
+"trades_day": 76.69,
+"mean_dd": 24.3
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-4h-366",
+"strategy": "ema_cross",
+"timeframe": "4h",
+"params": {
+"fast": 17,
+"slow": 64,
+"trend": 100
+},
+"exits": {
+"sl": 2,
+"tp": 4,
+"tr": 0
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 198,
+"mean_cagr": 18.56,
+"median_cagr": 17.18,
+"profitable": 0.591,
+"mean_trades": 10.0,
+"trades_day": 18.28,
+"mean_dd": 19.1
+},
+"eligible": true
+},
+{
+"id": "mw-rsi_revert-4h-672",
+"strategy": "rsi_revert",
+"timeframe": "4h",
+"params": {
+"len": 12,
+"lower": 45,
+"upper": 55,
+"exitL": 70,
+"exitS": 30,
+"trend": 250
+},
+"exits": {
+"sl": 1.5,
+"tp": 3,
+"tr": 0
+},
+"name": "RSI: возврат к среднему",
+"stage1": {
+"coins": 198,
+"mean_cagr": 18.34,
+"median_cagr": 10.45,
+"profitable": 0.591,
+"mean_trades": 17.9,
+"trades_day": 33.23,
+"mean_dd": 17.8
 },
 "eligible": true
 },
@@ -810,7 +819,7 @@
 "name": "Стохастик",
 "stage1": {
 "coins": 134,
-"mean_cagr": 390.67,
+"mean_cagr": 17.63,
 "median_cagr": -2.0,
 "profitable": 0.493,
 "mean_trades": 73.7,
@@ -820,210 +829,247 @@
 "eligible": true
 },
 {
-"id": "mw-donchian-4h-616",
-"strategy": "donchian",
+"id": "mw-ema_cross-6h-859",
+"strategy": "ema_cross",
+"timeframe": "6h",
+"params": {
+"fast": 6,
+"slow": 40,
+"trend": 0
+},
+"exits": {
+"sl": 2.5,
+"tp": 3,
+"tr": 3
+},
+"name": "Пересечение EMA",
+"stage1": {
+"coins": 134,
+"mean_cagr": 17.5,
+"median_cagr": 4.03,
+"profitable": 0.545,
+"mean_trades": 13.3,
+"trades_day": 17.91,
+"mean_dd": 20.0
+},
+"eligible": true
+},
+{
+"id": "mw-bb_revert-4h-128",
+"strategy": "bb_revert",
 "timeframe": "4h",
 "params": {
-"entry": 15,
-"exit": 54
+"len": 32,
+"mult": 2.75
+},
+"exits": {
+"sl": 2,
+"tp": 3,
+"tr": 0
+},
+"name": "Полосы Боллинджера: возврат",
+"stage1": {
+"coins": 198,
+"mean_cagr": 17.24,
+"median_cagr": 11.03,
+"profitable": 0.591,
+"mean_trades": 12.1,
+"trades_day": 22.76,
+"mean_dd": 16.2
+},
+"eligible": true
+},
+{
+"id": "mw-zscore-6h-828",
+"strategy": "zscore",
+"timeframe": "6h",
+"params": {
+"len": 50,
+"entry": 2.25,
+"exit": 0.25
+},
+"exits": {
+"sl": 2.5,
+"tp": 2,
+"tr": 2
+},
+"name": "Z-score: возврат к среднему",
+"stage1": {
+"coins": 134,
+"mean_cagr": 16.97,
+"median_cagr": 7.13,
+"profitable": 0.575,
+"mean_trades": 10.3,
+"trades_day": 14.47,
+"mean_dd": 14.7
+},
+"eligible": true
+},
+{
+"id": "mw-ema_cross-2h-526",
+"strategy": "ema_cross",
+"timeframe": "2h",
+"params": {
+"fast": 42,
+"slow": 114,
+"trend": 0
 },
 "exits": {
 "sl": 2.5,
 "tp": 3,
 "tr": 0
 },
-"name": "Пробой Дончиана",
+"name": "Пересечение EMA",
 "stage1": {
-"coins": 198,
-"mean_cagr": 388.84,
-"median_cagr": -25.74,
-"profitable": 0.318,
-"mean_trades": 17.4,
-"trades_day": 32.63,
-"mean_dd": 31.5
+"coins": 230,
+"mean_cagr": 16.64,
+"median_cagr": 12.66,
+"profitable": 0.574,
+"mean_trades": 12.3,
+"trades_day": 22.73,
+"mean_dd": 18.0
 },
 "eligible": true
 },
 {
-"id": "mw-rsi_revert-4h-548",
-"strategy": "rsi_revert",
-"timeframe": "4h",
+"id": "mw-ema_cross-2h-840",
+"strategy": "ema_cross",
+"timeframe": "2h",
 "params": {
-"len": 12,
-"lower": 45,
-"upper": 55,
-"exitL": 70,
-"exitS": 30,
-"trend": 0
+"fast": 12,
+"slow": 120,
+"trend": 350
 },
 "exits": {
 "sl": 4,
-"tp": 0,
-"tr": 3
+"tp": 2,
+"tr": 0
 },
-"name": "RSI: возврат к среднему",
+"name": "Пересечение EMA",
 "stage1": {
-"coins": 198,
-"mean_cagr": 383.87,
-"median_cagr": 4.15,
-"profitable": 0.525,
-"mean_trades": 29.7,
-"trades_day": 55.39,
-"mean_dd": 23.4
+"coins": 230,
+"mean_cagr": 16.5,
+"median_cagr": 16.33,
+"profitable": 0.626,
+"mean_trades": 11.8,
+"trades_day": 21.68,
+"mean_dd": 19.8
 },
 "eligible": true
 },
 {
-"id": "mw-rsi_revert-2h-911",
+"id": "mw-rsi_revert-2h-274",
 "strategy": "rsi_revert",
 "timeframe": "2h",
 "params": {
-"len": 26,
-"lower": 40,
-"upper": 60,
-"exitL": 65,
-"exitS": 35,
+"len": 8,
+"lower": 15,
+"upper": 85,
+"exitL": 80,
+"exitS": 20,
 "trend": 0
 },
 "exits": {
-"sl": 2,
-"tp": 0,
+"sl": 2.5,
+"tp": 4,
 "tr": 0
 },
 "name": "RSI: возврат к среднему",
 "stage1": {
 "coins": 230,
-"mean_cagr": 382.62,
-"median_cagr": 0.0,
-"profitable": 0.5,
-"mean_trades": 34.7,
-"trades_day": 64.55,
-"mean_dd": 28.4
+"mean_cagr": 16.31,
+"median_cagr": 4.46,
+"profitable": 0.522,
+"mean_trades": 17.4,
+"trades_day": 32.27,
+"mean_dd": 23.1
 },
 "eligible": true
 },
 {
-"id": "mw-adx_di-6h-22",
-"strategy": "adx_di",
-"timeframe": "6h",
-"params": {
-"len": 10,
-"thr": 15
-},
-"exits": {
-"sl": 4,
-"tp": 4,
-"tr": 0
-},
-"name": "ADX + DI",
-"stage1": {
-"coins": 134,
-"mean_cagr": 366.19,
-"median_cagr": -40.56,
-"profitable": 0.381,
-"mean_trades": 32.1,
-"trades_day": 44.06,
-"mean_dd": 35.3
-},
-"eligible": true
-},
-{
-"id": "mw-supertrend-4h-148",
-"strategy": "supertrend",
+"id": "mw-rsi_revert-4h-168",
+"strategy": "rsi_revert",
 "timeframe": "4h",
 "params": {
-"len": 12,
-"mult": 1.25
+"len": 6,
+"lower": 35,
+"upper": 65,
+"exitL": 80,
+"exitS": 20,
+"trend": 150
 },
 "exits": {
 "sl": 3,
 "tp": 4,
-"tr": 0
-},
-"name": "SuperTrend",
-"stage1": {
-"coins": 198,
-"mean_cagr": 344.1,
-"median_cagr": -30.2,
-"profitable": 0.364,
-"mean_trades": 50.5,
-"trades_day": 93.59,
-"mean_dd": 36.0
-},
-"eligible": true
-},
-{
-"id": "mw-donchian-6h-473",
-"strategy": "donchian",
-"timeframe": "6h",
-"params": {
-"entry": 20,
-"exit": 42
-},
-"exits": {
-"sl": 2.5,
-"tp": 1.5,
-"tr": 0
-},
-"name": "Пробой Дончиана",
-"stage1": {
-"coins": 134,
-"mean_cagr": 338.7,
-"median_cagr": -24.16,
-"profitable": 0.358,
-"mean_trades": 15.8,
-"trades_day": 21.91,
-"mean_dd": 29.9
-},
-"eligible": true
-},
-{
-"id": "mw-donchian-6h-357",
-"strategy": "donchian",
-"timeframe": "6h",
-"params": {
-"entry": 20,
-"exit": 32
-},
-"exits": {
-"sl": 2.5,
-"tp": 1.5,
-"tr": 0
-},
-"name": "Пробой Дончиана",
-"stage1": {
-"coins": 134,
-"mean_cagr": 336.01,
-"median_cagr": -24.16,
-"profitable": 0.351,
-"mean_trades": 16.0,
-"trades_day": 22.22,
-"mean_dd": 30.0
-},
-"eligible": true
-},
-{
-"id": "mw-adx_di-6h-35",
-"strategy": "adx_di",
-"timeframe": "6h",
-"params": {
-"len": 12,
-"thr": 10
-},
-"exits": {
-"sl": 4,
-"tp": 0,
 "tr": 3
 },
-"name": "ADX + DI",
+"name": "RSI: возврат к среднему",
+"stage1": {
+"coins": 198,
+"mean_cagr": 16.05,
+"median_cagr": 5.33,
+"profitable": 0.535,
+"mean_trades": 21.1,
+"trades_day": 39.19,
+"mean_dd": 17.7
+},
+"eligible": true
+},
+{
+"id": "mw-rsi_revert-4h-793",
+"strategy": "rsi_revert",
+"timeframe": "4h",
+"params": {
+"len": 23,
+"lower": 45,
+"upper": 55,
+"exitL": 60,
+"exitS": 40,
+"trend": 350
+},
+"exits": {
+"sl": 1.5,
+"tp": 0,
+"tr": 0
+},
+"name": "RSI: возврат к среднему",
+"stage1": {
+"coins": 198,
+"mean_cagr": 15.86,
+"median_cagr": 10.2,
+"profitable": 0.571,
+"mean_trades": 11.1,
+"trades_day": 20.18,
+"mean_dd": 13.3
+},
+"eligible": true
+},
+{
+"id": "mw-rsi_revert-6h-84",
+"strategy": "rsi_revert",
+"timeframe": "6h",
+"params": {
+"len": 10,
+"lower": 40,
+"upper": 60,
+"exitL": 75,
+"exitS": 25,
+"trend": 150
+},
+"exits": {
+"sl": 2,
+"tp": 4,
+"tr": 3
+},
+"name": "RSI: возврат к среднему",
 "stage1": {
 "coins": 134,
-"mean_cagr": 333.13,
-"median_cagr": -24.38,
-"profitable": 0.351,
-"mean_trades": 31.6,
-"trades_day": 43.11,
-"mean_dd": 30.4
+"mean_cagr": 15.33,
+"median_cagr": 8.46,
+"profitable": 0.552,
+"mean_trades": 10.8,
+"trades_day": 15.02,
+"mean_dd": 16.2
 },
 "eligible": true
 }
