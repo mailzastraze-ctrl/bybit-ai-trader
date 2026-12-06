@@ -5,10 +5,11 @@ import random
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import pytest
 
-import prehistory_data as pdata  # noqa: E402
-import prehistory_report as prep  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+pdata = pytest.importorskip("prehistory_data", reason="scripts/ is not in the Freqtrade image")
+prep = pytest.importorskip("prehistory_report", reason="scripts/ is not in the Freqtrade image")
 
 
 def test_candidates_cover_the_thousand_prefixes():
