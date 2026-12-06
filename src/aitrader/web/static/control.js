@@ -44,7 +44,6 @@ function setTab(t) {
   if ((t === "lab" || t === "overview") && window.Search3) Search3.load(true);
   if ((t === "lab" || t === "overview") && window.Flow) Flow.load(true);
   if ((t === "lab" || t === "overview") && window.Classic) Classic.load(true);
-  if ((t === "lab" || t === "overview") && window.MassSearch) MassSearch.load(true);
   renderAll();
 }
 document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => setTab(b.dataset.t));
@@ -793,8 +792,7 @@ function renderEventLab() { if (window.EventLab) EventLab.render(); }
 function renderSearch3() { if (window.Search3) Search3.render(); }
 function renderFlow() { if (window.Flow) Flow.render(); }
 function renderClassic() { if (window.Classic) Classic.render(); }
-function renderMassSearch() { if (window.MassSearch) MassSearch.render(); }
-function renderAll() { [renderHeader, renderKpis, renderDemoNow, renderCompany, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderEventLab, renderSearch3, renderFlow, renderClassic, renderMassSearch, renderTrades].forEach(safe); }
+function renderAll() { [renderHeader, renderKpis, renderDemoNow, renderCompany, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderEventLab, renderSearch3, renderFlow, renderClassic, renderTrades].forEach(safe); }
 async function fast() {
   try {
     const [ov, rs, desks] = await Promise.all([api("/api/overview"), api("/api/research"),
@@ -816,7 +814,6 @@ async function slow() {
   if (window.Search3) await Search3.load();
   if (window.Flow) await Flow.load();
   if (window.Classic) await Classic.load();
-  if (window.MassSearch) await MassSearch.load();
   renderAll();
 }
 // a hidden tab (another tab in front, minimised window, phone screen off) does not poll:

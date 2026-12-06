@@ -1,6 +1,7 @@
 "use strict";
 // «Массовый поиск · ранняя история» в пульте (владелец, 06.12.2026: «Занимайся массовым поиском прибыльных алгоритмов,
 // новых чемпионов»; всё новое — в пульте, понятные единицы). Только просмотр: ничего здесь не торгует.
+// Подключается из classic.js и сама встаёт рядом с «Классикой» (control.html/control.js не трогаются: они в открытом PR ChatGPT).
 // Данные — отчёты лаборатории прямо из репозитория (обновляются с каждым прогоном, без перезапуска бота):
 //   research/prehistory/report.json         стратегии на ранней истории (Binance до Bybit) и на других монетах
 //   research/prehistory/recent/report.json  те же правила на последних ~3,3 годах Bybit других монет
@@ -164,5 +165,26 @@
     $("#drawer").classList.add("open", "wide"); $("#drawer").scrollTop = 0;
   }
 
+  // The card mounts itself next to «Классика» and follows its loading: control.html and control.js stay untouched
+  // while they are in ChatGPT's open PR (docs/COLLAB.md, rule 2). classic.js loads this file.
+  function mount() {
+    const ov = $("#clOverview")?.closest("section"), lab = $("#clLab")?.closest("section");
+    if (ov && !$("#msOverview")) ov.insertAdjacentHTML("beforebegin", `<section class="card c12" data-tab="overview">
+      <h2>Новые чемпионы · одно правило на всём рынке <span class="sub">держится на годах до Bybit, которых не видел ни один поиск, и на последних годах Bybit</span></h2>
+      <div id="msOverview"><div class="empty">Загрузка…</div></div></section>`);
+    if (lab && !$("#msLab")) lab.insertAdjacentHTML("beforebegin", `<section class="card c12" data-tab="lab">
+      <h2>Массовый поиск · ранняя история · одно правило на всём рынке <span class="sub">все находки поиска на годах до Bybit и на других монетах — всё по клику</span></h2>
+      <div id="msLab"><div class="empty">Загрузка…</div></div></section>`);
+    const C = window.Classic;
+    if (C && !C.__mass) {
+      const L = C.load, R = C.render;
+      C.load = async function (force) { const r = await L(force); load(force).catch(() => {}); return r; };
+      C.render = function () { R(); try { render(); } catch (e) { console.warn("MassSearch", e); } };
+      C.__mass = true;
+    }
+    if (["lab", "overview"].includes(S.tab)) load(true).catch(() => {});
+  }
+
   window.MassSearch = {load, render};
+  mount();
 })();
