@@ -1,12 +1,12 @@
 {
  "name": "Shadow of MACD 12h on the top-80 («тень MACD 12h»)",
- "registered": "2026-12-06 ~12:45 UTC, before the shadow's start",
+ "registered": "2026-12-06 ~12:45 UTC (MACD 12h of the prehistory exam) and ~13:05 UTC (the market-wide search's survivors), both before the shadow's start",
  "owner": "06.12.2026: «Вкратце пусть пока торгует то что у меня торговало. Но новые результаты нужно придумать как использовать во благо развития компании и эффективности торговли» → chose «Тень MACD 12h» and «Поиск правил для всего рынка»",
- "what": "the MACD 12h rules (zero line, both directions) that held on other coins' early history (2018–2023) and recent Bybit years (research/prehistory/*), frozen, recorded forward on Bybit candles without trading",
+ "what": "the MACD 12h rules (zero line, both directions) that held on other coins' early history (2018–2023) and recent Bybit years (research/prehistory/*), frozen, recorded forward on Bybit candles without trading; added 06.12 ~13:05 UTC, before the start: every rule of the market-wide search that held on the early history (research/marketwide/RESULT.md, 12 of 40) as secondary variants",
  "start": "2026-12-07T00:00:00Z – only trades entered at or after it count (the shadow starts flat)",
  "universe": "the 80 Bybit perpetuals of the daily screen with the highest 30-day turnover at the first run, frozen in research/shadow/universe.json; all screened coins as a secondary view",
  "sizing": "every coin an equal share (1/80) of the capital at 1x; a trade's portfolio result = its result on the coin ÷ 80",
- "engine": "screener/engine.js with the screen's settings (fees, slippage, Bybit funding), 12h candles built from the 2h ones, signals on closed candles executed at the next open – the same run as the backtests",
+ "engine": "screener/engine.js with the screen's settings (fees, slippage, Bybit funding) on the daily screen's own candles of each rule's timeframe (4h, 6h, 12h), signals on closed candles executed at the next open – the same run as the backtests",
  "primary": "macd12-11-18-19 (found on ETH); the others are secondary",
  "variants": [
   {
@@ -156,6 +156,351 @@
      "cagr": 16.72,
      "dd": 17.1,
      "trades_day": 4.94
+    }
+   }
+  },
+  {
+   "id": "mw-macd-6h-301",
+   "found_on": "весь рынок",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 26,
+    "slow": 40,
+    "signal": 15,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 38.06,
+     "dd": 16.13,
+     "trades_day": 2.52
+    },
+    "recent_top80": {
+     "cagr": 25.7,
+     "dd": 11.03,
+     "trades_day": 4.92
+    }
+   }
+  },
+  {
+   "id": "mw-macd-6h-157",
+   "found_on": "весь рынок",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 29,
+    "slow": 58,
+    "signal": 11,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 34.54,
+     "dd": 15.65,
+     "trades_day": 2.66
+    },
+    "recent_top80": {
+     "cagr": 24.64,
+     "dd": 12.12,
+     "trades_day": 5.13
+    }
+   }
+  },
+  {
+   "id": "mw-macd-6h-67",
+   "found_on": "весь рынок",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 20,
+    "slow": 60,
+    "signal": 13,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 0,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 77.7,
+     "dd": 21.08,
+     "trades_day": 2.81
+    },
+    "recent_top80": {
+     "cagr": 30.1,
+     "dd": 17.44,
+     "trades_day": 5.56
+    }
+   }
+  },
+  {
+   "id": "mw-macd-12h-291",
+   "found_on": "весь рынок",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 7,
+    "slow": 24,
+    "signal": 18,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 4,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 44.33,
+     "dd": 21.73,
+     "trades_day": 2.29
+    },
+    "recent_top80": {
+     "cagr": 27.39,
+     "dd": 20.3,
+     "trades_day": 4.69
+    }
+   }
+  },
+  {
+   "id": "mw-macd-6h-37",
+   "found_on": "весь рынок",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 24,
+    "slow": 50,
+    "signal": 16,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 39.09,
+     "dd": 16.26,
+     "trades_day": 2.42
+    },
+    "recent_top80": {
+     "cagr": 23.75,
+     "dd": 12.45,
+     "trades_day": 4.68
+    }
+   }
+  },
+  {
+   "id": "mw-macd-12h-308",
+   "found_on": "весь рынок",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 4,
+    "slow": 46,
+    "signal": 19,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 0,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 61.02,
+     "dd": 21.9,
+     "trades_day": 2.75
+    },
+    "recent_top80": {
+     "cagr": 26.71,
+     "dd": 25.13,
+     "trades_day": 5.67
+    }
+   }
+  },
+  {
+   "id": "mw-macd-12h-213",
+   "found_on": "весь рынок",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 10,
+    "slow": 18,
+    "signal": 18,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 4,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 39.41,
+     "dd": 23.53,
+     "trades_day": 2.07
+    },
+    "recent_top80": {
+     "cagr": 23.96,
+     "dd": 18.26,
+     "trades_day": 4.23
+    }
+   }
+  },
+  {
+   "id": "mw-hma_trend-12h-33",
+   "found_on": "весь рынок",
+   "strategy": "hma_trend",
+   "timeframe": "12h",
+   "params": {
+    "len": 175
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 3,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 36.8,
+     "dd": 39.69,
+     "trades_day": 1.41
+    },
+    "recent_top80": {
+     "cagr": 36.4,
+     "dd": 38.76,
+     "trades_day": 2.81
+    }
+   }
+  },
+  {
+   "id": "mw-macd-12h-59",
+   "found_on": "весь рынок",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 8,
+    "slow": 48,
+    "signal": 16,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 27.58,
+     "dd": 10.05,
+     "trades_day": 1.96
+    },
+    "recent_top80": {
+     "cagr": 19.79,
+     "dd": 11.97,
+     "trades_day": 3.98
+    }
+   }
+  },
+  {
+   "id": "mw-macd-4h-36",
+   "found_on": "весь рынок",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 27,
+    "slow": 70,
+    "signal": 17,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 3,
+    "tr": 2
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 14.48,
+     "dd": 14.31,
+     "trades_day": 3.12
+    },
+    "recent_top80": {
+     "cagr": 12.84,
+     "dd": 11.25,
+     "trades_day": 6.48
+    }
+   }
+  },
+  {
+   "id": "mw-macd-4h-362",
+   "found_on": "весь рынок",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 24,
+    "slow": 56,
+    "signal": 19,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 35.26,
+     "dd": 19.51,
+     "trades_day": 3.24
+    },
+    "recent_top80": {
+     "cagr": 14.7,
+     "dd": 14.55,
+     "trades_day": 6.68
+    }
+   }
+  },
+  {
+   "id": "mw-macd-4h-48",
+   "found_on": "весь рынок",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 28,
+    "slow": 78,
+    "signal": 14,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 56.47,
+     "dd": 18.64,
+     "trades_day": 3.36
+    },
+    "recent_top80": {
+     "cagr": 15.25,
+     "dd": 17.87,
+     "trades_day": 6.92
     }
    }
   }
