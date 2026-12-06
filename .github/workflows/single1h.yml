@@ -1,0 +1,106 @@
+name: single1h
+# Single-asset champions v2, 1h (owner, 06.12.2026: «Нам нужно больше таких стратегий … грубо говоря штук 10»,
+# «Продолжай искать и вычислять»; research/single1h/protocol.json, registered before the first run).
+# Each shard: 1h candles from Binance's archive for its assets (scripts/single1h_data.py), the search on the window the
+# test never sees, the frozen picks on the unseen window against 1 000 null histories, the picks ≤ 5 % again against
+# 10 000. Two directions: forward (early history → Bybit years) and split (assets without two early years: before
+# 01.12.2025 → after). Research only: no server import, nothing trades, no redeploy.
+on:
+  workflow_dispatch:
+    inputs:
+      per:
+        description: "Random parameter draws per rule"
+        default: "3000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: single1h
+  cancel-in-progress: false
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/uni/candles
+          key: uni-candles-${{ matrix.shard }}-none
+          restore-keys: uni-candles-${{ matrix.shard }}-
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/na/candles
+          key: na-candles-${{ matrix.shard }}-none
+          restore-keys: na-candles-${{ matrix.shard }}-
+      - name: 1h candles from Binance's archive (same asset as on Bybit)
+        run: |
+          python scripts/single1h_data.py --instruments research/universe/instruments.json --extra research/newassets/list.json \
+            --shard ${{ matrix.shard }} --candles work/uni/candles,work/na/candles --out work/h1
+          mkdir -p work/out && cp work/h1/coverage-${{ matrix.shard }}.json work/out/
+      - name: Forward – search on the early history, test on the Bybit years
+        run: |
+          S=${{ matrix.shard }}
+          node screener/single.js --data work/h1 --window early --base 60 --tfs 1h --min-days 730 \
+            --per ${{ inputs.per }} --keep 3 --workers $(nproc) --out work/out/picks-forward-$S.json
+          python scripts/single1h_pick.py picks work/out/picks-forward-$S.json work/cfg-f.json
+          node screener/prehistory.js --configs work/cfg-f.json --data work/h1 --suffix recent --base 60 --min-days 180 \
+            --nulls 1000 --workers $(nproc) --out work/out/exam-forward-$S.json
+          python scripts/single1h_pick.py precise work/out/picks-forward-$S.json work/out/exam-forward-$S.json work/cfg-fp.json
+          node screener/prehistory.js --configs work/cfg-fp.json --data work/h1 --suffix recent --base 60 --min-days 180 \
+            --nulls 10000 --workers $(nproc) --out work/out/precise-forward-$S.json
+      - name: Split – assets without two early years, search before 01.12.2025, test after
+        run: |
+          S=${{ matrix.shard }}
+          node screener/single.js --data work/h1 --window split --split 2025-12-01 --base 60 --tfs 1h --min-days 365 \
+            --skip work/out/picks-forward-$S.json --per ${{ inputs.per }} --keep 3 --workers $(nproc) --out work/out/picks-split-$S.json
+          python scripts/single1h_pick.py picks work/out/picks-split-$S.json work/cfg-s.json
+          node screener/prehistory.js --configs work/cfg-s.json --data work/h1 --suffix recent --base 60 --min-days 180 \
+            --judge-from 2025-12-01 --nulls 1000 --workers $(nproc) --out work/out/exam-split-$S.json
+          python scripts/single1h_pick.py precise work/out/picks-split-$S.json work/out/exam-split-$S.json work/cfg-sp.json
+          node screener/prehistory.js --configs work/cfg-sp.json --data work/h1 --suffix recent --base 60 --min-days 180 \
+            --judge-from 2025-12-01 --nulls 10000 --workers $(nproc) --out work/out/precise-split-$S.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: single1h-${{ matrix.shard }}
+          path: work/out/*.json
+          retention-days: 14
+
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: single1h-*
+          path: work/single1h
+      - name: Verdicts
+        run: |
+          python scripts/single1h_report.py work/single1h research/single1h "${{ github.run_id }}" forward
+          python scripts/single1h_report.py work/single1h research/single1h-split "${{ github.run_id }}" split
+          cat research/single1h/RESULT.md research/single1h-split/RESULT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/single1h/RESULT.md research/single1h/result.json research/single1h-split/RESULT.md research/single1h-split/result.json
+          git commit -q -m "single1h: verdicts run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done

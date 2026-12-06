@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-06 — single-asset champions v2: the 1h timeframe (research only)
+
+Owner: «Нам нужно больше таких стратегий … Грубо говоря штук 10 … А не 2», «Продолжай искать и вычислять». The first
+single-asset search (2h–12h) found 2 strategies that pass the correction for ~300 checks; the real ones among its 10
+strong lack trades for it. `single1h.yml` (protocol `research/single1h/protocol.json`, registered before the run)
+repeats the search on 1h candles of Binance's archive for the same assets (`scripts/single1h_data.py`): forward (early
+history → Bybit years) and split (before 01.12.2025 → after) for assets without two early years; the ten rules × 3 000
+draws, 3 picks per asset, 1 000 nulls and 10 000 for the picks ≤ 5 %, the verdicts unchanged (`scripts/single1h_report.py`,
+plus the stricter correction together with the first search). `single.js` and `prehistory.js` take `--base 60` for 1h
+data; their 2h behaviour is unchanged. Nothing trades, no redeploy.
+
 ## 2026-12-06 — control room: single-asset champions in the mass-search card (read-only)
 
 The card shows the single-asset champions in both directions (`research/single/result.json`,

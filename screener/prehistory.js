@@ -20,6 +20,8 @@
  *   --judge-from YYYY-MM-DD: only the candles after it are judged (the single-asset split test)
  *   --min-days N: judged days needed (default 365; the new-assets lab uses 60 for young coins and stocks)
  *   --suffix recent: PAIR__recent.json, the screen's own Bybit window (for configurations taken to other coins)
+ *   --base 60: the data are 1h candles (scripts/single1h_data.py; the single-asset champions v2), 1h configurations only;
+ *              the null histories are built from the 1h candles
  */
 'use strict';
 const fs = require('fs');
@@ -33,7 +35,9 @@ const R = require('./recheck.js');
 const WARM = 300;                       // as screen.js
 const MIN_DAYS = 365;                   // early history judged after the warm-up
 const H2 = 2 * 3600e3;
-const TFK = { '2h': 1, '4h': 2, '6h': 3, '12h': 6 };
+const TFK2 = { '2h': 1, '4h': 2, '6h': 3, '12h': 6 };   // 2h data (the default)
+const TFK1 = { '1h': 1 };                                // 1h data (--base 60)
+const IVM = { '1h': 60, '2h': 120, '4h': 240, '6h': 360, '12h': 720 };
 
 function base(pair) { let b = pair; for (const ch of ['/', ' ', '.', '@', '$', '+', ':']) b = b.split(ch).join('_'); return b; }
 
@@ -76,10 +80,11 @@ function examJob(job, opt) {
   const raw = JSON.parse(fs.readFileSync(job.file, 'utf8'));
   const out = { pair: job.pair, results: [] };
   const fund = raw.fund && raw.fund.t && raw.fund.t.length ? raw.fund : null;
-  const build = (d2) => {   // timeframe → { d, o } for one 2h history
+  const TFK = +opt.base === 60 ? TFK1 : TFK2;
+  const build = (d2) => {   // timeframe → { d, o } for one 2h (or 1h, --base 60) history
     const by = {};
     for (const tf of new Set(job.configs.map((c) => c.timeframe))) {
-      const d = aggregate(d2, TFK[tf]), n = d.c.length, iv = String(S.SWING_TF[tf]);
+      const d = aggregate(d2, TFK[tf]), n = d.c.length, iv = String(IVM[tf]);
       if (fund) d._fund = E.prepare(d, fund.t, fund.r, iv).fundBar;
       by[tf] = { d, n, o: { from: WARM, to: n - 1, iv, fundBar: d._fund } };
     }
@@ -158,7 +163,7 @@ if (isMainThread && require.main === module) {
   const groups = new Map();
   for (const c of configs) {
     const file = path.join(opt.data, `${base(c.pair)}__${opt.suffix}.json`);
-    if (!TFK[c.timeframe] || !fs.existsSync(file)) continue;
+    if (!(+opt.base === 60 ? TFK1 : TFK2)[c.timeframe] || !fs.existsSync(file)) continue;
     if (!groups.has(c.pair)) groups.set(c.pair, { pair: c.pair, file, configs: [] });
     groups.get(c.pair).configs.push(c);
   }
