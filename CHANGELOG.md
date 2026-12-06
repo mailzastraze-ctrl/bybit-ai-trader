@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-06 — single-asset champions, reverse results; 9 more single-asset rules in the shadow (research only)
+
+Reverse direction: stage 1 (47686317472) searched 257 assets on their own Bybit years (771 picks); stage 2 on their early
+Binance history (47686726012, precise 47686986145): 10 strong with a luck chance ≤ 1 % (luck: about 4), none passes the
+correction for ~360 checks. JST Bollinger 2h 52/3.5 – stop 1.5, target 3, trail 3 – is the same configuration the
+forward direction picked (luck chance 0.02 % there, 0.05 % here): the best on both halves of JST's six years. Strong in
+both directions with the same kind of rule: JST (reversion), BNB, CHZ and WAVES (trend). Before the shadow's start the 9
+new reverse picks joined it as single-asset variants (57 rules); JST's is marked as found in both directions.
+
 ## 2026-12-06 — single-asset champions, the reverse direction (research only)
 
 Owner: «Продолжай работу». `single.yml` with `window: recent` searches each asset on its own Bybit years (≥ 730 days,
