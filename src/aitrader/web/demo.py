@@ -25,6 +25,8 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
     def assignment(sid: str | None, pair: str, sleeve, admits_entry: bool, position: dict | None) -> dict:
         label = labels.get(sid) or {}
         owner = OWNER_DEMO.get(sid)
+        if owner and (pair != owner[0] or sleeve is None or sleeve.timeframe != owner[1]):
+            owner = None
         method = owner[2] if owner else label.get("method") or sid or "Позиция без стратегии"
         return {
             "id": sid, "pair": pair, "coin": coin_name(pair), "code": label.get("code"), "method": method,

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import time
 
+from aitrader import demo_approvals
 from aitrader import desks as D
 from aitrader.lifecycle import OWNER_DEMO, Lifecycle
 from aitrader.registry import Registry
@@ -53,7 +54,8 @@ def _on_coin(ev: dict, pair: str) -> dict[str, D.Option]:
 
 
 def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, list[str]] | None = None,
-             ev: dict | None = None, passed_only: bool = False, assignments: list[dict] | None = None) -> dict:
+             ev: dict | None = None, passed_only: bool = False, assignments: list[dict] | None = None,
+             approved_snapshot: dict | None = None) -> dict:
     """Each coin: its strategy (or the owner's strategies) and the guests trading it, every number
     on THIS coin only (owner, 23.11: figures across all of a strategy's coins blur the picture)."""
     st = reg.kv_get("desks") or {}
@@ -62,25 +64,26 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
     pos = {t.get("pair"): t for t in open_trades or [] if isinstance(t, dict)}
     sleeve_pairs = sleeve_pairs or {}
     runtime = {(r["id"], r["pair"]): r for r in assignments or []}
-    # In green-only mode the latest exam, not the frozen assignment, decides admission.
-    # Keep old desk rows visible for their history, and append new green rows without writing desks.
     coin_rows = dict(st.get("coins") or {})
-    screen_coins = (reg.kv_get("universe_screen") or {}).get("coins") or {}
+    screen = reg.kv_get("universe_screen") or {}
+    screen_coins = screen.get("coins") or {}
+    past_passes = demo_approvals.pass_history(screen, approved_snapshot)
+    uni = {c["id"]: c for xs in screen_coins.values()
+           for c in xs or [] if isinstance(c, dict) and c.get("id")}
     if passed_only:
-        for pair, configs in screen_coins.items():
+        passed = {sid: p["result"] for sid, p in past_passes.items()}
+        passed.update({sid: c for sid, c in uni.items() if c.get("beats_luck") is True})
+        for sid, c in passed.items():
+            pair = c["pair"]
             d = coin_rows.get(pair) or {"pair": pair}
             picks = list(D.picks(d))
-            seen = {x["strategy"] for x in picks}
-            for c in configs or []:
-                if not isinstance(c, dict) or not c.get("id") or c.get("beats_luck") is not True or c["id"] in seen:
-                    continue
-                a = c.get("A") or {}
-                picks.append({"strategy": c["id"], "family": c.get("family"), "timeframe": c.get("timeframe"),
-                              "per_month": a.get("tpm"), "max_dd": float(a.get("dd") or 0) / 100,
-                              "oos_trades": a.get("trades")})
-                seen.add(c["id"])
-            if picks:
-                coin_rows[pair] = {**d, "picks": picks}
+            if any(x["strategy"] == sid for x in picks):
+                continue
+            a = c.get("A") or {}
+            picks.append({"strategy": sid, "family": c.get("family"), "timeframe": c.get("timeframe"),
+                          "per_month": a.get("tpm"), "max_dd": float(a.get("dd") or 0) / 100,
+                          "oos_trades": a.get("trades")})
+            coin_rows[pair] = {**d, "picks": picks}
     from aitrader import tradfi
     for (sid, pair), active in runtime.items():
         if not sid or tradfi.is_tradfi(pair):
@@ -98,17 +101,17 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
                 picks.insert(0, {"strategy": sid, "timeframe": timeframe, "manual": True})
                 coin_rows[pair] = {**d, "picks": picks}
     mine = {x["strategy"] for d in coin_rows.values() for x in D.picks(d)}
-    # history per strategy on its coin: the universe screen (PF, yearly return, luck) or the walk-forward record
-    uni = {c["id"]: c for xs in screen_coins.values()
-           for c in xs or [] if isinstance(c, dict) and c.get("id")}
     from aitrader.web.chart import EH_INDEX
     histories = (reg.kv_get(EH_INDEX) or {}).get("configs") or {}
 
     def hist(sid: str, pair: str) -> dict:
-        c = uni.get(sid)
-        if c:
+        current = uni.get(sid) or {}
+        earlier = past_passes.get(sid) or {}
+        c = current or earlier.get("result")
+        if c and c.get("pair") == pair:
             a = c.get("A") or {}
-            return {"pf": a.get("pf"), "ret_year": c.get("cagr"), "win": a.get("win"), "luck": bool(c.get("beats_luck")),
+            return {"pf": a.get("pf"), "ret_year": c.get("cagr"), "win": a.get("win"),
+                    "luck": current.get("beats_luck") is True, "passed_at": earlier.get("at"),
                     "luck_x": c.get("luck"), "source": "screen", "tf_name": c.get("name")}
         history = histories.get(sid) or {}
         if sid in OWNER_DEMO and history.get("pair") == pair:
@@ -134,14 +137,22 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
         for x in D.picks(d):
             sid = x["strategy"]
             state = runtime.get((sid, pair)) or {}
+            owner = OWNER_DEMO.get(sid)
+            explicit = bool(state.get("manual") or (assignments is None and owner and owner[0] == pair
+                                                    and pair in sleeve_pairs.get(sid, [])))
             label = _label(nm, sid)
+            record = hist(sid, pair)
             if state.get("method"):
                 label["method"] = state["method"]
+            elif label["method"] == sid and record.get("tf_name"):
+                label["method"] = record["tf_name"]
             ps.append({"id": sid, **label, "timeframe": state.get("timeframe") or x.get("timeframe"),
                        "bucket": x.get("bucket"), "per_month": x.get("per_month"), "pnl_month": x.get("pnl_month"),
-                       "max_dd": x.get("max_dd"), "oos_trades": x.get("oos_trades"), "manual": bool(state.get("manual") or x.get("manual")),
+                       "max_dd": x.get("max_dd"), "oos_trades": x.get("oos_trades"),
+                       "manual": bool(explicit or (not passed_only and x.get("manual"))),
+                       "previous_choice": bool(passed_only and x.get("manual") and not explicit),
                        "demo": demo(sid, pair), "demo_active": pair in sleeve_pairs.get(sid, []),
-                       "demo_status": state.get("status"), "demo_position": state.get("position"), **hist(sid, pair)})
+                       "demo_status": state.get("status"), "demo_position": state.get("position"), **record})
         ps.sort(key=lambda p: (not p["demo_active"], not p["demo_position"]))
         own = {p["id"] for p in ps}
         guests = []
