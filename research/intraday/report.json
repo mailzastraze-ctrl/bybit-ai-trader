@@ -1,22 +1,22 @@
 {
- "created": "2026-12-05T10:09:22Z",
+ "created": "2026-12-06T12:38:16Z",
  "data": {
-  "coins": 735,
-  "hours": 17651,
+  "coins": 736,
+  "hours": 17678,
   "from": 1732917600000,
-  "to": 1796457600000,
+  "to": 1796554800000,
   "periods": {
    "search": [
     1732917600000,
-    1775725200000
+    1775822400000
    ],
    "validation": [
-    1775725200000,
-    1786093200000
+    1775822400000,
+    1786190400000
    ],
    "sealed": [
-    1786093200000,
-    1796457600000
+    1786190400000,
+    1796554800000
    ]
   },
   "buckets_usd_day": {
@@ -25,24 +25,24 @@
    "C": 2000000.0
   },
   "coverage": {
-   "premium": 735,
-   "oi": 494,
-   "funding": 735
+   "premium": 736,
+   "oi": 495,
+   "funding": 736
   }
  },
  "search": {
   "tests": 504,
   "configs": 126,
-  "best_t": 1.757
+  "best_t": 1.794
  },
  "null": {
-  "sr_mean": -0.095,
-  "sr_var": 0.008507,
-  "sr_max_mean": 0.0732,
+  "sr_mean": -0.0951,
+  "sr_var": 0.008467,
+  "sr_max_mean": 0.0727,
   "markets": 200,
-  "q95_best_t": 2.542,
-  "median_best_t": 1.573,
-  "real_beats_share": 0.66
+  "q95_best_t": 2.518,
+  "median_best_t": 1.557,
+  "real_beats_share": 0.7
  },
  "calibration": {
   "planted": "REV|hold_h=2,regime=none,window_h=720,z0=3.0",
@@ -68,61 +68,61 @@
    "tests": 192,
    "chosen": {
     "config": {
-     "hold_h": 2,
+     "hold_h": 4,
      "regime": "none",
-     "window_h": 720,
-     "z0": 4.0
+     "window_h": 168,
+     "z0": 3.5
     },
-    "key": "MOM|hold_h=2,regime=none,window_h=720,z0=4.0",
+    "key": "MOM|hold_h=4,regime=none,window_h=168,z0=3.5",
     "group": "B"
    },
    "search": {
-    "n": 3362,
-    "mean_bp": 26.96,
-    "gross_bp": 45.59,
-    "t": 1.064,
-    "per_day": 6.79,
-    "coins": 274,
-    "win": 0.43
+    "n": 5584,
+    "mean_bp": 18.9,
+    "gross_bp": 37.67,
+    "t": 1.017,
+    "per_day": 11.24,
+    "coins": 344,
+    "win": 0.449
    },
    "search_stress": {
-    "n": 3362,
-    "mean_bp": 16.46,
-    "gross_bp": 45.59,
-    "t": 0.659,
-    "per_day": 6.79,
-    "coins": 274,
-    "win": 0.414
+    "n": 5584,
+    "mean_bp": 8.4,
+    "gross_bp": 37.67,
+    "t": 0.458,
+    "per_day": 11.24,
+    "coins": 344,
+    "win": 0.432
    },
    "validation": {
-    "n": 646,
-    "mean_bp": -23.23,
-    "gross_bp": -4.36,
-    "t": -0.772,
-    "per_day": 5.38,
-    "coins": 67,
-    "win": 0.395
+    "n": 928,
+    "mean_bp": -44.64,
+    "gross_bp": -21.7,
+    "t": -2.076,
+    "per_day": 7.73,
+    "coins": 83,
+    "win": 0.366
    },
    "validation_stress": {
-    "n": 646,
-    "mean_bp": -33.73,
-    "gross_bp": -4.36,
-    "t": -1.104,
-    "per_day": 5.38,
-    "coins": 67,
-    "win": 0.375
+    "n": 928,
+    "mean_bp": -55.14,
+    "gross_bp": -21.7,
+    "t": -2.537,
+    "per_day": 7.73,
+    "coins": 83,
+    "win": 0.338
    },
    "spa": {
-    "p": 0.85,
-    "p_c": 0.8115,
-    "p_u": 0.85,
-    "stat": 1.0577026404327878,
-    "block": 1.9795586130297285
+    "p": 0.8825,
+    "p_c": 0.8335,
+    "p_u": 0.8825,
+    "stat": 0.9906080339242824,
+    "block": 1.9803757223932492
    },
    "dsr": 0.0,
-   "dsr_boot": 0.1174,
-   "coins": 285,
-   "top_coin_share": 0.207,
+   "dsr_boot": 0.0876,
+   "coins": 360,
+   "top_coin_share": 0.211,
    "gates": {
     "G1": false,
     "G2": false,
@@ -132,13 +132,13 @@
     "G6": true
    },
    "sealed": {
-    "n": 638,
-    "mean_bp": 32.03,
-    "gross_bp": 53.56,
-    "t": 0.807,
-    "per_day": 5.32,
-    "coins": 57,
-    "win": 0.45
+    "n": 930,
+    "mean_bp": 10.04,
+    "gross_bp": 31.2,
+    "t": 0.359,
+    "per_day": 7.75,
+    "coins": 71,
+    "win": 0.446
    },
    "confirmed": false
   },
@@ -155,52 +155,52 @@
     "group": "A"
    },
    "search": {
-    "n": 2150,
-    "mean_bp": 15.95,
-    "gross_bp": 22.68,
-    "t": 1.109,
-    "per_day": 4.34,
+    "n": 2144,
+    "mean_bp": 16.14,
+    "gross_bp": 22.84,
+    "t": 1.119,
+    "per_day": 4.32,
     "coins": 107,
-    "win": 0.487
+    "win": 0.486
    },
    "search_stress": {
-    "n": 2150,
-    "mean_bp": 8.45,
-    "gross_bp": 22.68,
-    "t": 0.59,
-    "per_day": 4.34,
+    "n": 2144,
+    "mean_bp": 8.64,
+    "gross_bp": 22.84,
+    "t": 0.601,
+    "per_day": 4.32,
     "coins": 107,
-    "win": 0.473
+    "win": 0.472
    },
    "validation": {
-    "n": 204,
-    "mean_bp": -31.81,
-    "gross_bp": -37.52,
-    "t": -0.72,
-    "per_day": 1.7,
+    "n": 201,
+    "mean_bp": -37.32,
+    "gross_bp": -43.21,
+    "t": -0.851,
+    "per_day": 1.68,
     "coins": 27,
-    "win": 0.436
+    "win": 0.433
    },
    "validation_stress": {
-    "n": 204,
-    "mean_bp": -39.31,
-    "gross_bp": -37.52,
-    "t": -0.888,
-    "per_day": 1.7,
+    "n": 201,
+    "mean_bp": -44.82,
+    "gross_bp": -43.21,
+    "t": -1.02,
+    "per_day": 1.68,
     "coins": 27,
-    "win": 0.397
+    "win": 0.393
    },
    "spa": {
-    "p": 0.723,
-    "p_c": 0.6625,
-    "p_u": 0.723,
-    "stat": 1.0726764160906637,
-    "block": 2.2758612723390614
+    "p": 0.715,
+    "p_c": 0.6345,
+    "p_u": 0.715,
+    "stat": 1.1034736030834726,
+    "block": 2.281987115438006
    },
    "dsr": 0.0,
-   "dsr_boot": 0.1528,
+   "dsr_boot": 0.1505,
    "coins": 112,
-   "top_coin_share": 0.599,
+   "top_coin_share": 0.615,
    "gates": {
     "G1": false,
     "G2": false,
@@ -210,13 +210,13 @@
     "G6": false
    },
    "sealed": {
-    "n": 159,
-    "mean_bp": -39.71,
-    "gross_bp": -25.13,
-    "t": -1.188,
-    "per_day": 1.32,
+    "n": 161,
+    "mean_bp": -35.69,
+    "gross_bp": -21.1,
+    "t": -0.988,
+    "per_day": 1.34,
     "coins": 19,
-    "win": 0.415
+    "win": 0.422
    },
    "confirmed": false
   },
@@ -232,50 +232,50 @@
     "group": "A"
    },
    "search": {
-    "n": 1470,
-    "mean_bp": 54.67,
-    "gross_bp": 56.72,
-    "t": 1.757,
+    "n": 1473,
+    "mean_bp": 55.72,
+    "gross_bp": 57.77,
+    "t": 1.794,
     "per_day": 2.97,
     "coins": 99,
-    "win": 0.503
+    "win": 0.504
    },
    "search_stress": {
-    "n": 1470,
-    "mean_bp": 47.17,
-    "gross_bp": 56.72,
-    "t": 1.526,
+    "n": 1473,
+    "mean_bp": 48.22,
+    "gross_bp": 57.77,
+    "t": 1.562,
     "per_day": 2.97,
     "coins": 99,
-    "win": 0.493
+    "win": 0.494
    },
    "validation": {
-    "n": 174,
-    "mean_bp": 14.72,
-    "gross_bp": 8.69,
-    "t": 0.206,
-    "per_day": 1.45,
+    "n": 171,
+    "mean_bp": 4.99,
+    "gross_bp": -1.23,
+    "t": 0.068,
+    "per_day": 1.43,
     "coins": 26,
-    "win": 0.552
+    "win": 0.544
    },
    "validation_stress": {
-    "n": 174,
-    "mean_bp": 7.22,
-    "gross_bp": 8.69,
-    "t": 0.101,
-    "per_day": 1.45,
+    "n": 171,
+    "mean_bp": -2.51,
+    "gross_bp": -1.23,
+    "t": -0.034,
+    "per_day": 1.43,
     "coins": 26,
-    "win": 0.54
+    "win": 0.532
    },
    "spa": {
-    "p": 0.1355,
-    "p_c": 0.1185,
-    "p_u": 0.1355,
-    "stat": 2.029543144738065,
-    "block": 5.669188593002452
+    "p": 0.108,
+    "p_c": 0.0915,
+    "p_u": 0.108,
+    "stat": 2.152452514652383,
+    "block": 5.651702203043925
    },
    "dsr": 0.0,
-   "dsr_boot": 0.4692,
+   "dsr_boot": 0.4754,
    "coins": 104,
    "top_coin_share": 0.338,
    "gates": {
@@ -290,7 +290,7 @@
     "n": 126,
     "mean_bp": 29.17,
     "gross_bp": 43.7,
-    "t": 0.783,
+    "t": 0.828,
     "per_day": 1.05,
     "coins": 21,
     "win": 0.524
@@ -310,52 +310,52 @@
     "group": "B"
    },
    "search": {
-    "n": 1882,
-    "mean_bp": 31.68,
-    "gross_bp": 48.96,
-    "t": 1.157,
-    "per_day": 3.8,
+    "n": 1884,
+    "mean_bp": 27.51,
+    "gross_bp": 44.96,
+    "t": 0.995,
+    "per_day": 3.79,
     "coins": 210,
-    "win": 0.455
+    "win": 0.454
    },
    "search_stress": {
-    "n": 1882,
-    "mean_bp": 21.18,
-    "gross_bp": 48.96,
-    "t": 0.779,
-    "per_day": 3.8,
+    "n": 1884,
+    "mean_bp": 17.01,
+    "gross_bp": 44.96,
+    "t": 0.619,
+    "per_day": 3.79,
     "coins": 210,
     "win": 0.445
    },
    "validation": {
-    "n": 351,
-    "mean_bp": 3.61,
-    "gross_bp": 27.6,
-    "t": 0.075,
-    "per_day": 2.92,
-    "coins": 66,
-    "win": 0.359
+    "n": 346,
+    "mean_bp": 25.01,
+    "gross_bp": 48.11,
+    "t": 0.556,
+    "per_day": 2.88,
+    "coins": 65,
+    "win": 0.358
    },
    "validation_stress": {
-    "n": 351,
-    "mean_bp": -6.89,
-    "gross_bp": 27.6,
-    "t": -0.142,
-    "per_day": 2.92,
-    "coins": 66,
-    "win": 0.339
+    "n": 346,
+    "mean_bp": 14.51,
+    "gross_bp": 48.11,
+    "t": 0.322,
+    "per_day": 2.88,
+    "coins": 65,
+    "win": 0.338
    },
    "spa": {
-    "p": 0.66,
-    "p_c": 0.605,
-    "p_u": 0.66,
-    "stat": 1.1378899569394512,
-    "block": 2.2624020828161306
+    "p": 0.7685,
+    "p_c": 0.72,
+    "p_u": 0.7685,
+    "stat": 0.9526149629772128,
+    "block": 2.2709321788749905
    },
    "dsr": 0.0,
-   "dsr_boot": 0.2086,
-   "coins": 221,
-   "top_coin_share": 0.304,
+   "dsr_boot": 0.2101,
+   "coins": 220,
+   "top_coin_share": 0.306,
    "gates": {
     "G1": false,
     "G2": false,
@@ -365,17 +365,17 @@
     "G6": true
    },
    "sealed": {
-    "n": 415,
-    "mean_bp": 25.19,
-    "gross_bp": 47.7,
-    "t": 0.601,
-    "per_day": 3.46,
+    "n": 422,
+    "mean_bp": 20.25,
+    "gross_bp": 42.7,
+    "t": 0.485,
+    "per_day": 3.52,
     "coins": 59,
-    "win": 0.443
+    "win": 0.441
    },
    "confirmed": false
   }
  },
  "confirmed": [],
- "seconds": 1787
+ "seconds": 1508
 }
