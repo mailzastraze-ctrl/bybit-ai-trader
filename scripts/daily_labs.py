@@ -27,6 +27,7 @@ LABS: dict[str, tuple[str, tuple[str, ...]]] = {
     "intraday-lab.yml": ("06:41", ("universe-screen.yml", "portfolio-lab.yml")),
     "flow-lab.yml": ("09:17", ()),
     "classic-lab.yml": ("07:53", ()),
+    "shadow.yml": ("05:41", ("universe-screen.yml",)),   # MACD 12h shadow (owner, 06.12.2026), reads the screen's candles
 }
 API = "https://api.github.com"
 

@@ -1,0 +1,165 @@
+{
+ "name": "Shadow of MACD 12h on the top-80 («тень MACD 12h»)",
+ "registered": "2026-12-06 ~12:45 UTC, before the shadow's start",
+ "owner": "06.12.2026: «Вкратце пусть пока торгует то что у меня торговало. Но новые результаты нужно придумать как использовать во благо развития компании и эффективности торговли» → chose «Тень MACD 12h» and «Поиск правил для всего рынка»",
+ "what": "the MACD 12h rules (zero line, both directions) that held on other coins' early history (2018–2023) and recent Bybit years (research/prehistory/*), frozen, recorded forward on Bybit candles without trading",
+ "start": "2026-12-07T00:00:00Z – only trades entered at or after it count (the shadow starts flat)",
+ "universe": "the 80 Bybit perpetuals of the daily screen with the highest 30-day turnover at the first run, frozen in research/shadow/universe.json; all screened coins as a secondary view",
+ "sizing": "every coin an equal share (1/80) of the capital at 1x; a trade's portfolio result = its result on the coin ÷ 80",
+ "engine": "screener/engine.js with the screen's settings (fees, slippage, Bybit funding), 12h candles built from the 2h ones, signals on closed candles executed at the next open – the same run as the backtests",
+ "primary": "macd12-11-18-19 (found on ETH); the others are secondary",
+ "variants": [
+  {
+   "id": "macd12-11-18-19",
+   "found_on": "ETH/USDT:USDT",
+   "origin": "uni-bb402e6c5c",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 11,
+    "slow": 18,
+    "signal": 19,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 19.45,
+     "dd": 15.03,
+     "trades_day": 1.89
+    },
+    "recent_top80": {
+     "cagr": 21.32,
+     "dd": 9.71,
+     "trades_day": 3.93
+    }
+   }
+  },
+  {
+   "id": "macd12-18-30-9",
+   "found_on": "BNB/USDT:USDT",
+   "origin": "uni-81ec47a153",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 18,
+    "slow": 30,
+    "signal": 9,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 2
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 27.8,
+     "dd": 11.53,
+     "trades_day": 1.78
+    },
+    "recent_top80": {
+     "cagr": 16.2,
+     "dd": 10.86,
+     "trades_day": 3.66
+    }
+   }
+  },
+  {
+   "id": "macd12-11-62-6",
+   "found_on": "TRX/USDT:USDT",
+   "origin": "uni-3afba8bd7e",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 11,
+    "slow": 62,
+    "signal": 6,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 3
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 40.64,
+     "dd": 18.02,
+     "trades_day": 2.54
+    },
+    "recent_top80": {
+     "cagr": 15.68,
+     "dd": 16.03,
+     "trades_day": 5.29
+    }
+   }
+  },
+  {
+   "id": "macd12-21-44-9",
+   "found_on": "ROSE/USDT:USDT",
+   "origin": "uni-e4919aa4fd",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 21,
+    "slow": 44,
+    "signal": 9,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 3
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 28.57,
+     "dd": 10.65,
+     "trades_day": 1.65
+    },
+    "recent_top80": {
+     "cagr": 12.82,
+     "dd": 12.67,
+     "trades_day": 3.33
+    }
+   }
+  },
+  {
+   "id": "macd12-6-32-16",
+   "found_on": "BNB/USDT:USDT",
+   "origin": "uni-d7c84cc582",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 6,
+    "slow": 32,
+    "signal": 16,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 4,
+    "tr": 2
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 23.19,
+     "dd": 17.23,
+     "trades_day": 2.38
+    },
+    "recent_top80": {
+     "cagr": 16.72,
+     "dd": 17.1,
+     "trades_day": 4.94
+    }
+   }
+  }
+ ],
+ "judge": "after ≥ 60 days and ≥ 100 closed trades: the primary's return a year and worst drawdown against its recent-window backtest (≈ +21 % a year, worst drawdown ≈ 10 %); nothing reaches the demo without the owner's decision",
+ "not_decided_here": "nothing trades; the demo roster is the owner's"
+}
