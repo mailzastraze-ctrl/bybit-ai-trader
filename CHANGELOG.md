@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-06 — control room: single-asset champions in the mass-search card (read-only)
+
+The card shows the single-asset champions in both directions (`research/single/result.json`,
+`research/single-rev/result.json`, and for assets without early history `research/single-split/result.json`): every
+strong pick with its search and test figures, the luck chance and the verdict,
+and on top the assets strong in both directions with the same kind of strategy (JST: the same configuration); the
+strong ones on «Обзор» too. Static file only (`masssearch.js`,
+not in the other session's open PR #106); deployed right away under the owner's rule of 06.12.
 ## 2026-12-06 — time-split results for assets without early history; 6 more single-asset rules in the shadow (research only)
 
 Stage 1 (47688340696): 156 assets without the early-history test searched on their Bybit candles before 01.12.2025 (468
