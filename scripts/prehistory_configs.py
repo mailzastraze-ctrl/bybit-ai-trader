@@ -4,8 +4,9 @@ strategies. One row per configuration id, with the sources it came from.
 
     python scripts/prehistory_configs.py OUT [universe,deep,champions,cross]
 
-cross: every configuration the last report confirmed on its own coin («✓ подтверждена»), frozen, on every other coin
-of the screen – a rule that holds on many coins' unseen history is far less likely to be luck than one coin's find.
+cross: every configuration the last report confirmed on its own coin («✓ подтверждена»), every marked one of the mass
+search and the daily screen, the demo's champions and the owner's demo strategies, frozen, on every other coin of the
+screen – a rule that holds on many coins' unseen history is far less likely to be luck than one coin's find.
 """
 
 from __future__ import annotations
@@ -56,8 +57,17 @@ def collect(sources: set[str]) -> list[dict]:
     if "cross" in sources:
         pairs = [c["pair"] for c in _load("research/universe/instruments.json").get("crypto") or []]
         seen = set()
-        for r in _load("research/prehistory/report.json").get("rows") or []:
-            if r.get("verdict") != "✓ подтверждена" or "cross" in r.get("sources", []):
+        # origins: confirmed on their own coin's early history; the mass search's and the daily screen's marked
+        # strategies («✓ прошла») and the demo's champions and owner strategies – most of those coins are too young
+        # for early history, so other coins are their only unseen test
+        origins = [r for r in _load("research/prehistory/report.json").get("rows") or []
+                   if r.get("verdict") == "✓ подтверждена" and "cross" not in r.get("sources", [])]
+        for doc in (_load("research/deep/best.json"), _load("research/universe/best.json")):
+            origins += [r for xs in (doc.get("coins") or {}).values() for r in xs or [] if r.get("beats_luck")]
+        origins += [r for xs in (approvals.get("coins") or {}).values() for r in xs or [] if r.get("id") in approved]
+        origins += _load("research/owner-demo-history.json").get("results") or []
+        for r in origins:
+            if not r.get("id") or not r.get("pair") or not r.get("timeframe"):
                 continue
             key = json.dumps([r.get("strategy"), r.get("timeframe"), r.get("params"), r.get("exits")], sort_keys=True)
             if key in seen:
