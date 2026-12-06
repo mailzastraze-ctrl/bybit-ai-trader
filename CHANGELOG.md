@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2026-12-06 — prehistory exam: the searches' picks on the coin's earlier Binance history (research only)
+
+Owner: «Занимайся массовым поиском прибыльных алгоритмов, новых чемпионов». Every search sees only Bybit's last ~3.3
+years; many coins traded on Binance years earlier, and no search has seen those candles. `prehistory.yml` takes every
+configuration that passed the seven checks (daily screen, mass search), the demo's champions and the owner's demo
+strategies, frozen, and runs them on that early history (`scripts/prehistory_data.py`: Binance futures 2h with funding,
+spot for older months, only before the first Bybit candle, the symbol accepted only if it is the same asset as on
+Bybit) against 1000 null versions of it (`screener/prehistory.js`; recheck.js's mirrored moves). Rules registered
+before the first run in `research/prehistory/protocol.json`; on six random walks the yardstick gave p ≤ 0.1 in 7.8 %
+of configurations (nominal 10 %). A first yardstick – random configurations of the same rule – was dropped: on a
+random walk the screen's picks beat them for trading cheaply. Report: `research/prehistory/REPORT.md`. Nothing trades,
+no server import, no redeploy.
+
 ## 2026-12-06 — mass search for strategies like the champions (research only)
 
 Owner: «После того как всё устаканишь и перепроверишь, начинай массовые вычисление новых стратегий подобных нашим чемпионам по показателям надёжности и доходности». `deep-screen.yml` (manual): the daily universe screen's own search – the same 10 rules on 2h–12h, the same seven checks, the same target–decoy acceptance at a luck share ≤ 20 %, ranked by yearly return ÷ max drawdown × equity R² – with 3 000 parameter draws per rule and coin instead of 500 and 10 decoy copies instead of 3 (a steadier luck mark), on the same 225 coins in the same 12 shards; candles from the daily screen's cache (restore only), so the bot's relay is not used. No server import, nothing trades: `research/deep/best.json` and `research/deep/REPORT.md` (`scripts/deep_report.py`: the demo's champions in the bigger search, new coins at the level of the weakest champion, the rest). Next step for its candidates: the luck recheck with 200 null histories and the correction for every screened coin. Test: `tests/test_deep_report.py`.

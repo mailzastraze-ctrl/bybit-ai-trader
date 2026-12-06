@@ -1,0 +1,99 @@
+name: prehistory
+# Prehistory exam (owner, 06.12.2026: «Занимайся массовым поиском прибыльных алгоритмов, новых чемпионов»;
+# research/prehistory/protocol.json). The configurations the searches picked on Bybit's last ~3.3 years run, frozen,
+# on the same coin's earlier Binance history that no search has seen, against 1000 null versions of that history.
+# Research only: no server import, nothing trades, no redeploy; the result goes to research/prehistory/.
+on:
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: "Which configurations: universe (daily screen), deep (mass search), champions (demo + owner)"
+        default: "universe,deep,champions"
+      nulls:
+        description: "Null early histories per coin"
+        default: "1000"
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: prehistory
+  cancel-in-progress: false
+
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests
+      - name: The configurations to test
+        run: python scripts/prehistory_configs.py work/pre/configs.json "${{ inputs.sources }}"
+      - name: The daily screen's coin list (for the Bybit candle cache)
+        run: mkdir -p work/uni && cp research/universe/instruments.json work/uni/list.json
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/uni/candles
+          key: uni-candles-${{ matrix.shard }}-none
+          restore-keys: uni-candles-${{ matrix.shard }}-
+      - name: Bybit candles only if the cache is missing
+        run: |
+          if [ -z "$(ls -A work/uni/candles 2>/dev/null)" ]; then
+            python -m aitrader.research.universe candles --out work/uni --shard ${{ matrix.shard }}
+          fi
+          ls work/uni/candles | wc -l
+      - name: Early history from Binance's archive (before the first Bybit candle)
+        run: |
+          python scripts/prehistory_data.py --configs work/pre/configs.json --instruments research/universe/instruments.json \
+            --shard ${{ matrix.shard }} --candles work/uni/candles --out work/pre/data
+      - name: Frozen configurations on the real and on the null early histories
+        run: |
+          mkdir -p work/pre/raw
+          node screener/prehistory.js --configs work/pre/configs.json --data work/pre/data --nulls ${{ inputs.nulls }} \
+            --workers $(nproc) --out work/pre/raw/prehistory-${{ matrix.shard }}.json
+          cp work/pre/data/coverage-${{ matrix.shard }}.json work/pre/raw/ 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pre-raw-${{ matrix.shard }}
+          path: work/pre/raw
+          retention-days: 14
+
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: pre-raw-*
+          path: work/pre/raw
+      - name: Report
+        run: |
+          python scripts/prehistory_configs.py work/pre/configs.json "${{ inputs.sources }}"
+          python scripts/prehistory_report.py work/pre/configs.json work/pre/raw research/prehistory "${{ github.run_id }}" "${{ inputs.nulls }}"
+          cat research/prehistory/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit the report
+        run: |
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/prehistory/REPORT.md research/prehistory/report.json
+          git commit -q -m "prehistory: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done
