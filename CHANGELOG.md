@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-06 — new assets: a robust yearly figure for the rule search; first results (research only)
+
+New assets lab (47659489023, 509 assets: 276 young coins, 230 stocks, 2 metals, 1 energy): the champion rules earn as a
+portfolio on young coins (MACD 12h 7/24/18 +43 % a year, worst drawdown 19 %; MACD 6h 26/40/15 +22 % / 12 %) but per coin
+not better than the null histories (≈ 10 % at a luck chance ≤ 10 %); Bybit's stocks have only 4–7 months, 12h rules were
+judged on 6–13 of them and the 4h/6h rules mostly lose. The first rule search on young coins (47659822417) ranked by the
+mean of yearly returns, which short histories blow up (31 490 % a year); `window: new` now ranks by the typical yearly
+return – the geometric mean over the assets without the extreme 10 % at each end.
+
 ## 2026-12-06 — rule search on the new assets (research only)
 
 Owner: «продолжай вычисления и поиск новых стратегий на новых активах». `marketwide.yml` with `window: new` and

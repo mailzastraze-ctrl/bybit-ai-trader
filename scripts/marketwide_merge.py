@@ -10,6 +10,7 @@ the recent Bybit years (prehistory.yml, window recent, source reverse).
 from __future__ import annotations
 
 import json
+import math
 import statistics
 import sys
 from datetime import UTC, datetime
@@ -32,9 +33,19 @@ def merge(raw: Path) -> tuple[dict, dict]:
     return defs, rows
 
 
-def figures(rs: list[list]) -> dict:
+def typical(cagr: list[float], trim: float = 0.1) -> float | None:
+    """Short histories (new assets) annualise into absurd numbers for a few coins; the typical yearly return is the
+    geometric mean of (1 + % a year) over the coins with the extreme 10 % at each end left out."""
+    logs = sorted(math.log(max(1 + c / 100, 1e-6)) for c in cagr)
+    k = int(len(logs) * trim)
+    core = logs[k:len(logs) - k] or logs
+    return round((math.exp(statistics.fmean(core)) - 1) * 100, 2) if core else None
+
+
+def figures(rs: list[list], robust: bool = False) -> dict:
     cagr = [r[1] for r in rs]
-    return {"coins": len(rs), "mean_cagr": round(statistics.fmean(cagr), 2) if cagr else None,
+    mean = typical(cagr) if robust else (round(statistics.fmean(cagr), 2) if cagr else None)
+    return {"coins": len(rs), "mean_cagr": mean,
             "median_cagr": round(statistics.median(cagr), 2) if cagr else None,
             "profitable": round(sum(1 for r in rs if r[2] > 0) / len(rs), 3) if rs else None,
             "mean_trades": round(statistics.fmean(r[3] for r in rs), 1) if rs else 0,
@@ -49,7 +60,7 @@ def main() -> None:
     defs, rows = merge(raw)
     table = []
     for cid, rs in rows.items():
-        fg = figures(rs)
+        fg = figures(rs, robust=window == "new")
         day = fg["trades_day"] * (80 / fg["coins"]) if early and fg["coins"] else fg["trades_day"]   # as on 80 coins
         ok = fg["coins"] >= min_coins and fg["mean_trades"] >= MIN_TRADES and day >= MIN_DAY
         table.append(defs[cid] | {"name": NAMES.get(defs[cid]["strategy"], defs[cid]["strategy"]), "stage1": fg, "eligible": ok})
@@ -86,7 +97,8 @@ def main() -> None:
                     "которых этот поиск не видел"}.get(window, "по ~80 монетам (≈ портфель 1/80, плечо 1)")
     lines = [title, "",
              f"Прогон {run_id}, {now}. Только исследование. Конфигураций: {len(table)}, подходят по числу сделок: "
-             f"{sum(x['eligible'] for x in table)}. Средний доход в год на монету — среднее {where}.", "",
+             f"{sum(x['eligible'] for x in table)}. " + ("Типичный доход в год на актив (без 10 % крайних с каждой стороны: короткие "
+             "истории дают абсурдные годовые цифры) — " if window == "new" else "Средний доход в год на монету — среднее ") + f"{where}.", "",
              "| Правило | Таймфрейм | Вариантов | В плюсе в среднем по рынку | Лучший средний доход в год |", "|---|---|---|---|---|"]
     for _k, f in sorted(fams.items(), key=lambda kv: -(kv[1]["best"] if kv[1]["best"] is not None else -1e9)):
         lines.append(f"| {f['name']} | {f['timeframe']} | {f['configs']} | {f['positive']} из {f['eligible']} | "
