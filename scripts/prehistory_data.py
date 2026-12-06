@@ -297,7 +297,7 @@ def main() -> None:
             ff = f.parent / series_file(pair, "funding")
             fund = json.loads(ff.read_text()) if ff.exists() else {"t": [], "r": []}
             (out / series_file(pair, "recent")).write_text(json.dumps(
-                {k: d[k] for k in ("t", "o", "h", "l", "c", "v")} | {"fund": fund, "cutoff": d["t"][-1], "source": "bybit"},
+                {k: d[k] for k in ("t", "o", "h", "l", "c", "v")} | {"fund": fund, "cutoff": d["t"][-1], "source": "bybit", "pair": pair},
                 separators=(",", ":")))
             return {"pair": pair, "ok": True, "bars": len(d["t"]), "first": d["t"][0], "source": "bybit", "turnover": round(turnover)}
         try:

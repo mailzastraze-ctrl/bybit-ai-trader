@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-06 — single-asset champions, the reverse direction (research only)
+
+Owner: «Продолжай работу». `single.yml` with `window: recent` searches each asset on its own Bybit years (≥ 730 days,
+same candidate rules) → `research/single-rev/picks.json`; `prehistory.yml` with source `single-rev`, window early tests
+the picks on the asset's early Binance history, which that search never sees (→ `research/single-rev/early`, the best
+again with 10 000 nulls via `single-rev-top` → `research/single-rev/precise`), and `scripts/single_report.py … rev`
+writes `research/single-rev/RESULT.md`. An asset where the same kind of strategy is strong in both directions has the
+strongest evidence. Registered before the run: `research/single/protocol.json`, `reverse`.
 ## 2026-12-06 — the system's statistics start at the MNT trade (read-only)
 
 Owner: «Должна начинаться точнее, со сделки mnt — это первая в данном проекте (данной конфигурации)». `perf.since` now
