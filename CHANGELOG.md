@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-06 — single-asset champions: search on each asset's early history, test on its own Bybit years (research only)
+
+Owner: «Продолжай работу в направлении что мне нужно, поиск единичных очень сильных алгоритмов на разных активах». The
+daily screen searched each coin's last ~3.3 Bybit years, too few trades for one coin, and its picks were close to luck on
+unseen years. `single.yml` (stage 1, `screener/single.js`) searches every asset with ≥ 2 years of early Binance history
+(screened coins, young coins of the new assets lab via `prehistory_data.py --extra`, gold through PAXG) on that early
+history only – ten rules × 2h–12h × 1000 draws; a candidate earns in both halves with ≥ 30 trades, profit factor ≥ 1.3
+and drawdown ≤ 35 % – and keeps the 3 best per asset (`research/single/picks.json`). Stage 2: `prehistory.yml` with
+source `single`, window recent, `min_days` 180, `out: research/single/recent` tests each pick on the same asset's Bybit
+years against 1000 null histories; `scripts/single_report.py` → `research/single/RESULT.md` (very strong: luck chance
+≤ 1 % and Benjamini–Hochberg at q = 0.1). Rules registered before the run: `research/single/protocol.json`.
+
 ## 2026-12-06 — control room: new assets and the stock shadow in the mass-search card (read-only)
 
 The card «Массовый поиск · ранняя история» also shows the new assets lab (the champion rules on young coins and Bybit's

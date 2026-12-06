@@ -1,0 +1,16 @@
+{
+ "name": "Single-asset champions («одиночные чемпионы»)",
+ "registered": "2026-12-06 ~18:10 UTC, before the first run",
+ "owner": "06.12.2026: «Продолжай работу в направлении что мне нужно, поиск единичных очень сильных алгоритмов на разных активах»",
+ "why": "the daily screen searched each coin's last ~3.3 Bybit years and its picks were close to luck on unseen years (research/prehistory/REPORT.md); 3.3 years hold too few trades for one coin. A longer search window and an unseen test window of the same asset are the honest way to find a single strong algorithm",
+ "universe": "every screened coin (research/universe/instruments.json) and every young coin of the new assets lab (research/newassets/list.json) with ≥ 2 years of early Binance history before its first Bybit candle (scripts/prehistory_data.py --all --extra: same asset checked against Bybit); gold is in through PAXG",
+ "stage1": "screener/single.js on the early history only: the screen's ten rules × 2h/4h/6h/12h × 1000 draws (the market-wide generator) on the one asset; a candidate has ≥ 30 trades, net > 0, profit factor ≥ 1.3, worst drawdown ≤ 35 % and earns in both halves of the window; the 3 best by Sharpe per asset, at most one per rule × timeframe → research/single/picks.json",
+ "stage2": "prehistory.yml, source single, window recent, 1000 nulls, min-days 180: each pick, frozen, on the same asset's Bybit candles (the years the search never saw), against null versions of that history",
+ "verdicts": {
+  "✓✓ очень сильный": "≥ 20 trades on Bybit, net > 0, profit factor ≥ 1.3, luck chance ≤ 1 %, and Benjamini–Hochberg significant at q = 0.1 over every judged pick",
+  "✓ сильный": "the same without the multiplicity correction",
+  "~ кандидат": "net > 0 and luck chance ≤ 5 %",
+  "✗ не держится": "otherwise"
+ },
+ "not_decided_here": "nothing trades; the demo roster is the owner's"
+}

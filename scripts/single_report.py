@@ -1,0 +1,67 @@
+"""Single-asset champions, stage 2 verdicts (research/single/protocol.json): each pick of stage 1 (chosen on the
+asset's early Binance history) on the same asset's Bybit years, which the search never saw.
+
+    python scripts/single_report.py PICKS EXAM_REPORT OUT_MD
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from prehistory_report import _day, _num, bh  # noqa: E402
+
+STRONG_P, CAND_P, MIN_TRADES, PF, Q = 0.01, 0.05, 20, 1.3, 0.1
+
+
+def main() -> None:
+    picks = json.loads(Path(sys.argv[1]).read_text())
+    exam = json.loads(Path(sys.argv[2]).read_text())
+    rows = [r for r in exam.get("rows") or [] if "single" in r.get("sources", [])]
+    judged = [r for r in rows if (r.get("prehistory") or {}).get("status") == "ok"
+              and (r["prehistory"].get("pre") or {}).get("trades", 0) >= MIN_TRADES and r["prehistory"].get("p_null") is not None]
+    thr = bh([r["prehistory"]["p_null"] for r in judged], Q) if judged else -1
+    for r in rows:
+        pre, p = (r.get("prehistory") or {}).get("pre") or {}, (r.get("prehistory") or {}).get("p_null")
+        ok = r in judged
+        if ok and (pre.get("net") or 0) > 0 and (pre.get("pf") or 0) >= PF and p <= STRONG_P:
+            r["single"] = "✓✓ очень сильный" if p <= thr else "✓ сильный"
+        elif ok and (pre.get("net") or 0) > 0 and p <= CAND_P:
+            r["single"] = "~ кандидат"
+        elif ok:
+            r["single"] = "✗ не держится"
+        else:
+            r["single"] = "мало данных"
+    n = len(judged)
+    cnt = {k: sum(1 for r in rows if r["single"] == k) for k in ("✓✓ очень сильный", "✓ сильный", "~ кандидат", "✗ не держится", "мало данных")}
+    out = ["# Одиночные чемпионы — итог", "",
+           f"Шаг 1 ({picks.get('run_id')}) выбрал до 3 стратегий на каждом активе по его ранней истории (Binance, до Bybit). Шаг 2 "
+           f"(прогон {exam.get('run_id')}) проверил каждую на годах Bybit этого же актива, которых поиск не видел, против "
+           f"{exam.get('nulls')} «пустых» копий истории. Проверено {n} стратегий на {len({r['pair'] for r in judged})} активах.", "",
+           f"- **✓✓ очень сильный** — в плюсе, прибыль ÷ убытки ≥ 1,3, шанс везения ≤ 1 % и проходит поправку на число проверок: **{cnt['✓✓ очень сильный']}**;",
+           f"- ✓ сильный — то же без поправки: {cnt['✓ сильный']} (одно везение дало бы около {_num(n * STRONG_P, 0)});",
+           f"- ~ кандидат — в плюсе, шанс везения ≤ 5 %: {cnt['~ кандидат']} (везение — около {_num(n * CAND_P, 0)});",
+           f"- ✗ не держится: {cnt['✗ не держится']}; мало сделок на Bybit: {cnt['мало данных']}.", "",
+           "| Актив | Стратегия | Ранняя история: доход в год / просадка | Bybit (проверка): период | Сделок | Доход в год | Прибыль ÷ убытки | "
+           "Просадка | Шанс везения | Итог |", "|---|---|---|---|---|---|---|---|---|---|"]
+    order = {"✓✓ очень сильный": 0, "✓ сильный": 1, "~ кандидат": 2, "✗ не держится": 3, "мало данных": 4}
+    show = sorted((r for r in rows if order[r["single"]] <= 2), key=lambda r: (order[r["single"]], r["prehistory"]["p_null"]))
+    for r in show:
+        e, ph = r.get("early") or {}, r["prehistory"]
+        pre = ph.get("pre") or {}
+        out.append(f"| {r['pair'].split('/')[0]} | {r.get('name') or r['strategy']} {r['timeframe']} {'/'.join(str(v) for v in r['params'].values())}; "
+                   f"стоп {r['exits']['sl']}" + (f", цель {r['exits']['tp']}" if r['exits'].get('tp') else "") + (f", трейлинг {r['exits']['tr']}" if r['exits'].get('tr') else "") +
+                   f" | {_num(e.get('cagr'))} % / {_num(e.get('dd'))} % | {_day(ph.get('judged_from'))}–{_day(ph.get('to'))} | {pre.get('trades')} | "
+                   f"{_num(pre.get('cagr'))} % | {_num(pre.get('pf'), 2)} | {_num(pre.get('dd'))} % | {_num(ph['p_null'] * 100, 1)} % | {r['single']} |")
+    if not show:
+        out.append("| – | ни одна стратегия не держится | | | | | | | | |")
+    out += ["", "На демо ничего не попадает без решения владельца."]
+    Path(sys.argv[3]).write_text("\n".join(out) + "\n")
+    print("\n".join(out[:40]))
+
+
+if __name__ == "__main__":
+    main()
