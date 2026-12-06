@@ -267,12 +267,14 @@ def main() -> None:
     ap.add_argument("--shard", type=int, required=True)
     ap.add_argument("--candles", required=True, help="the universe screen's Bybit candle cache of this shard")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--all", action="store_true", help="every coin of the shard, not only those with a configuration")
     ap.add_argument("--window", default="early", choices=["early", "recent"],
                     help="early: Binance before Bybit; recent: the screen's own Bybit candles (cross-coin configurations)")
     a = ap.parse_args()
     configs = json.loads(Path(a.configs).read_text())
     inst = {c["pair"]: c for c in json.loads(Path(a.instruments).read_text()).get("crypto", [])}
-    pairs = sorted({c["pair"] for c in configs if c["pair"] in inst and inst[c["pair"]].get("shard") == a.shard})
+    wanted = set(inst) if a.all else {c["pair"] for c in configs}
+    pairs = sorted(p for p in wanted if p in inst and inst[p].get("shard") == a.shard)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     now_ms = int(time.time() * 1000)
@@ -298,7 +300,8 @@ def main() -> None:
             return {"pair": pair, "ok": False, "why": str(e)[:200]}
         if doc.get("ok"):
             (out / series_file(pair, "pre")).write_text(json.dumps(
-                {k: doc[k] for k in ("t", "o", "h", "l", "c", "v", "fund", "cutoff", "source")}, separators=(",", ":")))
+                {k: doc[k] for k in ("t", "o", "h", "l", "c", "v", "fund", "cutoff", "source")} | {"pair": pair},
+                separators=(",", ":")))
         return {k: v for k, v in doc.items() if k not in ("t", "o", "h", "l", "c", "v", "fund")} | {
             "bars": len(doc.get("t") or []), "first": (doc.get("t") or [None])[0], "turnover": round(turnover)}
 

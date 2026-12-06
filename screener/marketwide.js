@@ -8,6 +8,11 @@
  * history, which this search never sees (prehistory.yml, source `picks`).
  *
  *   node screener/marketwide.js --data work/uni/candles --universe research/shadow/universe.json --per 400 --out FILE [--workers 4]
+ *
+ * Reverse search (--window early): the same draws judged on every coin's early Binance history (PAIR__pre.json from
+ * scripts/prehistory_data.py: 2h candles before the first Bybit candle, futures funding), 4h–12h built from the 2h
+ * ones; at least a year judged after the warm-up. Stage 2 then takes the best to the recent Bybit years.
+ *   node screener/marketwide.js --window early --data work/pre/data --per 1000 --out FILE
  */
 'use strict';
 const fs = require('fs');
@@ -16,6 +21,7 @@ const path = require('path');
 const { Worker, isMainThread, parentPort, workerData } = require('worker_threads');
 const E = require('./engine.js');
 const S = require('./screen.js');
+const P = require('./prehistory.js');
 
 const WARM = 300;
 const TFS = { '2h': 120, '4h': 240, '6h': 360, '12h': 720 };
@@ -39,6 +45,15 @@ function job(j, opt) {   // one rule × timeframe on every universe coin of the 
   const cfgs = configs(strat, j.tf, opt.per), iv = String(TFS[j.tf]);
   const coins = [];
   for (const pair of j.pairs) {
+    if (opt.window === 'early') {   // the coin's early Binance history, this timeframe built from the 2h candles
+      const file = path.join(opt.data, `${base(pair)}__pre.json`);
+      if (!fs.existsSync(file)) continue;
+      const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
+      const d = P.aggregate(raw, TFS[j.tf] / 120);
+      if (raw.fund && raw.fund.t && raw.fund.t.length) d._fund = E.prepare(d, raw.fund.t, raw.fund.r, iv).fundBar;
+      if (d.c.length > WARM + 50 && d.t[d.t.length - 1] - d.t[WARM] >= 365 * 864e5) coins.push({ pair, d });
+      continue;
+    }
     const file = path.join(opt.data, `${base(pair)}__${j.tf}.json`);
     if (!fs.existsSync(file)) continue;
     const d = S.withFunding(JSON.parse(fs.readFileSync(file, 'utf8')), file, iv);
@@ -59,14 +74,16 @@ function job(j, opt) {   // one rule × timeframe on every universe coin of the 
 }
 
 function parse() {
-  const a = process.argv.slice(2), o = { per: 400, workers: os.cpus().length };
+  const a = process.argv.slice(2), o = { per: 400, workers: os.cpus().length, window: 'recent' };
   for (let i = 0; i < a.length; i += 2) o[a[i].replace(/^--/, '')] = isNaN(+a[i + 1]) ? a[i + 1] : +a[i + 1];
   return o;
 }
 
 if (isMainThread && require.main === module) {
   const opt = parse();
-  const pairs = JSON.parse(fs.readFileSync(opt.universe, 'utf8')).pairs || [];
+  const pairs = opt.window === 'early'
+    ? fs.readdirSync(opt.data).filter((f) => f.endsWith('__pre.json')).map((f) => JSON.parse(fs.readFileSync(path.join(opt.data, f), 'utf8')).pair || f.replace(/__pre\.json$/, ''))
+    : JSON.parse(fs.readFileSync(opt.universe, 'utf8')).pairs || [];
   const jobs = [];
   for (const id of Object.keys(S.FAMILY)) for (const tf of Object.keys(TFS)) jobs.push({ strategy: id, tf, pairs });
   const out = { created: new Date().toISOString(), per: opt.per, jobs: [] };
