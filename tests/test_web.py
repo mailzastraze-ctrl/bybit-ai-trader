@@ -237,3 +237,18 @@ def test_event_lab_page_api_and_chart(client):
     html = client.get("/", auth=a).text
     assert 'id="evLab"' in html and "/static/eventlab.js" in html
     assert "openVariant" in client.get("/static/eventlab.js").text
+
+
+def test_system_curve_and_shared_design(client):
+    a = ("admin", "pw")
+    assert client.get("/api/system/curve").status_code == 401
+    r = client.get("/api/system/curve?tf=1h", auth=a)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["tf"] == "1h" and body["points"] and body["trades"] == [] and body["missing"] == []
+    assert client.get("/api/system/curve?tf=3h", auth=a).status_code == 400
+    assert "EquityChart" in client.get("/static/equity.js").text
+    assert "--surface" in client.get("/static/theme.css").text
+    page = client.get("/", auth=a).text
+    assert "/static/theme.css" in page and "/static/equity.js" in page
+    assert "/static/theme.css" in client.get("/explorer", auth=a).text

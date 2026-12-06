@@ -5,7 +5,9 @@
   "use strict";
   const TFS = ["15m", "1h", "2h", "4h", "6h", "12h", "1d"];
   const TF_MS = {"15m": 9e5, "30m": 18e5, "1h": 36e5, "2h": 72e5, "4h": 144e5, "6h": 216e5, "12h": 432e5, "1d": 864e5};
-  const C = {bg: "#13171c", grid: "#20262e", text: "#8b95a1", up: "#2fbf71", down: "#ef5350", open: "#f0b429", cross: "#5b6573", hist: "#7aa7ff"};
+  const tv = (n, f) => (getComputedStyle(document.documentElement).getPropertyValue(n).trim() || f);  // colours of theme.css
+  const C = {bg: tv("--chart-bg", "#13171c"), grid: tv("--chart-grid", "#20262e"), text: tv("--chart-text", "#8b95a1"), up: tv("--pos", "#2fbf71"),
+             down: tv("--neg", "#ef5350"), open: tv("--warn", "#f0b429"), cross: tv("--faint", "#5b6573"), hist: tv("--accent-text", "#7aa7ff")};
   const RS = {stop_loss: "стоп", stoploss_on_exchange: "стоп на бирже", managed_stop: "защитный стоп", take_profit: "тейк-профит",
               exit_signal: "сигнал выхода", time_exit: "по времени", custom_exit: "фиксация прибыли", force_exit: "конец данных / вручную",
               sl: "стоп", trail: "трейлинг-стоп", tp: "тейк-профит", signal: "сигнал выхода", time: "по времени",
@@ -310,15 +312,15 @@
 
   // shared styles, injected once
   const css = `.tc-bar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-bottom:8px}
-  .tc-grp{display:inline-flex;gap:3px;align-items:center;flex-wrap:wrap}.tc-l{font-size:11px;color:#8b95a1;margin-right:4px}
-  .tc-bar button{background:#1b2129;border:1px solid #2a313b;color:#b8c0ca;font:inherit;font-size:12px;padding:3px 9px;border-radius:6px;cursor:pointer}
-  .tc-bar button.on{border-color:#3987e5;color:#fff;background:#1d3150}.tc-note{font-size:11.5px;color:#8b95a1}
+  .tc-grp{display:inline-flex;gap:3px;align-items:center;flex-wrap:wrap}.tc-l{font-size:11px;color:var(--muted,#8b95a1);margin-right:4px}
+  .tc-bar button{background:var(--surface-2,#1b2129);border:1px solid var(--line-2,#2a313b);color:var(--text-2,#b8c0ca);font:inherit;font-size:12px;padding:3px 9px;border-radius:6px;cursor:pointer}
+  .tc-bar button.on{border-color:var(--accent,#3987e5);color:#fff;background:var(--accent-soft,#1d3150)}.tc-note{font-size:11.5px;color:var(--muted,#8b95a1)}
   .tc-wrap{position:relative;border-radius:8px;overflow:hidden;background:${C.bg}}.tc canvas{display:block;width:100%;touch-action:none}
-  .tc-tip{position:absolute;display:none;z-index:5;background:#0f1216;border:1px solid #2f3742;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.5;color:#e6e9ed;max-width:320px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
-  .tc-ohlc{position:absolute;left:8px;top:6px;font-size:11.5px;color:#8b95a1;pointer-events:none}.tc-ohlc b{color:#e6e9ed;font-weight:600}.tc-ohlc .pos{color:${C.up}}.tc-ohlc .neg{color:${C.down}}
-  .tc-tip .pos{color:${C.up}}.tc-tip .neg{color:${C.down}}.tc-tip .dim{color:#8b95a1}
-  .tc-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#8b95a1;font-size:13px;pointer-events:none}
-  .tc-legend{font-size:11.5px;color:#8b95a1;margin-top:6px;line-height:1.5}`;
+  .tc-tip{position:absolute;display:none;z-index:5;background:var(--chart-bg,#0f1216);border:1px solid var(--line-2,#2f3742);border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.5;color:var(--text,#e6e9ed);max-width:320px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .tc-ohlc{position:absolute;left:8px;top:6px;font-size:11.5px;color:var(--muted,#8b95a1);pointer-events:none}.tc-ohlc b{color:var(--text,#e6e9ed);font-weight:600}.tc-ohlc .pos{color:${C.up}}.tc-ohlc .neg{color:${C.down}}
+  .tc-tip .pos{color:${C.up}}.tc-tip .neg{color:${C.down}}.tc-tip .dim{color:var(--muted,#8b95a1)}
+  .tc-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted,#8b95a1);font-size:13px;pointer-events:none}
+  .tc-legend{font-size:11.5px;color:var(--muted,#8b95a1);margin-top:6px;line-height:1.5}`;
   const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s);
   window.TChart = {mount};
 })();
