@@ -2,7 +2,10 @@
 checks in the daily universe screen and in the mass search, the demo's approved champions and the owner's own demo
 strategies. One row per configuration id, with the sources it came from.
 
-    python scripts/prehistory_configs.py OUT [universe,deep,champions]
+    python scripts/prehistory_configs.py OUT [universe,deep,champions,cross]
+
+cross: every configuration the last report confirmed on its own coin («✓ подтверждена»), frozen, on every other coin
+of the screen – a rule that holds on many coins' unseen history is far less likely to be luck than one coin's find.
 """
 
 from __future__ import annotations
@@ -50,6 +53,23 @@ def collect(sources: set[str]) -> list[dict]:
         for xs in (_load("research/universe/best.json").get("coins") or {}).values():
             for r in xs or []:
                 add(r, "daily")
+    if "cross" in sources:
+        pairs = [c["pair"] for c in _load("research/universe/instruments.json").get("crypto") or []]
+        seen = set()
+        for r in _load("research/prehistory/report.json").get("rows") or []:
+            if r.get("verdict") != "✓ подтверждена" or "cross" in r.get("sources", []):
+                continue
+            key = json.dumps([r.get("strategy"), r.get("timeframe"), r.get("params"), r.get("exits")], sort_keys=True)
+            if key in seen:
+                continue
+            seen.add(key)
+            for pair in pairs:
+                if pair == r["pair"]:
+                    continue
+                cid = f"{r['id']}@{pair.split('/')[0]}"
+                if cid not in rows:
+                    rows[cid] = {k: r[k] for k in ("strategy", "family", "name", "timeframe", "params", "exits") if k in r} | {
+                        "id": cid, "pair": pair, "sources": ["cross"], "origin": r["id"], "origin_pair": r["pair"]}
     return list(rows.values())
 
 
