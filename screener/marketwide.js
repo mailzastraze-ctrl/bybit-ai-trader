@@ -13,6 +13,10 @@
  * scripts/prehistory_data.py: 2h candles before the first Bybit candle, futures funding), 4h–12h built from the 2h
  * ones; at least a year judged after the warm-up. Stage 2 then takes the best to the recent Bybit years.
  *   node screener/marketwide.js --window early --data work/pre/data --per 1000 --out FILE
+ *
+ * New assets (--window new): the same draws on the new assets lab's Bybit candles (young coins or stocks, --kinds),
+ * at least 60 days judged; the picks are then examined on the established coins, which this search never sees.
+ *   node screener/marketwide.js --window new --data work/na/data --list work/na/list.json --kinds young --per 1000 --out FILE
  */
 'use strict';
 const fs = require('fs');
@@ -45,13 +49,14 @@ function job(j, opt) {   // one rule × timeframe on every universe coin of the 
   const cfgs = configs(strat, j.tf, opt.per), iv = String(TFS[j.tf]);
   const coins = [];
   for (const pair of j.pairs) {
-    if (opt.window === 'early') {   // the coin's early Binance history, this timeframe built from the 2h candles
-      const file = path.join(opt.data, `${base(pair)}__pre.json`);
+    if (opt.window === 'early' || opt.window === 'new') {   // 2h candles (early Binance history or a new asset's Bybit candles), this timeframe built from them
+      const file = path.join(opt.data, `${base(pair)}__${opt.window === 'new' ? 'recent' : 'pre'}.json`);
       if (!fs.existsSync(file)) continue;
       const raw = JSON.parse(fs.readFileSync(file, 'utf8'));
       const d = P.aggregate(raw, TFS[j.tf] / 120);
       if (raw.fund && raw.fund.t && raw.fund.t.length) d._fund = E.prepare(d, raw.fund.t, raw.fund.r, iv).fundBar;
-      if (d.c.length > WARM + 50 && d.t[d.t.length - 1] - d.t[WARM] >= 365 * 864e5) coins.push({ pair, d });
+      const need = (opt.window === 'new' ? 60 : 365) * 864e5;
+      if (d.c.length > WARM + 50 && d.t[d.t.length - 1] - d.t[WARM] >= need) coins.push({ pair, d });
       continue;
     }
     const file = path.join(opt.data, `${base(pair)}__${j.tf}.json`);
@@ -81,9 +86,16 @@ function parse() {
 
 if (isMainThread && require.main === module) {
   const opt = parse();
-  const pairs = opt.window === 'early'
-    ? fs.readdirSync(opt.data).filter((f) => f.endsWith('__pre.json')).map((f) => JSON.parse(fs.readFileSync(path.join(opt.data, f), 'utf8')).pair || f.replace(/__pre\.json$/, ''))
-    : JSON.parse(fs.readFileSync(opt.universe, 'utf8')).pairs || [];
+  let pairs;
+  if (opt.window === 'early') {
+    pairs = fs.readdirSync(opt.data).filter((f) => f.endsWith('__pre.json')).map((f) => JSON.parse(fs.readFileSync(path.join(opt.data, f), 'utf8')).pair || f.replace(/__pre\.json$/, ''));
+  } else if (opt.window === 'new') {   // the new assets lab's candles, one kind (young coins or stocks) at a time
+    const kinds = new Set(String(opt.kinds || 'young').split(','));
+    const list = JSON.parse(fs.readFileSync(opt.list, 'utf8')).assets || [];
+    pairs = list.filter((x) => kinds.has(x.kind) && fs.existsSync(path.join(opt.data, `${base(x.pair)}__recent.json`))).map((x) => x.pair);
+  } else {
+    pairs = JSON.parse(fs.readFileSync(opt.universe, 'utf8')).pairs || [];
+  }
   const jobs = [];
   for (const id of Object.keys(S.FAMILY)) for (const tf of Object.keys(TFS)) jobs.push({ strategy: id, tf, pairs });
   const out = { created: new Date().toISOString(), per: opt.per, jobs: [] };

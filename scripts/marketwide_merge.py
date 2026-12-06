@@ -43,8 +43,9 @@ def figures(rs: list[list]) -> dict:
 
 def main() -> None:
     raw, out, run_id = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
-    early = len(sys.argv) > 4 and sys.argv[4] == "early"
-    min_coins = 40 if early else MIN_COINS
+    window = sys.argv[4] if len(sys.argv) > 4 else "recent"
+    early = window in ("early", "new")
+    min_coins = {"early": 40, "new": 30}.get(window, MIN_COINS)
     defs, rows = merge(raw)
     table = []
     for cid, rs in rows.items():
@@ -77,10 +78,12 @@ def main() -> None:
     (out / "stage1.json").write_text(json.dumps({"created": now, "run_id": run_id, "configs": len(table),
                                                  "eligible": sum(x["eligible"] for x in table), "families": fams,
                                                  "top": table[:300]}, ensure_ascii=False, separators=(",", ":")))
-    title = ("# Обратный поиск правил для всего рынка — шаг 1 (ранняя история Binance, все монеты)" if early
-             else "# Поиск правил для всего рынка — шаг 1 (последние годы Bybit, топ-80)")
-    where = ("по всем монетам с ранней историей (≈ портфель 1/N, плечо 1); шаг 2 — последние годы Bybit, которых этот поиск не видел"
-             if early else "по ~80 монетам (≈ портфель 1/80, плечо 1)")
+    title = {"early": "# Обратный поиск правил для всего рынка — шаг 1 (ранняя история Binance, все монеты)",
+             "new": "# Поиск правил на новых активах — шаг 1 (молодые монеты или акции Bybit)"}.get(
+        window, "# Поиск правил для всего рынка — шаг 1 (последние годы Bybit, топ-80)")
+    where = {"early": "по всем монетам с ранней историей (≈ портфель 1/N, плечо 1); шаг 2 — последние годы Bybit, которых этот поиск не видел",
+             "new": "по новым активам (≈ портфель 1/N, плечо 1); шаг 2 — устоявшиеся монеты (последние годы Bybit и ранняя история), "
+                    "которых этот поиск не видел"}.get(window, "по ~80 монетам (≈ портфель 1/80, плечо 1)")
     lines = [title, "",
              f"Прогон {run_id}, {now}. Только исследование. Конфигураций: {len(table)}, подходят по числу сделок: "
              f"{sum(x['eligible'] for x in table)}. Средний доход в год на монету — среднее {where}.", "",
@@ -88,7 +91,8 @@ def main() -> None:
     for _k, f in sorted(fams.items(), key=lambda kv: -(kv[1]["best"] if kv[1]["best"] is not None else -1e9)):
         lines.append(f"| {f['name']} | {f['timeframe']} | {f['configs']} | {f['positive']} из {f['eligible']} | "
                      f"{'–' if f['best'] is None else str(f['best']).replace('.', ',') + ' %'} |")
-    lines += ["", f"## {len(picks)} лучших — идут на шаг 2 ({'последние годы Bybit' if early else 'ранняя история'}, которых этот поиск не видел)", "",
+    step2 = {"early": "последние годы Bybit", "new": "устоявшиеся монеты"}.get(window, "ранняя история")
+    lines += ["", f"## {len(picks)} лучших — идут на шаг 2 ({step2}, которых этот поиск не видел)", "",
               "| Правило | Параметры | Выходы | Средний доход в год на монету | Монет в плюсе | Сделок в день (все монеты шага) |", "|---|---|---|---|---|---|"]
     for x in picks:
         s = x["stage1"]

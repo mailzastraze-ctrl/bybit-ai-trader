@@ -11,8 +11,11 @@ on:
         description: "Random parameter draws per rule and timeframe"
         default: "400"
       window:
-        description: "recent (top-80 on Bybit's last years) or early (reverse search: every coin's early Binance history)"
+        description: "recent (top-80 on Bybit's last years), early (reverse search: early Binance history) or new (the new assets lab's young coins or stocks)"
         default: "recent"
+      kinds:
+        description: "window new only: young or stock"
+        default: "young"
 
 permissions:
   contents: write
@@ -53,6 +56,17 @@ jobs:
           if [ -z "$(ls -A work/uni/candles 2>/dev/null)" ]; then
             python -m aitrader.research.universe candles --out work/uni --shard ${{ matrix.shard }}
           fi
+      - uses: actions/cache/restore@v4
+        if: inputs.window == 'new'
+        with:
+          path: work/na/candles
+          key: na-candles-${{ matrix.shard }}-none
+          restore-keys: na-candles-${{ matrix.shard }}-
+      - name: The new assets' candles (window new only; incremental through the relay)
+        if: inputs.window == 'new'
+        run: |
+          mkdir -p work/na && cp research/newassets/list.json work/na/list.json
+          python scripts/newassets.py candles --out work/na --shard ${{ matrix.shard }}
       - name: Early history from Binance's archive (reverse search only)
         if: inputs.window == 'early'
         run: |
@@ -61,7 +75,10 @@ jobs:
             --shard ${{ matrix.shard }} --candles work/uni/candles --out work/pre/data
       - name: Every configuration on the coins of this shard
         run: |
-          if [ "${{ inputs.window }}" = "early" ]; then
+          if [ "${{ inputs.window }}" = "new" ]; then
+            node screener/marketwide.js --window new --data work/na/data --list work/na/list.json --kinds ${{ inputs.kinds }} \
+              --per ${{ inputs.per }} --workers $(nproc) --out work/mw/marketwide-${{ matrix.shard }}.json
+          elif [ "${{ inputs.window }}" = "early" ]; then
             node screener/marketwide.js --window early --data work/pre/data --per ${{ inputs.per }} \
               --workers $(nproc) --out work/mw/marketwide-${{ matrix.shard }}.json
           else
@@ -91,6 +108,7 @@ jobs:
       - name: Market-wide figures and the picks for stage 2
         run: |
           OUT=research/marketwide; [ "${{ inputs.window }}" = "early" ] && OUT=research/marketwide/reverse
+          [ "${{ inputs.window }}" = "new" ] && OUT=research/marketwide/new-${{ inputs.kinds }}
           echo "OUT=$OUT" >> "$GITHUB_ENV"
           python scripts/marketwide_merge.py work/mw $OUT "${{ github.run_id }}" "${{ inputs.window }}"
           cat $OUT/REPORT.md >> "$GITHUB_STEP_SUMMARY"

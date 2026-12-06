@@ -2,7 +2,7 @@
 checks in the daily universe screen and in the mass search, the demo's approved champions and the owner's own demo
 strategies. One row per configuration id, with the sources it came from.
 
-    python scripts/prehistory_configs.py OUT [universe,deep,champions,cross,picks,reverse]
+    python scripts/prehistory_configs.py OUT [universe,deep,champions,cross,picks,reverse,newyoung,newstock]
 
 cross: every configuration the last report confirmed on its own coin («✓ подтверждена»), every marked one of the mass
 search and the daily screen, the demo's champions and the owner's demo strategies, frozen, on every other coin of the
@@ -80,7 +80,8 @@ def collect(sources: set[str]) -> list[dict]:
                 if cid not in rows:
                     rows[cid] = {k: r[k] for k in ("strategy", "family", "name", "timeframe", "params", "exits") if k in r} | {
                         "id": cid, "pair": pair, "sources": ["cross"], "origin": r["id"], "origin_pair": r["pair"]}
-    for src, path in (("picks", "research/marketwide/picks.json"), ("reverse", "research/marketwide/reverse/picks.json")):
+    for src, path in (("picks", "research/marketwide/picks.json"), ("reverse", "research/marketwide/reverse/picks.json"),
+                      ("newyoung", "research/marketwide/new-young/picks.json"), ("newstock", "research/marketwide/new-stock/picks.json")):
         if src not in sources:   # the market-wide searches' picks on every coin
             continue
         pairs = [c["pair"] for c in _load("research/universe/instruments.json").get("crypto") or []]
