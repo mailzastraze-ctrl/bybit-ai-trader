@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-06 — new assets lab: the champion rules on young coins and TradFi (research only)
+
+Owner: «продолжай вычисления и поиск новых стратегий на новых активах, не может быть такого что только представленные
+альткоины годятся для стратегий чемпионов». Every search so far took only crypto with ≥ 900 days on Bybit (225 coins).
+`newassets.yml` takes what they skipped – coins with 90–900 days (≈ 290) and Bybit's TradFi perpetuals (≈ 320: stocks,
+ETFs, metals, energy): `scripts/newassets.py` lists them and fetches their 2h candles and funding through the relay
+(cached per shard), the shadow's 32 frozen rules run on each against 1000 null histories (`screener/prehistory.js`, new
+`--min-days`, 60 here: the histories are short), and `scripts/newassets_report.py` writes per rule and kind of asset the
+assets in profit, the share with a luck chance ≤ 10 % and the equal-weight portfolio → `research/newassets/`.
+
 ## 2026-12-06 — owner's rule: improvements that do not change demo trading are deployed right away
 
 Owner: «Не спрашивай у меня когда речь идет об улучшениях не меняющих текущую демо торговлю, всегда деплой сразу в таком
