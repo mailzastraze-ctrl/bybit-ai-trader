@@ -10,9 +10,11 @@
 //   research/marketwide/{picks,early/report,recent/report}.json  поиск правил для всего рынка
 //   research/marketwide/reverse/{picks,recent/report,early/report}.json  обратный поиск (выбор на ранней истории)
 //   research/marketwide/portfolio.json      портфель чемпионов: все выдержавшие правила вместе
+//   research/newassets/report.json          новые активы: правила чемпионов на молодых монетах и акциях
+//   research/shadow-stocks/report.json      тень акций
 (() => {
   const RAW = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/main/";
-  const X = {early: null, recent: null, deep: null, shadow: null, picks: null, mwEarly: null, mwRecent: null, rvPicks: null, rvRecent: null, rvEarly: null, book: null, err: "", sig: "", sort: "recent", at: 0};
+  const X = {early: null, recent: null, deep: null, shadow: null, picks: null, mwEarly: null, mwRecent: null, rvPicks: null, rvRecent: null, rvEarly: null, book: null, na: null, shStocks: null, err: "", sig: "", sort: "recent", at: 0};
   const p1 = (v) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v), 1) + " %";
   const pc = (v) => v == null || isNaN(v) ? "—" : nf(v * 100, 1) + " %";
   const day = (ms) => new Date(ms).toLocaleDateString("ru-RU", {month: "short", year: "numeric"});
@@ -29,15 +31,17 @@
     if (!force && !["lab", "overview"].includes(S.tab)) return;
     if (!force && Date.now() - X.at < 5 * 60e3 && X.early) return render();
     X.at = Date.now();
-    const [e, r, d, sh, pk, me, mr, rp, rr, re, bk] = await Promise.allSettled([get("research/prehistory/report.json"),
+    const [e, r, d, sh, pk, me, mr, rp, rr, re, bk, na, ss] = await Promise.allSettled([get("research/prehistory/report.json"),
       get("research/prehistory/recent/report.json"), get("research/deep/best.json"), get("research/shadow/report.json"),
       get("research/marketwide/picks.json"), get("research/marketwide/early/report.json"), get("research/marketwide/recent/report.json"),
       get("research/marketwide/reverse/picks.json"), get("research/marketwide/reverse/recent/report.json"),
-      get("research/marketwide/reverse/early/report.json"), get("research/marketwide/portfolio.json")]);
+      get("research/marketwide/reverse/early/report.json"), get("research/marketwide/portfolio.json"),
+      get("research/newassets/report.json"), get("research/shadow-stocks/report.json")]);
     const ok = (x, old) => x.status === "fulfilled" ? x.value : old;
     X.early = ok(e, X.early); X.recent = ok(r, X.recent); X.deep = ok(d, X.deep); X.shadow = ok(sh, X.shadow);
     X.picks = ok(pk, X.picks); X.mwEarly = ok(me, X.mwEarly); X.mwRecent = ok(mr, X.mwRecent);
     X.rvPicks = ok(rp, X.rvPicks); X.rvRecent = ok(rr, X.rvRecent); X.rvEarly = ok(re, X.rvEarly); X.book = ok(bk, X.book);
+    X.na = ok(na, X.na); X.shStocks = ok(ss, X.shStocks);
     X.err = e.status === "rejected" ? e.reason.message : "";
     X.sig = "";
     render();
@@ -97,8 +101,8 @@
       Галочку получили ${st.accepted} на ${st.coins_beating_luck} монетах. Все его находки прогоняются через раннюю историю — они в таблицах ниже с пометкой «массовый поиск».</div>`;
   }
 
-  function shadowHtml(short) {
-    const d = X.shadow;
+  function shadowHtml(short, doc) {
+    const d = doc || X.shadow;
     if (!d || !d.variants) return `<div class="dim">Тень ещё не прислала первый отчёт.</div>`;
     const list = short ? d.variants.filter((v) => v.primary) : d.variants;
     const name = (v) => `${{macd: "MACD", hma_trend: "Разворот Hull MA"}[v.strategy] || v.strategy || "MACD"} ${v.timeframe || "12h"} ${params(v.params)}`;
@@ -109,7 +113,8 @@
         <td class="r num">${b.open ?? 0}</td><td class="r num ${cls(b.total_pct)}"><b>${p1(b.total_pct)}</b></td>
         <td class="r num">${p1(e.to_date_pct)}</td><td class="r num">${b.entries_day != null ? nf(b.entries_day, 1) : "—"} <span class="dim">(${e.trades_day != null ? nf(e.trades_day, 1) : "—"})</span></td></tr>`;
     }).join("");
-    return `<div class="dim" style="margin-bottom:6px">Запись вперёд без сделок с ${esc(String(d.start || "").slice(0, 10))} на 80 самых оборотных монетах (1/80 депозита на монету, плечо 1).
+    const where = d.kind === "stock" ? `на ${d.universe ? d.universe.coins : ""} акциях и ETF Bybit (равная доля на бумагу, плечо 1)` : "на 80 самых оборотных монетах (1/80 депозита на монету, плечо 1)";
+    return `<div class="dim" style="margin-bottom:6px">Запись вперёд без сделок с ${esc(String(d.start || "").slice(0, 10))} ${where}
       Свечи до ${d.data_to ? new Date(d.data_to + 12 * 3600e3).toLocaleString("ru-RU", {day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"}) : "—"}. Решение о демо — после 60 дней и 100 закрытых сделок, только твоё.</div>
       <div class="scroll"><table><thead><tr><th>Правило</th><th class="r">Дней</th><th class="r">Входов</th><th class="r">Закрыто (в плюсе)</th><th class="r">Открыто</th>
       <th class="r">Итог с начала</th><th class="r">Ожидание по бэктесту</th><th class="r">Входов в день (бэктест)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
@@ -145,6 +150,27 @@
       <th class="r">Монет в плюсе (${reverse ? "Bybit" : "ранняя"})</th><th>Итог</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
 
+  function newAssetsHtml() {
+    const d = X.na;
+    if (!d || !d.rules) return `<div class="dim">Лаборатория новых активов ещё не прислала отчёт.</div>`;
+    const KIND = {young: "Молодые монеты (90–900 дней на Bybit)", stock: "Акции и ETF Bybit (история 4–7 месяцев)"};
+    const blocks = ["young", "stock"].map((k) => {
+      const rows = d.rules.filter((g) => (g.kinds[k] || {}).judged >= 20).sort((a, b) =>
+        (((b.kinds[k].portfolio || {}).cagr) ?? -1e9) - (((a.kinds[k].portfolio || {}).cagr) ?? -1e9)).slice(0, 12);
+      if (!rows.length) return "";
+      return `<h3 style="margin:10px 0 4px">${KIND[k]}</h3><div class="scroll"><table><thead><tr><th>Правило чемпиона</th><th class="r">Оценено</th>
+        <th class="r">В плюсе</th><th class="r">Шанс везения ≤ 10 %<br><span class="dim">везение — ~10 %</span></th><th class="r">Портфель, % в год</th><th class="r">Просадка</th></tr></thead><tbody>${rows.map((g) => {
+          const x = g.kinds[k], pf = x.portfolio || {};
+          return `<tr><td><b>${esc(g.name)} ${esc(g.timeframe)}</b> <span class="dim">${esc(params(g.params))}</span></td><td class="r num">${x.judged} из ${x.assets}</td>
+            <td class="r num">${nf(x.profitable / x.judged * 100, 0)} %</td><td class="r num">${nf(x.p10 / x.judged * 100, 0)} %</td>
+            <td class="r num ${cls(pf.cagr)}"><b>${p1(pf.cagr)}</b></td><td class="r num">${nf(pf.dd || 0, 1)} %</td></tr>`;
+        }).join("")}</tbody></table></div>`;
+    }).join("");
+    return `<div class="dim" style="margin-bottom:6px">Активы, которые все поиски пропускали: ${Object.entries(d.counts || {}).map(([k, v]) => `${({young: "молодые монеты", stock: "акции", metal: "металлы", energy: "нефть"})[k] || k} — ${v}`).join(", ")}.
+      Правила чемпионов без изменений. На молодых монетах портфель в плюсе, но по отдельной монете — на уровне везения: доход дают несколько сильных трендов.
+      Отдельный поиск на молодых монетах снова выбрал MACD 6h 26/40/15 (уже в тени). Акции: истории мало — лучшие правила поиска на акциях записываются в тени акций.</div>${blocks}`;
+  }
+
   function bookHtml() {
     const b = X.book;
     if (!b || !b.books) return "";
@@ -161,7 +187,7 @@
     const ov = $("#msOverview"), lab = $("#msLab");
     if (!ov && !lab) return;
     const sig = JSON.stringify([(X.early || {}).created, (X.recent || {}).created, (X.deep || {}).created, (X.shadow || {}).created,
-      (X.mwEarly || {}).created, (X.mwRecent || {}).created, (X.rvRecent || {}).created, (X.book || {}).created, X.sort, S.tab, X.err]);
+      (X.mwEarly || {}).created, (X.mwRecent || {}).created, (X.rvRecent || {}).created, (X.book || {}).created, (X.na || {}).created, (X.shStocks || {}).created, X.sort, S.tab, X.err]);
     if (sig === X.sig) return;
     X.sig = sig;
     if (!X.early) {
@@ -192,6 +218,8 @@
         ${deepHtml()}
         <h2 style="margin:14px 0 4px">Тень · запись вперёд без сделок <span class="sub">правила, выдержавшие раннюю историю, — на живых свечах с 07.12</span></h2>${shadowHtml(false)}
         <h2 style="margin:18px 0 4px">Портфель чемпионов <span class="sub">все выдержавшие правила вместе</span></h2>${bookHtml()}
+        <h2 style="margin:18px 0 4px">Новые активы <span class="sub">молодые монеты и акции Bybit, которых поиск не видел</span></h2>${newAssetsHtml()}
+        <h2 style="margin:18px 0 4px">Тень акций <span class="sub">10 лучших правил поиска на акциях — на живых свечах с 07.12</span></h2>${X.shStocks ? shadowHtml(false, X.shStocks) : `<div class="dim">Тень акций ещё не прислала отчёт.</div>`}
         <h2 style="margin:18px 0 4px">Поиск правил для всего рынка <span class="sub">выбор на последних годах Bybit, проверка на ранней истории</span></h2>${marketwideHtml(false)}
         <h2 style="margin:18px 0 4px">Обратный поиск <span class="sub">выбор на ранней истории, проверка на последних годах Bybit</span></h2>${marketwideHtml(true)}
         <h2 style="margin:18px 0 4px">Одно правило на всём рынке <span class="sub">нажмите на заголовок — сортировка, на строку — по годам</span></h2>${table(fam)}
