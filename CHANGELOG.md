@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2026-12-06 — Demo roster: the 11 most reliable single-asset strategies (owner's decision; deploy)
+
+Owner, 06.12.2026 22:42 Oslo: «Ставь новый состав» (after «Поставь на торговлю только исключительно самые лучшие стратегии»
+and «Нам нужно больше таких стратегий … штук 10»). `config/demo-approvals.json` now approves the 11 single-asset strategies
+that pass the correction for the number of checks (`claude/reports/2026-12-06-single-1h.md`), one per asset, each chosen
+on the asset's early Binance history and tested unchanged on its Bybit years: SKL Z-score 1h 20/3.5/0.25, LIT Z-score 1h
+10/2.75/0.25, VET RSI 1h 11/30, OG RSI 1h 5/10, BEL RSI 1h 39/30, ARPA Z-score 1h 20/3.5/1.25 (`research/single1h/`), UMA
+Z-score 4h 10/2.75/1.25, JST Bollinger 2h 52/3.5, CHZ MACD 4h 17/70/9, ZEC MACD 6h 22/56/15, BNB MACD 12h 6/60/10
+(`research/single/`); exactly their exits; the engine's twins reproduce every parameter (checked). The owner's UMA
+Bollinger 2h and FLOKI keep their history and charts but open nothing new (`lifecycle.OWNER_DEMO_ENTRIES`, empty);
+CAKE, MNT, ATH and ETHFI open nothing new. The open CAKE and ATH trades end on their own stops and targets. Sizing
+unchanged: 1/N of the wallet at 2x, N = 11. Tests follow the new roster.
+
 ## 2026-12-06 — control room: the most reliable strategies and the 1h single-asset champions (read-only)
 
 «Обзор» gets «Самые надёжные стратегии»: every single-asset strategy that passes the correction for the number of
