@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-07 — data fix: no Binance history before a young coin's Bybit listing; LIT result invalid (research)
+
+Bybit's LIT is Lighter, listed 30.12.2025; Binance traded Litentry under the same ticker for years. The identity check
+compared only the first 60 Bybit days, so the 1h search chose and tested LIT Z-score 1h mostly on Litentry's candles:
+the result is invalid (`research/single1h/result.json`: «✗ данные другой монеты»). `prehistory_data.py` and
+`single1h_data.py` now use no Binance candles before the Bybit start of an asset whose Bybit series begins more than
+30 days after the search window (`LATE_DAYS`); `single_pooled.py` leaves out every committed row of a young coin tested
+on earlier Binance candles (56 rows, listed in `research/single-pooled.json` «excluded»), and the control room hides them.
+The flawed 1–2 early years run and the cancelled 15m run are removed and will be repeated on the fixed data. LIT stays on
+the Demo until the owner decides.
+
 ## 2026-12-06 — single-asset champions v3: 15m and the assets with 1–2 early years; one correction over every run (research only)
 
 Owner, 23:51: «Доделывай это. Продолжай искать крутые стратегии как 11 текущих.» `single1h.yml` takes the data's

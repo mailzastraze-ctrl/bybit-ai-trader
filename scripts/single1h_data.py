@@ -13,6 +13,10 @@ correlate ≥ 0.9):
 USDT-M futures where they exist, spot (scaled) for the months futures do not have. Complete months only.
 
     python scripts/single1h_data.py --instruments I --extra L --shard N --candles DIR[,DIR] --out DIR
+
+--pairs P1,P2 (instead of a shard): only these assets, whatever their shard (the candidates' recheck).
+--mark: also the futures' 15m/1h mark-price candles from the cutoff on (PAIR__mark.json) – the liquidation price's source.
+--bybit-funding: the recent window carries Bybit's own funding (the screen's cache PAIR__funding.json) instead of Binance's.
 """
 
 from __future__ import annotations
@@ -59,6 +63,23 @@ def match(base: str, bybit: dict) -> dict:
     return {"picked": picked, "tried": tried}
 
 
+def mark_candles(fut: dict, cutoff: int, now_ms: int) -> dict:
+    """Binance USDT-M mark-price candles of the matched futures symbol from the cutoff on (scaled like the prices)."""
+    s, this_month, out = fut["check"]["scale"], P._month(now_ms), {}
+    for mo in P.months(f"data/futures/um/monthly/markPriceKlines/{fut['symbol']}/{IV}/", this_month):
+        if mo < P._month(cutoff) or mo >= this_month:
+            continue
+        blob = P._get(f"{P.ROOT}/data/futures/um/monthly/markPriceKlines/{fut['symbol']}/{IV}/{fut['symbol']}-{IV}-{mo}.zip")
+        for p in P._csv(blob) if blob else []:
+            t = int(float(p[0]))
+            t = t // 1000 if t > 10**14 else t
+            if t >= cutoff:
+                out[t] = (float(p[1]) * s, float(p[2]) * s, float(p[3]) * s, float(p[4]) * s)
+    ts = sorted(out)
+    return {"t": ts, "o": [out[t][0] for t in ts], "h": [out[t][1] for t in ts], "l": [out[t][2] for t in ts],
+            "c": [out[t][3] for t in ts]}
+
+
 def history(pair: str, base: str, bybit: dict, now_ms: int) -> dict:
     t0 = int(bybit["t"][0])
     cutoff = min(t0, now_ms - P.SEARCH_DAYS * P.DAY_MS)
@@ -90,7 +111,10 @@ def history(pair: str, base: str, bybit: dict, now_ms: int) -> dict:
             for t, r in P.funding(fut["symbol"], mo):
                 fund_t.append(t)
                 fund_r.append(r)
-    ts = sorted(bars)
+    # young on Bybit (scripts/prehistory_data.py LATE_DAYS): nothing before its Bybit start – the same ticker may have been
+    # another coin on Binance (LIT: Litentry there for years, Lighter on Bybit since 30.12.2025)
+    floor = t0 if t0 > cutoff + P.LATE_DAYS * P.DAY_MS else 0
+    ts = sorted(t for t in bars if t >= floor)
     src = {"futures": fut and {"symbol": fut["symbol"], "months": len(used["futures"]), "check": fut["check"]},
            "spot": picked.get("spot") and {"symbol": picked["spot"]["symbol"], "months": len(used["spot"]),
                                            "check": picked["spot"]["check"]}}
@@ -101,8 +125,8 @@ def history(pair: str, base: str, bybit: dict, now_ms: int) -> dict:
         return {"t": tt, "o": [bars[t][0] for t in tt], "h": [bars[t][1] for t in tt], "l": [bars[t][2] for t in tt],
                 "c": [bars[t][3] for t in tt], "v": [bars[t][4] for t in tt],
                 "fund": {"t": [t for t, _ in ft], "r": [r for _, r in ft]}}
-    return {"pair": pair, "ok": bool(ts), "cutoff": cutoff, "bybit_from": t0, "source": src, "tried": m["tried"],
-            "pre": part(lambda t: t < cutoff), "recent": part(lambda t: t >= cutoff)}
+    return {"pair": pair, "ok": bool(ts), "cutoff": cutoff, "bybit_from": t0, "young": bool(floor), "source": src, "tried": m["tried"],
+            "pre": part(lambda t: t < cutoff), "recent": part(lambda t: t >= cutoff), "_fut": fut}
 
 
 def main() -> None:
@@ -113,6 +137,9 @@ def main() -> None:
     ap.add_argument("--candles", required=True, help="the Bybit 2h candle cache(s) of this shard, comma-separated")
     ap.add_argument("--out", required=True)
     ap.add_argument("--interval", default="1h", choices=["1h", "15m"])
+    ap.add_argument("--pairs", default="", help="comma-separated pairs (any shard) instead of the shard's")
+    ap.add_argument("--mark", action="store_true", help="also the futures' mark-price candles from the cutoff on")
+    ap.add_argument("--bybit-funding", action="store_true", help="Bybit's funding (the screen's cache) in the recent window")
     a = ap.parse_args()
     global IV
     IV = a.interval
@@ -123,7 +150,8 @@ def main() -> None:
             if c.get("kind") == "young" and c["pair"] not in inst:
                 inst[c["pair"]] = c
     folders = [Path(x) for x in str(a.candles).split(",") if x]
-    pairs = sorted(p for p in inst if inst[p].get("shard") == a.shard)
+    wanted = {x.strip() for x in a.pairs.split(",") if x.strip()}
+    pairs = sorted(p for p in inst if (p in wanted if wanted else inst[p].get("shard") == a.shard))
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     now_ms = int(time.time() * 1000)
@@ -136,6 +164,18 @@ def main() -> None:
             doc = history(pair, inst[pair]["base"], json.loads(f.read_text()), now_ms)
         except Exception as e:  # noqa: BLE001 – one coin never stops the shard
             return {"pair": pair, "ok": False, "why": str(e)[:200]}
+        fut = doc.pop("_fut", None)
+        if doc.get("ok") and a.bybit_funding:
+            ff = f.parent / P.series_file(pair, "funding")
+            if ff.exists():
+                bf = json.loads(ff.read_text())
+                doc["recent"]["fund"] = {"t": bf.get("t") or [], "r": bf.get("r") or []}
+                doc["funding_source"] = "bybit"
+        if doc.get("ok") and a.mark and fut:
+            mk = mark_candles(fut, doc["cutoff"], now_ms)
+            if mk["t"]:
+                (out / P.series_file(pair, "mark")).write_text(json.dumps(mk | {"pair": pair}, separators=(",", ":")))
+            doc["mark_bars"] = len(mk["t"])
         info = {k: v for k, v in doc.items() if k not in ("pre", "recent")}
         for key in ("pre", "recent"):
             d = doc.get(key)
