@@ -16,6 +16,9 @@
  *
  * Reverse direction (--window recent): the same search on each asset's own Bybit years (PAIR__recent.json); the picks
  * go to the asset's early Binance history, which that search never sees (prehistory.yml, source single-rev, window early).
+ *
+ * v2, 1h (--base 60 --tfs 1h; research/single1h/protocol.json): the data are 1h candles (scripts/single1h_data.py), the
+ * one timeframe is 1h – about twice the trades of a 2h strategy in the same years.
  */
 'use strict';
 const fs = require('fs');
@@ -28,7 +31,20 @@ const P = require('./prehistory.js');
 const M = require('./marketwide.js');
 
 const WARM = 300;
-const TFS = { '2h': 120, '4h': 240, '6h': 360, '12h': 720 };
+const TFS = { '1h': 60, '2h': 120, '4h': 240, '6h': 360, '12h': 720 };
+const EXITS = [];   // the screen's exits (as marketwide.js)
+for (const sl of [1.5, 2, 2.5, 3, 4]) for (const tp of [0, 1.5, 2, 3, 4]) for (const tr of [0, 2, 3]) EXITS.push({ sl, tp, tr });
+
+function configs(strat, tf, per) {   // marketwide.js configs; 1h has its own seed (marketwide.js knows 2h–12h only)
+  if (tf !== '1h') return M.configs(strat, tf, per);
+  const ranges = strat.params.map((q) => ({ key: q.key, min: q.min, max: q.max, step: q.step, type: q.type }));
+  const seed = 6151 + Object.keys(S.FAMILY).indexOf(strat.id) * 1009 + TFS[tf];
+  let rnd = seed;
+  return E.randomCombos({}, ranges, per, seed).map((raw, i) => {
+    rnd = (rnd * 1103515245 + 12345) & 0x7fffffff;
+    return { id: `mw-${strat.id}-${tf}-${i}`, strategy: strat.id, timeframe: tf, params: S.symmetric(strat.id, raw), exits: EXITS[rnd % EXITS.length] };
+  });
+}
 const MIN_DAYS = 730;          // two years of early history judged
 const RULES = { trades: 30, pf: 1.3, dd: 35 };
 
@@ -39,9 +55,13 @@ function coinJob(j, opt) {
   const split = opt.window === 'split' ? Date.parse(opt.split + 'T00:00:00Z') : null;
   const minTrades = split ? 20 : RULES.trades;
   const cands = [];
-  for (const tf of Object.keys(TFS)) {
+  const baseMin = +opt.base || 120;
+  const tfs = String(opt.tfs || '2h,4h,6h,12h').split(',').filter((tf) => TFS[tf]);
+  for (const tf of tfs) {
     const iv = String(TFS[tf]);
-    const d = P.aggregate(raw, TFS[tf] / 120);
+    const k = TFS[tf] / baseMin;
+    if (k !== 1 && (baseMin !== 120 || !Number.isInteger(k))) continue;   // prehistory.js aggregates 2h candles only
+    const d = P.aggregate(raw, k);
     if (raw.fund && raw.fund.t && raw.fund.t.length) d._fund = E.prepare(d, raw.fund.t, raw.fund.r, iv).fundBar;
     let n = d.c.length;
     if (split) {   // the search sees only the candles before the split
@@ -57,7 +77,7 @@ function coinJob(j, opt) {
     const o = { from: WARM, to: n - 1, iv, fundBar: d._fund };
     for (const sid of Object.keys(S.FAMILY)) {
       const strat = E.STRATEGIES.find((x) => x.id === sid);
-      for (const c of M.configs(strat, tf, opt.per)) {
+      for (const c of configs(strat, tf, opt.per)) {
         out.tested++;
         const settings = S.settings(c.exits, d);
         const m = E.evaluate(d, strat, c.params, settings, o);
