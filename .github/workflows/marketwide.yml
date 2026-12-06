@@ -10,6 +10,9 @@ on:
       per:
         description: "Random parameter draws per rule and timeframe"
         default: "400"
+      window:
+        description: "recent (top-80 on Bybit's last years) or early (reverse search: every coin's early Binance history)"
+        default: "recent"
 
 permissions:
   contents: write
@@ -26,7 +29,7 @@ env:
 jobs:
   shard:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
@@ -50,10 +53,21 @@ jobs:
           if [ -z "$(ls -A work/uni/candles 2>/dev/null)" ]; then
             python -m aitrader.research.universe candles --out work/uni --shard ${{ matrix.shard }}
           fi
-      - name: Every configuration on the top-80 coins of this shard
+      - name: Early history from Binance's archive (reverse search only)
+        if: inputs.window == 'early'
         run: |
-          node screener/marketwide.js --data work/uni/candles --universe research/shadow/universe.json --per ${{ inputs.per }} \
-            --workers $(nproc) --out work/mw/marketwide-${{ matrix.shard }}.json
+          echo '[]' > work/none.json
+          python scripts/prehistory_data.py --configs work/none.json --all --instruments research/universe/instruments.json \
+            --shard ${{ matrix.shard }} --candles work/uni/candles --out work/pre/data
+      - name: Every configuration on the coins of this shard
+        run: |
+          if [ "${{ inputs.window }}" = "early" ]; then
+            node screener/marketwide.js --window early --data work/pre/data --per ${{ inputs.per }} \
+              --workers $(nproc) --out work/mw/marketwide-${{ matrix.shard }}.json
+          else
+            node screener/marketwide.js --data work/uni/candles --universe research/shadow/universe.json --per ${{ inputs.per }} \
+              --workers $(nproc) --out work/mw/marketwide-${{ matrix.shard }}.json
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: mw-${{ matrix.shard }}
@@ -76,12 +90,14 @@ jobs:
           path: work/mw
       - name: Market-wide figures and the picks for stage 2
         run: |
-          python scripts/marketwide_merge.py work/mw research/marketwide "${{ github.run_id }}"
-          cat research/marketwide/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+          OUT=research/marketwide; [ "${{ inputs.window }}" = "early" ] && OUT=research/marketwide/reverse
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          python scripts/marketwide_merge.py work/mw $OUT "${{ github.run_id }}" "${{ inputs.window }}"
+          cat $OUT/REPORT.md >> "$GITHUB_STEP_SUMMARY"
       - name: Commit
         run: |
           git config user.name "aitrader-research-lab"
           git config user.email "aitrader-research-lab@users.noreply.github.com"
-          git add research/marketwide/REPORT.md research/marketwide/picks.json research/marketwide/stage1.json
-          git commit -q -m "marketwide: stage 1 run ${{ github.run_id }} [skip ci]" || exit 0
+          git add $OUT/REPORT.md $OUT/picks.json $OUT/stage1.json
+          git commit -q -m "marketwide (${{ inputs.window }}): stage 1 run ${{ github.run_id }} [skip ci]" || exit 0
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done

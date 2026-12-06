@@ -1,7 +1,9 @@
 """Market-wide rule search, stage 2 verdicts (research/marketwide/protocol.json): each pick of stage 1 (the top-80 over
 the recent Bybit years) against its result on the coins' early history, which the search never saw.
 
-    python scripts/marketwide_report.py PICKS EARLY_REPORT OUT_MD
+    python scripts/marketwide_report.py PICKS EXAM_REPORT OUT_MD [early|recent]
+
+recent = the reverse search: picks chosen on the early history, examined on the recent Bybit years.
 """
 
 from __future__ import annotations
@@ -23,26 +25,36 @@ def verdict(f: dict | None) -> str:
         return "нет данных"
     pt = f.get("portfolio_top") or {}
     ok = (pt.get("cagr") or 0) > 0 and f["profitable"] / f["coins"] >= 0.55 and f["p10"] / f["coins"] >= 0.2
-    return "✓ держится на ранней истории" if ok else "✗ не держится"
+    return "✓ держится" if ok else "✗ не держится"
 
 
 def main() -> None:
     picks = json.loads(Path(sys.argv[1]).read_text()).get("picks") or []
     early = json.loads(Path(sys.argv[2]).read_text())
+    reverse = len(sys.argv) > 4 and sys.argv[4] == "recent"
     fam = {f["origin"]: f for f in early.get("families") or []}
     rows = []
     for p in picks:
         f = fam.get(p["id"])
         rows.append((p, f, verdict(f)))
-    rows.sort(key=lambda r: (r[2] != "✓ держится на ранней истории", -((r[1] or {}).get("portfolio_top") or {}).get("cagr", -1e9)))
+    rows.sort(key=lambda r: (not r[2].startswith("✓"), -((r[1] or {}).get("portfolio_top") or {}).get("cagr", -1e9)))
     held = sum(1 for r in rows if r[2].startswith("✓"))
-    out = ["# Поиск правил для всего рынка — итог", "",
-           f"Шаг 1 выбрал {len(picks)} правил по последним годам Bybit на топ-80; шаг 2 (прогон {early.get('run_id')}) проверил их "
-           "на ранней истории монет (Binance до Bybit), которую поиск не видел. «Держится» — портфель топ-80 в плюсе, ≥ 55 % монет "
-           "в плюсе и ≥ 20 % монет с шансом везения ≤ 10 % (одно везение — около 10 %).", "",
-           f"**Держатся на ранней истории: {held} из {len(picks)}.**", "",
-           "| Правило | Параметры | Bybit 2024–2026: средний доход в год на монету | Ранняя история: топ-80, доход в год | Худшая просадка | "
-           "Монет в плюсе | Шанс везения ≤ 10 % | Итог |", "|---|---|---|---|---|---|---|---|"]
+    if reverse:
+        out = ["# Обратный поиск правил для всего рынка — итог", "",
+               f"Шаг 1 выбрал {len(picks)} правил по ранней истории всех монет (Binance, 2018–2023); шаг 2 (прогон {early.get('run_id')}) "
+               "проверил их на последних годах Bybit, которых этот поиск не видел. «Держится» — портфель топ-80 в плюсе, ≥ 55 % монет "
+               "в плюсе и ≥ 20 % монет с шансом везения ≤ 10 % (одно везение — около 10 %).", "",
+               f"**Держатся на последних годах Bybit: {held} из {len(picks)}.**", "",
+               "| Правило | Параметры | Ранняя история: средний доход в год на монету | Bybit 2024–2026: топ-80, доход в год | Худшая просадка | "
+               "Монет в плюсе | Шанс везения ≤ 10 % | Итог |", "|---|---|---|---|---|---|---|---|"]
+    else:
+        out = ["# Поиск правил для всего рынка — итог", "",
+               f"Шаг 1 выбрал {len(picks)} правил по последним годам Bybit на топ-80; шаг 2 (прогон {early.get('run_id')}) проверил их "
+               "на ранней истории монет (Binance до Bybit), которую поиск не видел. «Держится» — портфель топ-80 в плюсе, ≥ 55 % монет "
+               "в плюсе и ≥ 20 % монет с шансом везения ≤ 10 % (одно везение — около 10 %).", "",
+               f"**Держатся на ранней истории: {held} из {len(picks)}.**", "",
+               "| Правило | Параметры | Bybit 2024–2026: средний доход в год на монету | Ранняя история: топ-80, доход в год | Худшая просадка | "
+               "Монет в плюсе | Шанс везения ≤ 10 % | Итог |", "|---|---|---|---|---|---|---|---|"]
     for p, f, v in rows:
         f = f or {}
         pt = f.get("portfolio_top") or {}

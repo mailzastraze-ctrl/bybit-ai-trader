@@ -104,11 +104,16 @@ jobs:
             python scripts/marketwide_report.py research/marketwide/picks.json $OUT/report.json research/marketwide/RESULT.md
             cat research/marketwide/RESULT.md >> "$GITHUB_STEP_SUMMARY"
           fi
+          if [ "$OUT" = "research/marketwide/reverse/recent" ] && [ -f research/marketwide/reverse/picks.json ]; then
+            python scripts/marketwide_report.py research/marketwide/reverse/picks.json $OUT/report.json research/marketwide/reverse/RESULT.md recent
+            cat research/marketwide/reverse/RESULT.md >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Commit the report
         run: |
           git config user.name "aitrader-research-lab"
           git config user.email "aitrader-research-lab@users.noreply.github.com"
           git add $OUT/REPORT.md $OUT/report.json
           [ -f research/marketwide/RESULT.md ] && git add research/marketwide/RESULT.md
+          [ -f research/marketwide/reverse/RESULT.md ] && git add research/marketwide/reverse/RESULT.md
           git commit -q -m "prehistory (${{ inputs.window }}): run ${{ github.run_id }} [skip ci]" || exit 0
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done

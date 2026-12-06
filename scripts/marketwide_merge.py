@@ -1,7 +1,10 @@
 """Market-wide rule search, stage 1 merge (marketwide.yml; research/marketwide/protocol.json): every configuration's
 results on the top-80 coins from all shards → its market-wide figures → the picks for stage 2 (the early history).
 
-    python scripts/marketwide_merge.py RAW_DIR OUT_DIR RUN_ID
+    python scripts/marketwide_merge.py RAW_DIR OUT_DIR RUN_ID [recent|early]
+
+early = the reverse search: the draws judged on every coin's early Binance history (2018–2023), the picks then go to
+the recent Bybit years (prehistory.yml, window recent, source reverse).
 """
 
 from __future__ import annotations
@@ -40,11 +43,14 @@ def figures(rs: list[list]) -> dict:
 
 def main() -> None:
     raw, out, run_id = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
+    early = len(sys.argv) > 4 and sys.argv[4] == "early"
+    min_coins = 40 if early else MIN_COINS
     defs, rows = merge(raw)
     table = []
     for cid, rs in rows.items():
         fg = figures(rs)
-        ok = fg["coins"] >= MIN_COINS and fg["mean_trades"] >= MIN_TRADES and fg["trades_day"] >= MIN_DAY
+        day = fg["trades_day"] * (80 / fg["coins"]) if early and fg["coins"] else fg["trades_day"]   # as on 80 coins
+        ok = fg["coins"] >= min_coins and fg["mean_trades"] >= MIN_TRADES and day >= MIN_DAY
         table.append(defs[cid] | {"name": NAMES.get(defs[cid]["strategy"], defs[cid]["strategy"]), "stage1": fg, "eligible": ok})
     table.sort(key=lambda x: -(x["stage1"]["mean_cagr"] if x["stage1"]["mean_cagr"] is not None else -1e9))
     picks, per = [], {}
@@ -71,19 +77,24 @@ def main() -> None:
     (out / "stage1.json").write_text(json.dumps({"created": now, "run_id": run_id, "configs": len(table),
                                                  "eligible": sum(x["eligible"] for x in table), "families": fams,
                                                  "top": table[:300]}, ensure_ascii=False, separators=(",", ":")))
-    lines = ["# Поиск правил для всего рынка — шаг 1 (последние годы Bybit, топ-80)", "",
+    title = ("# Обратный поиск правил для всего рынка — шаг 1 (ранняя история Binance, все монеты)" if early
+             else "# Поиск правил для всего рынка — шаг 1 (последние годы Bybit, топ-80)")
+    where = ("по всем монетам с ранней историей (≈ портфель 1/N, плечо 1); шаг 2 — последние годы Bybit, которых этот поиск не видел"
+             if early else "по ~80 монетам (≈ портфель 1/80, плечо 1)")
+    lines = [title, "",
              f"Прогон {run_id}, {now}. Только исследование. Конфигураций: {len(table)}, подходят по числу сделок: "
-             f"{sum(x['eligible'] for x in table)}. Средний доход в год на монету — среднее по ~80 монетам (≈ портфель 1/80, плечо 1).", "",
+             f"{sum(x['eligible'] for x in table)}. Средний доход в год на монету — среднее {where}.", "",
              "| Правило | Таймфрейм | Вариантов | В плюсе в среднем по рынку | Лучший средний доход в год |", "|---|---|---|---|---|"]
     for _k, f in sorted(fams.items(), key=lambda kv: -(kv[1]["best"] if kv[1]["best"] is not None else -1e9)):
         lines.append(f"| {f['name']} | {f['timeframe']} | {f['configs']} | {f['positive']} из {f['eligible']} | "
                      f"{'–' if f['best'] is None else str(f['best']).replace('.', ',') + ' %'} |")
-    lines += ["", f"## {len(picks)} лучших — идут на шаг 2 (ранняя история, которую этот поиск не видел)", "",
-              "| Правило | Параметры | Выходы | Средний доход в год на монету | Монет в плюсе | Сделок в день (80 монет) |", "|---|---|---|---|---|---|"]
+    lines += ["", f"## {len(picks)} лучших — идут на шаг 2 ({'последние годы Bybit' if early else 'ранняя история'}, которых этот поиск не видел)", "",
+              "| Правило | Параметры | Выходы | Средний доход в год на монету | Монет в плюсе | Сделок в день (все монеты шага) |", "|---|---|---|---|---|---|"]
     for x in picks:
         s = x["stage1"]
         lines.append(f"| {x['name']} {x['timeframe']} | {'/'.join(str(v) for v in x['params'].values())} | "
-                     f"стоп {x['exits']['sl']} ATR, цель {x['exits']['tp'] or 'нет'} R, трейлинг {x['exits']['tr'] or 'нет'} ATR | "
+                     f"стоп {x['exits']['sl']} ATR" + (f", цель {x['exits']['tp']} R" if x['exits']['tp'] else "") +
+                     (f", трейлинг {x['exits']['tr']} ATR" if x['exits']['tr'] else "") + " | "
                      f"{str(s['mean_cagr']).replace('.', ',')} % | {round((s['profitable'] or 0) * 100)} % | {str(s['trades_day']).replace('.', ',')} |")
     (out / "REPORT.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines[:40]))

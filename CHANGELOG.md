@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-06 — reverse market-wide search: picked on the early history, examined on the recent years (research only)
+
+Owner: «Продолжай поиск чемпионов». The forward market-wide search picked on the recent Bybit years and examined on the
+early history; the reverse search does the opposite, so the recent years are its unseen test. `marketwide.yml` with
+`window: early` runs 1000 draws per rule × timeframe (the forward search's 400 are their first 400) on every coin's
+early Binance history (`scripts/prehistory_data.py --all`, `screener/marketwide.js --window early`) → the 40 best in
+`research/marketwide/reverse/picks.json`; `prehistory.yml` with source `reverse`, window recent and
+`out: research/marketwide/reverse/recent` examines them on every coin's recent Bybit candles →
+`research/marketwide/reverse/RESULT.md`. Rules registered before the run (`research/marketwide/protocol.json`, `reverse`).
+
 ## 2026-12-06 — the market-wide search's survivors join the shadow (research only)
 
 Market-wide search: stage 1 (47651196209) judged 13 172 configurations on the whole top-80; stage 2 (47651342347) took
