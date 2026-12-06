@@ -1,8 +1,8 @@
 {
  "name": "Shadow of MACD 12h on the top-80 («тень MACD 12h»)",
- "registered": "2026-12-06 ~12:45 UTC (MACD 12h of the prehistory exam) and ~13:05 UTC (the market-wide search's survivors), both before the shadow's start; ~13:45 UTC (the reverse search's survivors); ~15:10 UTC (the new-asset searches' survivors); ~19:00 UTC (the single-asset champions); ~19:10 UTC (the reverse single-asset champions)",
+ "registered": "2026-12-06 ~12:45 UTC (MACD 12h of the prehistory exam) and ~13:05 UTC (the market-wide search's survivors), both before the shadow's start; ~13:45 UTC (the reverse search's survivors); ~15:10 UTC (the new-asset searches' survivors); ~19:00 UTC (the single-asset champions); ~19:10 UTC (the reverse single-asset champions); ~19:05 UTC (time-split single-asset picks)",
  "owner": "06.12.2026: «Вкратце пусть пока торгует то что у меня торговало. Но новые результаты нужно придумать как использовать во благо развития компании и эффективности торговли» → chose «Тень MACD 12h» and «Поиск правил для всего рынка»",
- "what": "the MACD 12h rules (zero line, both directions) that held on other coins' early history (2018–2023) and recent Bybit years (research/prehistory/*), frozen, recorded forward on Bybit candles without trading; added 06.12 ~13:05 UTC, before the start: every rule of the market-wide search that held on the early history (research/marketwide/RESULT.md, 12 of 40) as secondary variants; added 06.12 ~13:45 UTC, before the start: every rule of the reverse market-wide search that held on the recent Bybit years (research/marketwide/reverse/RESULT.md, 16 of 40; Hull MA 12h 175 held in both directions); added 06.12 ~15:10 UTC, before the start: the new-asset searches' picks that held on the established coins in both windows (research/marketwide/new-*/RESULT-*.md); added 06.12 ~19:00 UTC, before the start: the 12 single-asset champions (research/single/RESULT.md, ✓✓ and ✓), each on its own asset with its whole share; added 06.12 ~19:10 UTC, before the start: the reverse direction's strong single-asset picks (research/single-rev/RESULT.md); JST Bollinger 2h 52/3.5 was picked in both directions",
+ "what": "the MACD 12h rules (zero line, both directions) that held on other coins' early history (2018–2023) and recent Bybit years (research/prehistory/*), frozen, recorded forward on Bybit candles without trading; added 06.12 ~13:05 UTC, before the start: every rule of the market-wide search that held on the early history (research/marketwide/RESULT.md, 12 of 40) as secondary variants; added 06.12 ~13:45 UTC, before the start: every rule of the reverse market-wide search that held on the recent Bybit years (research/marketwide/reverse/RESULT.md, 16 of 40; Hull MA 12h 175 held in both directions); added 06.12 ~15:10 UTC, before the start: the new-asset searches' picks that held on the established coins in both windows (research/marketwide/new-*/RESULT-*.md); added 06.12 ~19:00 UTC, before the start: the 12 single-asset champions (research/single/RESULT.md, ✓✓ and ✓), each on its own asset with its whole share; added 06.12 ~19:10 UTC, before the start: the reverse direction's strong single-asset picks (research/single-rev/RESULT.md); JST Bollinger 2h 52/3.5 was picked in both directions; added 06.12 ~19:05 UTC, before the start: the time-split single-asset picks for assets without early history (research/single-split/RESULT.md, 6 strong – weaker evidence: one year of test)",
  "start": "2026-12-07T00:00:00Z – only trades entered at or after it count (the shadow starts flat)",
  "universe": "the 80 Bybit perpetuals of the daily screen with the highest 30-day turnover at the first run, frozen in research/shadow/universe.json; all screened coins as a secondary view",
  "sizing": "every coin an equal share (1/80) of the capital at 1x; a trade's portfolio result = its result on the coin ÷ 80",
@@ -1669,6 +1669,186 @@
      "cagr": 88.84,
      "dd": 29.65,
      "trades_day": 0.06
+    }
+   }
+  },
+  {
+   "id": "singlesplit-mw-zscore-2h-58@DBR",
+   "pair": "DBR/USDT:USDT",
+   "found_on": "одиночный, без ранней истории: DBR (проверка — последний год)",
+   "strategy": "zscore",
+   "timeframe": "2h",
+   "params": {
+    "len": 130,
+    "entry": 1,
+    "exit": 0.5
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 2,
+    "tr": 2
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 206.93,
+     "dd": 29.2,
+     "trades_day": null
+    },
+    "recent_top80": {
+     "cagr": 106.28,
+     "dd": 14.34,
+     "trades_day": 0.43
+    }
+   }
+  },
+  {
+   "id": "singlesplit-mw-rsi_revert-2h-137@LUMIA",
+   "pair": "LUMIA/USDT:USDT",
+   "found_on": "одиночный, без ранней истории: LUMIA (проверка — последний год)",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 7,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 55,
+    "exitS": 45,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 2,
+    "tr": 2
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 42.29,
+     "dd": 5.98,
+     "trades_day": null
+    },
+    "recent_top80": {
+     "cagr": 94.88,
+     "dd": 6.95,
+     "trades_day": 0.08
+    }
+   }
+  },
+  {
+   "id": "singlesplit-mw-macd-2h-606@MNT",
+   "pair": "MNT/USDT:USDT",
+   "found_on": "одиночный, без ранней истории: MNT (проверка — последний год)",
+   "strategy": "macd",
+   "timeframe": "2h",
+   "params": {
+    "fast": 26,
+    "slow": 50,
+    "signal": 11,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 203.8,
+     "dd": 20.41,
+     "trades_day": null
+    },
+    "recent_top80": {
+     "cagr": 84.66,
+     "dd": 11.28,
+     "trades_day": 0.16
+    }
+   }
+  },
+  {
+   "id": "singlesplit-mw-ema_cross-2h-336@PIXEL",
+   "pair": "PIXEL/USDT:USDT",
+   "found_on": "одиночный, без ранней истории: PIXEL (проверка — последний год)",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 47,
+    "slow": 52,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 115.06,
+     "dd": 19.55,
+     "trades_day": null
+    },
+    "recent_top80": {
+     "cagr": 90.05,
+     "dd": 11.93,
+     "trades_day": 0.12
+    }
+   }
+  },
+  {
+   "id": "singlesplit-mw-macd-12h-736@MNT",
+   "pair": "MNT/USDT:USDT",
+   "found_on": "одиночный, без ранней истории: MNT (проверка — последний год)",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 6,
+    "slow": 36,
+    "signal": 18,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 128.14,
+     "dd": 14.83,
+     "trades_day": null
+    },
+    "recent_top80": {
+     "cagr": 87.57,
+     "dd": 16.18,
+     "trades_day": 0.07
+    }
+   }
+  },
+  {
+   "id": "singlesplit-mw-macd-6h-701@CORE",
+   "pair": "CORE/USDT:USDT",
+   "found_on": "одиночный, без ранней истории: CORE (проверка — последний год)",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 4,
+    "slow": 14,
+    "signal": 7,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 353.93,
+     "dd": 27.15,
+     "trades_day": null
+    },
+    "recent_top80": {
+     "cagr": 225.88,
+     "dd": 22.88,
+     "trades_day": 0.23
     }
    }
   }

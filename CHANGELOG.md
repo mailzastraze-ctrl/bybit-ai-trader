@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-06 — time-split results for assets without early history; 6 more single-asset rules in the shadow (research only)
+
+Stage 1 (47688340696): 156 assets without the early-history test searched on their Bybit candles before 01.12.2025 (468
+picks); the year after (47688591428, precise 47688772091): 6 strong with a luck chance ≤ 1 % against about 3 by luck,
+15 candidates ≤ 5 % against about 17 – little signal in one year. MNT appears twice (MACD 2h 26/50/11 and MACD 12h
+6/36/18), in line with the demo's MNT MACD 2h. The 6 joined the shadow before its start as single-asset variants (63
+rules), marked as weaker evidence.
+
 ## 2026-12-06 — single-asset champions for assets without early history: a time split (research only)
 
 Owner: «Продолжай работу». Assets without ≥ 2 years of early Binance history (MNT, ATH, ETHFI, most young coins) cannot
