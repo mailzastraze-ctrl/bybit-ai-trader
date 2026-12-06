@@ -19,6 +19,9 @@
 - 2026-12-06 23:55 — Claude (чат с владельцем) — поиск одиночных стратегий дальше (15m; 1h для активов с 1–2 ранними
   годами): только исследование, `screener/single.js`, `screener/prehistory.js`, `scripts/single1h_*.py`, `scripts/single_pooled.py`,
   `.github/workflows/single1h.yml`, `research/single*`; пульт `masssearch.js`. Демо не трогаю.
+- 2026-12-07 00:20 — Claude (чат с владельцем) — независимая перепроверка 7 стратегий ChatGPT (MNT, APT, BONK, ARB, DOT, SOL,
+  SUI): `screener/exec15.js`, `screener/candidates.js`, `scripts/candidates_*.py`, `.github/workflows/candidates.yml`,
+  `research/candidates/`; только исследование, демо не трогаю.
 
 ## Правила, чтобы не мешать друг другу
 1. **Чужие ветки и PR не трогать.** Claude не пушит в `codex/*` и не мёржит / не закрывает PR ChatGPT; ChatGPT не
