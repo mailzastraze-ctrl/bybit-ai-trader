@@ -171,6 +171,7 @@ def test_owner_backtests_show_up_under_the_active_demo_rules(client, monkeypatch
     from types import SimpleNamespace
 
     import aitrader.web.app as webapp
+    from aitrader import demo_approvals
     from aitrader.lifecycle import OWNER_DEMO, Lifecycle
     from aitrader.manifest import manifest_receipt_path
     from aitrader.util import iso, read_json, write_json_atomic
@@ -193,12 +194,19 @@ def test_owner_backtests_show_up_under_the_active_demo_rules(client, monkeypatch
     expected = {r["id"]: r for r in seed["results"]}
     auth = ("admin", "pw")
     view = client.get("/api/overview", auth=auth).json()
-    assert view["demo_book"]["state"] == "ready" and view["company"]["tested"] == len(OWNER_DEMO)
+    assert view["demo_book"]["state"] == "ready" and view["company"]["tested"] == 6
+    approvals = demo_approvals.snapshot(webapp.S.config_dir)
+    assert manifest.entry_pairs() == set(approvals["approved"]) | {p for p, _, _ in OWNER_DEMO.values()}
     desks = client.get("/api/desks", auth=auth).json()
     picks = {p["id"]: p for d in desks["desks"] for p in d["picks"]}
-    for row in view["company"]["rows"]:
-        sid = row["id"]
-        data = expected[sid]
+    company = {r["id"]: r for r in view["company"]["rows"]}
+    for pair, sid in approvals["approved"].items():
+        exam = next(r for r in approvals["coins"][pair] if r["id"] == sid)
+        assert company[sid]["test"]["pf"] == exam["A"]["pf"]
+        assert picks[sid]["demo_active"] and picks[sid]["passed_at"] == approvals["created"]
+        assert not picks[sid]["manual"] and not picks[sid]["luck"]
+    for sid, data in expected.items():
+        row = company[sid]
         assert row["test"]["pf"] == data["metrics"]["pf"] and row["test"]["recent_pf"] == data["recent"]["pf"]
         assert picks[sid]["manual"] and picks[sid]["demo_active"] and not picks[sid]["luck"]
         assert picks[sid]["pf"] == data["metrics"]["pf"]

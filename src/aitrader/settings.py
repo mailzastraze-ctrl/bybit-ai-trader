@@ -125,10 +125,9 @@ class Lifecycle:
     # owner, 30.11.2026: «оставим только топ 100 активов … крипта и акции» – new entries only on the flow lab's top-100
     # (aitrader.flowlab focus list) and the four champions' coins; others keep their open trades. Env FOCUS_TOP=0 → off.
     focus_top: bool = True
-    # owner, 01.12.2026: «пусть пока что на демо будут торговать только прошедшие все проверки стратегии … пока не будет ещё
-    # несколько других … не допускать их до демо»: new entries only for a coin desk whose strategy passed every check of the
-    # universe screen, the luck check included (`beats_luck`, «✓ прошла» in «Монеты»); every other strategy, the TradFi lane
-    # included, keeps its open trades to the end on its own rules. Env DEMO_PASSED_ONLY=0 → off.
+    # In desks mode only the deployed approvals and explicit owner assignments open Demo trades.
+    # A new research exam updates the evidence. Other desks and TradFi manage existing exits.
+    # In lanes mode the separate passed-only research gate still applies. Env DEMO_PASSED_ONLY=0 → off.
     demo_passed_only: bool = True
     # the monthly TSMOM set as an always-on demo core (22.11). Off since 23.11 (owner: "месячные тренды –
     # бред" for an active demo); it stays the forward book's benchmark. Env DEMO_CORE=1 turns it back on.

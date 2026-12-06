@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from fastapi.staticfiles import StaticFiles
 
+from aitrader import demo_approvals
 from aitrader import lab as labsync
 from aitrader.ftclient import FtClient
 from aitrader.manifest import Manifest, manifest_loaded
@@ -144,7 +145,8 @@ def overview() -> dict:
         # the system's own result since the clean start (aitrader.perf): its own trades only, never the
         # account balance – other projects on the same demo key move that one too
         "system": system,
-        "company": _safe(lambda: perf.company(reg(), system, book, positions is not None), None),
+        "company": _safe(lambda: perf.company(reg(), system, book, positions is not None,
+                                              demo_approvals.snapshot(S.config_dir)), None),
         "bot_up": up,
         "balance": _safe(c.balance) if up else None,
         "profit": _safe(c.profit) if up else None,
@@ -251,8 +253,7 @@ def desks_overview() -> dict:
     out = desks_api.overview(reg(), positions or [],
                              {sl.id: sl.pairs for sl in man.sleeves if sl.accept_entries},
                              _safe(lambda: desks_api.evidence(_life()), {}), passed_only=S.lifecycle.demo_passed_only,
-                             assignments=book["rows"])
-    # owner 01.12.2026: only strategies that passed every check open trades on demo
+                             assignments=book["rows"], approved_snapshot=demo_approvals.snapshot(S.config_dir))
     out["passed_only"] = S.lifecycle.demo_passed_only
     out["trading_now"] = sorted(man.entry_pairs()) if book["state"] == "ready" else []
     out["demo_book"] = book
@@ -372,7 +373,7 @@ async def desk_set(request: Request) -> dict:
     """The owner's choice for one coin: any strategies from its list of best (empty = no entries)."""
     from aitrader.web import desks_api
     if S.lifecycle.demo_passed_only:
-        raise HTTPException(409, "В этом режиме состав демо обновляется по результатам экзамена.")
+        raise HTTPException(409, "Состав Bybit Demo закреплён. Его изменение требует отдельного согласования.")
     body = await request.json()
     pair, ids = body.get("pair"), body.get("strategies")
     if not isinstance(pair, str) or not isinstance(ids, list) or not all(isinstance(x, str) for x in ids) or len(ids) > 10:

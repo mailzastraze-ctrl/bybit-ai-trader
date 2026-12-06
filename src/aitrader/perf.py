@@ -25,6 +25,7 @@ from __future__ import annotations
 import os
 from datetime import UTC, datetime
 
+from aitrader.demo_approvals import pass_history
 from aitrader.util import iso, parse_dt
 
 SYSTEM_SINCE = "2026-11-23T15:57:00Z"
@@ -170,7 +171,8 @@ def manual(reg, start: datetime | None = None) -> dict:
             "trades": rows, "pending": pending}
 
 
-def company(reg, system: dict | None, book: dict | None, positions_available: bool) -> dict:
+def company(reg, system: dict | None, book: dict | None, positions_available: bool,
+            approved_snapshot: dict | None = None) -> dict:
     """Actual strategy performance, plus the exact current assignments' individual backtests."""
     book = book or {}
     confirmed = bool(book.get("manifest_loaded")) and book.get("state") in {"ready", "paused"}
@@ -178,12 +180,18 @@ def company(reg, system: dict | None, book: dict | None, positions_available: bo
     if confirmed:
         from aitrader.web.chart import EH_INDEX
 
-        tested = (reg.kv_get("universe_screen") or {}).get("coins") or {}
+        screen = reg.kv_get("universe_screen") or {}
+        tested = screen.get("coins") or {}
+        past_passes = pass_history(screen, approved_snapshot)
         histories = (reg.kv_get(EH_INDEX) or {}).get("configs") or {}
         for row in book.get("rows") or []:
             if not row.get("admits_entry"):
                 continue
             match = next((c for c in tested.get(row["pair"], []) if c.get("id") == row["id"]), {})
+            if not match:
+                previous = (past_passes.get(row["id"]) or {}).get("result") or {}
+                if previous.get("pair") == row["pair"] and previous.get("timeframe") == row.get("timeframe"):
+                    match = previous
             main, recent = match.get("A") or {}, match.get("B") or {}
             history = histories.get(row["id"]) or {}
             if not main and history.get("pair") == row["pair"] and history.get("timeframe") == row.get("timeframe"):
