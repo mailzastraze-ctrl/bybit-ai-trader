@@ -1851,6 +1851,139 @@
      "trades_day": 0.23
     }
    }
+  },
+  {
+   "id": "gpt-mnt-macd-2h",
+   "pair": "MNT/USDT:USDT",
+   "found_on": "кандидат ChatGPT: 791 200 конфигураций, выбор 2024–2025, проверка 2026 (research/candidates/)",
+   "strategy": "macd",
+   "timeframe": "2h",
+   "params": {
+    "fast": 18,
+    "slow": 48,
+    "signal": 9,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 3,
+    "tr": 3
+   },
+   "expected": {}
+  },
+  {
+   "id": "gpt-apt-bb_revert-4h",
+   "pair": "APT/USDT:USDT",
+   "found_on": "кандидат ChatGPT: 791 200 конфигураций, выбор 2024–2025, проверка 2026 (research/candidates/)",
+   "strategy": "bb_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 72,
+    "mult": 2.5
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 3,
+    "tr": 3
+   },
+   "expected": {}
+  },
+  {
+   "id": "gpt-1000bonk-macd-6h",
+   "pair": "1000BONK/USDT:USDT",
+   "found_on": "кандидат ChatGPT: 791 200 конфигураций, выбор 2024–2025, проверка 2026 (research/candidates/)",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 24,
+    "slow": 48,
+    "signal": 9,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "expected": {}
+  },
+  {
+   "id": "gpt-arb-macd-4h",
+   "pair": "ARB/USDT:USDT",
+   "found_on": "кандидат ChatGPT: 791 200 конфигураций, выбор 2024–2025, проверка 2026 (research/candidates/)",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 24,
+    "slow": 30,
+    "signal": 15,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "expected": {}
+  },
+  {
+   "id": "gpt-dot-macd-6h",
+   "pair": "DOT/USDT:USDT",
+   "found_on": "кандидат ChatGPT: 791 200 конфигураций, выбор 2024–2025, проверка 2026 (research/candidates/)",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 18,
+    "slow": 30,
+    "signal": 15,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "expected": {}
+  },
+  {
+   "id": "gpt-sol-macd-12h",
+   "pair": "SOL/USDT:USDT",
+   "found_on": "кандидат ChatGPT: 791 200 конфигураций, выбор 2024–2025, проверка 2026 (research/candidates/)",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 12,
+    "slow": 48,
+    "signal": 15,
+    "zero": 0
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "expected": {}
+  },
+  {
+   "id": "gpt-sui-rsi_revert-12h",
+   "pair": "SUI/USDT:USDT",
+   "found_on": "кандидат ChatGPT: 791 200 конфигураций, выбор 2024–2025, проверка 2026 (research/candidates/)",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 5,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 4,
+    "tr": 0
+   },
+   "expected": {}
   }
  ],
  "judge": "after ≥ 60 days and ≥ 100 closed trades: the primary's return a year and worst drawdown against its recent-window backtest (≈ +21 % a year, worst drawdown ≈ 10 %); nothing reaches the demo without the owner's decision",
