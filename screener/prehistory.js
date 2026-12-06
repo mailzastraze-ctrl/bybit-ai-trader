@@ -17,6 +17,7 @@
  *
  *   node screener/prehistory.js --configs FILE --data DIR --out FILE [--nulls 200] [--workers 4]
  *   DIR: PAIR__pre.json  { t, o, h, l, c, v (2h candles before the cutoff), cutoff, fund: {t, r}, source }
+ *   --min-days N: judged days needed (default 365; the new-assets lab uses 60 for young coins and stocks)
  *   --suffix recent: PAIR__recent.json, the screen's own Bybit window (for configurations taken to other coins)
  */
 'use strict';
@@ -92,7 +93,7 @@ function examJob(job, opt) {
     const info = { id: c.id, from: n ? d.t[0] : null, judged_from: n > WARM ? d.t[WARM] : null, to: n ? d.t[n - 1] : null,
       days: r2(span), cutoff: raw.cutoff, source: raw.source || null };
     if (!strat) return { c, info, status: 'unknown rule' };
-    if (n <= WARM || span < MIN_DAYS) return { c, info, status: 'short' };
+    if (n <= WARM || span < (+opt['min-days'] || MIN_DAYS)) return { c, info, status: 'short' };
     const settings = (dd) => ({ ...S.settings(x, dd), timeExitAtOpen: x.hold_at_open === true });
     const params = S.FAMILY[strat.id] ? S.symmetric(strat.id, { ...c.params }) : { ...c.params };
     return { c, info, strat, settings, params, status: 'ok' };
