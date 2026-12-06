@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-06 — the 12 single-asset champions join the shadow before its start (research only)
+
+Precise re-test with unrounded luck chances (47684241837): 2 single-asset strategies pass the correction for ~300 checks –
+UMA Z-score 4h (Bybit years +33 % a year, drawdown 10 %, luck chance 0.01 %) and JST Bollinger 2h (+36 %, 10.9 %, 0.02 %) –
+and 10 more have a luck chance ≤ 1 % (CHZ MACD 4h, ZEC MACD 6h and 4h, JST Z-score 2h, BNB MACD 12h and 6h, IOTX RSI 2h,
+UMA Z-score 2h, QTUM SuperTrend 6h, WAVES EMA 2h). Before the shadow's start (07.12 00:00 UTC) all 12 joined it as
+single-asset variants (`pair`: run and booked on their own asset alone).
+
 ## 2026-12-06 — prehistory exam: the luck chance keeps 6 decimals; single-asset verdicts as data (research only)
 
 `screener/prehistory.js` rounded the luck chance to 3 decimals – harmless with 1000 nulls, but with 10 000 nulls a
