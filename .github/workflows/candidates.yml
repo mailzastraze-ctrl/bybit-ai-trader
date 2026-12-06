@@ -63,6 +63,14 @@ jobs:
           CUT=$(python -c "import json,datetime; d=json.load(open('work/coverage.json')); c=min(x['cutoff'] for x in d if x.get('ok')); print(datetime.datetime.fromtimestamp(c/1000, datetime.UTC).strftime('%Y-%m-%d'))")
           node screener/prehistory.js --configs research/candidates/configs.json --data work/h1 --suffix all --base 60 \
             --judge-from $CUT --min-days 365 --nulls 1000 --out work/res/full.json
+      - name: Bybit's own 2h candles and funding (the whole Bybit window; MNT and BONK have no Binance market)
+        run: |
+          for S in 1 3 5 7 8 10 11; do
+            python scripts/prehistory_data.py --configs research/candidates/configs.json --instruments research/universe/instruments.json \
+              --shard $S --candles work/uni/candles --out work/bybit --window recent || true
+          done
+          node screener/prehistory.js --configs research/candidates/configs.json --data work/bybit --suffix recent \
+            --min-days 365 --nulls 1000 --out work/res/bybit.json
       - name: Verdicts
         run: |
           python scripts/candidates_report.py work/res research/candidates "${{ github.run_id }}"
