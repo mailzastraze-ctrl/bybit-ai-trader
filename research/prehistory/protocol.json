@@ -1,0 +1,19 @@
+{
+  "name": "Prehistory exam («ранняя история»)",
+  "registered": "2026-12-06, before the first run",
+  "owner": "06.12.2026: «Занимайся массовым поиском прибыльных алгоритмов, новых чемпионов»",
+  "question": "Do the configurations the searches pick on Bybit's last ~3.3 years earn on the same coin's earlier history, which no search of the project has seen?",
+  "configurations": "every configuration that passed the seven checks in the daily universe screen (research/universe/best.json) and in the mass search (research/deep/best.json), the demo's champions and lists (config/demo-approvals.json) and the owner's demo strategies (research/owner-demo-history.json); frozen as they are – rule, parameters and exits, nothing re-fitted",
+  "early_history": "Binance public archive (data.binance.vision), 2h candles: USDT-M futures with their funding where they exist, spot for older months; only candles before min(first Bybit candle of the screen's cache, now − 1215 days); the Binance symbol must be the same asset (first 60 days of the Bybit series: closes within 2 % after a power-of-ten scale, 2h moves correlated ≥ 0.9); 4h/6h/12h built from the 2h candles",
+  "engine": "screener/engine.js with the screen's settings (fees 0.055 % taker / 0.02 % maker, slippage 0.02 %, funding where known, 100 % of capital at 1x), judged from bar 300 (warm-up) to the cutoff; at least 365 days judged",
+  "yardstick": "the same configuration on 1000 null versions of the coin's early history (screener/recheck.js nullHistory: each 2h move mirrored around the coin's average move with a random sign); p = (1 + nulls with Sharpe ≥ real Sharpe) / (1 + nulls). Calibration on six independent random walks (60 screen configurations each): p ≤ 0.05 in 3.1 %, p ≤ 0.1 in 7.8 %, p ≤ 0.2 in 13.6 % – at or below nominal",
+  "verdicts": {
+    "✓ подтверждена": "≥ 10 trades, net > 0, profit factor ≥ 1.2, p ≤ 0.05",
+    "~ держится": "≥ 10 trades, net > 0, p ≤ 0.2",
+    "✗ не держится": "≥ 10 trades, otherwise",
+    "мало сделок": "< 10 trades",
+    "строго": "✓ подтверждена and Benjamini–Hochberg significant at q = 0.1 over every judged configuration"
+  },
+  "search_level_test": "share of judged configurations with p ≤ 0.1 against the 10 % pure luck would give (configurations of one coin move together: read it with the number of coins)",
+  "not_decided_here": "nothing trades on demo because of this exam without the owner's decision"
+}
