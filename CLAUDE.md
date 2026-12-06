@@ -5,6 +5,12 @@ The owner runs several Claude sessions on this project (trading system, 3D offic
 ## Observation period: 22.11.2026 → ≈ 13.12.2026
 - The owner observes the system without changes to its trading logic. Decisions and dates: project doc `claude/PLAN.md` (§6) and `PROJECT_STATUS.md`.
 - **A push to `main` that touches `src/**`, `ft/**`, `config/**`, `Dockerfile` or `pyproject.toml` redeploys Railway and restarts the trading bot.** Do not push such a change without the owner's explicit OK in that conversation.
+- **Owner, 06.12.2026:** «Не спрашивай у меня когда речь идет об улучшениях не меняющих текущую демо торговлю, всегда деплой
+  сразу в таком случае». A change that does not change what or how the demo trades (control room, reports, research,
+  docs, monitoring) is deployed right away without asking – also by the scheduled cycles. It still needs green CI, a
+  `CHANGELOG.md` entry, the checks «After a deploy» and the spacing of `docs/COLLAB.md` (not within 60 minutes of the
+  other agent's deploy). Anything that changes demo trading (entries, exits, roster, sizing, leverage, risk limits)
+  still needs his explicit OK.
 - Exception: the 3D office files `src/aitrader/web/static/hq*`. They do not trigger a deploy (`railway.json` `watchPatterns`), so the 3D office can be worked on freely. Changes go live with the next approved deploy.
 - Only fixes for defects that distort trades or evidence, or threaten operation, may change trading behaviour during the period. Each is its own PR with a `CHANGELOG.md` entry.
 

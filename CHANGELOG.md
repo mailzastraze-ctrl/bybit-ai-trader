@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-06 — owner's rule: improvements that do not change demo trading are deployed right away
+
+Owner: «Не спрашивай у меня когда речь идет об улучшениях не меняющих текущую демо торговлю, всегда деплой сразу в таком
+случае». Recorded verbatim in `CLAUDE.md` (Observation period) and `docs/COLLAB.md` (rule 4): control room, reports,
+research and monitoring changes go live without asking, with green CI, a changelog entry, the post-deploy checks and the
+60-minute spacing from the other agent's deploy; changes to what or how the demo trades still need his explicit OK.
+First use: PR #94 (control room: shadow, both market-wide searches, champions portfolio). Docs only.
+
 ## 2026-12-06 — control room: the shadow, both market-wide searches and the champions portfolio in the mass-search card (read-only)
 
 The card «Массовый поиск · ранняя история» now also shows the shadow (17 rules recorded forward without trading from
