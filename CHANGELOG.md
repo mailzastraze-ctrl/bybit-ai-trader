@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-06 — the market-wide search's survivors join the shadow (research only)
+
+Market-wide search: stage 1 (47651196209) judged 13 172 configurations on the whole top-80; stage 2 (47651342347) took
+the 40 best to the coins' early history: 12 hold (`research/marketwide/RESULT.md`) – all MACD with the zero line on
+4h–12h plus one Hull MA 12h; every EMA cross, SuperTrend, RSI and stochastic pick failed (a few coins carry them, or
+they lose). Before the shadow's start (07.12 00:00 UTC) the 12 joined it as secondary variants, each on its own
+timeframe's candles (`screener/shadow.js` no longer reads only 12h).
+
 ## 2026-12-06 — market-wide rule search (research only)
 
 Owner chose «Поиск правил для всего рынка» (06.12.2026). The prehistory exam showed that «the best strategy on one coin»

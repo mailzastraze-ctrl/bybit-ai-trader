@@ -91,7 +91,8 @@ def build(proto: dict, raw_pairs: dict, names: dict[str, str], uni: dict, run_id
         days = bt["days"]
         expected = {"cagr": exp.get("cagr"), "trades_day": exp.get("trades_day"),
                     "to_date_pct": round(((1 + (exp.get("cagr") or 0) / 100) ** (days / 365) - 1) * 100, 3) if days else 0.0}
-        out.append({"id": v["id"], "found_on": v.get("found_on"), "params": v["params"], "exits": v["exits"],
+        out.append({"id": v["id"], "found_on": v.get("found_on"), "strategy": v["strategy"], "timeframe": v["timeframe"],
+                    "params": v["params"], "exits": v["exits"],
                     "primary": v["id"] == proto.get("primary", "").split(" ")[0], "top80": bt, "expected": expected,
                     "all": {k: x for k, x in book(rows_all, max(len(raw_pairs), 1), start, now_ms).items() if k != "curve"},
                     "trades": [[p, *t] for p, t in sorted(rows_top, key=lambda x: x[1][0])][-400:]})
@@ -102,11 +103,12 @@ def build(proto: dict, raw_pairs: dict, names: dict[str, str], uni: dict, run_id
 
 def markdown(doc: dict) -> str:
     out = [
-        "# Тень MACD 12h на топ-80",
+        "# Тень: MACD 12h и правила для всего рынка на топ-80",
         "",
         f"Прогон {doc['run_id'] or '–'}, {doc['created']}. Только запись: ничего не торгует, демо не меняется.",
         "",
-        f"Правила MACD 12h, которые держались на ранней истории других монет (2018–2023) и на последних годах Bybit, "
+        f"Правила MACD 12h, которые держались на ранней истории других монет (2018–2023) и на последних годах Bybit, и правила "
+        "поиска для всего рынка, выдержавшие раннюю историю, "
         f"записываются вперёд с {doc['start'][:10]} на 80 самых оборотных монетах (список заморожен {str(doc['universe']['frozen'])[:10]}). "
         "Каждой монете — 1/80 депозита, плечо 1, те же комиссии и плата за удержание, что в бэктесте. "
         "Открытые сделки — по последней цене.",
@@ -116,7 +118,8 @@ def markdown(doc: dict) -> str:
     ]
     for v in doc["variants"]:
         b, e = v["top80"], v["expected"]
-        name = f"MACD 12h {v['params'].get('fast')}/{v['params'].get('slow')}/{v['params'].get('signal')}" + (" — основной" if v["primary"] else "")
+        rule = {"macd": "MACD", "hma_trend": "Разворот Hull MA"}.get(v.get("strategy"), v.get("strategy"))
+        name = f"{rule} {v.get('timeframe')} " + "/".join(str(x) for k, x in v["params"].items() if k != "zero") + (" — основной" if v["primary"] else "")
         out.append(f"| {name} | {str(v['found_on']).split('/')[0]} | {_num(b['days'], 1)} | {b['entries']} | {b['closed']} ({b['wins']}) | "
                    f"{b['open']} | {_num(b['total_pct'], 2)} % | {_num(b['worst_drop_pct'], 2)} % | {_num(e['to_date_pct'], 2)} % | "
                    f"{_num(b['entries_day'], 1)} ({_num(e['trades_day'], 1)}) |")
