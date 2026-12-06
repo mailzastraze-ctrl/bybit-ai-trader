@@ -134,6 +134,6 @@ jobs:
           [ -f research/marketwide/RESULT.md ] && git add research/marketwide/RESULT.md
           [ -f research/marketwide/reverse/RESULT.md ] && git add research/marketwide/reverse/RESULT.md
           git add research/marketwide/new-*/RESULT-*.md 2>/dev/null || true
-          [ -f research/single/RESULT.md ] && git add research/single/RESULT.md
+          [ -f research/single/RESULT.md ] && git add research/single/RESULT.md research/single/result.json
           git commit -q -m "prehistory (${{ inputs.window }}): run ${{ github.run_id }} [skip ci]" || exit 0
           for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done

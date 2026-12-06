@@ -137,7 +137,7 @@ function examJob(job, opt) {
       fees: r2(m.fees / 100), funding: r2(m.funding / 100),
       years: Object.fromEntries(Object.entries(years).map(([y, v]) => [y, r2(v)])),
       nulls: q.nulls, null_median_sharpe: ns.length ? r3(ns[Math.floor(ns.length / 2)]) : null,
-      p_null: q.nulls ? r3((1 + q.better) / (1 + q.nulls)) : null });
+      p_null: q.nulls ? +((1 + q.better) / (1 + q.nulls)).toFixed(6) : null });   // not rounded to 3 decimals: 10 000 nulls resolve 0.0001
   }
   return out;
 }

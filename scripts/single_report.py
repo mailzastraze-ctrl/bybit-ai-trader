@@ -70,11 +70,17 @@ def main() -> None:
         out.append(f"| {r['pair'].split('/')[0]} | {r.get('name') or r['strategy']} {r['timeframe']} {'/'.join(str(v) for v in r['params'].values())}; "
                    f"стоп {r['exits']['sl']}" + (f", цель {r['exits']['tp']}" if r['exits'].get('tp') else "") + (f", трейлинг {r['exits']['tr']}" if r['exits'].get('tr') else "") +
                    f" | {_num(e.get('cagr'))} % / {_num(e.get('dd'))} % | {_day(ph.get('judged_from'))}–{_day(ph.get('to'))} | {pre.get('trades')} | "
-                   f"{_num(pre.get('cagr'))} % | {_num(pre.get('pf'), 2)} | {_num(pre.get('dd'))} % | {_num(ph['p_null'] * 100, 2)} % | {r['single']} |")
+                   f"{_num(pre.get('cagr'))} % | {_num(pre.get('pf'), 2)} | {_num(pre.get('dd'))} % | {('< 0,01' if ph['p_null'] < 0.0001 else _num(ph['p_null'] * 100, 2))} % | {r['single']} |")
     if not show:
         out.append("| – | ни одна стратегия не держится | | | | | | | | |")
     out += ["", "На демо ничего не попадает без решения владельца."]
     Path(sys.argv[3]).write_text("\n".join(out) + "\n")
+    keep = ("id", "pair", "strategy", "name", "timeframe", "params", "exits", "early", "single")
+    Path(sys.argv[3]).with_name("result.json").write_text(json.dumps({
+        "picks_run": picks.get("run_id"), "exam_run": exam.get("run_id"), "judged": n, "counts": cnt, "bh_threshold": thr,
+        "rows": [{k: r.get(k) for k in keep} | {"bybit": {k: (r.get("prehistory") or {}).get(k) for k in ("pre", "p_null", "judged_from", "to", "years")}}
+                 for r in sorted(rows, key=lambda r: (order[r["single"]], (r.get("prehistory") or {}).get("p_null") or 1))]},
+        ensure_ascii=False, separators=(",", ":")))
     print("\n".join(out[:40]))
 
 
