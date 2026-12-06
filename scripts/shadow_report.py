@@ -87,11 +87,15 @@ def build(proto: dict, raw_pairs: dict, names: dict[str, str], uni: dict, run_id
                 if pair in top:
                     rows_top.append((pair, t))
         exp = (v.get("expected") or {}).get("recent_top80") or {}
-        bt = book(rows_top, max(len(top), 1), start, now_ms)
+        if v.get("pair"):   # a single-asset champion: the whole share on its own asset
+            rows_top = [(p, t) for p, t in rows_all if p == v["pair"]]
+            bt = book(rows_top, 1, start, now_ms)
+        else:
+            bt = book(rows_top, max(len(top), 1), start, now_ms)
         days = bt["days"]
         expected = {"cagr": exp.get("cagr"), "trades_day": exp.get("trades_day"),
                     "to_date_pct": round(((1 + (exp.get("cagr") or 0) / 100) ** (days / 365) - 1) * 100, 3) if days else 0.0}
-        out.append({"id": v["id"], "found_on": v.get("found_on"), "strategy": v["strategy"], "timeframe": v["timeframe"],
+        out.append({"id": v["id"], "found_on": v.get("found_on"), "pair": v.get("pair"), "strategy": v["strategy"], "timeframe": v["timeframe"],
                     "params": v["params"], "exits": v["exits"],
                     "primary": v["id"] == proto.get("primary", "").split(" ")[0], "top80": bt, "expected": expected,
                     "all": {k: x for k, x in book(rows_all, max(len(raw_pairs), 1), start, now_ms).items() if k != "curve"},
