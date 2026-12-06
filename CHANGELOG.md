@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-07 — Demo roster: our 10 + ChatGPT's MNT and SUI, and a stable roster policy (owner's decision; deploy)
+
+Owner, 07.12.2026 00:29 Oslo: «Ты снова поставил только 3 монеты торговать, было же 10 чемпионов … Сделай уже нормальную
+систему сохрани и количество монет чтобы торговля не была редкой … К 10 имеющимся нашим добавь минимум 2 стратегии от
+chat gpt». `config/demo-approvals.json`: the 11 of 06.12 without LIT (another coin's data) – UMA Z-score 4h, SKL Z-score
+1h, JST Bollinger 2h, VET, OG, BEL RSI 1h, ARPA Z-score 1h, CHZ MACD 4h, ZEC MACD 6h, BNB MACD 12h – and ChatGPT's two
+not refuted on the candles before 2024 (`research/candidates/RESULT.md`): MNT MACD 2h 18/48/9/1 (stop 2.5, target 3,
+trail 3; no clean window, 270 trades on the Bybit years) and SUI RSI 12h 5/25/75/45/55/100 (stop 4, target 4; 5 clean
+trades, PF 5.2 on the Bybit years). APT and ARB, which lost on the clean window (PF 0.17 and 0.12), are not added. 1/12
+of the wallet at 2x each. Roster policy written into `CLAUDE.md`: the roster is stable; additions on top after the exam
+and the owner's word; removal only by his word or a proven data error.
+
 ## 2026-12-07 — candidates: the Bybit window on Bybit's own candles too (research only)
 
 MNT and 1000BONK have no Binance market of the same asset, so the recheck had no figures for them at all. `candidates.yml`
