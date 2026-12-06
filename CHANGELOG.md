@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-06 — control room: the most reliable strategies and the 1h single-asset champions (read-only)
+
+«Обзор» gets «Самые надёжные стратегии»: every single-asset strategy that passes the correction for the number of
+checks – its own run's, or the stricter one over the 2h–12h and 1h forward searches together (535 checks,
+`research/single1h/result.json` «pooled») – with its test figures and luck chance; «Лаборатория» shows the 1h runs
+(`research/single1h{,-split,-rev}/result.json`). Static file only (`masssearch.js`); deployed right away under the
+owner's rule of 06.12 – the demo does not change.
 ## 2026-12-06 — single-asset champions v2: the reverse 1h direction (research only)
 
 The 1h forward search gave 7 very strong strategies (`research/single1h/RESULT.md`; with the first search under one
