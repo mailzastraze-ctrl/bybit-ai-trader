@@ -11,7 +11,7 @@ The verdicts are those of the first search (scripts/single_report.py), unchanged
 Extra, stricter view for the forward direction: the correction over this run and the first search's forward picks together
 (research/single/result.json) – the same years were the test there.
 
-    python scripts/single1h_report.py WORK_DIR OUT_DIR RUN_ID forward|split
+    python scripts/single1h_report.py WORK_DIR OUT_DIR RUN_ID forward|split|reverse
 """
 
 from __future__ import annotations
@@ -101,11 +101,13 @@ def main() -> None:
     cnt = {k: sum(1 for r in rows if r["single"] == k) for k in ORDER}
     pool = pooled(judged) if mode == "forward" else None
     have = [c for c in cover if c.get("ok")]
-    split = mode == "split"
-    chose = "его свечам 1h до 01.12.2025" if split else "его ранней истории (Binance, до Bybit)"
-    test = "свечах 1h после 01.12.2025" if split else "годах Bybit (на ценах Binance, тот же актив)"
+    split, rev = mode == "split", mode == "reverse"
+    chose = ("его свечам 1h до 01.12.2025" if split else "его годам Bybit (на ценах Binance, тот же актив)" if rev
+             else "его ранней истории (Binance, до Bybit)")
+    test = ("свечах 1h после 01.12.2025" if split else "ранней истории Binance" if rev
+            else "годах Bybit (на ценах Binance, тот же актив)")
     out.mkdir(parents=True, exist_ok=True)
-    lines = [f"# Одиночные чемпионы v2 (1h){' без ранней истории' if split else ''} — итог", "",
+    lines = [f"# Одиночные чемпионы v2 (1h){' без ранней истории' if split else ', обратное направление' if rev else ''} — итог", "",
              f"Прогон {run_id}. Данные 1h с Binance есть у {len(have)} активов. На каждом активе поиск выбрал до 3 стратегий 1h "
              f"по {chose}; каждая без изменений проверена на {test} того же актива, которых поиск не видел, против 1000 "
              f"«пустых» копий истории (лучшие {info['precise']} — ещё раз против 10 000). Проверено {n} стратегий на "
@@ -117,7 +119,7 @@ def main() -> None:
     if pool:
         lines += ["", f"Строже: поправка сразу на {pool['checks']} проверок — этот прогон вместе с первым поиском (те же годы проверки). "
                   f"Её проходят новых {len(pool['new'])}" + (f"; из первого поиска — {', '.join(pool['first'])}" if pool["first"] else "") + "."]
-    period = "Последний год (проверка)" if split else "Bybit (проверка)"
+    period = "Последний год (проверка)" if split else "Ранняя история (проверка)" if rev else "Bybit (проверка)"
     lines += ["", f"| Актив | Стратегия | Выбор: доход в год / просадка | {period}: период | Сделок | Доход в год | Прибыль ÷ убытки | "
               "Просадка | Шанс везения | Итог |", "|---|---|---|---|---|---|---|---|---|---|"]
     show = sorted((r for r in rows if ORDER[r["single"]] <= 2), key=lambda r: (ORDER[r["single"]], r["test"]["p_null"]))

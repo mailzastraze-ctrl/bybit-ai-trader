@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-06 — single-asset champions v2: the reverse 1h direction (research only)
+
+The 1h forward search gave 7 very strong strategies (`research/single1h/RESULT.md`; with the first search under one
+correction for 535 checks, 13). `single1h.yml` takes `directions` (forward, split, reverse); reverse chooses on the
+Bybit years and tests on the early history (`research/single1h-rev/`), for double confirmations as in
+`research/single-rev/`. Protocol section added before its run. Nothing trades, no redeploy.
+
 ## 2026-12-06 — single-asset champions v2: the 1h timeframe (research only)
 
 Owner: «Нам нужно больше таких стратегий … Грубо говоря штук 10 … А не 2», «Продолжай искать и вычислять». The first
