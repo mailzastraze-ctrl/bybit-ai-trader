@@ -8,6 +8,11 @@ The owner runs several Claude sessions on this project (trading system, 3D offic
 - Exception: the 3D office files `src/aitrader/web/static/hq*`. They do not trigger a deploy (`railway.json` `watchPatterns`), so the 3D office can be worked on freely. Changes go live with the next approved deploy.
 - Only fixes for defects that distort trades or evidence, or threaten operation, may change trading behaviour during the period. Each is its own PR with a `CHANGELOG.md` entry.
 
+## Joint work with ChatGPT (owner, 06.12.2026)
+- Owner: «Измени задание на каждые 5 часов дорабатывать и контролировать проект вместе с chat gpt … Вы должны работать в симбиозе и не мешать друг другу». A scheduled Claude cycle runs every 5 hours (00:55, 05:55, 10:55, 15:55, 20:55 Oslo); ChatGPT (Codex, branches `codex/*`, commits as `mailzastraze-ctrl`) works between the cycles.
+- **Every session — scheduled or not — reads and follows `docs/COLLAB.md` first**: the «Сейчас работает» mark, the other agent's branches and PRs are off limits, one deploy per session, no deploy within 60 minutes of the other agent's, the journal entry at the end.
+- The rules above in «Observation period» and below in «Never» are unchanged by this section.
+
 ## Never
 - Weaken a research gate (gates only get stricter).
 - Change demo-only, 1x leverage, risk limits (8 % total, 4 % per side), exchange stops or the kill-switch.
