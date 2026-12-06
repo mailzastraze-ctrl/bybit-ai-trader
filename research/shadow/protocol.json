@@ -1,8 +1,8 @@
 {
  "name": "Shadow of MACD 12h on the top-80 («тень MACD 12h»)",
- "registered": "2026-12-06 ~12:45 UTC (MACD 12h of the prehistory exam) and ~13:05 UTC (the market-wide search's survivors), both before the shadow's start; ~13:45 UTC (the reverse search's survivors); ~15:10 UTC (the new-asset searches' survivors); ~19:00 UTC (the single-asset champions)",
+ "registered": "2026-12-06 ~12:45 UTC (MACD 12h of the prehistory exam) and ~13:05 UTC (the market-wide search's survivors), both before the shadow's start; ~13:45 UTC (the reverse search's survivors); ~15:10 UTC (the new-asset searches' survivors); ~19:00 UTC (the single-asset champions); ~19:10 UTC (the reverse single-asset champions)",
  "owner": "06.12.2026: «Вкратце пусть пока торгует то что у меня торговало. Но новые результаты нужно придумать как использовать во благо развития компании и эффективности торговли» → chose «Тень MACD 12h» and «Поиск правил для всего рынка»",
- "what": "the MACD 12h rules (zero line, both directions) that held on other coins' early history (2018–2023) and recent Bybit years (research/prehistory/*), frozen, recorded forward on Bybit candles without trading; added 06.12 ~13:05 UTC, before the start: every rule of the market-wide search that held on the early history (research/marketwide/RESULT.md, 12 of 40) as secondary variants; added 06.12 ~13:45 UTC, before the start: every rule of the reverse market-wide search that held on the recent Bybit years (research/marketwide/reverse/RESULT.md, 16 of 40; Hull MA 12h 175 held in both directions); added 06.12 ~15:10 UTC, before the start: the new-asset searches' picks that held on the established coins in both windows (research/marketwide/new-*/RESULT-*.md); added 06.12 ~19:00 UTC, before the start: the 12 single-asset champions (research/single/RESULT.md, ✓✓ and ✓), each on its own asset with its whole share",
+ "what": "the MACD 12h rules (zero line, both directions) that held on other coins' early history (2018–2023) and recent Bybit years (research/prehistory/*), frozen, recorded forward on Bybit candles without trading; added 06.12 ~13:05 UTC, before the start: every rule of the market-wide search that held on the early history (research/marketwide/RESULT.md, 12 of 40) as secondary variants; added 06.12 ~13:45 UTC, before the start: every rule of the reverse market-wide search that held on the recent Bybit years (research/marketwide/reverse/RESULT.md, 16 of 40; Hull MA 12h 175 held in both directions); added 06.12 ~15:10 UTC, before the start: the new-asset searches' picks that held on the established coins in both windows (research/marketwide/new-*/RESULT-*.md); added 06.12 ~19:00 UTC, before the start: the 12 single-asset champions (research/single/RESULT.md, ✓✓ and ✓), each on its own asset with its whole share; added 06.12 ~19:10 UTC, before the start: the reverse direction's strong single-asset picks (research/single-rev/RESULT.md); JST Bollinger 2h 52/3.5 was picked in both directions",
  "start": "2026-12-07T00:00:00Z – only trades entered at or after it count (the shadow starts flat)",
  "universe": "the 80 Bybit perpetuals of the daily screen with the highest 30-day turnover at the first run, frozen in research/shadow/universe.json; all screened coins as a secondary view",
  "sizing": "every coin an equal share (1/80) of the capital at 1x; a trade's portfolio result = its result on the coin ÷ 80",
@@ -1079,7 +1079,7 @@
   {
    "id": "single-mw-bb_revert-2h-241@JST",
    "pair": "JST/USDT:USDT",
-   "found_on": "одиночный чемпион JST (✓✓ очень сильный)",
+   "found_on": "одиночный чемпион JST (✓✓ очень сильный) · найден и в обратном направлении (оба направления)",
    "strategy": "bb_revert",
    "timeframe": "2h",
    "params": {
@@ -1398,6 +1398,277 @@
      "cagr": 33.59,
      "dd": 24.37,
      "trades_day": 0.16
+    }
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-12h-787@THETA",
+   "pair": "THETA/USDT:USDT",
+   "found_on": "одиночный чемпион THETA, обратное направление (✓ сильный)",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 5,
+    "slow": 34,
+    "signal": 10,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 3,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 114.79,
+     "dd": 62.91,
+     "trades_day": null
+    },
+    "recent_top80": {
+     "cagr": 151.44,
+     "dd": 30.46,
+     "trades_day": 0.08
+    }
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-6h-269@EGLD",
+   "pair": "EGLD/USDT:USDT",
+   "found_on": "одиночный чемпион EGLD, обратное направление (✓ сильный)",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 23,
+    "slow": 24,
+    "signal": 10,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 3,
+    "tr": 3
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 96.53,
+     "dd": 58.5,
+     "trades_day": null
+    },
+    "recent_top80": {
+     "cagr": 68.99,
+     "dd": 34.22,
+     "trades_day": 0.08
+    }
+   }
+  },
+  {
+   "id": "singlerev-mw-zscore-2h-518@THETA",
+   "pair": "THETA/USDT:USDT",
+   "found_on": "одиночный чемпион THETA, обратное направление (✓ сильный)",
+   "strategy": "zscore",
+   "timeframe": "2h",
+   "params": {
+    "len": 120,
+    "entry": 3.5,
+    "exit": 1.5
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 4,
+    "tr": 3
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 44.67,
+     "dd": 31.31,
+     "trades_day": null
+    },
+    "recent_top80": {
+     "cagr": 48.84,
+     "dd": 16.55,
+     "trades_day": 0.03
+    }
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-6h-342@VET",
+   "pair": "VET/USDT:USDT",
+   "found_on": "одиночный чемпион VET, обратное направление (✓ сильный)",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 28,
+    "slow": 68,
+    "signal": 5,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 36.95,
+     "dd": 35.73,
+     "trades_day": null
+    },
+    "recent_top80": {
+     "cagr": 71.34,
+     "dd": 17.21,
+     "trades_day": 0.1
+    }
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-6h-219@BNB",
+   "pair": "BNB/USDT:USDT",
+   "found_on": "одиночный чемпион BNB, обратное направление (✓ сильный)",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 30,
+    "slow": 48,
+    "signal": 16,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 3,
+    "tr": 3
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 54.3,
+     "dd": 37.55,
+     "trades_day": null
+    },
+    "recent_top80": {
+     "cagr": 54.11,
+     "dd": 17.88,
+     "trades_day": 0.05
+    }
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-2h-318@ONG",
+   "pair": "ONG/USDT:USDT",
+   "found_on": "одиночный чемпион ONG, обратное направление (✓ сильный)",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 33,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 37.72,
+     "dd": 36.55,
+     "trades_day": null
+    },
+    "recent_top80": {
+     "cagr": 57.05,
+     "dd": 26.13,
+     "trades_day": 0.04
+    }
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-2h-625@GMT",
+   "pair": "GMT/USDT:USDT",
+   "found_on": "одиночный чемпион GMT, обратное направление (✓ сильный)",
+   "strategy": "macd",
+   "timeframe": "2h",
+   "params": {
+    "fast": 25,
+    "slow": 42,
+    "signal": 20,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 2
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 92.39,
+     "dd": 21.2,
+     "trades_day": null
+    },
+    "recent_top80": {
+     "cagr": 60.79,
+     "dd": 29.71,
+     "trades_day": 0.15
+    }
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-12h-719@CHZ",
+   "pair": "CHZ/USDT:USDT",
+   "found_on": "одиночный чемпион CHZ, обратное направление (✓ сильный)",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 22,
+    "slow": 46,
+    "signal": 4,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 77.28,
+     "dd": 51.4,
+     "trades_day": null
+    },
+    "recent_top80": {
+     "cagr": 63.42,
+     "dd": 24.15,
+     "trades_day": 0.06
+    }
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-12h-881@WAVES",
+   "pair": "WAVES/USDT:USDT",
+   "found_on": "одиночный чемпион WAVES, обратное направление (✓ сильный)",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 10,
+    "slow": 64,
+    "signal": 7,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "expected": {
+    "early_top80": {
+     "cagr": 63.1,
+     "dd": 32.37,
+     "trades_day": null
+    },
+    "recent_top80": {
+     "cagr": 88.84,
+     "dd": 29.65,
+     "trades_day": 0.06
     }
    }
   }
