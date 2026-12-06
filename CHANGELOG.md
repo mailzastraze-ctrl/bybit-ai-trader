@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-06 — prehistory exam: confirmed strategies on every other coin's early history (research only)
+
+First run (47642779314, 226 strategies judged on 84 coins): the daily screen's picks are barely better than luck on
+the unseen early history (12 % at a luck chance ≤ 10 % against 10 % for pure luck; 34 % profitable); CAKE Z-score 12h
+and the owner's UMA Bollinger 2h lose there; 14 configurations are confirmed, most of them slow 12h trend rules on old
+large coins (MACD 12h on BNB, ETH, TRX, ROSE; EMA cross 12h on BTC). Source `cross` of `prehistory.yml` runs each
+confirmed configuration, frozen, on every other coin's early history: a rule that holds on many coins is far less
+likely to be luck than one coin's find. Cross rows stay out of the main statistics and the multiplicity correction.
+
 ## 2026-12-06 — prehistory exam: the searches' picks on the coin's earlier Binance history (research only)
 
 Owner: «Занимайся массовым поиском прибыльных алгоритмов, новых чемпионов». Every search sees only Bybit's last ~3.3

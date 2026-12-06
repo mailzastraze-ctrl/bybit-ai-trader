@@ -69,8 +69,12 @@ def build(configs: list[dict], raw_dir: Path, run_id: str, nulls: str) -> dict:
         r = res.get(c["id"]) or {"status": "nodata"}
         rows.append(c | {"prehistory": r, "verdict": verdict(r), "coverage": {k: v for k, v in (cover.get(c["pair"]) or {}).items()
                                                                              if k in ("ok", "why", "source", "first", "bars", "cutoff")}})
-    judged = [x for x in rows if x["prehistory"].get("status") == "ok" and (x["prehistory"].get("pre") or {}).get("trades", 0) >= MIN_TRADES
-              and x["prehistory"].get("p_null") is not None]
+    def is_judged(x: dict) -> bool:
+        return (x["prehistory"].get("status") == "ok" and (x["prehistory"].get("pre") or {}).get("trades", 0) >= MIN_TRADES
+                and x["prehistory"].get("p_null") is not None)
+    cross = [x for x in rows if "cross" in x.get("sources", [])]
+    rows = [x for x in rows if "cross" not in x.get("sources", [])]
+    judged = [x for x in rows if is_judged(x)]
     thr = bh([x["prehistory"]["p_null"] for x in judged], STRICT_Q) if judged else -1
     judged_ids = {x["id"] for x in judged}
     for x in rows:
@@ -95,8 +99,28 @@ def build(configs: list[dict], raw_dir: Path, run_id: str, nulls: str) -> dict:
                           "profitable": sum(1 for x in js if (x["prehistory"]["pre"].get("net") or 0) > 0),
                           "confirmed": sum(1 for x in js if x["verdict"] == "✓ подтверждена")}
     stats["by_source"] = by_source
+    # the same frozen configuration on the other coins' early history
+    families = []
+    for origin in dict.fromkeys(x["origin"] for x in cross):
+        xs = [x for x in cross if x["origin"] == origin and is_judged(x)]
+        o = next((r for r in rows if r["id"] == origin), {})
+        ps = sorted(x["prehistory"]["p_null"] for x in xs)
+        families.append({
+            "origin": origin, "pair": o.get("pair") or (xs[0]["origin_pair"] if xs else ""), "strategy": o.get("strategy"),
+            "name": o.get("name"), "timeframe": o.get("timeframe"), "params": o.get("params"), "exits": o.get("exits"),
+            "own_p": (o.get("prehistory") or {}).get("p_null"), "coins": len(xs),
+            "profitable": sum(1 for x in xs if (x["prehistory"]["pre"].get("net") or 0) > 0),
+            "p10": sum(1 for p in ps if p <= 0.1), "median_p": ps[len(ps) // 2] if ps else None,
+            "best": [{"pair": x["pair"], "p": x["prehistory"]["p_null"], "cagr": x["prehistory"]["pre"].get("cagr"),
+                      "pf": x["prehistory"]["pre"].get("pf"), "trades": x["prehistory"]["pre"].get("trades")}
+                     for x in sorted(xs, key=lambda x: x["prehistory"]["p_null"])[:8]]})
+    families.sort(key=lambda f: -(f["p10"] / f["coins"] if f["coins"] else 0))
+    stats["cross"] = {"configs": len(cross), "judged": sum(1 for x in cross if is_judged(x))}
     return {"created": datetime.now(UTC).isoformat(timespec="seconds"), "run_id": run_id, "nulls": nulls,
-            "stats": stats, "rows": rows}
+            "stats": stats, "rows": rows, "families": families,
+            "cross_rows": [{k: x.get(k) for k in ("id", "pair", "origin", "origin_pair")} | {
+                "prehistory": {k: (x.get("prehistory") or {}).get(k) for k in ("status", "pre", "p_null", "years", "judged_from", "to")}}
+                for x in cross]}
 
 
 def _years(r: dict) -> str:
@@ -121,6 +145,11 @@ def line(x: dict) -> str:
     return (f"| {x['pair'].split('/')[0]} | {x.get('name') or x.get('strategy')} {x.get('timeframe', '')} | {src} | "
             f"{_num(x.get('cagr'))} % | {span} | {pre.get('trades', '–')} | {_num(pre.get('cagr'))} % | {_num(pre.get('pf'), 2)} | "
             f"{_num(pre.get('dd'))} % | {_years(x)} | {_num(p * 100 if p is not None else None, 1)} % | {mark} |")
+
+
+def _params(f: dict) -> str:
+    p = f.get("params") or {}
+    return "(" + ", ".join(f"{k} {v}" for k, v in p.items() if k not in ("model",)) + ")"
 
 
 def markdown(doc: dict) -> str:
@@ -163,6 +192,20 @@ def markdown(doc: dict) -> str:
     hold = sorted((x for x in rows if x["verdict"] == "~ держится"), key=lambda x: x["prehistory"]["p_null"])
     out += ["", "## Держатся, но уверенности мало", ""]
     out += [*HEAD, *(line(x) for x in hold[:40])] if hold else ["Нет."]
+    fams = doc.get("families") or []
+    if fams:
+        out += ["", "## Та же стратегия на других монетах", "",
+                "Подтверждённая стратегия без изменений на ранней истории всех остальных монет. Одно везение дало бы "
+                "«шанс везения ≤ 10 %» примерно на 1 монете из 10.", "",
+                "| Стратегия | Найдена на | Монет с ранней историей | В плюсе | Шанс везения ≤ 10 % | Лучшие монеты (шанс везения) |",
+                "|---|---|---|---|---|---|"]
+        for f in fams:
+            if not f["coins"]:
+                continue
+            best = ", ".join(f"{b['pair'].split('/')[0]} {_num(b['p'] * 100, 1)} %" for b in f["best"][:5] if b["p"] <= 0.1) or "–"
+            out.append(f"| {f.get('name') or f.get('strategy')} {f.get('timeframe', '')} {_params(f)} | {f['pair'].split('/')[0]} | "
+                       f"{f['coins']} | {f['profitable']} ({_num(f['profitable'] / f['coins'] * 100, 0)} %) | "
+                       f"{f['p10']} ({_num(f['p10'] / f['coins'] * 100, 0)} %) | {best} |")
     out += ["",
             "Правила записаны до прогона (`research/prehistory/protocol.json`). «✓ подтверждена» — ещё не допуск: на демо "
             "ничего не попадает без решения владельца. Стратегии одной монеты похожи друг на друга, поэтому их успехи "
