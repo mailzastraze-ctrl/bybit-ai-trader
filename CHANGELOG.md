@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-06 — reverse search results, the champions portfolio, 15 more rules in the shadow (research only)
+
+Reverse market-wide search: stage 1 (47655182195, 29 836 configurations on every coin's early history) put MACD with the
+zero line on 4h–12h on top again; stage 2 (47655567607) on the recent Bybit years it never saw: 16 of 40 hold
+(`research/marketwide/reverse/RESULT.md`) – MACD 6h/12h, some MACD 4h, EMA cross 2h/4h with long trend filters, and
+Hull MA 12h 175, which held in both directions; MACD 2h fails on the recent years (costs). Before the shadow's start
+(07.12 00:00 UTC) the 15 not yet in it joined as secondary variants (32 in all). `scripts/champions_portfolio.py`
+combines every rule that held on its unseen window – equal shares, weekly, from the reports' top-80 curves – into
+`research/marketwide/PORTFOLIO.md`: all 32 rules +51.8 % a year on 2018–2023 (worst drawdown 11.1 %) and +25.1 % on
+2024–2026 (15.0 %); mean weekly correlation of the rules 0.64.
+
 ## 2026-12-06 — reverse market-wide search: picked on the early history, examined on the recent years (research only)
 
 Owner: «Продолжай поиск чемпионов». The forward market-wide search picked on the recent Bybit years and examined on the
