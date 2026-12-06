@@ -15,7 +15,7 @@
 //   research/single/result.json             одиночные чемпионы: поиск на ранней истории актива, проверка на его годах Bybit
 (() => {
   const RAW = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/main/";
-  const X = {early: null, recent: null, deep: null, shadow: null, picks: null, mwEarly: null, mwRecent: null, rvPicks: null, rvRecent: null, rvEarly: null, book: null, na: null, shStocks: null, single: null, singleRev: null, err: "", sig: "", sort: "recent", at: 0};
+  const X = {early: null, recent: null, deep: null, shadow: null, picks: null, mwEarly: null, mwRecent: null, rvPicks: null, rvRecent: null, rvEarly: null, book: null, na: null, shStocks: null, single: null, singleRev: null, singleSplit: null, err: "", sig: "", sort: "recent", at: 0};
   const p1 = (v) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v), 1) + " %";
   const pc = (v) => v == null || isNaN(v) ? "—" : nf(v * 100, 1) + " %";
   const day = (ms) => new Date(ms).toLocaleDateString("ru-RU", {month: "short", year: "numeric"});
@@ -32,18 +32,18 @@
     if (!force && !["lab", "overview"].includes(S.tab)) return;
     if (!force && Date.now() - X.at < 5 * 60e3 && X.early) return render();
     X.at = Date.now();
-    const [e, r, d, sh, pk, me, mr, rp, rr, re, bk, na, ss, sg, sgr] = await Promise.allSettled([get("research/prehistory/report.json"),
+    const [e, r, d, sh, pk, me, mr, rp, rr, re, bk, na, ss, sg, sgr, sgs] = await Promise.allSettled([get("research/prehistory/report.json"),
       get("research/prehistory/recent/report.json"), get("research/deep/best.json"), get("research/shadow/report.json"),
       get("research/marketwide/picks.json"), get("research/marketwide/early/report.json"), get("research/marketwide/recent/report.json"),
       get("research/marketwide/reverse/picks.json"), get("research/marketwide/reverse/recent/report.json"),
       get("research/marketwide/reverse/early/report.json"), get("research/marketwide/portfolio.json"),
       get("research/newassets/report.json"), get("research/shadow-stocks/report.json"), get("research/single/result.json"),
-      get("research/single-rev/result.json")]);
+      get("research/single-rev/result.json"), get("research/single-split/result.json")]);
     const ok = (x, old) => x.status === "fulfilled" ? x.value : old;
     X.early = ok(e, X.early); X.recent = ok(r, X.recent); X.deep = ok(d, X.deep); X.shadow = ok(sh, X.shadow);
     X.picks = ok(pk, X.picks); X.mwEarly = ok(me, X.mwEarly); X.mwRecent = ok(mr, X.mwRecent);
     X.rvPicks = ok(rp, X.rvPicks); X.rvRecent = ok(rr, X.rvRecent); X.rvEarly = ok(re, X.rvEarly); X.book = ok(bk, X.book);
-    X.na = ok(na, X.na); X.shStocks = ok(ss, X.shStocks); X.single = ok(sg, X.single); X.singleRev = ok(sgr, X.singleRev);
+    X.na = ok(na, X.na); X.shStocks = ok(ss, X.shStocks); X.single = ok(sg, X.single); X.singleRev = ok(sgr, X.singleRev); X.singleSplit = ok(sgs, X.singleSplit);
     X.err = e.status === "rejected" ? e.reason.message : "";
     X.sig = "";
     render();
@@ -175,22 +175,24 @@
   }
   const pcS = (p) => p == null ? "—" : p < 0.0001 ? "< 0,01 %" : nf(p * 100, 2) + " %";
 
-  function singleHtml(short, rev) {
-    const d = rev ? X.singleRev : X.single;
+  function singleHtml(short, rev, split) {
+    const d = split ? X.singleSplit : rev ? X.singleRev : X.single;
     if (!d || !d.rows) return `<div class="dim">Поиск одиночных чемпионов ещё не прислал итог.</div>`;
     const rank = {"✓✓ очень сильный": 0, "✓ сильный": 1, "~ кандидат": 2};
     const rows = d.rows.filter((r) => r.single in rank && (!short || rank[r.single] <= 1));
     const pc2 = (p) => p == null ? "—" : p < 0.0001 ? "< 0,01 %" : nf(p * 100, 2) + " %";
     const c = d.counts || {};
-    const how = rev
+    const how = split
+      ? `Активы без ранней истории (MNT, ATH, ETHFI, молодые монеты): выбор по годам Bybit до 01.12.2025, проверка на годе после (${d.judged} на проверке). Год проверки — слабее трёх лет: сильных почти столько, сколько дало бы везение.`
+      : rev
       ? `Обратное направление: каждый актив искался по своим годам Bybit; лучшие (${d.judged} на проверке) проверены на ранней истории Binance этого же актива, которой поиск не видел.`
       : `Каждый актив с ≥ 2 годами ранней истории (${d.judged} стратегий на проверке) искался только по ранней истории (Binance, до Bybit);
       лучшие проверены на годах Bybit этого же актива, которых поиск не видел, против 1000–10 000 «пустых» копий.`;
     return `<div class="dim" style="margin-bottom:6px">${how}
       <b>Очень сильных — ${c["✓✓ очень сильный"] || 0}</b> (проходят поправку на число проверок), сильных — ${c["✓ сильный"] || 0} (везение дало бы ~${Math.round((d.judged || 0) / 100)}), кандидатов — ${c["~ кандидат"] || 0}.
       Все сильные записываются в тени с 07.12 — каждый на своём активе.</div>
-      <div class="scroll"><table><thead><tr><th>Актив</th><th>Стратегия</th><th class="r">${rev ? "Bybit (выбор)" : "Ранняя история"}<br><span class="dim">% в год · просадка</span></th>
-      <th class="r">${rev ? "Ранняя история (проверка)" : "Bybit (проверка)"}<br><span class="dim">% в год · просадка</span></th><th class="r">Сделок</th><th class="r">Прибыль ÷ убытки</th><th class="r">Шанс, что это везение</th><th>Итог</th></tr></thead><tbody>${rows.map((r) => {
+      <div class="scroll"><table><thead><tr><th>Актив</th><th>Стратегия</th><th class="r">${split ? "Bybit до 12.2025 (выбор)" : rev ? "Bybit (выбор)" : "Ранняя история"}<br><span class="dim">% в год · просадка</span></th>
+      <th class="r">${split ? "Последний год (проверка)" : rev ? "Ранняя история (проверка)" : "Bybit (проверка)"}<br><span class="dim">% в год · просадка</span></th><th class="r">Сделок</th><th class="r">Прибыль ÷ убытки</th><th class="r">Шанс, что это везение</th><th>Итог</th></tr></thead><tbody>${rows.map((r) => {
         const e = r.early || {}, b = (r.bybit || {}).pre || {};
         return `<tr><td><b>${esc(coin(r.pair))}</b></td><td>${esc(r.name || r.strategy)} ${esc(r.timeframe)}<div class="dim">${esc(params(r.params))} · стоп ${esc(r.exits.sl)} ATR${r.exits.tp ? `, цель ${esc(r.exits.tp)} R` : ""}${r.exits.tr ? `, трейлинг ${esc(r.exits.tr)} ATR` : ""}</div></td>
           <td class="r num ${cls(e.cagr)}">${p1(e.cagr)}<div class="dim">${nf(e.dd || 0, 1)} %</div></td><td class="r num ${cls(b.cagr)}"><b>${p1(b.cagr)}</b><div class="dim">${nf(b.dd || 0, 1)} %</div></td>
@@ -236,7 +238,7 @@
     const ov = $("#msOverview"), lab = $("#msLab");
     if (!ov && !lab) return;
     const sig = JSON.stringify([(X.early || {}).created, (X.recent || {}).created, (X.deep || {}).created, (X.shadow || {}).created,
-      (X.mwEarly || {}).created, (X.mwRecent || {}).created, (X.rvRecent || {}).created, (X.book || {}).created, (X.na || {}).created, (X.shStocks || {}).created, (X.single || {}).exam_run, (X.singleRev || {}).exam_run, X.sort, S.tab, X.err]);
+      (X.mwEarly || {}).created, (X.mwRecent || {}).created, (X.rvRecent || {}).created, (X.book || {}).created, (X.na || {}).created, (X.shStocks || {}).created, (X.single || {}).exam_run, (X.singleRev || {}).exam_run, (X.singleSplit || {}).exam_run, X.sort, S.tab, X.err]);
     if (sig === X.sig) return;
     X.sig = sig;
     if (!X.early) {
@@ -270,6 +272,7 @@
         <h2 style="margin:18px 0 4px">Одиночные чемпионы <span class="sub">своя стратегия на своём активе: поиск на одной половине истории, проверка на другой</span></h2>${bothHtml()}
         <h3 style="margin:10px 0 4px">Выбор по ранним годам → проверка на годах Bybit</h3>${singleHtml(false)}
         <h3 style="margin:10px 0 4px">Выбор по годам Bybit → проверка на ранних годах</h3>${X.singleRev ? singleHtml(false, true) : ""}
+        <h3 style="margin:10px 0 4px">Без ранней истории: выбор до 12.2025 → проверка на последнем годе</h3>${X.singleSplit ? singleHtml(false, false, true) : ""}
         <h2 style="margin:18px 0 4px">Портфель чемпионов <span class="sub">все выдержавшие правила вместе</span></h2>${bookHtml()}
         <h2 style="margin:18px 0 4px">Новые активы <span class="sub">молодые монеты и акции Bybit, которых поиск не видел</span></h2>${newAssetsHtml()}
         <h2 style="margin:18px 0 4px">Тень акций <span class="sub">10 лучших правил поиска на акциях — на живых свечах с 07.12</span></h2>${X.shStocks ? shadowHtml(false, X.shStocks) : `<div class="dim">Тень акций ещё не прислала отчёт.</div>`}
