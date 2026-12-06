@@ -31,6 +31,10 @@ LIST = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision"
 DAY_MS = 86_400_000
 H2 = 7_200_000
 SEARCH_DAYS = 1215          # the screen keeps 1 200 days; 15 days of margin for screens up to two weeks old
+# An asset whose Bybit series starts more than LATE_DAYS after the search window began is young on Bybit: the identity
+# check covers its first 60 Bybit days only, and Binance may have used the same ticker for another coin before (LIT:
+# Litentry on Binance for years, Lighter on Bybit since 30.12.2025). Its Binance history before its Bybit start is not used.
+LATE_DAYS = 30
 MARKETS = {"futures": "data/futures/um/monthly/klines", "spot": "data/spot/monthly/klines"}
 
 
@@ -198,6 +202,9 @@ def same_asset(bin_rows: list[tuple], bybit: dict, t0: int) -> dict | None:
 def coin_history(pair: str, base: str, bybit: dict, now_ms: int) -> dict:
     t0 = int(bybit["t"][0])
     cutoff = min(t0, now_ms - SEARCH_DAYS * DAY_MS)
+    if t0 > cutoff + LATE_DAYS * DAY_MS:
+        return {"pair": pair, "ok": False, "cutoff": cutoff, "bybit_from": t0,
+                "why": "young on Bybit: Binance history before its Bybit start is not verified as the same asset"}
     check_months = sorted({_month(t0), _month(t0 + 31 * DAY_MS), _month(t0 + 59 * DAY_MS)})
     picked: dict[str, dict] = {}
     tried = []

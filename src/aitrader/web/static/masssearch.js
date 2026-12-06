@@ -221,10 +221,12 @@
     const P = X.pooled || null;   // research/single-pooled.json: forward runs together, and every run of every direction
     const pool = P ? {checks: P.forward.checks, threshold: P.forward.threshold} : (X.s1h || {}).pooled || null;
     const strictIds = new Set(P ? P.all.passing.map((r) => r.id) : []);
+    const excluded = new Set(P ? (P.excluded || []).map((r) => r.id) : []);   // other coin under the same ticker before the Bybit listing
     const by = new Map();
     const fine = (r) => { const b = (r.bybit || {}).pre || {}, p = (r.bybit || {}).p_null;
       return p != null && (b.trades || 0) >= 20 && (b.net || 0) > 0 && (b.pf || 0) >= 1.3 && p <= 0.01; };
     for (const [d, where] of runs) for (const r of (d || {}).rows || []) {
+      if (r.invalid || excluded.has(r.id)) continue;
       const own = r.single === "✓✓ очень сильный";
       const forwardRun = d === X.single || d === X.s1h || d === X.sY1 || d === X.s15;
       const pooled = pool && forwardRun && fine(r) && r.bybit.p_null <= pool.threshold;

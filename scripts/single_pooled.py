@@ -38,6 +38,22 @@ def runs(root: Path) -> list[dict]:
     return out
 
 
+def young_launch(root: Path) -> dict[str, int]:
+    """Young coins (the new assets lab's list): their Bybit launch. A row tested on Binance candles from long before it is
+    not on the same asset for certain (LIT: Litentry on Binance, Lighter on Bybit) – scripts/prehistory_data.py LATE_DAYS."""
+    f, g = root / "newassets" / "list.json", root / "universe" / "instruments.json"
+    if not f.exists():
+        return {}
+    old = {c["pair"] for c in json.loads(g.read_text()).get("crypto", [])} if g.exists() else set()
+    return {c["pair"]: int(c["launch"]) for c in json.loads(f.read_text()).get("assets", [])
+            if c.get("kind") == "young" and c.get("launch") and c["pair"] not in old}
+
+
+def unverified(r: dict, young: dict[str, int]) -> bool:
+    launch, start = young.get(r.get("pair")), (r.get("bybit") or {}).get("judged_from")
+    return bool(r.get("invalid")) or (launch is not None and start is not None and start < launch - 30 * 86_400_000)
+
+
 def judged(run: dict) -> list[dict]:
     keep = []
     for r in run["rows"]:
@@ -61,8 +77,12 @@ def view(rows: list[dict]) -> dict:
 def main() -> None:
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("research")
     rs = runs(root)
-    rows = [r for run in rs for r in judged(run)]
-    doc = {"q": Q, "runs": [{"run": r["run"], "mode": r["mode"], "judged": len(judged(r))} for r in rs],
+    young = young_launch(root)
+    every = [r for run in rs for r in judged(run)]
+    rows = [r for r in every if not unverified(r, young)]
+    excluded = [{"id": r.get("id"), "pair": r["pair"], "run": r["run"], "why": r.get("invalid") or "young on Bybit, tested on earlier Binance candles"}
+                for r in every if unverified(r, young)]
+    doc = {"q": Q, "runs": [{"run": r["run"], "mode": r["mode"], "judged": len(judged(r))} for r in rs], "excluded": excluded,
            "forward": view([r for r in rows if r["mode"] == "forward"]), "all": view(rows)}
     (root / "single-pooled.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")))
     for k in ("forward", "all"):
