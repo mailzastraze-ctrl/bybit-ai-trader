@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-06 — control room: «Массовый поиск · ранняя история · одно правило на всём рынке» (read-only)
+
+Owner: «Занимайся массовым поиском прибыльных алгоритмов, новых чемпионов»; every new part visible in the control room.
+A card on «Обзор» («Новые чемпионы · одно правило на всём рынке») and on «Лаборатория»: each rule taken to other coins
+with its top-80 portfolio on the early history (2018–2023, unseen by every search) and on the recent Bybit years, coins
+in profit, trades a day, a weekly equity sparkline and, on click, the years and the strongest coins; the demo's
+champions and the owner's strategies on their early history; the strategies confirmed on their own coin; the mass
+search's counts. Data: the lab's committed reports (`research/prehistory/…`, `research/deep/best.json`) read from the
+repository in the browser, so a new lab run shows without a redeploy. Static files only; nothing trades.
+
 ## 2026-12-06 — luck recheck for the mass search's coins (research only)
 
 `luck-recheck.yml` takes the configurations whose score is the statistic (`configs`, default the daily screen's), the
