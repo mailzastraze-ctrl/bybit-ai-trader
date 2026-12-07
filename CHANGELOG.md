@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-07 — Demo roster: BEL off new entries, 11 strategies at 1/11 (owner's decision; deploy)
+
+Owner, 07.12.2026 13:40 Oslo: «Исключить BEL из новых входов. Оставить остальные 11 стратегий без изменений. Распределять
+маржу по 1/11 общего капитала. Сохранить 7x и коллективное реинвестирование». `config/demo-approvals.json` drops BEL RSI 1h
+39/30 (`uni-480b16e390`) from `approved` and `coins`; the other 11 configurations are byte-identical. N of the equal-margin
+mode is the number of admitted pairs (`manifest.entry_pairs()`), so each new entry now gets 1/11 of the wallet at 7x; the
+wallet stays one (profits and losses shared and reinvested). BEL's demo history stays in the statistics; an open BEL trade,
+if any, ends on its own stop, target or exit signal. Leverage, exits, exchange stops, kill-switch and demo-only unchanged.
+
 ## 2026-12-07 — research-lab: the walk-forward search only by hand (owner: «Даю все разрешения»)
 
 The Freqtrade walk-forward search of `research-lab` (screen + 4 runners, ~17 runner-hours a run, 31 runs / 73 h in 3.5

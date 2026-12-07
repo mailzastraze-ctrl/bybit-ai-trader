@@ -195,7 +195,7 @@ def test_owner_backtests_show_up_under_the_active_demo_rules(client, monkeypatch
     auth = ("admin", "pw")
     view = client.get("/api/overview", auth=auth).json()
     approvals = demo_approvals.snapshot(webapp.S.config_dir)
-    assert view["demo_book"]["state"] == "ready" and view["company"]["tested"] == len(approvals["approved"]) == 12
+    assert view["demo_book"]["state"] == "ready" and view["company"]["tested"] == len(approvals["approved"]) == 11
     # owner, 06.12.2026 22:42: «Ставь новый состав» – only the approvals open Demo trades, his UMA and FLOKI do not
     assert manifest.entry_pairs() == set(approvals["approved"])
     desks = client.get("/api/desks", auth=auth).json()
