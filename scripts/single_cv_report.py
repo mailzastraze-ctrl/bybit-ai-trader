@@ -16,7 +16,10 @@ Each fold is also judged alone with the unchanged single-asset verdicts (scripts
 scripts/single_pooled.py counts it: research/single-cv/result.json (mode forward), research/single-cv-rev/result.json
 (mode reverse).
 
-    python scripts/single_cv_report.py WORK_DIR RESEARCH_DIR RUN_ID
+    python scripts/single_cv_report.py WORK_DIR RESEARCH_DIR RUN_ID [family|tf]
+
+«tf» (research/single-cv/protocol.json «per_timeframe»): the hypothesis is asset × rule × timeframe (the full grid of the
+5 timeframes), results in research/single-cv-tf/ and research/single-cv-tf-rev/.
 """
 
 from __future__ import annotations
@@ -31,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from prehistory_report import _num, bh  # noqa: E402
 from single1h_report import NAMES, ORDER, coin, judge, load  # noqa: E402
 
+TFS = ("1h", "2h", "4h", "6h", "12h")
 RULES = ("zscore", "bb_revert", "rsi_revert", "macd", "ema_cross", "supertrend", "adx_di", "stoch", "hma_trend", "donchian")
 FOLD_P, MIN_TRADES, PF, Q, CV_STRONG, CV_VERY = 0.05, 20, 1.3, 0.1, 0.01, 0.001
 CV_ORDER = {"✓✓ двойная проверка": 0, "✓ двойная": 1, "одна эпоха": 2, "✗": 3}
@@ -89,21 +93,26 @@ def fold_doc(rows: list[dict], run_id: str, mode: str, judged: list[dict], thr: 
 
 def main() -> None:
     work, root, run_id = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
-    f1, info1, cover = load(work, "forward", "single-cv")
-    f2, info2, _ = load(work, "reverse", "single-cv")
+    by_tf = len(sys.argv) > 4 and sys.argv[4] == "tf"
+    name = "single-cv-tf" if by_tf else "single-cv"
+    f1, info1, cover = load(work, "forward", name)
+    f2, info2, _ = load(work, "reverse", name)
     j1, thr1 = judge(f1)
     j2, thr2 = judge(f2)
     assets = sorted(searched(work, "forward") & searched(work, "reverse"))
-    by1 = {(r["pair"], r["strategy"]): r for r in f1}
-    by2 = {(r["pair"], r["strategy"]): r for r in f2}
+    key = (lambda r: (r["pair"], r["strategy"], r["timeframe"])) if by_tf else (lambda r: (r["pair"], r["strategy"]))
+    by1 = {key(r): r for r in f1}
+    by2 = {key(r): r for r in f2}
     demo = demo_pairs(root)
     hyp = []
     for pair in assets:
         for rule in RULES:
-            a, b = by1.get((pair, rule)), by2.get((pair, rule))
-            h1, h2 = holds(a), holds(b)
-            p_cv = fisher(a["test"]["p_null"], b["test"]["p_null"]) if h1 and h2 else 1.0
-            hyp.append({"pair": pair, "rule": rule, "a": a, "b": b, "h1": h1, "h2": h2, "p_cv": p_cv})
+            for tf in (TFS if by_tf else (None,)):
+                k = (pair, rule, tf) if by_tf else (pair, rule)
+                a, b = by1.get(k), by2.get(k)
+                h1, h2 = holds(a), holds(b)
+                p_cv = fisher(a["test"]["p_null"], b["test"]["p_null"]) if h1 and h2 else 1.0
+                hyp.append({"pair": pair, "rule": rule, "tf": tf, "a": a, "b": b, "h1": h1, "h2": h2, "p_cv": p_cv})
     thr = bh([h["p_cv"] for h in hyp], Q) if hyp else -1
     for h in hyp:
         if h["h1"] and h["h2"] and h["p_cv"] <= CV_VERY and h["p_cv"] <= thr:
@@ -122,15 +131,16 @@ def main() -> None:
     for h in show:   # one strategy per coin on demo: the strongest per asset
         best_new.setdefault(h["pair"], h)
 
-    lines = ["# Одиночные чемпионы: перекрёстная проверка в обе эпохи — итог", "",
+    grid = "актив × тип × таймфрейм" if by_tf else "актив × тип"
+    lines = ["# Одиночные чемпионы: перекрёстная проверка в обе эпохи" + (" по каждому таймфрейму" if by_tf else "") + " — итог", "",
              f"Прогон {run_id}. Протокол записан до прогона: `research/single-cv/protocol.json`. Данные 1h с Binance (тот же актив, что "
              f"на Bybit). Активов, где поиск видел ≥ 2 лет в обеих эпохах: **{len(assets)}**. На каждом активе для каждого из 10 типов "
-             "стратегий (таймфреймы 1h–12h):",
+             + ("стратегий и каждого таймфрейма (1h, 2h, 4h, 6h, 12h) отдельно:" if by_tf else "стратегий (таймфреймы 1h–12h):"),
              "- **проверка 1** — лучшая настройка на ранней истории (Binance, до Bybit) без изменений проверена на годах Bybit;",
              "- **проверка 2** — лучшая настройка на годах Bybit без изменений проверена на ранней истории.", "",
              "Мерило каждой проверки — 1000 «пустых» копий истории (лучшие — 10 000). Проверка держится: ≥ 20 сделок, в плюсе, "
              "прибыль ÷ убытки ≥ 1,3, шанс везения ≤ 5 %. Если держатся обе — общий шанс везения считается по Фишеру.", "",
-             f"Гипотез (актив × тип): **{m}**.",
+             f"Гипотез ({grid}): **{m}**.",
              f"- **✓✓ двойная проверка** — держатся обе, общий шанс везения ≤ 0,1 % и проходит поправку на {m} гипотез: "
              f"**{cnt['✓✓ двойная проверка']}**;",
              f"- ✓ двойная — держатся обе, общий шанс ≤ 1 % без поправки: {cnt['✓ двойная']} (одно везение дало бы около "
@@ -154,10 +164,10 @@ def main() -> None:
               "## Каждая проверка по отдельности (прежние правила вердиктов)",
               f"- Проверка 1 (выбор на ранней истории, проверка на годах Bybit): {len(j1)} стратегий, «✓✓ очень сильный» — "
               f"{sum(1 for r in f1 if r['single'] == '✓✓ очень сильный')}, «✓ сильный» — {sum(1 for r in f1 if r['single'] == '✓ сильный')} "
-              f"(одно везение дало бы около {_num(len(j1) * 0.01, 0)}). Строки: `research/single-cv/result.json`.",
+              f"(одно везение дало бы около {_num(len(j1) * 0.01, 0)}). Строки: `research/{name}/result.json`.",
               f"- Проверка 2 (выбор на годах Bybit, проверка на ранней истории): {len(j2)} стратегий, «✓✓ очень сильный» — "
               f"{sum(1 for r in f2 if r['single'] == '✓✓ очень сильный')}, «✓ сильный» — {sum(1 for r in f2 if r['single'] == '✓ сильный')} "
-              f"(одно везение дало бы около {_num(len(j2) * 0.01, 0)}). Строки: `research/single-cv-rev/result.json`.",
+              f"(одно везение дало бы около {_num(len(j2) * 0.01, 0)}). Строки: `research/{name}-rev/result.json`.",
               "- Обе проверки входят в общую поправку на все одиночные поиски (`research/single-pooled.json`).", "",
               "## Оговорки",
               "- Годы Bybit уже были проверкой прежних поисков (для других стратегий), а ранние годы — их окном выбора.",
@@ -165,15 +175,15 @@ def main() -> None:
               "проверка должна держаться сама.",
               "- Цены Binance вместо Bybit; список монет — сегодняшний (выжившие); у неликвидных монет издержки могут быть выше.",
               "", "На демо ничего не попадает без решения владельца."]
-    out = root / "single-cv"
+    out = root / name
     out.mkdir(parents=True, exist_ok=True)
     (out / "RESULT.md").write_text("\n".join(lines) + "\n")
     (out / "result.json").write_text(json.dumps(fold_doc(f1, run_id, "forward", j1, thr1, cover), ensure_ascii=False, separators=(",", ":")))
-    rev = root / "single-cv-rev"
+    rev = root / f"{name}-rev"
     rev.mkdir(parents=True, exist_ok=True)
     (rev / "result.json").write_text(json.dumps(fold_doc(f2, run_id, "reverse", j2, thr2, cover), ensure_ascii=False, separators=(",", ":")))
     (rev / "RESULT.md").write_text(f"# Перекрёстная проверка, проверка 2 (выбор на годах Bybit, проверка на ранней истории)\n\n"
-                                   f"Прогон {run_id}. Итог и таблица — `research/single-cv/RESULT.md`.\n")
+                                   f"Прогон {run_id}. Итог и таблица — `research/{name}/RESULT.md`.\n")
 
     def brief(r: dict | None) -> dict | None:
         if not r:
@@ -182,9 +192,9 @@ def main() -> None:
         return {"id": r["id"], "timeframe": r["timeframe"], "params": r["params"], "exits": r["exits"], "early": r.get("early"),
                 "test": {k: t.get(k) for k in ("status", "pre", "p_null", "judged_from", "to", "years", "nulls_used")}, "single": r.get("single")}
     (out / "cv.json").write_text(json.dumps({
-        "run": run_id, "q": Q, "assets": len(assets), "hypotheses": m, "bh_threshold": thr, "counts": cnt,
+        "run": run_id, "q": Q, "grid": "tf" if by_tf else "family", "assets": len(assets), "hypotheses": m, "bh_threshold": thr, "counts": cnt,
         "demo": sorted(demo),
-        "rows": [{"pair": h["pair"], "rule": h["rule"], "name": NAMES.get(h["rule"], h["rule"]), "verdict": h["verdict"],
+        "rows": [{"pair": h["pair"], "rule": h["rule"], "tf": h["tf"], "name": NAMES.get(h["rule"], h["rule"]), "verdict": h["verdict"],
                   "p_cv": h["p_cv"], "fold1_holds": h["h1"], "fold2_holds": h["h2"], "on_demo": h["pair"] in demo,
                   "fold1": brief(h["a"]), "fold2": brief(h["b"])}
                  for h in sorted(hyp, key=lambda h: (CV_ORDER[h["verdict"]], h["p_cv"])) if h["a"] or h["b"]]},
