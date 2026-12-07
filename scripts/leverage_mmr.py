@@ -30,7 +30,10 @@ def main() -> None:
             tier1 = min(rows, key=lambda r: float(r.get("riskLimitValue") or 0))
             out[pair] = round(float(tier1["maintenanceMargin"]) * 100, 4)
             info[pair] = {"mmr_pct": out[pair], "max_leverage": float(tier1.get("maxLeverage") or 0),
-                          "tier1_notional": float(tier1.get("riskLimitValue") or 0)}
+                          "tier1_notional": float(tier1.get("riskLimitValue") or 0),
+                          # every tier: the largest position, its maintenance margin and the highest leverage allowed
+                          "tiers": sorted(([float(r.get("riskLimitValue") or 0), float(r.get("maintenanceMargin") or 0) * 100,
+                                            float(r.get("maxLeverage") or 0)] for r in rows), key=lambda x: x[0])}
         except Exception as e:  # noqa: BLE001
             print(f"{sym}: {e}")
     Path(sys.argv[2]).write_text(json.dumps(out))

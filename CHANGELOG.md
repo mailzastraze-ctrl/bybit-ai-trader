@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2026-12-07 — one wallet for all the demo's strategies on history, 1–7x (research only)
+
+Owner, 07.12.2026 01:41: «Реализуй единую портфельную модель для всех 12 стратегий: общий депозит, маржа на новый вход —
+1/N текущего реализованного капитала … Пересчитай всю историю именно по этой модели, перебрав плечи 1–7x с шагом 0,5x.
+Найди оптимальный баланс доходности и портфельной просадки.» `screener/pooled.js` (protocol
+`research/portfolio-pooled/protocol.json`, registered before the run): each strategy's trades at leverage L from the
+engine with a fixed position (isolated margin, tier-1 maintenance margin, liquidation, fees, slippage, Bybit funding),
+replayed through one wallet – margin = realized wallet ÷ N, never more than the free margin, the position capped by
+Bybit's risk-limit tiers at L (`leverage_mmr.py` now saves every tier) and by 5 % of the previous hour's Bybit turnover,
+square-root impact, daily mark-to-market. Checked against the engine: one strategy at 1x/2x gives the same result
+(×1.3649 vs ×1.3647). `leverage.yml pooled=yes` runs the 12, without MNT and with 1 000 000 USDT;
+`scripts/pooled_report.py` finds the best return ÷ drawdown. Nothing trades; the demo keeps 2x.
+
 ## 2026-12-07 — a backtest chart for every strategy that joins the demo (control room; deploy)
 
 Owner, 07.12.2026 01:28: «добавь уже наконец для абсолютно всех стратегий график доходности и так далее, он не
