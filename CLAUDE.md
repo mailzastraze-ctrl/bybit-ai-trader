@@ -41,12 +41,12 @@ rules keep them from breaking each other and the live demo bot. History of every
   at 7x (the equal-margin mode of #75/#76; the 8 % / 4 % stop-risk caps of the risk-sized mode do not apply in it).
   **Real money:** 1x, 8 % total / 4 % per side and the daily loss limit stay required unless he decides otherwise.
 - Switch the daily loss limit back on during the demo, or leave it off for real money (off on demo since 22.11).
-- Change what trades on demo without the owner. **Since 07.12.2026 00:29 Oslo** («Сделай уже нормальную систему …
-  К 10 имеющимся нашим добавь минимум 2 стратегии от chat gpt») new entries only for `config/demo-approvals.json`,
-  12 strategies: UMA Z-score 4h, SKL Z-score 1h, JST Bollinger 2h, VET, OG, BEL RSI 1h, ARPA Z-score 1h, CHZ MACD 4h,
-  ZEC MACD 6h, BNB MACD 12h and ChatGPT's MNT MACD 2h and SUI RSI 12h. **The roster is stable:** new strategies are
-  added on top after the same exam and his word, never swapped in; a strategy leaves only by his word or for a proven
-  data error (LIT, 07.12). The owner's `OWNER_DEMO` (UMA Bollinger, FLOKI) open nothing new; a new screen or search
+- Change what trades on demo without the owner. **Since 07.12.2026 13:40 Oslo** («Исключить BEL из новых входов. Оставить
+  остальные 11 стратегий без изменений. Распределять маржу по 1/11 общего капитала») new entries only for
+  `config/demo-approvals.json`, 11 strategies: UMA Z-score 4h, SKL Z-score 1h, JST Bollinger 2h, VET RSI 1h, OG RSI 1h,
+  ARPA Z-score 1h, CHZ MACD 4h, ZEC MACD 6h, BNB MACD 12h and ChatGPT's MNT MACD 2h and SUI RSI 12h (the 12 of 07.12
+  00:29 without BEL RSI 1h). **The roster is stable:** new strategies are added on top after the same exam and his word,
+  never swapped in; a strategy leaves only by his word (BEL, 07.12 13:40) or for a proven data error (LIT, 07.12). The owner's `OWNER_DEMO` (UMA Bollinger, FLOKI) open nothing new; a new screen or search
   updates the evidence, never the roster. Earlier rosters (desks, top-100, core): `CHANGELOG.md`.
 - Add strategy families or genes to what trades during the observation period (22.11 → ≈ 13.12.2026). The owner's
   exceptions are research or shadow only – outside the search that feeds the desks, outside `src/**` except their

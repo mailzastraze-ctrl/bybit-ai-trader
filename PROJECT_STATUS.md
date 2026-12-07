@@ -16,11 +16,12 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
   `SYSTEM_SINCE`), never the account balance (other projects use the same demo key); the owner's manual closes are kept out.
 
 ## What trades on demo
-- **Roster** (owner 07.12 00:29): new entries only for `config/demo-approvals.json` – 12 single-asset strategies (our 10:
-  UMA Z-score 4h, SKL Z-score 1h, JST Bollinger 2h, VET / OG / BEL RSI 1h, ARPA Z-score 1h, CHZ MACD 4h, ZEC MACD 6h,
-  BNB MACD 12h; ChatGPT's MNT MACD 2h and SUI RSI 12h). Stable: additions on top after the exam and his word. Desks,
+- **Roster** (owner 07.12 13:40, BEL off new entries): new entries only for `config/demo-approvals.json` – 11 single-asset
+  strategies (our 9: UMA Z-score 4h, SKL Z-score 1h, JST Bollinger 2h, VET / OG RSI 1h, ARPA Z-score 1h, CHZ MACD 4h,
+  ZEC MACD 6h, BNB MACD 12h; ChatGPT's MNT MACD 2h and SUI RSI 12h). Stable: additions on top after the exam and his word. Desks,
   TradFi lane, core, `OWNER_DEMO` open nothing new; open trades end on their own rules.
-- **Size and leverage** (owner 07.12 02:38): each admitted strategy 1/N of the wallet at 7x (equal margin); open trades keep
+- **Size and leverage** (owner 07.12 02:38, 13:40): each admitted strategy 1/N of the wallet (N = 11) at 7x (equal margin, one
+  wallet: every result is shared and reinvested); open trades keep
   their leverage; real money stays 1x. Research behind it: `research/portfolio-pooled/RECHECK.md`.
 - **Strictly by strategy:** every entry is a strategy's signal, every exit its own stop, target, trail, time or exit
   signal; one trade per coin; a restart never repeats a signal. Higher-timeframe candles are rebuilt from the bot's 15m
