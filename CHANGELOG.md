@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 2026-12-07 — SIGCHECK without restart dependence (monitoring; deploy, trading unchanged)
+
+Owner, 07.12.2026 16:48 Oslo: «Исправить зависимость SIGCHECK от перезапусков (согласовать с ChatGPT)». SIGCHECK recomputed
+every signal of the last 24 h from the bot's analysed candles, which a restart rebuilds (07.12: OG 02:00 UTC «missed» in
+the 13:30 check, gone after the 13:49 restart – the candle read non-final through REST during the websocket outage stayed
+in memory until the restart). Now (`observe.exchange_frames`, `observe.ledger_merge`) the trading strategies' signals come
+from Bybit's final candles of their own timeframe, computed with the strategy's own code, and each signal is judged once
+after its 40-minute entry window and kept in kv `sigcheck_ledger`: a restart can neither add nor erase a past «missed»;
+later evidence only upgrades a verdict (missed → taken / busy / blocked). Signals before a strategy's latest admission
+(«Допуск к новым входам … Добавлены» events) no longer count as missed. The `SIGCHECK` line adds `source=exchange n/N
+upgraded= not_seen_now=`. Pairs without exchange candles fall back to the bot's candles. Tests: `tests/test_observe.py`.
+Entries, exits, sizing and the roster are unchanged. Codex's open PR #78 also edits `signal_check` (dormant since 05.12):
+the change is additive (an optional `records` argument) – see `docs/COLLAB.md`.
+
 ## 2026-12-07 — portfolio recheck with the old and the new MNT, demo audit (research)
 
 Owner, 07.12.2026 16:48 Oslo, global patch «TRADING RELIABILITY & PORTFOLIO VALIDATION»: «Замени текущую MNT на архивную
