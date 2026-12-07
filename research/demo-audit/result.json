@@ -1,0 +1,446 @@
+{
+ "run_id": "47865214449",
+ "created": "2026-12-07T16:23:41+00:00",
+ "since": "2026-12-01",
+ "registry_until": "07.12 16:20",
+ "trades_total": 6,
+ "manual": 3,
+ "per": {
+  "uni-eb6b2d45c0": {
+   "pair": "SKL",
+   "timeframe": "1h",
+   "live_trades": 0,
+   "entries_ok": 0,
+   "false_entries": 0,
+   "duplicates": 0,
+   "signals": 0,
+   "taken": 0,
+   "busy": 0,
+   "missed": 0,
+   "exits_same": 0,
+   "exits_diff": 0,
+   "parity_mismatch": 0,
+   "parity_signals": 0,
+   "admitted": [
+    [
+     "06.12 22:06",
+     "сейчас"
+    ]
+   ],
+   "exit_price_diff_median": null,
+   "stake_ratio_median": null,
+   "leverage": []
+  },
+  "uni-0050e75726": {
+   "pair": "VET",
+   "timeframe": "1h",
+   "live_trades": 0,
+   "entries_ok": 0,
+   "false_entries": 0,
+   "duplicates": 0,
+   "signals": 0,
+   "taken": 0,
+   "busy": 0,
+   "missed": 0,
+   "exits_same": 0,
+   "exits_diff": 0,
+   "parity_mismatch": 0,
+   "parity_signals": 1,
+   "admitted": [
+    [
+     "06.12 22:06",
+     "06.12 23:19"
+    ],
+    [
+     "06.12 23:43",
+     "сейчас"
+    ]
+   ],
+   "exit_price_diff_median": null,
+   "stake_ratio_median": null,
+   "leverage": []
+  },
+  "uni-70ec7b4d36": {
+   "pair": "OG",
+   "timeframe": "1h",
+   "live_trades": 0,
+   "entries_ok": 0,
+   "false_entries": 0,
+   "duplicates": 0,
+   "signals": 0,
+   "taken": 0,
+   "busy": 0,
+   "missed": 0,
+   "exits_same": 0,
+   "exits_diff": 0,
+   "parity_mismatch": 0,
+   "parity_signals": 1,
+   "admitted": [
+    [
+     "06.12 22:06",
+     "06.12 23:19"
+    ],
+    [
+     "06.12 23:43",
+     "сейчас"
+    ]
+   ],
+   "exit_price_diff_median": null,
+   "stake_ratio_median": null,
+   "leverage": []
+  },
+  "uni-0d81fda780": {
+   "pair": "ARPA",
+   "timeframe": "1h",
+   "live_trades": 0,
+   "entries_ok": 0,
+   "false_entries": 0,
+   "duplicates": 0,
+   "signals": 0,
+   "taken": 0,
+   "busy": 0,
+   "missed": 0,
+   "exits_same": 0,
+   "exits_diff": 0,
+   "parity_mismatch": 0,
+   "parity_signals": 1,
+   "admitted": [
+    [
+     "06.12 22:06",
+     "06.12 23:19"
+    ],
+    [
+     "06.12 23:43",
+     "сейчас"
+    ]
+   ],
+   "exit_price_diff_median": null,
+   "stake_ratio_median": null,
+   "leverage": []
+  },
+  "uni-5f012907f0": {
+   "pair": "UMA",
+   "timeframe": "4h",
+   "live_trades": 0,
+   "entries_ok": 0,
+   "false_entries": 0,
+   "duplicates": 0,
+   "signals": 0,
+   "taken": 0,
+   "busy": 0,
+   "missed": 0,
+   "exits_same": 0,
+   "exits_diff": 0,
+   "parity_mismatch": 0,
+   "parity_signals": 0,
+   "admitted": [
+    [
+     "06.12 22:06",
+     "сейчас"
+    ]
+   ],
+   "exit_price_diff_median": null,
+   "stake_ratio_median": null,
+   "leverage": []
+  },
+  "uni-a88461bdce": {
+   "pair": "JST",
+   "timeframe": "2h",
+   "live_trades": 0,
+   "entries_ok": 0,
+   "false_entries": 0,
+   "duplicates": 0,
+   "signals": 0,
+   "taken": 0,
+   "busy": 0,
+   "missed": 0,
+   "exits_same": 0,
+   "exits_diff": 0,
+   "parity_mismatch": 0,
+   "parity_signals": 0,
+   "admitted": [
+    [
+     "06.12 22:06",
+     "сейчас"
+    ]
+   ],
+   "exit_price_diff_median": null,
+   "stake_ratio_median": null,
+   "leverage": []
+  },
+  "uni-37e8f3e735": {
+   "pair": "CHZ",
+   "timeframe": "4h",
+   "live_trades": 0,
+   "entries_ok": 0,
+   "false_entries": 0,
+   "duplicates": 0,
+   "signals": 0,
+   "taken": 0,
+   "busy": 0,
+   "missed": 0,
+   "exits_same": 0,
+   "exits_diff": 0,
+   "parity_mismatch": 0,
+   "parity_signals": 1,
+   "admitted": [
+    [
+     "06.12 22:06",
+     "06.12 23:19"
+    ],
+    [
+     "06.12 23:43",
+     "сейчас"
+    ]
+   ],
+   "exit_price_diff_median": null,
+   "stake_ratio_median": null,
+   "leverage": []
+  },
+  "uni-2aa1811082": {
+   "pair": "ZEC",
+   "timeframe": "6h",
+   "live_trades": 0,
+   "entries_ok": 0,
+   "false_entries": 0,
+   "duplicates": 0,
+   "signals": 0,
+   "taken": 0,
+   "busy": 0,
+   "missed": 0,
+   "exits_same": 0,
+   "exits_diff": 0,
+   "parity_mismatch": 0,
+   "parity_signals": 0,
+   "admitted": [
+    [
+     "06.12 22:06",
+     "06.12 23:19"
+    ],
+    [
+     "06.12 23:43",
+     "сейчас"
+    ]
+   ],
+   "exit_price_diff_median": null,
+   "stake_ratio_median": null,
+   "leverage": []
+  },
+  "uni-9a82e0b46f": {
+   "pair": "BNB",
+   "timeframe": "12h",
+   "live_trades": 0,
+   "entries_ok": 0,
+   "false_entries": 0,
+   "duplicates": 0,
+   "signals": 0,
+   "taken": 0,
+   "busy": 0,
+   "missed": 0,
+   "exits_same": 0,
+   "exits_diff": 0,
+   "parity_mismatch": 0,
+   "parity_signals": 1,
+   "admitted": [
+    [
+     "06.12 22:06",
+     "06.12 23:19"
+    ],
+    [
+     "06.12 23:43",
+     "сейчас"
+    ]
+   ],
+   "exit_price_diff_median": null,
+   "stake_ratio_median": null,
+   "leverage": []
+  },
+  "uni-e40b80cc37": {
+   "pair": "MNT",
+   "timeframe": "2h",
+   "live_trades": 0,
+   "entries_ok": 0,
+   "false_entries": 0,
+   "duplicates": 0,
+   "signals": 0,
+   "taken": 0,
+   "busy": 0,
+   "missed": 0,
+   "exits_same": 0,
+   "exits_diff": 0,
+   "parity_mismatch": 0,
+   "parity_signals": 0,
+   "admitted": [
+    [
+     "06.12 23:43",
+     "сейчас"
+    ]
+   ],
+   "exit_price_diff_median": null,
+   "stake_ratio_median": null,
+   "leverage": []
+  },
+  "uni-b5a61aa27d": {
+   "pair": "SUI",
+   "timeframe": "12h",
+   "live_trades": 0,
+   "entries_ok": 0,
+   "false_entries": 0,
+   "duplicates": 0,
+   "signals": 0,
+   "taken": 0,
+   "busy": 0,
+   "missed": 0,
+   "exits_same": 0,
+   "exits_diff": 0,
+   "parity_mismatch": 0,
+   "parity_signals": 0,
+   "admitted": [
+    [
+     "06.12 23:43",
+     "сейчас"
+    ]
+   ],
+   "exit_price_diff_median": null,
+   "stake_ratio_median": null,
+   "leverage": []
+  },
+  "uni-eb93b51347": {
+   "pair": "MNT",
+   "timeframe": "2h",
+   "live_trades": 1,
+   "entries_ok": 1,
+   "false_entries": 0,
+   "duplicates": 0,
+   "signals": 1,
+   "taken": 1,
+   "busy": 0,
+   "missed": 0,
+   "exits_same": 1,
+   "exits_diff": 0,
+   "parity_mismatch": 0,
+   "parity_signals": 1,
+   "admitted": [
+    [
+     "01.12 00:00",
+     "06.12 22:06"
+    ]
+   ],
+   "exit_price_diff_median": 0.39,
+   "stake_ratio_median": null,
+   "leverage": [
+    2.0
+   ]
+  },
+  "uni-480b16e390": {
+   "pair": "BEL",
+   "timeframe": "1h",
+   "live_trades": 0,
+   "entries_ok": 0,
+   "false_entries": 0,
+   "duplicates": 0,
+   "signals": 0,
+   "taken": 0,
+   "busy": 0,
+   "missed": 0,
+   "exits_same": 0,
+   "exits_diff": 0,
+   "parity_mismatch": 0,
+   "parity_signals": 0,
+   "admitted": [
+    [
+     "06.12 22:06",
+     "06.12 23:19"
+    ],
+    [
+     "06.12 23:43",
+     "07.12 13:20"
+    ]
+   ],
+   "exit_price_diff_median": null,
+   "stake_ratio_median": null,
+   "leverage": []
+  }
+ },
+ "details": [],
+ "admissions_events": 5,
+ "kv": {
+  "reconcile": {
+   "ts": "2026-12-07T16:23:02Z",
+   "snapshot": "2026-12-07T16:19:45Z",
+   "checked": 1,
+   "pending": {},
+   "unresolved": [],
+   "bigger": [],
+   "acted": []
+  },
+  "sigcheck": {
+   "ts": "2026-12-07T15:41:03Z",
+   "since": "2026-12-06T15:41:03Z",
+   "signals": 0,
+   "taken": 0,
+   "busy": 0,
+   "blocked": 0,
+   "blocked_by": {},
+   "missed": 0,
+   "missed_by": {},
+   "coins": 11
+  },
+  "signals": {
+   "ts": "2026-12-07T16:13:04Z",
+   "days": 7,
+   "since": "2026-11-30T16:15:00Z",
+   "total": {
+    "signals": 9,
+    "executed": 8,
+    "missed": {
+     "side_risk": 1
+    }
+   },
+   "per_sleeve": {
+    "uni-e7fb8eba9c": {
+     "signals": 1,
+     "executed": 1,
+     "missed": {}
+    },
+    "uni-e48866a6ca": {
+     "signals": 1,
+     "executed": 1,
+     "missed": {}
+    },
+    "uni-d9b3b9ab62": {
+     "signals": 1,
+     "executed": 1,
+     "missed": {}
+    },
+    "owner-uma-2h-bb20-275": {
+     "signals": 2,
+     "executed": 2,
+     "missed": {}
+    },
+    "uni-ae745456b6": {
+     "signals": 1,
+     "executed": 0,
+     "missed": {
+      "side_risk": 1
+     }
+    },
+    "uni-eb93b51347": {
+     "signals": 1,
+     "executed": 1,
+     "missed": {}
+    },
+    "uni-24e16294f2": {
+     "signals": 1,
+     "executed": 1,
+     "missed": {}
+    },
+    "uni-d41eea121d": {
+     "signals": 1,
+     "executed": 1,
+     "missed": {}
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "run_id": "47865214449",
+ "swap": true,
+ "failed": [],
+ "old_7x": {
+  "final_usdt": 390791,
+  "cagr": 582.5,
+  "maxdd": 20.7,
+  "maxdd_intra": 26.4,
+  "liquidations": 2,
+  "profit_factor": 1.941,
+  "worst_month": -8.24
+ },
+ "new_7x": {
+  "final_usdt": 435419,
+  "cagr": 606.67,
+  "maxdd": 21.66,
+  "maxdd_intra": 26.28,
+  "liquidations": 2,
+  "profit_factor": 2.243,
+  "worst_month": -12.47
+ },
+ "old_8x": {
+  "final_usdt": 342695,
+  "maxdd_intra": 29.04,
+  "liquidations": 13
+ },
+ "new_8x": {
+  "final_usdt": 400430,
+  "maxdd_intra": 29.09,
+  "liquidations": 13
+ },
+ "mnt_new": {
+  "trades": 170,
+  "net": 249.3,
+  "pf": 2.712,
+  "dd_close": 8.4,
+  "dd_intra": 9.23,
+  "win": 48.8,
+  "years": {
+   "2023": {
+    "trades": 11,
+    "net": 13.4,
+    "pf": 3.086
+   },
+   "2024": {
+    "trades": 59,
+    "net": 77.5,
+    "pf": 2.321
+   },
+   "2025": {
+    "trades": 48,
+    "net": 101,
+    "pf": 3.303
+   },
+   "2026": {
+    "trades": 52,
+    "net": 57.4,
+    "pf": 2.566
+   }
+  }
+ },
+ "mnt_old": {
+  "trades": 270,
+  "net": 309.4,
+  "pf": 2.167,
+  "dd_close": 11.37,
+  "dd_intra": 11.71,
+  "win": 42.2,
+  "years": {
+   "2023": {
+    "trades": 17,
+    "net": 37.3,
+    "pf": 5.467
+   },
+   "2024": {
+    "trades": 100,
+    "net": 116.4,
+    "pf": 2.079
+   },
+   "2025": {
+    "trades": 83,
+    "net": 107.9,
+    "pf": 2.208
+   },
+   "2026": {
+    "trades": 70,
+    "net": 47.8,
+    "pf": 1.802
+   }
+  }
+ },
+ "cpcv": {
+  "blocks": 16,
+  "in_sample": 8,
+  "purge_days": 2,
+  "splits": 12870,
+  "pbo": 0.343,
+  "p_new_beats_old_oos": 0.714,
+  "p_new_oos_positive": 1,
+  "p_old_oos_positive": 1,
+  "new_oos_percentile_median": 0.896
+ },
+ "dsr": {
+  "new": {
+   "grid": {
+    "dsr": 0.9968,
+    "sr_ann": 2.66,
+    "sr0_ann": 1.42,
+    "skew": 3.26,
+    "kurt": 20.62,
+    "days": 1137,
+    "trials": 2240
+   },
+   "chatgpt": {
+    "dsr": 0.9346,
+    "sr_ann": 2.66,
+    "sr0_ann": 1.97,
+    "skew": 3.26,
+    "kurt": 20.62,
+    "days": 1137,
+    "trials": 791200
+   }
+  },
+  "old": {
+   "grid": {
+    "dsr": 0.9491,
+    "sr_ann": 2.2,
+    "sr0_ann": 1.42,
+    "skew": 3.26,
+    "kurt": 24.01,
+    "days": 1137,
+    "trials": 2240
+   },
+   "chatgpt": {
+    "dsr": 0.6832,
+    "sr_ann": 2.2,
+    "sr0_ann": 1.97,
+    "skew": 3.26,
+    "kurt": 24.01,
+    "days": 1137,
+    "trials": 791200
+   }
+  }
+ },
+ "charts": [
+  "charts/equity.png",
+  "charts/drawdown7.png",
+  "charts/years.png",
+  "charts/mnt_heat.png",
+  "charts/mnt_walkforward.png"
+ ]
+}
