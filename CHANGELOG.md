@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-07 — Higher-timeframe signals no longer lost when the websocket is down (defect fix, owner's OK 12:38)
+
+07.12 02:25–04:15 UTC the Bybit websocket was down and every candle came by REST one second after its close. The hourly
+OG candle 02:00 read at 03:00:01 was not final (or not there yet); hourly candles are read again only at 04:00, after the
+2-candle window of the late-candle catch-up, so the OG entry signal of that candle was lost (SIGCHECK `missed=1`). Every
+demo strategy (1h–12h on the 15m bot) was exposed during such outages. Live, `ftbase._with_base_candles` now rebuilds the
+newest complete higher-timeframe candles from the bot's own 15m candles (read every 15 minutes): a missing candle is added,
+a not-final one corrected, so the signal fires on time or through the existing catch-up; with the websocket working both
+are the same candle and nothing changes; backtests unchanged. Each rebuilt candle is logged once («htf candle … rebuilt
+from the bot's 15m candles (exchange: …)»). No change to strategies, roster, sizing, leverage or exits.
+
 ## 2026-12-07 — Autolab: autonomous research and self-learning lab (research only)
 
 Owner, 07.12.2026, global patch «AUTONOMOUS RESEARCH & SELF-LEARNING ENGINE»: «Прочти патч, проанализируй всё, составь
