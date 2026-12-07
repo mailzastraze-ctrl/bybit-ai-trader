@@ -123,33 +123,32 @@ function plan(state, proto, assets, budget, seed, known, patterns) {
     if (c.kind === 'combo' && c.entry.some((x) => x.p === 'fund') && !a.hasFund) continue;
     push(G.norm(c), 'transfer', 'transfer', e.k);
   }
-  // guided: the operator bandit decides between new genomes from the posteriors and evolution of the elites
+  // guided: the operator bandit decides between new genomes from the posteriors and evolution of the elites; an operator
+  // that cannot make a new genome this time (no elite of a pair, a duplicate) falls back to a guided random genome
   const nG = nGuided - nTransfer;
+  const pats = {};
+  for (const [p, list] of Object.entries(patterns || {})) { const pos = list.filter((x) => x.t > 0); if (pos.length && byPair.has(p)) pats[p] = pos; }
+  const guidedRandom = () => {
+    const a = byPair.get(thompsonPick(rnd, state.genes.pair || {}, pool.map((x) => x.pair))) || L.pick(rnd, pool);
+    return push(G.random(rnd, { pair: a.pair, hasFund: a.hasFund }, chooser(state, rnd, { pair: a.pair })), 'random', 'guided');
+  };
   for (let t = 0; t < nG * 6 && cnt.guided < nG; t++) {
-    const pats = patterns || {};
     const avail = OPS.filter((o) => o !== 'transfer' && (o !== 'pattern' || Object.keys(pats).length) && (elites.length || o === 'random' || o === 'pattern'));
     const op = thompsonPick(rnd, state.ops, avail);
+    let ok = false;
     if (op === 'pattern') {
-      const pair = L.pick(rnd, Object.keys(pats).filter((p) => byPair.has(p)));
-      if (!pair) continue;
-      const pt = L.pick(rnd, pats[pair].filter((x) => x.t > 0));
-      if (!pt) continue;
-      push(fromPattern(rnd, pt, pair, chooser(state, rnd, { pair, tf: pt.tf })), 'pattern', 'guided');
-    } else if (op === 'random') {
-      const a = byPair.get(thompsonPick(rnd, state.genes.pair || {}, pool.map((x) => x.pair))) || L.pick(rnd, pool);
-      const ctx = { pair: a.pair };
-      push(G.random(rnd, { pair: a.pair, hasFund: a.hasFund }, chooser(state, rnd, ctx)), 'random', 'guided');
+      const pair = L.pick(rnd, Object.keys(pats));
+      const pt = L.pick(rnd, pats[pair]);
+      ok = push(fromPattern(rnd, pt, pair, chooser(state, rnd, { pair, tf: pt.tf })), 'pattern', 'guided');
     } else if (op === 'crossover') {
       const a = L.pick(rnd, elites.slice(0, 60)), same = elites.filter((e) => e.k !== a.k && (e.g.pair === a.g.pair || e.g.tf === a.g.tf));
-      if (!same.length || !byPair.has(a.g.pair)) continue;
-      const b = L.pick(rnd, same);
-      push(G.crossover(rnd, a.g, b.g), op, 'guided', a.k);
-    } else {
-      const e = elites[Math.min(elites.length - 1, Math.floor(Math.abs(L.gauss(rnd)) * 15))];
+      if (same.length && byPair.has(a.g.pair)) ok = push(G.crossover(rnd, a.g, L.pick(rnd, same).g), op, 'guided', a.k);
+    } else if (op !== 'random') {
+      const e = elites[Math.min(elites.length - 1, Math.floor(Math.abs(L.gauss(rnd)) * 40))];
       const a = byPair.get(e.g.pair);
-      if (!a) continue;
-      push(G.mutate(rnd, e.g, op.split(':')[1], { hasFund: a.hasFund }, chooser(state, rnd, { pair: a.pair, tf: e.g.tf })), op, 'guided', e.k);
+      if (a) ok = push(G.mutate(rnd, e.g, op.split(':')[1], { hasFund: a.hasFund }, chooser(state, rnd, { pair: a.pair, tf: e.g.tf })), op, 'guided', e.k);
     }
+    if (!ok) guidedRandom();
   }
   return items;
 }

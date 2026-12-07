@@ -96,7 +96,7 @@ async function newLab(dataDir, assets, per, cycles, workers, tmp) {
   fs.rmSync(tmp, { recursive: true, force: true });
   const budget = Math.round(per * assets.length / cycles);
   const w0 = Date.now();
-  await CY.local({ state, data: dataDir, report: rep, budget, cycles, workers, work: path.join(tmp, 'work'), 'deadline-min': 600 });
+  await CY.local({ state, data: dataDir, report: rep, budget, cycles, workers, work: path.join(tmp, 'work'), 'deadline-min': 600, pairs: assets.map((a) => a.pair).join(',') });
   const ledger = JSON.parse(fs.readFileSync(path.join(state, 'ledger.json'), 'utf8'));
   const hold = JSON.parse(fs.readFileSync(path.join(state, 'holdout.json'), 'utf8'));
   const mem = CY.memory(state);
@@ -115,7 +115,7 @@ function rates(x) {
 }
 
 async function main() {
-  const a = process.argv.slice(2), o = { per: 600, cycles: 3, null: 0 };
+  const a = process.argv.slice(2), o = { per: 600, cycles: 6, null: 0 };
   for (let i = 0; i < a.length; i += 2) o[a[i].replace(/^--/, '')] = isNaN(+a[i + 1]) ? a[i + 1] : +a[i + 1];
   let dir = o.data;
   const tmp = o.tmp || path.join(os.tmpdir(), 'autolab-bench-' + process.pid);
@@ -134,7 +134,9 @@ async function main() {
     fs.writeFileSync(path.join(nd, 'coverage-0.json'), JSON.stringify(cov));
     dir = nd; pairs = cov.map((c) => c.pair);
   }
-  const assets = pairs.map((p) => D.loadAsset(dir, p)).filter((x) => x && x.quality.ok);
+  // only the assets both labs can search: good data and ≥ min_disc_days of discovery history
+  const until = Date.parse(PROTO.epochs.disc_end + 'T00:00:00Z');
+  const assets = pairs.map((p) => D.loadAsset(dir, p)).filter((x) => x && x.quality.ok && D.windows(D.series(x, '1h', until), PROTO.epochs).TV);
   const old = oldLab(assets, o.per, 1);
   const neu = await newLab(dir, assets, o.per, o.cycles, o.workers, path.join(tmp, 'new'));
   const res = { created: new Date().toISOString(), null: !!o.null, assets: assets.map((x) => x.pair), per_asset: o.per, cycles: o.cycles,

@@ -67,9 +67,9 @@ jobs:
           path: work/h1
           key: autolab-h1-${{ matrix.shard }}-${{ env.MONTH }}
       - name: Real data – old vs new
-        run: node screener/auto/bench.js --data work/h1 --out work/bench/real-${{ matrix.shard }}.json --per ${{ inputs.per || '600' }} --cycles 3 --tmp work/btmp-real
+        run: node screener/auto/bench.js --data work/h1 --out work/bench/real-${{ matrix.shard }}.json --per ${{ inputs.per || '600' }} --cycles 6 --tmp work/btmp-real
       - name: Null histories – old vs new (false proofs)
-        run: node screener/auto/bench.js --data work/h1 --out work/bench/null-${{ matrix.shard }}.json --per ${{ inputs.per || '600' }} --cycles 3 --null 1 --tmp work/btmp-null
+        run: node screener/auto/bench.js --data work/h1 --out work/bench/null-${{ matrix.shard }}.json --per ${{ inputs.per || '600' }} --cycles 6 --null 1 --tmp work/btmp-null
       - uses: actions/upload-artifact@v4
         if: always()
         with:

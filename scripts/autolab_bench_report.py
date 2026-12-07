@@ -15,12 +15,12 @@ LEVELS = ("very_strong", "strong", "candidate", "fail")
 def merge(files: list[Path]) -> dict:
     out = {}
     for lab in ("old", "new"):
-        t = {"tests": 0, "unique": 0, "looks": 0, "cpu_s": 0.0, "wall_s": 0, "levels": dict.fromkeys(LEVELS, 0), "found": [], "assets": 0}
+        t = {"tests": 0, "planned": 0, "unique": 0, "looks": 0, "cpu_s": 0.0, "wall_s": 0, "levels": dict.fromkeys(LEVELS, 0), "found": [], "assets": 0}
         for f in files:
             x = json.loads(f.read_text())
             y = x[lab]
             t["assets"] += len(x["assets"])
-            for k in ("tests", "unique", "looks", "cpu_s"):
+            for k in ("tests", "unique", "looks", "cpu_s", "planned"):
                 t[k] += y.get(k) or 0
             t["wall_s"] = max(t["wall_s"], y.get("wall_s") or 0)
             for lv in LEVELS:
@@ -41,7 +41,8 @@ def merge(files: list[Path]) -> dict:
 def table(r: dict) -> list[str]:
     o, n = r["old"], r["new"]
     rows = [
-        ("Экспериментов (тестов)", o["tests"], n["tests"]),
+        ("Новых стратегий по плану (бюджет)", o["tests"], n.get("planned", n["tests"])),
+        ("Экспериментов всего (с детьми, соседями, исправлениями)", o["tests"], n["tests"]),
         ("Уникальных", o["unique"], n["unique"]),
         ("Проверок на хвосте", o["looks"], n["looks"]),
         ("Процессор, часов", round(o["cpu_s"] / 3600, 2), round(n["cpu_s"] / 3600, 2)),
