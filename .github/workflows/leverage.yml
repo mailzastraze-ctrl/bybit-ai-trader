@@ -33,6 +33,7 @@ concurrency:
 
 env:
   LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  POOLED_RUN: ${{ inputs.pooled_run }}
   PYTHONPATH: src
 
 jobs:
@@ -86,7 +87,12 @@ jobs:
           done
           python -c "import json; d=json.load(open('work/h1/coverage--1.json')); print(min(x['cutoff'] for x in d if x.get('ok')))" > work/cutoff.txt
       - name: Bybit's tier-1 maintenance margins (server relay)
-        run: python scripts/leverage_mmr.py "${APPR:-config/demo-approvals.json}" work/mmr.json "$LAB_SERVER" "${{ github.run_id }}" || echo '{}' > work/mmr.json
+        run: |
+          python scripts/leverage_mmr.py "${APPR:-config/demo-approvals.json}" work/mmr.json "$LAB_SERVER" "${{ github.run_id }}" || echo '{}' > work/mmr.json
+          if [ -n "${{ inputs.pooled_run }}" ] && [ ! -s work/risk_limits.json ]; then
+            # the relay accepts only runs on main: the tiers committed by the last run on main
+            cp research/portfolio-pooled/risk_limits.json work/risk_limits.json && touch work/no_relay
+          fi
       - name: The portfolio at 1x, 2x, 5x and 7x
         if: inputs.optimum != 'yes' && inputs.pooled != 'yes' && inputs.recheck != 'yes' && inputs.pooled_run == ''
         run: |
@@ -122,7 +128,13 @@ jobs:
           from aitrader.research import universe as U
           a = json.load(open(os.environ.get("APPR") or "config/demo-approvals.json"))
           inst = {c["pair"]: c for c in json.load(open("research/universe/instruments.json"))["crypto"]}
-          relay, now, folder = U.Relay(os.environ["LAB_SERVER"], os.environ["GITHUB_RUN_ID"]), int(time.time() * 1000), Path("work/uni/candles")
+          try:
+              relay = U.Relay(os.environ["LAB_SERVER"], os.environ["GITHUB_RUN_ID"])
+          except Exception as e:  # noqa: BLE001 – the relay accepts only runs on main
+              if os.environ.get("POOLED_RUN"):
+                  print("relay unavailable:", e); Path("work/no_relay").touch(); raise SystemExit(0)
+              raise
+          now, folder = int(time.time() * 1000), Path("work/uni/candles")
           U.TIMEFRAMES["1h"] = 60
           for p, sid in a["approved"].items():
               c, tf = inst.get(p), next(x["timeframe"] for x in a["coins"][p] if x["id"] == sid)

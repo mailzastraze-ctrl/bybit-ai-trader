@@ -44,7 +44,11 @@ def run(d: Path, run_id: str) -> None:
     cutoff = int(Path("work/cutoff.txt").read_text().strip())
     frm = dt.datetime.fromtimestamp(cutoff / 1000, dt.UTC).strftime("%Y-%m-%d")
     grid = ",".join(f"{x:g}" for x in proto["grid"])
+    no_relay = Path("work/no_relay").exists()
     for name, r in proto["runs"].items():
+        if no_relay and "bybit" in r["args"]:
+            print(f"{name}: Bybit's candles need the relay (main only) – skipped")
+            continue
         cmd = ["node", "screener/pooled.js", "--approvals", r.get("approvals") or str(DEMO), "--h1", "work/h1", "--bybit", "work/bybit",
                "--cache", "work/uni/candles", "--limits", "work/risk_limits.json", "--from", frm, "--lev", grid, *r["args"],
                "--out", str(d / f"result-{name}.json")]
@@ -104,6 +108,10 @@ def report(d: Path, run_id: str) -> None:
                 lines.append(f"| {p['pair'].split('/')[0]} | {p['entries']} | {p.get('liquidations', 0)} | {p.get('stop_beyond_liq', 0)} | "
                              f"{p['capped_liquidity']} | {_num(p['pnl'], 0)} |")
         lines.append("")
+    waiting = [proto["runs"][k]["label"] for k in proto["runs"] if k not in docs]
+    if waiting:
+        lines += ["## Ещё не посчитано", "", "Свечи и лимиты Bybit идут через сервер бота, а он принимает только прогоны из main. "
+                  "Эти варианты посчитаются после слияния:", "", *[f"- {x}" for x in waiting], ""]
     lines += ["## Оговорки", "", proto["caveats"], "", "Решения о торговле этот прогон не принимает: состав, 1/11 и 7x владелец задал до прогона."]
     (d / "RESULT.md").write_text("\n".join(lines) + "\n")
     summary = {k: {L: {f: doc["by"][L].get(f) for f in ("final", "final_usdt", "cagr", "maxdd", "worst_month", "liquidations",

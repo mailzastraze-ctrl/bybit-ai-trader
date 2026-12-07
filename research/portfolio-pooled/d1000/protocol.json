@@ -40,6 +40,24 @@
    ],
    "approvals": "research/portfolio-pooled/d1000/approvals-12.json"
   },
+  "exams_with_bel": {
+   "label": "12 стратегий с BEL, 1 000 USDT, цены экзаменов, до 31.10.2026 (для сравнения)",
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json",
+   "args": [
+    "--capital",
+    "1000"
+   ]
+  },
+  "exams_demo_capital": {
+   "label": "11 стратегий, 57 744 USDT, цены экзаменов, до 31.10.2026 (как прошлый тест, без BEL)",
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json",
+   "args": [
+    "--capital",
+    "57744",
+    "--exclude",
+    "BEL"
+   ]
+  },
   "stress": {
    "label": "11 стратегий, 1 000 USDT, стресс: издержки ×2, потолок 2,5 % часа",
    "args": [
@@ -135,5 +153,6 @@
  },
  "headline": "the «main» run at 7x: final wallet in USDT from 1 000, capital multiple, yearly return, worst drawdown, worst month, liquidations, entries whose stop lies beyond the liquidation price, profit factor; the same at the other leverages for context",
  "caveats": "the window holds the test years of our strategies and the selection years of ChatGPT's (MNT, SUI) – history overstates; at 1 000 USDT the liquidity cap binds only after the wallet has grown; Bybit's minimum order sizes are not modelled (at 1 000 USDT and 7x a new entry is ≈ 640 USDT of position, above them)",
- "not_decided_here": "nothing about trading: the owner fixed 11 strategies, 1/11 and 7x before the run"
+ "not_decided_here": "nothing about trading: the owner fixed 11 strategies, 1/11 and 7x before the run",
+ "relay": "Bybit's own candles and risk-limit tiers come through the live server's relay, which accepts only runs on main. A run elsewhere uses the tiers committed in research/portfolio-pooled/risk_limits.json (Bybit, 07.12.2026 00:53 UTC) and runs only the variants on the exams' prices; the variants on Bybit's candles wait for a run on main (amended 2026-12-07 ~13:20 UTC after the first attempt 47824336368 failed on the relay before any result)"
 }
