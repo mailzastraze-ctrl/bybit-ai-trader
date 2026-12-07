@@ -19,6 +19,9 @@ on:
       recheck:
         description: "yes: the one-wallet model on Bybit's own candles, variants against ChatGPT's figures (research/portfolio-pooled/recheck-protocol.json)"
         default: "no"
+      pooled_run:
+        description: "a folder with a registered protocol.json of one-wallet runs (e.g. research/portfolio-pooled/d1000); empty: none"
+        default: ""
 
 permissions:
   contents: write
@@ -30,6 +33,7 @@ concurrency:
 
 env:
   LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  POOLED_RUN: ${{ inputs.pooled_run }}
   PYTHONPATH: src
 
 jobs:
@@ -53,7 +57,14 @@ jobs:
       - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-8-none, restore-keys: uni-candles-8-}}
       - name: Candles of the demo's assets
         run: |
-          P=$(python -c "import json; print(','.join(json.load(open('config/demo-approvals.json'))['approved']))")
+          APPR=config/demo-approvals.json
+          if [ -n "${{ inputs.pooled_run }}" ]; then
+            python scripts/pooled_runs.py union "${{ inputs.pooled_run }}" work/approvals-data.json
+            APPR=work/approvals-data.json
+          fi
+          export APPR
+          echo "APPR=$APPR" >> "$GITHUB_ENV"
+          P=$(python -c "import json,sys; print(','.join(json.load(open(sys.argv[1]))['approved']))" "$APPR")
           python scripts/single1h_data.py --instruments research/universe/instruments.json --shard -1 --pairs "$P" \
             --candles work/uni/candles --out work/h1 --interval 1h --bybit-funding
           python - <<'PY'
@@ -66,7 +77,8 @@ jobs:
               doc = {k: pre[k] + rec[k] for k in ("t", "o", "h", "l", "c", "v")}
               doc["fund"] = {"t": pre["fund"]["t"] + rec["fund"]["t"], "r": pre["fund"]["r"] + rec["fund"]["r"]}
               f.with_name(f.name.replace("__recent", "__all")).write_text(json.dumps(doc | {"pair": rec["pair"]}, separators=(",", ":")))
-          a = json.load(open("config/demo-approvals.json"))
+          import os
+          a = json.load(open(os.environ.get("APPR") or "config/demo-approvals.json"))
           json.dump([c for p, sid in a["approved"].items() for c in a["coins"][p] if c["id"] == sid], open("work/cfg.json", "w"))
           PY
           for S in 0 1 2 4 5 6 7 8; do
@@ -75,9 +87,14 @@ jobs:
           done
           python -c "import json; d=json.load(open('work/h1/coverage--1.json')); print(min(x['cutoff'] for x in d if x.get('ok')))" > work/cutoff.txt
       - name: Bybit's tier-1 maintenance margins (server relay)
-        run: python scripts/leverage_mmr.py config/demo-approvals.json work/mmr.json "$LAB_SERVER" "${{ github.run_id }}" || echo '{}' > work/mmr.json
+        run: |
+          python scripts/leverage_mmr.py "${APPR:-config/demo-approvals.json}" work/mmr.json "$LAB_SERVER" "${{ github.run_id }}" || echo '{}' > work/mmr.json
+          if [ -n "${{ inputs.pooled_run }}" ] && [ ! -s work/risk_limits.json ]; then
+            # the relay accepts only runs on main: the tiers committed by the last run on main
+            cp research/portfolio-pooled/risk_limits.json work/risk_limits.json && touch work/no_relay
+          fi
       - name: The portfolio at 1x, 2x, 5x and 7x
-        if: inputs.optimum != 'yes' && inputs.pooled != 'yes' && inputs.recheck != 'yes'
+        if: inputs.optimum != 'yes' && inputs.pooled != 'yes' && inputs.recheck != 'yes' && inputs.pooled_run == ''
         run: |
           FROM=$(python -c "import datetime; print(datetime.datetime.fromtimestamp(int(open('work/cutoff.txt').read())/1000, datetime.UTC).strftime('%Y-%m-%d'))")
           node screener/leverage.js --approvals config/demo-approvals.json --h1 work/h1 --bybit work/bybit --mmr work/mmr.json \
@@ -86,7 +103,7 @@ jobs:
           cp work/risk_limits.json research/leverage7/risk_limits.json 2>/dev/null || true
           cat research/leverage7/RESULT.md >> "$GITHUB_STEP_SUMMARY"
       - name: The growth-optimal leverage (grid × windows × variants)
-        if: inputs.optimum == 'yes' && inputs.pooled != 'yes' && inputs.recheck != 'yes'
+        if: inputs.optimum == 'yes' && inputs.pooled != 'yes' && inputs.recheck != 'yes' && inputs.pooled_run == ''
         run: |
           FROM=$(python -c "import datetime; print(datetime.datetime.fromtimestamp(int(open('work/cutoff.txt').read())/1000, datetime.UTC).strftime('%Y-%m-%d'))")
           G=$(python -c "import json; print(','.join(f'{x:g}' for x in json.load(open('research/leverage-opt/protocol.json'))['grid']))")
@@ -103,15 +120,21 @@ jobs:
           python scripts/leverage_optimum.py research/leverage-opt "${{ github.run_id }}"
           cat research/leverage-opt/RESULT.md >> "$GITHUB_STEP_SUMMARY"
       - name: Bybit's own candles of the demo's strategies up to now (server relay; the cache stays read-only)
-        if: inputs.recheck == 'yes'
+        if: inputs.recheck == 'yes' || inputs.pooled_run != ''
         run: |
           python - <<'PY'
           import json, os, time
           from pathlib import Path
           from aitrader.research import universe as U
-          a = json.load(open("config/demo-approvals.json"))
+          a = json.load(open(os.environ.get("APPR") or "config/demo-approvals.json"))
           inst = {c["pair"]: c for c in json.load(open("research/universe/instruments.json"))["crypto"]}
-          relay, now, folder = U.Relay(os.environ["LAB_SERVER"], os.environ["GITHUB_RUN_ID"]), int(time.time() * 1000), Path("work/uni/candles")
+          try:
+              relay = U.Relay(os.environ["LAB_SERVER"], os.environ["GITHUB_RUN_ID"])
+          except Exception as e:  # noqa: BLE001 – the relay accepts only runs on main
+              if os.environ.get("POOLED_RUN"):
+                  print("relay unavailable:", e); Path("work/no_relay").touch(); raise SystemExit(0)
+              raise
+          now, folder = int(time.time() * 1000), Path("work/uni/candles")
           U.TIMEFRAMES["1h"] = 60
           for p, sid in a["approved"].items():
               c, tf = inst.get(p), next(x["timeframe"] for x in a["coins"][p] if x["id"] == sid)
@@ -129,8 +152,13 @@ jobs:
               except Exception as e:  # noqa: BLE001
                   print(p, "funding failed:", e)
           PY
+      - name: Registered one-wallet runs (pooled_run/protocol.json)
+        if: inputs.pooled_run != ''
+        run: |
+          python scripts/pooled_runs.py run "${{ inputs.pooled_run }}" "${{ github.run_id }}"
+          cat "${{ inputs.pooled_run }}/RESULT.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Recheck of ChatGPT's one-wallet figures (variants)
-        if: inputs.recheck == 'yes'
+        if: inputs.recheck == 'yes' && inputs.pooled_run == ''
         run: |
           FROM=$(python -c "import datetime; print(datetime.datetime.fromtimestamp(int(open('work/cutoff.txt').read())/1000, datetime.UTC).strftime('%Y-%m-%d'))")
           TO=$(python -c "import json; print(json.load(open('research/portfolio-pooled/recheck-protocol.json'))['to'])")
@@ -156,7 +184,7 @@ jobs:
           python scripts/pooled_recheck_report.py $R "${{ github.run_id }}"
           cat research/portfolio-pooled/RECHECK.md >> "$GITHUB_STEP_SUMMARY"
       - name: One wallet for all strategies (1/N of the realized capital), 1–7x
-        if: inputs.pooled == 'yes'
+        if: inputs.pooled == 'yes' && inputs.pooled_run == ''
         run: |
           FROM=$(python -c "import datetime; print(datetime.datetime.fromtimestamp(int(open('work/cutoff.txt').read())/1000, datetime.UTC).strftime('%Y-%m-%d'))")
           G=$(python -c "import json; print(','.join(f'{x:g}' for x in json.load(open('research/portfolio-pooled/protocol.json'))['grid']))")
@@ -171,7 +199,9 @@ jobs:
         run: |
           git config user.name "aitrader-research-lab"
           git config user.email "aitrader-research-lab@users.noreply.github.com"
-          if [ "${{ inputs.recheck }}" = "yes" ]; then
+          if [ -n "${{ inputs.pooled_run }}" ]; then
+            git add "${{ inputs.pooled_run }}"/RESULT.md "${{ inputs.pooled_run }}"/summary.json "${{ inputs.pooled_run }}"/result-*.json
+          elif [ "${{ inputs.recheck }}" = "yes" ]; then
             git add research/portfolio-pooled/RECHECK.md research/portfolio-pooled/recheck.json research/portfolio-pooled/recheck/*.json
             [ -f research/portfolio-pooled/risk_limits.json ] && git add research/portfolio-pooled/risk_limits.json
           elif [ "${{ inputs.pooled }}" = "yes" ]; then
@@ -184,4 +214,5 @@ jobs:
             [ -f research/leverage7/risk_limits.json ] && git add research/leverage7/risk_limits.json
           fi
           git commit -q -m "leverage: the demo's strategies at 1x–7x, run ${{ github.run_id }} [skip ci]" || exit 0
-          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done
+          B="${{ github.ref_name }}"  # results land on the branch the run was started from
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin "$B" && git push -q origin HEAD:"$B" && break; git rebase --abort 2>/dev/null; sleep 5; done

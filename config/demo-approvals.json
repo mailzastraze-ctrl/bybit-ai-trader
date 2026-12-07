@@ -1,8 +1,8 @@
 {
   "source_revision": "7e999b605d4b3dcc62b8d9a8c1e1734218c62095",
   "run_id": "47702217329",
-  "created": "2026-12-07T00:00:00Z",
-  "owner_decision": "07.12.2026 00:29 (Осло): «Сделай уже нормальную систему сохрани и количество монет чтобы торговля не была редкой … К 10 имеющимся нашим добавь минимум 2 стратегии от chat gpt» – the 10 of 06.12 (the 11 without LIT, another coin's data) plus ChatGPT's MNT MACD 2h and SUI RSI 12h (research/candidates/RESULT.md: not refuted on the candles before 2024; APT and ARB lost there)",
+  "created": "2026-12-07T12:50:00Z",
+  "owner_decision": "07.12.2026 13:40 (Осло): «Исключить BEL из новых входов. Оставить остальные 11 стратегий без изменений. Распределять маржу по 1/11 общего капитала. Сохранить 7x и коллективное реинвестирование» – the 12 of 07.12 00:29 without BEL RSI 1h. Before: 07.12.2026 00:29 (Осло): «Сделай уже нормальную систему сохрани и количество монет чтобы торговля не была редкой … К 10 имеющимся нашим добавь минимум 2 стратегии от chat gpt» – the 10 of 06.12 (the 11 without LIT, another coin's data) plus ChatGPT's MNT MACD 2h and SUI RSI 12h (research/candidates/RESULT.md: not refuted on the candles before 2024; APT and ARB lost there)",
   "sources": {
     "single": "research/single/result.json (2h–12h, chosen on the early history, tested on the Bybit years)",
     "single1h": "research/single1h/result.json run 47702217329 (1h, same; pooled correction over 535 checks)",
@@ -12,7 +12,6 @@
     "SKL/USDT:USDT": "uni-eb6b2d45c0",
     "VET/USDT:USDT": "uni-0050e75726",
     "OG/USDT:USDT": "uni-70ec7b4d36",
-    "BEL/USDT:USDT": "uni-480b16e390",
     "ARPA/USDT:USDT": "uni-0d81fda780",
     "UMA/USDT:USDT": "uni-5f012907f0",
     "JST/USDT:USDT": "uni-a88461bdce",
@@ -177,59 +176,6 @@
           "dd": 11.34
         },
         "source_id": "single1h-forward-mw-rsi_revert-1h-1289@OG"
-      }
-    ],
-    "BEL/USDT:USDT": [
-      {
-        "id": "uni-480b16e390",
-        "pair": "BEL/USDT:USDT",
-        "family": "rsi_revert",
-        "strategy": "rsi_revert",
-        "name": "RSI: возврат к среднему",
-        "timeframe": "1h",
-        "params": {
-          "len": 39,
-          "lower": 30,
-          "upper": 70,
-          "exitL": 40,
-          "exitS": 60,
-          "trend": 0
-        },
-        "exits": {
-          "sl": 2,
-          "tp": 3,
-          "tr": 3
-        },
-        "A": {
-          "trades": 39,
-          "pf": 3.174,
-          "net": 157.35,
-          "dd": 24.76,
-          "sharpe": 1.429,
-          "win": 74.36,
-          "tpm": 0.99,
-          "years": 3.28
-        },
-        "cagr": 33.42,
-        "calmar": 1.35,
-        "desk_score": 1.35,
-        "p_null": 0.0014,
-        "beats_luck": true,
-        "verdict": "✓✓ очень сильный",
-        "evidence": "research/single1h/result.json",
-        "test_window": {
-          "from": 1692698400000,
-          "to": 1796079600000,
-          "prices": "binance"
-        },
-        "chosen_on": {
-          "window": "early Binance history (before the first Bybit candle)",
-          "trades": 49,
-          "pf": 1.688,
-          "cagr": 30.59,
-          "dd": 24.89
-        },
-        "source_id": "single1h-forward-mw-rsi_revert-1h-1257@BEL"
       }
     ],
     "ARPA/USDT:USDT": [

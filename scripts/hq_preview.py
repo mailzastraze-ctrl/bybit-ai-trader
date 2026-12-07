@@ -168,15 +168,36 @@ def snap(pg, path: Path) -> None:
             time.sleep(3)
 
 
+def console_error(m) -> str:
+    """Chromium's text for a failed load is only "Failed to load resource: … status of 404 ()" – it does
+    not say which file (06.12: four such errors failed the preview three times and the missing files had
+    to be guessed). The message's location is the failed resource, so its address is appended."""
+    try:
+        url = (m.location or {}).get("url") or ""
+    except Exception:  # noqa: BLE001 – the address is a hint, never a reason to lose the error
+        url = ""
+    return f"{m.text} [{url}]" if url and url not in m.text else m.text
+
+
+def watch_failures(page, failed: list[str]) -> None:
+    """Every response with an error status and every request that never got one, with its address
+    (listed in console.txt and the log; the count of console errors still decides the result).
+    Requests the page itself cancelled by moving on (control room → 3D office) are not failures."""
+    page.on("response", lambda r: failed.append(f"{r.status} {r.request.method} {r.url}") if r.status >= 400 else None)
+    page.on("requestfailed", lambda r: None if "ERR_ABORTED" in str(r.failure or "")
+            else failed.append(f"no response ({r.failure}) {r.method} {r.url}"))
+
+
 def shoot(port: int, out: Path) -> int:
     from playwright.sync_api import sync_playwright
     out.mkdir(parents=True, exist_ok=True)
-    errors = []
+    errors, failed = [], []
     with sync_playwright() as pw:
         b = pw.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
         pg = b.new_page(viewport={"width": 1600, "height": 900}, http_credentials={"username": "admin", "password": "pw"})
-        pg.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+        pg.on("console", lambda m: errors.append(console_error(m)) if m.type == "error" else None)
         pg.on("pageerror", lambda e: errors.append(str(e)))
+        watch_failures(pg, failed)
         # control room (primary screen): desktop + phone
         pg.goto(f"http://127.0.0.1:{port}/", wait_until="load")
         pg.wait_for_function("window.__ready === true", timeout=60_000)
@@ -184,6 +205,7 @@ def shoot(port: int, out: Path) -> int:
         pg.screenshot(path=str(out / "control-room.png"), full_page=True)
         ph = b.new_page(viewport={"width": 420, "height": 900}, http_credentials={"username": "admin", "password": "pw"})
         ph.on("pageerror", lambda e: errors.append(str(e)))
+        watch_failures(ph, failed)
         ph.goto(f"http://127.0.0.1:{port}/", wait_until="load")
         ph.wait_for_function("window.__ready === true", timeout=60_000)
         time.sleep(2)
@@ -206,8 +228,13 @@ def shoot(port: int, out: Path) -> int:
             time.sleep(4)
             snap(pg, out / f"{name}.png")
         b.close()
-    (out / "console.txt").write_text("\n".join(errors) or "no errors")
+    text = "\n".join(errors) or "no errors"
+    if failed:
+        text += "\n\nfailed loads (address):\n" + "\n".join(dict.fromkeys(failed))
+    (out / "console.txt").write_text(text)
     print("console errors:", errors)
+    for f in dict.fromkeys(failed):
+        print("failed load:", f)
     return len([e for e in errors if "favicon" not in e])
 
 

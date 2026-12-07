@@ -1,5 +1,95 @@
 # CHANGELOG
 
+## 2026-12-07 — Demo roster: BEL off new entries, 11 strategies at 1/11 (owner's decision; deploy)
+
+Owner, 07.12.2026 13:40 Oslo: «Исключить BEL из новых входов. Оставить остальные 11 стратегий без изменений. Распределять
+маржу по 1/11 общего капитала. Сохранить 7x и коллективное реинвестирование». `config/demo-approvals.json` drops BEL RSI 1h
+39/30 (`uni-480b16e390`) from `approved` and `coins`; the other 11 configurations are byte-identical. N of the equal-margin
+mode is the number of admitted pairs (`manifest.entry_pairs()`), so each new entry now gets 1/11 of the wallet at 7x; the
+wallet stays one (profits and losses shared and reinvested). BEL's demo history stays in the statistics; an open BEL trade,
+if any, ends on its own stop, target or exit signal. Leverage, exits, exchange stops, kill-switch and demo-only unchanged.
+## 2026-12-07 — one-wallet test of the 11 strategies with a 1 000 USDT deposit (research only)
+
+Owner, 07.12.2026 13:40 Oslo: «… Сохранить 7x и коллективное реинвестирование. Повторить портфельный тест с депозитом $1 000».
+`leverage.yml` gets a `pooled_run` input: a folder with a protocol of one-wallet runs registered before the run
+(`scripts/pooled_runs.py` builds the union of the approvals the runs need, runs `screener/pooled.js` for each and writes
+`RESULT.md` / `summary.json`). First protocol `research/portfolio-pooled/d1000/protocol.json`: the 11 strategies (without BEL)
+at 1 000 USDT on Bybit's own candles 28.10.2023–05.12.2026 (main), on the exams' prices, under stress (costs ×2, 2.5 % of the
+hour), the 12 with BEL for comparison, the 11 at the previous test's 57 744 USDT and each calendar year; leverage grid 1–7x.
+Bybit's candles and risk-limit tiers come through the server's relay, which accepts only runs on main: a run on a branch uses
+the tiers committed on 07.12 00:53 UTC and computes only the exam-price variants (run 47825928639: 11 strategies, 1 000 USDT,
+7x, 28.10.2023–31.10.2026: 446 785 USDT, ×447, worst drawdown 21.3 %, worst month −10.0 %, 3 liquidations; with BEL ×384,
+drawdown 18.8 %, 5 liquidations, BEL −2 188 USDT with 2 of them). Control room: `static/pooledtest.js` (loaded from
+`classic.js`) shows `summary.json` in «Обзор» and «Лаборатория» – a deploy of the control room only; nothing trades.
+
+## 2026-12-07 — research-lab: the walk-forward search only by hand (owner: «Даю все разрешения»)
+
+The Freqtrade walk-forward search of `research-lab` (screen + 4 runners, ~17 runner-hours a run, 31 runs / 73 h in 3.5
+days) produced nothing that trades (the demo roster is fixed) and took the runners other workflows queue for; Autolab
+took over the search. Its `screen` and `run` jobs now run only with `search=true` (workflow_dispatch) and no longer chain
+the next run; every scheduled run (8 a day) still does prep with the daily labs, the forward test of the frozen book
+(`shadow` → server import, keeps `HEALTH … forward=` fresh) and the registry backup. Re-enable: start it with search=true.
+`railway.json` now also watches `.dockerignore` and itself: a change to what goes into the image rebuilds it. Railway
+decides with the watch list of the running deploy, so #140 itself was skipped; a comment in the `Dockerfile` (#141)
+deploys the slimmer image of #139 – one deploy, no trading change.
+
+## 2026-12-07 — Cleanup: lighter image and checkouts, shorter context files (owner's patch «REAL PERFORMANCE & PROJECT CLEANUP»)
+
+The server image copies only the research files the server reads (`.dockerignore`: `research/{imports,external,
+hypotheses,tradfi}`, `owner-demo-history.json`; 138 → 20 MB of research in the image); the CI image job mounts the three
+research folders its tests read. `research-lab` keeps 3 days of batch files instead of 14 (the live import goes through the
+lab API; older batches stay in git history and the registry): `research/imports` 119 files / 86 MB → 26 / 20 MB, the
+server's start-up import parses ~9× less; the working tree 153 → 89 MB for every checkout. Context files every session
+reads: `CLAUDE.md` 10.3 → 6.2 KB (same rules, a map of the project, the owner's exceptions in one list),
+`PROJECT_STATUS.md` 17.7 → 4.8 KB (current state only), `docs/COLLAB.md` 53 → 24 KB (last 10 journal entries; older in git
+history). Rollback point: commit `fc477d2`. No change to trading code, strategies, roster, sizing or leverage.
+
+## 2026-12-07 — Higher-timeframe signals no longer lost when the websocket is down (defect fix, owner's OK 12:38)
+
+07.12 02:25–04:15 UTC the Bybit websocket was down and every candle came by REST one second after its close. The hourly
+OG candle 02:00 read at 03:00:01 was not final (or not there yet); hourly candles are read again only at 04:00, after the
+2-candle window of the late-candle catch-up, so the OG entry signal of that candle was lost (SIGCHECK `missed=1`). Every
+demo strategy (1h–12h on the 15m bot) was exposed during such outages. Live, `ftbase._with_base_candles` now rebuilds the
+newest complete higher-timeframe candles from the bot's own 15m candles (read every 15 minutes): a missing candle is added,
+a not-final one corrected, so the signal fires on time or through the existing catch-up; with the websocket working both
+are the same candle and nothing changes; backtests unchanged. Each rebuilt candle is logged once («htf candle … rebuilt
+from the bot's 15m candles (exchange: …)»). No change to strategies, roster, sizing, leverage or exits.
+
+## 2026-12-07 — Autolab: autonomous research and self-learning lab (research only)
+
+Owner, 07.12.2026, global patch «AUTONOMOUS RESEARCH & SELF-LEARNING ENGINE»: «Прочти патч, проанализируй всё, составь
+план работы. Оптимизируй работу и приступай рационально по использованию.» `screener/auto/` turns the one-off single-asset
+searches into one continuous cycle on the same engine, rules, costs and 1h data: plan by a learner (Thompson sampling over
+genes and operators, a 15 % blind control group that sets the learner's weight, at least 25 % exploration) → 12 shards
+(successive halving R0/R1/R2 on the discovery window cut at 25.05.2025, error analysis with corrective A/B judged on V,
+ablation, PBO, deflated Sharpe, cost stress, neighbours, null histories, the sealed holdout 01.06.2025–30.11.2026 with
+every look counted, forward record after freeze) → learn (append-only memory, ledger, evidence packages, report). New logic:
+entries from 16 look-ahead-tested conditions (`prims.js`), research only (owner's exception recorded in `CLAUDE.md`).
+`autolab.yml` every 2 h with checkpoint/resume and recovery of an unfinished cycle; state on the branch `autolab-state`;
+`autolab-bench.yml` compares the old search and Autolab on the same data and budget, also on null histories.
+`tests/test_autolab.py`: no look-ahead, learner blind to holdout/forward, resume without loss or repeat, reproducible,
+nothing strong on null markets, the learner steers and finds a planted edge, gates not weaker, trading untouched.
+`scripts/trading_fingerprint.py` + `research/auto/trading-baseline.json`: the demo's trading files and facts before and
+after the patch. Holdout looks come from one queue across shards (one look per family: its best discovery member after
+maturing one cycle); long data holes are trimmed (continuous history after the last one) and rejected assets re-checked
+daily; tempered Thompson sampling; `scripts/daily_labs.py` dispatches autolab once a day if its cron did not run.
+First six cycles on real data (dev state): 89 searchable assets, 150 after the trimming fix, 84 k experiments; the
+learner's genomes passed T in 9.2 % of cases against 0.4 % for the blind control and V in 0.47 % against 0.006 % (much of it
+near relatives of earlier passers – hence one holdout look per family); weight 0.5 → 0.8; 6 holdout looks, none passed – no
+strategy claimed. Bench
+(`research/auto/bench/RESULT.md`, 83 assets, ~49 k strategies each): neither lab finds a strong strategy; the old search
+spends 168 holdout looks for 12 «candidates» and gets 7 from 150 looks on null histories (noise level), Autolab 13 / 4 looks
+and 0 / 0. A read-only control-room card «Автолаб» (`static/autolab.js`, loaded by `classic.js`). Nothing trades; no file
+under `src/` other than the card, `ft/`, `config/` changed.
+
+## 2026-12-07 — control-room preview names the files it could not load (tooling only)
+
+The `hq-preview` check failed three times on 06.12 with four «Failed to load resource: … status of 404 ()» errors that
+did not say which file was missing (the cards of #116/#119 went out before the lab had written their result files), so
+the files had to be guessed. `scripts/hq_preview.py` now appends each failed resource's address to its console error and
+lists every response with an error status and every request without a response (requests the page cancels itself by
+moving on are left out) in the log and in `docs/preview/console.txt`. What fails the check is unchanged: the number of
+console errors. No bot code, no deploy.
 ## 2026-12-07 — single-asset champions, cross-validated in both eras (research only)
 
 Owner, 07.12.2026 03:25 Oslo: «Продолжай искать стратегии не слабее наших 12-ти торгующих … около 20-30 надежных
