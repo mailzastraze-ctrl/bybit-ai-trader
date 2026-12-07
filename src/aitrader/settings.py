@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 MAX_LEVERAGE = 1.0  # owner's rule (2026-11-20): never trade with leverage
-EQUAL_DEMO_LEVERAGE = 2.0
+EQUAL_DEMO_LEVERAGE = 7.0  # demo only, owner 07.12.2026 02:38 Oslo: «Вот и ставь 7 плечо на демо торговлю» (was 2x since 06.12)
 
 
 def equal_demo_margin(config: dict) -> bool:

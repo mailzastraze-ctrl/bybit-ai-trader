@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-07 — demo leverage 7x (owner's decision)
+
+Owner, 07.12.2026 02:38 Oslo: «Вот и ставь 7 плечо на демо торговлю и не спорь со мной». `EQUAL_DEMO_LEVERAGE` 2.0 → 7.0
+and `config/trade.json` `max_leverage` 2 → 7: each admitted strategy still gets 1/N of the wallet as margin, now at 7x
+(never above what Bybit allows for the position). New entries only: open trades keep the leverage they opened with. The
+roster, the strategies' parameters, exchange stops, the kill-switch and the demo-only rule are unchanged; real money stays
+1x. History before the decision: `research/portfolio-pooled/RECHECK.md` (one wallet, Bybit candles 28.10.2023–05.12.2026:
+7x ×18,2, worst drawdown 20,2 %, 8 liquidations; 3,5x the highest leverage without one).
+
 ## 2026-12-07 — one-wallet recheck: sensitivity to the liquidity assumptions (research only)
 
 The recheck (run 47727994293) matched ChatGPT's drawdowns, profit factor, the last leverage without liquidations (3.5x)

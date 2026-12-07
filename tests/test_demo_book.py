@@ -35,6 +35,10 @@ def test_equal_margin_uses_unique_pairs_and_reloads_as_assignments_change(tmp_pa
     assert stake(minimum=7100) == 0
     assert st.leverage(pairs[0], None, 100, 1, 50, "s0", "long") == 2
     assert st.leverage(pairs[0], None, 100, 1, 1.5, "s0", "long") == 1.5
+    st7 = AIPortfolio({"aitrader": {"manifest_path": str(path), "stake_mode": "equal_demo_margin", "max_leverage": 7},
+                       "runmode": RunMode.LIVE, "exchange": {"demo_trading": True}})
+    assert st7.leverage(pairs[0], None, 100, 1, 50, "s0", "long") == 7      # owner 07.12: 7x on demo
+    assert st7.leverage(pairs[0], None, 100, 1, 5, "s0", "long") == 5       # never above what Bybit allows
     assert st.leverage(pairs[0], None, 100, 1, 50, "exec-test-1", "long") == 1
 
     m.sleeves.append(sleeve(9, "NEW/USDT:USDT"))
@@ -113,7 +117,7 @@ def test_demo_book_exposes_active_coin_with_no_trades_and_old_exit_owner(tmp_pat
     options = {"exchange": {"demo_trading": True}, "aitrader": {"stake_mode": "equal_demo_margin"}}
     book = demo.overview(reg, m, positions, True, True, options, 1000.)
     assert (book["state"], book["pairs"], book["strategies"], book["closing"], book["open_positions"]) == ("ready", 1, 1, 1, 1)
-    assert book["target_margin"] == 1000. and book["target_notional"] == 2000.
+    assert book["target_margin"] == 1000. and book["target_notional"] == 7000.   # 7x on demo (owner 07.12)
     a, b = book["rows"]
     assert a["id"] == "s0" and a["admits_entry"] and a["position"] is None
     assert b["id"] == "s1" and b["status"] == "closing" and b["position"]["profit_abs"] == 12
