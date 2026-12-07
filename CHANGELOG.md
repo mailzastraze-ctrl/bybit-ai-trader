@@ -7,8 +7,9 @@ days) produced nothing that trades (the demo roster is fixed) and took the runne
 took over the search. Its `screen` and `run` jobs now run only with `search=true` (workflow_dispatch) and no longer chain
 the next run; every scheduled run (8 a day) still does prep with the daily labs, the forward test of the frozen book
 (`shadow` → server import, keeps `HEALTH … forward=` fresh) and the registry backup. Re-enable: start it with search=true.
-`railway.json` now also watches `.dockerignore` and itself: a change to what goes into the image rebuilds it (the slimmer
-image of #139 goes live with this merge – one deploy, no trading change).
+`railway.json` now also watches `.dockerignore` and itself: a change to what goes into the image rebuilds it. Railway
+decides with the watch list of the running deploy, so #140 itself was skipped; a comment in the `Dockerfile` (#141)
+deploys the slimmer image of #139 – one deploy, no trading change.
 
 ## 2026-12-07 — Cleanup: lighter image and checkouts, shorter context files (owner's patch «REAL PERFORMANCE & PROJECT CLEANUP»)
 
