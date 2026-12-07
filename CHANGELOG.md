@@ -90,6 +90,27 @@ the files had to be guessed. `scripts/hq_preview.py` now appends each failed res
 lists every response with an error status and every request without a response (requests the page cancels itself by
 moving on are left out) in the log and in `docs/preview/console.txt`. What fails the check is unchanged: the number of
 console errors. No bot code, no deploy.
+## 2026-12-07 — single-asset champions, cross-validated in both eras (research only)
+
+Owner, 07.12.2026 03:25 Oslo: «Продолжай искать стратегии не слабее наших 12-ти торгующих … около 20-30 надежных
+стратегий». Every single-asset run so far tested a pick once (one era chooses, the other judges); three Bybit years hold
+too few trades for most real edges to pass the correction. `single-cv.yml` (protocol registered before the run:
+`research/single-cv/protocol.json`) runs two folds on every asset with ≥ 2 searched years in both eras: each of the 10
+rules' best configuration (1h–12h) chosen on the early history and frozen on the Bybit years, and chosen on the Bybit
+years and frozen on the early history, both against 1 000 / 10 000 null histories. A hypothesis (asset × rule) passes
+«✓✓ двойная проверка» when both folds hold on their own (≥ 20 trades, net > 0, profit ÷ loss ≥ 1.3, luck ≤ 5 %), Fisher's
+combined luck chance is ≤ 0.1 % and Benjamini–Hochberg significant at q = 0.1 over every hypothesis. Both folds also get
+the unchanged single verdicts and enter `research/single-pooled.json`. `screener/single.js`: `--group family` (one pick
+per rule over its timeframes) and `--only FILE`. Nothing trades; no server change.
+Results (runs on the branch `claude/single-cv-20261207`): per rule (47737014059, 930 hypotheses) 5 «✓✓ двойная проверка», all
+on demo coins (JST ×2, SKL ×2, BNB). Per rule × timeframe (47746361503, 4 650 hypotheses, registered as «per_timeframe» before
+its run): 6 «✓✓» (JST ×2, SKL ×2, OG, ZEC – all on demo) and 13 «✓ двойная» (both eras hold, combined ≤ 1 %; luck alone would
+give ≤ 2.8), 9 of them on new coins: XMR Z-score 12h, IOST EMA 6h, KAVA Z-score 1h, ETH RSI 6h, RVN Z-score 2h, SOL MACD 12h,
+ATOM MACD 6h, SHIB1000 RSI 1h, ROSE MACD 6h. Floor refinement (47750227752, `scripts/single_refine.py`, `single-refine.yml`,
+registered before the run): the picks at the 10 000-null floor measured with 100 000 nulls – SKL Z-score 1h 0.001 % and JST
+Bollinger 2h 0.004 % now pass their own runs' correction; SOL MACD 2h (fold 2) 0.012 %, above the 0.004 % threshold. The
+«✓ двойная» luck estimate in the reports is the exact one (both folds judged × 0.22 %), not the m × 1 % ceiling. Control room
+(`masssearch.js`, read-only): «Двойная проверка» in «Обзор» and «Лаборатория».
 
 ## 2026-12-07 — demo leverage 7x (owner's decision)
 

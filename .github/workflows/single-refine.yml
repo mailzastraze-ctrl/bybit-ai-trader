@@ -1,0 +1,60 @@
+name: single-refine
+# Floor refinement of the cross-validated runs (research/single-cv/protocol.json «floor_refine», registered before the run):
+# every judged pick at the 10 000-null floor (luck ≤ 0.01 %) measured again on its own test window against 100 000 nulls;
+# the run's verdicts are recomputed. Research only: nothing trades, no redeploy.
+on:
+  workflow_dispatch:
+  push:   # the branch run: touch research/single-cv/refine.trigger
+    branches: [claude/single-cv-20261207]
+    paths: [research/single-cv/refine.trigger]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: single-refine
+  cancel-in-progress: false
+
+jobs:
+  refine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-0-none, restore-keys: uni-candles-0-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-1-none, restore-keys: uni-candles-1-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-2-none, restore-keys: uni-candles-2-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-3-none, restore-keys: uni-candles-3-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-4-none, restore-keys: uni-candles-4-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-5-none, restore-keys: uni-candles-5-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-6-none, restore-keys: uni-candles-6-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-7-none, restore-keys: uni-candles-7-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-8-none, restore-keys: uni-candles-8-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-9-none, restore-keys: uni-candles-9-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-10-none, restore-keys: uni-candles-10-}}
+      - {uses: actions/cache/restore@v4, with: {path: work/uni/candles, key: uni-candles-11-none, restore-keys: uni-candles-11-}}
+      - name: The picks at the floor and their 1h candles (same data as the run)
+        run: |
+          python scripts/single_refine.py list research work/refine
+          python scripts/single1h_data.py --instruments research/universe/instruments.json --extra research/newassets/list.json \
+            --shard -1 --pairs "$(cat work/refine/pairs.txt)" --candles work/uni/candles --out work/h1 --interval 1h
+      - name: 100 000 nulls on each pick's own test window
+        run: |
+          node screener/prehistory.js --configs work/refine/refine-forward.json --data work/h1 --suffix recent --base 60 --min-days 365 \
+            --nulls 100000 --workers $(nproc) --out work/refine/refine-forward-exam.json
+          node screener/prehistory.js --configs work/refine/refine-reverse.json --data work/h1 --suffix pre --base 60 --min-days 365 \
+            --nulls 100000 --workers $(nproc) --out work/refine/refine-reverse-exam.json
+      - name: Verdicts recomputed, commit to the branch
+        run: |
+          python scripts/single_refine.py apply research work/refine "${{ github.run_id }}"
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          python scripts/single_pooled.py
+          git add research/single-cv-tf/result.json research/single-cv-tf-rev/result.json research/single-cv/refine.json research/single-pooled.json
+          git commit -q -m "single-cv: floor refinement, 100 000 nulls, run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; git rebase --abort 2>/dev/null; sleep 5; done

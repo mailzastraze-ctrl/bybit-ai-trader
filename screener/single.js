@@ -20,6 +20,8 @@
  * v2, 1h (--base 60 --tfs 1h; research/single1h/protocol.json): the data are 1h candles (scripts/single1h_data.py), the
  * one timeframe is 1h – about twice the trades of a 2h strategy in the same years.
  * v3 (--base 15 --tfs 15m; --max-days N: only assets with fewer judged days than N, e.g. 1–2 early years).
+ * Cross-validation (research/single-cv/protocol.json): --group family keeps the best configuration of each rule over all
+ * its timeframes (--keep 10 = every rule); --only FILE searches only the assets another stage-1 file searched.
  */
 'use strict';
 const fs = require('fs');
@@ -96,11 +98,11 @@ function coinJob(j, opt) {
       }
     }
   }
-  // the best by Sharpe, at most one per rule × timeframe
+  // the best by Sharpe, at most one per rule × timeframe (--group family: one per rule over all its timeframes)
   cands.sort((x, y) => y.early.sharpe - x.early.sharpe);
   const seen = new Set();
   for (const c of cands) {
-    const k = `${c.strategy}|${c.timeframe}`;
+    const k = opt.group === 'family' ? c.strategy : `${c.strategy}|${c.timeframe}`;
     if (seen.has(k)) continue;
     seen.add(k);
     out.picks.push({ ...c, pair: j.pair });
@@ -122,10 +124,13 @@ if (isMainThread && require.main === module) {
   // --skip FILE: assets that already had the early-history test (research/single/picks.json, ≥ 730 days) are left out
   const skip = new Set();
   if (opt.skip && fs.existsSync(opt.skip)) for (const c of JSON.parse(fs.readFileSync(opt.skip, 'utf8')).coins || []) if (c.tested) skip.add(c.pair);
+  // --only FILE: only the assets another stage-1 file searched (cross-validation: fold 2 on fold 1's assets)
+  const only = opt.only ? new Set() : null;
+  if (only && fs.existsSync(opt.only)) for (const c of JSON.parse(fs.readFileSync(opt.only, 'utf8')).coins || []) if (c.tested) only.add(c.pair);
   const jobs = fs.readdirSync(opt.data).filter((f) => f.endsWith(suffix)).map((f) => {
     const file = path.join(opt.data, f);
     return { file, pair: JSON.parse(fs.readFileSync(file, 'utf8')).pair || f.replace(suffix, '') };
-  }).filter((j) => !skip.has(j.pair));
+  }).filter((j) => !skip.has(j.pair) && (!only || only.has(j.pair)));
   const out = { created: new Date().toISOString(), per: opt.per, keep: opt.keep, coins: [] };
   const t0 = Date.now();
   const finish = () => {

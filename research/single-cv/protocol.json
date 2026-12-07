@@ -1,0 +1,34 @@
+{
+ "name": "Single-asset champions, cross-validated in both eras («одиночные чемпионы: перекрёстная проверка»)",
+ "registered": "2026-12-07 ~02:45 UTC, before the first run",
+ "owner": "07.12.2026 03:25 (Осло): «Продолжай искать стратегии не слабее наших 12-ти торгующих. В идеале как я уже говорил нам иметь около 20-30 надежных стратегий в идеале, чтобы участить торговлю.»",
+ "why": "every single-asset run so far tested each pick once: chosen on one era, judged on the other. Three Bybit years hold 30–185 trades per strategy, too few for most real edges to pass the correction. A rule type that is chosen on the early years and holds on the Bybit years, and is chosen on the Bybit years and holds on the early years, has two independent out-of-sample tests (two-fold cross-validation). One trade per coin on demo: new strategies help only on coins the demo does not trade yet.",
+ "data": "scripts/single1h_data.py, 1h candles of Binance's public archive, the same asset as on Bybit (unchanged from research/single1h/protocol.json): PAIR__pre = the early history before the cutoff, PAIR__recent = the Bybit years from the cutoff on (Binance prices)",
+ "hypotheses": "fixed before any test: every asset whose search found ≥ 730 judged days in both windows × the screen's 10 rules (zscore, bb_revert, rsi_revert, macd, ema_cross, supertrend, adx_di, stoch, hma_trend, donchian). H(asset, rule) = «this rule type has an out-of-sample edge on this asset in both eras». A missing pick or test counts as a failed fold, never as a smaller family.",
+ "fold1": "screener/single.js --window early --base 60 --tfs 1h,2h,4h,6h,12h --min-days 730 --per 3000 --group family --keep 10: on the early history only, the best configuration by Sharpe of each rule over its timeframes (candidate rules unchanged: ≥ 30 trades, net > 0, profit factor ≥ 1.3, drawdown ≤ 35 %, both halves earn); each pick frozen on the Bybit years (screener/prehistory.js --suffix recent --min-days 365) against 1 000 null histories, picks ≤ 5 % again against 10 000",
+ "fold2": "the same search on the Bybit years only (--window recent, only the assets fold 1 searched), each pick frozen on the early history (--suffix pre --min-days 365), 1 000 nulls, ≤ 5 % again with 10 000",
+ "fold_holds": "≥ 20 trades in the test, net > 0, profit ÷ loss ≥ 1.3, luck chance ≤ 5 %",
+ "verdicts": {
+  "cv_very_strong": "«✓✓ двойная проверка»: both folds hold, Fisher's combined luck chance p_cv ≤ 0.1 % and Benjamini–Hochberg significant at q = 0.1 over every hypothesis of the run (failed folds count with p_cv = 1)",
+  "cv_strong": "«✓ двойная»: both folds hold and p_cv ≤ 1 % (no correction)",
+  "classic": "each fold is also judged alone with the unchanged single-asset verdicts (research/single/protocol.json; BH q = 0.1 over its own picks); fold 1 rows → research/single-cv/result.json (mode forward), fold 2 rows → research/single-cv-rev/result.json (mode reverse), so scripts/single_pooled.py counts them in its pooled views"
+ },
+ "strategy_to_trade": "the fold-1 configuration (chosen on the early years, judged on the Bybit years – the recent era and the timeframe the bot would trade); fold 2 only confirms the rule type on that asset",
+ "why_p_cv_stricter": "Fisher's combination assumes the two folds independent; each fold's test window is the other fold's search window, so the combined threshold is 0.1 % (ten times stricter than a single test's 1 %) and both folds must hold on their own",
+ "caveats": "the Bybit years were the test of earlier runs (for other strategies) and the early years their search window; Binance prices stand in for Bybit's; survivorship (today's list); illiquid coins may cost more than the engine's fees and slippage",
+ "not_decided_here": "nothing trades; the demo roster is the owner's (CLAUDE.md: new strategies only on top, after the exam and his word)",
+ "per_timeframe": {
+  "registered": "2026-12-07 ~03:40 UTC, after the first cross-validated run (47737014059), before its own run",
+  "why": "the first run chose one configuration per rule over all its timeframes; on several assets the two folds then chose different timeframes (OG: a 2h RSI on the early years, the 1h RSI that held on the Bybit years), so a rule that holds on one timeframe in both eras could fail as a hypothesis. Here the hypothesis is asset × rule × timeframe.",
+  "hypotheses": "every asset both folds searched × the 10 rules × the 5 timeframes (1h, 2h, 4h, 6h, 12h) – the full grid, fixed before the run; missing picks and failed tests count with p_cv = 1. Chosen after seeing earlier results that hinted at 1h/2h pairs (OG, ONT, AAVE, KAVA): that is why the correction runs over the whole grid, never over a chosen part of it.",
+  "search": "single.js without --group (the default: the best per rule × timeframe) and --keep 50; everything else as the first run: 3 000 draws, the same candidate rules, 1 000 nulls, ≤ 5 % again with 10 000",
+  "verdicts": "unchanged: both folds hold (≥ 20 trades, net > 0, profit ÷ loss ≥ 1.3, luck ≤ 5 %), Fisher's p_cv ≤ 0.1 % and BH q = 0.1 over the whole grid → «✓✓ двойная проверка»; p_cv ≤ 1 % → «✓ двойная»",
+  "out": "research/single-cv-tf/ (fold 1, mode forward; RESULT.md, cv.json) and research/single-cv-tf-rev/ (fold 2, mode reverse); both folds enter scripts/single_pooled.py like every run"
+ },
+ "floor_refine": {
+  "registered": "2026-12-07 ~04:58 UTC, after the per-timeframe run (47746361503), before its own run",
+  "why": "10 000 null histories cannot show a luck chance below 0.01 %; in a run of 2 316 checks the correction's first rank needs ≤ 0.0043 %, so a pick at the floor can never pass its own run's correction however strong it is (SOL MACD 2h, fold 2: 228 trades, luck at the floor)",
+  "rule": "every judged pick of research/single-cv-tf/ and research/single-cv-tf-rev/ at the floor (luck ≤ 0.01 % with 10 000 nulls, ≥ 20 trades, net > 0) – on demo coins or not – is measured again on its own test window against 100 000 null histories (screener/prehistory.js, the same null generator, seeds continue the same sequence); the refined luck chance replaces the 10 000-null one in that run's result.json, and the run's verdicts (BH q = 0.1 over all its judged picks) are recomputed. Nothing else changes; the cross-validated verdicts are left as they are (the refined values only lower p_cv).",
+  "out": "research/single-cv-tf*/result.json (p_null, p_null_10k, nulls), research/single-cv/refine.json"
+ }
+}
