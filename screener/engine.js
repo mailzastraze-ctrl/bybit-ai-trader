@@ -600,7 +600,7 @@ function backtest(d, sg, st, o) {
 
   let cash = +s.capital;
   let pos = 0, qty = 0, entryPx = 0, entryIdx = -1, entryFee = 0, tradeFund = 0, eqAtEntry = 0, notional0 = 0, margin0 = 0;
-  let sl = NaN, tp = NaN, trail = NaN, trailK = NaN, hiW = 0, loW = 0;
+  let sl = NaN, tp = NaN, trail = NaN, trailK = NaN, hiW = 0, loW = 0, stop0 = NaN;
   let pendExit = false, pendEnter = 0, pendSig = -1;
   let totalFees = 0, totalFund = 0, barsIn = 0, ruined = false;
 
@@ -627,7 +627,7 @@ function backtest(d, sg, st, o) {
     eqAtEntry = cash;
     cash -= fee; totalFees += fee;
     pos = dir; qty = q; entryPx = px; entryIdx = i; entryFee = fee; tradeFund = 0; notional0 = notional; margin0 = notional / Lev;
-    sl = stop; tp = NaN; trail = NaN; trailK = NaN;
+    sl = stop; stop0 = stop; tp = NaN; trail = NaN; trailK = NaN;
     if (s.tpType === 'pct' && s.tpValue > 0) tp = px * (1 + dir * s.tpValue / 100);
     else if (s.tpType === 'atr' && isNum(a) && s.tpValue > 0) tp = px + dir * s.tpValue * a;
     else if (s.tpType === 'rr' && isNum(stop) && s.tpValue > 0) tp = px + dir * s.tpValue * Math.abs(px - stop);
@@ -658,6 +658,7 @@ function backtest(d, sg, st, o) {
       dir: pos, ei: entryIdx, et: T[entryIdx], ep: entryPx, xi: i, xt: T[i], xp: px, qty, notional: notional0,
       pnl, pct: eqAtEntry > 0 ? pnl / eqAtEntry * 100 : 0, fees: entryFee + exitFee, fund: tradeFund,
       reason, bars: i - entryIdx, mae: Math.min(0, mae), mfe: Math.max(0, mfe),
+      sd: isNum(stop0) && entryPx > 0 ? Math.abs(entryPx - stop0) / entryPx * 100 : null,   // initial stop distance, %
     });
     pos = 0; qty = 0; sl = NaN; tp = NaN; trail = NaN;
   }

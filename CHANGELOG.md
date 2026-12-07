@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-07 — recheck of ChatGPT's one-wallet figures (research only)
+
+Owner, 07.12.2026 01:56: «Независимо перепроверь результаты именно на модели общего кошелька. Состав и параметры стратегий
+не меняй.» `pooled.js` gains `--src bybit` (Bybit's own candles of each strategy's timeframe in the window, the Binance
+series only as warm-up), `--to`, `--liq-mode day` and `--cost-mult`; a liquidation now uses the maintenance margin of the
+risk-limit tier the position falls into (the engine is run once per tier margin), and every run reports the profit factor
+and the entries whose stop lies beyond the liquidation price (the engine records each trade's initial stop distance).
+`leverage.yml` input `recheck=yes` runs seven pre-registered variants (`research/portfolio-pooled/recheck-protocol.json`)
+and writes `RECHECK.md`. Nothing trades; the demo keeps 2x.
+
 ## 2026-12-07 — one-wallet model: per-strategy liquidity figures (research only)
 
 The first run capped more than half of the entries at 2x by liquidity. `pooled.js` now reports per strategy the entries,
