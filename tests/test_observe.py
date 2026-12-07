@@ -124,3 +124,99 @@ def test_post_mortem_runs_on_the_registry_and_keeps_verdicts(tmp_path):
     assert out["trades"]["11"]["status"] == "done" and out["summary"]["protective"]["better"] == 1
     observe.postmortem(reg, FT())
     assert FT.calls == 1  # a finished verdict is not recomputed
+
+
+# ---------------------------------------------------------------------------- SIGCHECK without restart dependence
+# Owner, 07.12.2026: «Исправить зависимость SIGCHECK от перезапусков». Signals come from Bybit's final candles of the
+# strategy's own timeframe and every verdict is kept in a ledger: a restart can neither add nor erase a past «missed».
+
+def _sig_candles(now, n=300, tf_min=60):
+    """Closed 1h candles ending before `now` with one sharp drop and recovery (an RSI cross back above the floor),
+    plus the open candle that Bybit also returns."""
+    import math
+    end = int(now.timestamp() * 1000) // (tf_min * 60_000) * (tf_min * 60_000)
+    rows = []
+    for i in range(n + 1):
+        t = end - (n - i) * tf_min * 60_000
+        c = 100 + 3 * math.sin(i / 9)
+        if i in (n - 12, n - 11):
+            c -= 25
+        rows.append([t, c, c + 0.5, c - 0.5, c, 1000.0])
+    return rows
+
+
+def _sleeve():
+    from aitrader.manifest import Sleeve
+    return Sleeve(id="uni-test", family="rsi_revert", params={"rsi_len": 5, "rsi_lower": 20, "rsi_exit": 5, "rsi_trend": 0},
+                  pairs=["OG/USDT:USDT"], timeframe="1h")
+
+
+def test_exchange_frames_use_closed_exchange_candles_of_the_strategy_timeframe():
+    from aitrader.web import chart
+    now = utcnow()
+    rows = _sig_candles(now)
+    chart._cache.clear()
+    frames = observe.exchange_frames([_sleeve()], ["OG/USDT:USDT"], now, fetch=lambda *a: rows)
+    data = frames["OG/USDT:USDT"]["data"]
+    assert frames["OG/USDT:USDT"]["source"] == "exchange" and data
+    for date, lo, sh, tag in data:
+        close = observe.parse_dt(date) + timedelta(minutes=15)
+        assert tag == "uni-test" and lo + sh == 1
+        assert close <= now and close.minute == 0   # the 1h candle's close, never the open candle
+    assert observe.exchange_frames([_sleeve()], ["BTC/USDT:USDT"], now, fetch=lambda *a: rows) == {}
+
+
+def test_ledger_keeps_every_verdict_through_restarts_and_only_upgrades():
+    now = utcnow().replace(second=0, microsecond=0)
+    since = now - timedelta(days=1)
+    close = now - timedelta(hours=3)
+    rec = {"key": f"OG|s|{iso(close)}|long", "close": iso(close), "pair": "OG/USDT:USDT", "tag": "s"}
+    fresh = {**rec, "key": "fresh", "close": iso(now - timedelta(minutes=10)), "v": "missed"}
+    led, tot = observe.ledger_merge({}, [{**rec, "v": "missed"}, fresh], now, since)
+    assert tot["signals"] == 1 and tot["missed"] == 1 and tot["missed_by"] == {"OG:s": 1} and "fresh" not in led
+    # a restart rebuilt the candles and the signal is gone: the verdict stays
+    led, tot = observe.ledger_merge(led, [], now + timedelta(hours=1), since)
+    assert tot["signals"] == 1 and tot["missed"] == 1 and tot["not_seen_now"] == 1
+    # the trade recorded later upgrades it; nothing downgrades a taken signal
+    led, tot = observe.ledger_merge(led, [{**rec, "v": "taken"}], now + timedelta(hours=2), since)
+    assert tot["taken"] == 1 and tot["missed"] == 0 and tot["upgraded"] == 1
+    led, tot = observe.ledger_merge(led, [{**rec, "v": "missed"}], now + timedelta(hours=3), since)
+    assert tot["taken"] == 1 and tot["missed"] == 0
+    # a signal judged after a restart that the bot's old candles never showed is judged once, like any other
+    other = {**rec, "key": "other", "v": "busy"}
+    led, tot = observe.ledger_merge(led, [other], now + timedelta(hours=3), since)
+    assert tot["signals"] == 2 and tot["busy"] == 1
+    # older than the window: out of the totals, dropped from the ledger a day later
+    led, tot = observe.ledger_merge(led, [], now + timedelta(days=1), now + timedelta(hours=-2))
+    assert tot["signals"] == 0
+    led, _ = observe.ledger_merge(led, [], now + timedelta(days=3), now + timedelta(days=2))
+    assert led == {}
+
+
+def test_run_signal_check_is_the_same_before_and_after_a_restart(tmp_path):
+    from aitrader.registry import Registry
+    from aitrader.web import chart
+    reg = Registry(tmp_path / "r.db")
+    now = utcnow().replace(second=0, microsecond=0)
+    rows = _sig_candles(now)
+
+    class Bot:   # the bot's own candles: before the restart they show a stale signal, after it nothing
+        def __init__(self, data):
+            self.data = data
+
+        def pair_candles(self, pair, tf, limit):
+            return {"columns": ["date", "enter_long", "enter_short", "enter_tag"], "data": self.data}
+
+    stale = [[iso(now - timedelta(hours=5, minutes=15)), 1, 0, "uni-test"]]
+    chart._cache.clear()
+    a = observe.run_signal_check(reg, Bot(stale), ["OG/USDT:USDT"], [], now, sleeves=[_sleeve()], fetch=lambda *x: rows)
+    chart._cache.clear()
+    b = observe.run_signal_check(reg, Bot([]), ["OG/USDT:USDT"], [], now + timedelta(minutes=30), sleeves=[_sleeve()],
+                                 fetch=lambda *x: rows)
+    keys = ("signals", "taken", "busy", "blocked", "missed", "missed_by")
+    assert a["source"] == "exchange 1/1" and a["signals"] >= 1
+    assert {k: a[k] for k in keys} == {k: b[k] for k in keys}
+    assert "source=exchange 1/1" in observe.sigcheck_line(reg)
+    # without strategies (old call) nothing changes: the bot's candles, no ledger
+    c = observe.run_signal_check(reg, Bot(stale), ["OG/USDT:USDT"], [], now)
+    assert "source" not in c and c["signals"] == 1

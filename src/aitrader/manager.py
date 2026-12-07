@@ -249,7 +249,8 @@ def main() -> None:
                 last_sc = parse_dt((reg.kv_get("sigcheck") or {}).get("ts"))
                 if up and man is not None and (last_sc is None or (utcnow() - last_sc).total_seconds() >= 3600):
                     try:  # hourly: every signal on the bot's own candles since the experiment start vs entries made
-                        observe.run_signal_check(reg, ft, man.all_pairs(), open_trades)
+                        observe.run_signal_check(reg, ft, man.all_pairs(), open_trades,
+                                                 sleeves=[x for x in man.sleeves if x.accept_entries])
                     except Exception as e:  # noqa: BLE001 – observation must never break the loop
                         log.info("signal check failed: %s", e)
                 try:  # observation only: missed signals and how many independent bets are open
