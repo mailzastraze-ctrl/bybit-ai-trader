@@ -23,9 +23,24 @@ ROOT = Path(__file__).resolve().parents[1]
 SID = "uni-eb93b51347"
 
 
+# the archived configuration as the universe exam of 05.12 recorded it (research/universe/best.json; the production
+# image does not carry research/, so the row is kept here and compared with the archive where it exists)
+ROW = {"id": SID, "pair": "MNT/USDT:USDT", "strategy": "external_frozen", "family": "external_frozen", "timeframe": "2h",
+       "params": {"model": "macd_adx", "fast": 14, "slow": 34, "signal": 9, "zero": 1, "adx": 20},
+       "exits": {"sl": 2, "tp": 2, "tr": 3, "hold": 500}, "beats_luck": True}
+
+
 def _row() -> dict:
-    best = json.loads((ROOT / "research/universe/best.json").read_text())
-    return next(r for r in best["coins"]["MNT/USDT:USDT"] if r["id"] == SID)
+    return dict(ROW)
+
+
+def test_the_row_is_the_archived_one():
+    f = ROOT / "research/universe/best.json"
+    if not f.exists():
+        pytest.skip("research/ is not in the production image")
+    best = json.loads(f.read_text())
+    arch = next(r for r in best["coins"]["MNT/USDT:USDT"] if r["id"] == SID)
+    assert {k: arch[k] for k in ROW} == ROW
 
 
 def _candles(n: int = 3000, seed: int = 7) -> pd.DataFrame:
