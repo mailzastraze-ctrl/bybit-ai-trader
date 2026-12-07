@@ -68,6 +68,13 @@ jobs:
           path: work/uni/candles
           key: uni-candles-${{ matrix.shard }}-latest
           restore-keys: uni-candles-${{ matrix.shard }}-
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q requests
+      - name: 1h candles for the demo's 1h strategies the cache does not hold yet (server relay)
+        run: |
+          mkdir -p work/uni/candles
+          python -m aitrader.research.universe candles-1h --out work/uni --shard ${{ matrix.shard }} --configs work/eh/configs.json || true
       - name: Every configuration of the shard, every trade
         run: |
           mkdir -p work/uni/candles work/eh/out

@@ -409,6 +409,16 @@ def merge(raw_docs: list[dict], listing: dict | None = None, run_id: str = "", q
 CFG_KEYS = ("id", "pair", "timeframe", "strategy", "name", "params", "exits", "holdout_from", "screen_at")
 
 
+def demo_1h_pairs(path: Path = Path("config/demo-approvals.json")) -> set[str]:
+    """The pairs of the demo's approved 1h strategies (their backtest charts need 1h candles)."""
+    try:
+        doc = json.loads(path.read_text())
+    except (OSError, ValueError):
+        return set()
+    return {p for p, sid in (doc.get("approved") or {}).items()
+            for c in (doc.get("coins") or {}).get(p) or [] if c.get("id") == sid and c.get("timeframe") == "1h"}
+
+
 def history_plan(best: dict | None, book: list[dict] | None) -> dict:
     """The configurations to backtest, in the shape of best.json (`coins`: pair → configurations):
     the committed screen result plus the server's `engine_book` (what the desks trade now)."""
@@ -444,7 +454,7 @@ def history_merge(docs: list[dict]) -> dict:
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["list", "candles", "merge", "history-plan", "history-merge"])
+    ap.add_argument("cmd", choices=["list", "candles", "candles-1h", "merge", "history-plan", "history-merge"])
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--server", default=os.environ.get("LAB_SERVER", ""))
     ap.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID", ""))
@@ -453,6 +463,8 @@ def main() -> None:
     ap.add_argument("--raw", type=Path, help="merge: folder with raw-*.json shard results")
     ap.add_argument("--import", dest="do_import", action="store_true", help="merge: send the result to the server")
     ap.add_argument("--best", type=Path, help="history-plan: research/universe/best.json")
+    ap.add_argument("--configs", type=Path, help="candles-1h: the history plan (work/eh/configs.json)")
+    ap.add_argument("--list", type=Path, default=Path("research/universe/instruments.json"), help="candles-1h: the instruments")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     now_ms = int(time.time() * 1000)
@@ -472,6 +484,7 @@ def main() -> None:
         candidate_path = Path("research/market-audit-next/candidates.json")
         extra_1h = {x["pair"] for x in json.loads(candidate_path.read_text())["candidates"]
                     if x["timeframe"] == "1h"} if candidate_path.exists() else set()
+        extra_1h |= demo_1h_pairs()   # the demo's 1h strategies need 1h candles for their charts (desk-history.yml)
         for c in coins:
             for tf in (*TIMEFRAMES, *(("1h",) if c["pair"] in extra_1h else ())):
                 if tf == "1h":
@@ -495,6 +508,29 @@ def main() -> None:
             if f.name not in keep:
                 f.unlink()
         log.info("shard %d: %d coins, %d series, %d failed", a.shard, len(coins), n, len(failed))
+        return
+    if a.cmd == "candles-1h":
+        # desk-history.yml: a 1h configuration whose 1h candles the screen's cache does not hold yet (a strategy that
+        # just joined the demo) gets them here, so its chart is computed in this run (the cache itself stays read-only)
+        plan = json.loads(a.configs.read_text()) if a.configs and a.configs.exists() else {}
+        want = {p for p, xs in (plan.get("coins") or {}).items() for x in xs or [] if x.get("timeframe") == "1h"}
+        doc = json.loads(a.list.read_text())
+        coins = [c for c in doc.get("crypto") or [] if c.get("shard") == a.shard and c["pair"] in want
+                 and not (a.out / "candles" / series_file(c["pair"], "1h")).exists()]
+        if not coins:
+            log.info("shard %d: every 1h configuration has its candles", a.shard)
+            return
+        relay = Relay(a.server, a.run_id)
+        TIMEFRAMES["1h"] = 60
+        try:
+            for c in coins:
+                try:
+                    download(relay, c, "1h", a.out / "candles", now_ms)
+                except Exception as e:  # noqa: BLE001 – one coin never stops the shard
+                    log.warning("candles %s 1h: %s", c["symbol"], e)
+        finally:
+            TIMEFRAMES.pop("1h", None)
+        log.info("shard %d: 1h candles for %s", a.shard, ", ".join(c["symbol"] for c in coins))
         return
     if a.cmd == "history-plan":
         best = json.loads(a.best.read_text()) if a.best and a.best.exists() else {}

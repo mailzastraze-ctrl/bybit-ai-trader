@@ -226,3 +226,14 @@ def test_tradfi_lane_rows_with_their_backtest_year(reg):
     assert row["pair"] == XAU and row["id"] == "xau-macd-12h" and row["timeframe"] == "12h"
     assert row["bt"]["trades"] == 2 and row["bt"]["pf"] == 5.0 and row["position"]["side"] == "short"
     assert row["name"].startswith("Золото")
+
+
+def test_engine_book_includes_every_approved_demo_strategy(reg):
+    """Owner, 07.12.2026: every strategy that joins the company gets its backtest chart (desk-history.yml)."""
+    approvals = {"created": "2026-12-07T00:00:00Z", "approved": {AAA: "uni-new"}, "coins": {AAA: [
+        {"id": "uni-new", "pair": AAA, "strategy": "zscore", "name": "Z-score", "timeframe": "1h",
+         "params": {"len": 20, "entry": 3.5, "exit": 0.25}, "exits": {"sl": 3, "tp": 4, "tr": 0}}]}}
+    book = {c["id"]: c for c in lab.engine_book(reg, approvals)}
+    assert book["uni-new"]["timeframe"] == "1h" and book["uni-new"]["pair"] == AAA
+    assert book["uni-new"]["params"] == {"len": 20, "entry": 3.5, "exit": 0.25} and book["uni-new"]["screen_at"] == "2026-12-07T00:00:00Z"
+    assert "uni-new" not in {c["id"] for c in lab.engine_book(reg)}

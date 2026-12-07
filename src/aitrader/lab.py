@@ -147,7 +147,7 @@ def build_state(s: Settings, reg: Registry) -> dict:
         "universe": reg.kv_get("universe"),
         "shadow": _book_scheduled(reg),
         "history": history_book(reg, tradfi_max=getattr(s.lifecycle, "tradfi_max", 60)),
-        "engine_book": engine_book(reg),
+        "engine_book": engine_book(reg, demo_approvals.snapshot(s.config_dir)),
         "external_tests": external_tests(reg),
         "screen_tested": screen_tested(reg),
     }
@@ -225,9 +225,11 @@ def tradfi_demo_pairs(c: dict, tradfi_max: int = 60) -> list[str]:
     return [p for p in (c.get("demo_pairs", c.get("pairs")) or []) if tradfi.is_tradfi(p)]
 
 
-def engine_book(reg: Registry) -> list[dict]:
+def engine_book(reg: Registry, approvals: dict | None = None) -> list[dict]:
     """Universe configurations whose engine backtest the charts need (desk-history.yml): every one on
-    the screen's list of best per coin and every one a desk trades (a later screen may have dropped it)."""
+    the screen's list of best per coin, every one a desk trades (a later screen may have dropped it) and every
+    strategy the demo admits (config/demo-approvals.json – owner, 07.12.2026: «добавь уже наконец для абсолютно всех
+    стратегий график доходности … он не добавляется автоматически … когда стратегия добавляется в компанию»)."""
     from aitrader import desks as D
     from aitrader.lifecycle import OWNER_DEMO
     keys = ("id", "pair", "timeframe", "strategy", "name", "params", "exits", "holdout_from")
@@ -250,6 +252,11 @@ def engine_book(reg: Registry) -> list[dict]:
                 out[sid] = {"id": sid, "pair": pair, "timeframe": o["timeframe"], "strategy": eng["strategy"],
                             "name": eng.get("name"), "params": eng.get("params") or {}, "exits": eng.get("exits") or {},
                             "screen_at": r.get("created")}
+    approved = (approvals or {}).get("approved") or {}
+    for pair, sid in approved.items():
+        c = next((x for x in ((approvals or {}).get("coins") or {}).get(pair) or [] if isinstance(x, dict) and x.get("id") == sid), None)
+        if c and c.get("strategy") and c.get("timeframe") and sid not in out:
+            out[sid] = {k: c.get(k) for k in keys} | {"pair": pair, "screen_at": (approvals or {}).get("created")}
     for sid, (pair, timeframe, _method) in OWNER_DEMO.items():
         row = reg.one("SELECT oos, pairs FROM strategies WHERE id=? AND stage != 'retired'", (sid,))
         if row and row["pairs"] == [pair]:
