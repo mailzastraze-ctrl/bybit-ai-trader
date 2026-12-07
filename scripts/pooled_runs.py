@@ -50,7 +50,7 @@ def run(d: Path, run_id: str) -> None:
             print(f"{name}: Bybit's candles need the relay (main only) – skipped")
             continue
         cmd = ["node", "screener/pooled.js", "--approvals", r.get("approvals") or str(DEMO), "--h1", "work/h1", "--bybit", "work/bybit",
-               "--cache", "work/uni/candles", "--limits", "work/risk_limits.json", "--from", frm, "--lev", grid, *r["args"],
+               "--cache", "work/uni/candles", "--m15", "work/m15", "--limits", "work/risk_limits.json", "--from", frm, "--lev", grid, *r["args"],
                "--out", str(d / f"result-{name}.json")]
         print("::group::" + name, flush=True)
         subprocess.run(cmd, check=True)
@@ -100,7 +100,7 @@ def report(d: Path, run_id: str) -> None:
         lines += [f"## {proto['runs'][k]['label']}", "", f"Окно {first['from_day']} — {first['to_day']}, стратегий {doc['n']}"
                   + (f", нет данных: {', '.join(doc['missing'])}" if doc.get("missing") else "") + ".", "", HEAD]
         lines += [_row(L, by[L], doc["capital"]) for L in sorted(by, key=float)]
-        if k in ("main", "with_bel") and "7" in by:
+        if (k in ("main", "with_bel") or proto["runs"][k].get("per")) and "7" in by:
             per = by["7"].get("per") or []
             lines += ["", "По стратегиям при 7x:", "", "| Стратегия | Входов | Ликвидаций | Стоп дальше ликвидации | Урезано ликвидностью | "
                       "Прибыль в кошелёк, USDT |", "|---|---|---|---|---|---|"]

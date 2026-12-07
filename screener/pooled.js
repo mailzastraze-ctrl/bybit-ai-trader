@@ -29,7 +29,7 @@
  * liquidation price and the profit factor of the wallet's trades.
  *
  *   node screener/pooled.js --approvals F --h1 DIR --bybit DIR --cache DIR --limits F --from YYYY-MM-DD
- *        --capital 57744 --lev 1,1.5,…,7 [--liq-share 0.05] [--exclude MNT] [--src bybit] [--to D] [--liq-mode day]
+ *        [--m15 DIR] --capital 57744 --lev 1,1.5,…,7 [--liq-share 0.05] [--exclude MNT] [--src bybit] [--to D] [--liq-mode day]
  *        [--cost-mult 2] --out F
  */
 'use strict';
@@ -40,7 +40,7 @@ const S = require('./screen.js');
 const P = require('./prehistory.js');
 
 const WARM = 300;
-const TFM = { '1h': 60, '2h': 120, '4h': 240, '6h': 360, '12h': 720 };
+const TFM = { '15m': 15, '1h': 60, '2h': 120, '4h': 240, '6h': 360, '12h': 720 };
 const DAY = 864e5, H = 36e5;
 const NOTIONAL = 1e6;   // the engine's fixed position (returns are taken per unit of position)
 
@@ -52,7 +52,8 @@ function opts() {
 
 function load(o, pair, tf) {
   const b = P.base(pair);
-  for (const [dir, suffix, baseMin] of [[o.h1, 'all', 60], [o.bybit, 'recent', 120]]) {
+  // --m15 DIR: Binance's 15m series of the 15m strategies (research/portfolio-pooled/cand: Bybit's 15m candles are not cached)
+  for (const [dir, suffix, baseMin] of [[o.h1, 'all', 60], [o.bybit, 'recent', 120], [o.m15, 'all', 15]]) {
     const f = dir && path.join(dir, `${b}__${suffix}.json`);
     if (!f || !fs.existsSync(f)) continue;
     const k = TFM[tf] / baseMin;
@@ -61,7 +62,7 @@ function load(o, pair, tf) {
     const d = P.aggregate(raw, k, baseMin * 60e3);
     const iv = String(TFM[tf]);
     if (raw.fund && raw.fund.t && raw.fund.t.length) d._fund = E.prepare(d, raw.fund.t, raw.fund.r, iv).fundBar;
-    return { d, iv, source: suffix === 'all' ? 'binance-1h' : 'bybit-2h' };
+    return { d, iv, source: suffix === 'all' ? `binance-${baseMin === 15 ? '15m' : '1h'}` : 'bybit-2h' };
   }
   return null;
 }

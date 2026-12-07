@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-07 — candidates for the aggressive system: the one-wallet test of 11 + each of 7 «✓ двойная» (research)
+
+Owner, 07.12.2026 15:21 Oslo: «Запусти этот тест.» – on the proposal to test 1INCH Bollinger 15m, IOST EMA 6h, SOL MACD 12h,
+ETH RSI 6h, KAVA Z-score 1h, RVN Z-score 2h and AVAX RSI 15m (fold-1 configurations of `research/single-cv-tf/` and
+`research/single-cv15/`) against the demo's 11 in the one-wallet model. Protocol `research/portfolio-pooled/cand/protocol.json`,
+registered before the run: 27 runs at 7x, 1 000 USDT, Bybit candles to 06.12.2026 – the 11, 11 + each candidate, 11 + all 7,
+each also under stress (costs ×2, 2.5 % of the hour) and over the last 12 months; the rule «усиливает систему» (no liquidation
+and no stop beyond liquidation of the candidate, final ≥ and drawdown ≤ +2 pp vs the 11, stress final ≥, last-12-months
+final ≥) is fixed in the protocol. `screener/pooled.js` takes `--m15` (Binance's 15m prices for 15m strategies, Bybit's 15m
+candles are not cached); `leverage.yml` fetches them for the 15m pairs of a `pooled_run`. Nothing trades differently: the
+roster is the owner's word.
+
 ## 2026-12-07 — single-asset champions on 15m, cross-validated in both eras (research; control-room deploy)
 
 Owner, 07.12.2026 13:40 Oslo: «продолжай поиск очень сильных и надёжных стратегий которые проходят все тесты, добавляй их в

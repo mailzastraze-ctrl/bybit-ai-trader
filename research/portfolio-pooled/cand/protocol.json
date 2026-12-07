@@ -1,0 +1,466 @@
+{
+ "name": "Кандидаты в агрессивную систему: 11 стратегий демо + каждый из 7 «✓ двойная», общий кошелёк, 1 000 USDT, 7x",
+ "registered": "2026-12-07 ~14:45 UTC, before the run",
+ "owner": "07.12.2026 15:21 (Осло): «Запусти этот тест.» – на предложение проверить 1INCH Bollinger 15m, IOST EMA 6h, SOL MACD 12h, ETH RSI 6h, KAVA Z-score 1h, RVN Z-score 2h и AVAX RSI 15m тестом общего кошелька против 11 стратегий демо",
+ "model": "screener/pooled.js exactly as research/portfolio-pooled/d1000/protocol.json (one wallet, margin = realized wallet ÷ N, N = the strategies of the run, so a candidate dilutes the others; Bybit risk-limit tiers, 5 % of the previous hour's turnover, square-root impact, fees, slippage, Bybit funding, liquidation on the bar's extreme). New: 15m strategies (1INCH, AVAX) – Bybit's 15m candles are not in the cache, so these two run on Binance's 15m prices of the same asset (the prices of their exam); every other strategy on Bybit's candles as in d1000.",
+ "candidates": {
+  "1INCH": "single-cv15-forward-mw-bb_revert-15m-31@1INCH",
+  "AVAX": "single-cv15-forward-mw-rsi_revert-15m-677@AVAX",
+  "IOST": "single-cv-tf-forward-mw-ema_cross-6h-410@IOST",
+  "SOL": "single-cv-tf-forward-mw-macd-12h-1402@SOL",
+  "ETH": "single-cv-tf-forward-mw-rsi_revert-6h-656@ETH",
+  "KAVA": "single-cv-tf-forward-mw-zscore-1h-152@KAVA",
+  "RVN": "single-cv-tf-forward-mw-zscore-2h-54@RVN"
+ },
+ "rule": "A candidate «усиливает систему» only if all four hold at 7x: (1) the candidate itself: 0 liquidations and 0 entries with the stop beyond the liquidation price (plus_C, per-strategy); (2) main: final of plus_C ≥ base and worst drawdown of plus_C ≤ base + 2 percentage points; (3) stress: final of stress_plus_C ≥ stress_base; (4) last 12 months: final of last12_plus_C ≥ last12_base. all7 is reported, not judged. The test decides nothing about trading: adding any strategy to the demo is the owner's word (CLAUDE.md, roster rule).",
+ "grid": [
+  7
+ ],
+ "to": "2026-12-06",
+ "runs": {
+  "base": {
+   "label": "11 стратегий демо",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--exclude",
+    "BEL,1INCH,AVAX,IOST,SOL,ETH,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json",
+   "per": true
+  },
+  "plus_1INCH": {
+   "label": "11 + 1INCH",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--exclude",
+    "BEL,AVAX,IOST,SOL,ETH,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json",
+   "per": true
+  },
+  "plus_AVAX": {
+   "label": "11 + AVAX",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--exclude",
+    "BEL,1INCH,IOST,SOL,ETH,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json",
+   "per": true
+  },
+  "plus_IOST": {
+   "label": "11 + IOST",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--exclude",
+    "BEL,1INCH,AVAX,SOL,ETH,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json",
+   "per": true
+  },
+  "plus_SOL": {
+   "label": "11 + SOL",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--exclude",
+    "BEL,1INCH,AVAX,IOST,ETH,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json",
+   "per": true
+  },
+  "plus_ETH": {
+   "label": "11 + ETH",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--exclude",
+    "BEL,1INCH,AVAX,IOST,SOL,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json",
+   "per": true
+  },
+  "plus_KAVA": {
+   "label": "11 + KAVA",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--exclude",
+    "BEL,1INCH,AVAX,IOST,SOL,ETH,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json",
+   "per": true
+  },
+  "plus_RVN": {
+   "label": "11 + RVN",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--exclude",
+    "BEL,1INCH,AVAX,IOST,SOL,ETH,KAVA"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json",
+   "per": true
+  },
+  "all7": {
+   "label": "11 + все 7 кандидатов",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--exclude",
+    "BEL"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json",
+   "per": true
+  },
+  "stress_base": {
+   "label": "11 стратегий демо, стресс: издержки ×2, потолок 2,5 % часа",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--cost-mult",
+    "2",
+    "--liq-share",
+    "0.025",
+    "--exclude",
+    "BEL,1INCH,AVAX,IOST,SOL,ETH,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "stress_plus_1INCH": {
+   "label": "11 + 1INCH, стресс: издержки ×2, потолок 2,5 % часа",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--cost-mult",
+    "2",
+    "--liq-share",
+    "0.025",
+    "--exclude",
+    "BEL,AVAX,IOST,SOL,ETH,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "stress_plus_AVAX": {
+   "label": "11 + AVAX, стресс: издержки ×2, потолок 2,5 % часа",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--cost-mult",
+    "2",
+    "--liq-share",
+    "0.025",
+    "--exclude",
+    "BEL,1INCH,IOST,SOL,ETH,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "stress_plus_IOST": {
+   "label": "11 + IOST, стресс: издержки ×2, потолок 2,5 % часа",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--cost-mult",
+    "2",
+    "--liq-share",
+    "0.025",
+    "--exclude",
+    "BEL,1INCH,AVAX,SOL,ETH,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "stress_plus_SOL": {
+   "label": "11 + SOL, стресс: издержки ×2, потолок 2,5 % часа",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--cost-mult",
+    "2",
+    "--liq-share",
+    "0.025",
+    "--exclude",
+    "BEL,1INCH,AVAX,IOST,ETH,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "stress_plus_ETH": {
+   "label": "11 + ETH, стресс: издержки ×2, потолок 2,5 % часа",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--cost-mult",
+    "2",
+    "--liq-share",
+    "0.025",
+    "--exclude",
+    "BEL,1INCH,AVAX,IOST,SOL,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "stress_plus_KAVA": {
+   "label": "11 + KAVA, стресс: издержки ×2, потолок 2,5 % часа",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--cost-mult",
+    "2",
+    "--liq-share",
+    "0.025",
+    "--exclude",
+    "BEL,1INCH,AVAX,IOST,SOL,ETH,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "stress_plus_RVN": {
+   "label": "11 + RVN, стресс: издержки ×2, потолок 2,5 % часа",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--cost-mult",
+    "2",
+    "--liq-share",
+    "0.025",
+    "--exclude",
+    "BEL,1INCH,AVAX,IOST,SOL,ETH,KAVA"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "stress_all7": {
+   "label": "11 + все 7 кандидатов, стресс: издержки ×2, потолок 2,5 % часа",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--cost-mult",
+    "2",
+    "--liq-share",
+    "0.025",
+    "--exclude",
+    "BEL"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json",
+   "per": true
+  },
+  "last12_base": {
+   "label": "11 стратегий демо, последние 12 месяцев (07.12.2025–05.12.2026)",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--from",
+    "2025-12-06",
+    "--exclude",
+    "BEL,1INCH,AVAX,IOST,SOL,ETH,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "last12_plus_1INCH": {
+   "label": "11 + 1INCH, последние 12 месяцев (07.12.2025–05.12.2026)",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--from",
+    "2025-12-06",
+    "--exclude",
+    "BEL,AVAX,IOST,SOL,ETH,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "last12_plus_AVAX": {
+   "label": "11 + AVAX, последние 12 месяцев (07.12.2025–05.12.2026)",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--from",
+    "2025-12-06",
+    "--exclude",
+    "BEL,1INCH,IOST,SOL,ETH,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "last12_plus_IOST": {
+   "label": "11 + IOST, последние 12 месяцев (07.12.2025–05.12.2026)",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--from",
+    "2025-12-06",
+    "--exclude",
+    "BEL,1INCH,AVAX,SOL,ETH,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "last12_plus_SOL": {
+   "label": "11 + SOL, последние 12 месяцев (07.12.2025–05.12.2026)",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--from",
+    "2025-12-06",
+    "--exclude",
+    "BEL,1INCH,AVAX,IOST,ETH,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "last12_plus_ETH": {
+   "label": "11 + ETH, последние 12 месяцев (07.12.2025–05.12.2026)",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--from",
+    "2025-12-06",
+    "--exclude",
+    "BEL,1INCH,AVAX,IOST,SOL,KAVA,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "last12_plus_KAVA": {
+   "label": "11 + KAVA, последние 12 месяцев (07.12.2025–05.12.2026)",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--from",
+    "2025-12-06",
+    "--exclude",
+    "BEL,1INCH,AVAX,IOST,SOL,ETH,RVN"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "last12_plus_RVN": {
+   "label": "11 + RVN, последние 12 месяцев (07.12.2025–05.12.2026)",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--from",
+    "2025-12-06",
+    "--exclude",
+    "BEL,1INCH,AVAX,IOST,SOL,ETH,KAVA"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json"
+  },
+  "last12_all7": {
+   "label": "11 + все 7 кандидатов, последние 12 месяцев (07.12.2025–05.12.2026)",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--from",
+    "2025-12-06",
+    "--exclude",
+    "BEL"
+   ],
+   "approvals": "research/portfolio-pooled/cand/approvals.json",
+   "per": true
+  }
+ },
+ "caveats": "Кандидаты отобраны двойной проверкой, в которой годы Bybit были окном проверки для настройки 1 и окном выбора для настройки 2; на демо берётся настройка 1, но сам выбор «кого проверять» видел эти годы. Около 1 из 5 стратегий уровня «✓ двойная» может быть везением. 1INCH и AVAX — на ценах Binance 15m. Минимальные размеры ордеров Bybit не учтены. Семь сравнений с одной базой: одно «усиливает» может выпасть случайно."
+}
