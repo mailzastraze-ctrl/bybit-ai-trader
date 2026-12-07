@@ -29,6 +29,7 @@ LABS: dict[str, tuple[str, tuple[str, ...]]] = {
     "classic-lab.yml": ("07:53", ()),
     "shadow.yml": ("05:41", ("universe-screen.yml",)),   # MACD 12h shadow (owner, 06.12.2026), reads the screen's candles
     "shadow-stocks.yml": ("06:11", ("universe-screen.yml",)),   # stock shadow (owner, 06.12.2026), after the day's screen
+    "autolab.yml": ("01:41", ()),   # Autolab (owner, 07.12.2026): its own cron runs every 2 h; this is the daily safety net
 }
 API = "https://api.github.com"
 

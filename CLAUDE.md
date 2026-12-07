@@ -67,6 +67,13 @@ The owner runs several Claude sessions on this project (trading system, 3D offic
   those confirmations, fresh windows and a weekly rolling exam, `docs/FLOW.md`; research and shadow forward only,
   outside the lab's search that feeds the desks and outside `src/**` except its read-only control-room page and the
   liquidation recorder; nothing of it trades on demo without his explicit OK.)
+  (Owner's exception, 07.12.2026, in the chat that ran his global patch «AUTONOMOUS RESEARCH & SELF-LEARNING ENGINE»:
+  «Прочти патч, проанализируй всё, составь план работы. Оптимизируй работу и приступай рационально по использованию.» –
+  the patch asks to «генерировать новые торговые логики»: Autolab – entries built from 16 conditions, the bot-twin
+  filters, a learner that steers the search, `docs/AUTOLAB.md`, `research/auto/protocol.json`; research only, outside the
+  lab's search that feeds the desks and outside `src/**` except its read-only control-room page; its state lives on the
+  branches `autolab-state` / `autolab-state-dev` (the lab's own, no agent pushes there); nothing of it trades on demo
+  without his explicit OK.)
 
 ## Before merging
 - `ruff check src ft tests` and `pytest -q` locally.

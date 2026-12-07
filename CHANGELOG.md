@@ -11,6 +11,33 @@ a not-final one corrected, so the signal fires on time or through the existing c
 are the same candle and nothing changes; backtests unchanged. Each rebuilt candle is logged once («htf candle … rebuilt
 from the bot's 15m candles (exchange: …)»). No change to strategies, roster, sizing, leverage or exits.
 
+## 2026-12-07 — Autolab: autonomous research and self-learning lab (research only)
+
+Owner, 07.12.2026, global patch «AUTONOMOUS RESEARCH & SELF-LEARNING ENGINE»: «Прочти патч, проанализируй всё, составь
+план работы. Оптимизируй работу и приступай рационально по использованию.» `screener/auto/` turns the one-off single-asset
+searches into one continuous cycle on the same engine, rules, costs and 1h data: plan by a learner (Thompson sampling over
+genes and operators, a 15 % blind control group that sets the learner's weight, at least 25 % exploration) → 12 shards
+(successive halving R0/R1/R2 on the discovery window cut at 25.05.2025, error analysis with corrective A/B judged on V,
+ablation, PBO, deflated Sharpe, cost stress, neighbours, null histories, the sealed holdout 01.06.2025–30.11.2026 with
+every look counted, forward record after freeze) → learn (append-only memory, ledger, evidence packages, report). New logic:
+entries from 16 look-ahead-tested conditions (`prims.js`), research only (owner's exception recorded in `CLAUDE.md`).
+`autolab.yml` every 2 h with checkpoint/resume and recovery of an unfinished cycle; state on the branch `autolab-state`;
+`autolab-bench.yml` compares the old search and Autolab on the same data and budget, also on null histories.
+`tests/test_autolab.py`: no look-ahead, learner blind to holdout/forward, resume without loss or repeat, reproducible,
+nothing strong on null markets, the learner steers and finds a planted edge, gates not weaker, trading untouched.
+`scripts/trading_fingerprint.py` + `research/auto/trading-baseline.json`: the demo's trading files and facts before and
+after the patch. Holdout looks come from one queue across shards (one look per family: its best discovery member after
+maturing one cycle); long data holes are trimmed (continuous history after the last one) and rejected assets re-checked
+daily; tempered Thompson sampling; `scripts/daily_labs.py` dispatches autolab once a day if its cron did not run.
+First six cycles on real data (dev state): 89 searchable assets, 150 after the trimming fix, 84 k experiments; the
+learner's genomes passed T in 9.2 % of cases against 0.4 % for the blind control and V in 0.47 % against 0.006 % (much of it
+near relatives of earlier passers – hence one holdout look per family); weight 0.5 → 0.8; 6 holdout looks, none passed – no
+strategy claimed. Bench
+(`research/auto/bench/RESULT.md`, 83 assets, ~49 k strategies each): neither lab finds a strong strategy; the old search
+spends 168 holdout looks for 12 «candidates» and gets 7 from 150 looks on null histories (noise level), Autolab 13 / 4 looks
+and 0 / 0. A read-only control-room card «Автолаб» (`static/autolab.js`, loaded by `classic.js`). Nothing trades; no file
+under `src/` other than the card, `ft/`, `config/` changed.
+
 ## 2026-12-07 — control-room preview names the files it could not load (tooling only)
 
 The `hq-preview` check failed three times on 06.12 with four «Failed to load resource: … status of 404 ()» errors that

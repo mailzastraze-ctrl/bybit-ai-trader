@@ -1,0 +1,102 @@
+name: autolab-bench
+# Old lab vs new lab on the same data and the same budget (owner's patch, 07.12.2026, §8; docs/AUTOLAB.md §Сравнение).
+# Each shard: its assets' 1h candles (the autolab cache), the old single-asset search (screener/single.js procedure)
+# and Autolab with the same number of planned genomes, both judged by the same sealed-holdout exam; then the same on
+# null histories of the same assets (no predictability: anything «strong» there is a false proof).
+# Research only: nothing trades, no redeploy, no server import.
+on:
+  workflow_dispatch:
+    inputs:
+      per:
+        description: "Genomes per asset for each lab"
+        default: "600"
+  push:
+    branches: ["claude/autolab-*"]
+    paths: ["research/auto/bench.trigger"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: autolab-bench
+  cancel-in-progress: false
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests
+      - run: echo "MONTH=$(date -u +%Y%m)" >> "$GITHUB_ENV"
+      - id: h1
+        uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-${{ matrix.shard }}-${{ env.MONTH }}
+      - uses: actions/cache/restore@v4
+        if: steps.h1.outputs.cache-hit != 'true'
+        with:
+          path: work/uni/candles
+          key: uni-candles-${{ matrix.shard }}-none
+          restore-keys: uni-candles-${{ matrix.shard }}-
+      - uses: actions/cache/restore@v4
+        if: steps.h1.outputs.cache-hit != 'true'
+        with:
+          path: work/na/candles
+          key: na-candles-${{ matrix.shard }}-none
+          restore-keys: na-candles-${{ matrix.shard }}-
+      - name: 1h candles from Binance's archive
+        if: steps.h1.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p work/uni/candles work/na/candles
+          python scripts/single1h_data.py --instruments research/universe/instruments.json --extra research/newassets/list.json \
+            --shard ${{ matrix.shard }} --candles work/uni/candles,work/na/candles --out work/h1
+      - uses: actions/cache/save@v4
+        if: steps.h1.outputs.cache-hit != 'true'
+        continue-on-error: true
+        with:
+          path: work/h1
+          key: autolab-h1-${{ matrix.shard }}-${{ env.MONTH }}
+      - name: Real data – old vs new
+        run: node screener/auto/bench.js --data work/h1 --out work/bench/real-${{ matrix.shard }}.json --per ${{ inputs.per || '600' }} --cycles 6 --tmp work/btmp-real
+      - name: Null histories – old vs new (false proofs)
+        run: node screener/auto/bench.js --data work/h1 --out work/bench/null-${{ matrix.shard }}.json --per ${{ inputs.per || '600' }} --cycles 6 --null 1 --tmp work/btmp-null
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bench-${{ matrix.shard }}
+          path: work/bench/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: bench-*, path: work/bench, merge-multiple: true}
+      - name: Result
+        run: |
+          python scripts/autolab_bench_report.py work/bench research/auto/bench "${{ github.run_id }}"
+          cat research/auto/bench/RESULT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name "aitrader-autolab"
+          git config user.email "aitrader-autolab@users.noreply.github.com"
+          git add research/auto/bench
+          git commit -q -m "autolab-bench: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase -X theirs origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && break; git rebase --abort 2>/dev/null; sleep 7; done
