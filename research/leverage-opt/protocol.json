@@ -1,0 +1,15 @@
+{
+ "name": "The demo's growth-optimal leverage on history («оптимальное плечо»)",
+ "registered": "2026-12-07 ~00:40 UTC, before the run",
+ "owner": "07.12.2026 01:26: «Считай максимальное оптимальное плечо с рассчётом на максимальную прибыль»",
+ "model": "as research/leverage7/protocol.json (screener/leverage.js): the 12 strategies of config/demo-approvals.json, 1/12 of the capital each as isolated margin, fees, slippage, Bybit funding, liquidation at Bybit's tier-1 maintenance margin on the bar's extreme, a liquidated sleeve stays dead",
+ "grid": [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8, 10, 12],
+ "windows": {"full": "28.10.2023 → 31.10.2026", "2024": "calendar year", "2025": "calendar year", "2026": "01.01 → 31.10.2026"},
+ "variants": {"all": "the 12 strategies", "no_mnt": "without MNT (ChatGPT's, chosen on these years; the largest contributor)"},
+ "definitions": {
+  "L_star": "the leverage of the grid with the largest final capital – the growth-optimal (Kelly) leverage on this history, «максимальная прибыль»",
+  "L_normal": "the largest leverage of the grid with no liquidation, portfolio worst drawdown ≤ 50 % and no strategy losing ≥ 90 % of its sleeve"
+ },
+ "recommendation": "min(½ × L_star of «all, full», L_normal of «all, full», the smallest L_normal of «all» over the three calendar years), rounded down to the grid – half-Kelly, because the history overstates the edge (selection) and a leverage above the true optimum loses more than one below it",
+ "not_decided_here": "the demo's leverage changes only by the owner's word"
+}

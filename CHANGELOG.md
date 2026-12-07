@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-07 — the demo's growth-optimal leverage on history (research only)
+
+Owner, 07.12.2026 01:26: «Считай максимальное оптимальное плечо с рассчётом на максимальную прибыль». `leverage.yml
+optimum=yes` (protocol `research/leverage-opt/protocol.json`, registered before the run) runs the 7x test's model over
+the leverage grid 1x–12x, for the whole window and each calendar year, with and without MNT (`leverage.js --to
+--exclude`); `scripts/leverage_optimum.py` reports the profit-maximising (Kelly) leverage, the largest leverage «в
+норме» and the protocol's recommendation (half-Kelly, capped by «в норме» overall and in every year). Nothing trades;
+the demo's leverage changes only by the owner's word.
+
 ## 2026-12-07 — the 12 demo strategies at 1x–7x on history (research only)
 
 Owner, 07.12.2026 00:49: «Протестируй систему из 12 стратегий при 7 плече на истории, если всё в норме ставь 7 плечо.»

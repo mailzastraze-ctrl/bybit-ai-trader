@@ -11,6 +11,7 @@
  *        --lev 1,2,5,7 --out FILE
  *   --h1:    PAIR__all.json, 1h candles of the same asset (Binance; Bybit funding in the Bybit window)
  *   --bybit: PAIR__recent.json, Bybit's own 2h candles and funding (assets without a Binance market)
+ *   --to YYYY-MM-DD: the window ends before it (a calendar year); --exclude MNT,SUI: leave these assets out
  */
 'use strict';
 const fs = require('fs');
@@ -73,22 +74,27 @@ function main() {
   const mmr = o.mmr && fs.existsSync(o.mmr) ? JSON.parse(fs.readFileSync(o.mmr, 'utf8')) : {};
   const levs = String(o.lev || '1,2,5,7').split(',').map(Number);
   const start = Date.parse(o.from + 'T00:00:00Z');
+  const end = o.to ? Date.parse(o.to + 'T00:00:00Z') : Infinity;
+  const exclude = new Set(String(o.exclude || '').split(',').filter(Boolean));
   const rows = [];
   for (const [pair, sid] of Object.entries(appr.approved || {})) {
+    if (exclude.has(pair.split('/')[0])) continue;
     const c = (appr.coins[pair] || []).find((x) => x.id === sid);
     const data = c && load(o, pair, c.timeframe);
     if (!data) { rows.push({ pair, id: sid, missing: true }); continue; }
     const { d, iv, source } = data;
     let from = WARM;
     while (from < d.t.length - 1 && d.t[from] < start) from++;
+    let to = d.t.length - 1;
+    while (to > from && d.t[to] >= end) to--;
     const strat = E.STRATEGIES.find((x) => x.id === c.strategy);
     const params = S.symmetric(c.strategy, { ...c.params });
     const atr = E.ta.atr(d.h, d.l, d.c, 14);
     const m = mmr[pair] != null ? +mmr[pair] : 2;
-    const res = { pair, id: sid, strategy: c.strategy, timeframe: c.timeframe, source, mmr_pct: m, from: d.t[from], to: d.t[d.t.length - 1], by: {} };
+    const res = { pair, id: sid, strategy: c.strategy, timeframe: c.timeframe, source, mmr_pct: m, from: d.t[from], to: d.t[to], by: {} };
     for (const L of levs) {
       const st = { ...S.settings(c.exits, d), leverage: L, liquidation: true, mmr: m, marginMode: 'isolated' };
-      const r = E.run(d, strat, params, st, { from, to: d.t.length - 1, iv, fundBar: d._fund });
+      const r = E.run(d, strat, params, st, { from, to, iv, fundBar: d._fund });
       const trades = r.bt.trades;
       const liqDist = Math.max(0, 1 / L - m / 100);
       let beyond = 0;
