@@ -1,12 +1,13 @@
 {
   "source_revision": "7e999b605d4b3dcc62b8d9a8c1e1734218c62095",
-  "run_id": "47702217329",
-  "created": "2026-12-07T12:50:00Z",
-  "owner_decision": "07.12.2026 13:40 (Осло): «Исключить BEL из новых входов. Оставить остальные 11 стратегий без изменений. Распределять маржу по 1/11 общего капитала. Сохранить 7x и коллективное реинвестирование» – the 12 of 07.12 00:29 without BEL RSI 1h. Before: 07.12.2026 00:29 (Осло): «Сделай уже нормальную систему сохрани и количество монет чтобы торговля не была редкой … К 10 имеющимся нашим добавь минимум 2 стратегии от chat gpt» – the 10 of 06.12 (the 11 without LIT, another coin's data) plus ChatGPT's MNT MACD 2h and SUI RSI 12h (research/candidates/RESULT.md: not refuted on the candles before 2024; APT and ARB lost there)",
+  "run_id": "47865214449",
+  "created": "2026-12-07T17:30:00Z",
+  "owner_decision": "07.12.2026 16:48 (Осло): «Замени текущую MNT на архивную конфигурацию uni-eb93b51347 (MACD 14/34/9, 2h + фильтр нулевой линии + ADX(14) > 20 на входе, SL 2 ATR, TP 2R, трейлинг 3 ATR, выход по обратному пересечению MACD) … После успешной проверки: Заменить только MNT на новую конфигурацию. Сохранить остальные 10 стратегий, плечо 7× и текущую экономику. На 8× не переходить. Не трогать существующие открытые позиции.» – only MNT uni-e40b80cc37 → uni-eb93b51347; the other 10, 1/11 and 7x unchanged. Before: 07.12.2026 13:40 (Осло): «Исключить BEL из новых входов. Оставить остальные 11 стратегий без изменений. Распределять маржу по 1/11 общего капитала. Сохранить 7x и коллективное реинвестирование» – the 12 of 07.12 00:29 without BEL RSI 1h. Before: 07.12.2026 00:29 (Осло): «Сделай уже нормальную систему сохрани и количество монет чтобы торговля не была редкой … К 10 имеющимся нашим добавь минимум 2 стратегии от chat gpt» – the 10 of 06.12 (the 11 without LIT, another coin's data) plus ChatGPT's MNT MACD 2h and SUI RSI 12h (research/candidates/RESULT.md: not refuted on the candles before 2024; APT and ARB lost there)",
   "sources": {
     "single": "research/single/result.json (2h–12h, chosen on the early history, tested on the Bybit years)",
     "single1h": "research/single1h/result.json run 47702217329 (1h, same; pooled correction over 535 checks)",
-    "candidates": "research/candidates/result.json (ChatGPT's candidates, rechecked)"
+    "candidates": "research/candidates/result.json (ChatGPT's candidates, rechecked)",
+    "portfolio_audit": "research/portfolio-audit/ (protocol before the run, swap rule A–D)"
   },
   "approved": {
     "SKL/USDT:USDT": "uni-eb6b2d45c0",
@@ -18,7 +19,7 @@
     "CHZ/USDT:USDT": "uni-37e8f3e735",
     "ZEC/USDT:USDT": "uni-2aa1811082",
     "BNB/USDT:USDT": "uni-9a82e0b46f",
-    "MNT/USDT:USDT": "uni-e40b80cc37",
+    "MNT/USDT:USDT": "uni-eb93b51347",
     "SUI/USDT:USDT": "uni-b5a61aa27d"
   },
   "coins": {
@@ -482,50 +483,60 @@
     ],
     "MNT/USDT:USDT": [
       {
-        "id": "uni-e40b80cc37",
+        "id": "uni-eb93b51347",
         "pair": "MNT/USDT:USDT",
-        "family": "macd_cross",
-        "strategy": "macd",
-        "name": "MACD",
+        "family": "external_frozen",
+        "strategy": "external_frozen",
+        "name": "MACD + ADX (MNT, архив uni-eb93b51347)",
         "timeframe": "2h",
         "params": {
-          "fast": 18,
-          "slow": 48,
+          "model": "macd_adx",
+          "fast": 14,
+          "slow": 34,
           "signal": 9,
-          "zero": 1
+          "zero": 1,
+          "adx": 20
         },
         "exits": {
-          "sl": 2.5,
-          "tp": 3,
-          "tr": 3
+          "sl": 2,
+          "tp": 2,
+          "tr": 3,
+          "hold": 500
         },
         "A": {
-          "trades": 270,
-          "pf": 1.915,
-          "net": 1558.74,
-          "dd": 25.16,
-          "sharpe": 2.36,
-          "win": 42.22,
-          "tpm": 7.24,
-          "years": 3.11
+          "trades": 155,
+          "pf": 2.66124700771819,
+          "net": 755.6466498955798,
+          "dd": 12.396544609376111,
+          "sharpe": 2.7069265971883234,
+          "win": 47.74193548387097,
+          "tpm": 4.507116701162236,
+          "years": 2.868036529680365
         },
-        "cagr": 146.57,
-        "calmar": 5.826,
-        "desk_score": 5.826,
-        "p_null": 0.000999,
+        "B": {
+          "trades": 15,
+          "pf": 3.2396762966198613,
+          "net": 21.293109489403463,
+          "dd": 5.751801794672774,
+          "sharpe": 3.056151726714473,
+          "win": 60,
+          "tpm": 5.0686401480111005,
+          "years": 0.24680365296803652
+        },
+        "cagr": 111.38,
+        "calmar": 8.985,
+        "desk_score": 8.006,
         "beats_luck": true,
-        "verdict": "кандидат ChatGPT (наблюдение), добавлен по слову владельца",
-        "evidence": "research/candidates/result.json",
+        "luck": 0.33,
+        "verdict": "архив ChatGPT dec02-mnt-macd_adx-2h-1 (экзамен вселенной 05.12); замена MNT по слову владельца 07.12.2026 16:48 после перепроверки research/portfolio-audit (правило A–D пройдено)",
+        "evidence": "research/portfolio-audit/RESULT.md, verdict.json (run 47865214449: swap rule A–D passed); research/universe/best.json (screen run 47746986167)",
         "test_window": {
-          "from": 1698386400000,
-          "to": 1796522400000,
-          "prices": "bybit",
-          "note": "ChatGPT's selection years – not a clean test"
+          "note": "the whole Bybit history of MNT is the selection window of ChatGPT's Market Lab – not a clean test"
         },
         "chosen_on": {
-          "window": "ChatGPT: 791 200 configurations on 72 assets, 2024–2025, checked on 2026"
+          "window": "ChatGPT Market Lab 9.2, 2024–2026, 1 % risk (research/market-audit-next/candidates.json)"
         },
-        "source_id": "gpt-mnt-macd-2h"
+        "source_id": "dec02-mnt-macd_adx-2h-1"
       }
     ],
     "SUI/USDT:USDT": [

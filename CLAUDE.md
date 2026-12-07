@@ -44,7 +44,8 @@ rules keep them from breaking each other and the live demo bot. History of every
 - Change what trades on demo without the owner. **Since 07.12.2026 13:40 Oslo** («Исключить BEL из новых входов. Оставить
   остальные 11 стратегий без изменений. Распределять маржу по 1/11 общего капитала») new entries only for
   `config/demo-approvals.json`, 11 strategies: UMA Z-score 4h, SKL Z-score 1h, JST Bollinger 2h, VET RSI 1h, OG RSI 1h,
-  ARPA Z-score 1h, CHZ MACD 4h, ZEC MACD 6h, BNB MACD 12h and ChatGPT's MNT MACD 2h and SUI RSI 12h (the 12 of 07.12
+  ARPA Z-score 1h, CHZ MACD 4h, ZEC MACD 6h, BNB MACD 12h and ChatGPT's MNT MACD 2h + ADX (`uni-eb93b51347` since 07.12
+  ≈ 17:40 Oslo, owner 16:48: «Заменить только MNT на новую конфигурацию», after research/portfolio-audit) and SUI RSI 12h (the 12 of 07.12
   00:29 without BEL RSI 1h). **The roster is stable:** new strategies are added on top after the same exam and his word,
   never swapped in; a strategy leaves only by his word (BEL, 07.12 13:40) or for a proven data error (LIT, 07.12). The owner's `OWNER_DEMO` (UMA Bollinger, FLOKI) open nothing new; a new screen or search
   updates the evidence, never the roster. Earlier rosters (desks, top-100, core): `CHANGELOG.md`.
