@@ -1,0 +1,37 @@
+{
+ "run": "47750227752",
+ "nulls": 100000,
+ "runs": {
+  "single-cv-tf": {
+   "threshold": 1e-05,
+   "changed": [
+    {
+     "id": "single-cv-tf-forward-mw-zscore-1h-148@SKL",
+     "p_10k": 0.0001,
+     "p_100k": 1e-05
+    }
+   ],
+   "very_strong": [
+    "single-cv-tf-forward-mw-zscore-1h-148@SKL"
+   ]
+  },
+  "single-cv-tf-rev": {
+   "threshold": 4e-05,
+   "changed": [
+    {
+     "id": "single-cv-tf-reverse-mw-bb_revert-2h-241@JST",
+     "p_10k": 0.0001,
+     "p_100k": 4e-05
+    },
+    {
+     "id": "single-cv-tf-reverse-mw-macd-2h-2995@SOL",
+     "p_10k": 0.0001,
+     "p_100k": 0.00012
+    }
+   ],
+   "very_strong": [
+    "single-cv-tf-reverse-mw-bb_revert-2h-241@JST"
+   ]
+  }
+ }
+}
