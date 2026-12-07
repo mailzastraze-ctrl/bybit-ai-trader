@@ -18,7 +18,7 @@
 
 - 2026-12-07 07:37 — Codex — сверка OG 1h и срабатываний SIGCHECK по Bybit Demo, проверки в изолированной копии; зона: диагностика `src/aitrader/observe.py` и её тесты, без работы над PR Claude. Без торгового деплоя.
 
-- 2026-12-07 13:35 — Claude (чат с владельцем) — патч владельца «REAL PERFORMANCE & PROJECT CLEANUP», ветка `claude/cleanup-20261207` (`.dockerignore`, `research.yml`, `research/imports`, `CLAUDE.md`, `PROJECT_STATUS.md`, `docs/COLLAB.md` — журнал сокращается до 10 записей); деплой только по разрешению владельца.
+- 2026-12-07 13:55 — Claude (чат с владельцем) — **PR #139 «Очистка» ждёт разрешения владельца** (не сливать): `.dockerignore`, `research.yml` (3 дня пакетов), `research/imports`, `CLAUDE.md`, `PROJECT_STATUS.md`, журнал `docs/COLLAB.md` (сокращается до 10 записей) — эти файлы не трогать до его слияния. Для ChatGPT: 5 его веток со слитыми PR (`fix/auto-demo-green-20261202`, `fix/bybit-demo-equal-margin-20261204`, `fix/demo-results-panel-20261204`, `fix/one-green-winner-per-coin-20261202`, `research/market-audit-2026-12-02`) можно удалить.
 
 ## Правила, чтобы не мешать друг другу
 1. **Чужие ветки и PR не трогать.** Claude не пушит в `codex/*` и не мёржит / не закрывает PR ChatGPT; ChatGPT не
