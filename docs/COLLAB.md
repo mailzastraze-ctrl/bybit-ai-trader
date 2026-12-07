@@ -16,8 +16,10 @@
 Перед началом изменений агент пишет здесь одну строку и коммитит в `main` (только этот файл, `[skip ci]`); в конце
 работы удаляет её. Строка старше 3 часов считается брошенной.
 
-- 2026-12-07 01:35 — Claude (чат с владельцем) — расчёт оптимального плеча (только исследование): `screener/leverage.js`,
-  `scripts/leverage_optimum.py`, `.github/workflows/leverage.yml`, `research/leverage-opt/`; плечо демо не трогаю.
+- 2026-12-07 01:55 — Claude (чат с владельцем) — единая портфельная модель (общий кошелёк, 1/N реализованного капитала) на
+  истории 1–7x и проверка расчёта ставки бота: `screener/pooled.js`, `scripts/pooled_*.py`, `scripts/leverage_mmr.py`,
+  `.github/workflows/leverage.yml`, `research/portfolio-pooled/`; при необходимости `src/aitrader/riskcore.py`/`ftbase.py`
+  (размер ставки). Плечо 2x, состав и открытые позиции не трогаю.
 
 ## Правила, чтобы не мешать друг другу
 1. **Чужие ветки и PR не трогать.** Claude не пушит в `codex/*` и не мёржит / не закрывает PR ChatGPT; ChatGPT не
