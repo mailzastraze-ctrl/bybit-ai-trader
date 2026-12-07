@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2026-12-07 — single-asset champions, cross-validated in both eras (research only)
+
+Owner, 07.12.2026 03:25 Oslo: «Продолжай искать стратегии не слабее наших 12-ти торгующих … около 20-30 надежных
+стратегий». Every single-asset run so far tested a pick once (one era chooses, the other judges); three Bybit years hold
+too few trades for most real edges to pass the correction. `single-cv.yml` (protocol registered before the run:
+`research/single-cv/protocol.json`) runs two folds on every asset with ≥ 2 searched years in both eras: each of the 10
+rules' best configuration (1h–12h) chosen on the early history and frozen on the Bybit years, and chosen on the Bybit
+years and frozen on the early history, both against 1 000 / 10 000 null histories. A hypothesis (asset × rule) passes
+«✓✓ двойная проверка» when both folds hold on their own (≥ 20 trades, net > 0, profit ÷ loss ≥ 1.3, luck ≤ 5 %), Fisher's
+combined luck chance is ≤ 0.1 % and Benjamini–Hochberg significant at q = 0.1 over every hypothesis. Both folds also get
+the unchanged single verdicts and enter `research/single-pooled.json`. `screener/single.js`: `--group family` (one pick
+per rule over its timeframes) and `--only FILE`. Nothing trades; no server change.
+
 ## 2026-12-07 — demo leverage 7x (owner's decision)
 
 Owner, 07.12.2026 02:38 Oslo: «Вот и ставь 7 плечо на демо торговлю и не спорь со мной». `EQUAL_DEMO_LEVERAGE` 2.0 → 7.0
