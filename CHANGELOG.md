@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-07 — Cleanup: lighter image and checkouts, shorter context files (owner's patch «REAL PERFORMANCE & PROJECT CLEANUP»)
+
+The server image copies only the research files the server reads (`.dockerignore`: `research/{imports,external,
+hypotheses,tradfi}`, `owner-demo-history.json`; 138 → 20 MB of research in the image); the CI image job mounts the three
+research folders its tests read. `research-lab` keeps 3 days of batch files instead of 14 (the live import goes through the
+lab API; older batches stay in git history and the registry): `research/imports` 119 files / 86 MB → 26 / 20 MB, the
+server's start-up import parses ~9× less; the working tree 153 → 89 MB for every checkout. Context files every session
+reads: `CLAUDE.md` 10.3 → 6.2 KB (same rules, a map of the project, the owner's exceptions in one list),
+`PROJECT_STATUS.md` 17.7 → 4.8 KB (current state only), `docs/COLLAB.md` 53 → 24 KB (last 10 journal entries; older in git
+history). Rollback point: commit `fc477d2`. No change to trading code, strategies, roster, sizing or leverage.
+
 ## 2026-12-07 — Higher-timeframe signals no longer lost when the websocket is down (defect fix, owner's OK 12:38)
 
 07.12 02:25–04:15 UTC the Bybit websocket was down and every candle came by REST one second after its close. The hourly
