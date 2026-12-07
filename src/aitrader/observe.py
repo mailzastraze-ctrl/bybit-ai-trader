@@ -476,7 +476,8 @@ SIGNAL_GAP_ALARM = 3  # entry signals the bot's own strategy shows on its own ca
 
 
 def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, grace_min: int = 40,
-                 active_since: dict | None = None, journal: list[dict] | None = None) -> dict:
+                 active_since: dict | None = None, journal: list[dict] | None = None,
+                 records: list[dict] | None = None) -> dict:
     """Owner, 23.11: "entries must happen actively, without stalls". The bot's analysed 15m candles
     (Freqtrade /pair_candles: what its strategies signal on its own data) against the entries it
     actually made since `since`. A signal counts as taken if a trade with that strategy opened on
@@ -487,7 +488,9 @@ def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, 
     `active_since[(strategy, coin)]`: when that strategy started on that coin. The bot's candles are
     analysed with TODAY's strategies, so a strategy the owner (or a new desk) put on a coin later
     shows "signals" from before it traded there – they are not counted (29.11: 17 such "missed"
-    signals kept the red flag on for 5 days; all came from desks the owner changed in the control room)."""
+    signals kept the red flag on for 5 days; all came from desks the owner changed in the control room).
+
+    `records` (optional): one {"key", "close", "v", "pair", "tag"} per judged signal, for the ledger."""
     now = now or utcnow()
     active_since = active_since or {}
     since = parse_dt(since) or now - timedelta(days=1)
@@ -527,12 +530,18 @@ def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, 
             if started is not None and close < started:
                 continue  # the strategy did not trade this coin yet
             out["signals"] += 1
+            side = "long" if el else "short"
+            rec = {"key": f"{pair}|{tag}|{iso(close)}|{side}", "close": iso(close), "pair": pair, "tag": tag}
             sp = spans.get(pair, [])
             start, end = close - timedelta(minutes=1), close + timedelta(minutes=grace_min)
             if any(t == tag and start <= od <= end for od, _c, t in sp):
                 out["taken"] += 1
+                if records is not None:
+                    records.append({**rec, "v": "taken"})
             elif any(od < close <= c for od, c, _t in sp):
                 out["busy"] += 1
+                if records is not None:
+                    records.append({**rec, "v": "busy"})
             else:
                 # Use the signal's own 15-minute candle for refusals. A later signal on the
                 # same coin must not hide this one. An accepted retry without a trade stays missed.
@@ -543,7 +552,11 @@ def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, 
                     reason = recent[-1][1]
                     out["blocked"] += 1
                     out["blocked_by"][reason] = out["blocked_by"].get(reason, 0) + 1
+                    if records is not None:
+                        records.append({**rec, "v": "blocked", "why": reason})
                     continue
+                if records is not None:
+                    records.append({**rec, "v": "missed"})
                 out["missed"] += 1
                 k = f"{str(pair).split('/')[0]}:{tag}"
                 out["missed_by"][k] = out["missed_by"].get(k, 0) + 1
@@ -563,17 +576,126 @@ def desk_starts(reg) -> dict:
     return out
 
 
-def run_signal_check(reg, ft, pairs: list[str], open_trades: list[dict], now=None) -> dict:
-    """Fetch the bot's analysed candles for `pairs` over the last 24 hours (since the experiment
-    start if later) and compare its signals with the entries made (`signal_check`); stored in kv
-    `sigcheck`. 24 h, not 7 days, since experiment 2 follows ~250 coins: an hourly check of a week
-    of candles on every coin would load the bot for nothing – the flag is about stalls now."""
+TF_MIN = {"15m": 15, "30m": 30, "1h": 60, "2h": 120, "4h": 240, "6h": 360, "12h": 720, "1d": 1440}
+SIGCHECK_GRACE_MIN = 40   # a signal is judged once its entry window has passed (signal_check's grace)
+LEDGER_KEY = "sigcheck_ledger"
+
+
+def exchange_frames(sleeves, pairs: list[str], now=None, fetch=None) -> dict[str, dict]:
+    """Owner, 07.12.2026: «Исправить зависимость SIGCHECK от перезапусков». The bot's analysed candles are rebuilt at every
+    restart (a candle read non-final through REST during a websocket outage stays in memory until then), so a signal
+    recomputed from them could appear or vanish with a restart (07.12: OG 02:00 UTC «missed» before the 13:49 restart,
+    gone after it). Here every trading strategy's entry signals come from Bybit's final candles of its own timeframe
+    (public market data, the prices the demo trades on), computed with the strategy's own code – the same input before
+    and after any restart. The result has the shape of the bot's /pair_candles frame that `signal_check` reads: one row
+    per signal candle dated 15 minutes before its close. A strategy whose candles or inputs are not available is left
+    out (its pair then falls back to the bot's candles)."""
+    import pandas as pd
+
+    from aitrader.families import get_family
+    from aitrader.web import chart
+
+    now = now or utcnow()
+    now_ms = int(now.timestamp() * 1000)
+    want = set(pairs)
+    out: dict[str, dict] = {}
+    for sl in sleeves or []:
+        tf = getattr(sl, "timeframe", "") or "15m"
+        step = TF_MIN.get(tf)
+        if step is None:
+            continue
+        for pair in sl.pairs:
+            if pair not in want:
+                continue
+            try:
+                rows = chart.candles(pair, tf, limit=1000, fetch=fetch)["candles"]
+                rows = [r for r in rows if r[0] + step * 60_000 <= now_ms]   # closed candles only
+                if len(rows) < 50:
+                    continue
+                df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close", "volume"])
+                df["date"] = pd.to_datetime(df["t"], unit="ms", utc=True)
+                res = get_family(sl.family).populate(df, sl.params)
+            except Exception as e:  # noqa: BLE001 – one strategy failing never stops the check
+                log.info("signal check: exchange candles for %s %s unavailable: %s", pair, sl.id, e)
+                continue
+            frame = out.setdefault(pair, {"columns": ["date", "enter_long", "enter_short", "enter_tag"], "data": [],
+                                          "source": "exchange"})
+            for i in range(len(df)):
+                lo, sh = bool(res["long_sig"].iat[i]), bool(res["short_sig"].iat[i])
+                if lo or sh:
+                    close = (df["date"].iat[i] + pd.Timedelta(minutes=step)).to_pydatetime()
+                    frame["data"].append([iso(close - timedelta(minutes=15)), int(lo), int(sh and not lo), sl.id])
+    return out
+
+
+def admission_starts(reg, sleeves, days: int = 7) -> dict:
+    """(strategy, coin) → when it was last admitted to new entries (lifecycle «Допуск к новым входам … Добавлены» events).
+    Signals before that are not the strategy's on this coin yet (05:55 07.12: desk_starts() knew only the desks)."""
+    import re
+    out: dict = {}
+    by_id = {sl.id: sl for sl in sleeves or []}
+    since = iso(utcnow() - timedelta(days=days))
+    for r in reg.q("SELECT ts, message FROM events WHERE ts >= ? AND message LIKE ? ORDER BY ts",
+                   (since, "%Допуск к новым входам%")):
+        added = str(r.get("message") or "").partition("Сняты")[0]
+        for sid in re.findall(r"\(([A-Za-z0-9-]+)\)", added):
+            for p in (by_id[sid].pairs if sid in by_id else []):
+                out[(sid, p)] = parse_dt(r.get("ts"))
+    return out
+
+
+def ledger_merge(ledger: dict, records: list[dict], now, since, grace_min: int = SIGCHECK_GRACE_MIN) -> tuple[dict, dict]:
+    """Each signal is judged once, after its entry window has passed, and the verdict is kept: a restart that rebuilds
+    the candles can neither add a past «missed» nor erase one. Only later evidence upgrades a verdict (a trade or a
+    refusal recorded after the first look: missed → taken / busy / blocked); never the other way. Returns the ledger
+    (signals since `since` minus one day) and the totals since `since`."""
+    cut = now - timedelta(minutes=grace_min)
+    keep_from = since - timedelta(days=1)
+    led = {k: v for k, v in (ledger or {}).items() if (parse_dt(v.get("close")) or now) >= keep_from}
+    seen = set()
+    for r in records:
+        close = parse_dt(r["close"])
+        if close is None or close > cut:
+            continue   # still inside its entry window: judged next time
+        seen.add(r["key"])
+        old = led.get(r["key"])
+        why = {"why": r["why"]} if r.get("why") else {}
+        if old is None:
+            led[r["key"]] = {k: r[k] for k in ("close", "pair", "tag", "v")} | why | {"at": iso(now)}
+        elif old["v"] == "missed" and r["v"] != "missed":
+            led[r["key"]] = {**old, "v": r["v"], "upgraded": iso(now)} | why
+    tot = {"signals": 0, "taken": 0, "busy": 0, "blocked": 0, "blocked_by": {}, "missed": 0, "missed_by": {},
+           "not_seen_now": 0, "upgraded": 0}
+    for k, v in led.items():
+        if (parse_dt(v.get("close")) or now) < since:
+            continue
+        tot["signals"] += 1
+        tot[v["v"]] = tot.get(v["v"], 0) + 1
+        if v["v"] == "blocked":
+            tot["blocked_by"][v.get("why") or "?"] = tot["blocked_by"].get(v.get("why") or "?", 0) + 1
+        if v["v"] == "missed":
+            m = f"{str(v.get('pair')).split('/')[0]}:{v.get('tag')}"
+            tot["missed_by"][m] = tot["missed_by"].get(m, 0) + 1
+        tot["not_seen_now"] += k not in seen
+        tot["upgraded"] += bool(v.get("upgraded"))
+    return led, tot
+
+
+def run_signal_check(reg, ft, pairs: list[str], open_trades: list[dict], now=None, sleeves=None, fetch=None) -> dict:
+    """Every signal of the last 24 hours (since the experiment start if later) against the entries made
+    (`signal_check`); stored in kv `sigcheck`. 24 h, not 7 days: the flag is about stalls now.
+
+    With `sleeves` (the trading strategies, owner 07.12.2026) the signals come from Bybit's final candles
+    (`exchange_frames`) and every verdict is kept in kv `sigcheck_ledger` (`ledger_merge`), so the counts no longer
+    depend on when the bot was restarted; pairs without exchange candles use the bot's analysed candles as before."""
     now = now or utcnow()
     start = parse_dt((reg.kv_get("desks") or {}).get("created")) or now - timedelta(days=1)
     since = max(start, now - timedelta(days=1))
     rows = min(700, int((now - since).total_seconds() // 900) + 8)
-    candles = {}
+    candles = exchange_frames(sleeves, pairs, now, fetch) if sleeves else {}
     for p in pairs:
+        if p in candles:
+            continue
         try:
             candles[p] = ft.pair_candles(p, "15m", rows)
         except Exception as e:  # noqa: BLE001 – one coin failing never stops the check
@@ -583,7 +705,18 @@ def run_signal_check(reg, ft, pairs: list[str], open_trades: list[dict], now=Non
     trades += [{"enter_tag": t.get("enter_tag"), "pair": t.get("pair"), "open_date": t.get("open_date"), "close_date": None}
                for t in open_trades or []]
     journal = read_journal(journal_path(reg.path.parent), since)
-    out = signal_check(candles, trades, since, now, active_since=desk_starts(reg), journal=journal)
+    active = desk_starts(reg)
+    if sleeves:
+        for k, t in admission_starts(reg, sleeves).items():
+            if t is not None and (active.get(k) is None or t > active[k]):
+                active[k] = t
+    records: list[dict] = []
+    out = signal_check(candles, trades, since, now, active_since=active, journal=journal, records=records)
+    if sleeves:
+        led, tot = ledger_merge(reg.kv_get(LEDGER_KEY) or {}, records, now, since)
+        reg.kv_set(LEDGER_KEY, led)
+        out.update(tot)
+        out["source"] = f"exchange {sum(1 for c in candles.values() if c.get('source') == 'exchange')}/{len(candles)}"
     reg.kv_set("sigcheck", out)
     return out
 
@@ -594,7 +727,9 @@ def sigcheck_line(reg) -> str:
     blocked = ", ".join(f"{k} {v}" for k, v in sorted((s.get("blocked_by") or {}).items()))
     return (f"SIGCHECK since={s.get('since')} coins={s.get('coins', 0)} signals={s.get('signals', 0)} taken={s.get('taken', 0)} "
             f"busy={s.get('busy', 0)} blocked={s.get('blocked', 0)} blocked_by=[{blocked or 'none'}] "
-            f"missed={s.get('missed', 0)} missed_by=[{top or 'none'}]")
+            f"missed={s.get('missed', 0)} missed_by=[{top or 'none'}]"
+            + (f" source={s['source']} upgraded={s.get('upgraded', 0)} not_seen_now={s.get('not_seen_now', 0)}"
+               if s.get("source") else ""))
 
 
 def red_flags(reg, now=None) -> list[str]:
