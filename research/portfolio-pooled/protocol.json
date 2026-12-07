@@ -1,0 +1,11 @@
+{
+ "name": "One wallet for all the demo's strategies («единая портфельная модель»)",
+ "registered": "2026-12-07 ~01:05 UTC, before the run",
+ "owner": "07.12.2026 01:41: «Реализуй единую портфельную модель для всех 12 стратегий: общий депозит, маржа на новый вход — 1/N текущего реализованного капитала … После убытка или ликвидации стратегия при следующем входе снова получает 1/N капитала. Не изменяй открытые позиции, состав и параметры стратегий. Учитывай доступную маржу, ликвидность, комиссии, фандинг и биржевые лимиты. Пересчитай всю историю именно по этой модели, перебрав плечи 1–7x с шагом 0,5x. Найди оптимальный баланс доходности и портфельной просадки. Проверь реализацию на демо, при необходимости исправь. Пока сохрани 2x.»",
+ "model": "screener/pooled.js: each strategy's trades at leverage L from the engine (fixed position, isolated margin, Bybit tier-1 maintenance margin, liquidation on the bar's extreme, fees, slippage, Bybit funding); one wallet replays them in time order – a new entry gets realized wallet ÷ N as margin, never more than the free margin; position = margin × L, capped by Bybit's risk-limit tiers at L and by 5 % of the previous hour's Bybit turnover; square-root market impact (daily volatility × √(position ÷ daily turnover), each side); results and liquidations booked into the wallet; daily equity marks the open positions at the close",
+ "grid": [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6, 6.5, 7],
+ "runs": {"main": "the 12 strategies, capital 57 744 USDT (the demo's trading capital)", "no_mnt": "without MNT", "big": "the 12 strategies, capital 1 000 000 USDT (liquidity binds)"},
+ "optimum": "the leverage with the highest Calmar ratio (yearly return ÷ worst drawdown) in «main»; a tie goes to the lower leverage. Also reported: the leverage with the highest return, and the highest leverage with a worst drawdown ≤ 30 % and ≤ 50 %",
+ "caveats": "the window holds the test years of our strategies and the selection years of ChatGPT's – history overstates; a liquidation keeps the original exit time (the strategy may miss a re-entry); the depth of the order book is not modelled (only turnover)",
+ "not_decided_here": "the demo keeps 2x until the owner decides"
+}
