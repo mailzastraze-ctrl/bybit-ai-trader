@@ -44,12 +44,13 @@ from aitrader.riskcore import (
     EntryContext,
     bars_held,
     closed_best,
+    hour_turnover,
     signal_row,
     size_multiplier,
     stake_for_equal_margin,
     stake_for_risk,
 )
-from aitrader.settings import EQUAL_DEMO_LEVERAGE, MAX_LEVERAGE, equal_demo_margin
+from aitrader.settings import EQUAL_DEMO_LEVERAGE, LIQUIDITY_SHARE, MAX_LEVERAGE, equal_demo_margin
 from aitrader.util import write_json_atomic
 
 logger = logging.getLogger(__name__)
@@ -1091,7 +1092,16 @@ class AIBase(IStrategy):
         equity = float(self.wallets.get_total_stake_amount())
         count = self._equal_margin_pair_count()
         if count is not None:
-            return stake_for_equal_margin(equity, count, min_stake, max_stake)
+            # one wallet for all (owner, 07.12.2026): 1/N of the realized wallet (Freqtrade's open stakes + free balance –
+            # no unrealized profit or loss), never above the free stake, the position ≤ 5 % of the previous hour's turnover
+            bars = max(1, 60 // max(1, timeframe_to_minutes(self.timeframe)))
+            turnover = hour_turnover(df["volume"], df["close"], bars) if {"volume", "close"} <= set(df.columns) else None
+            cap = turnover * LIQUIDITY_SHARE if turnover else None
+            stake = stake_for_equal_margin(equity, count, min_stake, max_stake, leverage=max(leverage, 1.0), max_notional=cap)
+            logger.info("EQUAL-MARGIN %s %s: wallet %.2f / %d = %.2f, free stake %.2f, liquidity cap %s → margin %.2f at %.1fx",
+                        pair, entry_tag, equity, count, equity / count if count else 0.0, max_stake,
+                        f"{cap / max(leverage, 1.0):.2f}" if cap else "none", stake, leverage)
+            return stake
         return stake_for_risk(
             equity=equity,
             risk=sleeve.risk,

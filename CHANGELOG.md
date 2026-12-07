@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-07 — Demo sizing follows the one-wallet model: liquidity cap and an entry log (owner's decision; deploy)
+
+Owner, 07.12.2026 01:41: «Реализуй единую портфельную модель … маржа на новый вход — 1/N текущего реализованного капитала …
+Учитывай доступную маржу, ликвидность … Проверь реализацию на демо, при необходимости исправь. Пока сохрани 2x.» The bot
+already gave each entry 1/N of Freqtrade's total stake amount (open stakes + free balance: the realized wallet, no
+unrealized profit or loss) and never more than the free stake. Added: the position is capped at 5 % of the previous hour's
+turnover on the bot's own candles (`riskcore.hour_turnover`, `LIQUIDITY_SHARE`), and every equal-margin entry logs
+«EQUAL-MARGIN pair tag: wallet / N = …, free stake …, liquidity cap … → margin … at 2.0x» so the model can be checked on
+the demo. Leverage stays 2x; open positions, roster and parameters are unchanged; Bybit's risk-limit tiers keep bounding
+the leverage per stake through Freqtrade's `max_leverage`.
+
 ## 2026-12-07 — a backtest chart for every strategy that joins the demo (control room; deploy)
 
 Owner, 07.12.2026 01:28: «добавь уже наконец для абсолютно всех стратегий график доходности и так далее, он не

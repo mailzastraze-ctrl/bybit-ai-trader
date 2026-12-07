@@ -8,6 +8,8 @@ from pathlib import Path
 
 MAX_LEVERAGE = 1.0  # owner's rule (2026-11-20): never trade with leverage
 EQUAL_DEMO_LEVERAGE = 2.0
+# Owner, 07.12.2026 («учитывай … ликвидность»): a Demo position never exceeds this share of the previous hour's turnover
+LIQUIDITY_SHARE = 0.05
 
 
 def equal_demo_margin(config: dict) -> bool:

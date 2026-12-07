@@ -182,12 +182,26 @@ def size_multiplier(conviction: float, conv_w: float) -> float:
     return (1.0 - w) + w * c
 
 
-def stake_for_equal_margin(equity: float, count: int, min_stake: float | None, max_stake: float) -> float:
-    """Return collateral, not position notional. Leave room for Freqtrade's exchange/wallet cap."""
+def stake_for_equal_margin(equity: float, count: int, min_stake: float | None, max_stake: float,
+                           leverage: float = 1.0, max_notional: float | None = None) -> float:
+    """Return collateral, not position notional: 1/N of the wallet (owner, 07.12.2026: «маржа на новый вход — 1/N текущего
+    реализованного капитала»), never more than Freqtrade's free stake (`max_stake`) and, when `max_notional` is given
+    (the liquidity cap: a share of the previous hour's turnover), never a position above it."""
     if count <= 0 or not math.isfinite(equity) or equity <= 0 or math.isnan(max_stake):
         return 0.0
     stake = min(equity / count, max_stake)
+    if max_notional is not None and math.isfinite(max_notional) and leverage > 0:
+        stake = min(stake, max(0.0, max_notional) / leverage)
     return stake if stake > 0 and stake >= (min_stake or 0.0) else 0.0
+
+
+def hour_turnover(volumes, closes, bars: int) -> float | None:
+    """Turnover (quote) of the last `bars` closed candles – the previous hour on the bot's candles."""
+    v, c = list(volumes)[-bars:], list(closes)[-bars:]
+    if len(v) < bars or len(c) < bars:
+        return None
+    total = sum(float(a) * float(b) for a, b in zip(v, c, strict=True) if math.isfinite(float(a)) and math.isfinite(float(b)))
+    return total if total > 0 else None
 
 
 def stake_for_risk(
