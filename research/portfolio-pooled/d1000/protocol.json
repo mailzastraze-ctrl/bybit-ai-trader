@@ -1,0 +1,201 @@
+{
+ "name": "One wallet, 11 strategies without BEL, deposit 1 000 USDT («портфельный тест с депозитом $1 000»)",
+ "registered": "2026-12-07 ~13:00 UTC, before the run",
+ "owner": "07.12.2026 13:40 (Осло): «Исключить BEL из новых входов. Оставить остальные 11 стратегий без изменений. Распределять маржу по 1/11 общего капитала. Сохранить 7x и коллективное реинвестирование. Повторить портфельный тест с депозитом $1 000.»",
+ "model": "screener/pooled.js exactly as in research/portfolio-pooled/protocol.json and recheck-protocol.json: one wallet, a new entry gets realized wallet ÷ N as margin (N = 11), never more than the free margin; position = margin × leverage, capped by Bybit's risk-limit tiers and by 5 % of the previous hour's Bybit turnover; square-root market impact, fees, slippage, Bybit funding; liquidation at the maintenance margin of the tier the position falls into, on the bar's extreme; every result booked into the one wallet and reinvested",
+ "approvals": "research/portfolio-pooled/d1000/approvals-12.json – the roster of 07.12 00:29 (12 strategies); the 11 = these without BEL (--exclude BEL), the same configurations as config/demo-approvals.json after PR #142, so the result does not depend on when #142 is merged; «with_bel» runs all 12",
+ "grid": [
+  1,
+  2,
+  3,
+  3.5,
+  4,
+  5,
+  6,
+  7
+ ],
+ "to": "2026-12-06",
+ "runs": {
+  "main": {
+   "label": "11 стратегий без BEL, 1 000 USDT, свечи Bybit",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--exclude",
+    "BEL"
+   ],
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json"
+  },
+  "exams": {
+   "label": "11 стратегий, 1 000 USDT, цены экзаменов (Binance в годы Bybit), до 31.10.2026",
+   "args": [
+    "--capital",
+    "1000",
+    "--exclude",
+    "BEL"
+   ],
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json"
+  },
+  "exams_with_bel": {
+   "label": "12 стратегий с BEL, 1 000 USDT, цены экзаменов, до 31.10.2026 (для сравнения)",
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json",
+   "args": [
+    "--capital",
+    "1000"
+   ]
+  },
+  "exams_demo_capital": {
+   "label": "11 стратегий, 57 744 USDT, цены экзаменов, до 31.10.2026 (как прошлый тест, без BEL)",
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json",
+   "args": [
+    "--capital",
+    "57744",
+    "--exclude",
+    "BEL"
+   ]
+  },
+  "stress": {
+   "label": "11 стратегий, 1 000 USDT, стресс: издержки ×2, потолок 2,5 % часа",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--cost-mult",
+    "2",
+    "--liq-share",
+    "0.025",
+    "--exclude",
+    "BEL"
+   ],
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json"
+  },
+  "with_bel": {
+   "label": "12 стратегий с BEL, 1 000 USDT, свечи Bybit (для сравнения)",
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06"
+   ]
+  },
+  "demo_capital": {
+   "label": "11 стратегий, 57 744 USDT (капитал прошлого теста), свечи Bybit",
+   "args": [
+    "--capital",
+    "57744",
+    "--src",
+    "bybit",
+    "--to",
+    "2026-12-06",
+    "--exclude",
+    "BEL"
+   ],
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json"
+  },
+  "y2024": {
+   "label": "2024 год, 11 стратегий, 1 000 USDT, свечи Bybit",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--from",
+    "2024-01-01",
+    "--to",
+    "2025-01-01",
+    "--exclude",
+    "BEL"
+   ],
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json"
+  },
+  "y2025": {
+   "label": "2025 год, 11 стратегий, 1 000 USDT, свечи Bybit",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--from",
+    "2025-01-01",
+    "--to",
+    "2026-01-01",
+    "--exclude",
+    "BEL"
+   ],
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json"
+  },
+  "y2026": {
+   "label": "2026 год (до 06.12), 11 стратегий, 1 000 USDT, свечи Bybit",
+   "args": [
+    "--capital",
+    "1000",
+    "--src",
+    "bybit",
+    "--from",
+    "2026-01-01",
+    "--to",
+    "2026-12-06",
+    "--exclude",
+    "BEL"
+   ],
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json"
+  },
+  "exams_y2024": {
+   "label": "2024 год с нуля, 11 стратегий, 1 000 USDT, цены экзаменов (добавлено после прогона 47825154706)",
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json",
+   "args": [
+    "--capital",
+    "1000",
+    "--exclude",
+    "BEL",
+    "--from",
+    "2024-01-01",
+    "--to",
+    "2025-01-01"
+   ]
+  },
+  "exams_y2025": {
+   "label": "2025 год с нуля, 11 стратегий, 1 000 USDT, цены экзаменов (добавлено после прогона 47825154706)",
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json",
+   "args": [
+    "--capital",
+    "1000",
+    "--exclude",
+    "BEL",
+    "--from",
+    "2025-01-01",
+    "--to",
+    "2026-01-01"
+   ]
+  },
+  "exams_y2026": {
+   "label": "2026 год с нуля, 11 стратегий, 1 000 USDT, цены экзаменов (добавлено после прогона 47825154706)",
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json",
+   "args": [
+    "--capital",
+    "1000",
+    "--exclude",
+    "BEL",
+    "--from",
+    "2026-01-01",
+    "--to",
+    "2026-11-01"
+   ]
+  }
+ },
+ "headline": "the «main» run at 7x: final wallet in USDT from 1 000, capital multiple, yearly return, worst drawdown, worst month, liquidations, entries whose stop lies beyond the liquidation price, profit factor; the same at the other leverages for context",
+ "caveats": "the window holds the test years of our strategies and the selection years of ChatGPT's (MNT, SUI) – history overstates; at 1 000 USDT the liquidity cap binds only after the wallet has grown; Bybit's minimum order sizes are not modelled (at 1 000 USDT and 7x a new entry is ≈ 640 USDT of position, above them)",
+ "not_decided_here": "nothing about trading: the owner fixed 11 strategies, 1/11 and 7x before the run",
+ "relay": "Bybit's own candles and risk-limit tiers come through the live server's relay, which accepts only runs on main. A run elsewhere uses the tiers committed in research/portfolio-pooled/risk_limits.json (Bybit, 07.12.2026 00:53 UTC) and runs only the variants on the exams' prices; the variants on Bybit's candles wait for a run on main (amended 2026-12-07 ~13:20 UTC after the first attempt 47824336368 failed on the relay before any result)",
+ "added": "2026-12-07 ~13:35 UTC, after run 47825154706: the exam-price variants per calendar year (a fresh 1 000 USDT each January 1) – descriptive, no verdict"
+}
