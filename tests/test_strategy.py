@@ -427,11 +427,15 @@ def test_late_higher_timeframe_candle_is_still_acted_on_once_live(tmp_path):
         st.bot_start()
         return st
 
-    def analyse(st, upto_15m, hours):
+    def analyse(st, upto_15m, hours, base=None):
+        base = m15 if base is None else base
         st.dp = SimpleNamespace(get_pair_dataframe=lambda p, tf, **kw: h1.iloc[:hours].reset_index(drop=True)
-                                if tf == "1h" else m15, current_whitelist=lambda: [pair])
-        df = m15[m15["date"] <= upto_15m].reset_index(drop=True)
+                                if tf == "1h" else base, current_whitelist=lambda: [pair])
+        df = base[base["date"] <= upto_15m].reset_index(drop=True)
         return _populate(st, df, pair)
+
+    # the bot's own 15m candles of that hour were not all there either (only its last quarter)
+    gap = m15[~((m15["date"] >= h1["date"].iloc[k]) & (m15["date"] < due))].reset_index(drop=True)
 
     # on time: fires on the 15m candle that closes with the hourly candle, and only there
     st = bot("on_time.json")
@@ -439,7 +443,7 @@ def test_late_higher_timeframe_candle_is_still_acted_on_once_live(tmp_path):
     assert analyse(st, due + pd.Timedelta(minutes=15), k + 1)["enter_long"].iloc[-1] != 1
     # late: the hourly candle was not there yet at the first analysis – the next one acts on it
     st = bot("late.json")
-    assert analyse(st, due, k)["enter_long"].iloc[-1] != 1
+    assert analyse(st, due, k, base=gap)["enter_long"].iloc[-1] != 1
     assert analyse(st, due + pd.Timedelta(minutes=15), k + 1)["enter_long"].iloc[-1] == 1
     assert analyse(st, due + pd.Timedelta(minutes=30), k + 1)["enter_long"].iloc[-1] != 1  # once only
     # too late (beyond the grace of 2 bot candles): not chased
@@ -451,6 +455,51 @@ def test_late_higher_timeframe_candle_is_still_acted_on_once_live(tmp_path):
     st = bot("after_restart.json")
     assert analyse(st, due + pd.Timedelta(minutes=15), k + 1)["enter_long"].iloc[-1] != 1
     assert analyse(st, due + pd.Timedelta(minutes=30), k + 1)["enter_long"].iloc[-1] != 1
+
+
+def test_hourly_candle_read_too_early_is_rebuilt_from_the_bots_own_candles(tmp_path, caplog):
+    """07.12.2026 (OG, websocket down 02:25–04:15 UTC): the hourly candle read one second after its
+    close was missing or not final, and hourly candles were not read again before the catch-up window
+    ended – the entry was lost. Live, the hourly candle is rebuilt from the bot's own 15m candles: the
+    signal fires on time when the hourly candle is missing, and on the corrected candle when the
+    exchange's was not final. In backtests nothing changes."""
+    import logging
+
+    from AIPortfolio import AIPortfolio
+
+    from aitrader.families import get_family
+    pair = "BTC/USDT:USDT"
+    h1 = ohlcv(1500, seed=11, vol=0.012)
+    m15 = _hourly_on_15m(h1)
+    ref = get_family("trend_ema").populate(h1, {})
+    k = int(ref.index[ref["long_sig"] & (ref.index > 1100)][0])
+    due = h1["date"].iloc[k] + pd.Timedelta(minutes=45)
+
+    def bot(name, runmode="live"):
+        m = Manifest(sleeves=[Sleeve(id="h", family="trend_ema", params={}, pairs=[pair], stage="exploration",
+                                     risk=0.001, timeframe="1h")])
+        path = tmp_path / name
+        m.save(path)
+        st = AIPortfolio({"aitrader": {"manifest_path": str(path)}, "runmode": runmode, "exchange": {"demo_trading": True}})
+        st.timeframe = "15m"
+        st.bot_start()
+        return st
+
+    def analyse(st, hourly):
+        st.dp = SimpleNamespace(get_pair_dataframe=lambda p, tf, **kw: hourly if tf == "1h" else m15,
+                                current_whitelist=lambda: [pair])
+        return _populate(st, m15[m15["date"] <= due].reset_index(drop=True), pair)
+
+    # the exchange's hourly data ends one candle early (read before the candle was there)
+    with caplog.at_level(logging.INFO):
+        assert analyse(bot("missing.json"), h1.iloc[:k].reset_index(drop=True))["enter_long"].iloc[-1] == 1
+    assert "rebuilt from the bot's 15m candles (exchange: missing)" in caplog.text
+    # the exchange's newest hourly candle is not final: its close is still the open
+    early = h1.iloc[:k + 1].copy().reset_index(drop=True)
+    early.loc[k, ["high", "low", "close"]] = early.loc[k, "open"]
+    assert analyse(bot("not_final.json"), early)["enter_long"].iloc[-1] == 1
+    # backtest: the exchange's data as it is (no rebuilding)
+    assert analyse(bot("backtest.json", runmode="backtest"), h1.iloc[:k].reset_index(drop=True))["enter_long"].iloc[-1] != 1
 
 
 def _hourly_on_15m(h1):

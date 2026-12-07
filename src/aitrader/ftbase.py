@@ -313,6 +313,8 @@ class AIBase(IStrategy):
         if inf is None or inf.empty:
             return None
         inf = inf[["date", "open", "high", "low", "close", "volume"]].copy()
+        if self._live():
+            inf = self._with_base_candles(inf, dataframe, tf, pair)
         if "funding" in cols:
             inf = self._merge_funding(inf, pair)
         if sleeve.family in NEEDS_MARKET:
@@ -337,6 +339,61 @@ class AIBase(IStrategy):
         return out
 
     HTF_GRACE_ROWS = 2  # bot candles after a higher candle's close in which its late-arriving signal still counts
+
+    def _with_base_candles(self, inf: pd.DataFrame, base: pd.DataFrame, tf: str, pair: str) -> pd.DataFrame:
+        """Live only. The newest higher-timeframe candles rebuilt from the bot's own candles.
+
+        07.12.2026 02:25–04:15 UTC the Bybit websocket was down and every candle came by REST one second
+        after its close. The hourly OG candle 02:00 read at 03:00:01 was not final (or not there yet);
+        hourly candles are read again only at 04:00 – after the catch-up window of `_htf_catch_up`
+        (2 bot candles) – so its entry signal was lost. The bot's own 15m candles are read every 15
+        minutes: the hourly candle built from them is final by 03:15, and the catch-up acts on it.
+        A complete period (all its bot candles present) replaces the exchange's candle when its prices
+        differ, or adds it when the exchange's is missing; older history stays the exchange's. With the
+        websocket working both are the same candle and nothing changes."""
+        try:
+            tfm, bm = timeframe_to_minutes(tf), timeframe_to_minutes(self.timeframe)
+            if tfm <= bm or tfm % bm or base is None or base.empty or inf.empty:
+                return inf
+            k = tfm // bm
+            b = base[["date", "open", "high", "low", "close", "volume"]].tail(k * 3).copy()
+            b["p"] = b["date"].dt.floor(f"{tfm}min")
+            agg = b.groupby("p").agg(open=("open", "first"), high=("high", "max"), low=("low", "min"),
+                                     close=("close", "last"), volume=("volume", "sum"), n=("date", "count"),
+                                     last=("date", "max"))
+            agg = agg[(agg["n"] == k) & (agg["last"] == agg.index + pd.Timedelta(minutes=tfm - bm))]
+            if agg.empty:
+                return inf
+            out = inf.reset_index(drop=True)
+            seen = self.__dict__.setdefault("_htf_base_logged", set())
+            for when, r in agg.iterrows():
+                hit = out.index[out["date"] == when]
+                if len(hit):
+                    i = hit[-1]
+                    old = [float(out.at[i, c]) for c in ("open", "high", "low", "close")]
+                    new = [float(r[c]) for c in ("open", "high", "low", "close")]
+                    if all(abs(a - b) <= 1e-9 * max(1.0, abs(b)) for a, b in zip(old, new, strict=True)):
+                        continue
+                    for c in ("open", "high", "low", "close", "volume"):
+                        out.at[i, c] = r[c]
+                    what = f"close {old[3]:.8g} → {new[3]:.8g}"
+                elif when > out["date"].iloc[-1]:
+                    row = {"date": when, **{c: r[c] for c in ("open", "high", "low", "close", "volume")}}
+                    out = pd.concat([out, pd.DataFrame([row])], ignore_index=True)
+                    what = "missing"
+                else:
+                    continue
+                key = (pair, tf, str(when))
+                if key not in seen:
+                    seen.add(key)
+                    logger.info("htf candle %s %s %s rebuilt from the bot's %s candles (exchange: %s)",
+                                pair, tf, when, self.timeframe, what)
+            if len(seen) > 20000:
+                seen.clear()
+            return out
+        except Exception as e:  # noqa: BLE001 – never break signal computation
+            logger.debug("htf from base candles: %s", e)
+            return inf
 
     def _htf_catch_up(self, out: pd.DataFrame, m: pd.DataFrame, tf: str, sid: str, pair: str) -> None:
         """Live only. A higher-timeframe signal fires on the first bot candle after that candle's
