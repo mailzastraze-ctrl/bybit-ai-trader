@@ -196,6 +196,7 @@ function runShard(opt) {
   const plan = JSON.parse(fs.readFileSync(opt.plan, 'utf8'));
   const proto = plan.proto;
   const jobs = (plan.shards[String(opt.shard)] || []).slice();
+  fs.mkdirSync(require('path').dirname(opt.out), { recursive: true });
   const partial = opt.out + '.partial.jsonl';
   const done = new Map();
   if (fs.existsSync(partial)) {
