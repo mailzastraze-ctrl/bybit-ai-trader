@@ -1,0 +1,585 @@
+{
+ "source_revision": "7e999b605d4b3dcc62b8d9a8c1e1734218c62095",
+ "note": "the same 11 with MNT uni-eb93b51347 (MACD 14/34/9 2h + zero line + ADX(14) > 20, SL 2 ATR, TP 2R, trail 3 ATR) instead of uni-e40b80cc37",
+ "approved": {
+  "SKL/USDT:USDT": "uni-eb6b2d45c0",
+  "VET/USDT:USDT": "uni-0050e75726",
+  "OG/USDT:USDT": "uni-70ec7b4d36",
+  "ARPA/USDT:USDT": "uni-0d81fda780",
+  "UMA/USDT:USDT": "uni-5f012907f0",
+  "JST/USDT:USDT": "uni-a88461bdce",
+  "CHZ/USDT:USDT": "uni-37e8f3e735",
+  "ZEC/USDT:USDT": "uni-2aa1811082",
+  "BNB/USDT:USDT": "uni-9a82e0b46f",
+  "MNT/USDT:USDT": "uni-eb93b51347",
+  "SUI/USDT:USDT": "uni-b5a61aa27d"
+ },
+ "coins": {
+  "SKL/USDT:USDT": [
+   {
+    "id": "uni-eb6b2d45c0",
+    "pair": "SKL/USDT:USDT",
+    "family": "zscore_revert",
+    "strategy": "zscore",
+    "name": "Z-score: возврат к среднему",
+    "timeframe": "1h",
+    "params": {
+     "len": 20,
+     "entry": 3.5,
+     "exit": 0.25
+    },
+    "exits": {
+     "sl": 3,
+     "tp": 4,
+     "tr": 0
+    },
+    "A": {
+     "trades": 70,
+     "pf": 2.408,
+     "net": 391.47,
+     "dd": 14.7,
+     "sharpe": 2.11,
+     "win": 68.57,
+     "tpm": 1.78,
+     "years": 3.28
+    },
+    "cagr": 62.53,
+    "calmar": 4.254,
+    "desk_score": 4.254,
+    "p_null": 0.0001,
+    "beats_luck": true,
+    "verdict": "✓✓ очень сильный",
+    "evidence": "research/single1h/result.json",
+    "test_window": {
+     "from": 1692698400000,
+     "to": 1796079600000,
+     "prices": "binance"
+    },
+    "chosen_on": {
+     "window": "early Binance history (before the first Bybit candle)",
+     "trades": 47,
+     "pf": 2.443,
+     "cagr": 43.26,
+     "dd": 15.98
+    },
+    "source_id": "single1h-forward-mw-zscore-1h-148@SKL"
+   }
+  ],
+  "VET/USDT:USDT": [
+   {
+    "id": "uni-0050e75726",
+    "pair": "VET/USDT:USDT",
+    "family": "rsi_revert",
+    "strategy": "rsi_revert",
+    "name": "RSI: возврат к среднему",
+    "timeframe": "1h",
+    "params": {
+     "len": 11,
+     "lower": 30,
+     "upper": 70,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 100
+    },
+    "exits": {
+     "sl": 4,
+     "tp": 4,
+     "tr": 0
+    },
+    "A": {
+     "trades": 58,
+     "pf": 2.541,
+     "net": 75.27,
+     "dd": 11.3,
+     "sharpe": 1.403,
+     "win": 75.86,
+     "tpm": 1.48,
+     "years": 3.28
+    },
+    "cagr": 18.67,
+    "calmar": 1.652,
+    "desk_score": 1.652,
+    "p_null": 0.0008,
+    "beats_luck": true,
+    "verdict": "✓✓ очень сильный",
+    "evidence": "research/single1h/result.json",
+    "test_window": {
+     "from": 1692698400000,
+     "to": 1796079600000,
+     "prices": "binance"
+    },
+    "chosen_on": {
+     "window": "early Binance history (before the first Bybit candle)",
+     "trades": 91,
+     "pf": 2.108,
+     "cagr": 18.37,
+     "dd": 29.29
+    },
+    "source_id": "single1h-forward-mw-rsi_revert-1h-918@VET"
+   }
+  ],
+  "OG/USDT:USDT": [
+   {
+    "id": "uni-70ec7b4d36",
+    "pair": "OG/USDT:USDT",
+    "family": "rsi_revert",
+    "strategy": "rsi_revert",
+    "name": "RSI: возврат к среднему",
+    "timeframe": "1h",
+    "params": {
+     "len": 5,
+     "lower": 10,
+     "upper": 90,
+     "exitL": 55,
+     "exitS": 45,
+     "trend": 350
+    },
+    "exits": {
+     "sl": 1.5,
+     "tp": 1.5,
+     "tr": 0
+    },
+    "A": {
+     "trades": 56,
+     "pf": 1.951,
+     "net": 55.56,
+     "dd": 13.13,
+     "sharpe": 1.217,
+     "win": 67.86,
+     "tpm": 1.46,
+     "years": 3.19
+    },
+    "cagr": 14.83,
+    "calmar": 1.129,
+    "desk_score": 1.129,
+    "p_null": 0.0011,
+    "beats_luck": true,
+    "verdict": "✓✓ очень сильный",
+    "evidence": "research/single1h/result.json",
+    "test_window": {
+     "from": 1692698400000,
+     "to": 1793487600000,
+     "prices": "binance"
+    },
+    "chosen_on": {
+     "window": "early Binance history (before the first Bybit candle)",
+     "trades": 39,
+     "pf": 2.177,
+     "cagr": 22.02,
+     "dd": 11.34
+    },
+    "source_id": "single1h-forward-mw-rsi_revert-1h-1289@OG"
+   }
+  ],
+  "ARPA/USDT:USDT": [
+   {
+    "id": "uni-0d81fda780",
+    "pair": "ARPA/USDT:USDT",
+    "family": "zscore_revert",
+    "strategy": "zscore",
+    "name": "Z-score: возврат к среднему",
+    "timeframe": "1h",
+    "params": {
+     "len": 20,
+     "entry": 3.5,
+     "exit": 1.25
+    },
+    "exits": {
+     "sl": 2.5,
+     "tp": 0,
+     "tr": 0
+    },
+    "A": {
+     "trades": 93,
+     "pf": 1.96,
+     "net": 147.6,
+     "dd": 13.23,
+     "sharpe": 1.39,
+     "win": 62.37,
+     "tpm": 2.37,
+     "years": 3.28
+    },
+    "cagr": 31.86,
+    "calmar": 2.408,
+    "desk_score": 2.408,
+    "p_null": 0.0015,
+    "beats_luck": true,
+    "verdict": "✓✓ очень сильный",
+    "evidence": "research/single1h/result.json",
+    "test_window": {
+     "from": 1692698400000,
+     "to": 1796079600000,
+     "prices": "binance"
+    },
+    "chosen_on": {
+     "window": "early Binance history (before the first Bybit candle)",
+     "trades": 100,
+     "pf": 1.455,
+     "cagr": 21.42,
+     "dd": 27.76
+    },
+    "source_id": "single1h-forward-mw-zscore-1h-152@ARPA"
+   }
+  ],
+  "UMA/USDT:USDT": [
+   {
+    "id": "uni-5f012907f0",
+    "pair": "UMA/USDT:USDT",
+    "family": "zscore_revert",
+    "strategy": "zscore",
+    "name": "Z-score: возврат к среднему",
+    "timeframe": "4h",
+    "params": {
+     "len": 10,
+     "entry": 2.75,
+     "exit": 1.25
+    },
+    "exits": {
+     "sl": 2.5,
+     "tp": 3,
+     "tr": 3
+    },
+    "A": {
+     "trades": 30,
+     "pf": 3.755,
+     "net": 144.41,
+     "dd": 10.21,
+     "sharpe": 1.759,
+     "win": 83.33,
+     "tpm": 0.79,
+     "years": 3.15
+    },
+    "cagr": 32.8,
+    "calmar": 3.213,
+    "desk_score": 3.213,
+    "p_null": 0.0001,
+    "beats_luck": true,
+    "verdict": "✓✓ очень сильный",
+    "evidence": "research/single/result.json",
+    "test_window": {
+     "from": 1697184000000,
+     "to": 1796515200000,
+     "prices": "bybit"
+    },
+    "chosen_on": {
+     "window": "early Binance history (before the first Bybit candle)",
+     "trades": 40,
+     "pf": 3.203,
+     "cagr": 47.96,
+     "dd": 20.16
+    },
+    "source_id": "single-mw-zscore-4h-455@UMA"
+   }
+  ],
+  "JST/USDT:USDT": [
+   {
+    "id": "uni-a88461bdce",
+    "pair": "JST/USDT:USDT",
+    "family": "bb_revert",
+    "strategy": "bb_revert",
+    "name": "Полосы Боллинджера: возврат",
+    "timeframe": "2h",
+    "params": {
+     "len": 52,
+     "mult": 3.5
+    },
+    "exits": {
+     "sl": 1.5,
+     "tp": 3,
+     "tr": 3
+    },
+    "A": {
+     "trades": 62,
+     "pf": 2.489,
+     "net": 171.37,
+     "dd": 10.94,
+     "sharpe": 1.746,
+     "win": 43.55,
+     "tpm": 1.61,
+     "years": 3.22
+    },
+    "cagr": 36.36,
+    "calmar": 3.324,
+    "desk_score": 3.324,
+    "p_null": 0.0002,
+    "beats_luck": true,
+    "verdict": "✓✓ очень сильный",
+    "evidence": "research/single/result.json",
+    "test_window": {
+     "from": 1695016800000,
+     "to": 1796522400000,
+     "prices": "bybit"
+    },
+    "chosen_on": {
+     "window": "early Binance history (before the first Bybit candle)",
+     "trades": 68,
+     "pf": 2.982,
+     "cagr": 84.31,
+     "dd": 21.29
+    },
+    "source_id": "single-mw-bb_revert-2h-241@JST"
+   }
+  ],
+  "CHZ/USDT:USDT": [
+   {
+    "id": "uni-37e8f3e735",
+    "pair": "CHZ/USDT:USDT",
+    "family": "macd_cross",
+    "strategy": "macd",
+    "name": "MACD",
+    "timeframe": "4h",
+    "params": {
+     "fast": 17,
+     "slow": 70,
+     "signal": 9,
+     "zero": 1
+    },
+    "exits": {
+     "sl": 2.5,
+     "tp": 3,
+     "tr": 0
+    },
+    "A": {
+     "trades": 151,
+     "pf": 1.67,
+     "net": 511.67,
+     "dd": 42.6,
+     "sharpe": 1.505,
+     "win": 39.07,
+     "tpm": 4,
+     "years": 3.15
+    },
+    "cagr": 77.69,
+    "calmar": 1.824,
+    "desk_score": 1.824,
+    "p_null": 0.0011,
+    "beats_luck": true,
+    "verdict": "✓ сильный",
+    "evidence": "research/single/result.json",
+    "test_window": {
+     "from": 1697184000000,
+     "to": 1796515200000,
+     "prices": "bybit"
+    },
+    "chosen_on": {
+     "window": "early Binance history (before the first Bybit candle)",
+     "trades": 181,
+     "pf": 1.456,
+     "cagr": 242.46,
+     "dd": 33.38
+    },
+    "source_id": "single-mw-macd-4h-459@CHZ"
+   }
+  ],
+  "ZEC/USDT:USDT": [
+   {
+    "id": "uni-2aa1811082",
+    "pair": "ZEC/USDT:USDT",
+    "family": "macd_cross",
+    "strategy": "macd",
+    "name": "MACD",
+    "timeframe": "6h",
+    "params": {
+     "fast": 22,
+     "slow": 56,
+     "signal": 15,
+     "zero": 1
+    },
+    "exits": {
+     "sl": 2.5,
+     "tp": 2,
+     "tr": 3
+    },
+    "A": {
+     "trades": 68,
+     "pf": 1.995,
+     "net": 887.47,
+     "dd": 31.55,
+     "sharpe": 1.705,
+     "win": 44.12,
+     "tpm": 1.84,
+     "years": 3.08
+    },
+    "cagr": 110.25,
+    "calmar": 3.494,
+    "desk_score": 3.494,
+    "p_null": 0.0021,
+    "beats_luck": true,
+    "verdict": "✓ сильный",
+    "evidence": "research/single/result.json",
+    "test_window": {
+     "from": 1699336800000,
+     "to": 1796493600000,
+     "prices": "bybit"
+    },
+    "chosen_on": {
+     "window": "early Binance history (before the first Bybit candle)",
+     "trades": 89,
+     "pf": 1.929,
+     "cagr": 98.45,
+     "dd": 30.74
+    },
+    "source_id": "single-mw-macd-6h-554@ZEC"
+   }
+  ],
+  "BNB/USDT:USDT": [
+   {
+    "id": "uni-9a82e0b46f",
+    "pair": "BNB/USDT:USDT",
+    "family": "macd_cross",
+    "strategy": "macd",
+    "name": "MACD",
+    "timeframe": "12h",
+    "params": {
+     "fast": 6,
+     "slow": 60,
+     "signal": 10,
+     "zero": 1
+    },
+    "exits": {
+     "sl": 2.5,
+     "tp": 4,
+     "tr": 0
+    },
+    "A": {
+     "trades": 66,
+     "pf": 2.201,
+     "net": 260.43,
+     "dd": 23.24,
+     "sharpe": 1.624,
+     "win": 36.36,
+     "tpm": 1.91,
+     "years": 2.87
+    },
+    "cagr": 56.19,
+    "calmar": 2.418,
+    "desk_score": 2.418,
+    "p_null": 0.0021,
+    "beats_luck": true,
+    "verdict": "✓ сильный",
+    "evidence": "research/single/result.json",
+    "test_window": {
+     "from": 1705838400000,
+     "to": 1796472000000,
+     "prices": "bybit"
+    },
+    "chosen_on": {
+     "window": "early Binance history (before the first Bybit candle)",
+     "trades": 128,
+     "pf": 1.879,
+     "cagr": 145.07,
+     "dd": 25.22
+    },
+    "source_id": "single-mw-macd-12h-422@BNB"
+   }
+  ],
+  "MNT/USDT:USDT": [
+   {
+    "id": "uni-eb93b51347",
+    "pair": "MNT/USDT:USDT",
+    "family": "external_frozen",
+    "strategy": "external_frozen",
+    "name": "MACD + ADX (MNT, архив uni-eb93b51347)",
+    "timeframe": "2h",
+    "params": {
+     "model": "macd_adx",
+     "fast": 14,
+     "slow": 34,
+     "signal": 9,
+     "zero": 1,
+     "adx": 20
+    },
+    "exits": {
+     "sl": 2,
+     "tp": 2,
+     "tr": 3,
+     "hold": 500
+    },
+    "A": {
+     "trades": 155,
+     "pf": 2.66124700771819,
+     "net": 755.6466498955798,
+     "dd": 12.396544609376111,
+     "sharpe": 2.7069265971883234,
+     "win": 47.74193548387097,
+     "tpm": 4.507116701162236,
+     "years": 2.868036529680365
+    },
+    "B": {
+     "trades": 15,
+     "pf": 3.2396762966198613,
+     "net": 21.293109489403463,
+     "dd": 5.751801794672774,
+     "sharpe": 3.056151726714473,
+     "win": 60,
+     "tpm": 5.0686401480111005,
+     "years": 0.24680365296803652
+    },
+    "cagr": 111.38,
+    "calmar": 8.985,
+    "desk_score": 8.006,
+    "beats_luck": true,
+    "luck": 0.33,
+    "verdict": "архивная конфигурация ChatGPT dec02-mnt-macd_adx-2h-1 (Market Lab 9.2, отбор 2024–2026), прошла экзамен вселенной 05.12; кандидат на замену MNT",
+    "evidence": "research/universe/best.json (screen run 47746986167); research/portfolio-audit/",
+    "test_window": {
+     "note": "the whole Bybit history of MNT is the selection window of ChatGPT's Market Lab – not a clean test"
+    },
+    "chosen_on": {
+     "window": "ChatGPT Market Lab 9.2, 2024–2026, 1 % risk (research/market-audit-next/candidates.json)"
+    },
+    "source_id": "dec02-mnt-macd_adx-2h-1"
+   }
+  ],
+  "SUI/USDT:USDT": [
+   {
+    "id": "uni-b5a61aa27d",
+    "pair": "SUI/USDT:USDT",
+    "family": "rsi_revert",
+    "strategy": "rsi_revert",
+    "name": "RSI: возврат к среднему",
+    "timeframe": "12h",
+    "params": {
+     "len": 5,
+     "lower": 25,
+     "upper": 75,
+     "exitL": 45,
+     "exitS": 55,
+     "trend": 100
+    },
+    "exits": {
+     "sl": 4,
+     "tp": 4,
+     "tr": 0
+    },
+    "A": {
+     "trades": 42,
+     "pf": 5.198,
+     "net": 156.18,
+     "dd": 10.55,
+     "sharpe": 1.391,
+     "win": 71.43,
+     "tpm": 1.22,
+     "years": 2.87
+    },
+    "cagr": 38.7,
+    "calmar": 3.668,
+    "desk_score": 3.668,
+    "p_null": 0.012987,
+    "beats_luck": true,
+    "verdict": "кандидат ChatGPT (наблюдение), добавлен по слову владельца",
+    "evidence": "research/candidates/result.json",
+    "test_window": {
+     "from": 1705838400000,
+     "to": 1796472000000,
+     "prices": "bybit",
+     "note": "ChatGPT's selection years – not a clean test"
+    },
+    "chosen_on": {
+     "window": "ChatGPT: 791 200 configurations on 72 assets, 2024–2025, checked on 2026"
+    },
+    "source_id": "gpt-sui-rsi_revert-12h"
+   }
+  ]
+ }
+}

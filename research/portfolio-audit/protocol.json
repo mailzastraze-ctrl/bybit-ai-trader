@@ -1,0 +1,34 @@
+{
+ "name": "Независимая перепроверка портфеля и замены MNT («TRADING RELIABILITY & PORTFOLIO VALIDATION»)",
+ "registered": "2026-12-07 ~16:40 UTC, before the run",
+ "owner": "07.12.2026 16:48 (Осло): «Замени текущую MNT на архивную конфигурацию uni-eb93b51347 (MACD 14/34/9, 2h + фильтр нулевой линии + ADX(14) > 20 на входе, SL 2 ATR, TP 2R, трейлинг 3 ATR, выход по обратному пересечению MACD). … Полная независимая перепроверка портфеля. Текущие 11 чемпионов (без BEL) + старая и новая MNT. Плечи 7× и 8×. Полная доступная история Bybit, старт $1000, общий кошелёк, маржа 1/11, коллективное реинвестирование. … Обязательные проверки: Monte Carlo, walk-forward, OOS, CPCV, DSR, поправка на множественный поиск, устойчивость параметров, двойные издержки, стресс-тесты. … Не считать ранее использованную историю полностью независимой выборкой. … После успешной проверки: Заменить только MNT на новую конфигурацию. Сохранить остальные 10 стратегий, плечо 7× и текущую экономику. На 8× не переходить. Не трогать существующие открытые позиции.»",
+ "variants": {
+  "old": "research/portfolio-audit/approvals-old.json – the demo's 11 (config/demo-approvals.json of 07.12 13:40), MNT uni-e40b80cc37 (MACD 18/48/9 2h, SL 2.5 ATR, TP 3R, trail 3 ATR)",
+  "new": "research/portfolio-audit/approvals-new.json – the same 11 with MNT uni-eb93b51347 (MACD 14/34/9 2h + zero line + ADX(14) > 20, SL 2 ATR, TP 2R, trail 3 ATR, 500 candles at most)"
+ },
+ "model": "screener/portfolio_audit.js = screener/pooled.js (one wallet; a new entry gets realized wallet ÷ 11 as margin, never more than the free margin; position = margin × leverage capped by Bybit's risk-limit tiers and by 5 % of the previous hour's Bybit turnover; square-root market impact; Bybit taker/maker fees, slippage, Bybit funding; liquidation at the maintenance margin of the tier the position falls into, on the bar's extreme; every result booked into the one wallet and reinvested) plus the intra-position drawdown (the wallet marked at every strategy bar with each open position at the bar's adverse extreme, the exit bar at the exit price)",
+ "data": "Bybit's own candles of each strategy's timeframe through the server relay up to 06.12.2026 23:59 UTC (Binance only as indicator warm-up before Bybit's first candle); Bybit's risk-limit tiers of research/portfolio-pooled/risk_limits.json; window from the latest first candle of the 11 (≈ 28.10.2023)",
+ "leverage": [1, 2, 3, 5, 7, 8],
+ "trading_leverage": 7,
+ "evaluated_not_deployed": "8x («На 8× не переходить»)",
+ "history_status": "Not independent. The Bybit years are the selection window of both MNT configurations (ChatGPT: old – 791 200 configurations on 2024–2025, checked on 2026; new – Market Lab 9.2 on 2024–2026) and of SUI; for our 9 they were the test window, already looked at by several checks (single, single-cv, d1000, cand). Clean evidence for MNT exists only forward: frozen 02.12.2026 (research/market-audit-next/candidates.json), demo trades of uni-eb93b51347 01.12–06.12.2026.",
+ "checks": {
+  "monte_carlo": "1) 300 wallets with every entry missed at random with probability 10 % (7x, 8x); 2) the decoy histories of the luck test (1 000 copies of MNT's own 2h history shuffled in one-week blocks)",
+  "walk_forward": "the choice itself: every quarter from 07.2024 the MNT grid configuration with the best Sharpe on the past 12 months (≥ 10 trades) trades the next quarter; the new and old configurations' results in the same quarters",
+  "oos": "the portfolio by calendar year inside one run and every year again from 1 000 USDT; CPCV paths; the forward record since 02.12 – reported separately, never mixed with history",
+  "cpcv": "combinatorially symmetric cross-validation of the MNT grid: 16 blocks of days, 8 in-sample (12 870 splits), 2 days purged at each block edge; PBO, the new configuration's out-of-sample Sharpe and its comparison with the old one",
+  "dsr": "deflated Sharpe ratio (Bailey & López de Prado) of daily returns at 1x; Sharpe variance across the 2 240-configuration MNT grid; trials = the grid (2 240) and ChatGPT's mass search (791 200); for every strategy of the portfolio: variance from its own parameter neighbourhood, trials of the search that found it (2 056 / 535 / 791 200)",
+  "multiple_search": "decoy p-value of the new MNT × 2 240 (Holm over the grid) and × 791 200 (Bonferroni over the mass search)",
+  "parameter_stability": "MNT: ±1 grid step of fast, slow, signal and the ADX threshold, an ADX sweep 0–35 and an exit sweep (SL 1.5–3, TP 1.5–4R, trail 0–4 ATR); every strategy: each parameter ×0.8/0.9/1.1/1.2 and each exit ×0.8/1.2",
+  "double_costs": "fees, slippage and market impact × 2 (MNT alone and the portfolio)",
+  "stress": "costs × 2 with the liquidity cap at 2.5 % of the hour; every signal one bar late; 10 % missed entries (Monte Carlo); all open positions 10 / 15 / 20 % against at once (the worst moment of history); the crash days 05.08.2024, 07.04.2025, 10–11.10.2025"
+ },
+ "swap_rule": {
+  "A_logic": "tests/test_mnt_parity.py green: the bot's Python signals equal the research engine's bar for bar, no future candle changes a past signal, exits = SL 2 ATR / TP 2R / trail 3 ATR / 500 candles",
+  "B_mnt_alone": "MNT 2h, 1x, Bybit candles, all costs: B1 new PF ≥ old PF; B2 new intra-position max drawdown ≤ old; B3 new net > 0 in 2024, 2025 and 2026; B4 new with costs × 2: PF ≥ 1.5 and net > 0, one bar late: net > 0",
+  "C_portfolio_7x": "C1 liquidations new ≤ old; C2 intra-position max drawdown new ≤ old + 1 p.p.; C3 every calendar year 2024, 2025, 2026 positive inside the run and from scratch; C4 each stress (costs × 2; costs × 2 + 2.5 % cap; one bar late): final > 1 000 USDT and liquidations new ≤ old; C5 Monte Carlo 10 % missed entries: P(loss) ≤ 5 %, 95th percentile intra-position drawdown ≤ 40 %; C6 final new ≥ 0.75 × old",
+  "D_statistics_new_mnt": "D1 ≥ 70 % of the ±1-step neighbours profitable with PF ≥ 1.3; D2 CPCV: out-of-sample Sharpe > 0 in ≥ 90 % of splits and above the old configuration's in ≥ 50 %; D3 walk-forward: positive in ≥ 60 % of the out-of-sample quarters; D4 DSR with the grid's trials ≥ 0.95; D5 decoy p ≤ 0.01",
+  "informative_only": "DSR with 791 200 trials, Holm / Bonferroni over the searches and the grid's PBO describe the search, not this configuration: with the whole history used for selection no in-sample test can carry 791 200 trials; they are reported, not used as gates (stated before the run). 8x results are reported, never deployed.",
+  "decision": "A, B, C and D all pass → only MNT is swapped on demo (owner's word); the other 10, 1/11, 7x and open positions unchanged. Any gate fails → MNT stays uni-e40b80cc37, the report names the failed gate."
+ }
+}

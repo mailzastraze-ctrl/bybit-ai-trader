@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 2026-12-07 — portfolio recheck with the old and the new MNT, demo audit (research)
+
+Owner, 07.12.2026 16:48 Oslo, global patch «TRADING RELIABILITY & PORTFOLIO VALIDATION»: «Замени текущую MNT на архивную
+конфигурацию uni-eb93b51347 … Полная независимая перепроверка портфеля … Аудит демо-торговли». Research only, nothing
+trades: protocol `research/portfolio-audit/protocol.json` (registered before the run, with the swap rule A–D),
+`screener/portfolio_audit.js` (the one-wallet model of `screener/pooled.js` plus the drawdown inside open positions,
+calendar years, every year from 1 000 USDT, costs × 2, a 2.5 % liquidity cap, one-bar-late signals, 10 % missed entries
+Monte Carlo, the gap stress; the MNT MACD grid of 2 240 configurations for walk-forward, CPCV / PBO, the deflated Sharpe
+ratio and 1 000 decoy histories; every strategy's parameter neighbourhood), `scripts/portfolio_audit_report.py` (gates,
+`RESULT.md`, charts), the demo audit `screener/demo_audit_engine.js` + `scripts/demo_audit.py` (the bot's trades since
+01.12 against each strategy's logic on Bybit's final candles: entries, missed / false / repeated signals, exits, stake
+÷ wallet ÷ N, leverage, bot ↔ engine signals), workflow `portfolio-audit.yml` (main only: the server relay), and
+`tests/test_mnt_parity.py` (the bot's MNT MACD + ADX signals equal the engine's bar for bar, no look-ahead).
+
 ## 2026-12-07 — single-asset champions on 15m, cross-validated in both eras (research; control-room deploy)
 
 Owner, 07.12.2026 13:40 Oslo: «продолжай поиск очень сильных и надёжных стратегий которые проходят все тесты, добавляй их в
