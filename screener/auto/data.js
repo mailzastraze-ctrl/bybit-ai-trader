@@ -20,6 +20,8 @@ const PH = require('../prehistory.js');
 const L = require('./lib.js');
 
 const H1 = 36e5;
+const QA_VERSION = 2;          // bump when the quality rules change: the next plan re-checks every rejected asset
+const TRIM_GAP_H = 72;         // a hole longer than 3 days: only the continuous history after the last one is used
 const TF_MIN = { '1h': 60, '2h': 120, '4h': 240, '6h': 360, '12h': 720 };
 const WARM = 300;
 
@@ -70,13 +72,25 @@ function loadAsset(dir, pair) {
   const ts = [...rows.keys()].sort((a, b) => a - b);
   const d = { t: [], o: [], h: [], l: [], c: [], v: [] };
   for (const t of ts) { const r = rows.get(t); d.t.push(t); d.o.push(r[0]); d.h.push(r[1]); d.l.push(r[2]); d.c.push(r[3]); d.v.push(r[4]); }
+  // a long hole (a delisting, months missing from the archive): keep the continuous part after the last one
+  let trimmed = null;
+  for (let i = d.t.length - 1; i > 0; i--) {
+    const gapH = (d.t[i] - d.t[i - 1]) / H1 - 1;
+    if (gapH > TRIM_GAP_H) {
+      trimmed = { from: new Date(d.t[i]).toISOString().slice(0, 10), gap_days: Math.round(gapH / 24), dropped_bars: i };
+      for (const k of ['t', 'o', 'h', 'l', 'c', 'v']) d[k] = d[k].slice(i);
+      break;
+    }
+  }
   const ft = [...fund.keys()].sort((a, b) => a - b);
   const f = { t: ft, r: ft.map((t) => fund.get(t)) };
   let s = 0;
   for (let i = 0; i < d.c.length; i += 97) s += d.c[i];
   const version = L.sha([pair, d.t.length, d.t[0], d.t[d.t.length - 1], s.toPrecision(12), f.t.length].join('|')).slice(0, 12);
-  return { pair, d, fund: f.t.length ? f : null, version, from: d.t[0], to: d.t[d.t.length - 1], cutoff: parts[0].cutoff || null,
-    quality: quality(d) };
+  const q = quality(d);
+  if (trimmed) q.trimmed = trimmed;
+  q.qa = QA_VERSION;
+  return { pair, d, fund: f.t.length ? f : null, version, from: d.t[0], to: d.t[d.t.length - 1], cutoff: parts[0].cutoff || null, quality: q };
 }
 
 /* one timeframe of the asset, optionally cut before `until` (ms): { d (with _fund, _step), n } */
@@ -130,4 +144,4 @@ function listPairs(dir) {
   return [...out].sort();
 }
 
-module.exports = { TF_MIN, WARM, seriesFile, quality, loadAsset, series, cut, windows, listPairs };
+module.exports = { QA_VERSION, TF_MIN, WARM, seriesFile, quality, loadAsset, series, cut, windows, listPairs };

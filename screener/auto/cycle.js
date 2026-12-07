@@ -75,7 +75,7 @@ function champions() {
 /* assets: from the ledger (seen by earlier cycles) or, the first time, from the universe's shard map */
 function assetList(st, nShards, dataDir) {
   const out = new Map();
-  for (const [pair, a] of Object.entries(st.ledger.assets)) out.set(pair, { pair, shard: a.shard % nShards, hasFund: !!a.hasFund, discOk: a.discOk !== false && a.quality_ok !== false && !a.missing });
+  for (const [pair, a] of Object.entries(st.ledger.assets)) out.set(pair, { pair, shard: (a.shard ?? 0) % nShards, hasFund: !!a.hasFund, discOk: a.discOk !== false && a.quality_ok !== false && !a.missing });
   if (dataDir) {   // local runs: the assets of the data folder
     for (const pair of require('./data.js').listPairs(dataDir)) if (!out.has(pair)) out.set(pair, { pair, shard: 0, hasFund: true, discOk: true });
     return [...out.values()];
@@ -116,6 +116,12 @@ function makePlan(o) {
     return j;
   };
   for (const it of items) job(it.g.pair).items.push(it);
+  // re-check rejected or missing assets now and then (new month of data, new quality rules): a job without genomes
+  const QA = require('./data.js').QA_VERSION;
+  for (const [pair, la] of Object.entries(st.ledger.assets)) {
+    if (!shardOf.has(pair) || (la.quality_ok && la.discOk && !la.missing)) continue;
+    if ((la.qa || 0) < QA || cycle - (la.checked || 0) >= 12) job(pair);
+  }
   // the holdout: the best of the queue (learn step), ≤ budget per cycle and per asset; an exam that does not come back
   // (a failed shard) leaves its entry in the queue for the next plan
   const H = proto.holdout;
@@ -182,7 +188,7 @@ function learn(o) {
     cpu += a.cpu_s || 0;
     const la = st.ledger.assets[a.pair] || (st.ledger.assets[a.pair] = {});
     const shard = Object.keys(plan.shards).find((s) => plan.shards[s].some((j) => j.pair === a.pair));
-    Object.assign(la, { shard: shard != null ? +shard : la.shard, version: a.version || la.version, hasFund: a.hasFund, span: a.span,
+    Object.assign(la, { checked: plan.cycle, qa: a.quality ? a.quality.qa : la.qa, trimmed: a.quality ? a.quality.trimmed : la.trimmed, shard: shard != null ? +shard : la.shard, version: a.version || la.version, hasFund: a.hasFund, span: a.span,
       quality_ok: a.quality ? a.quality.ok : la.quality_ok, quality: a.quality ? { ok: a.quality.ok, why: a.quality.why, gap_share: a.quality.gap_share } : la.quality,
       disc_days: a.disc_days, discOk: a.discOk, missing: !!a.missing, error: a.error || undefined });
     if (a.trials) { const t = la.trials || { n: 0, s: 0, s2: 0 }; la.trials = { n: t.n + a.trials.n, s: t.s + a.trials.s, s2: t.s2 + a.trials.s2 }; }

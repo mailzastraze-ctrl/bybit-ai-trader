@@ -183,3 +183,21 @@ def test_lab_never_touches_trading():
     out = subprocess.run(["python", str(ROOT / "scripts" / "trading_fingerprint.py"), "--root", str(ROOT)], capture_output=True, text=True, check=True)
     fp = json.loads(out.stdout)
     assert fp["files"] > 50 and len(fp["digest"]) == 64 and fp["facts"]["MAX_LEVERAGE"] == 1.0
+
+
+@node
+def test_data_quality_trims_a_long_hole_and_rejects_bad_data(tmp_path):
+    h = 3600_000
+    t0 = 1_600_000_000_000 // h * h
+    ts = [t0 + i * h for i in range(24 * 500)] + [t0 + (24 * 520 + i) * h for i in range(24 * 450)]   # a 20-day hole
+    px = [10 + (i % 50) * 0.01 for i in range(len(ts))]
+    doc = {"t": ts, "o": px, "h": [p * 1.01 for p in px], "l": [p * 0.99 for p in px], "c": px, "v": [1.0] * len(ts), "pair": "X/USDT:USDT"}
+    (tmp_path / "X_USDT_USDT__recent.json").write_text(json.dumps(doc))
+    bad = dict(doc, c=[p * (3 if i == 15000 else 1) for i, p in enumerate(px)], pair="Y/USDT:USDT")
+    bad["c"][16000] = -1
+    (tmp_path / "Y_USDT_USDT__recent.json").write_text(json.dumps(bad))
+    js_code = ("const D=require(process.argv[1]);const a=D.loadAsset(process.argv[2],'X/USDT:USDT'),b=D.loadAsset(process.argv[2],'Y/USDT:USDT');"
+               "console.log(JSON.stringify({a:a.quality,from:a.from,b:b.quality}))")
+    out = json.loads(subprocess.check_output(["node", "-e", js_code, str(AUTO / "data.js"), str(tmp_path)], text=True))
+    assert out["a"]["ok"] and out["a"]["trimmed"]["gap_days"] == 20 and out["from"] == ts[24 * 500]
+    assert not out["b"]["ok"] and "non-positive price" in out["b"]["why"]
