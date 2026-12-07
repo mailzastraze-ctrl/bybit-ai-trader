@@ -119,3 +119,6 @@
 (() => { const s = document.createElement("script"); s.src = "/static/autolab.js"; document.body.appendChild(s); })();
 // «Портфельный тест · общий кошелёк» (07.12.2026): pooledtest.js сама встаёт рядом с «Классикой».
 (() => { const s = document.createElement("script"); s.src = "/static/pooledtest.js"; document.body.appendChild(s); })();
+// «Перепроверка портфеля и аудит демо» (07.12.2026, патч «TRADING RELIABILITY & PORTFOLIO VALIDATION»): auditcard.js встаёт
+// в «Лаборатории» под портфельным тестом.
+(() => { const s = document.createElement("script"); s.src = "/static/auditcard.js"; document.body.appendChild(s); })();
