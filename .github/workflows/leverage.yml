@@ -81,6 +81,22 @@ jobs:
           a = json.load(open(os.environ.get("APPR") or "config/demo-approvals.json"))
           json.dump([c for p, sid in a["approved"].items() for c in a["coins"][p] if c["id"] == sid], open("work/cfg.json", "w"))
           PY
+          P15=$(python -c "import json,os; a=json.load(open(os.environ['APPR'])); print(','.join(p for p, i in a['approved'].items() if any(c['id'] == i and c.get('timeframe') == '15m' for c in a['coins'][p])))")
+          if [ -n "$P15" ]; then   # 15m strategies: Binance's 15m prices of the same asset (cand protocol)
+            python scripts/single1h_data.py --instruments research/universe/instruments.json --shard -1 --pairs "$P15" \
+              --candles work/uni/candles --out work/m15 --interval 15m --bybit-funding
+            python - <<'PY'
+          import json
+          from pathlib import Path
+          for f in Path("work/m15").glob("*__recent.json"):
+              rec = json.loads(f.read_text())
+              pf = f.with_name(f.name.replace("__recent", "__pre"))
+              pre = json.loads(pf.read_text()) if pf.exists() else {k: [] for k in ("t", "o", "h", "l", "c", "v")} | {"fund": {"t": [], "r": []}}
+              doc = {k: pre[k] + rec[k] for k in ("t", "o", "h", "l", "c", "v")}
+              doc["fund"] = {"t": pre["fund"]["t"] + rec["fund"]["t"], "r": pre["fund"]["r"] + rec["fund"]["r"]}
+              f.with_name(f.name.replace("__recent", "__all")).write_text(json.dumps(doc | {"pair": rec["pair"]}, separators=(",", ":")))
+          PY
+          fi
           for S in 0 1 2 4 5 6 7 8; do
             python scripts/prehistory_data.py --configs work/cfg.json --instruments research/universe/instruments.json \
               --shard $S --candles work/uni/candles --out work/bybit --window recent || true
