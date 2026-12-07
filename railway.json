@@ -9,6 +9,8 @@
       "config/**",
       "Dockerfile",
       "pyproject.toml",
+      ".dockerignore",
+      "railway.json",
       "!src/aitrader/web/static/hq*",
       "!src/aitrader/web/static/hq/**"
     ]

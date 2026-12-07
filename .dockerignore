@@ -4,7 +4,7 @@ tests
 data
 **/__pycache__
 .env
-# research/: the server reads only these (manager.py: imports, external, hypotheses, tradfi, owner-demo-history.json);
+# research/ (07.12.2026; a change here rebuilds the image – railway.json watchPatterns): the server reads only these (manager.py: imports, external, hypotheses, tradfi, owner-demo-history.json);
 # everything else is GitHub research output read from GitHub by the control room
 research/*
 !research/imports

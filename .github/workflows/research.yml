@@ -1,4 +1,8 @@
 name: research-lab
+# Owner, 07.12.2026 («Даю все разрешения»): the walk-forward search (screen + run ×4, ~17 runner-hours a run, nothing of
+# it trades since the demo roster is fixed; Autolab took over the search, docs/AUTOLAB.md) runs only when started by
+# hand with search=true. Every run still does prep (incl. the daily labs), the forward test of the frozen book (shadow →
+# server import), the registry backup.
 # The company's research lab. All heavy compute (hyperopt, walk-forward backtests, stress,
 # robustness, Monte Carlo) runs here on GitHub runners — never on the trading server.
 #
@@ -29,8 +33,11 @@ on:
         description: "Research time budget (empty = auto: 170 public / 22 private)"
         default: ""
       chain:
-        description: "Start the next run when done (public repos)"
+        description: "Start the next run when done (public repos; only with search=true)"
         default: "true"
+      search:
+        description: "Run the walk-forward search (screen + 4 runners); off by default since 07.12.2026"
+        default: "false"
 
 permissions:
   contents: write   # commit results/ledger
@@ -111,6 +118,7 @@ jobs:
     # exit combinations per coin and timeframe; only those that stay profitable with a steady
     # equity curve on the unseen last 40% of the history go on to the walk-forward runners
     needs: prep
+    if: inputs.search == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
@@ -154,7 +162,7 @@ jobs:
 
   run:
     needs: [prep, screen]
-    if: always() && needs.prep.result == 'success'
+    if: always() && needs.prep.result == 'success' && inputs.search == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 230
     strategy:
@@ -302,7 +310,7 @@ jobs:
           retention-days: 30
           if-no-files-found: ignore
       - name: Chain the next run (continuous research on public repos)
-        if: needs.prep.outputs.public == 'true' && inputs.chain != 'false'
+        if: needs.prep.outputs.public == 'true' && inputs.chain != 'false' && inputs.search == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run research.yml --ref main -f chain=true || true

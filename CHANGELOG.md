@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-07 — research-lab: the walk-forward search only by hand (owner: «Даю все разрешения»)
+
+The Freqtrade walk-forward search of `research-lab` (screen + 4 runners, ~17 runner-hours a run, 31 runs / 73 h in 3.5
+days) produced nothing that trades (the demo roster is fixed) and took the runners other workflows queue for; Autolab
+took over the search. Its `screen` and `run` jobs now run only with `search=true` (workflow_dispatch) and no longer chain
+the next run; every scheduled run (8 a day) still does prep with the daily labs, the forward test of the frozen book
+(`shadow` → server import, keeps `HEALTH … forward=` fresh) and the registry backup. Re-enable: start it with search=true.
+`railway.json` now also watches `.dockerignore` and itself: a change to what goes into the image rebuilds it (the slimmer
+image of #139 goes live with this merge – one deploy, no trading change).
+
 ## 2026-12-07 — Cleanup: lighter image and checkouts, shorter context files (owner's patch «REAL PERFORMANCE & PROJECT CLEANUP»)
 
 The server image copies only the research files the server reads (`.dockerignore`: `research/{imports,external,
