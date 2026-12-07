@@ -3,12 +3,14 @@ name: lab-clock
 # chains itself only for a run with search=true – its quick runs (forward test → server import, daily labs, registry backup)
 # and Autolab's 2-hour cycle were left to that cron. Every tick (~30 min) scripts/lab_clock.py dispatches research-lab when
 # its last run on main is 3 h old and Autolab when its last one is 2 h old (nothing queued or running); then the tick waits
-# and dispatches the next tick. The cron below only restarts the chain if it ever breaks; the concurrency group keeps one
-# chain (a newer waiting tick replaces an older one).
+# and dispatches the next tick. The concurrency group keeps one chain (a newer waiting tick replaces an older one).
+# The hourly cron does not tick: it only starts a new tick when none is running or just dispatched – a dispatched tick can
+# stay queued for ever without starting (07.12, 19:12 UTC: the chain stopped for 48 min). Its own group per run, so it
+# never waits behind a tick and is never cancelled by one.
 # Only starts workflows with their defaults: research-lab without the search, Autolab with its budget. No trading, no deploy.
 on:
   schedule:
-    - cron: "7 */3 * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -16,12 +18,24 @@ permissions:
   contents: read
 
 concurrency:
-  group: lab-clock
+  group: ${{ github.event_name == 'schedule' && format('lab-clock-revive-{0}', github.run_id) || 'lab-clock' }}
   cancel-in-progress: false
 
 jobs:
+  revive:
+    if: github.ref_name == 'main' && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Start a new tick if the chain stopped
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/lab_clock.py --revive | tee -a "$GITHUB_STEP_SUMMARY"
+
   tick:
-    if: github.ref_name == 'main'
+    if: github.ref_name == 'main' && github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
