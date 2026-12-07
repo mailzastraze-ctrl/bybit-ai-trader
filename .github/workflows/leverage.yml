@@ -202,4 +202,5 @@ jobs:
             [ -f research/leverage7/risk_limits.json ] && git add research/leverage7/risk_limits.json
           fi
           git commit -q -m "leverage: the demo's strategies at 1x–7x, run ${{ github.run_id }} [skip ci]" || exit 0
-          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done
+          B="${{ github.ref_name }}"  # results land on the branch the run was started from
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin "$B" && git push -q origin HEAD:"$B" && break; git rebase --abort 2>/dev/null; sleep 5; done

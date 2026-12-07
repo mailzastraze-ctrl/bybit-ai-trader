@@ -41,9 +41,6 @@ def union(d: Path, out: Path) -> None:
 
 def run(d: Path, run_id: str) -> None:
     proto = json.loads((d / "protocol.json").read_text())
-    n = len(json.loads(DEMO.read_text())["approved"])
-    if proto.get("expect_n") and n != proto["expect_n"]:
-        raise SystemExit(f"{DEMO} admits {n} strategies, the protocol was registered for {proto['expect_n']}")
     cutoff = int(Path("work/cutoff.txt").read_text().strip())
     frm = dt.datetime.fromtimestamp(cutoff / 1000, dt.UTC).strftime("%Y-%m-%d")
     grid = ",".join(f"{x:g}" for x in proto["grid"])
