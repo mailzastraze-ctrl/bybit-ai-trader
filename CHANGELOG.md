@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 2026-12-07 — MNT on demo: uni-eb93b51347 (MACD 14/34/9 2h + ADX > 20) instead of uni-e40b80cc37 (owner's word; deploy)
+
+Owner, 07.12.2026 16:48 Oslo: «Замени текущую MNT на архивную конфигурацию uni-eb93b51347 (MACD 14/34/9, 2h + фильтр
+нулевой линии + ADX(14) > 20 на входе, SL 2 ATR, TP 2R, трейлинг 3 ATR, выход по обратному пересечению MACD) … После
+успешной проверки: Заменить только MNT на новую конфигурацию. Сохранить остальные 10 стратегий, плечо 7× и текущую
+экономику. На 8× не переходить. Не трогать существующие открытые позиции.» The recheck (run 47865214449,
+`research/portfolio-audit/RESULT.md`, rule registered before the run) passed every gate A–D: the bot's signals equal the
+engine's bar for bar (`tests/test_mnt_parity.py`); MNT alone at 1x on Bybit's candles PF 2.71 vs 2.17, drawdown inside
+trades 9.2 % vs 11.7 %, positive in 2024 / 2025 / 2026, costs × 2 PF 2.44; the one wallet at 7x from 1 000 USDT 435 419 vs
+390 791 USDT, liquidations 2 vs 2, drawdown inside trades 26.3 % vs 26.4 %; every stress positive; ±1-step neighbours
+80 / 80; CPCV positive in 100 % of 12 870 splits and above the old in 71 %; walk-forward 8 / 8 quarters; DSR 0.997 over
+the 2 240-configuration grid; decoy p 0.001. The whole history is the selection window (ChatGPT): no clean test exists;
+the forward record decides. `config/demo-approvals.json`: only MNT changes; the other 10, 1/11 of the wallet and 7x stay;
+an open trade of the old MNT keeps its own exits as a closing strategy (`tests/test_demo_roster.py`). 8x was computed
+(13 liquidations at 8x against 2 at 7x) and is not deployed.
 ## 2026-12-07 — SIGCHECK without restart dependence (monitoring; deploy, trading unchanged)
 
 Owner, 07.12.2026 16:48 Oslo: «Исправить зависимость SIGCHECK от перезапусков (согласовать с ChatGPT)». SIGCHECK recomputed
