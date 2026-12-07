@@ -3,7 +3,8 @@
 GitHub's cron for this repository runs hours late or not at all (30.11–01.12.2026: the universe
 screen due 03:23 started 13:58 the next day, search3 due 00:37 never started on its own, the
 portfolio and intraday labs 11–13 h late), so the daily labs and their forward records missed
-days. research-lab itself runs every ~3 h by chaining `workflow_dispatch`, which is reliable.
+days. research-lab itself runs every ~3 h, started by the labs' clock (lab-clock.yml chains itself with
+`workflow_dispatch`, which is reliable; scripts/lab_clock.py).
 This script dispatches each daily lab once per day: when the latest slot (today's, or yesterday's
 before today's slot) has passed and no run of that lab started since, and the labs it reads from
 have finished their own latest slot. Idempotent: running it twice dispatches nothing new.
@@ -29,7 +30,7 @@ LABS: dict[str, tuple[str, tuple[str, ...]]] = {
     "classic-lab.yml": ("07:53", ()),
     "shadow.yml": ("05:41", ("universe-screen.yml",)),   # MACD 12h shadow (owner, 06.12.2026), reads the screen's candles
     "shadow-stocks.yml": ("06:11", ("universe-screen.yml",)),   # stock shadow (owner, 06.12.2026), after the day's screen
-    "autolab.yml": ("01:41", ()),   # Autolab (owner, 07.12.2026): its own cron runs every 2 h; this is the daily safety net
+    "autolab.yml": ("01:41", ()),   # Autolab (owner, 07.12.2026): lab-clock.yml starts it every 2 h; this is the daily safety net
 }
 API = "https://api.github.com"
 
