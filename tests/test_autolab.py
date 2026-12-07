@@ -22,7 +22,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTO = ROOT / "screener" / "auto"
-node = pytest.mark.skipif(shutil.which("node") is None or not AUTO.exists(), reason="node or screener/auto not available")
+node = pytest.mark.skipif(shutil.which("node") is None or not AUTO.exists() or not (ROOT / "research" / "auto" / "protocol.json").exists(),
+                          reason="node, screener/auto or research/auto not available (Freqtrade image)")
 repo = pytest.mark.skipif(not (ROOT / "research" / "auto" / "protocol.json").exists() or not (ROOT / ".github").exists(),
                           reason="the repository's research/ and .github/ are not mounted (Freqtrade image)")
 
