@@ -18,8 +18,10 @@ nothing strong on null markets, the learner steers and finds a planted edge, gat
 after the patch. Holdout looks come from one queue across shards (one look per family: its best discovery member after
 maturing one cycle); long data holes are trimmed (continuous history after the last one) and rejected assets re-checked
 daily; tempered Thompson sampling; `scripts/daily_labs.py` dispatches autolab once a day if its cron did not run.
-First six cycles on real data (dev state): 89 searchable assets, 84 k experiments, the learner's genomes passed T 25× and
-V 10× more often than the blind control (weight 0.5 → 0.8), 6 holdout looks, none passed – no strategy claimed. Bench
+First six cycles on real data (dev state): 89 searchable assets, 150 after the trimming fix, 84 k experiments; the
+learner's genomes passed T in 9.2 % of cases against 0.4 % for the blind control and V in 0.47 % against 0.006 % (much of it
+near relatives of earlier passers – hence one holdout look per family); weight 0.5 → 0.8; 6 holdout looks, none passed – no
+strategy claimed. Bench
 (`research/auto/bench/RESULT.md`, 83 assets, ~49 k strategies each): neither lab finds a strong strategy; the old search
 spends 168 holdout looks for 12 «candidates» and gets 7 from 150 looks on null histories (noise level), Autolab 13 / 4 looks
 and 0 / 0. A read-only control-room card «Автолаб» (`static/autolab.js`, loaded by `classic.js`). Nothing trades; no file
