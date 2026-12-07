@@ -37,6 +37,8 @@ from single1h_report import NAMES, ORDER, coin, judge, load  # noqa: E402
 TFS = ("1h", "2h", "4h", "6h", "12h")
 RULES = ("zscore", "bb_revert", "rsi_revert", "macd", "ema_cross", "supertrend", "adx_di", "stoch", "hma_trend", "donchian")
 FOLD_P, MIN_TRADES, PF, Q, CV_STRONG, CV_VERY = 0.05, 20, 1.3, 0.1, 0.01, 0.001
+# under no edge (two independent uniform luck chances): P(both ≤ 5 % and Fisher ≤ 1 %) = c·(1 + ln(0.0025 / c)), c = 0.00131
+P_DOUBLE = 0.00216
 CV_ORDER = {"✓✓ двойная проверка": 0, "✓ двойная": 1, "одна эпоха": 2, "✗": 3}
 
 
@@ -125,6 +127,11 @@ def main() -> None:
             h["verdict"] = "✗"
     cnt = {k: sum(1 for h in hyp if h["verdict"] == k) for k in CV_ORDER}
     m = len(hyp)
+
+    def judged_fold(r: dict | None) -> bool:
+        t = (r or {}).get("test") or {}
+        return t.get("status") == "ok" and t.get("p_null") is not None and ((t.get("pre") or {}).get("trades") or 0) >= MIN_TRADES
+    both = sum(1 for h in hyp if judged_fold(h["a"]) and judged_fold(h["b"]))
     # luck alone: each fold holds with ≤ 5 % (and needs net > 0, PF ≥ 1.3), both ≤ 0.25 %; p_cv ≤ 1 % needs both lower
     show = sorted((h for h in hyp if CV_ORDER[h["verdict"]] <= 1), key=lambda h: (CV_ORDER[h["verdict"]], h["p_cv"]))
     best_new: dict[str, dict] = {}
@@ -143,8 +150,8 @@ def main() -> None:
              f"Гипотез ({grid}): **{m}**.",
              f"- **✓✓ двойная проверка** — держатся обе, общий шанс везения ≤ 0,1 % и проходит поправку на {m} гипотез: "
              f"**{cnt['✓✓ двойная проверка']}**;",
-             f"- ✓ двойная — держатся обе, общий шанс ≤ 1 % без поправки: {cnt['✓ двойная']} (одно везение дало бы около "
-             f"{_num(m * CV_STRONG, 0)} — это потолок: на деле меньше, потому что каждая проверка ещё должна быть в плюсе с прибылью ÷ убытки ≥ 1,3);",
+             f"- ✓ двойная — держатся обе, общий шанс ≤ 1 % без поправки: {cnt['✓ двойная']} (одно везение дало бы не больше "
+             f"{_num(both * P_DOUBLE, 1)}: проверены обе эпохи у {both} гипотез, у каждой везение проходит так с шансом 0,22 %);",
              f"- держится только одна эпоха: {cnt['одна эпоха']}; ни одна: {cnt['✗']}.", "",
              "Для торговли берётся настройка проверки 1: она выбрана на ранних годах и проверена на последних годах Bybit.", "",
              "| Актив | На демо | Стратегия для торговли (проверка 1) | Годы Bybit: сделок, доход в год, прибыль ÷ убытки, просадка | "
@@ -192,7 +199,8 @@ def main() -> None:
         return {"id": r["id"], "timeframe": r["timeframe"], "params": r["params"], "exits": r["exits"], "early": r.get("early"),
                 "test": {k: t.get(k) for k in ("status", "pre", "p_null", "judged_from", "to", "years", "nulls_used")}, "single": r.get("single")}
     (out / "cv.json").write_text(json.dumps({
-        "run": run_id, "q": Q, "grid": "tf" if by_tf else "family", "assets": len(assets), "hypotheses": m, "bh_threshold": thr, "counts": cnt,
+        "run": run_id, "q": Q, "grid": "tf" if by_tf else "family", "assets": len(assets), "hypotheses": m, "both_judged": both,
+        "luck_double": round(both * P_DOUBLE, 2), "bh_threshold": thr, "counts": cnt,
         "demo": sorted(demo),
         "rows": [{"pair": h["pair"], "rule": h["rule"], "tf": h["tf"], "name": NAMES.get(h["rule"], h["rule"]), "verdict": h["verdict"],
                   "p_cv": h["p_cv"], "fold1_holds": h["h1"], "fold2_holds": h["h2"], "on_demo": h["pair"] in demo,
