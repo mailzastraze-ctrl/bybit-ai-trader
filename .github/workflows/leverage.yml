@@ -146,6 +146,12 @@ jobs:
           node screener/pooled.js $A --lev $GF --src bybit --to $TO --liq-mode day --out $R/bybit_daycap.json
           node screener/pooled.js $A --lev $GS --src bybit --to $TO --cost-mult 2 --liq-share 0.025 --out $R/bybit_stress.json
           node screener/pooled.js $A --lev $GS --src bybit --to $TO --exclude MNT --out $R/bybit_no_mnt.json
+          # sensitivity to the liquidity assumptions (after the registered variants; not part of the verdict)
+          node screener/pooled.js $A --lev $GS --src bybit --to $TO --impact-mult 0 --out $R/sens_noimpact.json
+          node screener/pooled.js $A --lev $GS --src bybit --to $TO --impact-mult 0.5 --out $R/sens_halfimpact.json
+          node screener/pooled.js $A --lev $GS --src bybit --to $TO --liq-share 0.1 --out $R/sens_cap10.json
+          node screener/pooled.js $A --lev $GS --src bybit --to $TO --liq-share 0.2 --impact-mult 0.5 --out $R/sens_cap20_half.json
+          node screener/pooled.js $A --lev $GS --src bybit --to $TO --liq-share 0 --impact-mult 0 --out $R/sens_free.json
           cp work/risk_limits.json research/portfolio-pooled/risk_limits.json 2>/dev/null || true
           python scripts/pooled_recheck_report.py $R "${{ github.run_id }}"
           cat research/portfolio-pooled/RECHECK.md >> "$GITHUB_STEP_SUMMARY"
