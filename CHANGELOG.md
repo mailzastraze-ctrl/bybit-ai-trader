@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-07 — the labs' clock restarts itself when a tick never starts (no deploy)
+
+07.12 the lab-clock tick dispatched at 19:12 UTC stayed «queued» without a single job: the chain of ticks (#146) stopped,
+Autolab missed its 19:11 slot and research-lab would have missed 20:28. The Claude cycle at 19:59 UTC started a new tick by
+hand (Autolab ran at once). Now `lab-clock.yml` runs hourly on cron, in its own concurrency group per run (never waits
+behind a tick, never cancelled by one), and `scripts/lab_clock.py --revive` starts a new tick only when none is running or
+was dispatched in the last 10 minutes; a lab run (research-lab, Autolab) waiting an hour with nothing of its workflow
+running no longer blocks that lab either. Tests in `tests/test_lab_clock.py`. Workflows only: nothing trades, no restart.
+
 ## 2026-12-07 — control room: «Перепроверка портфеля и аудит демо» (read-only card; deploy, trading unchanged)
 
 The owner wants every result in the control room. `static/auditcard.js` (loaded from `classic.js`, «Лаборатория», under the

@@ -10,7 +10,13 @@ last run on main is older than its cadence and which has no run queued or runnin
 
 Idempotent: a lab just dispatched shows as queued, so a second tick dispatches nothing new.
 
+A dispatched run can stay "queued" for ever without a single job (07.12.2026: the tick dispatched at
+19:12 UTC never started, the chain stopped, Autolab and research-lab with it). Such a run did no work:
+after STUCK_MIN it no longer counts as a lab's run in progress, and the hourly `--revive` run of
+lab-clock.yml starts a new tick when no tick is running or just dispatched.
+
     GH_TOKEN=… GITHUB_REPOSITORY=owner/repo python scripts/lab_clock.py [--dry-run]
+    GH_TOKEN=… GITHUB_REPOSITORY=owner/repo GITHUB_RUN_ID=… python scripts/lab_clock.py --revive [--dry-run]
 """
 from __future__ import annotations
 
@@ -26,6 +32,10 @@ CLOCK: dict[str, tuple[int, dict]] = {
     "autolab.yml": (120, {}),    # every 2 h (docs/AUTOLAB.md)
 }
 ACTIVE = {"queued", "in_progress", "waiting", "pending", "requested"}
+WAITING = ACTIVE - {"in_progress"}
+STUCK_MIN = 60   # waiting this long with nothing of the workflow running = GitHub never started it
+HANDOFF_MIN = 10  # a tick dispatched this recently is the chain's next tick on its way
+CLOCK_WF = "lab-clock.yml"
 API = "https://api.github.com"
 
 
@@ -50,14 +60,22 @@ def latest_runs(repo: str, wf: str) -> list[dict]:
     return _req("GET", f"/repos/{repo}/actions/workflows/{wf}/runs?branch=main&per_page=30").get("workflow_runs", [])
 
 
+def stuck(r: dict, rs: list[dict], now: datetime) -> bool:
+    """A run that has waited STUCK_MIN while nothing of its workflow runs: GitHub never started it."""
+    t = _ts(r.get("created_at"))
+    return (r.get("status") in WAITING and t is not None and now - t > timedelta(minutes=STUCK_MIN)
+            and not any(x.get("status") == "in_progress" for x in rs))
+
+
 def plan(runs: dict[str, list[dict]], now: datetime) -> tuple[list[str], dict[str, str]]:
     """Which labs to dispatch now, and why each other one waits (pure: `runs` = latest runs on main).
 
     A cancelled run does not count: on this repo it is a cron run that waited behind another one and
-    was replaced, so it did no work."""
+    was replaced, so it did no work. Nor does a stuck one (see `stuck`)."""
     due, why = [], {}
     for wf, (every, _inputs) in CLOCK.items():
         rs = [r for r in runs.get(wf) or [] if r.get("conclusion") != "cancelled"]
+        rs = [r for r in rs if not stuck(r, rs, now)]
         if any(r.get("status") in ACTIVE for r in rs):
             why[wf] = "a run is queued or running"
             continue
@@ -67,6 +85,37 @@ def plan(runs: dict[str, list[dict]], now: datetime) -> tuple[list[str], dict[st
             continue
         due.append(wf)
     return due, why
+
+
+def chain_alive(runs: list[dict], now: datetime, me: str | int | None = None) -> str | None:
+    """Why the chain of ticks is alive (None = it stopped): a tick running, or one dispatched within
+    HANDOFF_MIN (the previous tick hands over to it). The hourly revive runs themselves never count."""
+    for r in runs:
+        if str(r.get("id")) == str(me) or r.get("event") == "schedule":
+            continue
+        t = _ts(r.get("created_at"))
+        if r.get("status") == "in_progress":
+            return f"tick {r.get('id')} is running"
+        if r.get("status") in WAITING and t is not None and now - t <= timedelta(minutes=HANDOFF_MIN):
+            return f"tick {r.get('id')} dispatched {t:%H:%M} UTC is on its way"
+    return None
+
+
+def _dispatch(repo: str, wf: str, inputs: dict) -> None:
+    _req("POST", f"/repos/{repo}/actions/workflows/{wf}/dispatches", {"ref": "main", "inputs": inputs})
+
+
+def revive(dry: bool) -> int:
+    """The hourly cron run: start a new tick if the chain stopped (its next tick never started)."""
+    repo = os.environ["GITHUB_REPOSITORY"]
+    alive = chain_alive(latest_runs(repo, CLOCK_WF), datetime.now(UTC), os.environ.get("GITHUB_RUN_ID"))
+    if alive:
+        print(f"clock: alive – {alive}")
+        return 0
+    print("clock: no tick running – starting a new one" + (" (dry run)" if dry else ""))
+    if not dry:
+        _dispatch(repo, CLOCK_WF, {})
+    return 0
 
 
 def main(dry: bool) -> int:
@@ -82,7 +131,7 @@ def main(dry: bool) -> int:
         if dry:
             continue
         try:  # one refused dispatch must not cost the other lab its run
-            _req("POST", f"/repos/{repo}/actions/workflows/{wf}/dispatches", {"ref": "main", "inputs": CLOCK[wf][1]})
+            _dispatch(repo, wf, CLOCK[wf][1])
         except Exception as e:  # noqa: BLE001
             failed += 1
             print(f"{wf}: dispatch failed: {e}")
@@ -90,4 +139,5 @@ def main(dry: bool) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main("--dry-run" in sys.argv))
+    dry_run = "--dry-run" in sys.argv
+    sys.exit(revive(dry_run) if "--revive" in sys.argv else main(dry_run))
