@@ -23,6 +23,13 @@ NAMES = {
     "bybit_stress": "свечи Bybit, стресс: издержки ×2, потолок 2,5 %",
     "bybit_no_mnt": "свечи Bybit, без MNT",
 }
+SENS = {
+    "sens_noimpact": "потолок 5 % часа, без влияния на цену",
+    "sens_halfimpact": "потолок 5 % часа, влияние на цену ×0,5",
+    "sens_cap10": "потолок 10 % часа",
+    "sens_cap20_half": "потолок 20 % часа, влияние ×0,5",
+    "sens_free": "без потолка и без влияния на цену (только комиссии и проскальзывание)",
+}
 KEY_LEVS = ["2", "3", "3.5", "7"]
 
 
@@ -93,6 +100,12 @@ def main() -> None:
             continue
         by = doc["by"]
         lines.append(f"| {name} | " + " | ".join(cell(lev(by, L)) for L in KEY_LEVS) + " |")
+    sens = {k: json.loads((d / f"{k}.json").read_text()) for k in SENS if (d / f"{k}.json").exists()}
+    if sens:
+        lines += ["", "## Чувствительность к допущениям о ликвидности (после зарегистрированных вариантов, в вердикт не входит)", "",
+                  "| Допущение | " + " | ".join(f"{float(L):g}x" for L in KEY_LEVS) + " |", "|---|" + "---|" * len(KEY_LEVS)]
+        for k, doc in sens.items():
+            lines.append(f"| {SENS[k]} | " + " | ".join(cell(lev(doc["by"], L)) for L in KEY_LEVS) + " |")
     if mb:
         lines += ["", "## Основной вариант по всем плечам", "",
                   "| Плечо | Капитал × | Доход в год | Худшая просадка | Доход ÷ просадка | PF | Ликвидаций | Стоп дальше ликвидации | "
@@ -129,7 +142,7 @@ def main() -> None:
     (d.parent / "RECHECK.md").write_text("\n".join(lines), encoding="utf-8")
     summary = {"run": run_id, "variants": {k: {L: {f: lev(doc["by"], L).get(f) for f in ("final", "cagr", "maxdd", "calmar", "profit_factor",
                                                                                    "liquidations", "stop_beyond_liq", "entries")}
-                                               for L in KEY_LEVS if lev(doc["by"], L)} for k, doc in docs.items()}}
+                                               for L in KEY_LEVS if lev(doc["by"], L)} for k, doc in {**docs, **sens}.items()}}
     (d.parent / "recheck.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
     print("\n".join(lines))
 

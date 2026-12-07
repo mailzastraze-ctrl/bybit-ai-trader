@@ -23,6 +23,7 @@
  *   --to YYYY-MM-DD  the window ends before this day
  *   --liq-mode day   the liquidity cap on the average hour of the last 24 hours instead of the last hour
  *   --cost-mult K    fees, slippage and market impact × K (stress)
+ *   --impact-mult K  market impact alone × K (sensitivity; 0 = none)
  * Every run books a liquidation by the maintenance margin of the risk-limit tier the position falls into (the engine is
  * run once per tier margin; the tier-1 run gives the entries), counts the entries whose stop lies beyond the
  * liquidation price and the profit factor of the wallet's trades.
@@ -168,7 +169,7 @@ function closes(d) {   // day → last close of the strategy's own series
 
 function simulate(strats, L, o, capital, liqShare) {
   const N = strats.length;
-  const cm = +(o['cost-mult'] || 1), mode = o['liq-mode'] || 'hour';
+  const cm = +(o['cost-mult'] || 1) * (o['impact-mult'] != null ? +o['impact-mult'] : 1), mode = o['liq-mode'] || 'hour';
   const toMs = o.to ? Date.parse(o.to + 'T00:00:00Z') : Infinity;
   // entries come from each strategy's tier-1 run; the trade itself from the run at the margin of the position's tier
   const ev = [];
@@ -301,7 +302,7 @@ function main() {
     strats.push(s);
   }
   const out = { created: new Date().toISOString(), capital, liq_share: liqShare, from: o.from, to: o.to || null, src: o.src || 'exams',
-    liq_mode: o['liq-mode'] || 'hour', cost_mult: cm, missing, n: strats.length, by: {},
+    liq_mode: o['liq-mode'] || 'hour', cost_mult: cm, impact_mult: o['impact-mult'] != null ? +o['impact-mult'] : 1, missing, n: strats.length, by: {},
     strategies: strats.map((s) => ({ pair: s.pair, id: s.id, strategy: s.strategy, timeframe: s.timeframe, source: s.source, mmr_pct: s.mmr,
       tiers: !!s.tiers, market: !!s.market, data_to: new Date(s.to).toISOString().slice(0, 10),
       trades: Object.fromEntries(levs.map((L) => [L, s.by[L].base.length])) })) };

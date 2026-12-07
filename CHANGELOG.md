@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-07 — one-wallet recheck: sensitivity to the liquidity assumptions (research only)
+
+The recheck (run 47727994293) matched ChatGPT's drawdowns, profit factor, the last leverage without liquidations (3.5x)
+and the entries with the stop beyond the liquidation price (16 vs 15), but not the capital multiples (×6.3 vs ×10.4 at
+2x, ×11.4 vs ×30.0 at 3.5x). `pooled.js --impact-mult` and five sensitivity runs (no impact, half impact, the cap at 10 %
+and 20 % of the hour, no cap and no impact) show how much of the gap the liquidity model explains; reported after the
+registered variants, outside the verdict.
+
 ## 2026-12-07 — recheck of ChatGPT's one-wallet figures (research only)
 
 Owner, 07.12.2026 01:56: «Независимо перепроверь результаты именно на модели общего кошелька. Состав и параметры стратегий
