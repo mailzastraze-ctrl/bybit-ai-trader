@@ -1,4 +1,30 @@
 {
+ "after": {
+  "changed_trading_files": [],
+  "commit": "5430e8f (branch claude/autolab-20261207, PR #136)",
+  "digest": "56adb5a4e11192b51febb788bc7687347a1ca161c104a98f02a16a796d3117b1",
+  "facts": {
+   "EQUAL_DEMO_LEVERAGE": 7.0,
+   "MAX_LEVERAGE": 1.0,
+   "roster": {
+    "ARPA/USDT:USDT": "uni-0d81fda780",
+    "BEL/USDT:USDT": "uni-480b16e390",
+    "BNB/USDT:USDT": "uni-9a82e0b46f",
+    "CHZ/USDT:USDT": "uni-37e8f3e735",
+    "JST/USDT:USDT": "uni-a88461bdce",
+    "MNT/USDT:USDT": "uni-e40b80cc37",
+    "OG/USDT:USDT": "uni-70ec7b4d36",
+    "SKL/USDT:USDT": "uni-eb6b2d45c0",
+    "SUI/USDT:USDT": "uni-b5a61aa27d",
+    "UMA/USDT:USDT": "uni-5f012907f0",
+    "VET/USDT:USDT": "uni-0050e75726",
+    "ZEC/USDT:USDT": "uni-2aa1811082"
+   }
+  },
+  "files": 90,
+  "note": "same digest as before: no file that decides what or how the demo trades changed; outside the fingerprint only the control room's static card (src/aitrader/web/static/autolab.js, one line in classic.js)",
+  "recorded": "2026-12-07T06:55:00Z"
+ },
  "before": {
   "commit": "ee2615e9bb1735f08c45477d0061dfb5d562460c",
   "digest": "56adb5a4e11192b51febb788bc7687347a1ca161c104a98f02a16a796d3117b1",
