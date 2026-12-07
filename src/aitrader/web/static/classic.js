@@ -115,3 +115,5 @@
 // «Массовый поиск · ранняя история» (06.12.2026) подключается отсюда: control.html и control.js сейчас в открытом PR ChatGPT,
 // правило docs/COLLAB.md — не править одни файлы параллельно. masssearch.js сама встаёт рядом с «Классикой».
 (() => { const s = document.createElement("script"); s.src = "/static/masssearch.js"; document.body.appendChild(s); })();
+// «Автолаб» (07.12.2026) подключается так же: autolab.js сама встаёт рядом с «Классикой».
+(() => { const s = document.createElement("script"); s.src = "/static/autolab.js"; document.body.appendChild(s); })();
