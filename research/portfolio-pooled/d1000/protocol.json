@@ -149,10 +149,53 @@
     "BEL"
    ],
    "approvals": "research/portfolio-pooled/d1000/approvals-12.json"
+  },
+  "exams_y2024": {
+   "label": "2024 год с нуля, 11 стратегий, 1 000 USDT, цены экзаменов (добавлено после прогона 47825154706)",
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json",
+   "args": [
+    "--capital",
+    "1000",
+    "--exclude",
+    "BEL",
+    "--from",
+    "2024-01-01",
+    "--to",
+    "2025-01-01"
+   ]
+  },
+  "exams_y2025": {
+   "label": "2025 год с нуля, 11 стратегий, 1 000 USDT, цены экзаменов (добавлено после прогона 47825154706)",
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json",
+   "args": [
+    "--capital",
+    "1000",
+    "--exclude",
+    "BEL",
+    "--from",
+    "2025-01-01",
+    "--to",
+    "2026-01-01"
+   ]
+  },
+  "exams_y2026": {
+   "label": "2026 год с нуля, 11 стратегий, 1 000 USDT, цены экзаменов (добавлено после прогона 47825154706)",
+   "approvals": "research/portfolio-pooled/d1000/approvals-12.json",
+   "args": [
+    "--capital",
+    "1000",
+    "--exclude",
+    "BEL",
+    "--from",
+    "2026-01-01",
+    "--to",
+    "2026-11-01"
+   ]
   }
  },
  "headline": "the «main» run at 7x: final wallet in USDT from 1 000, capital multiple, yearly return, worst drawdown, worst month, liquidations, entries whose stop lies beyond the liquidation price, profit factor; the same at the other leverages for context",
  "caveats": "the window holds the test years of our strategies and the selection years of ChatGPT's (MNT, SUI) – history overstates; at 1 000 USDT the liquidity cap binds only after the wallet has grown; Bybit's minimum order sizes are not modelled (at 1 000 USDT and 7x a new entry is ≈ 640 USDT of position, above them)",
  "not_decided_here": "nothing about trading: the owner fixed 11 strategies, 1/11 and 7x before the run",
- "relay": "Bybit's own candles and risk-limit tiers come through the live server's relay, which accepts only runs on main. A run elsewhere uses the tiers committed in research/portfolio-pooled/risk_limits.json (Bybit, 07.12.2026 00:53 UTC) and runs only the variants on the exams' prices; the variants on Bybit's candles wait for a run on main (amended 2026-12-07 ~13:20 UTC after the first attempt 47824336368 failed on the relay before any result)"
+ "relay": "Bybit's own candles and risk-limit tiers come through the live server's relay, which accepts only runs on main. A run elsewhere uses the tiers committed in research/portfolio-pooled/risk_limits.json (Bybit, 07.12.2026 00:53 UTC) and runs only the variants on the exams' prices; the variants on Bybit's candles wait for a run on main (amended 2026-12-07 ~13:20 UTC after the first attempt 47824336368 failed on the relay before any result)",
+ "added": "2026-12-07 ~13:35 UTC, after run 47825154706: the exam-price variants per calendar year (a fresh 1 000 USDT each January 1) – descriptive, no verdict"
 }
