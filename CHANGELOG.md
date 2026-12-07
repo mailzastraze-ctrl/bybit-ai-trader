@@ -10,6 +10,18 @@ candles (protocol `research/single-cv15/protocol.json`, registered before the ru
 configuration, 0.11 %), QTUM RSI 15m (0.35 %). Nothing qualifies for the demo. `single-cv15.yml` (dispatch), report options
 in `scripts/single_cv_report.py`, control room «Лаборатория» → «Двойная проверка» → «Свечи 15m» (`masssearch.js`).
 
+## 2026-12-07 — the labs' clock: research-lab every 3 h and Autolab every 2 h without GitHub's cron (no deploy)
+
+Since #140 research-lab chains itself only for a run with `search=true`, so its quick runs – the forward test of the
+frozen book → server import, the daily labs (`scripts/daily_labs.py`), the registry backup – were left to GitHub's cron,
+which on this repository runs hours late or not at all (07.12: no research-lab run after 13:04 UTC, the 14:17 slot did
+not start; Autolab, cron every 2 h, did not start at 12:41 or 14:41 UTC – its only run on main was dispatched by hand).
+`lab-clock.yml` ticks every ~30 min by dispatching itself (one chain: concurrency group; its cron every 3 h only restarts
+a broken chain); each tick `scripts/lab_clock.py` dispatches research-lab when its last run on main is 3 h old and
+Autolab when its last one is 2 h old, never while one is queued or running (cancelled cron runs do not count). Both
+start with their defaults: research-lab without the search, which stays manual. `tests/test_lab_clock.py`. Nothing
+trades differently, no deploy (`.github/`, `scripts/`, `tests/` only).
+
 ## 2026-12-07 — Demo roster: BEL off new entries, 11 strategies at 1/11 (owner's decision; deploy)
 
 Owner, 07.12.2026 13:40 Oslo: «Исключить BEL из новых входов. Оставить остальные 11 стратегий без изменений. Распределять
