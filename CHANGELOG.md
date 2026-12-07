@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-07 — one-wallet test of the 11 strategies with a 1 000 USDT deposit (research only)
+
+Owner, 07.12.2026 13:40 Oslo: «… Сохранить 7x и коллективное реинвестирование. Повторить портфельный тест с депозитом $1 000».
+`leverage.yml` gets a `pooled_run` input: a folder with a protocol of one-wallet runs registered before the run
+(`scripts/pooled_runs.py` builds the union of the approvals the runs need, runs `screener/pooled.js` for each and writes
+`RESULT.md` / `summary.json`). First protocol `research/portfolio-pooled/d1000/protocol.json`: the 11 strategies (without BEL)
+at 1 000 USDT on Bybit's own candles 28.10.2023–05.12.2026 (main), on the exams' prices, under stress (costs ×2, 2.5 % of the
+hour), the 12 with BEL for comparison, the 11 at the previous test's 57 744 USDT and each calendar year; leverage grid 1–7x.
+Nothing trades, no redeploy.
+
 ## 2026-12-07 — research-lab: the walk-forward search only by hand (owner: «Даю все разрешения»)
 
 The Freqtrade walk-forward search of `research-lab` (screen + 4 runners, ~17 runner-hours a run, 31 runs / 73 h in 3.5

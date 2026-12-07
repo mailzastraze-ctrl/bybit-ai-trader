@@ -1,0 +1,23 @@
+{
+ "name": "One wallet, 11 strategies without BEL, deposit 1 000 USDT («портфельный тест с депозитом $1 000»)",
+ "registered": "2026-12-07 ~13:00 UTC, before the run",
+ "owner": "07.12.2026 13:40 (Осло): «Исключить BEL из новых входов. Оставить остальные 11 стратегий без изменений. Распределять маржу по 1/11 общего капитала. Сохранить 7x и коллективное реинвестирование. Повторить портфельный тест с депозитом $1 000.»",
+ "model": "screener/pooled.js exactly as in research/portfolio-pooled/protocol.json and recheck-protocol.json: one wallet, a new entry gets realized wallet ÷ N as margin (N = 11), never more than the free margin; position = margin × leverage, capped by Bybit's risk-limit tiers and by 5 % of the previous hour's Bybit turnover; square-root market impact, fees, slippage, Bybit funding; liquidation at the maintenance margin of the tier the position falls into, on the bar's extreme; every result booked into the one wallet and reinvested",
+ "approvals": "config/demo-approvals.json after PR #142 (the 11 strategies); «with_bel» uses approvals-12.json, the roster of 07.12 00:29 (12 strategies, BEL included)",
+ "expect_n": 11,
+ "grid": [1, 2, 3, 3.5, 4, 5, 6, 7],
+ "to": "2026-12-06",
+ "runs": {
+  "main": {"label": "11 стратегий без BEL, 1 000 USDT, свечи Bybit", "args": ["--capital", "1000", "--src", "bybit", "--to", "2026-12-06"]},
+  "exams": {"label": "11 стратегий, 1 000 USDT, цены экзаменов (Binance в годы Bybit), до 31.10.2026", "args": ["--capital", "1000"]},
+  "stress": {"label": "11 стратегий, 1 000 USDT, стресс: издержки ×2, потолок 2,5 % часа", "args": ["--capital", "1000", "--src", "bybit", "--to", "2026-12-06", "--cost-mult", "2", "--liq-share", "0.025"]},
+  "with_bel": {"label": "12 стратегий с BEL, 1 000 USDT, свечи Bybit (для сравнения)", "approvals": "research/portfolio-pooled/d1000/approvals-12.json", "args": ["--capital", "1000", "--src", "bybit", "--to", "2026-12-06"]},
+  "demo_capital": {"label": "11 стратегий, 57 744 USDT (капитал прошлого теста), свечи Bybit", "args": ["--capital", "57744", "--src", "bybit", "--to", "2026-12-06"]},
+  "y2024": {"label": "2024 год, 11 стратегий, 1 000 USDT, свечи Bybit", "args": ["--capital", "1000", "--src", "bybit", "--from", "2024-01-01", "--to", "2025-01-01"]},
+  "y2025": {"label": "2025 год, 11 стратегий, 1 000 USDT, свечи Bybit", "args": ["--capital", "1000", "--src", "bybit", "--from", "2025-01-01", "--to", "2026-01-01"]},
+  "y2026": {"label": "2026 год (до 06.12), 11 стратегий, 1 000 USDT, свечи Bybit", "args": ["--capital", "1000", "--src", "bybit", "--from", "2026-01-01", "--to", "2026-12-06"]}
+ },
+ "headline": "the «main» run at 7x: final wallet in USDT from 1 000, capital multiple, yearly return, worst drawdown, worst month, liquidations, entries whose stop lies beyond the liquidation price, profit factor; the same at the other leverages for context",
+ "caveats": "the window holds the test years of our strategies and the selection years of ChatGPT's (MNT, SUI) – history overstates; at 1 000 USDT the liquidity cap binds only after the wallet has grown; Bybit's minimum order sizes are not modelled (at 1 000 USDT and 7x a new entry is ≈ 640 USDT of position, above them)",
+ "not_decided_here": "nothing about trading: the owner fixed 11 strategies, 1/11 and 7x before the run"
+}
