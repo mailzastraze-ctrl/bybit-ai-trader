@@ -166,6 +166,7 @@ jobs:
         run: |
           git config user.name "aitrader-autolab"
           git config user.email "aitrader-autolab@users.noreply.github.com"
-          git add research/auto/REPORT.md research/auto/summary.json research/auto/evidence 2>/dev/null || true
+          git add -- research/auto/REPORT.md research/auto/summary.json
+          if [ -d research/auto/evidence ]; then git add -- research/auto/evidence; fi
           git commit -q -m "autolab: run ${{ github.run_id }} [skip ci]" || exit 0
           for i in 1 2 3 4; do git pull -q --rebase -X theirs origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && break; git rebase --abort 2>/dev/null; sleep 7; done
