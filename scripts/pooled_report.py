@@ -54,6 +54,15 @@ def main() -> None:
             lines.append(f"| {float(L):g}x{' ← ' + ', '.join(mark) if mark else ''} | ×{_num(x['final'], 2)} | {_num(x['cagr'])} % | {_num(x['maxdd'])} % | "
                          f"{_num(x.get('calmar'), 2)} | {_num(x.get('sharpe'), 2)} | {_num(x['worst_month'])} % | {x['liquidations']} | "
                          f"{x['capped_exchange']} | {x['capped_liquidity']} | {x['skipped_no_margin']} из {x['entries'] + x['skipped_no_margin']} |")
+        L2 = "2" if "2" in by else sorted(by, key=float)[0]
+        per = by[L2].get("per") or []
+        if per:
+            lines += ["", f"По стратегиям при {float(L2):g}x: оборот Bybit за час (медиана в момент входа) и какая доля желаемой позиции досталась "
+                      "после потолка ликвидности (медиана).", "",
+                      "| Стратегия | Входов | Урезано ликвидностью | Оборот за час, USDT | Доля позиции | Прибыль в кошелёк, USDT |", "|---|---|---|---|---|---|"]
+            for x in sorted(per, key=lambda r: -r["pnl"]):
+                lines.append(f"| {x['pair'].split('/')[0]} | {x['entries']} | {x['capped_liquidity']} | {_num(x['median_hour_turnover'], 0)} | "
+                             f"{_num(x['median_size_used'] * 100, 0)} % | {_num(x['pnl'], 0)} |")
         d30 = f"{float(b['dd30']):g}x" if b["dd30"] else "нет"
         d50 = f"{float(b['dd50']):g}x" if b["dd50"] else "нет"
         lines += ["", f"Лучший баланс доходности и просадки: **{float(b['calmar']):g}x**; наибольший доход: {float(b['max_return']):g}x; "
