@@ -1,5 +1,22 @@
 # CHANGELOG
 
+## 2026-12-07 — Autolab: autonomous research and self-learning lab (research only)
+
+Owner, 07.12.2026, global patch «AUTONOMOUS RESEARCH & SELF-LEARNING ENGINE»: «Прочти патч, проанализируй всё, составь
+план работы. Оптимизируй работу и приступай рационально по использованию.» `screener/auto/` turns the one-off single-asset
+searches into one continuous cycle on the same engine, rules, costs and 1h data: plan by a learner (Thompson sampling over
+genes and operators, a 15 % blind control group that sets the learner's weight, at least 25 % exploration) → 12 shards
+(successive halving R0/R1/R2 on the discovery window cut at 25.05.2025, error analysis with corrective A/B judged on V,
+ablation, PBO, deflated Sharpe, cost stress, neighbours, null histories, the sealed holdout 01.06.2025–30.11.2026 with
+every look counted, forward record after freeze) → learn (append-only memory, ledger, evidence packages, report). New logic:
+entries from 16 look-ahead-tested conditions (`prims.js`), research only (owner's exception recorded in `CLAUDE.md`).
+`autolab.yml` every 2 h with checkpoint/resume and recovery of an unfinished cycle; state on the branch `autolab-state`;
+`autolab-bench.yml` compares the old search and Autolab on the same data and budget, also on null histories.
+`tests/test_autolab.py`: no look-ahead, learner blind to holdout/forward, resume without loss or repeat, reproducible,
+nothing strong on null markets, the learner steers and finds a planted edge, gates not weaker, trading untouched.
+`scripts/trading_fingerprint.py` + `research/auto/trading-baseline.json`: the demo's trading files and facts before and
+after the patch. Nothing trades; no file under `src/`, `ft/`, `config/` changed.
+
 ## 2026-12-07 — demo leverage 7x (owner's decision)
 
 Owner, 07.12.2026 02:38 Oslo: «Вот и ставь 7 плечо на демо торговлю и не спорь со мной». `EQUAL_DEMO_LEVERAGE` 2.0 → 7.0
