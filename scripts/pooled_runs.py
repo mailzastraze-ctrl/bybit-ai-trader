@@ -114,10 +114,17 @@ def report(d: Path, run_id: str) -> None:
                   "Эти варианты посчитаются после слияния:", "", *[f"- {x}" for x in waiting], ""]
     lines += ["## Оговорки", "", proto["caveats"], "", "Решения о торговле этот прогон не принимает: состав, 1/11 и 7x владелец задал до прогона."]
     (d / "RESULT.md").write_text("\n".join(lines) + "\n")
-    summary = {k: {L: {f: doc["by"][L].get(f) for f in ("final", "final_usdt", "cagr", "maxdd", "worst_month", "liquidations",
-                                                           "stop_beyond_liq", "profit_factor", "entries")} for L in doc["by"]}
+    summary = {k: {"label": proto["runs"][k]["label"], "n": doc["n"], "capital": doc["capital"],
+                   "from": doc["by"][min(doc["by"], key=float)]["from_day"], "to": doc["by"][min(doc["by"], key=float)]["to_day"],
+                   "by": {L: {f: doc["by"][L].get(f) for f in ("final", "final_usdt", "cagr", "maxdd", "worst_month", "neg_months", "months",
+                                                                "liquidations", "stop_beyond_liq", "profit_factor", "entries")} for L in doc["by"]},
+                   "per7": [{f: p.get(f) for f in ("pair", "entries", "pnl", "liquidations", "stop_beyond_liq", "capped_liquidity",
+                                                   "median_size_used")} for p in (doc["by"].get("7") or {}).get("per") or []],
+                   "curve7": (doc["by"].get("7") or {}).get("curve") or []}
                for k, doc in docs.items()}
-    (d / "summary.json").write_text(json.dumps({"run": run_id, "runs": summary}, ensure_ascii=False))
+    waiting = {k: proto["runs"][k]["label"] for k in proto["runs"] if k not in docs}
+    (d / "summary.json").write_text(json.dumps({"run": run_id, "name": proto["name"], "runs": summary, "waiting": waiting},
+                                               ensure_ascii=False, separators=(",", ":")))
     print("\n".join(lines))
 
 

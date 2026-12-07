@@ -8,7 +8,11 @@ Owner, 07.12.2026 13:40 Oslo: «… Сохранить 7x и коллектив�
 `RESULT.md` / `summary.json`). First protocol `research/portfolio-pooled/d1000/protocol.json`: the 11 strategies (without BEL)
 at 1 000 USDT on Bybit's own candles 28.10.2023–05.12.2026 (main), on the exams' prices, under stress (costs ×2, 2.5 % of the
 hour), the 12 with BEL for comparison, the 11 at the previous test's 57 744 USDT and each calendar year; leverage grid 1–7x.
-Nothing trades, no redeploy.
+Bybit's candles and risk-limit tiers come through the server's relay, which accepts only runs on main: a run on a branch uses
+the tiers committed on 07.12 00:53 UTC and computes only the exam-price variants (run 47825928639: 11 strategies, 1 000 USDT,
+7x, 28.10.2023–31.10.2026: 446 785 USDT, ×447, worst drawdown 21.3 %, worst month −10.0 %, 3 liquidations; with BEL ×384,
+drawdown 18.8 %, 5 liquidations, BEL −2 188 USDT with 2 of them). Control room: `static/pooledtest.js` (loaded from
+`classic.js`) shows `summary.json` in «Обзор» and «Лаборатория» – a deploy of the control room only; nothing trades.
 
 ## 2026-12-07 — research-lab: the walk-forward search only by hand (owner: «Даю все разрешения»)
 
