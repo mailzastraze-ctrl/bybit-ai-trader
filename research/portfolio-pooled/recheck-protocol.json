@@ -1,0 +1,26 @@
+{
+ "name": "Independent recheck of ChatGPT's one-wallet results («перепроверка общего кошелька»)",
+ "registered": "2026-12-07 ~01:25 UTC, before the run",
+ "owner": "07.12.2026 01:56: «ChatGPT заново протестировал действующие 12 стратегий на Bybit за 28.10.2023–05.12.2026 с общим кошельком, коллективным реинвестированием, динамическим проскальзыванием, фандингом, Mark Price и ограничением ликвидности … Независимо перепроверь результаты именно на модели общего кошелька. Состав и параметры стратегий не меняй.»",
+ "claims": {
+  "window": "2023-10-28 — 2026-12-05",
+  "2": {"final": 10.36, "maxdd": 6.30, "liquidations": 0},
+  "3": {"final": 22.58, "maxdd": 9.06, "liquidations": 0},
+  "3.5": {"final": 29.98, "maxdd": 10.89, "profit_factor": 2.14, "liquidations": 0, "stop_beyond_liq": 15},
+  "7": {"final": 69.63, "maxdd": 24.58, "liquidations": 20},
+  "stress_3.5": {"final": 8.36, "maxdd": 16.86, "profit_factor": 1.63, "liquidations": 0},
+  "no_mnt_3.5": {"final": 23.42, "maxdd": 13.55}
+ },
+ "to": "2026-12-06",
+ "model": "screener/pooled.js as in protocol.json (one wallet, a new entry gets realized wallet ÷ N, never more than the free margin, Bybit's risk-limit tiers, 5 % of the previous hour's Bybit turnover, square-root impact, fees, slippage, Bybit funding), plus: a liquidation at the maintenance margin of the tier the position falls into (the engine run at that tier's margin), the entries whose initial stop lies beyond the liquidation price, the profit factor of the wallet's trades",
+ "variants": {
+  "bybit": "main: Bybit's own candles of each strategy's timeframe (1h included) in the window 2023-10-28 — 2026-12-05, the exams' Binance series only as indicator warm-up before Bybit's first candle",
+  "binance": "the exams' series (Binance prices in the Bybit years, Bybit's 2h for MNT), window to the archive's end (31.10.2026) – the model of RESULT.md with the tier margins",
+  "bybit_oct": "as bybit, window to 31.10.2026 – separates the effect of the price source from the extra five weeks",
+  "bybit_nocap": "as bybit, without the liquidity cap",
+  "bybit_daycap": "as bybit, the cap on 5 % of the average hour of the last 24 hours instead of the last hour",
+  "bybit_stress": "as bybit, fees, slippage and impact × 2 and the cap on 2.5 % of the hour",
+  "bybit_no_mnt": "as bybit, without MNT"
+ },
+ "verdict": "a claim is «сходится» when our main variant's capital multiple is within ×0.8–×1.25 of it and the worst drawdown within ±3 percentage points; otherwise «не сходится» with the variant that comes closest named as the likely cause. Liquidations are compared as counts (0 vs 0 confirms «no liquidations»). The demo keeps 2x whatever the result; this run decides nothing about trading."
+}
