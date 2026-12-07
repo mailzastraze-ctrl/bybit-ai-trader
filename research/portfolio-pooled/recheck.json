@@ -1,0 +1,299 @@
+{
+ "run": "47727994293",
+ "variants": {
+  "bybit": {
+   "2": {
+    "final": 6.3091,
+    "cagr": 80.99,
+    "maxdd": 6.48,
+    "calmar": 12.492,
+    "profit_factor": 2.149,
+    "liquidations": 0,
+    "stop_beyond_liq": 1,
+    "entries": 1008
+   },
+   "3": {
+    "final": 9.7491,
+    "cagr": 108.23,
+    "maxdd": 9.24,
+    "calmar": 11.715,
+    "profit_factor": 2.105,
+    "liquidations": 0,
+    "stop_beyond_liq": 7,
+    "entries": 1008
+   },
+   "3.5": {
+    "final": 11.3699,
+    "cagr": 118.8,
+    "maxdd": 10.35,
+    "calmar": 11.477,
+    "profit_factor": 2.076,
+    "liquidations": 0,
+    "stop_beyond_liq": 16,
+    "entries": 1008
+   },
+   "7": {
+    "final": 18.155,
+    "cagr": 154.4,
+    "maxdd": 20.16,
+    "calmar": 7.659,
+    "profit_factor": 1.903,
+    "liquidations": 8,
+    "stop_beyond_liq": 111,
+    "entries": 1008
+   }
+  },
+  "binance": {
+   "2": {
+    "final": 6.5134,
+    "cagr": 86.41,
+    "maxdd": 6.06,
+    "calmar": 14.251,
+    "profit_factor": 2.249,
+    "liquidations": 0,
+    "stop_beyond_liq": 0,
+    "entries": 970
+   },
+   "3": {
+    "final": 10.6718,
+    "cagr": 119.65,
+    "maxdd": 9.3,
+    "calmar": 12.861,
+    "profit_factor": 2.281,
+    "liquidations": 0,
+    "stop_beyond_liq": 7,
+    "entries": 970
+   },
+   "3.5": {
+    "final": 12.7109,
+    "cagr": 132.79,
+    "maxdd": 11.09,
+    "calmar": 11.969,
+    "profit_factor": 2.286,
+    "liquidations": 0,
+    "stop_beyond_liq": 15,
+    "entries": 970
+   },
+   "7": {
+    "final": 20.7185,
+    "cagr": 173.83,
+    "maxdd": 20.21,
+    "calmar": 8.603,
+    "profit_factor": 2.157,
+    "liquidations": 10,
+    "stop_beyond_liq": 108,
+    "entries": 970
+   }
+  },
+  "bybit_oct": {
+   "2": {
+    "final": 6.0524,
+    "cagr": 81.92,
+    "maxdd": 5.58,
+    "calmar": 14.674,
+    "profit_factor": 2.2,
+    "liquidations": 0,
+    "stop_beyond_liq": 1,
+    "entries": 975
+   },
+   "3": {
+    "final": 9.5738,
+    "cagr": 111.87,
+    "maxdd": 7.99,
+    "calmar": 13.996,
+    "profit_factor": 2.193,
+    "liquidations": 0,
+    "stop_beyond_liq": 7,
+    "entries": 975
+   },
+   "3.5": {
+    "final": 11.3726,
+    "cagr": 124.34,
+    "maxdd": 9.62,
+    "calmar": 12.926,
+    "profit_factor": 2.191,
+    "liquidations": 0,
+    "stop_beyond_liq": 16,
+    "entries": 975
+   },
+   "7": {
+    "final": 19.588,
+    "cagr": 168.78,
+    "maxdd": 20.16,
+    "calmar": 8.373,
+    "profit_factor": 2.128,
+    "liquidations": 8,
+    "stop_beyond_liq": 109,
+    "entries": 975
+   }
+  },
+  "bybit_nocap": {
+   "2": {
+    "final": 4.6162,
+    "cagr": 63.67,
+    "maxdd": 15.12,
+    "calmar": 4.211,
+    "profit_factor": 1.39,
+    "liquidations": 0,
+    "stop_beyond_liq": 1,
+    "entries": 1008
+   },
+   "3": {
+    "final": 4.5596,
+    "cagr": 63.02,
+    "maxdd": 38.86,
+    "calmar": 1.622,
+    "profit_factor": 1.179,
+    "liquidations": 0,
+    "stop_beyond_liq": 7,
+    "entries": 1008
+   },
+   "3.5": {
+    "final": 4.1385,
+    "cagr": 58.01,
+    "maxdd": 49.8,
+    "calmar": 1.165,
+    "profit_factor": 1.123,
+    "liquidations": 0,
+    "stop_beyond_liq": 18,
+    "entries": 1008
+   },
+   "7": {
+    "final": 2.6396,
+    "cagr": 36.7,
+    "maxdd": 76.7,
+    "calmar": 0.479,
+    "profit_factor": 1.03,
+    "liquidations": 9,
+    "stop_beyond_liq": 140,
+    "entries": 1008
+   }
+  },
+  "bybit_daycap": {
+   "2": {
+    "final": 5.6876,
+    "cagr": 75.05,
+    "maxdd": 5.84,
+    "calmar": 12.853,
+    "profit_factor": 2.238,
+    "liquidations": 0,
+    "stop_beyond_liq": 1,
+    "entries": 1008
+   },
+   "3": {
+    "final": 9.0581,
+    "cagr": 103.35,
+    "maxdd": 8.85,
+    "calmar": 11.68,
+    "profit_factor": 2.276,
+    "liquidations": 0,
+    "stop_beyond_liq": 7,
+    "entries": 1008
+   },
+   "3.5": {
+    "final": 10.5122,
+    "cagr": 113.34,
+    "maxdd": 10.26,
+    "calmar": 11.042,
+    "profit_factor": 2.243,
+    "liquidations": 0,
+    "stop_beyond_liq": 16,
+    "entries": 1008
+   },
+   "7": {
+    "final": 14.5268,
+    "cagr": 136.77,
+    "maxdd": 20.42,
+    "calmar": 6.699,
+    "profit_factor": 1.916,
+    "liquidations": 5,
+    "stop_beyond_liq": 99,
+    "entries": 1008
+   }
+  },
+  "bybit_stress": {
+   "2": {
+    "final": 3.9567,
+    "cagr": 55.74,
+    "maxdd": 7.48,
+    "calmar": 7.455,
+    "profit_factor": 1.86,
+    "liquidations": 0,
+    "stop_beyond_liq": 0,
+    "entries": 1008
+   },
+   "3": {
+    "final": 5.2588,
+    "cagr": 70.68,
+    "maxdd": 10.03,
+    "calmar": 7.044,
+    "profit_factor": 1.804,
+    "liquidations": 0,
+    "stop_beyond_liq": 7,
+    "entries": 1008
+   },
+   "3.5": {
+    "final": 5.8411,
+    "cagr": 76.56,
+    "maxdd": 11.23,
+    "calmar": 6.815,
+    "profit_factor": 1.785,
+    "liquidations": 0,
+    "stop_beyond_liq": 16,
+    "entries": 1008
+   },
+   "7": {
+    "final": 7.7905,
+    "cagr": 93.72,
+    "maxdd": 23.41,
+    "calmar": 4.004,
+    "profit_factor": 1.632,
+    "liquidations": 7,
+    "stop_beyond_liq": 103,
+    "entries": 1008
+   }
+  },
+  "bybit_no_mnt": {
+   "2": {
+    "final": 5.5375,
+    "cagr": 71.41,
+    "maxdd": 6.23,
+    "calmar": 11.465,
+    "profit_factor": 2.45,
+    "liquidations": 0,
+    "stop_beyond_liq": 1,
+    "entries": 751
+   },
+   "3": {
+    "final": 8.3314,
+    "cagr": 94.94,
+    "maxdd": 9.59,
+    "calmar": 9.901,
+    "profit_factor": 2.389,
+    "liquidations": 0,
+    "stop_beyond_liq": 7,
+    "entries": 751
+   },
+   "3.5": {
+    "final": 9.5104,
+    "cagr": 103.24,
+    "maxdd": 11.28,
+    "calmar": 9.148,
+    "profit_factor": 2.33,
+    "liquidations": 0,
+    "stop_beyond_liq": 16,
+    "entries": 751
+   },
+   "7": {
+    "final": 14.6555,
+    "cagr": 132.88,
+    "maxdd": 22.45,
+    "calmar": 5.918,
+    "profit_factor": 2.009,
+    "liquidations": 8,
+    "stop_beyond_liq": 113,
+    "entries": 751
+   }
+  }
+ }
+}
