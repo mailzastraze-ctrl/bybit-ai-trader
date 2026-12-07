@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-07 — control-room preview names the files it could not load (tooling only)
+
+The `hq-preview` check failed three times on 06.12 with four «Failed to load resource: … status of 404 ()» errors that
+did not say which file was missing (the cards of #116/#119 went out before the lab had written their result files), so
+the files had to be guessed. `scripts/hq_preview.py` now appends each failed resource's address to its console error and
+lists every response with an error status and every request without a response (requests the page cancels itself by
+moving on are left out) in the log and in `docs/preview/console.txt`. What fails the check is unchanged: the number of
+console errors. No bot code, no deploy.
+
 ## 2026-12-07 — demo leverage 7x (owner's decision)
 
 Owner, 07.12.2026 02:38 Oslo: «Вот и ставь 7 плечо на демо торговлю и не спорь со мной». `EQUAL_DEMO_LEVERAGE` 2.0 → 7.0
