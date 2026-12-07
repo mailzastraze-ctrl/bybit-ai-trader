@@ -44,19 +44,27 @@ function learnGenes(g) {
   return out;
 }
 
+/* tempered Thompson draw: the posterior mean is kept, its confidence capped at CAP pseudo-observations – the market
+   changes and a sharp posterior would draw the same genome again and again (the plan needs new ones) */
+const CAP = 60;
+function draw(rnd, a, b) {
+  const k = Math.min(1, CAP / Math.max(1e-9, a + b));
+  return L.betaS(rnd, 1 + (a - 1) * k, 1 + (b - 1) * k);
+}
+
 /* the learner's chooser: Thompson sampling over the posteriors of the options (joint genes shrink to the marginal) */
 function chooser(state, rnd, ctx = {}) {
   return (gene, options) => {
     let best = options[0], bestV = -1;
     for (const o of options) {
       const p = (state.genes[gene] || {})[String(o)] || [1, 1, 0];
-      let v = L.betaS(rnd, p[0], p[1]);
+      let v = draw(rnd, p[0], p[1]);
       const lg = gene === 'rule' || gene === 'prim' ? String(o) : null;
-      if (lg && ctx.tf) { const j = (state.genes['tf×logic'] || {})[`${ctx.tf}|${lg}`]; if (j) v = Math.sqrt(v * L.betaS(rnd, j[0], j[1])); }
+      if (lg && ctx.tf) { const j = (state.genes['tf×logic'] || {})[`${ctx.tf}|${lg}`]; if (j) v = Math.sqrt(v * draw(rnd, j[0], j[1])); }
       if (lg && ctx.pair) {
         const j = (state.genes['pair×logic'] || {})[`${ctx.pair}|${lg}`];
         const hint = (state.patterns[ctx.pair] || {})[lg] || 0;
-        if (j || hint) v = Math.sqrt(v * L.betaS(rnd, (j ? j[0] : 1) + hint, j ? j[1] : 1));
+        if (j || hint) v = Math.sqrt(v * draw(rnd, (j ? j[0] : 1) + hint, j ? j[1] : 1));
       }
       if (v > bestV) { bestV = v; best = o; }
     }
@@ -67,7 +75,7 @@ function chooser(state, rnd, ctx = {}) {
 
 function thompsonPick(rnd, tab, names) {
   let best = names[0], bv = -1;
-  for (const n of names) { const p = tab[n] || [1, 1, 0]; const v = L.betaS(rnd, p[0], p[1]); if (v > bv) { bv = v; best = n; } }
+  for (const n of names) { const p = tab[n] || [1, 1, 0]; const v = draw(rnd, p[0], p[1]); if (v > bv) { bv = v; best = n; } }
   return best;
 }
 

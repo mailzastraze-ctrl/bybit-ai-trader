@@ -1,1 +1,1 @@
-autolab cycle 2026-12-07T06:00:42Z restart test: this run is cancelled during the shards on purpose
+autolab cycle 2026-12-07T06:05:39Z after the restart test, tempered Thompson
