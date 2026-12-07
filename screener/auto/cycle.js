@@ -110,20 +110,28 @@ function makePlan(o) {
     let j = shards[s].find((x) => x.pair === pair);
     if (!j) {
       const la = st.ledger.assets[pair] || {};
-      j = { pair, items: [], trials: la.trials || { n: 0, s: 0, s2: 0 }, holdoutCap: 0, holdoutFamilies: Object.keys(st.ledger.families).filter((f) => f.startsWith(pair + '|')),
-        forward: [], champions: [], mine: !la.mined || la.mined !== la.version };
+      j = { pair, items: [], trials: la.trials || { n: 0, s: 0, s2: 0 }, holdout: [], forward: [], champions: [], mine: !la.mined || la.mined !== la.version };
       shards[s].push(j);
     }
     return j;
   };
   for (const it of items) job(it.g.pair).items.push(it);
-  // the holdout budget: per asset and per cycle (protocol), spread over the assets with the most promising elites
+  // the holdout: the best of the queue (learn step), ≤ budget per cycle and per asset; an exam that does not come back
+  // (a failed shard) leaves its entry in the queue for the next plan
   const H = proto.holdout;
-  const perShard = Math.ceil(H.budget_per_cycle / nShards);
-  for (const s of Object.keys(shards)) for (const j of shards[s]) j.holdoutCap = H.budget_per_asset_per_cycle;
-  for (const s of Object.keys(shards)) {   // the shard's total stays within its share of the cycle's budget
-    let left = perShard;
-    for (const j of shards[s].sort((a, b) => b.items.length - a.items.length)) { j.holdoutCap = Math.min(j.holdoutCap, left); left -= j.holdoutCap; }
+  const mature = proto.holdout.mature_cycles || 0;
+  const queue = (st.ledger.queue || []).filter((q) => shardOf.has(q.pair) && cycle - (q.born || q.cycle) > mature);
+  const rank = queue.length ? SH.pareto(queue.map((q) => q.rec)) : [];
+  const order = queue.map((q, i) => ({ q, i })).sort((a, b) => rank[a.i] - rank[b.i] ||
+    ((b.q.rec.r1.tpm >= 15 && b.q.rec.tv.pf >= 1.2) - (a.q.rec.r1.tpm >= 15 && a.q.rec.tv.pf >= 1.2)) || b.q.rec.tv.sharpe - a.q.rec.tv.sharpe);
+  const perAsset = {};
+  let taken = 0;
+  for (const { q } of order) {
+    if (taken >= H.budget_per_cycle) break;
+    if ((perAsset[q.pair] || 0) >= H.budget_per_asset_per_cycle) continue;
+    perAsset[q.pair] = (perAsset[q.pair] || 0) + 1; taken++;
+    const j = job(q.pair);
+    (j.holdout = j.holdout || []).push({ k: q.k, g: q.g, family: q.family, rec: q.rec });
   }
   for (const f of st.forward) if (shardOf.has(f.g.pair)) job(f.g.pair).forward.push({ k: f.k, g: f.g, freeze: f.freeze });
   for (const c of champions()) if (shardOf.has(c.pair) && (!st.ledger.champions[c.id] || st.ledger.champions[c.id].version !== (st.ledger.assets[c.pair] || {}).version)) job(c.pair).champions.push(c);
@@ -182,7 +190,7 @@ function learn(o) {
     if (a.pbo != null) la.pbo = { cycle: plan.cycle, pbo: a.pbo, k: a.pbo_k };
     for (const r of a.recs) { r.cycle = plan.cycle; recs.push(r); }
     ab.push(...a.ab); abl.push(...a.abl);
-    for (const h of a.holdout) exams.push({ ...h, pair: a.pair, rec: a.recs.find((r) => r.k === h.k) });
+    for (const h of a.holdout) exams.push({ ...h, pair: a.pair });
     for (const c of a.champions || []) if (c.r) st.ledger.champions[c.id] = { version: a.version, d0: c.d0, r: c.r, h: c.h };
     for (const f of a.forward || []) { const e = st.forward.find((x) => x.k === f.k); if (e) e.last = { cycle: plan.cycle, ...f }; }
   }
@@ -192,10 +200,29 @@ function learn(o) {
   const memFile = path.join(md, `c${String(plan.cycle).padStart(6, '0')}.jsonl.gz`);
   if (!fs.existsSync(memFile)) fs.writeFileSync(memFile, zlib.gzipSync(recs.map((r) => JSON.stringify(compact(r))).join('\n') + '\n'));
   const lu = LR.update(st.learner, proto, recs.map((r) => ({ k: r.k, g: r.g, op: r.op, grp: r.grp, stage: r.stage, r1: r.r1, v: r.v, tv: r.tv })), ab, abl, patterns, plan.cycle);
+  // the queue for the holdout: every R2 passer of this cycle whose family never looked at the holdout
+  const queue = st.ledger.queue || (st.ledger.queue = []);
+  for (const e of exams) { st.ledger.families[e.family] = plan.cycle; }
+  st.ledger.queue = queue.filter((q) => !exams.some((e) => e.k === q.k) && !st.ledger.families[q.family]);
+  // one entry per family: the best member by discovery score; a family matures for `mature_cycles` before its one look,
+  // so the look goes to the family's best configuration found on discovery data, not to the first one
+  const byFam = new Map(st.ledger.queue.map((q) => [q.family, q]));
+  for (const r of recs) {
+    if (r.stage < 3 || !r.g) continue;
+    const family = SH.famKey(r.g);
+    if (st.ledger.families[family]) continue;
+    const entry = { k: r.k, g: r.g, pair: r.pair, family, cycle: plan.cycle, score: LR.score(r),
+      rec: { k: r.k, g: r.g, cycle: plan.cycle, op: r.op, grp: r.grp, parent: r.parent, diagnosis: r.diagnosis, r0: r.r0, r1: r.r1, v: r.v, tv: r.tv,
+        stress: r.stress, neighbors: r.neighbors, dsr: r.dsr, null_tv: r.null_tv } };
+    const old = byFam.get(family);
+    if (!old) { byFam.set(family, entry); st.ledger.queue.push(entry); }
+    else if (entry.score > (old.score || -Infinity)) { const born = old.born || old.cycle; Object.assign(old, entry, { born }); }
+  }
+  for (const q of st.ledger.queue) if (q.born == null) q.born = q.cycle;
+  st.ledger.queue = st.ledger.queue.slice(-400);
   st.ledger.looks += exams.length;
   const newEvidence = [];
   for (const e of exams) {
-    st.ledger.families[e.family] = plan.cycle;
     const vd = e.exam.status === 'ok' ? V.verdict(e.exam, e.rec, proto, st.ledger.looks) : { level: 'fail', label: 'мало данных', why: [e.exam.status] };
     const row = { k: e.k, pair: e.pair, cycle: plan.cycle, g: e.rec.g, verdict: vd, h: e.exam.h, p_null: e.exam.p_null, nulls: e.exam.nulls,
       boot: e.exam.boot, stress: e.exam.stress, ruin: e.exam.ruin, years: e.exam.years, dsr: e.rec.dsr, looks: st.ledger.looks };
@@ -207,7 +234,7 @@ function learn(o) {
   const evals = recs.length, by = (f) => recs.filter(f).length;
   const cycleRow = { cycle: plan.cycle, run: o.run || plan.run, at: new Date().toISOString(), seed: plan.seed, planned: Object.values(plan.shards).reduce((s, x) => s + x.reduce((t, j) => t + j.items.length, 0), 0),
     evaluated: evals, unique: new Set(recs.map((r) => r.k)).size, r0: by((r) => r.stage >= 1), r1: by((r) => r.stage >= 2), r2: by((r) => r.stage >= 3),
-    holdout: exams.length, holdout_pass: newEvidence.length, cpu_s: +cpu.toFixed(1), wall_s: wall, assets: assets.size,
+    holdout: exams.length, holdout_pass: newEvidence.length, queue: st.ledger.queue.length, cpu_s: +cpu.toFixed(1), wall_s: wall, assets: assets.size,
     assets_planned: Object.values(plan.shards).reduce((s, x) => s + x.length, 0), learner: { weight: +lu.weight.toFixed(3), lift: lu.lift, decision: lu.decision },
     groups: ['control', 'explore', 'guided', 'transfer', 'corrective', 'ablate'].reduce((acc, g) => { const x = recs.filter((r) => r.grp === g); acc[g] = { n: x.length, r1: x.filter((r) => r.stage >= 2).length, r2: x.filter((r) => r.stage >= 3).length }; return acc; }, {}) };
   st.ledger.cycles.push(cycleRow);

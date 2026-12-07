@@ -23,6 +23,8 @@
  "holdout": {
   "budget_per_asset_per_cycle": 2,
   "budget_per_cycle": 24,
+  "mature_cycles": 1,
+  "one_look_per_family": "a family = asset × timeframe × kind × rule or set of conditions; it looks at the holdout once, with its best member on discovery data after maturing one cycle",
   "similar_corr": 0.9,
   "nulls_first": 500,
   "nulls_more": 5000,

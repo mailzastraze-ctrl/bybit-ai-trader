@@ -127,7 +127,7 @@ def test_null_markets_give_no_strong_strategy(tmp_path):
 @node
 def test_learner_steers_the_search_and_finds_a_planted_edge(synth, tmp_path):
     state = tmp_path / "state"
-    cyc("local", "--state", state, "--data", synth, "--report", tmp_path / "rep", "--budget", 200, "--cycles", 3, "--workers", 2,
+    cyc("local", "--state", state, "--data", synth, "--report", tmp_path / "rep", "--budget", 200, "--cycles", 4, "--workers", 2,
         "--nullsFirst", 100, "--nullsMore", 300)
     learner = json.loads((state / "learner.json").read_text())
     ledger = json.loads((state / "ledger.json").read_text())

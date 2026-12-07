@@ -160,25 +160,10 @@ function processAsset(job, ctx) {
       res.abl.push({ part: a.part.split(':')[0] + ':' + a.part.split(':')[1], parent: p.k, child: k, useful, parent_sharpe: p.tv.sharpe, child_sharpe: rec.tv ? rec.tv.sharpe : null });
     }
   }
-  // the sealed holdout: a few of the best R2 passers, never two of one family, never a family looked at before
-  const passed = res.recs.filter((r) => r.stage >= 3);
-  if (passed.length && job.holdoutCap > 0 && Date.now() < deadline) {
-    const rank = pareto(passed);
-    const order = passed.map((r, i) => ({ r, i })).sort((a, b) => rank[a.i] - rank[b.i] ||
-      (b.r.r1.tpm >= 15 && b.r.tv.pf >= 1.2) - (a.r.r1.tpm >= 15 && a.r.tv.pf >= 1.2) || b.r.tv.sharpe - a.r.tv.sharpe);
-    const fams = new Set(job.holdoutFamilies || []), chosen = [];
-    for (const { r, i } of order) {
-      const f = famKey(r.g);
-      if (fams.has(f)) { r.holdout_skip = 'family already looked at'; continue; }
-      fams.add(f);
-      r.pareto = rank[i];
-      chosen.push(r);
-      if (chosen.length >= job.holdoutCap) break;
-    }
-    if (chosen.length) {
-      const ex = V.holdoutMany(asset, chosen.map((r) => r.g), proto, ctx.nulls || {});
-      chosen.forEach((r, j) => res.holdout.push({ k: r.k, family: famKey(r.g), exam: ex[j] }));
-    }
+  // the sealed holdout: the candidates the learn step queued (best of all shards, one look per family), planned here
+  if ((job.holdout || []).length) {
+    const ex = V.holdoutMany(asset, job.holdout.map((x) => x.g), proto, ctx.nulls || {});
+    job.holdout.forEach((x, j) => res.holdout.push({ k: x.k, family: x.family, rec: x.rec, exam: ex[j] }));
   }
   for (const f of job.forward || []) res.forward.push({ k: f.k, ...V.forward(asset, f.g, proto, f.freeze) });
   for (const c of job.champions || []) res.champions.push({ id: c.id, ...(V.dailyOn(asset, c.g, proto) || { r: null }) });
