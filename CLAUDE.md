@@ -15,8 +15,8 @@ rules keep them from breaking each other and the live demo bot. History of every
 - State: `PROJECT_STATUS.md` (one screen), forward-test rules `docs/DECISIONS.md`, joint work `docs/COLLAB.md`.
 
 ## Deploys and the owner's word
-- **A push to `main` that touches `src/**`, `ft/**`, `config/**`, `Dockerfile` or `pyproject.toml` redeploys Railway
-  and restarts the trading bot** (`static/hq*` excepted, `railway.json` `watchPatterns`).
+- **A push to `main` that touches `src/**`, `ft/**`, `config/**`, `Dockerfile`, `pyproject.toml`, `.dockerignore` or
+  `railway.json` redeploys Railway and restarts the trading bot** (`static/hq*` excepted, `railway.json` `watchPatterns`).
 - **Owner, 06.12.2026:** «Не спрашивай у меня когда речь идет об улучшениях не меняющих текущую демо торговлю, всегда
   деплой сразу в таком случае»; **07.12:** «Без да делай всё, только что касается демо торговли ты спрашиваешь да».
   What does not change what or how the demo trades (control room, reports, research, docs, monitoring) is done, checked
