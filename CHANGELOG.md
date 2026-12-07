@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-07 — control room: «Перепроверка портфеля и аудит демо» (read-only card; deploy, trading unchanged)
+
+The owner wants every result in the control room. `static/auditcard.js` (loaded from `classic.js`, «Лаборатория», under the
+one-wallet test) shows research/portfolio-audit (verdict and every gate of the swap rule, old vs new MNT at 7x and 8x, MNT
+alone, CPCV, DSR, charts) and research/demo-audit (entries, missed / false / repeated signals, exits, bot ↔ engine
+signals) straight from the repository, refreshed by `portfolio-audit.yml` without a restart. Nothing trades here.
+
 ## 2026-12-07 — MNT on demo: uni-eb93b51347 (MACD 14/34/9 2h + ADX > 20) instead of uni-e40b80cc37 (owner's word; deploy)
 
 Owner, 07.12.2026 16:48 Oslo: «Замени текущую MNT на архивную конфигурацию uni-eb93b51347 (MACD 14/34/9, 2h + фильтр
