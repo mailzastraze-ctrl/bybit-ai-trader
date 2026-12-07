@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-07 — single-asset champions on 15m, cross-validated in both eras (research; control-room deploy)
+
+Owner, 07.12.2026 13:40 Oslo: «продолжай поиск очень сильных и надёжных стратегий которые проходят все тесты, добавляй их в
+мою агрессивную систему торговли если стратегия реально хороша во всём». The two-fold design of `research/single-cv/` on 15m
+candles (protocol `research/single-cv15/protocol.json`, registered before the run, with the admission exam E1–E7 for any
+«✓✓»): run 47824787812, 96 assets × 10 rules = 960 hypotheses. «✓✓ двойная проверка» 0; «✓ двойная» 3 – 1INCH Bollinger
+15m 14/3.25 (the same configuration chosen in both eras, combined luck 0.023 %, BH needs ≈ 0.010 %), AVAX RSI 15m (same
+configuration, 0.11 %), QTUM RSI 15m (0.35 %). Nothing qualifies for the demo. `single-cv15.yml` (dispatch), report options
+in `scripts/single_cv_report.py`, control room «Лаборатория» → «Двойная проверка» → «Свечи 15m» (`masssearch.js`).
+
 ## 2026-12-07 — Demo roster: BEL off new entries, 11 strategies at 1/11 (owner's decision; deploy)
 
 Owner, 07.12.2026 13:40 Oslo: «Исключить BEL из новых входов. Оставить остальные 11 стратегий без изменений. Распределять

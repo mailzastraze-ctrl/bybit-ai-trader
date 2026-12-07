@@ -1,0 +1,105 @@
+name: single-cv15
+# Single-asset champions on 15m, cross-validated in both eras (owner, 07.12.2026 13:40: «продолжай поиск очень сильных и
+# надёжных стратегий которые проходят все тесты»; research/single-cv15/protocol.json, registered before the run).
+# As single-cv.yml with 15m candles of Binance's archive and the one timeframe 15m. Research only: nothing trades.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: single-cv15
+  cancel-in-progress: false
+
+env:
+  # family = the first run (one pick per rule over its timeframes); tf = protocol «per_timeframe» (one per rule × timeframe)
+  GROUP: tf
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/uni/candles
+          key: uni-candles-${{ matrix.shard }}-none
+          restore-keys: uni-candles-${{ matrix.shard }}-
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/na/candles
+          key: na-candles-${{ matrix.shard }}-none
+          restore-keys: na-candles-${{ matrix.shard }}-
+      - name: 15m candles from Binance's archive (same asset as on Bybit)
+        run: |
+          python scripts/single1h_data.py --instruments research/universe/instruments.json --extra research/newassets/list.json \
+            --shard ${{ matrix.shard }} --candles work/uni/candles,work/na/candles --out work/h1 --interval 15m
+          mkdir -p work/out && cp work/h1/coverage-${{ matrix.shard }}.json work/out/
+      - name: Fold 1 – each rule's best on the early history, judged on the Bybit years
+        run: |
+          S=${{ matrix.shard }}; PICK="--keep 50"; [ "$GROUP" = "family" ] && PICK="--group family --keep 10"
+          node screener/single.js --data work/h1 --window early --base 15 --tfs 15m --min-days 730 \
+            --per 3000 $PICK --workers $(nproc) --out work/out/picks-forward-$S.json
+          python scripts/single1h_pick.py picks work/out/picks-forward-$S.json work/cfg-f.json
+          node screener/prehistory.js --configs work/cfg-f.json --data work/h1 --suffix recent --base 15 --min-days 365 \
+            --nulls 1000 --workers $(nproc) --out work/out/exam-forward-$S.json
+          python scripts/single1h_pick.py precise work/out/picks-forward-$S.json work/out/exam-forward-$S.json work/cfg-fp.json
+          node screener/prehistory.js --configs work/cfg-fp.json --data work/h1 --suffix recent --base 15 --min-days 365 \
+            --nulls 10000 --workers $(nproc) --out work/out/precise-forward-$S.json
+      - name: Fold 2 – each rule's best on the Bybit years (same assets), judged on the early history
+        run: |
+          S=${{ matrix.shard }}; PICK="--keep 50"; [ "$GROUP" = "family" ] && PICK="--group family --keep 10"
+          node screener/single.js --data work/h1 --window recent --base 15 --tfs 15m --min-days 730 \
+            --only work/out/picks-forward-$S.json --per 3000 $PICK --workers $(nproc) \
+            --out work/out/picks-reverse-$S.json
+          python scripts/single1h_pick.py picks work/out/picks-reverse-$S.json work/cfg-r.json
+          node screener/prehistory.js --configs work/cfg-r.json --data work/h1 --suffix pre --base 15 --min-days 365 \
+            --nulls 1000 --workers $(nproc) --out work/out/exam-reverse-$S.json
+          python scripts/single1h_pick.py precise work/out/picks-reverse-$S.json work/out/exam-reverse-$S.json work/cfg-rp.json
+          node screener/prehistory.js --configs work/cfg-rp.json --data work/h1 --suffix pre --base 15 --min-days 365 \
+            --nulls 10000 --workers $(nproc) --out work/out/precise-reverse-$S.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: single-cv15-${{ matrix.shard }}
+          path: work/out/*.json
+          retention-days: 14
+
+  merge:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: single-cv15-*
+          path: work/single-cv
+      - name: Verdicts
+        run: |
+          O=single-cv15
+          python scripts/single_cv_report.py work/single-cv research "${{ github.run_id }}" tf single-cv15 15m 15m
+          cat research/$O/RESULT.md >> "$GITHUB_STEP_SUMMARY"
+          echo "O=$O" >> "$GITHUB_ENV"
+      - name: Commit
+        run: |
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/$O/RESULT.md research/$O/result.json research/$O/cv.json research/$O-rev/RESULT.md research/$O-rev/result.json
+          git commit -q -m "single-cv: verdicts run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; git rebase --abort 2>/dev/null; sleep 5; done

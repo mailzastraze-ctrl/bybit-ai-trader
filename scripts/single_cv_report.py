@@ -97,6 +97,10 @@ def main() -> None:
     work, root, run_id = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
     by_tf = len(sys.argv) > 4 and sys.argv[4] == "tf"
     name = "single-cv-tf" if by_tf else "single-cv"
+    global TFS
+    interval = "1h"
+    if len(sys.argv) > 5:   # another run of the same design: NAME TFS INTERVAL (research/single-cv15/protocol.json)
+        name, TFS, interval = sys.argv[5], tuple(sys.argv[6].split(",")), sys.argv[7]
     f1, info1, cover = load(work, "forward", name)
     f2, info2, _ = load(work, "reverse", name)
     j1, thr1 = judge(f1)
@@ -140,9 +144,9 @@ def main() -> None:
 
     grid = "актив × тип × таймфрейм" if by_tf else "актив × тип"
     lines = ["# Одиночные чемпионы: перекрёстная проверка в обе эпохи" + (" по каждому таймфрейму" if by_tf else "") + " — итог", "",
-             f"Прогон {run_id}. Протокол записан до прогона: `research/single-cv/protocol.json`. Данные 1h с Binance (тот же актив, что "
+             f"Прогон {run_id}. Протокол записан до прогона: `research/{'single-cv15' if interval == '15m' else 'single-cv'}/protocol.json`. Данные {interval} с Binance (тот же актив, что "
              f"на Bybit). Активов, где поиск видел ≥ 2 лет в обеих эпохах: **{len(assets)}**. На каждом активе для каждого из 10 типов "
-             + ("стратегий и каждого таймфрейма (1h, 2h, 4h, 6h, 12h) отдельно:" if by_tf else "стратегий (таймфреймы 1h–12h):"),
+             + (f"стратегий и каждого таймфрейма ({', '.join(TFS)}) отдельно:" if by_tf else "стратегий (таймфреймы 1h–12h):"),
              "- **проверка 1** — лучшая настройка на ранней истории (Binance, до Bybit) без изменений проверена на годах Bybit;",
              "- **проверка 2** — лучшая настройка на годах Bybit без изменений проверена на ранней истории.", "",
              "Мерило каждой проверки — 1000 «пустых» копий истории (лучшие — 10 000). Проверка держится: ≥ 20 сделок, в плюсе, "
