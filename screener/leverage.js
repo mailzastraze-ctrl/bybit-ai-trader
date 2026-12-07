@@ -56,7 +56,7 @@ function stats(series) {   // [{day, v}] → final, cagr, maxdd, months
   let peak = series[0].v, dd = 0;
   for (const x of series) { if (x.v > peak) peak = x.v; if (peak > 0) dd = Math.max(dd, 1 - x.v / peak); }
   const years = (series[series.length - 1].day - series[0].day) / 365.25;
-  const final = series[series.length - 1].v / series[0].v;
+  const final = series[0].v > 0 ? Math.max(0, series[series.length - 1].v / series[0].v) : 0;
   const months = new Map();
   for (const x of series) { const m = new Date(x.day * DAY).toISOString().slice(0, 7); if (!months.has(m)) months.set(m, [x.v, x.v]); months.get(m)[1] = x.v; }
   const mret = [...months.entries()].map(([m, [a, b]]) => [m, a > 0 ? b / a - 1 : -1]);
@@ -123,7 +123,8 @@ function main() {
           const v = r.by[L]._daily.get(day);
           if (v != null) last[i] = v;
           const base = r.by[L]._base ?? (r.by[L]._base = (() => { for (let k = d0; k <= d1; k++) { const x = r.by[L]._daily.get(k); if (x != null) return x; } return 10000; })());
-          sum += (last[i] ?? base) / base;
+          const v2 = (last[i] ?? base) / base;
+          sum += Number.isFinite(v2) && v2 > 0 ? v2 : 0;   // a wiped sleeve (equity ≤ 0) counts as 0
         });
         series.push({ day, v: sum / ok.length });
       }

@@ -21,7 +21,7 @@ def summary(doc: dict) -> dict:
     pf = {float(k): v for k, v in (doc.get("portfolio") or {}).items()}
     if not pf:
         return {}
-    star = max(pf, key=lambda L: pf[L]["final"])
+    star = max(pf, key=lambda L: pf[L]["final"] or 0)
     normal = [L for L, p in pf.items() if p["liquidations"] == 0 and p["maxdd"] <= 50 and not p["sleeves_wiped"]]
     return {"L_star": star, "L_normal": max(normal) if normal else None, "by": pf}
 

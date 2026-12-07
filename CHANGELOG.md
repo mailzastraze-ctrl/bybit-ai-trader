@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-07 — leverage optimum: a wiped portfolio counts as zero (research fix)
+
+At 12x every sleeve of the full window was liquidated and the portfolio's value became NaN, which stopped
+`leverage_optimum.py`. A sleeve with equity ≤ 0 now counts as 0 and the optimum treats a missing final as 0.
+
 ## 2026-12-07 — the demo's growth-optimal leverage on history (research only)
 
 Owner, 07.12.2026 01:26: «Считай максимальное оптимальное плечо с рассчётом на максимальную прибыль». `leverage.yml
