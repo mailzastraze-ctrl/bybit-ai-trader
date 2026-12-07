@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-07 — one-wallet model: per-strategy liquidity figures (research only)
+
+The first run capped more than half of the entries at 2x by liquidity. `pooled.js` now reports per strategy the entries,
+how many the liquidity cap shrank, the median hourly Bybit turnover at entry, the median share of the wanted position
+kept and the profit it brought into the wallet; `pooled_report.py` shows them at 2x.
+
 ## 2026-12-07 — one wallet for all the demo's strategies on history, 1–7x (research only)
 
 Owner, 07.12.2026 01:41: «Реализуй единую портфельную модель для всех 12 стратегий: общий депозит, маржа на новый вход —

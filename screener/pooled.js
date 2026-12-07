@@ -120,6 +120,7 @@ function simulate(strats, L, o, capital, liqShare) {
   let W = capital;
   const open = new Map();   // strategy → {margin, notional, ep, dir, cost, k}
   const st = { entries: 0, skipped_busy: 0, skipped_no_margin: 0, capped_exchange: 0, capped_liquidity: 0, liquidations: 0, impact: 0, fees_funding: 0 };
+  const per = strats.map(() => ({ entries: 0, capped_liquidity: 0, capped_exchange: 0, hour: [], used: [], pnl: 0 }));
   const start = Math.max(...strats.map((s) => s.from)), end = Math.min(...strats.map((s) => s.to));
   const d0 = Math.floor(start / DAY) + 1, d1 = Math.floor(end / DAY);
   const series = [];
@@ -136,6 +137,7 @@ function simulate(strats, L, o, capital, liqShare) {
         open.delete(i);
         const pnl = tr.r * p.notional - p.cost;
         W += pnl;
+        per[i].pnl += pnl;
         st.impact += p.cost;
         if (tr.liq) st.liquidations++;
         continue;
@@ -146,16 +148,18 @@ function simulate(strats, L, o, capital, liqShare) {
       if (!(margin > 1)) { st.skipped_no_margin++; continue; }
       let notional = margin * L;
       const capX = maxNotional(s.tiers, L);
-      if (notional > capX) { notional = capX; st.capped_exchange++; }
+      if (notional > capX) { notional = capX; st.capped_exchange++; per[i].capped_exchange++; }
       const m = s.market;
       const hour = m && m.hourTurnover(t);
-      if (hour != null && liqShare > 0 && notional > liqShare * hour) { notional = Math.max(0, liqShare * hour); st.capped_liquidity++; }
+      const want = notional;
+      if (hour != null) per[i].hour.push(hour);
+      if (hour != null && liqShare > 0 && notional > liqShare * hour) { notional = Math.max(0, liqShare * hour); st.capped_liquidity++; per[i].capped_liquidity++; }
       if (!(notional > 1)) { st.skipped_no_margin++; continue; }
       margin = notional / L;
       const dm = m && m.day(t);
       const impact = dm && dm.vol > 0 && dm.turn > 0 ? dm.vol * Math.sqrt(notional / dm.turn) : 0;
       open.set(i, { margin, notional, ep: tr.ep, dir: tr.dir, cost: notional * impact * 2, k });
-      st.entries++;
+      st.entries++; per[i].entries++; per[i].used.push(want > 0 ? notional / want : 1);
     }
     let eq = W;
     for (const [i, p] of open) {
@@ -164,6 +168,9 @@ function simulate(strats, L, o, capital, liqShare) {
     }
     series.push({ day, v: eq });
   }
+  const med = (a) => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); return s[Math.floor(s.length / 2)]; };
+  st.per = strats.map((s, i) => ({ pair: s.pair, entries: per[i].entries, capped_liquidity: per[i].capped_liquidity, capped_exchange: per[i].capped_exchange,
+    median_hour_turnover: Math.round(med(per[i].hour) || 0), median_size_used: +(med(per[i].used) || 0).toFixed(3), pnl: Math.round(per[i].pnl) }));
   return { series, st, final_wallet: W };
 }
 
