@@ -219,6 +219,14 @@ function runShard(opt) {
       fs.writeFileSync(opt.out, JSON.stringify(out));
       console.log(`autolab shard ${opt.shard}: ${out.assets.length}/${jobs.length} assets (${done.size} from checkpoint), ` +
         `${out.assets.reduce((s, a) => s + a.recs.length, 0)} experiments, ${out.wall_s} s`);
+      const st = { ok: 0, missing: 0, bad: 0, short: 0, error: 0 }, why = {};
+      for (const a of out.assets) {
+        const k = a.error ? 'error' : a.missing ? 'missing' : a.quality && !a.quality.ok ? 'bad' : a.discOk === false ? 'short' : 'ok';
+        st[k]++;
+        const w = a.error ? a.error.split('\n')[0] : a.quality && !a.quality.ok ? a.quality.why.join('; ') : null;
+        if (w) why[w] = (why[w] || 0) + 1;
+      }
+      console.log(`  assets: ${JSON.stringify(st)}; problems: ${JSON.stringify(why).slice(0, 600)}`);
       resolve(out);
     };
     if (!todo.length) return finish();

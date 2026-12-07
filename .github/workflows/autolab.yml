@@ -14,7 +14,7 @@ on:
     inputs:
       budget:
         description: "New genomes per cycle (all shards together)"
-        default: "6000"
+        default: "20000"
   push:
     branches: ["claude/autolab-*"]
     paths: ["research/auto/run.trigger"]
@@ -47,6 +47,7 @@ jobs:
             || mkdir -p work/state
           rm -rf work/state/.git
           mkdir -p work/state/research/auto-state
+          echo "Autolab state (docs/AUTOLAB.md): memory, learner, ledger. Written by autolab.yml only." > work/state/README.md
           ls work/state/research/auto-state
       - name: Recover a cycle whose learn step did not finish
         run: |
@@ -62,7 +63,7 @@ jobs:
       - name: Plan the cycle (the learner decides)
         run: |
           node screener/auto/cycle.js plan --state work/state/research/auto-state --out work/plan/plan.json \
-            --budget ${{ inputs.budget || '6000' }} --shards 12 --run ${{ github.run_id }}
+            --budget ${{ inputs.budget || '20000' }} --shards 12 --run ${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         with: {name: autolab-plan, path: work/plan/plan.json, retention-days: 14}
       - uses: actions/upload-artifact@v4
