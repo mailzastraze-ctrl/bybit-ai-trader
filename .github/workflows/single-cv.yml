@@ -14,6 +14,9 @@ on:
       tfs:
         description: "Timeframes searched (built from the 1h candles)"
         default: "1h,2h,4h,6h,12h"
+  push:   # the branch run (results stay on the branch until the owner merges): touch research/single-cv/run.trigger
+    branches: [claude/single-cv-20261207]
+    paths: [research/single-cv/run.trigger]
 
 permissions:
   contents: write
@@ -55,8 +58,8 @@ jobs:
       - name: Fold 1 – each rule's best on the early history, judged on the Bybit years
         run: |
           S=${{ matrix.shard }}
-          node screener/single.js --data work/h1 --window early --base 60 --tfs ${{ inputs.tfs }} --min-days 730 \
-            --per ${{ inputs.per }} --group family --keep 10 --workers $(nproc) --out work/out/picks-forward-$S.json
+          node screener/single.js --data work/h1 --window early --base 60 --tfs ${{ inputs.tfs || '1h,2h,4h,6h,12h' }} --min-days 730 \
+            --per ${{ inputs.per || '3000' }} --group family --keep 10 --workers $(nproc) --out work/out/picks-forward-$S.json
           python scripts/single1h_pick.py picks work/out/picks-forward-$S.json work/cfg-f.json
           node screener/prehistory.js --configs work/cfg-f.json --data work/h1 --suffix recent --base 60 --min-days 365 \
             --nulls 1000 --workers $(nproc) --out work/out/exam-forward-$S.json
@@ -66,8 +69,8 @@ jobs:
       - name: Fold 2 – each rule's best on the Bybit years (same assets), judged on the early history
         run: |
           S=${{ matrix.shard }}
-          node screener/single.js --data work/h1 --window recent --base 60 --tfs ${{ inputs.tfs }} --min-days 730 \
-            --only work/out/picks-forward-$S.json --per ${{ inputs.per }} --group family --keep 10 --workers $(nproc) \
+          node screener/single.js --data work/h1 --window recent --base 60 --tfs ${{ inputs.tfs || '1h,2h,4h,6h,12h' }} --min-days 730 \
+            --only work/out/picks-forward-$S.json --per ${{ inputs.per || '3000' }} --group family --keep 10 --workers $(nproc) \
             --out work/out/picks-reverse-$S.json
           python scripts/single1h_pick.py picks work/out/picks-reverse-$S.json work/cfg-r.json
           node screener/prehistory.js --configs work/cfg-r.json --data work/h1 --suffix pre --base 60 --min-days 365 \
@@ -107,7 +110,7 @@ jobs:
           git add research/single-cv/RESULT.md research/single-cv/result.json research/single-cv/cv.json \
             research/single-cv-rev/RESULT.md research/single-cv-rev/result.json
           git commit -q -m "single-cv: verdicts run ${{ github.run_id }} [skip ci]" || exit 0
-          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; git rebase --abort 2>/dev/null; sleep 5; done
           python scripts/single_pooled.py && git add research/single-pooled.json
           git commit -q -m "single: pooled correction after run ${{ github.run_id }} [skip ci]" || exit 0
-          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }} && break; git rebase --abort 2>/dev/null; sleep 5; done
