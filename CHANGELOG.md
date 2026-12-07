@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-07 — a backtest chart for every strategy that joins the demo (control room; deploy)
+
+Owner, 07.12.2026 01:28: «добавь уже наконец для абсолютно всех стратегий график доходности и так далее, он не
+добавляется автоматически почему то когда стратегия добавляется в компанию». The charts' backtest list
+(`lab.engine_book`, read by `desk-history.yml`) held the screen's configurations and the desks' only, so a strategy
+approved from another lab (the single-asset champions, ChatGPT's MNT and SUI) never got its chart. It now holds every
+strategy of `config/demo-approvals.json`; the universe screen keeps 1h candles for the demo's 1h strategies
+(`demo_1h_pairs`), and `desk-history.yml` fetches the 1h candles a just-approved strategy's chart needs if the cache
+lacks them (`universe candles-1h`, server relay). Trading unchanged; deployed right away under the owner's rule of 06.12.
 ## 2026-12-07 — leverage optimum: a wiped portfolio counts as zero (research fix)
 
 At 12x every sleeve of the full window was liquidated and the portfolio's value became NaN, which stopped
