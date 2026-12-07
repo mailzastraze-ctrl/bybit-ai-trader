@@ -6,8 +6,9 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
 ## What runs
 - **Railway** (one container, volume `/data`, EU West, Hobby plan): Freqtrade on **Bybit Demo only** (`demo_trading` is
   hard-required), the manager (lifecycle, learning, manifest) and the web control room. No research on the server.
-- **GitHub Actions** (public repo): `research-lab` (Freqtrade walk-forward, every ~3 h, 4 runners; also dispatches the
-  daily labs via `scripts/daily_labs.py` and backs up the registry), `autolab` (every 2 h, `docs/AUTOLAB.md`), daily labs
+- **GitHub Actions** (public repo): `research-lab` (8 runs a day: forward test of the frozen book → server, daily labs
+  via `scripts/daily_labs.py`, registry backup; its walk-forward search only by hand, `search=true`, since 07.12),
+  `autolab` (the search, every 2 h, `docs/AUTOLAB.md`), daily labs
   (`universe-screen`, `search3`, `flow-lab`, `classic-lab`, `intraday-lab`, `portfolio-lab`, `shadow`, `shadow-stocks`).
 - Web: https://aitrader-production-cf456409.up.railway.app (basic auth `WEB_USER` / `WEB_PASSWORD` in Railway): `/` control
   room, `/explorer` the strategy base, `/hq` 3D office.
