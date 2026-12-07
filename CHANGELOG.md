@@ -15,7 +15,15 @@ entries from 16 look-ahead-tested conditions (`prims.js`), research only (owner'
 `tests/test_autolab.py`: no look-ahead, learner blind to holdout/forward, resume without loss or repeat, reproducible,
 nothing strong on null markets, the learner steers and finds a planted edge, gates not weaker, trading untouched.
 `scripts/trading_fingerprint.py` + `research/auto/trading-baseline.json`: the demo's trading files and facts before and
-after the patch. Nothing trades; no file under `src/`, `ft/`, `config/` changed.
+after the patch. Holdout looks come from one queue across shards (one look per family: its best discovery member after
+maturing one cycle); long data holes are trimmed (continuous history after the last one) and rejected assets re-checked
+daily; tempered Thompson sampling; `scripts/daily_labs.py` dispatches autolab once a day if its cron did not run.
+First six cycles on real data (dev state): 89 searchable assets, 84 k experiments, the learner's genomes passed T 25× and
+V 10× more often than the blind control (weight 0.5 → 0.8), 6 holdout looks, none passed – no strategy claimed. Bench
+(`research/auto/bench/RESULT.md`, 83 assets, ~49 k strategies each): neither lab finds a strong strategy; the old search
+spends 168 holdout looks for 12 «candidates» and gets 7 from 150 looks on null histories (noise level), Autolab 13 / 4 looks
+and 0 / 0. A read-only control-room card «Автолаб» (`static/autolab.js`, loaded by `classic.js`). Nothing trades; no file
+under `src/` other than the card, `ft/`, `config/` changed.
 
 ## 2026-12-07 — demo leverage 7x (owner's decision)
 
