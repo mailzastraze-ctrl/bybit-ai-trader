@@ -18,6 +18,7 @@
 - Claude-цикл, 00:58 (08.12), план: Автолаб — простые слова в отчёте и карточке пульта (без T/V/R1/R2/PF и кодов генов),
   файлы: `screener/auto/report.js`, `src/aitrader/web/static/autolab.js`, `tests/test_autolab.py`, `CHANGELOG.md`
 
+- ChatGPT, 16:53 (08.12), план: патч состава по слову владельца; отдельная ветка `codex/portfolio-strengthen-20261208`, config/demo-approvals.json, новый research/portfolio-strengthen/; `ftbase.py` и чужие PR не трогаю.
 
 ## Правила, чтобы не мешать друг другу
 1. **Чужие ветки и PR не трогать.** Claude не пушит в `codex/*` и не мёржит / не закрывает PR ChatGPT; ChatGPT не
