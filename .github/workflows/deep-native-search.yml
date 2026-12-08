@@ -1,0 +1,138 @@
+name: deep-native-archive
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/deep-native-search.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: deep-native-archive
+  cancel-in-progress: false
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+jobs:
+  exam:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography
+      - run: node --check screener/deep_native_search.js
+      - name: Download native candles, funding, actual risk tiers (public only)
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir -p work/native work/exams work/other
+          python - <<'PY'
+          import json, os, datetime as dt
+          from pathlib import Path
+          from aitrader.research import universe as U
+          seeds=json.load(open("research/deep-native/archive-seeds.json"))["seeds"]
+          pairs=sorted({s["pair"] for s in seeds})[int(os.environ["SHARD"])::6]
+          inst={x["pair"]:x for x in json.load(open("research/universe/instruments.json"))["crypto"]}
+          C=Path("work/native")
+          relay=U.Relay(os.environ["LAB_SERVER"], os.environ["GITHUB_RUN_ID"])
+          U.TIMEFRAMES.update({"1h":60,"15m":15})
+          U.HISTORY_DAYS=1450
+          end=int(dt.datetime(2026,12,7,tzinfo=dt.UTC).timestamp()*1000)
+          tiers={}; good=[]; errors={}
+          for p in pairs:
+              try:
+                  coin=inst[p]
+                  fast=any(s["pair"]==p and s["timeframe"]=="15m" for s in seeds)
+                  for tf in ["1h","2h"]+(["15m"] if fast else []):
+                      U.download(relay,coin,tf,C,end)
+                      data=json.load(open(C/U.series_file(p,tf)))
+                      assert len(data["t"])>500 and data["t"][-1]>=end-U.TIMEFRAMES[tf]*60000
+                  U.download_funding(relay,coin,C,end)
+                  f=json.load(open(C/U.series_file(p,"funding")))
+                  assert len(f["t"])>0 and len(f["t"])==len(f["r"]) and f["t"][-1]>=end-86400000
+                  rows=relay.get("/v5/market/risk-limit",{"category":"linear","symbol":coin["symbol"]}).get("list",[])
+                  t=sorted([[float(r["riskLimitValue"]),float(r["maintenanceMargin"])*100,float(r["maxLeverage"])] for r in rows if r["symbol"]==coin["symbol"]])
+                  assert t and t[0][0]>0
+                  tiers[p]={"mmr_pct":t[0][1],"tiers":t}
+                  good.append(p)
+                  print("DATA",p,"ok",flush=True)
+              except Exception as e:
+                  errors[p]=str(e)
+                  print("DATA",p,"FAIL",str(e),flush=True)
+          (C/"risk_limits.json").write_text(json.dumps(tiers))
+          Path("work/pairs.txt").write_text("\n".join(good)+"\n")
+          Path("work/exams/data-errors.json").write_text(json.dumps(errors))
+          PY
+      - name: Cross-exchange earlier history (may be unavailable; fail closed)
+        run: |
+          set -u
+          while IFS= read -r P; do
+            [ -n "$P" ] || continue
+            IV=$(python -c 'import json,sys;print("15m" if any(x["pair"]==sys.argv[1] and x["timeframe"]=="15m" for x in json.load(open("research/deep-native/archive-seeds.json"))["seeds"]) else "1h")' "$P")
+            python scripts/single1h_data.py --instruments research/universe/instruments.json --shard -1 --pairs "$P" --candles work/native --out work/other --interval "$IV" || true
+          done < work/pairs.txt
+      - name: Local optimization, frozen exams, nulls and bootstrap
+        run: |
+          set -u
+          while IFS= read -r P; do
+            [ -n "$P" ] || continue
+            N=${P%%/*}
+            node screener/deep_native_search.js "$P" work/native work/other "work/exams/$N.json" || echo "EXAM FAILED $P"
+          done < work/pairs.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deep-native-shard-${{ matrix.shard }}
+          path: work/exams/
+          retention-days: 14
+  report:
+    needs: exam
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: deep-native-shard-*
+          path: work/res
+      - name: Report all results; missing is not a pass
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          src=json.load(open("research/deep-native/archive-seeds.json"))
+          pairs=sorted({s["pair"] for s in src["seeds"]})
+          reports={}
+          for f in Path("work/res").rglob("*.json"):
+              if f.name.endswith(".frozen.json") or f.name=="data-errors.json":continue
+              d=json.loads(f.read_text())
+              if d.get("pair"):reports[d["pair"]]=d
+          rows=[]
+          for p in pairs:
+              d=reports.get(p,{})
+              e=d.get("exam") or {};h=e.get("holdout") or {};g=e.get("gates") or {}
+              rows.append({"pair":p,"trials":d.get("uniqueTrials",0),"discovery":d.get("discoveryPass",0),"frozen":d.get("frozen"),"holdout":h,"cost2":(e.get("stress") or [None,None])[0],"cost3":(e.get("stress") or [None,None])[1],"failed":[k for k,v in g.items() if not v],"passedIndividual":e.get("passedIndividual",False),"status":"missing" if not d else "no survivor" if not d.get("frozen") else "partial" if not e else "examined"})
+          print("TOTAL",len(reports),"of",len(pairs),"assets;",sum(x["trials"] for x in rows),"unique local configs;",sum(x["discovery"] for x in rows),"discovery survivors;",sum(x["passedIndividual"] for x in rows),"individual gates passed; ZERO live admissions.")
+          lines=["| Asset | Trials | Discovery survivors | Holdout trades | PF | DD % | Trades/month | Failed gates |","|---|---:|---:|---:|---:|---:|---:|---|"]
+          for r in rows:
+              h=r["holdout"];line=f"| {r['pair']} | {r['trials']} | {r['discovery']} | {h.get('n','—')} | {h.get('pf','—')} | {h.get('dd','—')} | {h.get('tpm','—')} | {', '.join(r['failed']) or r['status']} |"
+              lines.append(line)
+              print(line)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:f.write("\n".join(lines)+"\nNo automatic admission. Historical reused holdout; forward and pooled tests remain required.\n")
+          Path("work/summary.json").write_text(json.dumps(rows,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deep-native-summary
+          path: work/summary.json
+          retention-days: 14
