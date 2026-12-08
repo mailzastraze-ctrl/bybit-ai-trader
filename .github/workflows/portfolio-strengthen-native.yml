@@ -1,0 +1,154 @@
+name: portfolio-strengthen-native
+# Research only. No trading configuration, no deployments, no private exchange endpoints.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/portfolio-strengthen-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: portfolio-strengthen-native
+  cancel-in-progress: false
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+jobs:
+  native:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography
+      - name: Freeze exact configurations and retrieve public native Bybit data
+        run: |
+          mkdir -p work/native work/strengthen
+          python - <<'PY'
+          import json, os, datetime as dt
+          from pathlib import Path
+          from aitrader.research import universe as U
+          D = Path("work/strengthen")
+          C = Path("work/native")
+          base = json.loads(Path("research/portfolio-audit/approvals-new.json").read_text())
+          assert base["approved"] == json.loads(Path("config/demo-approvals.json").read_text())["approved"], "baseline roster changed; register new experiment"
+          sources = [
+              ("research/single-cv15/result.json", "single-cv15-forward-mw-bb_revert-15m-31@1INCH"),
+              ("research/single-cv-tf/result.json", "single-cv-tf-forward-mw-ema_cross-6h-410@IOST"),
+          ]
+          added = {}
+          for file, sid in sources:
+              r = next(x for x in json.loads(Path(file).read_text())["rows"] if x["id"] == sid)
+              added[r["pair"]] = sid
+              base["coins"][r["pair"]] = [dict(r, evidence=file, beats_luck=False)]
+          removed = {x + "/USDT:USDT" for x in ("SUI", "ARPA", "UMA", "OG")}
+          core = {p:s for p,s in base["approved"].items() if p not in removed}
+          variants = {
+              "baseline11": base["approved"],
+              "core7": core,
+              "core_1inch8": core | {"1INCH/USDT:USDT": added["1INCH/USDT:USDT"]},
+              "core_iost8": core | {"IOST/USDT:USDT": added["IOST/USDT:USDT"]},
+              "target9": core | added,
+          }
+          for name, appr in variants.items():
+              (D / (name + "-approvals.json")).write_text(json.dumps({"approved": appr, "coins": base["coins"]}))
+          union = base["approved"] | added
+          (D / "union.json").write_text(json.dumps({"approved": union, "coins": base["coins"]}))
+          inst = {x["pair"]:x for x in json.loads(Path("research/universe/instruments.json").read_text())["crypto"]}
+          relay = U.Relay(os.environ["LAB_SERVER"], os.environ["GITHUB_RUN_ID"])
+          U.TIMEFRAMES.update({"1h":60, "15m":15})
+          U.HISTORY_DAYS = 1450
+          end = int(dt.datetime(2026,12,7,tzinfo=dt.UTC).timestamp()*1000)
+          starts = []
+          coverage = []
+          for p, sid in union.items():
+              row = next(x for x in base["coins"][p] if x["id"] == sid)
+              tf = row["timeframe"]
+              for t in sorted({tf,"2h"}):
+                  U.download(relay, inst[p], t, C, end)
+                  data = json.loads((C / U.series_file(p,t)).read_text())
+                  ts = data["t"]
+                  step = U.TIMEFRAMES[t]*60000
+                  assert len(ts)>501 and ts[-1] >= end-step, (p,t,"short coverage")
+                  assert all(b>a for a,b in zip(ts,ts[1:])), (p,t,"timestamps")
+                  gaps = sum(b-a!=step for a,b in zip(ts,ts[1:]))
+                  coverage.append({"pair":p,"tf":t,"bars":len(ts),"gaps":gaps,"from":ts[0],"to":ts[-1]})
+                  if t==tf:
+                      starts.append(ts[500])
+              U.download_funding(relay, inst[p], C, end)
+              f = json.loads((C / U.series_file(p,"funding")).read_text())
+              assert len(f["t"])>0 and len(f["t"])==len(f["r"]), (p,"missing funding")
+              assert f["t"][-1] >= end-86400000, (p,"funding tail")
+              starts.append(f["t"][0])
+              print(p, tf, "native candle and funding coverage retrieved", flush=True)
+          start=max(starts+[int(dt.datetime(2023,10,28,tzinfo=dt.UTC).timestamp()*1000)])
+          # Round up to a UTC day, identical across variants.
+          start=((start+86400000-1)//86400000)*86400000
+          (D/"from.txt").write_text(dt.datetime.fromtimestamp(start/1000,dt.UTC).date().isoformat())
+          (D/"coverage.json").write_text(json.dumps(coverage,indent=2))
+          PY
+          python scripts/leverage_mmr.py work/strengthen/union.json work/strengthen/mmr.json "$LAB_SERVER" "$GITHUB_RUN_ID"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=Path("work/strengthen")
+          a=json.loads((d/"union.json").read_text())["approved"]
+          r=json.loads((d/"risk_limits.json").read_text())
+          assert all(p in r and r[p].get("tiers") for p in a), "Missing actual risk tiers"
+          PY
+      - name: Native 15m-compatible copy of existing portfolio audit engine
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          s=Path("screener/portfolio_audit.js").read_text()
+          changes=[
+              ("const WARM = 300;", "const WARM = 500;"),
+              ("const TFM = { '1h': 60,", "const TFM = { '15m': 15, '1h': 60,"),
+              ("(loadBybit(o, pair, c.timeframe) || load(o, pair, c.timeframe))", "loadBybit(o, pair, c.timeframe)"),
+          ]
+          for old,new in changes:
+              assert old in s, old
+              s=s.replace(old,new)
+          Path("screener/portfolio_strengthen_native_run.js").write_text(s)
+          PY
+          node --check screener/portfolio_strengthen_native_run.js
+      - name: Compare five portfolios, four leverage levels, stresses, Monte Carlo
+        run: |
+          set -euo pipefail
+          D=work/strengthen
+          FROM=$(cat "$D/from.txt")
+          for V in baseline11 core7 core_1inch8 core_iost8 target9; do
+            node screener/portfolio_strengthen_native_run.js --mode pooled --approvals "$D/$V-approvals.json" --cache work/native --limits "$D/risk_limits.json" --from "$FROM" --to 2026-12-07 --capital 1000 --lev 2,3,5,7 --stress-lev 7 --mc 300 --out "$D/result-$V.json"
+          done
+          node screener/portfolio_strengthen_native_run.js --mode robust --approvals "$D/target9-approvals.json" --cache work/native --to 2026-12-07 --out "$D/robust-target9.json"
+      - name: Validate result integrity and report (not admission)
+        run: |
+          python - <<'PY'
+          import json,os
+          from pathlib import Path
+          D=Path("work/strengthen")
+          out=["## Research-only native Bybit comparison", "", "Common start: "+(D/"from.txt").read_text(), "", "| Variant | 7x final USDT | Intratrade DD % | PF | Liq | Stop beyond liq | Double cost final | Late final |","|---|---:|---:|---:|---:|---:|---:|---:|"]
+          expected={"baseline11":11,"core7":7,"core_1inch8":8,"core_iost8":8,"target9":9}
+          for name,n in expected.items():
+              r=json.loads((D/f"result-{name}.json").read_text())
+              assert r["n"]==n and not r["missing"], name
+              assert all(x["source"].startswith("bybit-") and x["tiers"] and x["market"] for x in r["strategies"]), name
+              x=r["by"]["7"]; c=r["stress"]["costs_x2"]["7"]; late=r["stress"]["late_1bar"]["7"]
+              out.append(f"| {name} | {x['final_usdt']} | {x['maxdd_intra']} | {x['profit_factor']} | {x['liquidations']} | {x['stop_beyond_liq']} | {c['final_usdt']} | {late['final_usdt']} |")
+          out+=["","Limitations: historical data reused in selection; candle gaps listed in coverage.json; funding completeness requires review; current risk tiers are historical proxies; turnover uses prior closed 2h bar average; engine uses candle extremes, not mark-price tick data. ZEC dynamic protection and bot parity are not implemented here. No strategy admission or trading change."]
+          report="\n".join(out)+"\n"
+          (D/"RESULT.md").write_text(report)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:f.write(report)
+          print(report)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-strengthen-native
+          path: work/strengthen/
+          retention-days: 14
