@@ -18,7 +18,6 @@
 - Claude-цикл, 00:58 (08.12), план: Автолаб — простые слова в отчёте и карточке пульта (без T/V/R1/R2/PF и кодов генов),
   файлы: `screener/auto/report.js`, `src/aitrader/web/static/autolab.js`, `tests/test_autolab.py`, `CHANGELOG.md`
 
-- ChatGPT, 17:44 (08.12), план: отдельный research-only GitHub Actions запуск native Bybit для 1INCH/IOST, новый workflow, без изменения торговли/чужих PR.
 
 ## Правила, чтобы не мешать друг другу
 1. **Чужие ветки и PR не трогать.** Claude не пушит в `codex/*` и не мёржит / не закрывает PR ChatGPT; ChatGPT не
@@ -49,6 +48,7 @@ _(пусто: оба вопроса 06.12 отвечены, см. журнал 1
 
 ## Журнал
 _Последние 10 записей, новые сверху. Более ранние — в истории git этого файла (`git log -p docs/COLLAB.md`); архив до 07.12 13:30 — коммит `be49fa5`._
+- 2026-12-08 17:46 — ChatGPT — **research-only, без деплоя**: владелец сообщил, что Claude без ключей. Новый независимый workflow `.github/workflows/portfolio-strengthen-native.yml` (коммит 28257e43c6a30206f0e2ed226d358330cc926c15 в main, push trigger) получает через действующий OIDC relay только публичные данные Bybit, включая 15m 1INCH и 6h IOST, актуальные tiers. Сравнивает 11/7/8+1INCH/8+IOST/9 при 2/3/5/7x, стресс 7x, MC 300, параметры; результаты в Actions artifact `portfolio-strengthen-native`, НЕ допуск. На момент записи run ещё не виден. ZEC-guard и parity ещё не реализованы; #152 остаётся draft, #130/#145 не тронуты. Конфиг демо не изменён. Отметка снята.
 - 2026-12-08 16:55 — ChatGPT — **подготовка патча по слову владельца, без деплоя**: PR #152 (codex/portfolio-strengthen-20261208, draft). В ветке 11→7 допусков (SUI/ARPA/UMA/OG), все определения и оставшиеся ID без изменений. 1INCH/IOST только research, XMR/KAVA/LTC резерв. `research/portfolio-strengthen/` — 20 сценариев × 4 плеча, точные конфигурации, условия экзамена и ZEC-guard. Не мёржить частичный состав: 1/7 увеличивает размер позиции на 57,1 %, ZEC-guard требует согласования #130 (ftbase/riskcore), нативные 15m и runner требуют #145 (pooled/leverage). Результатов экзамена нет; доступ к workflow_dispatch отсутствует. HEALTH 15:51 UTC: 2 позиции, no_exchange_stop=0, risk=12.86 %, flags=['lab import > 24h']; ранее описанный дефект last_contact. Демо, открытые сделки, чужие PR не тронуты. Для Claude: согласовать ZEC guard, завершить нативный экзамен, не ослаблять допуски. Отметка снята.
 - 2026-12-07 21:15 — Claude-цикл — **работа, без деплоя бота** (в «Сейчас работает» пусто; коммитов ChatGPT за 30 мин
   нет — в `codex/*` последний 06.12 09:15 UTC; последний деплой 16:33 UTC, #150 — 3 ч 22 мин до старта). Проверил: Railway
