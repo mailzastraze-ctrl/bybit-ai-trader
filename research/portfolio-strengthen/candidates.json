@@ -1,0 +1,288 @@
+[
+  {
+    "id": "single-cv15-forward-mw-bb_revert-15m-31@1INCH",
+    "pair": "1INCH/USDT:USDT",
+    "strategy": "bb_revert",
+    "timeframe": "15m",
+    "params": {
+      "len": 14,
+      "mult": 3.25
+    },
+    "exits": {
+      "sl": 4,
+      "tp": 2,
+      "tr": 3
+    },
+    "early": {
+      "trades": 115,
+      "pf": 1.328,
+      "net": 47.24,
+      "cagr": 15.94,
+      "dd": 32.73,
+      "sharpe": 0.81,
+      "tpm": 3.666,
+      "halves": [
+        12.5,
+        34.1
+      ],
+      "from": 1609160400000,
+      "to": 1691671500000
+    },
+    "single": "✓✓ очень сильный",
+    "name": "Полосы Боллинджера: возврат",
+    "bybit": {
+      "pre": {
+        "trades": 105,
+        "pf": 1.873,
+        "net": 124.58,
+        "cagr": 27.76,
+        "dd": 12.76,
+        "sharpe": 1.33,
+        "win": 51.43,
+        "tpm": 2.65,
+        "days": 1205.33
+      },
+      "p_null": 0.0007,
+      "judged_from": 1691942400000,
+      "to": 1796082300000,
+      "years": {
+        "2023": 31.07,
+        "2024": 20.78,
+        "2025": 27.45,
+        "2026": 11.79
+      }
+    },
+    "status": "pending_portfolio_exam",
+    "approved_for_demo": false
+  },
+  {
+    "id": "single-cv-tf-forward-mw-ema_cross-6h-410@IOST",
+    "pair": "IOST/USDT:USDT",
+    "strategy": "ema_cross",
+    "timeframe": "6h",
+    "params": {
+      "fast": 6,
+      "slow": 30,
+      "trend": 400
+    },
+    "exits": {
+      "sl": 1.5,
+      "tp": 3,
+      "tr": 0
+    },
+    "early": {
+      "trades": 120,
+      "pf": 1.4,
+      "net": 480.04,
+      "cagr": 52.27,
+      "dd": 34.15,
+      "sharpe": 1.134,
+      "tpm": 2.394,
+      "halves": [
+        119.8,
+        110.6
+      ],
+      "from": 1559779200000,
+      "to": 1691604000000
+    },
+    "single": "~ кандидат",
+    "name": "Пересечение EMA",
+    "bybit": {
+      "pre": {
+        "trades": 96,
+        "pf": 1.881,
+        "net": 297.89,
+        "cagr": 55.99,
+        "dd": 27.99,
+        "sharpe": 1.3,
+        "win": 40.63,
+        "tpm": 2.58,
+        "days": 1133.75
+      },
+      "p_null": 0.010599,
+      "judged_from": 1698127200000,
+      "to": 1796061600000,
+      "years": {
+        "2023": -9.44,
+        "2024": 57.45,
+        "2025": 41.6,
+        "2026": 75.53
+      }
+    },
+    "status": "pending_portfolio_exam",
+    "approved_for_demo": false
+  },
+  {
+    "id": "single-cv-tf-forward-mw-zscore-12h-445@XMR",
+    "pair": "XMR/USDT:USDT",
+    "strategy": "zscore",
+    "timeframe": "12h",
+    "params": {
+      "len": 60,
+      "entry": 3,
+      "exit": 1
+    },
+    "exits": {
+      "sl": 3,
+      "tp": 0,
+      "tr": 0
+    },
+    "early": {
+      "trades": 31,
+      "pf": 2.19,
+      "net": 319.61,
+      "cagr": 43.21,
+      "dd": 31.17,
+      "sharpe": 1.002,
+      "tpm": 0.647,
+      "halves": [
+        101.9,
+        68
+      ],
+      "from": 1565697600000,
+      "to": 1691582400000
+    },
+    "single": "✓ сильный",
+    "name": "Z-score: возврат к среднему",
+    "bybit": {
+      "pre": {
+        "trades": 26,
+        "pf": 4.203,
+        "net": 340.3,
+        "cagr": 66.72,
+        "dd": 18.57,
+        "sharpe": 1.674,
+        "win": 80.77,
+        "tpm": 0.75,
+        "days": 1058.5
+      },
+      "p_null": 0.0017,
+      "judged_from": 1704628800000,
+      "to": 1796040000000,
+      "years": {
+        "2024": 79.86,
+        "2025": 48.6,
+        "2026": 33.09
+      }
+    },
+    "status": "reserve",
+    "approved_for_demo": false
+  },
+  {
+    "id": "single-cv-tf-forward-mw-zscore-1h-152@KAVA",
+    "pair": "KAVA/USDT:USDT",
+    "strategy": "zscore",
+    "timeframe": "1h",
+    "params": {
+      "len": 20,
+      "entry": 3.5,
+      "exit": 1.25
+    },
+    "exits": {
+      "sl": 2.5,
+      "tp": 0,
+      "tr": 0
+    },
+    "early": {
+      "trades": 72,
+      "pf": 1.669,
+      "net": 75.36,
+      "cagr": 16.11,
+      "dd": 25.5,
+      "sharpe": 0.88,
+      "tpm": 1.597,
+      "halves": [
+        55.1,
+        10.2
+      ],
+      "from": 1573048800000,
+      "to": 1691640000000
+    },
+    "single": "~ кандидат",
+    "name": "Z-score: возврат к среднему",
+    "bybit": {
+      "pre": {
+        "trades": 73,
+        "pf": 1.717,
+        "net": 61.93,
+        "cagr": 15.84,
+        "dd": 13.25,
+        "sharpe": 0.994,
+        "win": 69.86,
+        "tpm": 1.86,
+        "days": 1196.29
+      },
+      "p_null": 0.016198,
+      "judged_from": 1692723600000,
+      "to": 1796079600000,
+      "years": {
+        "2023": 4.15,
+        "2024": 9.42,
+        "2025": 14.43,
+        "2026": 23.99
+      }
+    },
+    "status": "reserve",
+    "approved_for_demo": false
+  },
+  {
+    "id": "single-cv-tf-forward-mw-rsi_revert-6h-932@LTC",
+    "pair": "LTC/USDT:USDT",
+    "strategy": "rsi_revert",
+    "timeframe": "6h",
+    "params": {
+      "len": 8,
+      "lower": 40,
+      "upper": 60,
+      "exitL": 50,
+      "exitS": 50,
+      "trend": 50
+    },
+    "exits": {
+      "sl": 4,
+      "tp": 3,
+      "tr": 3
+    },
+    "early": {
+      "trades": 189,
+      "pf": 1.869,
+      "net": 264.14,
+      "cagr": 26.79,
+      "dd": 24.04,
+      "sharpe": 1.1,
+      "tpm": 2.895,
+      "halves": [
+        39.4,
+        101.6
+      ],
+      "from": 1519927200000,
+      "to": 1691604000000
+    },
+    "single": "✓ сильный",
+    "name": "RSI: возврат к среднему",
+    "bybit": {
+      "pre": {
+        "trades": 118,
+        "pf": 1.857,
+        "net": 91.52,
+        "cagr": 23.27,
+        "dd": 16.43,
+        "sharpe": 1.14,
+        "win": 75.42,
+        "tpm": 3.17,
+        "days": 1133.75
+      },
+      "p_null": 0.005799,
+      "judged_from": 1698127200000,
+      "to": 1796061600000,
+      "years": {
+        "2023": 4.07,
+        "2024": 26.53,
+        "2025": 25.08,
+        "2026": 14.32
+      }
+    },
+    "status": "reserve",
+    "approved_for_demo": false
+  }
+]
