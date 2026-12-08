@@ -45,15 +45,29 @@ function nullTest(d,c,w,real,mode){let ge=0,done=0,alpha=.05/nAssets,limit=Math.
 function bootstrap(r,block){let rnd=rng(seedOf('boot',block)),dd=[],fin=[];for(let j=0;j<g.bootstrap;j++){let e=1,pk=1,m=0,n=0;while(n<r.length){let at=Math.floor(rnd()*r.length);for(let i=0;i<block&&n<r.length;i++,n++){e*=Math.max(0,1+r[(at+i)%r.length]);pk=Math.max(pk,e);m=Math.max(m,1-e/pk);}}fin.push(e-1);dd.push(m);}fin.sort((a,b)=>a-b);dd.sort((a,b)=>a-b);return {sims:g.bootstrap,block,lo:E.percentile(fin,.05)*100,dd95:E.percentile(dd,.95)*100,pLoss:fin.filter(x=>x<=0).length/g.bootstrap};}
 function dsr(r,trialSR,n){let m=L.moments(r),sr=m.sd?m.mean/m.sd:0,sd=L.sd(trialSR.map(x=>x/Math.sqrt(365))),gamma=.5772156649;let expected=sd*((1-gamma)*L.ninv(1-1/n)+gamma*L.ninv(1-1/(n*Math.E)));let ac=0,ss=0;for(let i=0;i<r.length;i++){ss+=(r[i]-m.mean)**2;if(i)ac+=(r[i]-m.mean)*(r[i-1]-m.mean);}let rho=Math.min(.9,Math.max(0,ss?ac/ss:0)),neff=r.length*(1-rho)/(1+rho);return {value:L.ncdf((sr-expected)*Math.sqrt(Math.max(1,neff-1))/Math.sqrt(Math.max(1e-9,1-m.skew*sr+(m.kurt-1)/4*sr*sr))),trials:n,neff,note:'approximate; discovery dispersion and global historical trial lower bound'};}
 const TRAIN=date('2024-07-01'), V0=date('2024-07-08'), V1=date('2025-05-25'), H0=date('2025-06-01'), END=date('2026-12-07');
-let seen=new Set(),all=[],trainSR=[],errors=[];
-for(let s of seeds)for(let c of variants(s)){let k=key(c);if(seen.has(k))continue;seen.add(k);try{let d=data(c.timeframe,TRAIN),w=window(d,Math.max(d.t[0],fund.t[0]),TRAIN),m=run(d,c,w);if(m)trainSR.push(m.sharpe);if(!ok(m,g.trainTrades,g.trainPF,g.trainDD))continue;
+let seen=new Set(),all=[],trainSR=[],errors=[],matrix=[];
+function blockScores(c){
+ let d=data(c.timeframe,V1), start=Math.max(d.t[500],fund.t[0]), step=(V1-start)/6;
+ if(step<60*D)return null;
+ let a=[];for(let k=0;k<6;k++){let w=window(d,start+k*step+3*D,start+(k+1)*step-3*D),m=run(d,c,w);if(!m||m.trades<3||!Number.isFinite(m.sharpe))return null;a.push(m.sharpe);}return a;
+}
+function pbo(mat){
+ if(mat.length<10)return {value:null,configs:mat.length,splits:0};
+ let bad=0,n=0;for(let i=0;i<4;i++)for(let j=i+1;j<5;j++)for(let k=j+1;k<6;k++){
+  let is=[i,j,k],os=[0,1,2,3,4,5].filter(q=>!is.includes(q)),mean=(r,ks)=>ks.reduce((a,b)=>a+r[b],0)/ks.length;
+  let a=mat.map(r=>({i:mean(r,is),o:mean(r,os)})).sort((a,b)=>b.i-a.i);
+  let rank=a.filter(r=>r.o<a[0].o).length+.5*a.filter(r=>r.o===a[0].o).length;
+  if(rank/a.length<=.5)bad++;n++;
+ }return {value:bad/n,configs:mat.length,splits:n,note:'CSCV 6 blocks, 3/3, 3-day boundary embargo; excludes configurations with insufficient block trades'};
+}
+for(let s of seeds)for(let c of variants(s)){let k=key(c);if(seen.has(k))continue;seen.add(k);try{let d=data(c.timeframe,TRAIN),w=window(d,Math.max(d.t[0],fund.t[0]),TRAIN),m=run(d,c,w);if(m){trainSR.push(m.sharpe);let b=blockScores(c);if(b)matrix.push(b);}if(!ok(m,g.trainTrades,g.trainPF,g.trainDD))continue;
  let mid=Math.floor((w.from+w.to)/2),t1=run(d,c,{from:w.from,to:mid}),t2=run(d,c,{from:mid+1,to:w.to});if(!ok(t1,10,1.1)||!ok(t2,10,1.1))continue;
  let vdata=data(c.timeframe,V1),vw=window(vdata,V0,V1),v=run(vdata,c,vw),v2=run(vdata,c,vw,2),v3=run(vdata,c,vw,3);
  if(!ok(v,g.validationTrades,g.validationPF)||!ok(v2,10,g.cost2PF)||!ok(v3,10,g.cost3PF))continue;
  all.push({c,train:pack(m),val:pack(v),val2:pack(v2),val3:pack(v3),rank:Math.min(score(m),score(v))});
  }catch(e){errors.push(String(e.message));}}
 all.sort((a,b)=>b.rank-a.rank||key(a.c).localeCompare(key(b.c)));
-let report={pair,seeds:seeds.length,uniqueTrials:seen.size,scoredTrials:trainSR.length,discoveryPass:all.length,qa,errors:[...new Set(errors)].slice(0,10),frozen:null};
+let pboResult=pbo(matrix);let report={pair,pbo:pboResult,seeds:seeds.length,uniqueTrials:seen.size,scoredTrials:trainSR.length,discoveryPass:all.length,qa,errors:[...new Set(errors)].slice(0,10),frozen:null};
 if(all.length){
  let best=all[0],c=best.c;report.frozen={...best,hash:crypto.createHash('sha256').update(key(c)).digest('hex')};fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out+'.frozen.json',JSON.stringify(report.frozen));
  let d=data(c.timeframe,END),w=window(d,H0,END),real=run(d,c,w,1,true),m=real?.m;
@@ -65,10 +79,10 @@ if(all.length){
   let periods=[2024,2025,2026].map(y=>({year:y,...pack(run(d,c,window(d,Date.UTC(y,0,1),Math.min(END,Date.UTC(y+1,0,1)))))}));
   let lev=[3,5,7].map(x=>{let a=run(d,c,w,1,true,x),stop=a?.bt.trades.filter(t=>t.sd==null||t.sd>=100/x-limits.mmr_pct-1).length;return {leverage:x,...pack(a?.m),stopBeyondBuffer:stop};});
   let cross=null;try{let raw=read(f(other,'pre'));let b=raw.base_minutes||60,mn=iv(c.timeframe);if(mn%b===0&&raw.fund?.t?.length){let end=Math.min(H0,raw.t[raw.t.length-1]+b*60000),cd=attach(P.aggregate(trim(raw,at(raw.t,end)),mn/b,b*60000),raw.fund,mn);let cw=window(cd,raw.fund.t[0],end);if(cd.t[cw.to]-cd.t[cw.from]>=365*D)cross=pack(run(cd,c,cw));}}catch(e){report.crossError=String(e.message);}
-  let gates={holdout:ok(m,g.holdoutTrades,g.holdoutPF,g.holdoutDD),cost2:stress[0]?.net>0&&stress[0]?.pf>=g.cost2PF,cost3:stress[1]?.net>0&&stress[1]?.pf>=g.cost3PF,late:late?.net>0&&late?.pf>=1.2,noise:noise.every(z=>z?.net>0&&z.pf>=1.2),neighbors:nearShare>=g.neighborShare,bootstrap:mc.every(z=>z.lo>0&&z.dd95<=g.bootstrapDD95&&z.pLoss<=g.bootstrapLossMax),dsr:ds.value>=g.dsrMin,early:cross?.n>=g.earlyMinTrades&&cross.pf>=g.earlyPF&&cross.net>0,periods:periods.every(z=>z.net>0),funding:fund.t[0]<=d.t[w.from]&&fund.t.at(-1)>=d.t[w.to]-D};
+  let gates={holdout:ok(m,g.holdoutTrades,g.holdoutPF,g.holdoutDD),cost2:stress[0]?.net>0&&stress[0]?.pf>=g.cost2PF,cost3:stress[1]?.net>0&&stress[1]?.pf>=g.cost3PF,late:late?.net>0&&late?.pf>=1.2,noise:noise.every(z=>z?.net>0&&z.pf>=1.2),neighbors:nearShare>=g.neighborShare,bootstrap:mc.every(z=>z.lo>0&&z.dd95<=g.bootstrapDD95&&z.pLoss<=g.bootstrapLossMax),dsr:ds.value>=g.dsrMin,pbo:pboResult.value!==null&&pboResult.value<=g.pboMax,early:cross?.n>=g.earlyMinTrades&&cross.pf>=g.earlyPF&&cross.net>0,periods:periods.every(z=>z.net>0),funding:fund.t[0]<=d.t[w.from]&&fund.t.at(-1)>=d.t[w.to]-D};
   // Always test randomness, even when another gate fails. Early rejection saves resources.
   let nulls=['mirror','block'].map(mode=>nullTest(d,c,w,m,mode));gates.nulls=nulls.every(x=>x.pass);
-  report.exam={holdout:pack(m),stress,late,noise,mc,dsr:ds,neighborShare:nearShare,periods,leverage:lev,cross,nulls,gates,passedIndividual:Object.values(gates).every(Boolean),passedAll:false,remaining:['independent forward','full CPCV/PBO','engine parity','pooled portfolio and actual mark-price liquidation']};
+  report.exam={holdout:pack(m),stress,late,noise,mc,dsr:ds,neighborShare:nearShare,periods,leverage:lev,cross,nulls,gates,passedIndividual:Object.values(gates).every(Boolean),passedAll:false,remaining:['independent forward','full portfolio-level CPCV','engine parity','pooled portfolio and actual mark-price liquidation']};
  }
 }
 fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,JSON.stringify(report,null,2));console.log('EXAM '+JSON.stringify({pair,trials:report.uniqueTrials,passDiscovery:report.discoveryPass,seed:report.frozen?.c.id,params:report.frozen?.c.params,exits:report.frozen?.c.exits,exam:report.exam,errors:report.errors}));
