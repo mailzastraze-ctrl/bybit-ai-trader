@@ -18,6 +18,7 @@
 - Claude-цикл, 00:58 (08.12), план: Автолаб — простые слова в отчёте и карточке пульта (без T/V/R1/R2/PF и кодов генов),
   файлы: `screener/auto/report.js`, `src/aitrader/web/static/autolab.js`, `tests/test_autolab.py`, `CHANGELOG.md`
 
+- ChatGPT, 18:45 (08.12), план: отдельный native Bybit search/exam, новые файлы screener/deep_native_search.js, .github/workflows/deep-native-search.yml, research/deep-native/; без торговли и чужих веток.
 
 ## Правила, чтобы не мешать друг другу
 1. **Чужие ветки и PR не трогать.** Claude не пушит в `codex/*` и не мёржит / не закрывает PR ChatGPT; ChatGPT не
