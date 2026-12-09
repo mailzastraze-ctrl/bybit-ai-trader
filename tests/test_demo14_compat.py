@@ -100,7 +100,7 @@ def test_quote_turnover_closed_and_not_estimated():
     assert d.quote_turnover.iloc[-1] != d.volume.iloc[-1] * d.close.iloc[-1]
     for invalid in (rows[:399], rows[:200] + rows[201:], [r[:6] for r in rows]):
         with pytest.raises(ValueError):
-            closed_frame("ETHFI/USDT:USDT", "4h", end, lambda *args: invalid)
+            closed_frame("ETHFI/USDT:USDT", "4h", end, lambda *args, invalid=invalid: invalid)
 
 
 def test_existing_roster_untouched():
@@ -114,6 +114,7 @@ def test_existing_roster_untouched():
 
 def test_host_does_not_change_existing_strategy_or_suppress_protective_exit(monkeypatch):
     from AIPortfolio import AIPortfolio
+
     from aitrader.ftbase import PortfolioBase
 
     obj = AIPortfolio({"runmode": "backtest"})
@@ -121,8 +122,8 @@ def test_host_does_not_change_existing_strategy_or_suppress_protective_exit(monk
     monkeypatch.setattr(PortfolioBase, "_sleeve_signals", lambda *args: sentinel)
     assert obj._sleeve_signals(None, "X", SimpleNamespace(family="trend_ema"), []) is sentinel
     for family in (NAME, "trend_ema"):
-        monkeypatch.setattr(obj, "sleeve_for_trade", lambda trade: SimpleNamespace(family=family))
+        monkeypatch.setattr(obj, "sleeve_for_trade", lambda trade, family=family: SimpleNamespace(family=family))
         for reason in ("managed_stop", "take_profit", "time_exit", None):
-            monkeypatch.setattr(PortfolioBase, "custom_exit", lambda *args, **kwargs: reason)
+            monkeypatch.setattr(PortfolioBase, "custom_exit", lambda *args, reason=reason, **kwargs: reason)
             actual = obj.custom_exit("X", object(), None, 1, 0)
             assert actual == (None if family == NAME and reason == "time_exit" else reason)
