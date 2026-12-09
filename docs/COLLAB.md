@@ -15,6 +15,7 @@
 ## Сейчас работает
 Перед началом изменений агент пишет здесь одну строку и коммитит в `main` (только этот файл, `[skip ci]`); в конце
 работы удаляет её. Строка старше 3 часов считается брошенной.
+- ChatGPT (09.12), champion-comparable completed-result archive and 10016 retry; files: `.github/workflows/champion-comparable-retry.yml`, `research/quant-diagnostics/champion-comparable-2026-12-09.json`, `docs/COLLAB.md`.
 - Claude-цикл, 00:58 (08.12), план: Автолаб — простые слова в отчёте и карточке пульта (без T/V/R1/R2/PF и кодов генов),
   файлы: `screener/auto/report.js`, `src/aitrader/web/static/autolab.js`, `tests/test_autolab.py`, `CHANGELOG.md`
 
