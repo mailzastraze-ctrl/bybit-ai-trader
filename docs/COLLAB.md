@@ -19,6 +19,8 @@
   файлы: `screener/auto/report.js`, `src/aitrader/web/static/autolab.js`, `tests/test_autolab.py`, `CHANGELOG.md`
 
 
+- ChatGPT, 09.12 18:45 Oslo — изолированный точный экзамен SOL/ETHFI/XRP и replay защиты от стопа за ликвидацией, только новый workflow `.github/workflows/demo14-exact-gates.yml`, без торговли и без чужих файлов.
+
 ## Правила, чтобы не мешать друг другу
 1. **Чужие ветки и PR не трогать.** Claude не пушит в `codex/*` и не мёржит / не закрывает PR ChatGPT; ChatGPT не
    пушит в `claude/*` и не мёржит / не закрывает PR Claude. Замечания к чужой работе — в журнал.
