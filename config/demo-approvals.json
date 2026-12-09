@@ -20,7 +20,10 @@
     "ZEC/USDT:USDT": "uni-2aa1811082",
     "BNB/USDT:USDT": "uni-9a82e0b46f",
     "MNT/USDT:USDT": "uni-eb93b51347",
-    "SUI/USDT:USDT": "uni-b5a61aa27d"
+    "SUI/USDT:USDT": "uni-b5a61aa27d",
+    "XRP/USDT:USDT": "demo14-xrp-z52-v1",
+    "SOL/USDT:USDT": "demo14-sol-rsi5-v1",
+    "ETHFI/USDT:USDT": "demo14-ethfi-climax-v1"
   },
   "coins": {
     "SKL/USDT:USDT": [
@@ -588,6 +591,116 @@
         },
         "source_id": "gpt-sui-rsi_revert-12h"
       }
+    ],
+    "XRP/USDT:USDT": [
+      {
+        "pair": "XRP/USDT:USDT",
+        "timeframe": "2h",
+        "id": "demo14-xrp-z52-v1",
+        "family": "demo14_frozen",
+        "strategy": "demo14_frozen",
+        "name": "XRP — эксперимент владельца",
+        "params": {
+          "recipe": [
+            52,
+            3.5,
+            0,
+            "plain"
+          ]
+        },
+        "exits": {
+          "sl": 2.5,
+          "tp": 4,
+          "tr": 0
+        },
+        "beats_luck": false,
+        "admission": "owner_demo_experiment",
+        "research_status": "failed",
+        "A": {
+          "trades": 143,
+          "pf": 1.2753820441842951,
+          "dd": 49.17683719648421
+        },
+        "evidence": "GitHub Actions 48367794157; historical exam failed; signals verified in 48355594370",
+        "verdict": "Эксперимент Bybit Demo; экзамен не пройден"
+      }
+    ],
+    "SOL/USDT:USDT": [
+      {
+        "pair": "SOL/USDT:USDT",
+        "timeframe": "6h",
+        "id": "demo14-sol-rsi5-v1",
+        "family": "demo14_frozen",
+        "strategy": "demo14_frozen",
+        "name": "SOL — эксперимент владельца",
+        "params": {
+          "recipe": [
+            5,
+            25,
+            45,
+            100,
+            "plain"
+          ]
+        },
+        "exits": {
+          "sl": 4,
+          "tp": 2,
+          "tr": 0
+        },
+        "beats_luck": false,
+        "admission": "owner_demo_experiment",
+        "research_status": "failed",
+        "A": {
+          "trades": 118,
+          "pf": 1.7580253153606924,
+          "dd": 44.09465144292994
+        },
+        "evidence": "GitHub Actions 48367794157; historical exam failed; signals verified in 48355594370",
+        "verdict": "Эксперимент Bybit Demo; экзамен не пройден"
+      }
+    ],
+    "ETHFI/USDT:USDT": [
+      {
+        "pair": "ETHFI/USDT:USDT",
+        "timeframe": "4h",
+        "id": "demo14-ethfi-climax-v1",
+        "family": "demo14_frozen",
+        "strategy": "demo14_frozen",
+        "name": "ETHFI — эксперимент владельца",
+        "params": {
+          "recipe": [
+            10,
+            2.5,
+            0,
+            "climax"
+          ]
+        },
+        "exits": {
+          "sl": 1.5,
+          "tp": 2,
+          "tr": 0
+        },
+        "beats_luck": false,
+        "admission": "owner_demo_experiment",
+        "research_status": "failed",
+        "A": {
+          "trades": 81,
+          "pf": 1.5889604574878835,
+          "dd": 42.40102488206004
+        },
+        "evidence": "GitHub Actions 48367794157; historical exam failed; signals verified in 48355594370",
+        "verdict": "Эксперимент Bybit Demo; экзамен не пройден"
+      }
     ]
+  },
+  "experimental": {
+    "owner_decision": "Разрешаю экспериментальный допуск SOL, ETHFI и XRP на Bybit Demo несмотря на непройденный исследовательский экзамен. Не присваивать им фиктивный статус успешной проверки. Сохранить 11 чемпионов, точные параметры всех стратегий, 7×, маржу 1/14, коллективное реинвестирование, биржевые стопы и kill-switch. Выполнить деплой.",
+    "research_run_id": "48367794157",
+    "status": "failed_research_exam",
+    "approved": {
+      "XRP/USDT:USDT": "demo14-xrp-z52-v1",
+      "SOL/USDT:USDT": "demo14-sol-rsi5-v1",
+      "ETHFI/USDT:USDT": "demo14-ethfi-climax-v1"
+    }
   }
 }

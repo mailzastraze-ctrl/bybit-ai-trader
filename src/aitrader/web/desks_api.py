@@ -105,6 +105,13 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
     histories = (reg.kv_get(EH_INDEX) or {}).get("configs") or {}
 
     def hist(sid: str, pair: str) -> dict:
+        if (runtime.get((sid, pair)) or {}).get("experimental") is True:
+            row = next((c for c in (approved_snapshot or {}).get("coins", {}).get(pair, [])
+                        if c.get("id") == sid and c.get("research_status") == "failed"
+                        and c.get("beats_luck") is False), {})
+            return {"pf": (row.get("A") or {}).get("pf"), "ret_year": None, "win": None,
+                    "luck": False, "passed_at": None, "luck_x": None, "source": "experiment",
+                    "experimental": True, "research_status": "failed"}
         current = uni.get(sid) or {}
         earlier = past_passes.get(sid) or {}
         c = current or earlier.get("result")

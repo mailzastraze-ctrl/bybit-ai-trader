@@ -1240,3 +1240,7 @@ Owner decisions (2026-11-20): keep the current Bybit **Demo** API key (no rotati
 - Research data now comes from Bybit through the server relay. If the relay is down, a run falls back to OKX data and says so in its report.
 - Backtest TP fills at candle close, not intrabar.
 - Funding family: live funding candles are requested only when a funding sleeve is deployed. If data is missing, the family stays silent.
+
+## 2026-12-09 — owner-authorized experimental Demo admission (SOL, ETHFI, XRP)
+
+Owner: «Разрешаю экспериментальный допуск SOL, ETHFI и XRP на Bybit Demo несмотря на непройденный исследовательский экзамен. Не присваивать им фиктивный статус успешной проверки. Сохранить 11 чемпионов, точные параметры всех стратегий, 7×, маржу 1/14, коллективное реинвестирование, биржевые стопы и kill-switch. Выполнить деплой.» The three immutable recipes from PR #153 enter only through the explicit Demo experiment allocation; all three retain beats_luck=false and research_status=failed, with evidence run 48367794157. The ordinary research qualification route, original eleven recipes, demo guard, exchange stops, kill-switch, 7x target and pooled 1/14 sizing are unchanged. No manual changes to open positions. Historical liquidation risk at 7x remains; no guarantee of safe or profitable trading. Separate guard replay failed during script preparation, not a passed protection test.

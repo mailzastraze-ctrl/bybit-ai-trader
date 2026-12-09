@@ -93,6 +93,9 @@ def _map_params(strategy: str, p: dict) -> dict | None:
 
 
 def to_params(sv: dict) -> dict | None:
+    if sv.get("family") == "demo14_frozen":
+        from aitrader.families.demo14 import to_params as demo14_params
+        return demo14_params(sv)
     if sv.get("strategy") == "external_frozen" and sv.get("family") == "external_frozen":
         from aitrader.families.external import EXTERNAL, MODELS
         p, x = sv.get("params") or {}, sv.get("exits") or {}

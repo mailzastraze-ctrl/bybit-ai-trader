@@ -195,7 +195,10 @@ def test_owner_backtests_show_up_under_the_active_demo_rules(client, monkeypatch
     auth = ("admin", "pw")
     view = client.get("/api/overview", auth=auth).json()
     approvals = demo_approvals.snapshot(webapp.S.config_dir)
-    assert view["demo_book"]["state"] == "ready" and view["company"]["tested"] == len(approvals["approved"]) == 11
+    assert view["demo_book"]["state"] == "ready" and view["company"]["tested"] == len(approvals["approved"]) == 14
+    assert view["demo_book"]["strategies"] == 14
+    assert view["demo_book"]["target_leverage"] == 7
+    assert view["demo_book"]["margin_fraction"] == 1 / 14
     # owner, 06.12.2026 22:42: «Ставь новый состав» – only the approvals open Demo trades, his UMA and FLOKI do not
     assert manifest.entry_pairs() == set(approvals["approved"])
     desks = client.get("/api/desks", auth=auth).json()
@@ -204,7 +207,12 @@ def test_owner_backtests_show_up_under_the_active_demo_rules(client, monkeypatch
     for pair, sid in approvals["approved"].items():
         exam = next(r for r in approvals["coins"][pair] if r["id"] == sid)
         assert company[sid]["test"]["pf"] == exam["A"]["pf"]
-        assert picks[sid]["demo_active"] and picks[sid]["passed_at"] == approvals["created"]
+        assert picks[sid]["demo_active"]
+        if exam.get("admission") == "owner_demo_experiment":
+            assert picks[sid]["passed_at"] is None and picks[sid]["research_status"] == "failed"
+            assert company[sid]["experimental"] and company[sid]["research_status"] == "failed"
+        else:
+            assert picks[sid]["passed_at"] == approvals["created"]
         assert not picks[sid]["manual"] and not picks[sid]["luck"]
     for sid, data in expected.items():
         assert sid not in company and not (picks.get(sid) or {}).get("demo_active")

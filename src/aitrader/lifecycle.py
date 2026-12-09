@@ -16,7 +16,7 @@ from aitrader.manifest import STAGE_PRIORITY, Manifest, Sleeve, write_pairlist
 from aitrader.realism import real_pnl
 from aitrader.registry import Registry
 from aitrader.settings import Settings
-from aitrader.util import iso, parse_dt, utcnow
+from aitrader.util import iso, parse_dt, read_json, utcnow
 
 log = logging.getLogger(__name__)
 # bot candles = 15m (config/trade.json); higher timeframes are computed on their own candles
@@ -813,6 +813,8 @@ class Lifecycle:
         a, now = c.get("A") or {}, iso()
         note = (f"universe screen {c.get('name')} {c.get('timeframe')} on {D.coin_name(c['pair'])}: "
                 f"{c.get('cagr')} %/yr, DD {a.get('dd')} %, R² {c.get('r2')} (seven checks + decoys)")
+        if c.get("admission") == "owner_demo_experiment":
+            note = "Owner-authorized Bybit Demo experiment; research exam failed"
         self.reg.upsert("strategies", {
             "id": c["id"], "experiment_id": "", "family": c["family"], "params": params, "pairs": [c["pair"]],
             "sides": ["long", "short"], "stage": "exploratory", "score": float(c.get("desk_score") or 0.0),
@@ -1061,9 +1063,26 @@ class Lifecycle:
         if not isinstance(approved, dict):
             raise ValueError("Missing or invalid config/demo-approvals.json")
         candidates = []
+        experimental = doc.get("experimental") or {}
+        exp_approved = experimental.get("approved") or {}
+        demo_config = read_json(self.s.config_dir / "trade.json", {})
+        from aitrader.families.demo14 import NAME as DEMO14_NAME
+        from aitrader.families.demo14 import to_params as exact_demo14_params
+
         for pair, sid in approved.items():
             c = next((r for r in uni.get(pair) or [] if isinstance(r, dict) and r.get("id") == sid), None)
-            if (c is None or c.get("pair") != pair or c.get("beats_luck") is not True
+            # Only the immutable owner-authorized Demo recipes have a separate route.
+            is_experiment = (
+                c is not None and c.get("family") == DEMO14_NAME
+                and c.get("admission") == "owner_demo_experiment"
+                and c.get("research_status") == "failed" and c.get("beats_luck") is False
+                and experimental.get("status") == "failed_research_exam"
+                and bool(experimental.get("owner_decision")) and exp_approved.get(pair) == sid
+                and demo_config.get("exchange", {}).get("demo_trading") is True
+                and exact_demo14_params(c) is not None
+            )
+            green = c is not None and c.get("beats_luck") is True and c.get("family") != DEMO14_NAME
+            if (c is None or c.get("pair") != pair or not (green or is_experiment)
                     or c.get("timeframe") not in BOT_TIMEFRAMES):
                 raise ValueError(f"Invalid approval for {pair}: {sid}")
             if pair in excluded or tradfi.is_tradfi(pair) or not pair.endswith("/USDT:USDT"):
@@ -1104,7 +1123,9 @@ class Lifecycle:
                     raise ValueError("frozen strategy identity does not match the approved configuration")
             except (KeyError, TypeError, ValueError) as e:
                 raise ValueError(f"Invalid approved Demo strategy {sid}: {e}") from e
-            admit(pair, {**r, "score": c.get("desk_score")}, c["timeframe"], f"approved exam: {D.coin_name(pair)}")
+            note = (f"owner demo experiment (exam failed): {D.coin_name(pair)}"
+                    if c.get("admission") == "owner_demo_experiment" else f"approved exam: {D.coin_name(pair)}")
+            admit(pair, {**r, "score": c.get("desk_score")}, c["timeframe"], note)
         self.sync_desk_stages(active)
         return list(by.values())
 
