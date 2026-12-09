@@ -1,0 +1,391 @@
+name: champion-regime-search
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/champion-regime-search.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: champion-regime-search
+  cancel-in-progress: false
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography arch
+      - name: Install isolated causal research adapters and verify prefix invariance
+        run: |
+          cat > screener/champion_regimes.js <<'JS'
+          'use strict';
+          const E=require('./engine.js');
+          const mechanisms=['cr_absorption','cr_compression','cr_persistence'];
+          for(const id of mechanisms) E.STRATEGIES.push({
+           id,params:[],valid:p=>Number.isInteger(p.len)&&p.len>=4&&p.len<=120&&Number.isInteger(p.trend)&&p.trend>=2*p.len&&p.trend<=350&&p.vol>0&&p.shock>0&&p.eff>0&&p.eff<1,
+           signals(d,p,ta){
+            const n=d.c.length,o={};for(const k of ['longEntry','shortEntry','longExit','shortExit'])o[k]=new Uint8Array(n);
+            const a=ta.atr(d.h,d.l,d.c,14),m=ta.ema(d.c,p.len),tr=ta.ema(d.c,p.trend),v=ta.sma(d.v,p.trend);
+            const ranges=Array.from(d.c,(_,i)=>d.h[i]-d.l[i]),shortRange=ta.sma(ranges,p.len),longRange=ta.sma(ranges,p.trend);
+            for(let i=p.trend+2;i<n;i++){
+             const c=d.c[i],prev=d.c[i-1],op=d.o[i],hi=d.h[i],lo=d.l[i],atr=a[i-1],vol=v[i-1],range=hi-lo;
+             if(!(atr>0&&vol>0&&range>0&&longRange[i-1]>0))continue;
+             let h=-Infinity,l=Infinity,path=0;for(let j=i-p.len;j<i;j++){h=Math.max(h,d.h[j]);l=Math.min(l,d.l[j]);path+=Math.abs(d.c[j]-d.c[j-1]);}
+             const drift=prev-d.c[i-p.len-1],eff=path>0?Math.abs(drift)/path:0,active=d.v[i]>=p.vol*vol,body=(c-op)/range,pos=(c-lo)/range;
+             let L=false,S=false;
+             if(id==='cr_absorption'){
+              L=active&&eff>=p.eff&&drift<-2*p.shock*atr&&range>=p.shock*atr&&lo<=l&&pos>=.65&&c>prev;
+              S=active&&eff>=p.eff&&drift>2*p.shock*atr&&range>=p.shock*atr&&hi>=h&&pos<=.35&&c<prev;
+             }else if(id==='cr_compression'){
+              const quiet=shortRange[i-1]/longRange[i-1]<=p.eff;
+              L=quiet&&active&&c>h&&body>=.5&&range>=p.shock*atr;
+              S=quiet&&active&&c<l&&body<=-.5&&range>=p.shock*atr;
+             }else{
+              L=active&&eff>=p.eff&&drift>p.shock*atr&&c>h&&c-prev>=p.shock*atr&&pos>=.75&&tr[i-1]>tr[i-5];
+              S=active&&eff>=p.eff&&drift<-p.shock*atr&&c<l&&prev-c>=p.shock*atr&&pos<=.25&&tr[i-1]<tr[i-5];
+             }
+             if(L&&!S)o.longEntry[i]=1;if(S&&!L)o.shortEntry[i]=1;
+             if(id==='cr_absorption'){o.longExit[i]=+(c>=m[i-1]);o.shortExit[i]=+(c<=m[i-1]);}
+             else{o.longExit[i]=+(c<m[i-1]);o.shortExit[i]=+(c>m[i-1]);}
+            }return o;
+           }
+          });
+          if(require.main===module){
+           const assert=require('assert'),n=1200,d={t:[],o:[],h:[],l:[],c:[],v:[]};let last=100,x=123;const rnd=()=>((x=(Math.imul(1664525,x)+1013904223)>>>0)/4294967296);
+           for(let i=0;i<n;i++){const c=last*Math.exp((rnd()-.5)*.08);d.t.push(i*7200000);d.o.push(last);d.c.push(c);d.h.push(Math.max(c,last)*(1+rnd()*.025));d.l.push(Math.min(c,last)*(1-rnd()*.025));d.v.push(100+1000*rnd());last=c;}
+           const p={len:8,trend:48,vol:1.2,shock:.6,eff:.5},short=Object.fromEntries(Object.entries(d).map(([k,v])=>[k,v.slice(0,900)]));
+           for(const id of mechanisms){const z=E.getBuiltin(id);assert(z.valid(p));const a=z.signals(d,p,E.ta),b=z.signals(short,p,E.ta);for(const k of Object.keys(b))assert.deepStrictEqual(a[k].slice(0,900),b[k]);console.log('PREFIX_INVARIANCE',id,Object.values(a).map(a=>a.reduce((s,v)=>s+v,0)));}
+          }
+          JS
+          node screener/champion_regimes.js
+      - name: Predeclared champion-level regime mechanisms (research only)
+        run: |
+          python - <<'PY'
+          import json, random, itertools, hashlib
+          from pathlib import Path
+          P=Path("research/top25-exam")
+          # Predeclared, no selection on recent holdout: fixed independent markets and finite grid.
+          assets="HBAR SNX FIL CRV ONT EGLD QNT TRB".split()
+          tfs=("2h","4h")
+          families={k:[dict(len=n,trend=t,vol=v,shock=s,eff=e) for n,t,v,s,e in itertools.product([8,16,24],[48,96],[1.2,1.8],[.6,1.0],[.45,.65,.8])] for k in ("cr_absorption","cr_compression","cr_persistence")}
+          exits=[dict(sl=s,tp=t,tr=r,hold=h) for s,t,r,h in itertools.product([1.5,2,2.5],[1.5,2,3],[0,2.5],[16,32])]
+          # Same seeded recipe set across markets, excluding exact recoverable prior configurations.
+          from importlib.util import spec_from_file_location,module_from_spec
+          spec=spec_from_file_location("arch_inventory",P/"data.py"); mod=module_from_spec(spec);spec.loader.exec_module(mod)
+          mod.inventory()
+          archive=json.loads(Path("work/inventory.json").read_text())
+          def canon(c):return json.dumps({k:c[k] for k in ("pair","timeframe","strategy","params","exits")},sort_keys=True,separators=(",",":"))
+          known={canon(c) for xs in archive["pairs"].values() for c in xs}
+          pairs={}
+          for coin in assets:
+           pair=coin+"/USDT:USDT";rows=[]
+           for tf in tfs:
+            for family,pp in families.items():
+             pool=list(itertools.product(pp,exits));random.Random(f"20261209/{tf}/{family}").shuffle(pool)
+             chosen=0
+             for p,e in pool:
+              c=dict(pair=pair,timeframe=tf,strategy=family,params=p,exits=e)
+              k=canon(c)
+              if k in known:continue
+              rows.append(dict(c,id="newedge-"+hashlib.sha256(k.encode()).hexdigest()[:16]))
+              chosen+=1
+              if chosen==12:break
+           pairs[pair]=rows
+          n=sum(map(len,pairs.values()))
+          assert n==576
+          # Preserve the historical multiplicity and add a conservative budget for new neighborhood trials.
+          inv=dict(pairs=pairs,configs=n,archiveConfigs=archive["configs"],originalAssetMultiplicity=266+len(assets),additionalTrialBudget=n+len(assets)*300,scope="champion-level OHLCV regime proxies; not observed liquidation data; historical reused, no production eligibility")
+          Path("work/inventory.json").write_text(json.dumps(inv,allow_nan=False))
+          print("NEW_INVENTORY",json.dumps({"assets":len(pairs),"new_configs":n,"archive":archive["configs"],"multiplicity":inv["originalAssetMultiplicity"]}),flush=True)
+          def rep(s,a,b):
+           assert s.count(a)==1,(a,s.count(a))
+           return s.replace(a,b)
+          p=P/"exam.js";s=p.read_text()
+          s=rep(s,"const [pair,dir,invPath,outDir]=process.argv.slice(2);","require('../../screener/champion_regimes.js'); const [pair,dir,invPath,outDir]=process.argv.slice(2);")
+          s=rep(s,"N=Object.keys(inv.pairs).length,alpha=g.alpha/N","N=Math.max(inv.originalAssetMultiplicity||0,Object.keys(inv.pairs).length),alpha=g.alpha/N")
+          s=rep(s,"const trialN=Math.max(g.trial_count_lower_bound,inv.configs+configs.length);","const trialN=Math.max(g.trial_count_lower_bound+(inv.additionalTrialBudget||0),inv.configs+configs.length);")
+          # Additional discovery gates: both periods PF>=2, DD<=15, R2>=.9, cost stress and sample.
+          s=rep(s,"const rank=Math.min(t.m.sharpe,v.m.sharpe)+.15*Math.log1p(Math.min(t.m.tradesPerMonth,v.m.tradesPerMonth))-.008*Math.max(t.m.maxDD,v.m.maxDD);",'''const iv=tfMin(c.timeframe),tr2=S.steadiness(t.bt.eq,1440/iv).r2,vr2=S.steadiness(v.bt.eq,1440/iv).r2;
+            const rate=Math.min(t.m.tradesPerMonth,v.m.tradesPerMonth);
+            const rank=3*Math.min(tr2,vr2)+.7*Math.min(t.m.sharpe,v.m.sharpe)+.1*Math.log1p(rate)-.035*Math.max(t.m.maxDD,v.m.maxDD);
+            const baseEligible=okay(t,60,2,15)&&okay(v,20,2,15)&&t.m.trades+v.m.trades>=100&&tr2>=.9&&vr2>=.9;
+            const doubled=baseEligible?run(c,val,2):null, doubledTrain=baseEligible?run(c,train,2):null;''')
+          s=rep(s,"eligible:okay(t,20,1.3,35)&&okay(v,15,1.3,35)","eligible:baseEligible&&okay(doubled,20,1.5,15)&&okay(doubledTrain,60,1.5,15),tr2,vr2,rate,stress2:pack(doubled),stress2Train:pack(doubledTrain)")
+          s=rep(s,"const out=path.join(outDir,pair.split('/')[0]+'.json');",'''report.discoveryAll=configs; report.discoveryTop=[...configs].sort((a,b)=>b.rank-a.rank).slice(0,5).map(x=>({c:x.c,t:x.t,v:x.v,tr2:x.tr2,vr2:x.vr2,rate:x.rate,eligible:x.eligible}));
+          console.log('NEW_DISCOVERY',pair,JSON.stringify({sourceCount:orig.length,computed:configs.length,eligible:ranked.length,championShape:configs.filter(x=>x.tr2>=.9&&x.vr2>=.9).length,top:report.discoveryTop.map(x=>({id:x.c.id,rate:x.rate,eligible:x.eligible}))}));
+          const out=path.join(outDir,pair.split('/')[0]+'.json');''')
+          s=rep(s,"const gates={historyFromLaunch:","const gates={discovery:selected.eligible,champion_full:full.n>=100&&full.pf>=2&&full.dd<=15&&S.steadiness(z.bt.eq,1440/iv).r2>=.9,champion_stress:stress[0].pf>=1.5,champion_neighbors:neighborShare>=.85,historyFromLaunch:")
+          # Preserve all original gates; extra champion constraints.
+          # Preserve original company frequency and all other gates unchanged.
+          s=rep(s,"Object.assign(report,{full,holdout:ho,stress,","""const recent=[90,180,365].map(days=>{const a=ix(d.t,end-days*D)-z.bt.from;const eq=z.bt.eq.slice(Math.max(0,a));return {days,net:100*(eq.at(-1)/eq[0]-1),r2:S.steadiness(eq,1440/iv).r2};});
+          gates.recent_stability=recent.every(x=>x.net>0&&x.r2>=.5);
+          const years=[];for(let yr=new Date(start).getUTCFullYear()+1;Date.UTC(yr+1,0,1)<=end;yr++){const a=ix(d.t,Date.UTC(yr,0,1))-z.bt.from,b=ix(d.t,Date.UTC(yr+1,0,1))-1-z.bt.from;if(a>=0&&b<z.bt.eq.length&&b>a)years.push({yr,net:100*(z.bt.eq[b]/z.bt.eq[a]-1)});}
+          gates.champion_years=years.length>=2&&years.every(x=>x.net>0);
+          Object.assign(report,{recent,years,curve:Array.from(z.bt.eq).filter((_,j)=>j%(1440/iv)===0),curveTimes:d.t.slice(z.bt.from,z.bt.from+z.bt.eq.length).filter((_,j)=>j%(1440/iv)===0),curveR2:S.steadiness(z.bt.eq,1440/iv).r2,full,holdout:ho,stress,""")
+          p.write_text(s)
+          p=P/"data.py";s=p.read_text()
+          s=rep(s,'            f=U.merge_funding(None,rates,launch)', '''            f=U.merge_funding(None,rates,launch)
+                      # Recover missing pages with bounded interval requests; never synthesize rates.
+                      holes=[]
+                      if not f["t"] or f["t"][0]>launch+2*D:holes.append((launch,(f["t"][0]-1) if f["t"] else END-1))
+                      holes.extend((a+1,b-1) for a,b in zip(f["t"],f["t"][1:]) if b-a>D)
+                      if f["t"] and f["t"][-1]<END-D:holes.append((f["t"][-1]+1,END-1))
+                      for lo,hi in holes:
+                          for st in range(lo,hi+1,7*D):
+                              page=relay.get("/v5/market/funding/history",{"category":"linear","symbol":sym,"startTime":st,"endTime":min(hi,st+7*D-1),"limit":200}).get("list",[])
+                              rates.extend(page)
+                      f=U.merge_funding(None,rates,launch)
+                      print("FUNDING COVERAGE",p,len(f["t"]),f["t"][:1],f["t"][-1:],max((b-a for a,b in zip(f["t"],f["t"][1:])),default=0),"recovered windows",len(holes),flush=True)''')
+          p.write_text(s)
+          p=Path("src/aitrader/research/universe.py");s=p.read_text();s=rep(s,"(10006, 10018):   # rate limit","(10006, 10018, 10016):   # transient service error or rate limit");p.write_text(s)
+          PY
+          node --check research/top25-exam/exam.js
+          python -m py_compile research/top25-exam/data.py
+      - name: Native Bybit search and full exam of frozen best discovery candidate
+        run: python research/top25-exam/data.py ${{ matrix.shard }} 8
+      - name: Apply SPA and all existing gates
+        if: always()
+        run: |
+          python research/top25-exam/report.py shard work/results
+          python - <<'PY'
+          import json,pathlib
+          for p in pathlib.Path("work/results").glob("*.json"):
+              a=json.loads(p.read_text())
+              print("NEW_RESULT",json.dumps({k:a.get(k) for k in ("pair","computed","discoveryPass","selected","full","holdout","recent","gates","score","historicalSurvivor","error","qualified")}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: champion-regime-search-shard-${{ matrix.shard }}
+          path: |
+            work/results/
+            work/inventory.json
+          retention-days: 90
+  aggregate:
+    needs: search
+    if: always()
+    runs-on: ubuntu-latest
+    outputs:
+      survivors: ${{ steps.collect.outputs.survivors }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: champion-regime-search-shard-*
+          path: work/shards
+      - name: Aggregate all candidates; missing results never pass
+        id: collect
+        run: |
+          set -euo pipefail
+          mkdir -p work
+          cp "$(find work/shards -name inventory.json | head -1)" work/inventory.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          D=Path("work/shards")
+          inv=json.loads(Path("work/inventory.json").read_text())
+          rows={}
+          for p in D.rglob("*.json"):
+           try:a=json.loads(p.read_text())
+           except Exception:continue
+           if a.get("pair") in inv["pairs"] and ("computed" in a or "error" in a):rows[a["pair"]]=a
+          for pair in inv["pairs"]:rows.setdefault(pair,dict(pair=pair,error="missing completed report"))
+          survivors=[a for a in rows.values() if a.get("historicalSurvivor") is True and a.get("gates") and all(v is True for v in a["gates"].values()) and not a.get("scoreError")]
+          out=dict(assets=len(rows),planned=inv["configs"],computed=sum(a.get("computed",0) for a in rows.values()),discovery_pass=sum(a.get("discoveryPass",0) for a in rows.values()),full_exams=sum(bool(a.get("full")) for a in rows.values()),historical_survivors=len(survivors),qualified=0,rows=list(rows.values()))
+          P=Path("work/final");P.mkdir(parents=True,exist_ok=True)
+          (P/"results.json").write_text(json.dumps(out,allow_nan=False))
+          (P/"survivors.json").write_text(json.dumps([a["selected"]["c"] for a in survivors]))
+          ranked=sorted((a for a in rows.values() if a.get("score") is not None and a.get("curveR2") is not None),key=lambda a:-(45*max(0,min(1,a["curveR2"]))+40*a["scoreParts"][0]/40+10*a["scoreParts"][2]/20+5*min(1,a["full"]["tpm"]/30)))
+          for a in ranked:a["champion_score"]=round(45*max(0,min(1,a["curveR2"]))+a["scoreParts"][0]+10*a["scoreParts"][2]/20+5*min(1,a["full"]["tpm"]/30),3)
+          (P/"ranking.json").write_text(json.dumps(ranked,allow_nan=False))
+          print("NEW_SUMMARY",json.dumps({k:v for k,v in out.items() if k!="rows"}),flush=True)
+          for a in rows.values():
+           print("NEW_RESULT",json.dumps({k:a.get(k) for k in ("pair","computed","discoveryPass","selected","full","holdout","recent","gates","score","historicalSurvivor","error","qualified")}),flush=True)
+          PY
+          echo "survivors=$(python -c 'import json; print(len(json.load(open("work/final/survivors.json"))))')" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: champion-regime-search-final
+          path: work/final/
+          retention-days: 90
+  portfolio:
+    needs: aggregate
+    if: needs.aggregate.outputs.survivors != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests numpy pandas psutil pyjwt cryptography
+      - uses: actions/download-artifact@v4
+        with:
+          name: champion-regime-search-final
+          path: work/final
+      - name: Install isolated causal research adapters and verify prefix invariance
+        run: |
+          cat > screener/champion_regimes.js <<'JS'
+          'use strict';
+          const E=require('./engine.js');
+          const mechanisms=['cr_absorption','cr_compression','cr_persistence'];
+          for(const id of mechanisms) E.STRATEGIES.push({
+           id,params:[],valid:p=>Number.isInteger(p.len)&&p.len>=4&&p.len<=120&&Number.isInteger(p.trend)&&p.trend>=2*p.len&&p.trend<=350&&p.vol>0&&p.shock>0&&p.eff>0&&p.eff<1,
+           signals(d,p,ta){
+            const n=d.c.length,o={};for(const k of ['longEntry','shortEntry','longExit','shortExit'])o[k]=new Uint8Array(n);
+            const a=ta.atr(d.h,d.l,d.c,14),m=ta.ema(d.c,p.len),tr=ta.ema(d.c,p.trend),v=ta.sma(d.v,p.trend);
+            const ranges=Array.from(d.c,(_,i)=>d.h[i]-d.l[i]),shortRange=ta.sma(ranges,p.len),longRange=ta.sma(ranges,p.trend);
+            for(let i=p.trend+2;i<n;i++){
+             const c=d.c[i],prev=d.c[i-1],op=d.o[i],hi=d.h[i],lo=d.l[i],atr=a[i-1],vol=v[i-1],range=hi-lo;
+             if(!(atr>0&&vol>0&&range>0&&longRange[i-1]>0))continue;
+             let h=-Infinity,l=Infinity,path=0;for(let j=i-p.len;j<i;j++){h=Math.max(h,d.h[j]);l=Math.min(l,d.l[j]);path+=Math.abs(d.c[j]-d.c[j-1]);}
+             const drift=prev-d.c[i-p.len-1],eff=path>0?Math.abs(drift)/path:0,active=d.v[i]>=p.vol*vol,body=(c-op)/range,pos=(c-lo)/range;
+             let L=false,S=false;
+             if(id==='cr_absorption'){
+              L=active&&eff>=p.eff&&drift<-2*p.shock*atr&&range>=p.shock*atr&&lo<=l&&pos>=.65&&c>prev;
+              S=active&&eff>=p.eff&&drift>2*p.shock*atr&&range>=p.shock*atr&&hi>=h&&pos<=.35&&c<prev;
+             }else if(id==='cr_compression'){
+              const quiet=shortRange[i-1]/longRange[i-1]<=p.eff;
+              L=quiet&&active&&c>h&&body>=.5&&range>=p.shock*atr;
+              S=quiet&&active&&c<l&&body<=-.5&&range>=p.shock*atr;
+             }else{
+              L=active&&eff>=p.eff&&drift>p.shock*atr&&c>h&&c-prev>=p.shock*atr&&pos>=.75&&tr[i-1]>tr[i-5];
+              S=active&&eff>=p.eff&&drift<-p.shock*atr&&c<l&&prev-c>=p.shock*atr&&pos<=.25&&tr[i-1]<tr[i-5];
+             }
+             if(L&&!S)o.longEntry[i]=1;if(S&&!L)o.shortEntry[i]=1;
+             if(id==='cr_absorption'){o.longExit[i]=+(c>=m[i-1]);o.shortExit[i]=+(c<=m[i-1]);}
+             else{o.longExit[i]=+(c<m[i-1]);o.shortExit[i]=+(c>m[i-1]);}
+            }return o;
+           }
+          });
+          if(require.main===module){
+           const assert=require('assert'),n=1200,d={t:[],o:[],h:[],l:[],c:[],v:[]};let last=100,x=123;const rnd=()=>((x=(Math.imul(1664525,x)+1013904223)>>>0)/4294967296);
+           for(let i=0;i<n;i++){const c=last*Math.exp((rnd()-.5)*.08);d.t.push(i*7200000);d.o.push(last);d.c.push(c);d.h.push(Math.max(c,last)*(1+rnd()*.025));d.l.push(Math.min(c,last)*(1-rnd()*.025));d.v.push(100+1000*rnd());last=c;}
+           const p={len:8,trend:48,vol:1.2,shock:.6,eff:.5},short=Object.fromEntries(Object.entries(d).map(([k,v])=>[k,v.slice(0,900)]));
+           for(const id of mechanisms){const z=E.getBuiltin(id);assert(z.valid(p));const a=z.signals(d,p,E.ta),b=z.signals(short,p,E.ta);for(const k of Object.keys(b))assert.deepStrictEqual(a[k].slice(0,900),b[k]);console.log('PREFIX_INVARIANCE',id,Object.values(a).map(a=>a.reduce((s,v)=>s+v,0)));}
+          }
+          JS
+          node screener/champion_regimes.js
+      - name: Frozen ten-strategy baseline and exact candidates, common native history
+        run: |
+          python - <<'PY'
+          import json,os,datetime as dt,math
+          from pathlib import Path
+          from concurrent.futures import ThreadPoolExecutor
+          from aitrader.research import universe as U
+          D=Path("work/frequency");C=Path("work/native");D.mkdir(parents=True,exist_ok=True);C.mkdir(parents=True,exist_ok=True)
+          base=json.loads(Path("config/demo-approvals.json").read_text())
+          assert len(base["approved"])==10 and base["approved"]["MNT/USDT:USDT"]=="uni-eb93b51347"
+          base={"approved":base["approved"],"coins":{p:[next(x for x in base["coins"][p] if x["id"]==sid)] for p,sid in base["approved"].items()}}
+          cand={c["pair"]:c for c in json.loads(Path("work/final/survivors.json").read_text())}
+          assert cand
+          assert not set(cand)&set(base["approved"])
+          union={**{p:rs[0] for p,rs in base["coins"].items()},**cand}
+          end=int(dt.datetime(2026,12,9,tzinfo=dt.UTC).timestamp()*1000);start=int(dt.datetime(2024,12,1,tzinfo=dt.UTC).timestamp()*1000)
+          U.HISTORY_DAYS=1200;U.TIMEFRAMES.update({"15m":15,"1h":60})
+          DAY=86400000
+          def download(item):
+           pair,row=item
+           try:
+            relay=U.Relay(os.environ["LAB_SERVER"],os.environ["GITHUB_RUN_ID"])
+            sym=pair.split("/")[0]+"USDT"
+            ins=relay.get("/v5/market/instruments-info",{"category":"linear","symbol":sym})["list"]
+            i=next(x for x in ins if x["symbol"]==sym and x["contractType"]=="LinearPerpetual" and x["settleCoin"]=="USDT")
+            launch=int(i["launchTime"]);coin={"pair":pair,"symbol":sym,"launch":launch}
+            for tf in sorted({row["timeframe"],"2h"}):
+             U.download(relay,coin,tf,C,end)
+             raw=json.loads((C/U.series_file(pair,tf)).read_text());ts=raw["t"];step=U.TIMEFRAMES[tf]*60000
+             assert len(ts)>500 and ts[500]<=start and ts[-1]==end//step*step-step,(pair,tf,"endpoints")
+             assert all(b-a==step for a,b in zip(ts,ts[1:]) if b>=start-500*step),(pair,tf,"candle gap")
+            # Use interval-bounded funding requests, 7 days per page (<200 even at 1h).
+            rates=[]
+            for lo in range(start-7*DAY,end,7*DAY):
+             page=relay.get("/v5/market/funding/history",{"category":"linear","symbol":sym,"startTime":lo,"endTime":min(end-1,lo+7*DAY-1),"limit":200}).get("list",[])
+             assert len(page)<200,(pair,"funding pagination required")
+             rates.extend(page)
+            f=U.merge_funding(None,rates,start-7*DAY)
+            assert f["t"] and f["t"][0]<=start and f["t"][-1]>=end-DAY and all(b-a<=DAY for a,b in zip(f["t"],f["t"][1:])),(pair,"incomplete common-window funding")
+            assert all(math.isfinite(v) for v in f["r"])
+            (C/U.series_file(pair,"funding")).write_text(json.dumps(f))
+            tiers=relay.get("/v5/market/risk-limit",{"category":"linear","symbol":sym}).get("list",[])
+            t=sorted([[float(x["riskLimitValue"]),float(x["maintenanceMargin"])*100,float(x["maxLeverage"])] for x in tiers if x["symbol"]==sym])
+            assert t and t[0][2]>=7,(pair,"risk tiers")
+            print("PORTFOLIO_DATA",pair,"OK",flush=True)
+            return pair,{"mmr_pct":t[0][1],"tiers":t},None
+           except Exception as ex:
+            print("PORTFOLIO_DATA",pair,"FAIL",str(ex),flush=True)
+            return pair,None,str(ex)
+          with ThreadPoolExecutor(max_workers=3) as pool: results=list(pool.map(download,union.items()))
+          limits={p:v for p,v,e in results if v};errors={p:e for p,v,e in results if e}
+          (D/"coverage.json").write_text(json.dumps({"errors":errors,"available":list(limits)}))
+          assert all(p in limits for p in base["approved"]),("baseline incomplete",errors)
+          (D/"risk_limits.json").write_text(json.dumps(limits))
+          (D/"baseline.json").write_text(json.dumps(base))
+          for p,c in cand.items():
+           if p not in limits:continue
+           d={"approved":{**base["approved"],p:c["id"]},"coins":{**base["coins"],p:[c]}}
+           (D/(p.split("/")[0]+".json")).write_text(json.dumps(d))
+          available={p:c for p,c in cand.items() if p in limits}
+          if available:
+           d={"approved":{**base["approved"],**{p:c["id"] for p,c in available.items()}},"coins":{**base["coins"],**{p:[c] for p,c in available.items()}}}
+           (D/"combined.json").write_text(json.dumps(d))
+          s=Path("screener/portfolio_audit.js").read_text()
+          assert "const TFM = { '1h': 60" in s and "(loadBybit(o, pair, c.timeframe) || load(o, pair, c.timeframe))" in s
+          s=s.replace("const TFM = { '1h': 60","const TFM = { '15m': 15, '1h': 60").replace("(loadBybit(o, pair, c.timeframe) || load(o, pair, c.timeframe))","loadBybit(o, pair, c.timeframe)")
+          # Diagnostic only: same model as earlier portfolio audit; do not change actual risk controls.
+          s=s.replace("const S = require('./screen.js');","require('./champion_regimes.js'); const S = require('./screen.js');")
+          Path("screener/frequency_portfolio_run.js").write_text(s)
+          PY
+          node --check screener/frequency_portfolio_run.js
+      - name: Compare baseline, each addition and combined available candidates at 1x and 7x
+        run: |
+          set -euo pipefail
+          for F in work/frequency/baseline.json work/frequency/[A-Z]*.json work/frequency/combined.json; do
+            [ -f "$F" ] || continue
+            N=$(basename "$F" .json)
+            node screener/frequency_portfolio_run.js --mode pooled --approvals "$F" --cache work/native --limits work/frequency/risk_limits.json --from 2024-12-01 --to 2026-12-09 --capital 1000 --lev 1,7 --stress-lev 7 --mc 300 --out "work/frequency/result-$N.json"
+          done
+      - name: Verify no deterioration in frequency, curve, risk and stress
+        run: |
+          python - <<'PY'
+          import json,math
+          from pathlib import Path
+          import numpy as np
+          D=Path("work/frequency")
+          out={}
+          for p in D.glob("result-*.json"):
+           r=json.loads(p.read_text());a=r["by"]["7"]
+           assert not r["missing"] and all(x["source"].startswith("bybit-") and x["tiers"] and x["market"] for x in r["strategies"])
+           c=np.array(a["curve"],float);v=c[:,1];dd=1-v/np.maximum.accumulate(v)
+           log=np.log(np.maximum(v,1e-12));slope=np.polyfit(np.arange(len(v)),log,1)[0]
+           shape=dict(r2=float(np.corrcoef(np.arange(len(v)),log)[0,1]**2) if slope>0 and np.std(log)>0 else 0,ulcer=float(np.sqrt(np.mean(dd**2))*100),r90=float((v[-1]/v[-91]-1)*100),r180=float((v[-1]/v[-181]-1)*100),r365=float((v[-1]/v[-366]-1)*100))
+           keys=["final_usdt","maxdd_intra","profit_factor","trades","entries","liquidations","stop_beyond_liq","worst_month","neg_months","unmatched"]
+           out[p.stem[7:]]={"n":r["n"],"base":{k:a.get(k) for k in keys},"1x":{k:r["by"]["1"].get(k) for k in keys},"shape":shape,"stress":{k:{z:v["7"].get(z) for z in keys} for k,v in r["stress"].items()},"mc":r["mc"],"per":a["per"]}
+          b=out["baseline"]
+          for name,a in out.items():
+           if name=="baseline":continue
+           x=a["base"];y=b["base"]
+           a["noninferior"]=bool(x["trades"]>y["trades"] and x["maxdd_intra"]<=y["maxdd_intra"] and x["profit_factor"]>=y["profit_factor"] and x["final_usdt"]>=y["final_usdt"] and a["shape"]["r2"]>=b["shape"]["r2"] and a["shape"]["ulcer"]<=b["shape"]["ulcer"] and x["liquidations"]==0 and x["stop_beyond_liq"]==0 and x["unmatched"]==0 and all(v["liquidations"]==0 and v["stop_beyond_liq"]==0 and v["profit_factor"]>=b["stress"][k]["profit_factor"] and v["maxdd_intra"]<=b["stress"][k]["maxdd_intra"] for k,v in a["stress"].items()))
+          for k,v in out.items():print("PORTFOLIO_RESULT",k,json.dumps(v,allow_nan=False),flush=True)
+          (D/"summary.json").write_text(json.dumps(out,allow_nan=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: champion-regime-search-portfolio
+          path: work/frequency/
+          retention-days: 90
