@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-10",
+  "source": {
+    "run": 48430227977,
+    "artifact": 16347218620,
+    "sha256": "b3026a79a32e4628d7f92557f4cb9fb6e2991d6fe68a05673232637c1b917b86",
+    "workflowCommit": "b4c7a87aed5d90952b73cfc1ee2f09ba11f23c5d"
+  },
+  "method": "Post-hoc reanalysis of all discoveryAll rows, exact pair+TF+family+params+exits deduplication. Min PF/R2, max DD across train and validation; n=sum trades. No new candle simulation or independent OOS. PF99 is engine output, not a robust estimate.",
+  "counts": {
+    "assets": 8,
+    "seeds": 576,
+    "uniqueComputed": 1136,
+    "positiveBoth": 424,
+    "n100": 36,
+    "n100PositiveBoth": 10,
+    "pf2Both": 63,
+    "pf2N100": 0,
+    "pf2DD15": 58,
+    "pf2DD15R2": 0,
+    "r2Both": 2,
+    "stressTested": 0,
+    "rate15": 0,
+    "rate5": 0,
+    "maxMinPeriodTpm": 4.680840496657115,
+    "fullExams": 0,
+    "qualified": 0
+  },
+  "families": [
+    {
+      "name": "cr_absorption",
+      "n": 474,
+      "n100": 3,
+      "positiveBoth": 234,
+      "pf2Both": 36,
+      "maxRate": 2.372319248826291
+    },
+    {
+      "name": "cr_compression",
+      "n": 348,
+      "n100": 25,
+      "positiveBoth": 97,
+      "pf2Both": 26,
+      "maxRate": 4.680840496657115
+    },
+    {
+      "name": "cr_persistence",
+      "n": 314,
+      "n100": 8,
+      "positiveBoth": 93,
+      "pf2Both": 1,
+      "maxRate": 3.2297840375586855
+    }
+  ],
+  "qnt": {
+    "pair": "QNT/USDT:USDT",
+    "timeframe": "2h",
+    "strategy": "cr_absorption",
+    "commonParams": {
+      "len": 8,
+      "trend": 48,
+      "vol": 1.8,
+      "shock": 1
+    },
+    "exits": {
+      "sl": 2.5,
+      "tp": 1.5,
+      "tr": 0,
+      "hold": 32
+    },
+    "variants": [
+      {
+        "id": "local-0af8c70be4e98e",
+        "eff": 0.54,
+        "train": {
+          "n": 41,
+          "pf": 1.8688089601509033,
+          "dd": 14.223990802927602,
+          "r2": 0.9217847044657018,
+          "net": 48.29057098729015
+        },
+        "validation": {
+          "n": 9,
+          "pf": 99,
+          "dd": 5.464683658793425,
+          "r2": 0.934527570581621,
+          "net": 19.986242351804396
+        }
+      },
+      {
+        "id": "local-3d48451a7ce176",
+        "eff": 0.495,
+        "train": {
+          "n": 48,
+          "pf": 1.6276295547858282,
+          "dd": 14.620794209436728,
+          "r2": 0.9096718439495841,
+          "net": 40.72148044008019
+        },
+        "validation": {
+          "n": 9,
+          "pf": 99,
+          "dd": 5.464683658793425,
+          "r2": 0.934527570581621,
+          "net": 19.986242351804396
+        }
+      }
+    ],
+    "limitations": "Identical validation metrics, not two independent confirmations. Neither reaches PF2 or n100. Each exact recipe evaluated on QNT only. OHLCV proxy, not true order-flow."
+  },
+  "crossAsset": {
+    "groups": 584,
+    "shared2": 120,
+    "shared4": 72,
+    "qualifyingGroups": 22,
+    "criterion": "Same exact TF/family/params/exits, >=10 trades per period per asset, >=4 assets. Rank by count with PF>1 both, then median worst-period PF. Exploratory selection on same archive.",
+    "best": {
+      "strategy": "cr_compression",
+      "timeframe": "2h",
+      "params": {
+        "eff": 0.8,
+        "len": 8,
+        "shock": 1,
+        "trend": 48,
+        "vol": 1.8
+      },
+      "exits": {
+        "hold": 16,
+        "sl": 2.5,
+        "tp": 2,
+        "tr": 0
+      },
+      "positive": 4,
+      "assets": 7,
+      "medianWorstPF": 1.1144125612672688,
+      "rows": [
+        [
+          "HBAR",
+          0.868,
+          76,
+          19.3
+        ],
+        [
+          "FIL",
+          1.114,
+          108,
+          31.42
+        ],
+        [
+          "EGLD",
+          0.977,
+          97,
+          23.5
+        ],
+        [
+          "SNX",
+          1.133,
+          87,
+          27.34
+        ],
+        [
+          "CRV",
+          1.309,
+          76,
+          28.18
+        ],
+        [
+          "TRB",
+          1.731,
+          85,
+          32.56
+        ],
+        [
+          "ONT",
+          0.295,
+          88,
+          28.59
+        ]
+      ],
+      "columns": [
+        "asset",
+        "worstPF",
+        "n",
+        "maxDD"
+      ]
+    }
+  },
+  "decision": "No new candidate, no demo changes. More productive next hypothesis is context-relative returns vs BTC/sector and actual funding/positioning, rather than more neighboring absolute-price OHLCV parameters. No claim of new results for that hypothesis."
+}
