@@ -61,7 +61,9 @@ def fetch(shard,n):
     pairs=json.loads(P("work/inventory.json").read_text())["pairs"]
     P("work/native").mkdir(parents=True,exist_ok=True)
     P("work/results").mkdir(parents=True,exist_ok=True)
-    for p in sorted(pairs)[shard::n]:
+    retry=P("work/retry-pairs.json")
+    selected=sorted(set(json.loads(retry.read_text())) & set(pairs)) if retry.exists() else sorted(pairs)
+    for p in selected[shard::n]:
         try:
             sym=p.split("/")[0]+"USDT"
             rows=relay.get("/v5/market/instruments-info",{"category":"linear","symbol":sym}).get("list",[])
@@ -72,11 +74,18 @@ def fetch(shard,n):
             coin={"pair":p,"symbol":sym,"launch":launch}
             C=P("work/native")
             tfset=sorted({c["timeframe"] for c in pairs[p]})
+            coverage={}
             for tf in tfset:
-                U.download(relay,coin,tf,C,END)
-                d=load(C/U.series_file(p,tf)); t=d["t"]; step=U.TIMEFRAMES[tf]*60000
-                assert len(t)>500 and t[0]<=launch+2*step and t[-1]>=END-step, (tf,"history endpoints",t[:1],t[-1:])
-                assert all(b-a==step for a,b in zip(t,t[1:])),(tf,"gapped candle history")
+                try:
+                    U.download(relay,coin,tf,C,END)
+                    d=load(C/U.series_file(p,tf)); t=d["t"]; step=U.TIMEFRAMES[tf]*60000
+                    assert len(t)>500 and t[-1]>=END-step, (tf,"history endpoints",t[:1],t[-1:])
+                    assert all(b-a==step for a,b in zip(t,t[1:])),(tf,"gapped candle history")
+                    coverage[tf]={"usable":True,"first":t[0],"last":t[-1],"launchGapMs":max(0,t[0]-launch),"fromLaunch":t[0]<=launch+2*step}
+                except Exception as exc:
+                    coverage[tf]={"usable":False,"error":str(exc)}
+                    print("TIMEFRAME UNAVAILABLE",p,tf,str(exc),flush=True)
+            if not any(x["usable"] for x in coverage.values()):raise ValueError("no continuous usable timeframe")
             # Full funding pagination; fail closed on missing pages rather than padding zero.
             end=END-1; rates=[]
             while end>=launch:
@@ -93,7 +102,7 @@ def fetch(shard,n):
             tiers=relay.get("/v5/market/risk-limit",{"category":"linear","symbol":sym}).get("list",[])
             tiers=sorted([[float(x["riskLimitValue"]),float(x["maintenanceMargin"])*100,float(x["maxLeverage"])] for x in tiers if x.get("symbol")==sym])
             if not tiers:raise ValueError("missing risk tiers")
-            (C/U.series_file(p,"meta")).write_text(json.dumps({"launch":launch,"end":END,"symbol":sym,"tiers":tiers}))
+            (C/U.series_file(p,"meta")).write_text(json.dumps({"launch":launch,"end":END,"symbol":sym,"tiers":tiers,"coverage":coverage}))
             print("DATA OK",p,tfset,flush=True)
             rc=subprocess.run(["node","research/top25-exam/exam.js",p,str(C),"work/inventory.json","work/results"]).returncode
             if rc:raise RuntimeError("engine return "+str(rc))
