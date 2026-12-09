@@ -1,0 +1,101 @@
+name: demo14-guard-replay
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/demo14-guard-replay.yml']
+permissions:
+  contents: read
+  id-token: write
+  actions: read
+concurrency:
+  group: demo14-guard-replay
+  cancel-in-progress: false
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography
+      - name: Obtain archived order-flow blocks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 48056489831 -n flow-cache-13 -n flow-cache-9 -n flow-cache-16 -D work/flow
+      - name: Validate research code syntax
+        run: python -m py_compile research/demo14/prepare.py
+      - name: Native exchange data and frozen signals
+        run: python research/demo14/prepare.py
+      - name: Exchange risk tiers
+        run: python scripts/leverage_mmr.py work/demo14/union.json work/demo14/mmr.json "$LAB_SERVER" "$GITHUB_RUN_ID"
+      - name: Require real exchange risk tiers for every contract
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=Path("work/demo14")
+          a=json.loads((d/"union.json").read_text())["approved"]
+          r=json.loads((d/"risk_limits.json").read_text())
+          assert all(p in r and r[p].get("tiers") for p in a), "Missing risk tiers: "+str([p for p in a if p not in r or not r[p].get("tiers")])
+          PY
+      - name: Research-only adapter to pooled portfolio audit
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          s=Path("screener/portfolio_audit.js").read_text()
+          old="const P = require('./prehistory.js');"
+          assert old in s
+          s=s.replace(old,old+"\nE.STRATEGIES.push({id:'compare_frozen',params:[],signals(d){if(!d._compare)throw Error('Missing frozen signals');return d._compare;}});")
+          old="const iv = String(TFM[tf]);\n  if (fund)"
+          assert old in s
+          s=s.replace(old,"const sf=f.replace(/\\.json$/, '.signals.json'); if(fs.existsSync(sf))d._compare=JSON.parse(fs.readFileSync(sf,'utf8'));\n  "+old)
+          old="(loadBybit(o, pair, c.timeframe) || load(o, pair, c.timeframe))"
+          assert old in s
+          s=s.replace(old,"loadBybit(o, pair, c.timeframe)")
+          old="stop_beyond_liq: 0, higher_tier: 0, unmatched: 0"
+          assert old in s
+          s=s.replace(old,"stop_beyond_liq: 0, blocked_unsafe_stop: 0, higher_tier: 0, unmatched: 0")
+          old="if (tr.sd != null && tr.sd >= 100 / L - mmr) { st.stop_beyond_liq++; per[i].stop_beyond_liq++; }"
+          assert old in s
+          # Fixed ex-ante 10% buffer; no change to leverage, requested margin or strategy stops.
+          # Diagnostic replay only: precomputed trade stream cannot generate counterfactual new signals after skips.
+          s=s.replace(old,"if (!Number.isFinite(tr.sd) || tr.sd <= 0 || tr.sd >= 0.9 * (100 / L - mmr)) { st.blocked_unsafe_stop++; continue; }\\n      "+old)
+          Path("screener/demo14_preflight_run.js").write_text(s)
+          PY
+          node --check screener/demo14_preflight_run.js
+      - name: Compare existing 11 vs exact 14 in two fresh shared $1000 wallets
+        run: |
+          set -euo pipefail
+          for V in baseline11 combined14; do
+            node screener/demo14_preflight_run.js --mode pooled --approvals "work/demo14/$V.json" --cache work/native --limits work/demo14/risk_limits.json --from 2024-12-01 --to 2026-12-07 --capital 1000 --lev 1,7 --stress-lev 7 --mc 300 --out "work/demo14/result-$V.json"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          D=Path("work/demo14")
+          for name,n in [("baseline11",11),("combined14",14)]:
+              r=json.loads((D/f"result-{name}.json").read_text())
+              assert r["n"]==n and not r["missing"] and r["capital"]==1000
+              assert all(x["source"].startswith("bybit-") and x["tiers"] and x["market"] for x in r["strategies"])
+              for l,x in r["by"].items():
+                  print(name,l,{k:x[k] for k in ["final_usdt","maxdd_intra","liquidations","profit_factor","trades","worst_month","neg_months","blocked_unsafe_stop","stop_beyond_liq"]})
+          PY
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          for f in Path("work/demo14").glob("result-*.json"):
+              r=json.loads(f.read_text())
+              print(f.name, "stress", {k:{a:b["7"].get(a) for a in ("trades","liquidations","stop_beyond_liq","blocked_unsafe_stop","profit_factor","maxdd_intra")} for k,b in r["stress"].items()}, "mc", r["mc"])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo14-guard-replay
+          path: work/demo14/
+          retention-days: 14
