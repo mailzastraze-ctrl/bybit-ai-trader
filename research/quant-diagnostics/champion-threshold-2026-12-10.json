@@ -1,0 +1,1141 @@
+{
+  "date": "2026-12-10",
+  "sources": [
+    {
+      "path": "research/marketwide/early/report.json",
+      "sha": "a2deb229506303aa108b46c16605d71f9ac4f81b"
+    },
+    {
+      "path": "research/marketwide/recent/report.json",
+      "sha": "8b880eb6eaddb18bfcb1fdfee28725bd5ae387b8"
+    },
+    {
+      "path": "research/marketwide/reverse/early/report.json",
+      "sha": "cb436618583607fe6d76a6b832cfc66224bf9906"
+    },
+    {
+      "path": "research/marketwide/reverse/recent/report.json",
+      "sha": "0bba40b90934be295e6b22551af4fa1f97c96e08"
+    },
+    {
+      "path": "research/marketwide/new-stock/early/report.json",
+      "sha": "788acbbfb009e96bbd399bcf08808e47ecc0c1a0"
+    },
+    {
+      "path": "research/marketwide/new-stock/recent/report.json",
+      "sha": "df97b0a0b77e5c716c3e41839973c7851ffb33df"
+    },
+    {
+      "path": "research/marketwide/new-young/early/report.json",
+      "sha": "80288eee1d7ddcb52f3c718182729e06d4c959f2"
+    },
+    {
+      "path": "research/marketwide/new-young/recent/report.json",
+      "sha": "ceb2fbfab80fa694964c106760812c4595b6a6e7"
+    },
+    {
+      "path": "config/demo-approvals.json",
+      "sha": "8823016a55af0d6a24ae85558f0e4aa27da74cab"
+    },
+    {
+      "path": "research/universe/best.json",
+      "sha": "57000ebcd227235e3c2b1eeb4e41badc4de69b3f"
+    },
+    {
+      "path": "research/deep/best.json",
+      "sha": "90b7fc9f85862e3e25a21e5d99a5e94eb87da7ad"
+    }
+  ],
+  "crossMarket": {
+    "counts": {
+      "research/marketwide/early/report.json": 4584,
+      "research/marketwide/reverse/early/report.json": 4596,
+      "research/marketwide/new-stock/early/report.json": 4658,
+      "research/marketwide/new-young/early/report.json": 4634
+    },
+    "available": 18472,
+    "unique": 18128,
+    "funnel": [
+      [
+        "PF2 both",
+        48
+      ],
+      [
+        "DD15 both",
+        2
+      ],
+      [
+        "100 total/30 each",
+        0
+      ],
+      [
+        "all recent years positive",
+        0
+      ],
+      [
+        "both nominal p<=.05",
+        0
+      ]
+    ],
+    "strict": [],
+    "near": [
+      {
+        "pair": "BAND/USDT:USDT",
+        "strategy": "rsi_revert",
+        "timeframe": "6h",
+        "params": {
+          "len": 13,
+          "lower": 20,
+          "upper": 80,
+          "exitL": 40,
+          "exitS": 60,
+          "trend": 0
+        },
+        "exits": {
+          "sl": 3,
+          "tp": 4,
+          "tr": 2
+        },
+        "ids": [
+          "mw-rsi_revert-6h-621@BAND"
+        ],
+        "minPF": 2.642,
+        "maxDD": 14.38,
+        "minN": 19,
+        "totalN": 38,
+        "minSharpe": 0.887,
+        "worstP": 0.06,
+        "positiveYears": false,
+        "records": [
+          {
+            "id": "mw-rsi_revert-6h-621@BAND",
+            "source": [
+              "research/marketwide/new-young/early/report.json",
+              "research/marketwide/new-young/recent/report.json"
+            ],
+            "early": {
+              "status": "ok",
+              "pre": {
+                "trades": 19,
+                "pf": 2.967,
+                "net": 114.28,
+                "cagr": 22.97,
+                "dd": 14.38,
+                "sharpe": 1.068,
+                "win": 73.68,
+                "tpm": 0.43,
+                "days": 1345.5
+              },
+              "p_null": 0.012,
+              "years": {
+                "2020": 41.95,
+                "2021": 8.35,
+                "2022": 27.19,
+                "2023": 5.69
+              },
+              "judged_from": 1575331200000,
+              "to": 1691560800000
+            },
+            "recent": {
+              "status": "ok",
+              "pre": {
+                "trades": 19,
+                "pf": 2.642,
+                "net": 49.16,
+                "cagr": 13.86,
+                "dd": 9.67,
+                "sharpe": 0.887,
+                "win": 63.16,
+                "tpm": 0.51,
+                "days": 1124.75
+              },
+              "p_null": 0.06,
+              "years": {
+                "2024": 13.55,
+                "2025": 29.56,
+                "2026": -0.27
+              },
+              "judged_from": 1699336800000,
+              "to": 1796493600000
+            },
+            "recipe": {
+              "pair": "BAND/USDT:USDT",
+              "strategy": "rsi_revert",
+              "timeframe": "6h",
+              "params": {
+                "len": 13,
+                "lower": 20,
+                "upper": 80,
+                "exitL": 40,
+                "exitS": 60,
+                "trend": 0
+              },
+              "exits": {
+                "sl": 3,
+                "tp": 4,
+                "tr": 2
+              }
+            }
+          }
+        ]
+      },
+      {
+        "pair": "DOT/USDT:USDT",
+        "strategy": "rsi_revert",
+        "timeframe": "2h",
+        "params": {
+          "len": 19,
+          "lower": 20,
+          "upper": 80,
+          "exitL": 40,
+          "exitS": 60,
+          "trend": 0
+        },
+        "exits": {
+          "sl": 4,
+          "tp": 4,
+          "tr": 3
+        },
+        "ids": [
+          "mw-rsi_revert-2h-883@DOT"
+        ],
+        "minPF": 2.384,
+        "maxDD": 14.95,
+        "minN": 10,
+        "totalN": 32,
+        "minSharpe": 0.821,
+        "worstP": 0.08,
+        "positiveYears": true,
+        "records": [
+          {
+            "id": "mw-rsi_revert-2h-883@DOT",
+            "source": [
+              "research/marketwide/new-young/early/report.json",
+              "research/marketwide/new-young/recent/report.json"
+            ],
+            "early": {
+              "status": "ok",
+              "pre": {
+                "trades": 10,
+                "pf": 4.003,
+                "net": 31.03,
+                "cagr": 9.78,
+                "dd": 14.81,
+                "sharpe": 0.821,
+                "win": 80,
+                "tpm": 0.29,
+                "days": 1057.42
+              },
+              "p_null": 0.08,
+              "years": {
+                "2021": 12.16,
+                "2022": 9.71,
+                "2023": 6.46
+              },
+              "judged_from": 1600236000000,
+              "to": 1691589600000
+            },
+            "recent": {
+              "status": "ok",
+              "pre": {
+                "trades": 22,
+                "pf": 2.384,
+                "net": 58.09,
+                "cagr": 15.29,
+                "dd": 14.95,
+                "sharpe": 0.908,
+                "win": 72.73,
+                "tpm": 0.57,
+                "days": 1174.92
+              },
+              "p_null": 0.038,
+              "years": {
+                "2023": 8.64,
+                "2024": 7.9,
+                "2025": 16.62,
+                "2026": 17.29
+              },
+              "judged_from": 1695016800000,
+              "to": 1796522400000
+            },
+            "recipe": {
+              "pair": "DOT/USDT:USDT",
+              "strategy": "rsi_revert",
+              "timeframe": "2h",
+              "params": {
+                "len": 19,
+                "lower": 20,
+                "upper": 80,
+                "exitL": 40,
+                "exitS": 60,
+                "trend": 0
+              },
+              "exits": {
+                "sl": 4,
+                "tp": 4,
+                "tr": 3
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "limitations": "Fixed recipe identity; Binance proxy, historical reused, no R2/native costs/independent OOS; nominal p resolution limited. No qualification."
+  },
+  "nativeArchive": {
+    "unique": 1052,
+    "funnel": [
+      [
+        "PF2",
+        830
+      ],
+      [
+        "DD15",
+        311
+      ],
+      [
+        "R2.9",
+        199
+      ],
+      [
+        "n100",
+        3
+      ],
+      [
+        "robust.85",
+        3
+      ],
+      [
+        "WF1.5",
+        1
+      ],
+      [
+        "luck",
+        0
+      ]
+    ],
+    "strict": [],
+    "near": [
+      {
+        "pair": "PIXEL/USDT:USDT",
+        "id": "uni-53c4a6dc41",
+        "timeframe": "2h",
+        "strategy": "ema_cross",
+        "params": {
+          "fast": 41,
+          "slow": 60,
+          "trend": 50
+        },
+        "exits": {
+          "sl": 3,
+          "tp": 2,
+          "tr": 2
+        },
+        "n": 107,
+        "pf": 2.504,
+        "dd": 14,
+        "r2": 0.938,
+        "robust": 1,
+        "wf": 1.122,
+        "hold": 5.862,
+        "holdN": 9,
+        "luck": false,
+        "records": [
+          {
+            "strategy": "ema_cross",
+            "family": "ema_cross",
+            "name": "Пересечение EMA",
+            "pair": "PIXEL/USDT:USDT",
+            "timeframe": "2h",
+            "params": {
+              "fast": 41,
+              "slow": 60,
+              "trend": 50
+            },
+            "exits": {
+              "sl": 3,
+              "tp": 2,
+              "tr": 2
+            },
+            "A": {
+              "trades": 107,
+              "pf": 2.504,
+              "net": 508.6,
+              "dd": 14,
+              "sharpe": 2.112,
+              "win": 53.3,
+              "tpm": 3.6,
+              "years": 2.5
+            },
+            "B": {
+              "trades": 9,
+              "pf": 5.862,
+              "net": 36.29,
+              "dd": 6.36,
+              "sharpe": 3.876,
+              "win": 66.7
+            },
+            "r2": 0.938,
+            "robust": 1,
+            "wf": {
+              "trades": 51,
+              "pf": 1.122,
+              "net": 9.33,
+              "dd": 28.84,
+              "sharpe": 0.448,
+              "win": 39.2,
+              "params": {
+                "fast": 26,
+                "slow": 80,
+                "trend": 0
+              },
+              "exits": {
+                "sl": 1.5,
+                "tp": 1.5,
+                "tr": 2
+              }
+            },
+            "mc": {
+              "dd95": 26.1,
+              "ploss": 0.2
+            },
+            "p": 0.10135693583850083,
+            "score": 1.982,
+            "holdout_from": 1788746400000,
+            "wf_from": 1757210400000,
+            "cagr": 105.94,
+            "calmar": 7.567,
+            "desk_score": 7.098,
+            "id": "uni-53c4a6dc41",
+            "beats_luck": false,
+            "luck": 17.7,
+            "source": "research/deep/best.json"
+          }
+        ]
+      },
+      {
+        "pair": "XVS/USDT:USDT",
+        "id": "uni-3de517b749",
+        "timeframe": "4h",
+        "strategy": "rsi_revert",
+        "params": {
+          "len": 6,
+          "lower": 15,
+          "upper": 85,
+          "exitL": 40,
+          "exitS": 60,
+          "trend": 0
+        },
+        "exits": {
+          "sl": 1.5,
+          "tp": 0,
+          "tr": 0
+        },
+        "n": 120,
+        "pf": 2.115,
+        "dd": 14.12,
+        "r2": 0.914,
+        "robust": 1,
+        "wf": 2.058,
+        "hold": 2.168,
+        "holdN": 14,
+        "luck": false,
+        "records": [
+          {
+            "strategy": "rsi_revert",
+            "family": "rsi_revert",
+            "name": "RSI: возврат к среднему",
+            "pair": "XVS/USDT:USDT",
+            "timeframe": "4h",
+            "params": {
+              "len": 6,
+              "lower": 15,
+              "upper": 85,
+              "exitL": 40,
+              "exitS": 60,
+              "trend": 0
+            },
+            "exits": {
+              "sl": 1.5,
+              "tp": 0,
+              "tr": 0
+            },
+            "A": {
+              "trades": 120,
+              "pf": 2.115,
+              "net": 234.49,
+              "dd": 14.12,
+              "sharpe": 1.763,
+              "win": 70,
+              "tpm": 3.5,
+              "years": 2.9
+            },
+            "B": {
+              "trades": 14,
+              "pf": 2.168,
+              "net": 10.78,
+              "dd": 4.61,
+              "sharpe": 2.263,
+              "win": 78.6
+            },
+            "r2": 0.914,
+            "robust": 1,
+            "wf": {
+              "trades": 34,
+              "pf": 2.058,
+              "net": 51.49,
+              "dd": 10.89,
+              "sharpe": 1.784,
+              "win": 76.5,
+              "params": {
+                "len": 6,
+                "lower": 15,
+                "upper": 85,
+                "exitL": 40,
+                "exitS": 60,
+                "trend": 0
+              },
+              "exits": {
+                "sl": 3,
+                "tp": 0,
+                "tr": 0
+              }
+            },
+            "mc": {
+              "dd95": 29.6,
+              "ploss": 0.2
+            },
+            "p": 0.024808931927795302,
+            "score": 1.612,
+            "holdout_from": 1788739200000,
+            "wf_from": 1757203200000,
+            "cagr": 51.64,
+            "calmar": 3.657,
+            "desk_score": 3.343,
+            "id": "uni-3de517b749",
+            "beats_luck": false,
+            "luck": 101.3,
+            "source": "research/deep/best.json"
+          }
+        ]
+      },
+      {
+        "pair": "PAXG/USDT:USDT",
+        "id": "uni-945720fef0",
+        "timeframe": "4h",
+        "strategy": "macd",
+        "params": {
+          "fast": 27,
+          "slow": 74,
+          "signal": 9,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 3,
+          "tr": 0
+        },
+        "n": 104,
+        "pf": 2.276,
+        "dd": 5.56,
+        "r2": 0.903,
+        "robust": 1,
+        "wf": 1.144,
+        "hold": 1.163,
+        "holdN": 15,
+        "luck": false,
+        "records": [
+          {
+            "strategy": "macd",
+            "family": "macd_cross",
+            "name": "MACD",
+            "pair": "PAXG/USDT:USDT",
+            "timeframe": "4h",
+            "params": {
+              "fast": 27,
+              "slow": 74,
+              "signal": 9,
+              "zero": 1
+            },
+            "exits": {
+              "sl": 2,
+              "tp": 3,
+              "tr": 0
+            },
+            "A": {
+              "trades": 104,
+              "pf": 2.276,
+              "net": 74.69,
+              "dd": 5.56,
+              "sharpe": 1.962,
+              "win": 43.3,
+              "tpm": 2.99,
+              "years": 2.9
+            },
+            "B": {
+              "trades": 15,
+              "pf": 1.163,
+              "net": 1.58,
+              "dd": 4.35,
+              "sharpe": 0.59,
+              "win": 40
+            },
+            "r2": 0.903,
+            "robust": 1,
+            "wf": {
+              "trades": 40,
+              "pf": 1.144,
+              "net": 5.22,
+              "dd": 16.47,
+              "sharpe": 0.42,
+              "win": 40,
+              "params": {
+                "fast": 17,
+                "slow": 60,
+                "signal": 16,
+                "zero": 1
+              },
+              "exits": {
+                "sl": 4,
+                "tp": 2,
+                "tr": 0
+              }
+            },
+            "mc": {
+              "dd95": 14.3,
+              "ploss": 0
+            },
+            "p": 0.31610018725797145,
+            "score": 1.771,
+            "holdout_from": 1788739200000,
+            "wf_from": 1757203200000,
+            "cagr": 21.21,
+            "calmar": 3.815,
+            "desk_score": 3.445,
+            "id": "uni-945720fef0",
+            "beats_luck": false,
+            "luck": 50.2,
+            "source": "research/deep/best.json"
+          }
+        ]
+      }
+    ],
+    "limitations": "Stored native discovery metrics A, not unselected full history; B small and WF reoptimizes. No cost stress, false luck flag disqualifies."
+  },
+  "retry": {
+    "run": 48425315042,
+    "rows": [
+      {
+        "job": 148737224831,
+        "pair": "ALGO/USDT:USDT",
+        "selected": {
+          "c": {
+            "pair": "ALGO/USDT:USDT",
+            "id": "single15m-forward-mw-rsi_revert-15m-1905@ALGO",
+            "strategy": "rsi_revert",
+            "timeframe": "15m",
+            "params": {
+              "len": 39,
+              "lower": 25,
+              "upper": 75,
+              "exitL": 50,
+              "exitS": 50,
+              "trend": 0
+            },
+            "exits": {
+              "sl": 3,
+              "tp": 4,
+              "tr": 3
+            }
+          },
+          "t": {
+            "n": 28,
+            "pf": 2.3814902867924226,
+            "net": 38.51243060624026,
+            "dd": 14.076430637952766,
+            "cagr": 11.086609013875215,
+            "sharpe": 0.8698056048987786,
+            "sortino": 1.3556830574448595,
+            "calmar": 0.7876008697818311,
+            "tpm": 0.7535985853227233,
+            "liq": 0,
+            "fees": 344.59747244351445,
+            "funding": -21.148253643670255,
+            "days": 1131
+          },
+          "v": {
+            "n": 6,
+            "pf": 11.562025443430935,
+            "net": 30.0453775215447,
+            "dd": 10.865658393699084,
+            "cagr": 30.0453775215447,
+            "sharpe": 1.5870125803699948,
+            "sortino": 3.0639226867397062,
+            "calmar": 2.7651686103962003,
+            "tpm": 0.5003835616438356,
+            "liq": 0,
+            "fees": 70.37035572176217,
+            "funding": 126.43275313436116,
+            "days": 365
+          },
+          "rank": 0.818052277272616,
+          "eligible": false,
+          "hash": "d3566f41489d8e6e3543de90b0a54df2e6639742"
+        },
+        "full": {
+          "n": 49,
+          "pf": 2.307719503147602,
+          "net": 87.01515219218005,
+          "dd": 14.076430637952766,
+          "cagr": 12.800639151328141,
+          "sharpe": 0.9487529892559035,
+          "sortino": 1.5383131311807292,
+          "calmar": 0.9093668331526569,
+          "tpm": 0.7862730627306274,
+          "liq": 0,
+          "fees": 739.7055097443406,
+          "funding": 158.17873884605478,
+          "days": 1897
+        },
+        "holdout": {
+          "n": 14,
+          "pf": 1.2906631742441594,
+          "net": 5.363745114967511,
+          "dd": 9.683958461212125,
+          "cagr": 5.245739635399049,
+          "sharpe": 0.5077323979079087,
+          "sortino": 0.7170783990145229,
+          "calmar": 0.5416937357187351,
+          "tpm": 1.1425201072386058,
+          "liq": 0,
+          "fees": 159.85261381040328,
+          "funding": 3.0273858173925126,
+          "days": 373
+        },
+        "stress": [
+          {
+            "n": 14,
+            "pf": 1.1646268537115252,
+            "net": 3.2250021135701967,
+            "dd": 10.189317499864298,
+            "cagr": 3.154753532070975,
+            "sharpe": 0.3289392251886414,
+            "sortino": 0.45899790144417,
+            "calmar": 0.30961382174154356,
+            "tpm": 1.1425201072386058,
+            "liq": 0,
+            "fees": 316.4741002185091,
+            "funding": 2.9975130322043735,
+            "days": 373
+          },
+          {
+            "n": 14,
+            "pf": 1.0545035542045993,
+            "net": 1.1282588401856586,
+            "dd": 10.692144153284696,
+            "cagr": 1.1039271859627275,
+            "sharpe": 0.15302297638881962,
+            "sortino": 0.21099154354375144,
+            "calmar": 0.10324656777318084,
+            "tpm": 1.1425201072386058,
+            "liq": 0,
+            "fees": 469.9267293633059,
+            "funding": 2.968024173956965,
+            "days": 373
+          }
+        ],
+        "curveR2": 0.887122748376167,
+        "gates": {
+          "discovery": false,
+          "historyFromLaunch": false,
+          "full": true,
+          "holdout": false,
+          "stress2": false,
+          "stress3": false,
+          "delay": false,
+          "noise": false,
+          "neighbors": false,
+          "mc": false,
+          "dsr": false,
+          "psr": false,
+          "pbo": false,
+          "wf": true,
+          "cpcv": true,
+          "oos": false,
+          "nulls": false,
+          "regimes": false,
+          "old_company_gates": false,
+          "spa": false
+        },
+        "dsr": 0.007020273510738639,
+        "pbo": 0.7,
+        "wf": 1,
+        "cpcv": 1,
+        "spa": {
+          "p": 0.01306390977443609,
+          "pvals": [
+            0.01306390977443609,
+            0.006484962406015038
+          ],
+          "superior": false,
+          "models": 16,
+          "reps": 10640
+        },
+        "qualified": false,
+        "error": null,
+        "missingFinalGates": [
+          "independent project-wide forward",
+          "all applicable prior gates and cross-exchange validation",
+          "historical execution friction and exact parity"
+        ]
+      },
+      {
+        "job": 148737225218,
+        "pair": "KNC/USDT:USDT",
+        "selected": {
+          "c": {
+            "pair": "KNC/USDT:USDT",
+            "id": "single1h-forward-mw-rsi_revert-1h-1513@KNC",
+            "strategy": "rsi_revert",
+            "timeframe": "1h",
+            "params": {
+              "len": 26,
+              "lower": 40,
+              "upper": 60,
+              "exitL": 75,
+              "exitS": 25,
+              "trend": 150
+            },
+            "exits": {
+              "sl": 4,
+              "tp": 1.5,
+              "tr": 3
+            }
+          },
+          "t": {
+            "n": 38,
+            "pf": 2.830263239429095,
+            "net": 143.05994287195324,
+            "dd": 16.27447581873989,
+            "cagr": 35.931308059949664,
+            "sharpe": 1.670593535208599,
+            "sortino": 2.719841330012235,
+            "calmar": 2.207831973216313,
+            "tpm": 1.095378787878788,
+            "liq": 0,
+            "fees": 646.6064260296428,
+            "funding": -114.98558555881179,
+            "days": 1056
+          },
+          "v": {
+            "n": 14,
+            "pf": 1.3263200957603771,
+            "net": 4.793574989912885,
+            "dd": 8.401350092567663,
+            "cagr": 5.154981596288222,
+            "sharpe": 0.49427631491508695,
+            "sortino": 0.7063202648616461,
+            "calmar": 0.6135896658857994,
+            "tpm": 1.2534117647058824,
+            "liq": 0,
+            "fees": 146.63449358124217,
+            "funding": 4.510804842005478,
+            "days": 340
+          },
+          "rank": 0.47504065977028653,
+          "eligible": false,
+          "hash": "99db2a99db1591f82746ada7ba0fe0f97617dd05"
+        },
+        "full": {
+          "n": 64,
+          "pf": 2.0418232360380313,
+          "net": 157.2073936849593,
+          "dd": 16.27447581873989,
+          "cagr": 21.48173370375941,
+          "sharpe": 1.272239041687107,
+          "sortino": 2.033191681480143,
+          "calmar": 1.3199647068831193,
+          "tpm": 1.0994130925507901,
+          "liq": 0,
+          "fees": 1322.7031436052214,
+          "funding": -167.7588474293421,
+          "days": 1772
+        },
+        "holdout": {
+          "n": 11,
+          "pf": 0.7869180765131697,
+          "net": -2.9762499639583773,
+          "dd": 8.016348319961528,
+          "cagr": -3.1193504541507266,
+          "sharpe": -0.34711931446037275,
+          "sortino": -0.5073781895543958,
+          "calmar": -0.3891236170942354,
+          "tpm": 0.9621839080459772,
+          "liq": 0,
+          "fees": 113.46923110326445,
+          "funding": -27.31134119487531,
+          "days": 348
+        },
+        "stress": [
+          {
+            "n": 11,
+            "pf": 0.7084845552466787,
+            "net": -4.436028180125684,
+            "dd": 8.36145188932575,
+            "cagr": -4.647616935227338,
+            "sharpe": -0.5361363206891461,
+            "sortino": -0.7712187947297552,
+            "calmar": -0.5558385070851748,
+            "tpm": 0.9621839080459772,
+            "liq": 0,
+            "fees": 225.30876488075396,
+            "funding": -27.277279594529638,
+            "days": 348
+          },
+          {
+            "n": 11,
+            "pf": 0.6428201244710726,
+            "net": -5.874619974267093,
+            "dd": 8.705388253320129,
+            "cagr": -6.152587741640914,
+            "sharpe": -0.72056758371096,
+            "sortino": -1.0202199076851781,
+            "calmar": -0.706756271243203,
+            "tpm": 0.9621839080459772,
+            "liq": 0,
+            "fees": 335.5413576434189,
+            "funding": -27.243279457445496,
+            "days": 348
+          }
+        ],
+        "curveR2": 0.8965217396956123,
+        "gates": {
+          "discovery": false,
+          "historyFromLaunch": false,
+          "full": true,
+          "holdout": false,
+          "stress2": false,
+          "stress3": false,
+          "delay": false,
+          "noise": true,
+          "neighbors": false,
+          "mc": false,
+          "dsr": false,
+          "psr": false,
+          "pbo": true,
+          "wf": false,
+          "cpcv": true,
+          "oos": false,
+          "nulls": false,
+          "regimes": false,
+          "old_company_gates": false,
+          "spa": false
+        },
+        "dsr": 0.00008959349701598285,
+        "pbo": 0.35,
+        "wf": 0.5,
+        "cpcv": 1,
+        "spa": {
+          "p": 0.07847744360902256,
+          "pvals": [
+            0.04802631578947368,
+            0.07847744360902256
+          ],
+          "superior": false,
+          "models": 18,
+          "reps": 10640
+        },
+        "qualified": false,
+        "error": null,
+        "missingFinalGates": [
+          "independent project-wide forward",
+          "all applicable prior gates and cross-exchange validation",
+          "historical execution friction and exact parity"
+        ]
+      },
+      {
+        "job": 148737225345,
+        "pair": "JST/USDT:USDT",
+        "selected": null,
+        "full": null,
+        "holdout": null,
+        "stress": null,
+        "curveR2": null,
+        "gates": null,
+        "dsr": null,
+        "pbo": null,
+        "wf": null,
+        "cpcv": null,
+        "spa": null,
+        "qualified": null,
+        "error": "incomplete funding",
+        "missingFinalGates": null
+      },
+      {
+        "job": 148737225430,
+        "pair": "COTI/USDT:USDT",
+        "selected": {
+          "c": {
+            "pair": "COTI/USDT:USDT",
+            "id": "single1h-forward-mw-rsi_revert-1h-1257@COTI",
+            "strategy": "rsi_revert",
+            "timeframe": "1h",
+            "params": {
+              "len": 39,
+              "lower": 30,
+              "upper": 70,
+              "exitL": 40,
+              "exitS": 60,
+              "trend": 0
+            },
+            "exits": {
+              "sl": 2,
+              "tp": 3,
+              "tr": 3
+            }
+          },
+          "t": {
+            "n": 54,
+            "pf": 1.184530552847031,
+            "net": 25.34856037941655,
+            "dd": 23.200805973238346,
+            "cagr": 7.942243229470081,
+            "sharpe": 0.4538208776254159,
+            "sortino": 0.6568700941813277,
+            "calmar": 0.3423261777470703,
+            "tpm": 1.5234105653382763,
+            "liq": 0,
+            "fees": 770.9232663142197,
+            "funding": -21.840360983874653,
+            "days": 1079
+          },
+          "v": {
+            "n": 14,
+            "pf": 2.3377748946025654,
+            "net": 34.407528633610205,
+            "dd": 14.897996058909484,
+            "cagr": 36.36319310826555,
+            "sharpe": 1.3213948992783948,
+            "sortino": 2.205522939140715,
+            "calmar": 2.4408110301867865,
+            "tpm": 1.2245977011494253,
+            "liq": 0,
+            "fees": 195.17001530842188,
+            "funding": 175.83696337755785,
+            "days": 348
+          },
+          "rank": 0.3881508434592411,
+          "eligible": false,
+          "hash": "f2c7722fe4c1e062c611e08a6d4a2bb37a5b13c1"
+        },
+        "full": {
+          "n": 78,
+          "pf": 1.4013952236460692,
+          "net": 85.38871601005671,
+          "dd": 23.200805973238346,
+          "cagr": 13.255941901447589,
+          "sharpe": 0.6549262838865921,
+          "sortino": 0.9862218514049504,
+          "calmar": 0.5713569570271846,
+          "tpm": 1.311779005524862,
+          "liq": 0,
+          "fees": 1208.118741184525,
+          "funding": -292.58644943837044,
+          "days": 1810
+        },
+        "holdout": {
+          "n": 10,
+          "pf": 1.392158984188444,
+          "net": 10.03740764045553,
+          "dd": 16.200325799722844,
+          "cagr": 10.334289080316772,
+          "sharpe": 0.5424121978587098,
+          "sortino": 0.818116047517847,
+          "calmar": 0.63790625003934,
+          "tpm": 0.8574647887323944,
+          "liq": 0,
+          "fees": 114.28957026000195,
+          "funding": -291.52499188135346,
+          "days": 355
+        },
+        "stress": [
+          {
+            "n": 10,
+            "pf": 1.326981256278285,
+            "net": 8.426821406634666,
+            "dd": 16.39804198182134,
+            "cagr": 8.674210378708946,
+            "sharpe": 0.47596708777550456,
+            "sortino": 0.7141160607345503,
+            "calmar": 0.5289784224436713,
+            "tpm": 0.8574647887323944,
+            "liq": 0,
+            "fees": 226.90114234793953,
+            "funding": -290.69004310127116,
+            "days": 355
+          },
+          {
+            "n": 10,
+            "pf": 1.2636109523829342,
+            "net": 6.839260675160164,
+            "dd": 16.595419998550458,
+            "cagr": 7.038544372016697,
+            "sharpe": 0.40977652730422937,
+            "sortino": 0.6115293475694448,
+            "calmar": 0.4241257149642182,
+            "tpm": 0.8574647887323944,
+            "liq": 0,
+            "fees": 337.8586295221286,
+            "funding": -289.85811371827833,
+            "days": 355
+          }
+        ],
+        "curveR2": 0.8938817233548041,
+        "gates": {
+          "discovery": false,
+          "historyFromLaunch": false,
+          "full": true,
+          "holdout": false,
+          "stress2": false,
+          "stress3": false,
+          "delay": false,
+          "noise": true,
+          "neighbors": false,
+          "mc": false,
+          "dsr": false,
+          "psr": false,
+          "pbo": true,
+          "wf": true,
+          "cpcv": true,
+          "oos": false,
+          "nulls": false,
+          "regimes": true,
+          "old_company_gates": false,
+          "spa": false
+        },
+        "dsr": 0.149046788403639,
+        "pbo": 0.5,
+        "wf": 1,
+        "cpcv": 1,
+        "spa": {
+          "p": 0.08796992481203007,
+          "pvals": [
+            0.08731203007518797,
+            0.08796992481203007
+          ],
+          "superior": false,
+          "models": 17,
+          "reps": 10640
+        },
+        "qualified": false,
+        "error": null,
+        "missingFinalGates": [
+          "independent project-wide forward",
+          "all applicable prior gates and cross-exchange validation",
+          "historical execution friction and exact parity"
+        ]
+      }
+    ]
+  },
+  "decision": "No new champion confirmed. Keep original gates and demo untouched."
+}
