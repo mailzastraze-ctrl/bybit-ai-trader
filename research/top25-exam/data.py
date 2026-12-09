@@ -20,7 +20,8 @@ def inventory():
             p=x.get("pair",pair)
             if isinstance(p,str) and re.fullmatch(r"[A-Z0-9]+/USDT:USDT",p) and isinstance(x.get("params"),dict) and isinstance(x.get("exits"),dict) and isinstance(x.get("strategy"),str) and str(x.get("timeframe")) in ["15m","1h","2h","4h","6h","12h","1d"]:
                 if p.startswith("LIT/"):rejected["LIT identity previously invalidated"]+=1;return
-                m=x.get("A") or (x.get("bybit") or {}).get("pre") or x.get("early") or {}
+                b=x.get("bybit") or {}
+                m=x.get("A") or (b.get("pre") if isinstance(b,dict) else None) or x.get("early") or {}
                 status=str(x.get("single",x.get("verdict","")))
                 plausible=force or "✓" in status or "кандидат" in status or (isinstance(m,dict) and isinstance(m.get("pf"),(int,float)) and m["pf"]>=1.2 and m.get("trades",0)>=15)
                 if plausible:
@@ -89,7 +90,10 @@ def fetch(shard,n):
             f=U.merge_funding(None,rates,launch)
             assert f["t"] and f["t"][0]<=launch+2*D and f["t"][-1]>=END-D and max((b-a for a,b in zip(f["t"],f["t"][1:])),default=0)<=D,"incomplete funding"
             (C/U.series_file(p,"funding")).write_text(json.dumps(f))
-            (C/U.series_file(p,"meta")).write_text(json.dumps({"launch":launch,"end":END,"symbol":sym}))
+            tiers=relay.get("/v5/market/risk-limit",{"category":"linear","symbol":sym}).get("list",[])
+            tiers=sorted([[float(x["riskLimitValue"]),float(x["maintenanceMargin"])*100,float(x["maxLeverage"])] for x in tiers if x.get("symbol")==sym])
+            if not tiers:raise ValueError("missing risk tiers")
+            (C/U.series_file(p,"meta")).write_text(json.dumps({"launch":launch,"end":END,"symbol":sym,"tiers":tiers}))
             print("DATA OK",p,tfset,flush=True)
             rc=subprocess.run(["node","research/top25-exam/exam.js",p,str(C),"work/inventory.json","work/results"]).returncode
             if rc:raise RuntimeError("engine return "+str(rc))
