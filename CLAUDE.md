@@ -47,7 +47,11 @@ rules keep them from breaking each other and the live demo bot. History of every
   ARPA Z-score 1h, CHZ MACD 4h, ZEC MACD 6h, BNB MACD 12h and ChatGPT's MNT MACD 2h + ADX (`uni-eb93b51347` since 07.12
   ≈ 17:40 Oslo, owner 16:48: «Заменить только MNT на новую конфигурацию», after research/portfolio-audit) and SUI RSI 12h (the 12 of 07.12
   00:29 without BEL RSI 1h). **The roster is stable:** new strategies are added on top after the same exam and his word,
-  never swapped in; a strategy leaves only by his word (BEL, 07.12 13:40) or for a proven data error (LIT, 07.12). The owner's `OWNER_DEMO` (UMA Bollinger, FLOKI) open nothing new; a new screen or search
+  never swapped in; a strategy leaves only by his word (BEL, 07.12 13:40) or for a proven data error (LIT, 07.12).
+  **Owner's explicit experimental exception, 09.12.2026:** the deployed roster is now 14 (the same 11 plus SOL
+  `demo14-sol-rsi5-v1`, ETHFI `demo14-ethfi-climax-v1`, XRP `demo14-xrp-z52-v1`), 7x and 1/14. These three are
+  Demo-only owner experiments with `beats_luck=false` and `research_status=failed`, not research passes. The normal
+  research gates stay unchanged; no other exception, automatic promotion, or roster change without the owner's word. The owner's `OWNER_DEMO` (UMA Bollinger, FLOKI) open nothing new; a new screen or search
   updates the evidence, never the roster. Earlier rosters (desks, top-100, core): `CHANGELOG.md`.
 - Add strategy families or genes to what trades during the observation period (22.11 → ≈ 13.12.2026). The owner's
   exceptions are research or shadow only – outside the search that feeds the desks, outside `src/**` except their
