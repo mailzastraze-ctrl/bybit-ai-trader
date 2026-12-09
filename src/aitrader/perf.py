@@ -199,12 +199,18 @@ def company(reg, system: dict | None, book: dict | None, positions_available: bo
                 previous = (past_passes.get(row["id"]) or {}).get("result") or {}
                 if previous.get("pair") == row["pair"] and previous.get("timeframe") == row.get("timeframe"):
                     match = previous
+            experimental = row.get("experimental") is True
+            if experimental:
+                match = next((c for c in (approved_snapshot or {}).get("coins", {}).get(row["pair"], [])
+                              if c.get("id") == row["id"] and c.get("beats_luck") is False
+                              and c.get("research_status") == "failed"), {})
             main, recent = match.get("A") or {}, match.get("B") or {}
             history = histories.get(row["id"]) or {}
             if not main and history.get("pair") == row["pair"] and history.get("timeframe") == row.get("timeframe"):
                 main, recent = history.get("metrics") or {}, history.get("recent") or {}
             rows.append({
                 "coin": row["coin"], "id": row["id"], "method": row["method"], "timeframe": row.get("timeframe"),
+                "experimental": experimental, "research_status": "failed" if experimental else None,
                 "test": {"trades_month": main.get("tpm"), "pf": main.get("pf"), "drawdown_pct": main.get("dd"),
                          "recent_trades": recent.get("trades"), "recent_pf": recent.get("pf")} if main else None,
             })

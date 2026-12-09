@@ -28,8 +28,12 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
         if owner and (pair != owner[0] or sleeve is None or sleeve.timeframe != owner[1]):
             owner = None
         method = owner[2] if owner else label.get("method") or sid or "Позиция без стратегии"
+        experimental = sleeve is not None and sleeve.family == "demo14_frozen"
+        if experimental:
+            method = "Эксперимент (экзамен не пройден): " + coin_name(pair)
         return {
             "id": sid, "pair": pair, "coin": coin_name(pair), "code": label.get("code"), "method": method,
+            "experimental": experimental, "research_status": "failed" if experimental else None,
             "timeframe": sleeve.timeframe if sleeve else None, "manual": owner is not None,
             "admits_entry": admits_entry, "status": state if admits_entry else "closing",
             "leverage": (leverage if equal else sleeve.leverage) if admits_entry else None,
