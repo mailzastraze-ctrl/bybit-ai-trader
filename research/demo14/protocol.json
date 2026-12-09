@@ -1,0 +1,75 @@
+{
+  "name": "Demo14 owner-authorized isolated portfolio preflight",
+  "owner_decision": "Сделай эту конфигурацию в торговле на демо(SKL, VET, OG, ARPA, UMA, JST, CHZ, ZEC, BNB, MNT, SUI, **SOL, ETHFI, XRP**.\n), даю все разрешения",
+  "registered": "2026-12-09 before run",
+  "prior_comparison_run": 48270991701,
+  "base_revision": "57e1facd254360338e62ea3e845e44c214f11b99",
+  "baseline_approved": {
+    "SKL/USDT:USDT": "uni-eb6b2d45c0",
+    "VET/USDT:USDT": "uni-0050e75726",
+    "OG/USDT:USDT": "uni-70ec7b4d36",
+    "ARPA/USDT:USDT": "uni-0d81fda780",
+    "UMA/USDT:USDT": "uni-5f012907f0",
+    "JST/USDT:USDT": "uni-a88461bdce",
+    "CHZ/USDT:USDT": "uni-37e8f3e735",
+    "ZEC/USDT:USDT": "uni-2aa1811082",
+    "BNB/USDT:USDT": "uni-9a82e0b46f",
+    "MNT/USDT:USDT": "uni-eb93b51347",
+    "SUI/USDT:USDT": "uni-b5a61aa27d"
+  },
+  "candidates": [
+    [
+      "XRP",
+      2,
+      "zscore",
+      [
+        52,
+        3.5,
+        0,
+        "plain"
+      ],
+      [
+        2.5,
+        4,
+        0
+      ]
+    ],
+    [
+      "SOL",
+      6,
+      "rsi",
+      [
+        5,
+        25,
+        45,
+        100,
+        "plain"
+      ],
+      [
+        4,
+        2,
+        0
+      ]
+    ],
+    [
+      "ETHFI",
+      4,
+      "zscore",
+      [
+        10,
+        2.5,
+        0,
+        "climax"
+      ],
+      [
+        1.5,
+        2,
+        0
+      ]
+    ]
+  ],
+  "method": "Exact original compare-two-years formulas and archived flow blocks. Native Bybit, exact 11 fixed incumbent rows plus 3 frozen new rows. One shared wallet per test, equal collateral 1/N, pooled reinvestment, 1x and 7x, actual funding and current risk tiers, twice costs, liquidity cap stress, one-bar delay and 300 lost-entry Monte Carlo trials. Same test dates as prior: 2024-12-01 to 2026-12-07 UTC. Historical replay, not independent OOS or actual historic orderbook.",
+  "deployment_gate": "No automatic approval. Original research gates remain unchanged. Require full exact configuration exam, trade/signal parity in actual Freqtrade engine, verified exact ETHFI quote turnover with fail-closed entries, no liquidation or stop beyond liquidation in intended portfolio and stress, better frequency and risk-adjusted performance. Preserve all old strategies and existing positions; no actual change before qualification, conflict clearance and green CI.",
+  "blocking": "PR #130 owns ftbase.py; ETHFI turnover unavailable in existing OHLCV frame. Existing RSI family uses SMA and level exit rather than EMA and cross. Existing approvals require beats_luck=true, which is not established for these candidates. No gate override or fabricated evidence.",
+  "status": "research_only"
+}
