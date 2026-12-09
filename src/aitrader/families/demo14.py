@@ -10,9 +10,9 @@ from aitrader.families.base import Family, Param
 NAME = "demo14_frozen"
 # Keep IDs and definitions immutable; no approvals are granted by this module.
 FROZEN = (
-    ("XRP/USDT:USDT", "2h", "demo14-xrp-z52-v1", [52, 3.5, 0, "plain"], [2.5, 4, 0]),
-    ("SOL/USDT:USDT", "6h", "demo14-sol-rsi5-v1", [5, 25, 45, 100, "plain"], [4, 2, 0]),
-    ("ETHFI/USDT:USDT", "4h", "demo14-ethfi-climax-v1", [10, 2.5, 0, "climax"], [1.5, 2, 0]),
+    ("XRP/USDT:USDT", "2h", "demo14-xrp-z52-v1", (52, 3.5, 0, "plain"), (2.5, 4, 0)),
+    ("SOL/USDT:USDT", "6h", "demo14-sol-rsi5-v1", (5, 25, 45, 100, "plain"), (4, 2, 0)),
+    ("ETHFI/USDT:USDT", "4h", "demo14-ethfi-climax-v1", (10, 2.5, 0, "climax"), (1.5, 2, 0)),
 )
 
 
@@ -85,7 +85,7 @@ DEMO14 = FrozenFamily(name=NAME, title="Exact demo14 frozen candidate",
 def candidate_rows() -> list[dict]:
     """Exact configuration records, deliberately without beats_luck or approval."""
     return [{"pair": pair, "timeframe": tf, "id": sid, "family": NAME, "strategy": NAME,
-             "params": {"recipe": recipe}, "exits": dict(zip(("sl", "tp", "tr"), exits, strict=True))}
+             "params": {"recipe": list(recipe)}, "exits": dict(zip(("sl", "tp", "tr"), exits, strict=True))}
             for pair, tf, sid, recipe, exits in FROZEN]
 
 

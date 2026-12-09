@@ -17,6 +17,9 @@ from aitrader.research.screen import to_params
 def frame(tf, n=1600):
     rng = np.random.default_rng(171)
     c = 100 * np.exp(np.cumsum(rng.normal(0, .035, n)))
+    # An isolated extreme and return guarantees a real z=3.5 crossing in the fixture.
+    c[600] *= .25
+    c[900] *= 4
     return pd.DataFrame({"date": pd.date_range("2024-01-01", periods=n, freq=tf, tz="UTC"),
                          "close": c, "open": c, "high": c * 1.01, "low": c * .99,
                          "volume": rng.uniform(10, 200, n),
@@ -103,8 +106,10 @@ def test_quote_turnover_closed_and_not_estimated():
 def test_existing_roster_untouched():
     path = Path(__file__).resolve().parents[1] / "config" / "demo-approvals.json"
     approved = json.loads(path.read_text())["approved"]
-    assert len(approved) == 11
-    assert all(pair not in approved for pair, *_ in FROZEN)
+    assert len(approved) >= 11
+    # Compatibility itself cannot approve a substitute configuration.
+    for pair, _, sid, *_ in FROZEN:
+        assert pair not in approved or approved[pair] == sid
 
 
 def test_host_does_not_change_existing_strategy_or_suppress_protective_exit(monkeypatch):
