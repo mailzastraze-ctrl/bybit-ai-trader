@@ -25,6 +25,8 @@
 
 
 
+- ChatGPT — 09.12: six-candidate frequency exam, isolated `.github/workflows/frequency-exam.yml`; exact individual and pooled 10 baseline, no trading mutations.
+
 ## Правила, чтобы не мешать друг другу
 1. **Чужие ветки и PR не трогать.** Claude не пушит в `codex/*` и не мёржит / не закрывает PR ChatGPT; ChatGPT не
    пушит в `claude/*` и не мёржит / не закрывает PR Claude. Замечания к чужой работе — в журнал.
