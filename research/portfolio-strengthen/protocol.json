@@ -1,0 +1,395 @@
+{
+  "name": "Owner requested stronger portfolio: baseline 11 vs core 7 vs 8/9",
+  "registered": "2026-12-08T15:53:20Z",
+  "owner": "08.12.2026 (Oslo): «Сделай этот патч и залей изменения сразу на сервер. Пусть торгует новый усиленный портфель — Убрать: SUI, ARPA, UMA, OG. Добавить после проверки: 1INCH, IOST. Оставить в резерве: XMR, KAVA, LTC. Отдельно устранить риск ликвидации ZEC.»",
+  "grid": [
+    2,
+    3,
+    5,
+    7
+  ],
+  "runs": {
+    "base": {
+      "label": "base",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "1INCH,IOST"
+      ],
+      "per": true
+    },
+    "base_cost2": {
+      "label": "base_cost2",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "1INCH,IOST",
+        "--cost-mult",
+        "2"
+      ],
+      "per": true
+    },
+    "base_cost2_liq": {
+      "label": "base_cost2_liq",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "1INCH,IOST",
+        "--cost-mult",
+        "2",
+        "--liq-share",
+        "0.025"
+      ],
+      "per": true
+    },
+    "base_last12": {
+      "label": "base_last12",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "1INCH,IOST",
+        "--from",
+        "2025-12-06"
+      ],
+      "per": true
+    },
+    "core": {
+      "label": "core",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG,1INCH,IOST"
+      ],
+      "per": true
+    },
+    "core_cost2": {
+      "label": "core_cost2",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG,1INCH,IOST",
+        "--cost-mult",
+        "2"
+      ],
+      "per": true
+    },
+    "core_cost2_liq": {
+      "label": "core_cost2_liq",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG,1INCH,IOST",
+        "--cost-mult",
+        "2",
+        "--liq-share",
+        "0.025"
+      ],
+      "per": true
+    },
+    "core_last12": {
+      "label": "core_last12",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG,1INCH,IOST",
+        "--from",
+        "2025-12-06"
+      ],
+      "per": true
+    },
+    "plus_1inch": {
+      "label": "plus_1inch",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG,IOST"
+      ],
+      "per": true
+    },
+    "plus_1inch_cost2": {
+      "label": "plus_1inch_cost2",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG,IOST",
+        "--cost-mult",
+        "2"
+      ],
+      "per": true
+    },
+    "plus_1inch_cost2_liq": {
+      "label": "plus_1inch_cost2_liq",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG,IOST",
+        "--cost-mult",
+        "2",
+        "--liq-share",
+        "0.025"
+      ],
+      "per": true
+    },
+    "plus_1inch_last12": {
+      "label": "plus_1inch_last12",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG,IOST",
+        "--from",
+        "2025-12-06"
+      ],
+      "per": true
+    },
+    "plus_iost": {
+      "label": "plus_iost",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG,1INCH"
+      ],
+      "per": true
+    },
+    "plus_iost_cost2": {
+      "label": "plus_iost_cost2",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG,1INCH",
+        "--cost-mult",
+        "2"
+      ],
+      "per": true
+    },
+    "plus_iost_cost2_liq": {
+      "label": "plus_iost_cost2_liq",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG,1INCH",
+        "--cost-mult",
+        "2",
+        "--liq-share",
+        "0.025"
+      ],
+      "per": true
+    },
+    "plus_iost_last12": {
+      "label": "plus_iost_last12",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG,1INCH",
+        "--from",
+        "2025-12-06"
+      ],
+      "per": true
+    },
+    "main": {
+      "label": "main",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG"
+      ],
+      "per": true
+    },
+    "main_cost2": {
+      "label": "main_cost2",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG",
+        "--cost-mult",
+        "2"
+      ],
+      "per": true
+    },
+    "main_cost2_liq": {
+      "label": "main_cost2_liq",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG",
+        "--cost-mult",
+        "2",
+        "--liq-share",
+        "0.025"
+      ],
+      "per": true
+    },
+    "main_last12": {
+      "label": "main_last12",
+      "approvals": "research/portfolio-strengthen/approvals.json",
+      "args": [
+        "--capital",
+        "1000",
+        "--src",
+        "bybit",
+        "--from",
+        "2023-10-28",
+        "--to",
+        "2026-12-07",
+        "--exclude",
+        "SUI,ARPA,UMA,OG",
+        "--from",
+        "2025-12-06"
+      ],
+      "per": true
+    }
+  },
+  "rule": "Fail closed: complete native Bybit candles/funding and actual tier limits, common window, no proxy prices. Each candidate zero liquidation and zero stop beyond buffered liquidation; new portfolio positive every year, stressed final not worse than baseline/core, intratrade DD not worse, exact parity, no weakened gates. No automatic admission.",
+  "caveats": "Existing pooled.js and workflow do not yet support native Bybit 15m or intratrade/late/MC outputs; require capabilities and treat missing as failure. Research only. History reused."
+}
