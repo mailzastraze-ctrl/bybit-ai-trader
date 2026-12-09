@@ -217,7 +217,7 @@ def test_owner_backtests_show_up_under_the_active_demo_rules(client, monkeypatch
     # Imported curves are the authoritative display evidence, never a research pass.
     rows = []
     for pair, sid in approvals["experimental"]["approved"].items():
-        exam = approvals["coins"][pair][0]
+        exam = next(x for x in approvals["coins"][pair] if x["id"] == sid)
         rows.append({**exam, "ok": True, "from": 0, "to": 86400000 * 400,
                      "metrics": {"trades": 1, "pf": 2.5, "tpm": 3.2, "dd": 8.4, "win": 60, "cagr": 21},
                      "recent": {"trades": 5, "pf": 1.8},
