@@ -9,8 +9,10 @@ from aitrader.demo14_data import closed_frame
 from aitrader.families import get_family
 from aitrader.families.demo14 import FROZEN, NAME
 from aitrader.ftbase import PortfolioBase
+from aitrader.riskcore import signal_row
 
 logger = logging.getLogger(__name__)
+FROZEN_IDS = frozenset(x[2] for x in FROZEN)
 
 
 class AIPortfolio(PortfolioBase):
@@ -50,11 +52,75 @@ class AIPortfolio(PortfolioBase):
             out[col] = m[f"{col}_{tf}"].fillna(False).astype(bool).to_numpy() & fresh
         if self._live():
             self._htf_catch_up(out, m, tf, sleeve.id, pair)
+        # A signal exit stays actionable during the next native candle, never beyond it.
+        # Its true closing timestamp is needed to avoid exiting a newly opened position.
+        due = pd.to_datetime(m[f"date_{tf}"], utc=True) + pd.Timedelta(tf)
+        row_close = pd.to_datetime(m["date"], utc=True) + pd.Timedelta(self.timeframe)
+        valid_exit = ((row_close >= due) & (row_close < due + pd.Timedelta(tf))).to_numpy()
         for col in ("exit_long_sig", "exit_short_sig"):
-            out[col] = m[f"{col}_{tf}"].fillna(False).astype(bool).to_numpy()
+            out[col] = m[f"{col}_{tf}"].fillna(False).astype(bool).to_numpy() & valid_exit
         out["atr"] = m[f"atr_{tf}"].to_numpy()
         out["conviction"] = m[f"conviction_{tf}"].fillna(1.0).to_numpy()
         return out
+
+
+    def _own_entry_rule(self, sleeve, ls, ss, xl, xs):
+        if sleeve.family != NAME or sleeve.id not in FROZEN_IDS:
+            return super()._own_entry_rule(sleeve, ls, ss, xl, xs)
+        # JS engine: if flat, a same-side exit is irrelevant; entry wins.
+        # If holding, the position-specific exit is resolved by should_exit below.
+        off = pd.Series(False, index=ls.index)
+        lo = ls if "long" in sleeve.sides else off
+        sh = ss if "short" in sleeve.sides and self.can_short else off
+        return lo & ~sh, sh & ~lo
+
+    def populate_exit_trend(self, dataframe, metadata):
+        out = super().populate_exit_trend(dataframe, metadata)
+        # Freqtrade's entry parser reads generic exit flags even when FLAT.
+        # Only mask that collision for one of our three exact tags. Raw per-sleeve
+        # exit columns remain intact and are applied to an actual position below.
+        if "enter_tag" not in out:
+            return out
+        for sid in FROZEN_IDS:
+            tag = out["enter_tag"].eq(sid)
+            for side in ("long", "short"):
+                entry, exit_ = f"enter_{side}", f"exit_{side}"
+                raw = f"{'xs' if side == 'short' else 'xl'}:{sid}"
+                if entry in out and exit_ in out and raw in out:
+                    out.loc[tag & out[entry].eq(1) & out[raw].fillna(False).astype(bool), exit_] = 0
+        return out
+
+    def _frozen_exit_due(self, trade, sleeve, current_time):
+        """An exit belongs to the already-held position, not an entry on the same close."""
+        try:
+            df, _ = self.dp.get_analyzed_dataframe(trade.pair, self.timeframe)
+            row = signal_row(df, current_time, timeframe_to_minutes(self.timeframe))
+            if row is None:
+                return None
+            col = f"{'xs' if trade.is_short else 'xl'}:{sleeve.id}"
+            if col not in row or pd.isna(row[col]):
+                return None
+            # Raw exits are valid only in the native candle immediately after their close.
+            due = (pd.to_datetime(row["date"], utc=True) + pd.Timedelta(self.timeframe)).floor(self._tf(sleeve))
+            opened = pd.to_datetime(trade.open_date_utc, utc=True)
+            now = pd.to_datetime(current_time, utc=True)
+            return bool(row[col]) and opened < due <= now
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("demo14 exit input unavailable for %s: %s", trade.pair, exc)
+            return None
+
+    def should_exit(self, trade, rate, current_time, *, enter, exit_, **kwargs):
+        if getattr(trade, "enter_tag", None) in FROZEN_IDS:
+            sleeve = self.sleeve_for_trade(trade)
+            if sleeve is not None and sleeve.family == NAME:
+                due = self._frozen_exit_due(trade, sleeve, current_time)
+                if due is not None:
+                    exit_ = due
+                    if due:
+                        # Exit of an existing trade takes precedence over a same-side
+                        # entry flag. The base still evaluates exchange stops and ROI.
+                        enter = False
+        return super().should_exit(trade, rate, current_time, enter=enter, exit_=exit_, **kwargs)
 
     def custom_exit(self, pair, trade, current_time, current_rate, current_profit, **kwargs):
         reason = super().custom_exit(pair, trade, current_time, current_rate, current_profit, **kwargs)

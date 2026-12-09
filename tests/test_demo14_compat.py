@@ -173,3 +173,48 @@ def test_sigcheck_reads_native_quote_turnover():
     assert len(result[row["pair"]]["data"]) == int(expected.long_sig.sum() + expected.short_sig.sum())
     missing = exchange_frames([sleeve], [row["pair"]], now=now, fetch=lambda *args: [r[:6] for r in raw])
     assert row["pair"] not in missing
+
+
+@pytest.mark.parametrize("short", [False, True])
+def test_same_candle_entry_and_exit_uses_position_state(monkeypatch, short):
+    from AIPortfolio import AIPortfolio
+
+    from aitrader.ftbase import PortfolioBase
+
+    row = candidate_rows()[1]
+    sid = row["id"]
+    sleeve = SimpleNamespace(family=NAME, id=sid, timeframe="6h", sides=["long", "short"])
+    obj = AIPortfolio({"runmode": "backtest"})
+    obj.timeframe = "15m"
+    yes, no = pd.Series([True]), pd.Series([False])
+    ls, ss = (no, yes) if short else (yes, no)
+    # Flat, same-side entry is valid despite a coincident exit.
+    a, b = obj._own_entry_rule(sleeve, ls, ss, ls, ss)
+    assert a.equals(ls) and b.equals(ss)
+    side = "short" if short else "long"
+    raw = f"{'xs' if short else 'xl'}:{sid}"
+    candle = pd.Timestamp("2026-01-01 05:45", tz="UTC")
+    df = pd.DataFrame({"date": [candle], "enter_tag": [sid], f"enter_{side}": [1],
+                       f"exit_{side}": [1], raw: [True]})
+    monkeypatch.setattr(PortfolioBase, "populate_exit_trend", lambda self, d, metadata: d)
+    out = obj.populate_exit_trend(df, {"pair": row["pair"]})
+    assert out[f"exit_{side}"].iloc[0] == 0 and bool(out[raw].iloc[0])
+    # Exact trade position state, evaluated by the same host callback as real execution.
+    monkeypatch.setattr(obj, "sleeve_for_trade", lambda trade: sleeve)
+    monkeypatch.setattr(PortfolioBase, "should_exit",
+                        lambda self, trade, rate, current_time, *, enter, exit_, **kw: (enter, exit_, kw),
+                        raising=False)
+    obj.dp = SimpleNamespace(get_analyzed_dataframe=lambda pair, tf: (out, None))
+    close = candle + pd.Timedelta(minutes=15)
+    trade = SimpleNamespace(pair=row["pair"], enter_tag=sid, is_short=short,
+                            open_date_utc=close - pd.Timedelta(hours=6))
+    assert obj.should_exit(trade, 100, close, enter=True, exit_=False, force_stoploss=.01) == (
+        False, True, {"force_stoploss": .01})
+    trade.open_date_utc = close
+    assert obj.should_exit(trade, 100, close, enter=True, exit_=True) == (True, False, {})
+    # Existing strategy still sees exactly the arguments originally passed to Freqtrade.
+    trade.enter_tag = "old"
+    assert obj.should_exit(trade, 100, close, enter=True, exit_=True) == (True, True, {})
+    # Opposing entries are never both permitted.
+    a, b = obj._own_entry_rule(sleeve, yes, yes, no, no)
+    assert not a.any() and not b.any()
