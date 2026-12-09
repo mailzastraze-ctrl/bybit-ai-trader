@@ -28,10 +28,22 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run download 48056489831 -n flow-cache-13 -n flow-cache-9 -n flow-cache-16 -D work/flow
+      - name: Validate research code syntax
+        run: python -m py_compile research/compare-two-years/prepare.py
       - name: Native exchange data and frozen signals
         run: python research/compare-two-years/prepare.py
       - name: Exchange risk tiers
         run: python scripts/leverage_mmr.py work/compare/union.json work/compare/mmr.json "$LAB_SERVER" "$GITHUB_RUN_ID"
+      - name: Require real exchange risk tiers for every contract
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=Path("work/compare")
+          a=json.loads((d/"union.json").read_text())["approved"]
+          r=json.loads((d/"risk_limits.json").read_text())
+          assert all(p in r and r[p].get("tiers") for p in a), "Missing risk tiers: "+str([p for p in a if p not in r or not r[p].get("tiers")])
+          PY
       - name: Research-only adapter to pooled portfolio audit
         run: |
           python - <<'PY'

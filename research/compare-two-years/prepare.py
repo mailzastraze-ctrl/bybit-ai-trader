@@ -24,6 +24,21 @@ for obj in [base,cand]:
     for pair,sid in obj["approved"].items():
         row=next(x for x in obj["coins"][pair] if x["id"]==sid)
         requirements.setdefault(pair,set()).update([row["timeframe"],"2h"])
+# The universe inventory is a screened snapshot, not an authoritative list of Bybit contracts.
+# Resolve *all* missing symbols directly against the public instruments endpoint before downloading.
+catalog_relay=U.Relay(os.environ["LAB_SERVER"],os.environ["GITHUB_RUN_ID"])
+for pair in sorted(requirements):
+    if pair in inst: continue
+    sym=pair.split("/")[0]+"USDT"
+    rows=catalog_relay.get("/v5/market/instruments-info",{"category":"linear","symbol":sym}).get("list",[])
+    matches=[r for r in rows if r.get("symbol")==sym and r.get("contractType")=="LinearPerpetual" and r.get("quoteCoin")=="USDT" and r.get("settleCoin")=="USDT"]
+    assert len(matches)==1,(pair,"exact USDT perpetual not found",rows)
+    r=matches[0]
+    inst[pair]={"pair":pair,"symbol":sym,"base":r["baseCoin"],"launch":int(r["launchTime"])}
+    assert inst[pair]["launch"]<=start,(pair,"contract listed after test start")
+    print("Resolved outside screened inventory",pair,inst[pair],flush=True)
+assert all(p in inst for p in requirements)
+(D/"resolved-instruments.json").write_text(json.dumps({p:inst[p] for p in requirements},indent=2))
 def download(item):
     pair,tfs=item;relay=U.Relay(os.environ["LAB_SERVER"],os.environ["GITHUB_RUN_ID"]);cover=[]
     for tf in sorted(tfs):
@@ -85,6 +100,8 @@ for coin,tf,fam,p,e in frozen:
         el=cross(-c,-mid);es=cross(c,mid)
     else:raise ValueError(fam)
     L.iloc[:100]=False;S.iloc[:100]=False
-    sig={k:x.fillna(False).astype(int).tolist() for k,x in [("longEntry",L),("shortEntry",S),("longExit",el),("shortExit",es)]}
+    # Match the original signed signal encoding: simultaneous opposite signals cancel.
+    ent=L.fillna(False).astype(int)-S.fillna(False).astype(int); ex=el.fillna(False).astype(int)-es.fillna(False).astype(int)
+    sig={k:x.astype(int).tolist() for k,x in [("longEntry",ent==1),("shortEntry",ent==-1),("longExit",ex==1),("shortExit",ex==-1)]}
     (C/U.series_file(pair,str(tf)+"h")).with_suffix(".signals.json").write_text(json.dumps(sig))
     print(coin,"signals",int(L.sum()),int(S.sum()),flush=True)
