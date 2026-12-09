@@ -1,0 +1,123 @@
+"""Compatibility tests; no approval, no exchange orders, no existing strategy changes."""
+import copy
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from aitrader.demo14_data import closed_frame
+from aitrader.families import FAMILIES, get_family
+from aitrader.families.demo14 import FROZEN, NAME, candidate_rows
+from aitrader.research.screen import to_params
+
+
+def frame(tf, n=1600):
+    rng = np.random.default_rng(171)
+    c = 100 * np.exp(np.cumsum(rng.normal(0, .035, n)))
+    return pd.DataFrame({"date": pd.date_range("2024-01-01", periods=n, freq=tf, tz="UTC"),
+                         "close": c, "open": c, "high": c * 1.01, "low": c * .99,
+                         "volume": rng.uniform(10, 200, n),
+                         "quote_turnover": rng.lognormal(12, .9, n)})
+
+
+def reference(df, i):
+    # The frozen prepare.py formulas, intentionally separate from the adapter.
+    c = df.close
+
+    def cr(a, b):
+        return (a > b) & (a.shift() <= b)
+
+    if i == 1:
+        d = c.diff()
+        r = 100 - 100 / (1 + d.clip(lower=0).ewm(alpha=1/5, adjust=False).mean()
+                         / (-d.clip(upper=0)).ewm(alpha=1/5, adjust=False).mean())
+        trend = c.ewm(span=100, adjust=False).mean()
+        le, se = cr(r, 25) & (c > trend), cr(-r, -75) & (c < trend)
+        lx, sx = cr(r, 45), cr(-r, -55)
+    else:
+        n, th = (52, 3.5) if i == 0 else (10, 2.5)
+        z = (c-c.rolling(n).mean())/c.rolling(n).std(ddof=0)
+        le, se, lx, sx = cr(z, -th), cr(-z, -th), cr(z, 0), cr(-z, 0)
+        if i == 2:
+            q = df.quote_turnover
+            filt = (q/q.rolling(48).median()).rolling(3).max() > 1.5
+            le &= filt
+            se &= filt
+    le.iloc[:100] = False
+    se.iloc[:100] = False
+    en, ex = le.astype(int)-se.astype(int), lx.astype(int)-sx.astype(int)
+    return pd.DataFrame({"long_sig": en == 1, "short_sig": en == -1,
+                         "exit_long_sig": ex == 1, "exit_short_sig": ex == -1})
+
+
+@pytest.mark.parametrize("i", range(3))
+def test_exact_frozen_signals_and_no_lookahead(i):
+    row = candidate_rows()[i]
+    p = to_params(row)
+    assert p is not None and NAME not in FAMILIES
+    assert "beats_luck" not in row
+    assert (p["sl_atr"], p["lab_tp"], p["lab_trail"]) == tuple(FROZEN[i][4])
+    d = frame(row["timeframe"])
+    family = get_family(NAME)
+    want = reference(d, i)
+    actual = family.populate(d, p)
+    pd.testing.assert_frame_equal(actual[want.columns], want)
+    assert actual[["long_sig", "short_sig"]].any().any()
+    pd.testing.assert_frame_equal(actual.iloc[:700], family.populate(d.iloc[:700], p))
+    changed = copy.deepcopy(row)
+    changed["params"]["recipe"][0] += 1
+    assert to_params(changed) is None
+
+
+def test_missing_quote_turnover_blocks_only_entries():
+    d = frame("4h")
+    p = to_params(candidate_rows()[2])
+    fam = get_family(NAME)
+    orig = fam.populate(d, p)
+    bad = fam.populate(d.drop(columns=["quote_turnover"]), p)
+    assert not bad[["long_sig", "short_sig"]].any().any()
+    pd.testing.assert_frame_equal(orig[["exit_long_sig", "exit_short_sig"]],
+                                  bad[["exit_long_sig", "exit_short_sig"]])
+
+
+def test_quote_turnover_closed_and_not_estimated():
+    step = 4 * 3600_000
+    end = 400 * step
+    rows = [[i*step, "10", "11", "9", "10", "7", str(1000+i)] for i in range(401)]
+
+    def fetch(symbol, interval, until, limit):
+        assert (symbol, interval, until, limit) == ("ETHFIUSDT", "240", end-1, 1000)
+        return rows[::-1]
+
+    d = closed_frame("ETHFI/USDT:USDT", "4h", end, fetch)
+    assert len(d) == 400 and d.quote_turnover.iloc[-1] == 1399
+    assert d.quote_turnover.iloc[-1] != d.volume.iloc[-1] * d.close.iloc[-1]
+    for invalid in (rows[:399], rows[:200] + rows[201:], [r[:6] for r in rows]):
+        with pytest.raises(ValueError):
+            closed_frame("ETHFI/USDT:USDT", "4h", end, lambda *args: invalid)
+
+
+def test_existing_roster_untouched():
+    path = Path(__file__).resolve().parents[1] / "config" / "demo-approvals.json"
+    approved = json.loads(path.read_text())["approved"]
+    assert len(approved) == 11
+    assert all(pair not in approved for pair, *_ in FROZEN)
+
+
+def test_host_does_not_change_existing_strategy_or_suppress_protective_exit(monkeypatch):
+    from AIPortfolio import AIPortfolio
+    from aitrader.ftbase import PortfolioBase
+
+    obj = AIPortfolio({"runmode": "backtest"})
+    sentinel = object()
+    monkeypatch.setattr(PortfolioBase, "_sleeve_signals", lambda *args: sentinel)
+    assert obj._sleeve_signals(None, "X", SimpleNamespace(family="trend_ema"), []) is sentinel
+    for family in (NAME, "trend_ema"):
+        monkeypatch.setattr(obj, "sleeve_for_trade", lambda trade: SimpleNamespace(family=family))
+        for reason in ("managed_stop", "take_profit", "time_exit", None):
+            monkeypatch.setattr(PortfolioBase, "custom_exit", lambda *args, **kwargs: reason)
+            actual = obj.custom_exit("X", object(), None, 1, 0)
+            assert actual == (None if family == NAME and reason == "time_exit" else reason)

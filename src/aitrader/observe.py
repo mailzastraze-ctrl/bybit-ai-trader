@@ -608,12 +608,16 @@ def exchange_frames(sleeves, pairs: list[str], now=None, fetch=None) -> dict[str
             if pair not in want:
                 continue
             try:
-                rows = chart.candles(pair, tf, limit=1000, fetch=fetch)["candles"]
-                rows = [r for r in rows if r[0] + step * 60_000 <= now_ms]   # closed candles only
-                if len(rows) < 50:
-                    continue
-                df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close", "volume"])
-                df["date"] = pd.to_datetime(df["t"], unit="ms", utc=True)
+                if sl.family == "demo14_frozen":
+                    from aitrader.demo14_data import closed_frame
+                    df = closed_frame(pair, tf, now_ms, fetch=fetch)
+                else:
+                    rows = chart.candles(pair, tf, limit=1000, fetch=fetch)["candles"]
+                    rows = [r for r in rows if r[0] + step * 60_000 <= now_ms]   # closed candles only
+                    if len(rows) < 50:
+                        continue
+                    df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close", "volume"])
+                    df["date"] = pd.to_datetime(df["t"], unit="ms", utc=True)
                 res = get_family(sl.family).populate(df, sl.params)
             except Exception as e:  # noqa: BLE001 – one strategy failing never stops the check
                 log.info("signal check: exchange candles for %s %s unavailable: %s", pair, sl.id, e)

@@ -532,6 +532,9 @@ from aitrader.families.tradfi import NEEDS_PEER, TRADFI_FAMILIES  # noqa: E402
 
 
 def get_family(name: str) -> Family:
+    if name == "demo14_frozen":
+        from aitrader.families.demo14 import DEMO14
+        return DEMO14
     if name == "external_frozen":
         from aitrader.families.external import EXTERNAL
         return EXTERNAL
