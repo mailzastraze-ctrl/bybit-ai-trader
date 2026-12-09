@@ -21,7 +21,18 @@ function get(tf){
 }
 function ix(a,x){let l=0,h=a.length;while(l<h){let m=(l+h)>>1;if(a[m]<x)l=m+1;else h=m;}return l;}
 function usable(c){return !!E.getBuiltin(c.strategy)&&!c.exits.hold_at_open&&!(c.exits.sl<=0);}
-const seeds=orig.filter(usable),unsupported=orig.filter(c=>!usable(c)).map(c=>({id:c.id,strategy:c.strategy,timeframe:c.timeframe,reason:'exact engine adapter unavailable'}));
+const unsupported=[],seeds=[];
+for(const c of orig){
+ let reason=null;
+ if(!usable(c))reason='exact engine adapter unavailable';
+ else if(meta.coverage&&!meta.coverage[c.timeframe]?.usable)reason='timeframe data unavailable';
+ else try{
+  const d=get(c.timeframe);
+  if(end-Math.ceil(Math.max(d.t[500],fund.t[0])/D)*D<g.minHistoryDays*D)reason='insufficient comparable post-warmup history';
+ }catch(err){reason=String(err.message);}
+ if(reason)unsupported.push({id:c.id,strategy:c.strategy,timeframe:c.timeframe,reason});
+ else seeds.push(c);
+}
 if(!seeds.length){fs.writeFileSync(path.join(outDir,pair.split('/')[0]+'.json'),JSON.stringify({pair,unsupported,error:'no supported exact configurations'}));process.exit(0);}
 let start=Math.ceil(Math.max(...seeds.map(c=>get(c.timeframe).t[500]),fund.t[0])/D)*D;
 if(end-start<900*D)throw Error('less than 900 comparable days after warmup');
@@ -75,7 +86,7 @@ for(const c of seeds)add(c);
 const bestFirst=[...map.values()].sort((a,b)=>b.rank-a.rank).slice(0,3);
 for(const a of bestFirst)for(const c of neighbors(a.c))add(c);
 const configs=[...map.values()],ranked=configs.filter(x=>x.eligible).sort((a,b)=>b.rank-a.rank||key(a.c).localeCompare(key(b.c)));
-const report={pair,history:{start,end,launch:meta.launch,fullCandleStart:Math.min(...[...raws.values()].map(d=>d.t[0]))},sourceCount:orig.length,supported:seeds.length,unsupported,computed:configs.length,discoveryPass:ranked.length,errors:errors.slice(0,50),alpha,selected:null,qualified:false};
+const report={pair,history:{start,end,launch:meta.launch,fullCandleStart:Math.min(...[...raws.values()].map(d=>d.t[0])),coverage:meta.coverage||null},sourceCount:orig.length,supported:seeds.length,unsupported,computed:configs.length,discoveryPass:ranked.length,errors:errors.slice(0,50),alpha,selected:null,qualified:false};
 const out=path.join(outDir,pair.split('/')[0]+'.json');
 if(!ranked.length){fs.writeFileSync(out,JSON.stringify(report));console.log('NO DISCOVERY SURVIVOR',pair,configs.length);process.exit(0);}
 const selected=ranked[0],c=selected.c;
@@ -171,7 +182,7 @@ const nulls=['mirror','block'].map(nullTest);
 const regimes=blocks.map(w=>pack(run(c,w)));
 const regimeShare=regimes.filter(x=>x&&x.net>0).length/regimes.length;
 const full=pack(z),ho=pack(h),stress=[pack(s2),pack(s3)];
-const gates={full:okay(z,g.full_trades,g.full_pf,g.full_dd),holdout:okay(h,g.holdout_trades,g.holdout_pf,g.holdout_dd),
+const gates={historyFromLaunch:meta.coverage?meta.coverage[c.timeframe]?.fromLaunch===true:true,full:okay(z,g.full_trades,g.full_pf,g.full_dd),holdout:okay(h,g.holdout_trades,g.holdout_pf,g.holdout_dd),
  stress2:okay(s2,15,g.stress2_pf,35),stress3:okay(s3,15,g.stress3_pf,35),delay:okay(delay,15,1.2,35),noise:noise.every(x=>x&&x.net>0&&x.pf>=1.2),
  neighbors:neighborShare>=g.neighbors,mc:mc.every(x=>x.lo>0&&x.pLoss<=g.mc_loss_max&&x.dd95<=g.mc_dd95_max),
  dsr:dsr!==null&&dsr>=g.dsr_min,psr:psr>=g.psr_min,pbo:pbo!==null&&pbo<=g.pbo_max,wf:wf!==null&&wf>=g.wf_positive_share,cpcv:cpcv!==null&&cpcv>=g.cpcv_positive_share,
