@@ -24,6 +24,8 @@
 
 
 
+- ChatGPT — 09.12: владелец исключает SOL/ETHFI/XRP/SUI; отдельный PR config/demo-approvals.json, tests/test_demo_roster.py, tests/test_web.py, PROJECT_STATUS.md; isolated new-candidate exam. No touch Claude branches/PRs.
+
 ## Правила, чтобы не мешать друг другу
 1. **Чужие ветки и PR не трогать.** Claude не пушит в `codex/*` и не мёржит / не закрывает PR ChatGPT; ChatGPT не
    пушит в `claude/*` и не мёржит / не закрывает PR Claude. Замечания к чужой работе — в журнал.
