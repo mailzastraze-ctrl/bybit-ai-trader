@@ -9,17 +9,17 @@ permissions:
   actions: read
 env:
   LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
-  ADAPTER_SHA: a5cbbe8b4e2eca1b7cd9c80a8759265182e7edaf
-  PYTHONPATH: adapter/src
+  ADAPTER_SHA: a86fd58a811ca318924ccf45781bf9689596c1d1
+  PYTHONPATH: adapter/src:adapter/ft/strategies:adapter/tests/ftstub
 jobs:
   parity:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
       - uses: actions/checkout@v5
         with:
-          ref: a5cbbe8b4e2eca1b7cd9c80a8759265182e7edaf
+          ref: a86fd58a811ca318924ccf45781bf9689596c1d1
           path: adapter
       - uses: actions/setup-python@v6
         with: {python-version: '3.13'}

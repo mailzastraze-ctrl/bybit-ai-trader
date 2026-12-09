@@ -89,6 +89,54 @@ def original(d, variant):
     return pd.DataFrame(dict(zip(COLS,[en==1,en==-1,ex==1,ex==-1],strict=True)))
 
 
+
+def check_position_state(d, expected, live, window, row):
+    """Exercise the actual adapter methods at each real same-side collision.
+
+    Stub only Freqtrade's downstream order execution: assert the exact arguments
+    passed to it for a held trade and a newly opened trade; don't change the raw
+    conflict count or treat it as proof of fill/PnL parity.
+    """
+    from types import SimpleNamespace
+    from unittest.mock import patch
+    from AIPortfolio import AIPortfolio
+    from aitrader.ftbase import PortfolioBase
+
+    obj = AIPortfolio({"runmode": "backtest"})
+    obj.timeframe = "15m"
+    sid, tf = row["id"], row["timeframe"]
+    sleeve = SimpleNamespace(family=NAME, id=sid, timeframe=tf, sides=["long", "short"])
+    obj.sleeve_for_trade = lambda trade: sleeve
+    a, b = obj._own_entry_rule(sleeve, live.long_sig, live.short_sig, live.exit_long_sig, live.exit_short_sig)
+    mismatches = int((a[window] != expected.long_sig[window]).sum() +
+                     (b[window] != expected.short_sig[window]).sum())
+    tested = 0
+    with patch.object(PortfolioBase, "populate_exit_trend", lambda self, df, metadata: df), \
+         patch.object(PortfolioBase, "should_exit", lambda self, trade, rate, current_time, *, enter, exit_, **kw:
+                      (enter, exit_, kw), create=True):
+        for side in ("long", "short"):
+            entry, exit_ = f"{side}_sig", f"exit_{side}_sig"
+            for idx in d.index[window & live[entry] & live[exit_]]:
+                tested += 1
+                close = d.loc[idx, "date"] + pd.Timedelta(tf)
+                raw = f"{'xs' if side == 'short' else 'xl'}:{sid}"
+                candle = pd.DataFrame({"date": [close-pd.Timedelta(minutes=15)], "enter_tag": [sid],
+                                       f"enter_{side}": [1], f"exit_{side}": [1], raw: [True]})
+                aligned = obj.populate_exit_trend(candle, {"pair": row["pair"]})
+                obj.dp = SimpleNamespace(get_analyzed_dataframe=lambda pair, tf: (aligned, None))
+                trade = SimpleNamespace(pair=row["pair"], enter_tag=sid, is_short=side=="short",
+                                        open_date_utc=close-pd.Timedelta(tf))
+                if aligned[f"exit_{side}"].iloc[0] != 0 or not aligned[raw].iloc[0]:
+                    mismatches += 1
+                if obj.should_exit(trade, 100, close, enter=True, exit_=False, force_stoploss=.01) != (
+                        False, True, {"force_stoploss": .01}):
+                    mismatches += 1
+                trade.open_date_utc = close
+                if obj.should_exit(trade, 100, close, enter=True, exit_=True) != (True, False, {}):
+                    mismatches += 1
+    return {"position_state_conflicts_tested": tested, "position_state_mismatches": mismatches}
+
+
 def main():
     relay=Relay(os.environ["LAB_SERVER"],os.environ["GITHUB_RUN_ID"])
     result={"start":str(START),"end":str(END),"adapter_revision":os.environ["ADAPTER_SHA"],"pairs":[]}
@@ -115,12 +163,14 @@ def main():
         x["reference_entries"]=int(expected.loc[window,COLS[:2]].sum().sum())
         x["native_entries"]=int(live.loc[window,COLS[:2]].sum().sum())
         x["same_side_entry_exit_conflicts"]=int(((live.long_sig&live.exit_long_sig)|(live.short_sig&live.exit_short_sig))[window].sum())
+        x.update(check_position_state(d, expected, live, window, row))
         result["pairs"].append(x)
         print(json.dumps(x),flush=True)
         OUT.parent.mkdir(exist_ok=True)
         OUT.write_text(json.dumps(result,indent=2))
     assert all(x["reference_formula_mismatch"]==0 and x["native_input_mismatch"]==0
-               and x["same_side_entry_exit_conflicts"]==0 for x in result["pairs"]), "signal parity is not complete"
+               and x["position_state_conflicts_tested"]==x["same_side_entry_exit_conflicts"]
+               and x["position_state_mismatches"]==0 for x in result["pairs"]), "signal/position-state parity is not complete"
 
 
 if __name__=="__main__":
