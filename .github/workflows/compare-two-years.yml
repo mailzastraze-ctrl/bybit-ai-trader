@@ -1,0 +1,74 @@
+name: compare-two-years
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/compare-two-years.yml']
+permissions:
+  contents: read
+  id-token: write
+  actions: read
+concurrency:
+  group: compare-two-years
+  cancel-in-progress: false
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography
+      - name: Obtain archived order-flow blocks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 48056489831 -n flow-cache-13 -n flow-cache-9 -n flow-cache-16 -D work/flow
+      - name: Native exchange data and frozen signals
+        run: python research/compare-two-years/prepare.py
+      - name: Exchange risk tiers
+        run: python scripts/leverage_mmr.py work/compare/union.json work/compare/mmr.json "$LAB_SERVER" "$GITHUB_RUN_ID"
+      - name: Research-only adapter to pooled portfolio audit
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          s=Path("screener/portfolio_audit.js").read_text()
+          old="const P = require('./prehistory.js');"
+          assert old in s
+          s=s.replace(old,old+"\nE.STRATEGIES.push({id:'compare_frozen',params:[],signals(d){if(!d._compare)throw Error('Missing frozen signals');return d._compare;}});")
+          old="const iv = String(TFM[tf]);\n  if (fund)"
+          assert old in s
+          s=s.replace(old,"const sf=f.replace(/\\.json$/, '.signals.json'); if(fs.existsSync(sf))d._compare=JSON.parse(fs.readFileSync(sf,'utf8'));\n  "+old)
+          old="(loadBybit(o, pair, c.timeframe) || load(o, pair, c.timeframe))"
+          assert old in s
+          s=s.replace(old,"loadBybit(o, pair, c.timeframe)")
+          Path("screener/compare_two_years_run.js").write_text(s)
+          PY
+          node --check screener/compare_two_years_run.js
+      - name: Two fresh $1000 wallets on same engine
+        run: |
+          set -euo pipefail
+          for V in baseline11 candidate10; do
+            node screener/compare_two_years_run.js --mode pooled --approvals "work/compare/$V.json" --cache work/native --limits work/compare/risk_limits.json --from 2024-12-01 --to 2026-12-07 --capital 1000 --lev 1,2,3,5,7 --stress-lev 7 --mc 0 --out "work/compare/result-$V.json"
+          done
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          D=Path("work/compare")
+          for name,n in [("baseline11",11),("candidate10",10)]:
+              r=json.loads((D/f"result-{name}.json").read_text())
+              assert r["n"]==n and not r["missing"] and r["capital"]==1000
+              assert all(x["source"].startswith("bybit-") and x["tiers"] and x["market"] for x in r["strategies"])
+              for l,x in r["by"].items():
+                  print(name,l,{k:x[k] for k in ["final_usdt","maxdd_intra","liquidations","profit_factor","trades","worst_month","neg_months"]})
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compare-two-years
+          path: work/compare/
+          retention-days: 14
