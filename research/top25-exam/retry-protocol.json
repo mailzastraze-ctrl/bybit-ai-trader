@@ -1,0 +1,12 @@
+{
+  "name": "Data-coverage retry, no gate relaxation",
+  "registered": "2026-12-09 before retry",
+  "parent_run": 48282718253,
+  "changes": [
+    "Retest only assets with recorded data/engine failure or no usable exact configurations from first run artifacts; original candidate universe and multiple-testing denominator unchanged.",
+    "Request all exchange candles from formal listing. A timeframe with a continuous, complete available public series can be examined even if the first returned candle starts later than the listing timestamp. Its original launch coverage criterion is retained as a separate mandatory gate; no waiver.",
+    "A missing/short/bad timeframe cannot invalidate all other usable timeframes of the same asset. Exclude each configuration that lacks the original minimum 900 days after warmup. Use a common window among eligible timeframes.",
+    "Historical reuse remains historical only, no independent validation or automatic admission. Missing exact p-values from early rejection are not scored as observed numbers.",
+    "Preserve first-run artifacts unchanged. Retry report is separate, no trading/deploy changes."
+  ]
+}
