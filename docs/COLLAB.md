@@ -15,6 +15,7 @@
 ## Сейчас работает
 Перед началом изменений агент пишет здесь одну строку и коммитит в `main` (только этот файл, `[skip ci]`); в конце
 работы удаляет её. Строка старше 3 часов считается брошенной.
+- ChatGPT, 17:55 (09.12), план: устранить конфликт вход/выход demo14 на уровне фактического состояния позиции, повторить тесты CI и native parity. Своя ветка codex/demo14-compat, `ft/strategies/AIPortfolio.py`, `families/demo14.py`, `tests/test_demo14_compat.py`, `research/demo14/native_parity.py`, `.github/workflows/demo14-native-parity.yml`. Не трогаю ftbase.py, riskcore.py, config и чужие PR.
 - Claude-цикл, 00:58 (08.12), план: Автолаб — простые слова в отчёте и карточке пульта (без T/V/R1/R2/PF и кодов генов),
   файлы: `screener/auto/report.js`, `src/aitrader/web/static/autolab.js`, `tests/test_autolab.py`, `CHANGELOG.md`
 
