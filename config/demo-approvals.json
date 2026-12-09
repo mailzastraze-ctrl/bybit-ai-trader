@@ -2,7 +2,7 @@
   "source_revision": "7e999b605d4b3dcc62b8d9a8c1e1734218c62095",
   "run_id": "47865214449",
   "created": "2026-12-07T17:30:00Z",
-  "owner_decision": "07.12.2026 16:48 (Осло): «Замени текущую MNT на архивную конфигурацию uni-eb93b51347 (MACD 14/34/9, 2h + фильтр нулевой линии + ADX(14) > 20 на входе, SL 2 ATR, TP 2R, трейлинг 3 ATR, выход по обратному пересечению MACD) … После успешной проверки: Заменить только MNT на новую конфигурацию. Сохранить остальные 10 стратегий, плечо 7× и текущую экономику. На 8× не переходить. Не трогать существующие открытые позиции.» – only MNT uni-e40b80cc37 → uni-eb93b51347; the other 10, 1/11 and 7x unchanged. Before: 07.12.2026 13:40 (Осло): «Исключить BEL из новых входов. Оставить остальные 11 стратегий без изменений. Распределять маржу по 1/11 общего капитала. Сохранить 7x и коллективное реинвестирование» – the 12 of 07.12 00:29 without BEL RSI 1h. Before: 07.12.2026 00:29 (Осло): «Сделай уже нормальную систему сохрани и количество монет чтобы торговля не была редкой … К 10 имеющимся нашим добавь минимум 2 стратегии от chat gpt» – the 10 of 06.12 (the 11 without LIT, another coin's data) plus ChatGPT's MNT MACD 2h and SUI RSI 12h (research/candidates/RESULT.md: not refuted on the candles before 2024; APT and ARB lost there)",
+  "owner_decision": "SOL, ETHFI, XRP и SUI убрать из демо торговли. Добавть только самых сильных несколько стратегий.",
   "sources": {
     "single": "research/single/result.json (2h–12h, chosen on the early history, tested on the Bybit years)",
     "single1h": "research/single1h/result.json run 47702217329 (1h, same; pooled correction over 535 checks)",
@@ -19,11 +19,7 @@
     "CHZ/USDT:USDT": "uni-37e8f3e735",
     "ZEC/USDT:USDT": "uni-2aa1811082",
     "BNB/USDT:USDT": "uni-9a82e0b46f",
-    "MNT/USDT:USDT": "uni-eb93b51347",
-    "SUI/USDT:USDT": "uni-b5a61aa27d",
-    "XRP/USDT:USDT": "demo14-xrp-z52-v1",
-    "SOL/USDT:USDT": "demo14-sol-rsi5-v1",
-    "ETHFI/USDT:USDT": "demo14-ethfi-climax-v1"
+    "MNT/USDT:USDT": "uni-eb93b51347"
   },
   "coins": {
     "SKL/USDT:USDT": [
@@ -697,10 +693,17 @@
     "owner_decision": "Разрешаю экспериментальный допуск SOL, ETHFI и XRP на Bybit Demo несмотря на непройденный исследовательский экзамен. Не присваивать им фиктивный статус успешной проверки. Сохранить 11 чемпионов, точные параметры всех стратегий, 7×, маржу 1/14, коллективное реинвестирование, биржевые стопы и kill-switch. Выполнить деплой.",
     "research_run_id": "48367794157",
     "status": "failed_research_exam",
-    "approved": {
-      "XRP/USDT:USDT": "demo14-xrp-z52-v1",
+    "approved": {}
+  },
+  "removals": {
+    "owner_decision": "SOL, ETHFI, XRP и SUI убрать из демо торговли. Добавть только самых сильных несколько стратегий.",
+    "retired_from_entries": {
       "SOL/USDT:USDT": "demo14-sol-rsi5-v1",
-      "ETHFI/USDT:USDT": "demo14-ethfi-climax-v1"
-    }
+      "ETHFI/USDT:USDT": "demo14-ethfi-climax-v1",
+      "XRP/USDT:USDT": "demo14-xrp-z52-v1",
+      "SUI/USDT:USDT": "uni-b5a61aa27d"
+    },
+    "date": "2026-12-09",
+    "reason": "owner-directed removal; archived strategy rows and exits retained"
   }
 }
