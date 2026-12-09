@@ -7,6 +7,8 @@ const file=k=>path.join(dir,pair.replace(/[/:]/g,'_')+'__'+k+'.json');
 const read=k=>JSON.parse(fs.readFileSync(file(k)));
 const fund=read('funding'),meta=read('meta'),D=864e5,raws=new Map(),end=meta.end;
 const orig=inv.pairs[pair],errors=[],N=Object.keys(inv.pairs).length,alpha=g.alpha/N;
+const nullSims=Math.max(g.null_sims,Math.ceil(2/alpha));
+const oosSims=Math.max(g.bootstrap_sims,Math.ceil(2/alpha));
 const tfMin=tf=>tf==='1d'?1440:tf.endsWith('h')?60*parseInt(tf):parseInt(tf);
 const rng=(...args)=>L.mulberry32(L.seedOf(pair,...args));
 function get(tf){
@@ -103,7 +105,7 @@ const trialSD=L.sd(sr);
 const expected=trialSD*((1-gamma)*L.ninv(1-1/trialN)+gamma*L.ninv(1-1/(trialN*Math.E)));
 const dsr=sr.length>1&&trialSD>0?probSharpe(h.daily.r,expected).value:null,psr=probSharpe(h.daily.r,0).value;
 const mc=[7,30].map(b=>boot(h.daily.r,b,g.bootstrap_sims,'mc'));
-const oosP=Math.max(...[7,30].map(b=>boot(h.daily.r,b,g.bootstrap_sims,'centered',true).pMean));
+const oosP=Math.max(...[7,30].map(b=>boot(h.daily.r,b,oosSims,'centered',true).pMean));
 const near=neighbors(c).map(x=>{try{return run(x,hold);}catch{return null;}});
 const neighborShare=near.length?near.filter(x=>okay(x,15,1.3,35)).length/near.length:0;
 const blocks=Array.from({length:6},(_,i)=>[start+Math.floor((end-start)/D*i/6)*D+7*D,start+Math.floor((end-start)/D*(i+1)/6)*D-7*D]);
@@ -154,16 +156,16 @@ function perturb(d,mode,seed,iv){
 const d=get(c.timeframe),iv=tfMin(c.timeframe);
 const noise=[1,2,3].map(i=>pack(run(c,hold,1,perturb(d,'noise',L.seedOf(pair,'noise',i),iv))));
 function nullTest(mode){
- let ge=0,n=0;const limit=Math.floor(alpha*(g.null_sims+1)-1);
- for(let i=1;i<=g.null_sims;i++){
+ let ge=0,n=0;const limit=Math.floor(alpha*(nullSims+1)-1);
+ for(let i=1;i<=nullSims;i++){
   const seed=L.seedOf(pair,mode,i)||1;
   const nd=mode==='mirror'?R.nullHistory(d,seed):perturb(d,'block',seed,iv);nd._fund=d._fund;
   const q=run(c,hold,1,nd);
   n++;if(!q||q.m.sharpe>=h.m.sharpe)ge++;
   if(ge>limit)break;
  }
- const p=n===g.null_sims?(ge+1)/(n+1):null;
- return {mode,n,ge,p,pLower:(ge+1)/(g.null_sims+1),pass:p!==null&&p<=alpha};
+ const p=n===nullSims?(ge+1)/(n+1):null;
+ return {mode,n,ge,p,pLower:(ge+1)/(nullSims+1),pass:p!==null&&p<=alpha};
 }
 const nulls=['mirror','block'].map(nullTest);
 const regimes=blocks.map(w=>pack(run(c,w)));
@@ -174,7 +176,7 @@ const gates={full:okay(z,g.full_trades,g.full_pf,g.full_dd),holdout:okay(h,g.hol
  neighbors:neighborShare>=g.neighbors,mc:mc.every(x=>x.lo>0&&x.pLoss<=g.mc_loss_max&&x.dd95<=g.mc_dd95_max),
  dsr:dsr!==null&&dsr>=g.dsr_min,psr:psr>=g.psr_min,pbo:pbo!==null&&pbo<=g.pbo_max,wf:wf!==null&&wf>=g.wf_positive_share,cpcv:cpcv!==null&&cpcv>=g.cpcv_positive_share,
  oos:oosP<=alpha,nulls:nulls.every(x=>x.pass),regimes:regimeShare===1,
- old_company_gates: S.steadiness(z.bt.eq,1440/iv).r2>=.75&&full.tpm>=.5&&full.tpm<=12};
+ old_company_gates: S.steadiness(z.bt.eq,1440/iv).r2>=.75&&full.tpm>=.5&&full.tpm<=12&&near.filter(x=>okay(x,15,1.3,35)).length/Math.max(1,near.length)>=.8};
 Object.assign(report,{full,holdout:ho,stress,delay:pack(delay),noise,mc,dsr,psr,pbo,wf,cpcv,neighborShare,regimeShare,regimes,oosP,nulls,gates,trialN,trialSD,blockModels:blockMat.length,spaInput:series.length?{selected:key(c),series}:null});
 fs.writeFileSync(out,JSON.stringify(report));
 console.log('EXAM',pair,JSON.stringify({id:c.id,full,holdout:ho,dsr,psr,pbo,cpcv,wf,mc,failed:Object.keys(gates).filter(k=>!gates[k])}));
