@@ -127,3 +127,49 @@ def test_host_does_not_change_existing_strategy_or_suppress_protective_exit(monk
             monkeypatch.setattr(PortfolioBase, "custom_exit", lambda *args, reason=reason, **kwargs: reason)
             actual = obj.custom_exit("X", object(), None, 1, 0)
             assert actual == (None if family == NAME and reason == "time_exit" else reason)
+
+
+@pytest.mark.parametrize("i", range(3))
+def test_host_alignment_on_15m_bars(i):
+    from AIPortfolio import AIPortfolio
+
+    row = candidate_rows()[i]
+    p = to_params(row)
+    tf = row["timeframe"]
+    d = frame(tf, 1000)
+    base = pd.DataFrame({"date": pd.date_range(d.date.iloc[0],
+                        d.date.iloc[-1] + pd.Timedelta(tf) - pd.Timedelta(minutes=15),
+                        freq="15min")})
+    obj = AIPortfolio({"runmode": "backtest"})
+    obj.timeframe = "15m"
+    obj.dp = SimpleNamespace(get_pair_dataframe=lambda pair, timeframe: d)
+    sleeve = SimpleNamespace(family=NAME, id=row["id"], params=p, timeframe=tf)
+    actual = obj._sleeve_signals(base, row["pair"], sleeve, ["date"])
+    want = reference(d, i)
+    for col in ("long_sig", "short_sig"):
+        expected = d.loc[want[col], "date"] + pd.Timedelta(tf) - pd.Timedelta(minutes=15)
+        assert list(base.loc[actual[col], "date"]) == list(expected)
+    if i == 2:
+        obj.dp = SimpleNamespace(get_pair_dataframe=lambda pair, timeframe: d.drop(columns=["quote_turnover"]))
+        missing = obj._sleeve_signals(base, row["pair"], sleeve, ["date"])
+        assert not missing[["long_sig", "short_sig"]].any().any()
+        pd.testing.assert_frame_equal(actual[["exit_long_sig", "exit_short_sig"]],
+                                      missing[["exit_long_sig", "exit_short_sig"]])
+
+
+def test_sigcheck_reads_native_quote_turnover():
+    from aitrader.observe import exchange_frames
+
+    row = candidate_rows()[2]
+    d = frame("4h", 1000)
+    p = to_params(row)
+    sleeve = SimpleNamespace(family=NAME, id=row["id"], params=p, timeframe="4h", pairs=[row["pair"]])
+    raw = [[int(x.date.timestamp() * 1000), x.open, x.high, x.low, x.close, x.volume, x.quote_turnover]
+           for x in d.itertuples()]
+    now = (d.date.iloc[-1] + pd.Timedelta(hours=4)).to_pydatetime()
+    result = exchange_frames([sleeve], [row["pair"]], now=now, fetch=lambda *args: raw[::-1])
+    expected = reference(d, 2)
+    assert result[row["pair"]]["source"] == "exchange"
+    assert len(result[row["pair"]]["data"]) == int(expected.long_sig.sum() + expected.short_sig.sum())
+    missing = exchange_frames([sleeve], [row["pair"]], now=now, fetch=lambda *args: [r[:6] for r in raw])
+    assert row["pair"] not in missing
