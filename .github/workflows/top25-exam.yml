@@ -1,0 +1,94 @@
+name: top25-unified-native-exam
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/top25-exam.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: top25-unified-native-exam
+  cancel-in-progress: false
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Validate syntax and freeze archived candidates
+        run: |
+          python -m py_compile research/top25-exam/data.py research/top25-exam/report.py
+          node --check research/top25-exam/exam.js
+          python research/top25-exam/data.py inventory
+      - uses: actions/upload-artifact@v4
+        with:
+          name: top25-inventory
+          path: work/inventory.json
+          retention-days: 14
+  exam:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography arch
+      - uses: actions/download-artifact@v4
+        with:
+          name: top25-inventory
+          path: work
+      - name: Full native data and unified historical exams
+        run: python research/top25-exam/data.py ${{ matrix.shard }} 16
+      - name: Calculate SPA and registered scores
+        if: always()
+        run: python research/top25-exam/report.py shard work/results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: top25-shard-${{ matrix.shard }}
+          path: work/results/
+          retention-days: 14
+  report:
+    needs: [inventory, exam]
+    if: always() && needs.inventory.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy arch
+      - uses: actions/download-artifact@v4
+        with:
+          name: top25-inventory
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: top25-shard-*
+          path: work/shards
+      - name: Aggregate without counting missing as pass
+        run: |
+          python research/top25-exam/report.py merge work/shards
+          cat work/final/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: top25-final
+          path: work/final/
+          retention-days: 14
