@@ -1,0 +1,158 @@
+name: demo14-history
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/demo14-history.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '37 3 * * 1'
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: demo14-history
+  cancel-in-progress: false
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography
+      - name: Exact live signals on full native Bybit history
+        run: |
+          python - <<'PY'
+          import json, math, os, time
+          from pathlib import Path
+          from datetime import datetime, timezone
+          import numpy as np
+          import pandas as pd
+          from aitrader.research import universe as U
+          from aitrader.families.demo14 import candidate_rows, to_params, DEMO14
+          
+          D=Path("work/demo14-history"); D.mkdir(parents=True,exist_ok=True)
+          relay=U.Relay(os.environ["LAB_SERVER"],os.environ["GITHUB_RUN_ID"])
+          now=int(time.time()*1000)
+          doc=json.loads(Path("config/demo-approvals.json").read_text())
+          configs=[]
+          for cfg in candidate_rows():
+              pair,tf,sid=cfg["pair"],cfg["timeframe"],cfg["id"]
+              assert doc["approved"][pair]==sid
+              record=next(r for r in doc["coins"][pair] if r["id"]==sid)
+              assert all(record[k]==v for k,v in cfg.items()) and record["beats_luck"] is False
+              sym=pair.split("/")[0]+"USDT"
+              instruments=relay.get("/v5/market/instruments-info",{"category":"linear","symbol":sym})["list"]
+              inst=next(x for x in instruments if x["symbol"]==sym and x["contractType"]=="LinearPerpetual" and x["settleCoin"]=="USDT")
+              launch=int(inst["launchTime"]); assert launch>0
+              iv=U.TIMEFRAMES[tf]*60000
+              last=now//iv*iv-iv
+              rows={}
+              for start in range(launch//iv*iv,last+1,1000*iv):
+                  end=min(last,start+999*iv)
+                  page=relay.get("/v5/market/kline",{"category":"linear","symbol":sym,"interval":str(iv//60000),"start":start,"end":end,"limit":1000})["list"]
+                  for rr in page:
+                      t=int(rr[0])
+                      if start<=t<=end:
+                          assert len(rr)>=7
+                          vals=list(map(float,rr[1:7]))
+                          assert all(math.isfinite(v) for v in vals) and min(vals[:4])>0 and min(vals[4:])>=0
+                          rows[t]=vals
+              ts=sorted(rows)
+              assert len(ts)>500 and ts[0]<=launch+2*iv and ts[-1]==last
+              assert all(b-a==iv for a,b in zip(ts,ts[1:]))
+              d={"t":ts,**{k:[rows[t][i] for t in ts] for i,k in enumerate("ohlcvq")}}
+              frame=pd.DataFrame(dict(date=pd.to_datetime(ts,unit="ms",utc=True),open=d["o"],high=d["h"],low=d["l"],close=d["c"],volume=d["v"],quote_turnover=d["q"]))
+              sig=DEMO14.populate(frame,to_params(cfg))
+              d["_exact"]={k:sig[v].astype(int).tolist() for k,v in [("longEntry","long_sig"),("shortEntry","short_sig"),("longExit","exit_long_sig"),("shortExit","exit_short_sig")]}
+              assert any(d["_exact"]["longEntry"]) or any(d["_exact"]["shortEntry"])
+              (D/U.series_file(pair,tf)).write_text(json.dumps(d,separators=(",",":"),allow_nan=False))
+              frows=[]; end=now-1
+              while end>=launch:
+                  page=relay.get("/v5/market/funding/history",{"category":"linear","symbol":sym,"endTime":end,"limit":200})["list"]
+                  if not page:break
+                  frows.extend(page)
+                  nxt=min(int(x["fundingRateTimestamp"]) for x in page)-1
+                  assert nxt<end
+                  end=nxt
+                  if len(page)<200:break
+              fund=U.merge_funding(None,frows,launch)
+              assert fund["t"] and fund["t"][0]<=launch+2*86400000 and fund["t"][-1]>=now-86400000
+              assert all(b-a<=86400000 for a,b in zip(fund["t"],fund["t"][1:]))
+              (D/U.series_file(pair,"funding")).write_text(json.dumps(fund,allow_nan=False))
+              configs.append({**cfg,"name":record["name"],"research_status":"failed"})
+              print("NATIVE OK",pair,tf,len(ts),"funding",len(fund["t"]),flush=True)
+          (D/"configs.json").write_text(json.dumps(configs,ensure_ascii=False))
+          PY
+      - name: Export every trade and equity curve in existing web format
+        run: |
+          cat > research/demo14/export_history.js <<'JS'
+          'use strict';
+          const fs=require('fs'), path=require('path');
+          const E=require('../../screener/engine.js'), S=require('../../screener/screen.js'), H=require('../../screener/history.js');
+          const dir='work/demo14-history';
+          const configs=JSON.parse(fs.readFileSync(path.join(dir,'configs.json')));
+          E.STRATEGIES.push({id:'demo14_frozen',params:[],signals(d){
+            for(const k of ['longEntry','shortEntry','longExit','shortExit'])if(!d._exact||d._exact[k].length!==d.c.length)throw Error('Missing exact live-family signals');
+            return d._exact;
+          }});
+          const results=[];
+          for(const c of configs){
+            const file=path.join(dir,H.seriesFile(c.pair,c.timeframe));
+            const d=S.withFunding(JSON.parse(fs.readFileSync(file)),file,String(S.SWING_TF[c.timeframe]));
+            if(!d._fund||d._fund.length!==d.c.length)throw Error('Funding missing');
+            const result=H.backtestOne(d,c);
+            if(!result.ok||!result.trades.length||result.curve.length<2||result.metrics.trades!==result.trades.length)throw Error(JSON.stringify(result));
+            // An individual 1x backtest is for comparison with the other strategy cards, not the 7x pooled portfolio.
+            const last=E.run(d,E.getBuiltin(c.strategy),c.params,S.settings(c.exits,d),{from:Math.max(H.WARM,d.t.findIndex(t=>t>=d.t.at(-1)-90*86400000)),to:d.t.length-1,iv:String(S.SWING_TF[c.timeframe]),fundBar:d._fund}).m;
+            const row={...c,...result,recent:{trades:last.trades,pf:Number.isFinite(last.pf)?last.pf:null},run_id:process.env.GITHUB_RUN_ID};
+            // No invented selection dates/holdout labels: this is an explicitly failed-exam experimental record.
+            results.push(row);
+            console.log('HISTORY',c.id,JSON.stringify({metrics:row.metrics,curve:row.curve.length,trades:row.trades.length}));
+          }
+          if(results.length!==3)throw Error('Incomplete export');
+          fs.writeFileSync(path.join(dir,'engine-history.json'),JSON.stringify({created:new Date().toISOString(),stats:{configs:3,ok:3,failed:0,trades:results.reduce((n,r)=>n+r.trades.length,0)},results}));
+          JS
+          node research/demo14/export_history.js
+      - name: Import and verify the three exact history records on live server
+        run: |
+          python - <<'PY'
+          import json,os,sqlite3,tempfile,gzip
+          from pathlib import Path
+          import requests
+          from aitrader.research.labclient import LabClient
+          from aitrader.web.chart import EH_INDEX, EH_PREFIX
+          p=Path("work/demo14-history/engine-history.json")
+          doc=json.loads(p.read_text()); rows=doc["results"]
+          assert len(rows)==3 and all(r["ok"] and r["curve"] and r["trades"] for r in rows)
+          lab=LabClient(os.environ["LAB_SERVER"],os.environ["GITHUB_RUN_ID"])
+          res=lab.import_batch({"engine_history":doc})
+          assert res and res.get("ok") is True,res
+          print("SERVER IMPORT OK",res,flush=True)
+          # Read back the three exact records from the existing authenticated registry snapshot API.
+          # The snapshot is temporary; do not log, persist or upload any unrelated records.
+          r=requests.get(lab.server+"/api/lab/backup",headers={"Authorization":"Bearer "+lab.token()},timeout=120)
+          r.raise_for_status()
+          with tempfile.TemporaryDirectory() as tmp:
+              file=Path(tmp)/"registry.sqlite"; file.write_bytes(gzip.decompress(r.content))
+              with sqlite3.connect(file) as conn:
+                  index=json.loads(conn.execute("SELECT value FROM kv WHERE key=?",(EH_INDEX,)).fetchone()[0])["configs"]
+                  for row in rows:
+                      sid=row["id"]; m=index[sid]
+                      rec=json.loads(conn.execute("SELECT value FROM kv WHERE key=?",(EH_PREFIX+sid,)).fetchone()[0])
+                      assert m["run_id"]==os.environ["GITHUB_RUN_ID"] and m["pair"]==row["pair"] and m["params"]==row["params"] and m["exits"]==row["exits"]
+                      assert rec["trades"]==row["trades"] and rec["curve"]==row["curve"]
+                      print("WEB HISTORY VERIFIED",sid,"trades",len(rec["trades"]),"curve points",len(rec["curve"]),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo14-engine-history
+          path: work/demo14-history/engine-history.json
+          retention-days: 14
