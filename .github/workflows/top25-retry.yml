@@ -1,0 +1,117 @@
+name: top25-data-retry
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/top25-retry.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+  actions: read
+concurrency:
+  group: top25-data-retry
+  cancel-in-progress: false
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Validate syntax and recover original frozen inventory and failed assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m py_compile research/top25-exam/data.py research/top25-exam/report.py
+          node --check research/top25-exam/exam.js
+          gh run download 48282718253 -n top25-inventory -D work
+          gh run download 48282718253 -p 'top25-shard-*' -D work/first
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          inv=json.loads(Path("work/inventory.json").read_text())
+          errors=set()
+          for f in Path("work/first").rglob("*.json"):
+              d=json.loads(f.read_text())
+              if d.get("pair") and d.get("error"):errors.add(d["pair"])
+          Path("work/retry-pairs.json").write_text(json.dumps(sorted(errors)))
+          print("RETRY",len(errors),"assets; original multiplicity",len(inv["pairs"]))
+          assert errors, "No errors found in parent artifacts"
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: top25-retry-inventory
+          path: |
+            work/inventory.json
+            work/retry-pairs.json
+          retention-days: 14
+  exam:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography arch
+      - uses: actions/download-artifact@v4
+        with:
+          name: top25-retry-inventory
+          path: work
+      - name: Full native data and unified historical exams
+        run: python research/top25-exam/data.py ${{ matrix.shard }} 16
+      - name: Calculate SPA and registered scores
+        if: always()
+        run: python research/top25-exam/report.py shard work/results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: top25-retry-shard-${{ matrix.shard }}
+          path: work/results/
+          retention-days: 14
+  report:
+    needs: [inventory, exam]
+    if: always() && needs.inventory.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy arch
+      - uses: actions/download-artifact@v4
+        with:
+          name: top25-retry-inventory
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: top25-retry-shard-*
+          path: work/shards
+      - name: Aggregate without counting missing as pass
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("work/inventory.json"); a=json.loads(p.read_text()); selected=set(json.loads(Path("work/retry-pairs.json").read_text())); a["pairs"]={k:v for k,v in a["pairs"].items() if k in selected}; a["configs"]=sum(map(len,a["pairs"].values())); p.write_text(json.dumps(a))
+          PY
+          python research/top25-exam/report.py merge work/shards
+          cat work/final/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: top25-retry-final
+          path: work/final/
+          retention-days: 14
