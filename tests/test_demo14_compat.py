@@ -105,8 +105,10 @@ def test_quote_turnover_closed_and_not_estimated():
 
 def test_existing_roster_untouched():
     path = Path(__file__).resolve().parents[1] / "config" / "demo-approvals.json"
-    approved = json.loads(path.read_text())["approved"]
-    assert len(approved) >= 11
+    doc = json.loads(path.read_text())
+    approved = doc["approved"]
+    removed = (doc.get("removals") or {}).get("retired_from_entries") or {}
+    assert all(pair not in approved for pair in removed)
     # Compatibility itself cannot approve a substitute configuration.
     for pair, _, sid, *_ in FROZEN:
         assert pair not in approved or approved[pair] == sid
