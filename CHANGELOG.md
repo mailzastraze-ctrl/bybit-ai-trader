@@ -1244,3 +1244,7 @@ Owner decisions (2026-11-20): keep the current Bybit **Demo** API key (no rotati
 ## 2026-12-09 — owner-authorized experimental Demo admission (SOL, ETHFI, XRP)
 
 Owner: «Разрешаю экспериментальный допуск SOL, ETHFI и XRP на Bybit Demo несмотря на непройденный исследовательский экзамен. Не присваивать им фиктивный статус успешной проверки. Сохранить 11 чемпионов, точные параметры всех стратегий, 7×, маржу 1/14, коллективное реинвестирование, биржевые стопы и kill-switch. Выполнить деплой.» The three immutable recipes from PR #153 enter only through the explicit Demo experiment allocation; all three retain beats_luck=false and research_status=failed, with evidence run 48367794157. The ordinary research qualification route, original eleven recipes, demo guard, exchange stops, kill-switch, 7x target and pooled 1/14 sizing are unchanged. No manual changes to open positions. Historical liquidation risk at 7x remains; no guarantee of safe or profitable trading. Separate guard replay failed during script preparation, not a passed protection test.
+
+## 2026-12-09 — full history for the three experimental Demo strategies (display only)
+
+Native Bybit candles and funding, exact frozen live-family signals and the standard 1x engine generate every trade and the equity curve through demo14-history.yml. The three existing IDs get read-only chart records, and their coin/company rows use the matching imported metrics; no invented selection segments or research passes. No strategy, roster, sizing or position rules changed.

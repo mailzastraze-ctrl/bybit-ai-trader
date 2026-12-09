@@ -214,6 +214,29 @@ def test_owner_backtests_show_up_under_the_active_demo_rules(client, monkeypatch
         else:
             assert picks[sid]["passed_at"] == approvals["created"]
         assert not picks[sid]["manual"] and not picks[sid]["luck"]
+    # Imported curves are the authoritative display evidence, never a research pass.
+    rows = []
+    for pair, sid in approvals["experimental"]["approved"].items():
+        exam = approvals["coins"][pair][0]
+        rows.append({**exam, "ok": True, "from": 0, "to": 86400000 * 400,
+                     "metrics": {"trades": 1, "pf": 2.5, "tpm": 3.2, "dd": 8.4, "win": 60, "cagr": 21},
+                     "recent": {"trades": 5, "pf": 1.8},
+                     "trades": [[1000, 2000, 0, 100, 101, 1, "tp", .1, .01, 1]],
+                     "curve": [[1000, 0], [2000, 1]]})
+    assert store_engine_history(reg, {"results": rows}) == 3
+    refreshed = client.get("/api/overview", auth=auth).json()
+    company = {r["id"]: r for r in refreshed["company"]["rows"]}
+    desks = client.get("/api/desks", auth=auth).json()
+    picks = {p["id"]: p for d in desks["desks"] for p in d["picks"]}
+    for row in rows:
+        sid = row["id"]
+        assert company[sid]["test"]["pf"] == 2.5 and company[sid]["test"]["recent_pf"] == 1.8
+        assert picks[sid]["pf"] == 2.5 and picks[sid]["ret_year"] == 21
+        assert picks[sid]["per_month"] == 3.2 and picks[sid]["win"] == 60
+        assert picks[sid]["passed_at"] is None and not picks[sid]["luck"]
+        bt = client.get("/api/backtest", params={"sid": sid, "pair": row["pair"]}, auth=auth).json()
+        assert bt["experimental"] and bt["research_status"] == "failed" and not bt["segments"]
+        assert bt["trades"] and bt["curve"] and bt["params"] == row["params"]
     for sid, data in expected.items():
         assert sid not in company and not (picks.get(sid) or {}).get("demo_active")
         result = client.get("/api/backtest", params={"sid": sid, "pair": data["pair"]}, auth=auth).json()

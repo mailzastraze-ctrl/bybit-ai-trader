@@ -109,7 +109,16 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
             row = next((c for c in (approved_snapshot or {}).get("coins", {}).get(pair, [])
                         if c.get("id") == sid and c.get("research_status") == "failed"
                         and c.get("beats_luck") is False), {})
-            return {"pf": (row.get("A") or {}).get("pf"), "ret_year": None, "win": None,
+            history = histories.get(sid) or {}
+            metrics = history.get("metrics") or {} if (
+                history.get("pair") == pair and history.get("timeframe") == row.get("timeframe")
+                and history.get("params") == row.get("params") and history.get("exits") == row.get("exits")
+            ) else {}
+            a = metrics or row.get("A") or {}
+            dd = a.get("dd")
+            return {"pf": a.get("pf"), "ret_year": a.get("cagr"), "win": a.get("win"),
+                    "max_dd": dd / 100 if dd is not None else None, "per_month": a.get("tpm"),
+                    "oos_trades": None, "backtest_trades": a.get("trades"),
                     "luck": False, "passed_at": None, "luck_x": None, "source": "experiment",
                     "experimental": True, "research_status": "failed"}
         current = uni.get(sid) or {}
