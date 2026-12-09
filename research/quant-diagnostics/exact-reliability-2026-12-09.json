@@ -1,0 +1,2076 @@
+{
+  "date": "2026-12-09",
+  "status": "archive_reanalysis_no_new_market_data",
+  "sources": [
+    {
+      "path": "research/single-cv/result.json",
+      "blob_sha": "3a185ab9ad72bb95f0dd1b1bc6c2f57e5c761f7b"
+    },
+    {
+      "path": "research/single-cv-rev/result.json",
+      "blob_sha": "a7e9a2856512b314404194d6a85c72911c1a2e2d"
+    },
+    {
+      "path": "research/single-cv15/result.json",
+      "blob_sha": "33269b2da54f05f33aba191729af4bd16ff80389"
+    },
+    {
+      "path": "research/single-cv15-rev/result.json",
+      "blob_sha": "92c5a97161b2f90b40f0759738869afe3fc1d8d6"
+    },
+    {
+      "path": "research/single-cv-tf/result.json",
+      "blob_sha": "e5b2ba1e0b45a398420abaf7d9f86ae93c279990"
+    },
+    {
+      "path": "research/single-cv-tf-rev/result.json",
+      "blob_sha": "e9e8071c04454aab2ab38b0e1e9a2c278bbf8cf0"
+    },
+    {
+      "path": "research/portfolio-audit/robust-new.json",
+      "blob_sha": "79e836e59e0a7f5c506b0be361b84229a5be7f08"
+    },
+    {
+      "path": "config/demo-approvals.json",
+      "blob_sha": "8823016a55af0d6a24ae85558f0e4aa27da74cab"
+    }
+  ],
+  "method": {
+    "identity": "pair + strategy + timeframe + sorted exact params and exits (no matching only family or asset)",
+    "dedup": "union of 3 forward and 3 reverse archives; all duplicate reports must pass; most conservative p/PF/DD/frequency",
+    "gate": "both directions >=20 trades, net>0, PF>=1.3, nominal p<=.05; 2024/25/26 positive additional descriptive check",
+    "p": "max nominal fold p instead of independence-assuming Fisher; neither p nor Bonferroni certifies evidence because recipe selection uses both eras and observed union understates total trial family",
+    "rank": "pass first, then positive recent calendar years, ascending worst nominal p, descending worst PF; not admission or general curve-first ranking",
+    "limitations": "Binance proxy, reused history, survivor bias, no new full market replay, no independent OOS; no claim of adjusted significance; calendar year 2026 partial"
+  },
+  "counts": {
+    "forward_unique": 1849,
+    "reverse_unique": 2606,
+    "union": 4446,
+    "exact_both": 9,
+    "both_pass": 6,
+    "both_pass_all_years": 4,
+    "fast_both": 0,
+    "fast_pass": 0
+  },
+  "familyStats": [
+    {
+      "strategy": "bb_revert",
+      "exact_both": 3,
+      "both_pass": 2,
+      "positive_years_and_pass": 2
+    },
+    {
+      "strategy": "ema_cross",
+      "exact_both": 1,
+      "both_pass": 1,
+      "positive_years_and_pass": 1
+    },
+    {
+      "strategy": "zscore",
+      "exact_both": 2,
+      "both_pass": 1,
+      "positive_years_and_pass": 1
+    },
+    {
+      "strategy": "rsi_revert",
+      "exact_both": 2,
+      "both_pass": 2,
+      "positive_years_and_pass": 0
+    },
+    {
+      "strategy": "adx_di",
+      "exact_both": 1,
+      "both_pass": 0,
+      "positive_years_and_pass": 0
+    }
+  ],
+  "activeRows": [
+    {
+      "pair": "SKL/USDT:USDT",
+      "id": "uni-eb6b2d45c0",
+      "recipe": {
+        "pair": "SKL/USDT:USDT",
+        "strategy": "zscore",
+        "timeframe": "1h",
+        "params": {
+          "len": 20,
+          "entry": 3.5,
+          "exit": 0.25
+        },
+        "exits": {
+          "sl": 3,
+          "tp": 4,
+          "tr": 0
+        }
+      },
+      "archive_exact_both": false,
+      "exact_summary": null,
+      "forward_exact_count": 2,
+      "reverse_exact_count": 0,
+      "bybit_neighbour_audit": {
+        "pair": "SKL/USDT:USDT",
+        "id": "uni-eb6b2d45c0",
+        "timeframe": "1h",
+        "from": "2023-08-25",
+        "trades": 68,
+        "net": 158.2,
+        "pf": 2.699,
+        "neighbours": 16,
+        "share_ok": 0.813,
+        "share_profitable": 1,
+        "worst_pf": 0,
+        "dsr": {
+          "dsr": 0.7989,
+          "sr_ann": 1.75,
+          "sr0_ann": 1.37,
+          "skew": 5.07,
+          "kurt": 60.64,
+          "days": 1200,
+          "trials": 535
+        },
+        "dsr_note": "Sharpe variance from the neighbourhood (a lower bound of the search variance)"
+      }
+    },
+    {
+      "pair": "VET/USDT:USDT",
+      "id": "uni-0050e75726",
+      "recipe": {
+        "pair": "VET/USDT:USDT",
+        "strategy": "rsi_revert",
+        "timeframe": "1h",
+        "params": {
+          "len": 11,
+          "lower": 30,
+          "upper": 70,
+          "exitL": 55,
+          "exitS": 45,
+          "trend": 100
+        },
+        "exits": {
+          "sl": 4,
+          "tp": 4,
+          "tr": 0
+        }
+      },
+      "archive_exact_both": false,
+      "exact_summary": null,
+      "forward_exact_count": 1,
+      "reverse_exact_count": 0,
+      "bybit_neighbour_audit": {
+        "pair": "VET/USDT:USDT",
+        "id": "uni-0050e75726",
+        "timeframe": "1h",
+        "from": "2023-08-25",
+        "trades": 58,
+        "net": 47.7,
+        "pf": 2.142,
+        "neighbours": 20,
+        "share_ok": 0.7,
+        "share_profitable": 0.9,
+        "worst_pf": 0.645,
+        "dsr": {
+          "dsr": 0.0871,
+          "sr_ann": 1.12,
+          "sr0_ann": 1.85,
+          "skew": 1.25,
+          "kurt": 39.37,
+          "days": 1200,
+          "trials": 535
+        },
+        "dsr_note": "Sharpe variance from the neighbourhood (a lower bound of the search variance)"
+      }
+    },
+    {
+      "pair": "OG/USDT:USDT",
+      "id": "uni-70ec7b4d36",
+      "recipe": {
+        "pair": "OG/USDT:USDT",
+        "strategy": "rsi_revert",
+        "timeframe": "1h",
+        "params": {
+          "len": 5,
+          "lower": 10,
+          "upper": 90,
+          "exitL": 55,
+          "exitS": 45,
+          "trend": 350
+        },
+        "exits": {
+          "sl": 1.5,
+          "tp": 1.5,
+          "tr": 0
+        }
+      },
+      "archive_exact_both": true,
+      "exact_summary": {
+        "all_pass": true,
+        "min_pf": 1.951,
+        "p_worst": 0.0018,
+        "positive_2024_2026": false
+      },
+      "forward_exact_count": 1,
+      "reverse_exact_count": 2,
+      "bybit_neighbour_audit": {
+        "pair": "OG/USDT:USDT",
+        "id": "uni-70ec7b4d36",
+        "timeframe": "1h",
+        "from": "2023-08-28",
+        "trades": 61,
+        "net": 52.7,
+        "pf": 2.53,
+        "neighbours": 19,
+        "share_ok": 0.947,
+        "share_profitable": 1,
+        "worst_pf": 1.204,
+        "dsr": {
+          "dsr": 0.8806,
+          "sr_ann": 1.28,
+          "sr0_ann": 0.79,
+          "skew": 10.54,
+          "kurt": 241.77,
+          "days": 1197,
+          "trials": 535
+        },
+        "dsr_note": "Sharpe variance from the neighbourhood (a lower bound of the search variance)"
+      }
+    },
+    {
+      "pair": "ARPA/USDT:USDT",
+      "id": "uni-0d81fda780",
+      "recipe": {
+        "pair": "ARPA/USDT:USDT",
+        "strategy": "zscore",
+        "timeframe": "1h",
+        "params": {
+          "len": 20,
+          "entry": 3.5,
+          "exit": 1.25
+        },
+        "exits": {
+          "sl": 2.5,
+          "tp": 0,
+          "tr": 0
+        }
+      },
+      "archive_exact_both": false,
+      "exact_summary": null,
+      "forward_exact_count": 2,
+      "reverse_exact_count": 0,
+      "bybit_neighbour_audit": {
+        "pair": "ARPA/USDT:USDT",
+        "id": "uni-0d81fda780",
+        "timeframe": "1h",
+        "from": "2023-08-25",
+        "trades": 98,
+        "net": 115.6,
+        "pf": 2.137,
+        "neighbours": 14,
+        "share_ok": 0.857,
+        "share_profitable": 0.929,
+        "worst_pf": 0.944,
+        "dsr": {
+          "dsr": 0.5858,
+          "sr_ann": 1.58,
+          "sr0_ann": 1.47,
+          "skew": 2.87,
+          "kurt": 38.61,
+          "days": 1200,
+          "trials": 535
+        },
+        "dsr_note": "Sharpe variance from the neighbourhood (a lower bound of the search variance)"
+      }
+    },
+    {
+      "pair": "UMA/USDT:USDT",
+      "id": "uni-5f012907f0",
+      "recipe": {
+        "pair": "UMA/USDT:USDT",
+        "strategy": "zscore",
+        "timeframe": "4h",
+        "params": {
+          "len": 10,
+          "entry": 2.75,
+          "exit": 1.25
+        },
+        "exits": {
+          "sl": 2.5,
+          "tp": 3,
+          "tr": 3
+        }
+      },
+      "archive_exact_both": false,
+      "exact_summary": null,
+      "forward_exact_count": 0,
+      "reverse_exact_count": 0,
+      "bybit_neighbour_audit": {
+        "pair": "UMA/USDT:USDT",
+        "id": "uni-5f012907f0",
+        "timeframe": "4h",
+        "from": "2023-08-25",
+        "trades": 30,
+        "net": 94.6,
+        "pf": 4.565,
+        "neighbours": 18,
+        "share_ok": 0.778,
+        "share_profitable": 0.833,
+        "worst_pf": 0,
+        "dsr": {
+          "dsr": 0.0997,
+          "sr_ann": 1.7,
+          "sr0_ann": 2.35,
+          "skew": 3.66,
+          "kurt": 81.25,
+          "days": 1199,
+          "trials": 2056
+        },
+        "dsr_note": "Sharpe variance from the neighbourhood (a lower bound of the search variance)"
+      }
+    },
+    {
+      "pair": "JST/USDT:USDT",
+      "id": "uni-a88461bdce",
+      "recipe": {
+        "pair": "JST/USDT:USDT",
+        "strategy": "bb_revert",
+        "timeframe": "2h",
+        "params": {
+          "len": 52,
+          "mult": 3.5
+        },
+        "exits": {
+          "sl": 1.5,
+          "tp": 3,
+          "tr": 3
+        }
+      },
+      "archive_exact_both": true,
+      "exact_summary": {
+        "all_pass": true,
+        "min_pf": 1.92,
+        "p_worst": 0.0023,
+        "positive_2024_2026": true
+      },
+      "forward_exact_count": 2,
+      "reverse_exact_count": 2,
+      "bybit_neighbour_audit": {
+        "pair": "JST/USDT:USDT",
+        "id": "uni-a88461bdce",
+        "timeframe": "2h",
+        "from": "2023-08-25",
+        "trades": 62,
+        "net": 110.2,
+        "pf": 2.513,
+        "neighbours": 14,
+        "share_ok": 0.929,
+        "share_profitable": 1,
+        "worst_pf": 1.283,
+        "dsr": {
+          "dsr": 0.9339,
+          "sr_ann": 1.56,
+          "sr0_ann": 0.89,
+          "skew": 5.86,
+          "kurt": 78.81,
+          "days": 1200,
+          "trials": 2056
+        },
+        "dsr_note": "Sharpe variance from the neighbourhood (a lower bound of the search variance)"
+      }
+    },
+    {
+      "pair": "CHZ/USDT:USDT",
+      "id": "uni-37e8f3e735",
+      "recipe": {
+        "pair": "CHZ/USDT:USDT",
+        "strategy": "macd",
+        "timeframe": "4h",
+        "params": {
+          "fast": 17,
+          "slow": 70,
+          "signal": 9,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 2.5,
+          "tp": 3,
+          "tr": 0
+        }
+      },
+      "archive_exact_both": false,
+      "exact_summary": null,
+      "forward_exact_count": 1,
+      "reverse_exact_count": 0,
+      "bybit_neighbour_audit": {
+        "pair": "CHZ/USDT:USDT",
+        "id": "uni-37e8f3e735",
+        "timeframe": "4h",
+        "from": "2023-08-25",
+        "trades": 156,
+        "net": 206,
+        "pf": 1.81,
+        "neighbours": 16,
+        "share_ok": 1,
+        "share_profitable": 1,
+        "worst_pf": 1.452,
+        "dsr": {
+          "dsr": 0.959,
+          "sr_ann": 1.39,
+          "sr0_ann": 0.5,
+          "skew": 2.24,
+          "kurt": 16.76,
+          "days": 1199,
+          "trials": 2056
+        },
+        "dsr_note": "Sharpe variance from the neighbourhood (a lower bound of the search variance)"
+      }
+    },
+    {
+      "pair": "ZEC/USDT:USDT",
+      "id": "uni-2aa1811082",
+      "recipe": {
+        "pair": "ZEC/USDT:USDT",
+        "strategy": "macd",
+        "timeframe": "6h",
+        "params": {
+          "fast": 22,
+          "slow": 56,
+          "signal": 15,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 2.5,
+          "tp": 2,
+          "tr": 3
+        }
+      },
+      "archive_exact_both": false,
+      "exact_summary": null,
+      "forward_exact_count": 0,
+      "reverse_exact_count": 0,
+      "bybit_neighbour_audit": {
+        "pair": "ZEC/USDT:USDT",
+        "id": "uni-2aa1811082",
+        "timeframe": "6h",
+        "from": "2023-08-25",
+        "trades": 72,
+        "net": 269.5,
+        "pf": 2.423,
+        "neighbours": 18,
+        "share_ok": 1,
+        "share_profitable": 1,
+        "worst_pf": 1.89,
+        "dsr": {
+          "dsr": 0.8908,
+          "sr_ann": 1.54,
+          "sr0_ann": 0.94,
+          "skew": 3.36,
+          "kurt": 29.89,
+          "days": 1199,
+          "trials": 2056
+        },
+        "dsr_note": "Sharpe variance from the neighbourhood (a lower bound of the search variance)"
+      }
+    },
+    {
+      "pair": "BNB/USDT:USDT",
+      "id": "uni-9a82e0b46f",
+      "recipe": {
+        "pair": "BNB/USDT:USDT",
+        "strategy": "macd",
+        "timeframe": "12h",
+        "params": {
+          "fast": 6,
+          "slow": 60,
+          "signal": 10,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 2.5,
+          "tp": 4,
+          "tr": 0
+        }
+      },
+      "archive_exact_both": false,
+      "exact_summary": null,
+      "forward_exact_count": 2,
+      "reverse_exact_count": 0,
+      "bybit_neighbour_audit": {
+        "pair": "BNB/USDT:USDT",
+        "id": "uni-9a82e0b46f",
+        "timeframe": "12h",
+        "from": "2023-08-26",
+        "trades": 76,
+        "net": 152.6,
+        "pf": 2.22,
+        "neighbours": 16,
+        "share_ok": 1,
+        "share_profitable": 1,
+        "worst_pf": 1.666,
+        "dsr": {
+          "dsr": 0.9029,
+          "sr_ann": 1.42,
+          "sr0_ann": 0.77,
+          "skew": 2.91,
+          "kurt": 28.23,
+          "days": 1199,
+          "trials": 2056
+        },
+        "dsr_note": "Sharpe variance from the neighbourhood (a lower bound of the search variance)"
+      }
+    },
+    {
+      "pair": "MNT/USDT:USDT",
+      "id": "uni-eb93b51347",
+      "recipe": {
+        "pair": "MNT/USDT:USDT",
+        "strategy": "external_frozen",
+        "timeframe": "2h",
+        "params": {
+          "model": "macd_adx",
+          "fast": 14,
+          "slow": 34,
+          "signal": 9,
+          "zero": 1,
+          "adx": 20
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 2,
+          "tr": 3,
+          "hold": 500
+        }
+      },
+      "archive_exact_both": false,
+      "exact_summary": null,
+      "forward_exact_count": 0,
+      "reverse_exact_count": 0,
+      "bybit_neighbour_audit": {
+        "pair": "MNT/USDT:USDT",
+        "id": "uni-eb93b51347",
+        "timeframe": "2h",
+        "from": "2023-10-27",
+        "trades": 170,
+        "net": 249.3,
+        "pf": 2.712,
+        "neighbours": 22,
+        "share_ok": 1,
+        "share_profitable": 1,
+        "worst_pf": 1.991,
+        "dsr": {
+          "dsr": 0.9999,
+          "sr_ann": 2.66,
+          "sr0_ann": 0.93,
+          "skew": 3.26,
+          "kurt": 20.62,
+          "days": 1137,
+          "trials": 791200
+        },
+        "dsr_note": "Sharpe variance from the neighbourhood (a lower bound of the search variance)"
+      }
+    }
+  ],
+  "results": [
+    {
+      "pair": "JST/USDT:USDT",
+      "strategy": "bb_revert",
+      "timeframe": "2h",
+      "params": {
+        "len": 52,
+        "mult": 3.5
+      },
+      "exits": {
+        "sl": 1.5,
+        "tp": 3,
+        "tr": 3
+      },
+      "active_exact": true,
+      "active_asset": true,
+      "recent": {
+        "sources": [
+          "research/single-cv/result.json",
+          "research/single-cv-tf/result.json"
+        ],
+        "n_min": 59,
+        "pf_min": 1.92,
+        "dd_max": 12.24,
+        "tpm_min": 1.56,
+        "p_max": 0.0023,
+        "net_min": 102.03,
+        "all_pass": true,
+        "records": [
+          {
+            "source": "research/single-cv/result.json",
+            "id": "single-cv-forward-mw-bb_revert-2h-241@JST",
+            "early": {
+              "trades": 68,
+              "pf": 2.983,
+              "net": 499.24,
+              "cagr": 84.31,
+              "dd": 21.29,
+              "sharpe": 2.106,
+              "tpm": 1.937,
+              "halves": [
+                112.1,
+                84.9
+              ],
+              "from": 1599285600000,
+              "to": 1691625600000
+            },
+            "test": {
+              "pre": {
+                "trades": 59,
+                "pf": 1.92,
+                "net": 102.03,
+                "cagr": 24.91,
+                "dd": 12.24,
+                "sharpe": 1.402,
+                "win": 38.98,
+                "tpm": 1.56,
+                "days": 1153.83
+              },
+              "p_null": 0.0023,
+              "judged_from": 1693800000000,
+              "to": 1793484000000,
+              "years": {
+                "2023": -1.48,
+                "2024": 54.77,
+                "2025": 5.75,
+                "2026": 20.77
+              }
+            }
+          },
+          {
+            "source": "research/single-cv-tf/result.json",
+            "id": "single-cv-tf-forward-mw-bb_revert-2h-241@JST",
+            "early": {
+              "trades": 68,
+              "pf": 2.986,
+              "net": 500.04,
+              "cagr": 84.38,
+              "dd": 21.29,
+              "sharpe": 2.107,
+              "tpm": 1.936,
+              "halves": [
+                112.1,
+                85
+              ],
+              "from": 1599285600000,
+              "to": 1691632800000
+            },
+            "test": {
+              "pre": {
+                "trades": 59,
+                "pf": 1.92,
+                "net": 102.03,
+                "cagr": 24.92,
+                "dd": 12.24,
+                "sharpe": 1.402,
+                "win": 38.98,
+                "tpm": 1.56,
+                "days": 1153.75
+              },
+              "p_null": 0.0019,
+              "judged_from": 1693807200000,
+              "to": 1793484000000,
+              "years": {
+                "2023": -1.48,
+                "2024": 54.77,
+                "2025": 5.75,
+                "2026": 20.77
+              }
+            }
+          }
+        ]
+      },
+      "early": {
+        "sources": [
+          "research/single-cv-rev/result.json",
+          "research/single-cv-tf-rev/result.json"
+        ],
+        "n_min": 68,
+        "pf_min": 2.983,
+        "dd_max": 21.29,
+        "tpm_min": 1.94,
+        "p_max": 0.0001,
+        "net_min": 499.24,
+        "all_pass": true,
+        "records": [
+          {
+            "source": "research/single-cv-rev/result.json",
+            "id": "single-cv-reverse-mw-bb_revert-2h-241@JST",
+            "early": {
+              "trades": 59,
+              "pf": 1.92,
+              "net": 102.03,
+              "cagr": 24.91,
+              "dd": 12.24,
+              "sharpe": 1.402,
+              "tpm": 1.557,
+              "halves": [
+                60.5,
+                19.3
+              ],
+              "from": 1693800000000,
+              "to": 1793484000000
+            },
+            "test": {
+              "pre": {
+                "trades": 68,
+                "pf": 2.983,
+                "net": 499.24,
+                "cagr": 84.31,
+                "dd": 21.29,
+                "sharpe": 2.106,
+                "win": 51.47,
+                "tpm": 1.94,
+                "days": 1068.83
+              },
+              "p_null": 0.0001,
+              "judged_from": 1599285600000,
+              "to": 1691625600000,
+              "years": {
+                "2020": 5.12,
+                "2021": 114.38,
+                "2022": 30.08,
+                "2023": 47.42
+              }
+            }
+          },
+          {
+            "source": "research/single-cv-tf-rev/result.json",
+            "id": "single-cv-tf-reverse-mw-bb_revert-2h-241@JST",
+            "early": {
+              "trades": 59,
+              "pf": 1.92,
+              "net": 102.03,
+              "cagr": 24.92,
+              "dd": 12.24,
+              "sharpe": 1.402,
+              "tpm": 1.557,
+              "halves": [
+                60.5,
+                19.3
+              ],
+              "from": 1693807200000,
+              "to": 1793484000000
+            },
+            "test": {
+              "pre": {
+                "trades": 68,
+                "pf": 2.986,
+                "net": 500.04,
+                "cagr": 84.38,
+                "dd": 21.29,
+                "sharpe": 2.107,
+                "win": 51.47,
+                "tpm": 1.94,
+                "days": 1068.92
+              },
+              "p_null": 0.00004,
+              "judged_from": 1599285600000,
+              "to": 1691632800000,
+              "years": {
+                "2020": 5.12,
+                "2021": 114.38,
+                "2022": 30.08,
+                "2023": 47.55
+              },
+              "p_null_10k": 0.0001,
+              "nulls": 100000
+            }
+          }
+        ]
+      },
+      "all_pass": true,
+      "positive_2024_2026": true,
+      "p_worst": 0.0023,
+      "min_pf": 1.92,
+      "max_dd": 21.29,
+      "min_tpm": 1.56,
+      "bonferroni_over_observed_union": 1
+    },
+    {
+      "pair": "IOST/USDT:USDT",
+      "strategy": "ema_cross",
+      "timeframe": "6h",
+      "params": {
+        "fast": 6,
+        "slow": 30,
+        "trend": 400
+      },
+      "exits": {
+        "sl": 1.5,
+        "tp": 3,
+        "tr": 0
+      },
+      "active_exact": false,
+      "active_asset": false,
+      "recent": {
+        "sources": [
+          "research/single-cv-tf/result.json"
+        ],
+        "n_min": 96,
+        "pf_min": 1.881,
+        "dd_max": 27.99,
+        "tpm_min": 2.58,
+        "p_max": 0.010599,
+        "net_min": 297.89,
+        "all_pass": true,
+        "records": [
+          {
+            "source": "research/single-cv-tf/result.json",
+            "id": "single-cv-tf-forward-mw-ema_cross-6h-410@IOST",
+            "early": {
+              "trades": 120,
+              "pf": 1.4,
+              "net": 480.04,
+              "cagr": 52.27,
+              "dd": 34.15,
+              "sharpe": 1.134,
+              "tpm": 2.394,
+              "halves": [
+                119.8,
+                110.6
+              ],
+              "from": 1559779200000,
+              "to": 1691604000000
+            },
+            "test": {
+              "pre": {
+                "trades": 96,
+                "pf": 1.881,
+                "net": 297.89,
+                "cagr": 55.99,
+                "dd": 27.99,
+                "sharpe": 1.3,
+                "win": 40.63,
+                "tpm": 2.58,
+                "days": 1133.75
+              },
+              "p_null": 0.010599,
+              "judged_from": 1698127200000,
+              "to": 1796061600000,
+              "years": {
+                "2023": -9.44,
+                "2024": 57.45,
+                "2025": 41.6,
+                "2026": 75.53
+              }
+            }
+          }
+        ]
+      },
+      "early": {
+        "sources": [
+          "research/single-cv-tf-rev/result.json"
+        ],
+        "n_min": 120,
+        "pf_min": 1.4,
+        "dd_max": 34.15,
+        "tpm_min": 2.39,
+        "p_max": 0.005299,
+        "net_min": 480.04,
+        "all_pass": true,
+        "records": [
+          {
+            "source": "research/single-cv-tf-rev/result.json",
+            "id": "single-cv-tf-reverse-mw-ema_cross-6h-410@IOST",
+            "early": {
+              "trades": 96,
+              "pf": 1.881,
+              "net": 297.89,
+              "cagr": 55.99,
+              "dd": 27.99,
+              "sharpe": 1.3,
+              "tpm": 2.577,
+              "halves": [
+                40.2,
+                124.9
+              ],
+              "from": 1698127200000,
+              "to": 1796061600000
+            },
+            "test": {
+              "pre": {
+                "trades": 120,
+                "pf": 1.4,
+                "net": 480.04,
+                "cagr": 52.27,
+                "dd": 34.15,
+                "sharpe": 1.134,
+                "win": 35,
+                "tpm": 2.39,
+                "days": 1526
+              },
+              "p_null": 0.005299,
+              "judged_from": 1559779200000,
+              "to": 1691604000000,
+              "years": {
+                "2019": 29.94,
+                "2020": 40.32,
+                "2021": 138.45,
+                "2022": 33.45,
+                "2023": -11.72
+              }
+            }
+          }
+        ]
+      },
+      "all_pass": true,
+      "positive_2024_2026": true,
+      "p_worst": 0.010599,
+      "min_pf": 1.4,
+      "max_dd": 34.15,
+      "min_tpm": 2.39,
+      "bonferroni_over_observed_union": 1
+    },
+    {
+      "pair": "KAVA/USDT:USDT",
+      "strategy": "zscore",
+      "timeframe": "1h",
+      "params": {
+        "len": 20,
+        "entry": 3.5,
+        "exit": 1.25
+      },
+      "exits": {
+        "sl": 2.5,
+        "tp": 0,
+        "tr": 0
+      },
+      "active_exact": false,
+      "active_asset": false,
+      "recent": {
+        "sources": [
+          "research/single-cv-tf/result.json"
+        ],
+        "n_min": 73,
+        "pf_min": 1.717,
+        "dd_max": 13.25,
+        "tpm_min": 1.86,
+        "p_max": 0.016198,
+        "net_min": 61.93,
+        "all_pass": true,
+        "records": [
+          {
+            "source": "research/single-cv-tf/result.json",
+            "id": "single-cv-tf-forward-mw-zscore-1h-152@KAVA",
+            "early": {
+              "trades": 72,
+              "pf": 1.669,
+              "net": 75.36,
+              "cagr": 16.11,
+              "dd": 25.5,
+              "sharpe": 0.88,
+              "tpm": 1.597,
+              "halves": [
+                55.1,
+                10.2
+              ],
+              "from": 1573048800000,
+              "to": 1691640000000
+            },
+            "test": {
+              "pre": {
+                "trades": 73,
+                "pf": 1.717,
+                "net": 61.93,
+                "cagr": 15.84,
+                "dd": 13.25,
+                "sharpe": 0.994,
+                "win": 69.86,
+                "tpm": 1.86,
+                "days": 1196.29
+              },
+              "p_null": 0.016198,
+              "judged_from": 1692723600000,
+              "to": 1796079600000,
+              "years": {
+                "2023": 4.15,
+                "2024": 9.42,
+                "2025": 14.43,
+                "2026": 23.99
+              }
+            }
+          }
+        ]
+      },
+      "early": {
+        "sources": [
+          "research/single-cv-tf-rev/result.json"
+        ],
+        "n_min": 72,
+        "pf_min": 1.669,
+        "dd_max": 25.5,
+        "tpm_min": 1.6,
+        "p_max": 0.010399,
+        "net_min": 75.36,
+        "all_pass": true,
+        "records": [
+          {
+            "source": "research/single-cv-tf-rev/result.json",
+            "id": "single-cv-tf-reverse-mw-zscore-1h-152@KAVA",
+            "early": {
+              "trades": 73,
+              "pf": 1.717,
+              "net": 61.93,
+              "cagr": 15.84,
+              "dd": 13.25,
+              "sharpe": 0.994,
+              "tpm": 1.858,
+              "halves": [
+                10,
+                42
+              ],
+              "from": 1692723600000,
+              "to": 1796079600000
+            },
+            "test": {
+              "pre": {
+                "trades": 72,
+                "pf": 1.669,
+                "net": 75.36,
+                "cagr": 16.11,
+                "dd": 25.5,
+                "sharpe": 0.88,
+                "win": 62.5,
+                "tpm": 1.6,
+                "days": 1372.63
+              },
+              "p_null": 0.010399,
+              "judged_from": 1573048800000,
+              "to": 1691640000000,
+              "years": {
+                "2019": 8.99,
+                "2020": 15.9,
+                "2021": 34.32,
+                "2022": -15.02,
+                "2023": 21.09
+              }
+            }
+          }
+        ]
+      },
+      "all_pass": true,
+      "positive_2024_2026": true,
+      "p_worst": 0.016198,
+      "min_pf": 1.669,
+      "max_dd": 25.5,
+      "min_tpm": 1.6,
+      "bonferroni_over_observed_union": 1
+    },
+    {
+      "pair": "1INCH/USDT:USDT",
+      "strategy": "bb_revert",
+      "timeframe": "15m",
+      "params": {
+        "len": 14,
+        "mult": 3.25
+      },
+      "exits": {
+        "sl": 4,
+        "tp": 2,
+        "tr": 3
+      },
+      "active_exact": false,
+      "active_asset": false,
+      "recent": {
+        "sources": [
+          "research/single-cv15/result.json"
+        ],
+        "n_min": 105,
+        "pf_min": 1.873,
+        "dd_max": 12.76,
+        "tpm_min": 2.65,
+        "p_max": 0.0007,
+        "net_min": 124.58,
+        "all_pass": true,
+        "records": [
+          {
+            "source": "research/single-cv15/result.json",
+            "id": "single-cv15-forward-mw-bb_revert-15m-31@1INCH",
+            "early": {
+              "trades": 115,
+              "pf": 1.328,
+              "net": 47.24,
+              "cagr": 15.94,
+              "dd": 32.73,
+              "sharpe": 0.81,
+              "tpm": 3.666,
+              "halves": [
+                12.5,
+                34.1
+              ],
+              "from": 1609160400000,
+              "to": 1691671500000
+            },
+            "test": {
+              "pre": {
+                "trades": 105,
+                "pf": 1.873,
+                "net": 124.58,
+                "cagr": 27.76,
+                "dd": 12.76,
+                "sharpe": 1.33,
+                "win": 51.43,
+                "tpm": 2.65,
+                "days": 1205.33
+              },
+              "p_null": 0.0007,
+              "judged_from": 1691942400000,
+              "to": 1796082300000,
+              "years": {
+                "2023": 31.07,
+                "2024": 20.78,
+                "2025": 27.45,
+                "2026": 11.79
+              }
+            }
+          }
+        ]
+      },
+      "early": {
+        "sources": [
+          "research/single-cv15-rev/result.json"
+        ],
+        "n_min": 115,
+        "pf_min": 1.328,
+        "dd_max": 32.73,
+        "tpm_min": 3.67,
+        "p_max": 0.027397,
+        "net_min": 47.24,
+        "all_pass": true,
+        "records": [
+          {
+            "source": "research/single-cv15-rev/result.json",
+            "id": "single-cv15-reverse-mw-bb_revert-15m-31@1INCH",
+            "early": {
+              "trades": 105,
+              "pf": 1.873,
+              "net": 124.58,
+              "cagr": 27.76,
+              "dd": 12.76,
+              "sharpe": 1.33,
+              "tpm": 2.652,
+              "halves": [
+                51.5,
+                39.6
+              ],
+              "from": 1691942400000,
+              "to": 1796082300000
+            },
+            "test": {
+              "pre": {
+                "trades": 115,
+                "pf": 1.328,
+                "net": 47.24,
+                "cagr": 15.94,
+                "dd": 32.73,
+                "sharpe": 0.81,
+                "win": 53.91,
+                "tpm": 3.67,
+                "days": 955
+              },
+              "p_null": 0.027397,
+              "judged_from": 1609160400000,
+              "to": 1691671500000,
+              "years": {
+                "2021": -2.05,
+                "2022": 34.52,
+                "2023": 14.08
+              }
+            }
+          }
+        ]
+      },
+      "all_pass": true,
+      "positive_2024_2026": true,
+      "p_worst": 0.027397,
+      "min_pf": 1.328,
+      "max_dd": 32.73,
+      "min_tpm": 2.65,
+      "bonferroni_over_observed_union": 1
+    },
+    {
+      "pair": "OG/USDT:USDT",
+      "strategy": "rsi_revert",
+      "timeframe": "1h",
+      "params": {
+        "len": 5,
+        "lower": 10,
+        "upper": 90,
+        "exitL": 55,
+        "exitS": 45,
+        "trend": 350
+      },
+      "exits": {
+        "sl": 1.5,
+        "tp": 1.5,
+        "tr": 0
+      },
+      "active_exact": true,
+      "active_asset": true,
+      "recent": {
+        "sources": [
+          "research/single-cv-tf/result.json"
+        ],
+        "n_min": 56,
+        "pf_min": 1.951,
+        "dd_max": 13.13,
+        "tpm_min": 1.46,
+        "p_max": 0.0018,
+        "net_min": 55.56,
+        "all_pass": true,
+        "records": [
+          {
+            "source": "research/single-cv-tf/result.json",
+            "id": "single-cv-tf-forward-mw-rsi_revert-1h-1289@OG",
+            "early": {
+              "trades": 39,
+              "pf": 2.177,
+              "net": 66.96,
+              "cagr": 22.01,
+              "dd": 11.34,
+              "sharpe": 1.561,
+              "tpm": 1.262,
+              "halves": [
+                41.6,
+                13.1
+              ],
+              "from": 1610388000000,
+              "to": 1691640000000
+            },
+            "test": {
+              "pre": {
+                "trades": 56,
+                "pf": 1.951,
+                "net": 55.56,
+                "cagr": 14.83,
+                "dd": 13.13,
+                "sharpe": 1.217,
+                "win": 67.86,
+                "tpm": 1.46,
+                "days": 1166.29
+              },
+              "p_null": 0.0018,
+              "judged_from": 1692723600000,
+              "to": 1793487600000,
+              "years": {
+                "2023": 0.7,
+                "2024": 26.02,
+                "2025": 21.28,
+                "2026": -0.97
+              }
+            }
+          }
+        ]
+      },
+      "early": {
+        "sources": [
+          "research/single-cv-rev/result.json",
+          "research/single-cv-tf-rev/result.json"
+        ],
+        "n_min": 39,
+        "pf_min": 2.177,
+        "dd_max": 11.34,
+        "tpm_min": 1.26,
+        "p_max": 0.0015,
+        "net_min": 66.96,
+        "all_pass": true,
+        "records": [
+          {
+            "source": "research/single-cv-rev/result.json",
+            "id": "single-cv-reverse-mw-rsi_revert-1h-1289@OG",
+            "early": {
+              "trades": 56,
+              "pf": 1.951,
+              "net": 55.56,
+              "cagr": 14.83,
+              "dd": 13.13,
+              "sharpe": 1.217,
+              "tpm": 1.461,
+              "halves": [
+                30.3,
+                16.7
+              ],
+              "from": 1692716400000,
+              "to": 1793487600000
+            },
+            "test": {
+              "pre": {
+                "trades": 39,
+                "pf": 2.177,
+                "net": 66.96,
+                "cagr": 22.01,
+                "dd": 11.34,
+                "sharpe": 1.561,
+                "win": 69.23,
+                "tpm": 1.26,
+                "days": 940.38
+              },
+              "p_null": 0.0015,
+              "judged_from": 1610388000000,
+              "to": 1691632800000,
+              "years": {
+                "2021": 37.78,
+                "2022": 4.07,
+                "2023": 12.81
+              }
+            }
+          },
+          {
+            "source": "research/single-cv-tf-rev/result.json",
+            "id": "single-cv-tf-reverse-mw-rsi_revert-1h-1289@OG",
+            "early": {
+              "trades": 56,
+              "pf": 1.951,
+              "net": 55.56,
+              "cagr": 14.83,
+              "dd": 13.13,
+              "sharpe": 1.217,
+              "tpm": 1.462,
+              "halves": [
+                30.3,
+                16.7
+              ],
+              "from": 1692723600000,
+              "to": 1793487600000
+            },
+            "test": {
+              "pre": {
+                "trades": 39,
+                "pf": 2.177,
+                "net": 66.96,
+                "cagr": 22.01,
+                "dd": 11.34,
+                "sharpe": 1.561,
+                "win": 69.23,
+                "tpm": 1.26,
+                "days": 940.46
+              },
+              "p_null": 0.0015,
+              "judged_from": 1610388000000,
+              "to": 1691640000000,
+              "years": {
+                "2021": 37.78,
+                "2022": 4.07,
+                "2023": 12.81
+              }
+            }
+          }
+        ]
+      },
+      "all_pass": true,
+      "positive_2024_2026": false,
+      "p_worst": 0.0018,
+      "min_pf": 1.951,
+      "max_dd": 13.13,
+      "min_tpm": 1.26,
+      "bonferroni_over_observed_union": 1
+    },
+    {
+      "pair": "AVAX/USDT:USDT",
+      "strategy": "rsi_revert",
+      "timeframe": "15m",
+      "params": {
+        "len": 22,
+        "lower": 30,
+        "upper": 70,
+        "exitL": 80,
+        "exitS": 20,
+        "trend": 300
+      },
+      "exits": {
+        "sl": 2.5,
+        "tp": 4,
+        "tr": 0
+      },
+      "active_exact": false,
+      "active_asset": false,
+      "recent": {
+        "sources": [
+          "research/single-cv15/result.json"
+        ],
+        "n_min": 39,
+        "pf_min": 1.76,
+        "dd_max": 18.53,
+        "tpm_min": 0.98,
+        "p_max": 0.021498,
+        "net_min": 53.76,
+        "all_pass": true,
+        "records": [
+          {
+            "source": "research/single-cv15/result.json",
+            "id": "single-cv15-forward-mw-rsi_revert-15m-677@AVAX",
+            "early": {
+              "trades": 33,
+              "pf": 2.946,
+              "net": 120.17,
+              "cagr": 31.63,
+              "dd": 18.32,
+              "sharpe": 1.41,
+              "tpm": 0.958,
+              "halves": [
+                34.5,
+                53.1
+              ],
+              "from": 1601114400000,
+              "to": 1691671500000
+            },
+            "test": {
+              "pre": {
+                "trades": 39,
+                "pf": 1.76,
+                "net": 53.76,
+                "cagr": 13.92,
+                "dd": 18.53,
+                "sharpe": 0.982,
+                "win": 35.9,
+                "tpm": 0.98,
+                "days": 1205.33
+              },
+              "p_null": 0.021498,
+              "judged_from": 1691942400000,
+              "to": 1796082300000,
+              "years": {
+                "2023": -2.09,
+                "2024": 15.51,
+                "2025": 44.87,
+                "2026": -10.81
+              }
+            }
+          }
+        ]
+      },
+      "early": {
+        "sources": [
+          "research/single-cv15-rev/result.json"
+        ],
+        "n_min": 33,
+        "pf_min": 2.946,
+        "dd_max": 18.32,
+        "tpm_min": 0.96,
+        "p_max": 0.005,
+        "net_min": 120.17,
+        "all_pass": true,
+        "records": [
+          {
+            "source": "research/single-cv15-rev/result.json",
+            "id": "single-cv15-reverse-mw-rsi_revert-15m-677@AVAX",
+            "early": {
+              "trades": 39,
+              "pf": 1.76,
+              "net": 53.76,
+              "cagr": 13.92,
+              "dd": 18.53,
+              "sharpe": 0.982,
+              "tpm": 0.985,
+              "halves": [
+                43.1,
+                4.3
+              ],
+              "from": 1691942400000,
+              "to": 1796082300000
+            },
+            "test": {
+              "pre": {
+                "trades": 33,
+                "pf": 2.946,
+                "net": 120.17,
+                "cagr": 31.63,
+                "dd": 18.32,
+                "sharpe": 1.41,
+                "win": 42.42,
+                "tpm": 0.96,
+                "days": 1048.13
+              },
+              "p_null": 0.005,
+              "judged_from": 1601114400000,
+              "to": 1691671500000,
+              "years": {
+                "2020": -5.52,
+                "2021": 19.38,
+                "2022": 42.36,
+                "2023": 31.4
+              }
+            }
+          }
+        ]
+      },
+      "all_pass": true,
+      "positive_2024_2026": false,
+      "p_worst": 0.021498,
+      "min_pf": 1.76,
+      "max_dd": 18.53,
+      "min_tpm": 0.96,
+      "bonferroni_over_observed_union": 1
+    },
+    {
+      "pair": "GRT/USDT:USDT",
+      "strategy": "zscore",
+      "timeframe": "1h",
+      "params": {
+        "len": 20,
+        "entry": 3.5,
+        "exit": 1.5
+      },
+      "exits": {
+        "sl": 2.5,
+        "tp": 0,
+        "tr": 0
+      },
+      "active_exact": false,
+      "active_asset": false,
+      "recent": {
+        "sources": [
+          "research/single-cv-tf/result.json"
+        ],
+        "n_min": 44,
+        "pf_min": 1.664,
+        "dd_max": 11.65,
+        "tpm_min": 1.12,
+        "p_max": 0.054945,
+        "net_min": 28.56,
+        "all_pass": false,
+        "records": [
+          {
+            "source": "research/single-cv-tf/result.json",
+            "id": "single-cv-tf-forward-mw-zscore-1h-153@GRT",
+            "early": {
+              "trades": 34,
+              "pf": 1.864,
+              "net": 27.88,
+              "cagr": 9.89,
+              "dd": 11.13,
+              "sharpe": 0.999,
+              "tpm": 1.088,
+              "halves": [
+                14.4,
+                11.5
+              ],
+              "from": 1609441200000,
+              "to": 1691640000000
+            },
+            "test": {
+              "pre": {
+                "trades": 44,
+                "pf": 1.664,
+                "net": 28.56,
+                "cagr": 7.97,
+                "dd": 11.65,
+                "sharpe": 0.745,
+                "win": 61.36,
+                "tpm": 1.12,
+                "days": 1196.29
+              },
+              "p_null": 0.054945,
+              "judged_from": 1692723600000,
+              "to": 1796079600000,
+              "years": {
+                "2023": 5.69,
+                "2024": 9.69,
+                "2025": 9.6,
+                "2026": 2.47
+              }
+            }
+          }
+        ]
+      },
+      "early": {
+        "sources": [
+          "research/single-cv-tf-rev/result.json"
+        ],
+        "n_min": 34,
+        "pf_min": 1.864,
+        "dd_max": 11.13,
+        "tpm_min": 1.09,
+        "p_max": 0.008499,
+        "net_min": 27.88,
+        "all_pass": true,
+        "records": [
+          {
+            "source": "research/single-cv-tf-rev/result.json",
+            "id": "single-cv-tf-reverse-mw-zscore-1h-153@GRT",
+            "early": {
+              "trades": 44,
+              "pf": 1.664,
+              "net": 28.56,
+              "cagr": 7.97,
+              "dd": 11.65,
+              "sharpe": 0.745,
+              "tpm": 1.12,
+              "halves": [
+                13.6,
+                13.9
+              ],
+              "from": 1692723600000,
+              "to": 1796079600000
+            },
+            "test": {
+              "pre": {
+                "trades": 34,
+                "pf": 1.864,
+                "net": 27.88,
+                "cagr": 9.89,
+                "dd": 11.13,
+                "sharpe": 0.999,
+                "win": 73.53,
+                "tpm": 1.09,
+                "days": 951.42
+              },
+              "p_null": 0.008499,
+              "judged_from": 1609441200000,
+              "to": 1691640000000,
+              "years": {
+                "2021": 11.89,
+                "2022": 4.69,
+                "2023": 9.34
+              }
+            }
+          }
+        ]
+      },
+      "all_pass": false,
+      "positive_2024_2026": true,
+      "p_worst": 0.054945,
+      "min_pf": 1.664,
+      "max_dd": 11.65,
+      "min_tpm": 1.09,
+      "bonferroni_over_observed_union": 1
+    },
+    {
+      "pair": "AVAX/USDT:USDT",
+      "strategy": "adx_di",
+      "timeframe": "6h",
+      "params": {
+        "len": 24,
+        "thr": 20
+      },
+      "exits": {
+        "sl": 1.5,
+        "tp": 1.5,
+        "tr": 0
+      },
+      "active_exact": false,
+      "active_asset": false,
+      "recent": {
+        "sources": [
+          "research/single-cv/result.json",
+          "research/single-cv-tf/result.json"
+        ],
+        "n_min": 56,
+        "pf_min": 1.361,
+        "dd_max": 28.01,
+        "tpm_min": 1.5,
+        "p_max": 0.088911,
+        "net_min": 50.12,
+        "all_pass": false,
+        "records": [
+          {
+            "source": "research/single-cv/result.json",
+            "id": "single-cv-forward-mw-adx_di-6h-121@AVAX",
+            "early": {
+              "trades": 45,
+              "pf": 1.699,
+              "net": 134.07,
+              "cagr": 37.47,
+              "dd": 27.25,
+              "sharpe": 1.171,
+              "tpm": 1.404,
+              "halves": [
+                55.9,
+                46.8
+              ],
+              "from": 1607342400000,
+              "to": 1691604000000
+            },
+            "test": {
+              "pre": {
+                "trades": 56,
+                "pf": 1.361,
+                "net": 50.12,
+                "cagr": 13.97,
+                "dd": 28.01,
+                "sharpe": 0.74,
+                "win": 41.07,
+                "tpm": 1.5,
+                "days": 1133.75
+              },
+              "p_null": 0.088911,
+              "judged_from": 1698127200000,
+              "to": 1796061600000,
+              "years": {
+                "2023": 21.37,
+                "2024": 10.03,
+                "2025": 14.43,
+                "2026": 3.07
+              }
+            }
+          },
+          {
+            "source": "research/single-cv-tf/result.json",
+            "id": "single-cv-tf-forward-mw-adx_di-6h-121@AVAX",
+            "early": {
+              "trades": 45,
+              "pf": 1.699,
+              "net": 134.07,
+              "cagr": 37.47,
+              "dd": 27.25,
+              "sharpe": 1.171,
+              "tpm": 1.404,
+              "halves": [
+                55.9,
+                46.8
+              ],
+              "from": 1607342400000,
+              "to": 1691604000000
+            },
+            "test": {
+              "pre": {
+                "trades": 56,
+                "pf": 1.361,
+                "net": 50.12,
+                "cagr": 13.97,
+                "dd": 28.01,
+                "sharpe": 0.74,
+                "win": 41.07,
+                "tpm": 1.5,
+                "days": 1133.75
+              },
+              "p_null": 0.067932,
+              "judged_from": 1698127200000,
+              "to": 1796061600000,
+              "years": {
+                "2023": 21.37,
+                "2024": 10.03,
+                "2025": 14.43,
+                "2026": 3.07
+              }
+            }
+          }
+        ]
+      },
+      "early": {
+        "sources": [
+          "research/single-cv-rev/result.json",
+          "research/single-cv-tf-rev/result.json"
+        ],
+        "n_min": 45,
+        "pf_min": 1.699,
+        "dd_max": 27.25,
+        "tpm_min": 1.4,
+        "p_max": 0.020398,
+        "net_min": 134.07,
+        "all_pass": true,
+        "records": [
+          {
+            "source": "research/single-cv-rev/result.json",
+            "id": "single-cv-reverse-mw-adx_di-6h-121@AVAX",
+            "early": {
+              "trades": 56,
+              "pf": 1.361,
+              "net": 50.12,
+              "cagr": 13.97,
+              "dd": 28.01,
+              "sharpe": 0.74,
+              "tpm": 1.504,
+              "halves": [
+                44.7,
+                4.2
+              ],
+              "from": 1698127200000,
+              "to": 1796061600000
+            },
+            "test": {
+              "pre": {
+                "trades": 45,
+                "pf": 1.699,
+                "net": 134.07,
+                "cagr": 37.47,
+                "dd": 27.25,
+                "sharpe": 1.171,
+                "win": 42.22,
+                "tpm": 1.4,
+                "days": 975.5
+              },
+              "p_null": 0.020298,
+              "judged_from": 1607342400000,
+              "to": 1691604000000,
+              "years": {
+                "2021": 55.91,
+                "2022": 24.95,
+                "2023": 21.84
+              }
+            }
+          },
+          {
+            "source": "research/single-cv-tf-rev/result.json",
+            "id": "single-cv-tf-reverse-mw-adx_di-6h-121@AVAX",
+            "early": {
+              "trades": 56,
+              "pf": 1.361,
+              "net": 50.12,
+              "cagr": 13.97,
+              "dd": 28.01,
+              "sharpe": 0.74,
+              "tpm": 1.504,
+              "halves": [
+                44.7,
+                4.2
+              ],
+              "from": 1698127200000,
+              "to": 1796061600000
+            },
+            "test": {
+              "pre": {
+                "trades": 45,
+                "pf": 1.699,
+                "net": 134.07,
+                "cagr": 37.47,
+                "dd": 27.25,
+                "sharpe": 1.171,
+                "win": 42.22,
+                "tpm": 1.4,
+                "days": 975.5
+              },
+              "p_null": 0.020398,
+              "judged_from": 1607342400000,
+              "to": 1691604000000,
+              "years": {
+                "2021": 55.91,
+                "2022": 24.95,
+                "2023": 21.84
+              }
+            }
+          }
+        ]
+      },
+      "all_pass": false,
+      "positive_2024_2026": true,
+      "p_worst": 0.088911,
+      "min_pf": 1.361,
+      "max_dd": 28.01,
+      "min_tpm": 1.4,
+      "bonferroni_over_observed_union": 1
+    },
+    {
+      "pair": "ENJ/USDT:USDT",
+      "strategy": "bb_revert",
+      "timeframe": "1h",
+      "params": {
+        "len": 14,
+        "mult": 3.25
+      },
+      "exits": {
+        "sl": 1.5,
+        "tp": 1.5,
+        "tr": 3
+      },
+      "active_exact": false,
+      "active_asset": false,
+      "recent": {
+        "sources": [
+          "research/single-cv/result.json",
+          "research/single-cv-tf/result.json"
+        ],
+        "n_min": 47,
+        "pf_min": 1.459,
+        "dd_max": 14.96,
+        "tpm_min": 1.2,
+        "p_max": 0.15984,
+        "net_min": 28.03,
+        "all_pass": false,
+        "records": [
+          {
+            "source": "research/single-cv/result.json",
+            "id": "single-cv-forward-mw-bb_revert-1h-31@ENJ",
+            "early": {
+              "trades": 50,
+              "pf": 1.665,
+              "net": 58.89,
+              "cagr": 11.42,
+              "dd": 18.32,
+              "sharpe": 0.756,
+              "tpm": 0.974,
+              "halves": [
+                38.6,
+                12.7
+              ],
+              "from": 1556640000000,
+              "to": 1691632800000
+            },
+            "test": {
+              "pre": {
+                "trades": 47,
+                "pf": 1.459,
+                "net": 28.03,
+                "cagr": 7.83,
+                "dd": 14.96,
+                "sharpe": 0.544,
+                "win": 51.06,
+                "tpm": 1.2,
+                "days": 1196.38
+              },
+              "p_null": 0.140859,
+              "judged_from": 1692716400000,
+              "to": 1796079600000,
+              "years": {
+                "2023": 3.47,
+                "2024": 0.74,
+                "2025": -6.69,
+                "2026": 31.12
+              }
+            }
+          },
+          {
+            "source": "research/single-cv-tf/result.json",
+            "id": "single-cv-tf-forward-mw-bb_revert-1h-31@ENJ",
+            "early": {
+              "trades": 50,
+              "pf": 1.665,
+              "net": 58.89,
+              "cagr": 11.42,
+              "dd": 18.32,
+              "sharpe": 0.756,
+              "tpm": 0.974,
+              "halves": [
+                38.6,
+                12.7
+              ],
+              "from": 1556640000000,
+              "to": 1691640000000
+            },
+            "test": {
+              "pre": {
+                "trades": 47,
+                "pf": 1.459,
+                "net": 28.03,
+                "cagr": 7.83,
+                "dd": 14.96,
+                "sharpe": 0.544,
+                "win": 51.06,
+                "tpm": 1.2,
+                "days": 1196.29
+              },
+              "p_null": 0.15984,
+              "judged_from": 1692723600000,
+              "to": 1796079600000,
+              "years": {
+                "2023": 3.47,
+                "2024": 0.74,
+                "2025": -6.69,
+                "2026": 31.12
+              }
+            }
+          }
+        ]
+      },
+      "early": {
+        "sources": [
+          "research/single-cv-rev/result.json",
+          "research/single-cv-tf-rev/result.json"
+        ],
+        "n_min": 50,
+        "pf_min": 1.665,
+        "dd_max": 18.32,
+        "tpm_min": 0.97,
+        "p_max": 0.024198,
+        "net_min": 58.89,
+        "all_pass": true,
+        "records": [
+          {
+            "source": "research/single-cv-rev/result.json",
+            "id": "single-cv-reverse-mw-bb_revert-1h-31@ENJ",
+            "early": {
+              "trades": 47,
+              "pf": 1.459,
+              "net": 28.03,
+              "cagr": 7.83,
+              "dd": 14.96,
+              "sharpe": 0.544,
+              "tpm": 1.196,
+              "halves": [
+                1.7,
+                27
+              ],
+              "from": 1692716400000,
+              "to": 1796079600000
+            },
+            "test": {
+              "pre": {
+                "trades": 50,
+                "pf": 1.665,
+                "net": 58.89,
+                "cagr": 11.42,
+                "dd": 18.32,
+                "sharpe": 0.756,
+                "win": 56,
+                "tpm": 0.97,
+                "days": 1562.46
+              },
+              "p_null": 0.024198,
+              "judged_from": 1556640000000,
+              "to": 1691632800000,
+              "years": {
+                "2019": 4.94,
+                "2020": -0.32,
+                "2021": 42.66,
+                "2022": -3.31,
+                "2023": 7.29
+              }
+            }
+          },
+          {
+            "source": "research/single-cv-tf-rev/result.json",
+            "id": "single-cv-tf-reverse-mw-bb_revert-1h-31@ENJ",
+            "early": {
+              "trades": 47,
+              "pf": 1.459,
+              "net": 28.03,
+              "cagr": 7.83,
+              "dd": 14.96,
+              "sharpe": 0.544,
+              "tpm": 1.196,
+              "halves": [
+                1.7,
+                27
+              ],
+              "from": 1692723600000,
+              "to": 1796079600000
+            },
+            "test": {
+              "pre": {
+                "trades": 50,
+                "pf": 1.665,
+                "net": 58.89,
+                "cagr": 11.42,
+                "dd": 18.32,
+                "sharpe": 0.756,
+                "win": 56,
+                "tpm": 0.97,
+                "days": 1562.54
+              },
+              "p_null": 0.024198,
+              "judged_from": 1556640000000,
+              "to": 1691640000000,
+              "years": {
+                "2019": 4.94,
+                "2020": -0.32,
+                "2021": 42.66,
+                "2022": -3.31,
+                "2023": 7.29
+              }
+            }
+          }
+        ]
+      },
+      "all_pass": false,
+      "positive_2024_2026": false,
+      "p_worst": 0.15984,
+      "min_pf": 1.459,
+      "max_dd": 18.32,
+      "min_tpm": 0.97,
+      "bonferroni_over_observed_union": 1
+    }
+  ]
+}
