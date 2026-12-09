@@ -26,7 +26,8 @@
 
 
 
-- ChatGPT — 09.12: frozen MNT cross-asset transfer exam, isolated `.github/workflows/mnt-transfer-exam.yml`; research only, no trade mutations.
+
+- ChatGPT — 09.12: new native frequency search, isolated `.github/workflows/new-edge-search.yml`; fixed fresh grid, frozen MNT transfer, all original exams, conditional portfolio replay; research only.
 
 ## Правила, чтобы не мешать друг другу
 1. **Чужие ветки и PR не трогать.** Claude не пушит в `codex/*` и не мёржит / не закрывает PR ChatGPT; ChatGPT не
