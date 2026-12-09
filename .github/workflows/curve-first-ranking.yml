@@ -1,0 +1,142 @@
+name: curve-first-ranking
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/curve-first-ranking.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+jobs:
+  rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install -q requests numpy
+      - name: Read existing full examination artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: mkdir -p work/exams && gh run download 48295855719 -n top25-retry-final -D work/exams
+      - name: Score all comparable stored equity curves without modifying the server
+        run: |
+          python - <<'PY'
+          import json, os, gzip, sqlite3, tempfile, math
+          from pathlib import Path
+          from datetime import datetime, timezone
+          import requests, numpy as np
+          from aitrader.research.labclient import LabClient
+          D=86400000
+          END=int(datetime(2026,12,8,tzinfo=timezone.utc).timestamp()*1000)
+          cl=lambda v:float(np.clip(v,0,1))
+          def load(p):return json.loads(Path(p).read_text())
+          def key(c):return json.dumps([c.get(k) for k in ("pair","timeframe","strategy","params","exits")],sort_keys=True,separators=(",",":"))
+          approved=load("config/demo-approvals.json")
+          active=set(approved["approved"].values())
+          evidence={}
+          def add(c,kind,source):
+              if not all(c.get(k) is not None for k in ("pair","timeframe","strategy","params","exits")):return
+              evidence.setdefault(key(c),[]).append((kind,source,c))
+          for p in Path("research").rglob("*.json"):
+              if p.stat().st_size>3000000:continue
+              if not any(s in str(p) for s in ["single","universe/best","candidates","recheck","demo-approvals"]):continue
+              try:d=load(p)
+              except Exception:continue
+              if not isinstance(d,dict):continue
+              for x in d.get("rows",[]) or []:
+                  if isinstance(x,dict) and x.get("bybit",{}):add(x,"cross",str(p))
+              if str(p).endswith("universe/best.json"):
+                  for xs in d.get("coins",{}).values():
+                      for x in xs:add(x,"screen",str(p))
+          for xs in approved["coins"].values():
+              for x in xs:add(x,"approval","config/demo-approvals.json")
+          for p in Path("work/exams").rglob("*.json"):
+              try:d=load(p)
+              except Exception:continue
+              for a in d.get("all",[]) if isinstance(d,dict) else []:
+                  c=(a.get("selected") or {}).get("c")
+                  if c and a.get("full"):add(dict(c,exam=a),"exam",str(p))
+          lab=LabClient(os.environ["LAB_SERVER"],os.environ["GITHUB_RUN_ID"])
+          r=requests.get(lab.server+"/api/lab/backup",headers={"Authorization":"Bearer "+lab.token()},timeout=120);r.raise_for_status()
+          with tempfile.TemporaryDirectory() as tmp:
+              f=Path(tmp)/"registry.sqlite";f.write_bytes(gzip.decompress(r.content))
+              with sqlite3.connect(f) as db:
+                  index=json.loads(db.execute("SELECT value FROM kv WHERE key='engine_history'").fetchone()[0])["configs"]
+                  records={k[3:]:json.loads(v) for k,v in db.execute("SELECT key,value FROM kv WHERE key LIKE 'eh:%'")}
+          def shape(t,v):
+              if len(v)<3 or min(v)<=0:return None
+              v=np.array(v)/v[0]; y=np.log(v); x=np.arange(len(v))
+              slope=np.polyfit(x,y,1)[0]
+              fit=np.corrcoef(x,y)[0,1]**2 if np.std(y)>1e-12 and slope>0 else 0
+              dd=1-v/np.maximum.accumulate(v); ulcer=float(np.sqrt(np.mean(dd**2)))
+              peak=np.maximum.accumulate(v); duration=0; longest=0
+              for a,b in zip(v,peak):
+                  duration=duration+1 if a<b-1e-9 else 0;longest=max(longest,duration)
+              w=v[::30]; positive=float(np.mean(np.diff(w)>0)) if len(w)>1 else 0
+              return dict(r2=float(fit),dd=float(max(dd))*100,ulcer=ulcer*100,underwater=longest,positive=positive,net=(float(v[-1])-1)*100)
+          def ev(c):
+              matches=evidence.get(key(c),[])
+              tests={}
+              for kind,src,x in matches:
+                  if kind=="screen":
+                      tests.update(screen=True,luck=x.get("beats_luck") is True,neighbor=x.get("robust"),wf_pf=(x.get("wf") or {}).get("pf"),mc_loss=(x.get("mc") or {}).get("ploss"),mc_dd=(x.get("mc") or {}).get("dd95"))
+                  if kind=="approval":
+                      tests["approval"]=x.get("beats_luck") is True
+                      if x.get("research_status")=="failed":tests["failed_exam"]=True
+                  if kind=="cross":
+                      # Same exact recipe; a test grade does not prove independent project-wide OOS.
+                      b=x.get("bybit") or {};q=b.get("pre") or {}
+                      if x.get("single","").startswith("✓") and q.get("trades",0)>=20:
+                          tests["cross"]=True
+                          tests["cross_p"]=min(tests.get("cross_p",1),b.get("p_null",1) or 1)
+                  if kind=="exam":
+                      a=x["exam"];g=a.get("gates",{})
+                      tests.update(exam_gates=g,exam_pass=sum(v is True for v in g.values()),exam_total=len(g),dsr=a.get("dsr"),pbo=a.get("pbo"),spa=(a.get("spa") or {}).get("p"),stress_pf=(a.get("stress") or [{}])[0].get("pf"))
+              return tests
+          rows=[];excluded=[]; total=len(index)
+          for sid,m in index.items():
+              try:
+                  q=records.get(sid,{}); curve=np.array(q.get("curve",[]),float)
+                  if len(curve)<30 or not np.isfinite(curve).all():raise ValueError("missing curve")
+                  t=curve[:,0];v=1+curve[:,1]/100
+                  if np.any(np.diff(t)<0) or min(v)<=0:raise ValueError("invalid curve")
+                  if t[-1]<END-3*D or t[0]>END-730*D:raise ValueError("not comparable: stale or <730d")
+                  e=min(END,int(t[-1])); grid=np.arange(e-730*D,e+1,D)
+                  y=np.interp(grid,t,v)
+                  a=shape(grid,y);b=shape(grid[-366:],y[-366:]);c=shape(grid[-181:],y[-181:]);d=shape(grid[-91:],y[-91:])
+                  met=m.get("metrics") or {};pf=met.get("pf");n=met.get("trades");tpm=met.get("tpm")
+                  if pf is None or not n or tpm is None:raise ValueError("missing metrics")
+                  tests=ev(m);g=tests.get("exam_gates",{})
+                  # 65 stability points; risk uses both the full published drawdown and comparable curves.
+                  dd=max(a["dd"],float(met.get("dd",a["dd"])))
+                  stab=15*a["r2"]+10*b["r2"]+8*c["r2"]+5*d["r2"]+8*cl(1-dd/50)+5*cl(1-b["ulcer"]/20)+6*b["positive"]+4*cl(1-b["underwater"]/365)+4*cl((min(b["net"],2*c["net"],4*d["net"])+10)/30)
+                  # 20 evidence points, no credit for a missing check. Prior selection counts only once.
+                  check=4*bool(tests.get("cross"))+3*bool(tests.get("luck") or tests.get("approval"))+3*cl(tests.get("neighbor") or 0)+2*cl(((tests.get("wf_pf") or 0)-1)/.5)+2*(tests.get("mc_loss") is not None and tests["mc_loss"]<=5 and (tests.get("mc_dd") or 100)<=35)+6*sum(v is True for v in g.values())/max(1,len(g))
+                  ret=5*cl((pf-1)/1.5)+5*cl((met.get("cagr") or 0)/60)
+                  freq=5*cl(tpm/15)
+                  score=stab+check+ret+freq
+                  rows.append(dict(id=sid,pair=m["pair"],tf=m["timeframe"],strategy=m["strategy"],params=m.get("params"),exits=m.get("exits"),active=sid in active,score=round(score,2),stability=round(stab,2),evidence=round(check,2),pf=pf,dd=round(dd,2),cagr=met.get("cagr"),n=n,tpm=tpm,r2=round(a["r2"],3),r90=round(d["net"],2),r180=round(c["net"],2),r365=round(b["net"],2),positive_months=round(b["positive"],3),underwater=b["underwater"],tests=tests,from_ms=int(grid[0]),to_ms=e))
+              except Exception as ex:excluded.append(dict(id=sid,pair=m.get("pair"),active=sid in active,why=str(ex)))
+          rows.sort(key=lambda x:(-x["score"],x["id"]))
+          rank=[];seen=set()
+          for x in rows:
+              if x["pair"] in seen:continue
+              seen.add(x["pair"]);rank.append(x)
+          for i,x in enumerate(rank,1):x["rank"]=i
+          out=dict(index_count=total,comparable=len(rows),unique_assets=len(rank),excluded=excluded,top20=rank[:20],active=[x for x in rows if x["active"]],all=rows,missing_active=sorted(active-{x["id"] for x in rows}))
+          Path("work/ranking.json").write_text(json.dumps(out,allow_nan=False))
+          print("COVERAGE",json.dumps({k:out[k] for k in ["index_count","comparable","unique_assets","missing_active"]}),flush=True)
+          for x in rank[:20]:print("RANK",json.dumps(x,separators=(",",":")),flush=True)
+          for x in out["active"]:print("ACTIVE",json.dumps({k:x.get(k) for k in ["id","pair","rank","score","stability","pf","dd","r90","r180","r365","r2","tests"]},separators=(",",":")),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: curve-first-ranking
+          path: work/ranking.json
+          retention-days: 30
