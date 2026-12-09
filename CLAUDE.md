@@ -51,7 +51,8 @@ rules keep them from breaking each other and the live demo bot. History of every
   **Owner's explicit experimental exception, 09.12.2026:** the deployed roster is now 14 (the same 11 plus SOL
   `demo14-sol-rsi5-v1`, ETHFI `demo14-ethfi-climax-v1`, XRP `demo14-xrp-z52-v1`), 7x and 1/14. These three are
   Demo-only owner experiments with `beats_luck=false` and `research_status=failed`, not research passes. The normal
-  research gates stay unchanged; no other exception, automatic promotion, or roster change without the owner's word. The owner's `OWNER_DEMO` (UMA Bollinger, FLOKI) open nothing new; a new screen or search
+  research gates stay unchanged; no other exception, automatic promotion, or roster change without the owner's word.
+  **Superseding owner decision 09.12 21:19 Oslo:** «SOL, ETHFI, XRP и SUI убрать из демо торговли. Добавть только самых сильных несколько стратегий.» SOL/ETHFI/XRP/SUI are removed from new entries. Ten retained immutable strategies, pooled 1/10 at 7x; preserve open positions and history. No new candidate admitted without the original exam. The prior experimental entry allocation is revoked. The owner's `OWNER_DEMO` (UMA Bollinger, FLOKI) open nothing new; a new screen or search
   updates the evidence, never the roster. Earlier rosters (desks, top-100, core): `CHANGELOG.md`.
 - Add strategy families or genes to what trades during the observation period (22.11 → ≈ 13.12.2026). The owner's
   exceptions are research or shadow only – outside the search that feeds the desks, outside `src/**` except their

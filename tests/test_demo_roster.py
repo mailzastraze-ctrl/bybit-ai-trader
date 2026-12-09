@@ -1,4 +1,4 @@
-"""The deployed demo roster (config/demo-approvals.json) builds the owner's 11 champions and three explicit experiments.
+"""The deployed demo roster (config/demo-approvals.json) builds the owner's ten retained strategies, with four removed from entries.
 
 Owner, 07.12.2026 16:48 (Осло): «Заменить только MNT на новую конфигурацию. Сохранить остальные 10 стратегий, плечо 7× и
 текущую экономику. На 8× не переходить. Не трогать существующие открытые позиции.»
@@ -25,7 +25,8 @@ TEN = {"SKL/USDT:USDT": "uni-eb6b2d45c0", "VET/USDT:USDT": "uni-0050e75726", "OG
        "CHZ/USDT:USDT": "uni-37e8f3e735", "ZEC/USDT:USDT": "uni-2aa1811082", "BNB/USDT:USDT": "uni-9a82e0b46f",
        "SUI/USDT:USDT": "uni-b5a61aa27d"}
 EXPERIMENTS = {r["pair"]: r["id"] for r in candidate_rows()}
-ROSTER = {**TEN, "MNT/USDT:USDT": NEW_MNT, **EXPERIMENTS}
+REMOVED = {**EXPERIMENTS, "SUI/USDT:USDT": TEN["SUI/USDT:USDT"]}
+ROSTER = {p: sid for p, sid in {**TEN, "MNT/USDT:USDT": NEW_MNT}.items() if p not in REMOVED}
 
 
 @pytest.fixture
@@ -43,7 +44,8 @@ def env(tmp_path, monkeypatch):
 def test_only_mnt_changed_the_other_ten_and_7x_stay():
     doc = json.loads((ROOT / "config" / "demo-approvals.json").read_text())
     assert doc["approved"] == ROSTER
-    assert doc["experimental"]["approved"] == EXPERIMENTS
+    assert doc["experimental"]["approved"] == {}
+    assert doc["removals"]["retired_from_entries"] == REMOVED
     for exact in candidate_rows():
         row = doc["coins"][exact["pair"]][0]
         assert all(row[k] == v for k, v in exact.items())
@@ -66,11 +68,10 @@ def test_manifest_admits_the_eleven_and_an_open_old_mnt_trade_keeps_its_own_rule
     man = life.build_manifest([{"enter_tag": OLD_MNT, "pair": "MNT/USDT:USDT"}], set(), False)
     entry = {(p, x.id) for x in man.sleeves if x.accept_entries for p in x.pairs}
     assert entry == set(ROSTER.items())
-    assert len(man.entry_pairs()) == 14
-    for pair, sid in EXPERIMENTS.items():
-        sl = man.by_id(sid)
-        assert sl.family == "demo14_frozen" and sl.pairs == [pair]
-        assert "exam failed" in sl.note
+    assert len(man.entry_pairs()) == 10
+    for pair, sid in REMOVED.items():
+        assert pair not in man.entry_pairs()
+        assert man.by_id(sid) is None or not man.by_id(sid).accept_entries
     new = man.by_id(NEW_MNT)
     assert new.family == "external_frozen" and new.timeframe == "2h" and new.pairs == ["MNT/USDT:USDT"]
     held = man.by_id(OLD_MNT)                    # the open trade ends on its own entry rules' exits
@@ -84,6 +85,8 @@ def test_experiment_does_not_generalize_research_gate(env, monkeypatch, corrupt)
     doc = json.loads((ROOT / "config" / "demo-approvals.json").read_text())
     pair = "SOL/USDT:USDT"
     row = doc["coins"][pair][0]
+    doc["approved"][pair] = row["id"]
+    doc["experimental"]["approved"][pair] = row["id"]
     if corrupt == "remove":
         doc["experimental"]["approved"].pop(pair)
     elif corrupt == "recipe":
@@ -97,3 +100,18 @@ def test_experiment_does_not_generalize_research_gate(env, monkeypatch, corrupt)
     monkeypatch.setattr(demo_approvals, "snapshot", lambda _: doc)
     with pytest.raises(ValueError, match="Invalid approval"):
         Lifecycle(s, reg).build_manifest([], set(), False)
+
+
+@pytest.mark.parametrize("pair,sid", list(REMOVED.items()))
+def test_removed_strategy_retains_open_position_exit_rules(env, pair, sid):
+    s, reg = env
+    life = Lifecycle(s, reg)
+    doc = demo_approvals.snapshot(s.config_dir)
+    row = next(c for c in doc["coins"][pair] if c["id"] == sid)
+    frozen = life.ensure_universe_strategy(row)
+    man = life.build_manifest([{"enter_tag": sid, "pair": pair}], set(), False)
+    held = man.by_id(sid)
+    assert held is not None and held.stage == "closing" and not held.accept_entries
+    assert held.params == frozen["params"] and held.timeframe == row["timeframe"]
+    assert pair not in man.entry_pairs()
+    assert set(man.entry_pairs()) == set(ROSTER)

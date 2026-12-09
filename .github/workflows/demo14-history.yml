@@ -44,7 +44,8 @@ jobs:
           configs=[]
           for cfg in candidate_rows():
               pair,tf,sid=cfg["pair"],cfg["timeframe"],cfg["id"]
-              assert doc["approved"][pair]==sid
+              # Archived experimental strategies still get their historical charts after removal.
+              assert doc["approved"].get(pair) in (None,sid)
               record=next(r for r in doc["coins"][pair] if r["id"]==sid)
               assert all(record[k]==v for k,v in cfg.items()) and record["beats_luck"] is False
               sym=pair.split("/")[0]+"USDT"
