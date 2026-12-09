@@ -15,6 +15,7 @@
 ## Сейчас работает
 Перед началом изменений агент пишет здесь одну строку и коммитит в `main` (только этот файл, `[skip ci]`); в конце
 работы удаляет её. Строка старше 3 часов считается брошенной.
+- ChatGPT, 17:27 (09.12), план: изолированный адаптер demo14 (SOL/ETHFI/XRP) в codex/demo14-compat; `families/demo14.py`, `families/__init__.py`, `research/screen.py`, `demo14_data.py`, `ft/strategies/AIPortfolio.py`, `observe.py`, тесты. Не трогаю ftbase.py, riskcore.py, CHANGELOG.md из #130/#145, config, демо.
 - Claude-цикл, 00:58 (08.12), план: Автолаб — простые слова в отчёте и карточке пульта (без T/V/R1/R2/PF и кодов генов),
   файлы: `screener/auto/report.js`, `src/aitrader/web/static/autolab.js`, `tests/test_autolab.py`, `CHANGELOG.md`
 
