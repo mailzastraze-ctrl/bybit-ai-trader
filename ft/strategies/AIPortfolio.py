@@ -122,6 +122,13 @@ class AIPortfolio(PortfolioBase):
                         enter = False
         return super().should_exit(trade, rate, current_time, enter=enter, exit_=exit_, **kwargs)
 
+    def confirm_trade_entry(self, pair, order_type, amount, rate, time_in_force,
+                            current_time, entry_tag, side, **kwargs):
+        if entry_tag in FROZEN_IDS and self.config.get("exchange", {}).get("demo_trading") is not True:
+            return False
+        return super().confirm_trade_entry(pair, order_type, amount, rate, time_in_force,
+                                           current_time, entry_tag, side, **kwargs)
+
     def custom_exit(self, pair, trade, current_time, current_rate, current_profit, **kwargs):
         reason = super().custom_exit(pair, trade, current_time, current_rate, current_profit, **kwargs)
         # Original candidate backtest has maxBars=0 (no time exit). Keep all stop/TP logic.

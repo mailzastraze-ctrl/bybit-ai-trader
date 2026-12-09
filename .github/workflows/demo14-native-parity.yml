@@ -1,0 +1,37 @@
+name: demo14-native-parity
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/demo14-native-parity.yml']
+permissions:
+  contents: read
+  id-token: write
+  actions: read
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  ADAPTER_SHA: a86fd58a811ca318924ccf45781bf9689596c1d1
+  PYTHONPATH: adapter/src:adapter/ft/strategies:adapter/tests/ftstub
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
+        with:
+          ref: a86fd58a811ca318924ccf45781bf9689596c1d1
+          path: adapter
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.13'}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography
+      - name: Archived flow
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download 48056489831 -n flow-cache-13 -n flow-cache-9 -n flow-cache-16 -D work/flow
+      - run: python research/demo14/native_parity.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo14-native-parity
+          path: work/demo14-parity.json
+          retention-days: 14
