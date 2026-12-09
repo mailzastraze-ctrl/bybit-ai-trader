@@ -26,6 +26,8 @@
 
 
 
+- ChatGPT — 09.12: frozen MNT cross-asset transfer exam, isolated `.github/workflows/mnt-transfer-exam.yml`; research only, no trade mutations.
+
 ## Правила, чтобы не мешать друг другу
 1. **Чужие ветки и PR не трогать.** Claude не пушит в `codex/*` и не мёржит / не закрывает PR ChatGPT; ChatGPT не
    пушит в `claude/*` и не мёржит / не закрывает PR Claude. Замечания к чужой работе — в журнал.
