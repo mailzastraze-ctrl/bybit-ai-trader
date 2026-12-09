@@ -35,6 +35,7 @@
 
     function segOf(t) {
       const d = st.d;
+      if (d.experimental) return null;
       if (d.screen_at && t.t0 >= d.screen_at) return "after";
       if (d.holdout_from && t.t0 >= d.holdout_from) return "check";
       return d.source === "engine" ? "search" : null;
@@ -54,7 +55,9 @@
       let eq = 1; const cum = new Map();
       for (const t of [...d.trades].sort((a, b) => a.t0 - b.t0)) { eq *= 1 + (+t.ret || 0); cum.set(t, (eq - 1) * 100); }
       st.cum = cum;
-      const src = d.source === "engine"
+      const src = d.experimental
+        ? `Эксперимент владельца · исследовательский экзамен не пройден. Точные сигналы торговой стратегии, полная история Bybit после прогрева: ${esc(d.timeframe || "")}, ${fmtDay(d.from)} — ${fmtDay(d.to)}. Индивидуальный бэктест 1x, не портфель 7x; комиссии, проскальзывание и фандинг учтены.`
+        : d.source === "engine"
         ? `Движок отбора — тот же, с теми же параметрами и выходами, что дал цифры в «Монетах», на свечах Bybit до последней закрытой: ${esc(d.timeframe || "")}, ${fmtDay(d.from)} — ${fmtDay(d.to)}. Весь капитал в каждой сделке, плечо 1x, комиссии Bybit, проскальзывание и фандинг учтены.`
         : `Freqtrade, тот же код, что торгует на демо: ${fmtDay(d.from)} — ${fmtDay(d.to)}${(d.pairs || []).length > 1 && !d.pair ? `, монеты: ${esc(d.pairs.map((p) => p.split("/")[0]).join(", "))}` : ""}. Доходность сделки — на позицию; кривая — как если бы весь капитал был в каждой сделке.`;
       const tiles = [
@@ -69,6 +72,8 @@
       const segs = (d.segments || []).filter((g) => g.trades || g.key !== "after");
       root.innerHTML = `
         <div class="bt-src">${src}</div>
+        ${d.experimental ? `<div class="bt-note">Параметры: ${esc(JSON.stringify(d.params || {}))} · выходы: ${esc(JSON.stringify(d.exits || {}))}</div>
+          <div class="bt-note">Комиссии: ${nf(e.fees, 2)}% от стартового капитала · фандинг: ${nf(e.funding, 2)}% · Sharpe: ${nf(e.sharpe, 2)}</div>` : ""}
         <div class="bt-tiles">${tiles.map(([k, v, sub]) => `<div><span>${k}</span><b class="${k === "Доходность" || k === "Средняя сделка" ? cls(k === "Доходность" ? s.net : s.avg) : ""}">${v}</b><i>${sub}</i></div>`).join("")}</div>
         ${segs.length ? `<table class="bt-seg"><thead><tr><th class="nosort">Отрезок</th><th class="nosort">Период</th><th class="r nosort">Сделок</th><th class="r nosort">PF</th><th class="r nosort">Прибыльных</th><th class="r nosort">Доходность</th><th class="r nosort">Просадка</th></tr></thead><tbody>
           ${segs.map((g) => `<tr><td>${esc(g.label)}</td><td class="dim">${fmtDay(g.from)} — ${g.key === "after" && !g.trades ? "сейчас" : fmtDay(g.to)}</td><td class="r num">${g.trades}</td>
@@ -82,7 +87,7 @@
           <span class="bt-f">${[["all", "все"], ["long", "лонги"], ["short", "шорты"], ["win", "прибыльные"], ["loss", "убыточные"]]
             .map(([k, v]) => `<button data-f="${k}" class="${st.f === k ? "on" : ""}">${v}</button>`).join("")}<button data-csv="1">CSV ⇩</button></span></div>
         <div class="bt-tw" id="bt-${esc(st.sid)}"><table><thead><tr><th class="r">№</th><th>Вход</th><th>Сторона</th><th class="r">Цена входа</th><th>Выход</th><th class="r">Цена выхода</th>
-          <th class="r">Держали</th><th class="r">Результат</th><th class="r">Итого</th><th>Причина выхода</th>${d.source === "engine" ? "<th>Отрезок</th>" : ""}${!d.pair && (d.pairs || []).length > 1 ? "<th>Монета</th>" : ""}</tr></thead><tbody></tbody></table></div>`;
+          <th class="r">Держали</th><th class="r">Результат</th><th class="r">Итого</th><th>Причина выхода</th>${d.source === "engine" && !d.experimental ? "<th>Отрезок</th>" : ""}${!d.pair && (d.pairs || []).length > 1 ? "<th>Монета</th>" : ""}</tr></thead><tbody></tbody></table></div>`;
       root.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { st.f = b.dataset.f; root.querySelectorAll("[data-f]").forEach((x) => x.classList.toggle("on", x === b)); rows(); });
       root.querySelector("[data-csv]").onclick = csv;
       rows(); curve();
@@ -106,7 +111,7 @@
           <td class="r num" data-v="${(t.t1 || 0) - t.t0}">${dur((t.t1 || 0) - t.t0)}</td>
           <td class="r num ${cls(t.ret)}" data-v="${t.ret}">${pc(t.ret * 100, 2)}</td>
           <td class="r num ${cls(st.cum.get(t))}" data-v="${st.cum.get(t)}">${pc(st.cum.get(t), 1)}</td>
-          <td>${esc(R[t.why] || t.why || "—")}</td>${d.source === "engine" ? `<td class="dim">${SEG[sg] || "—"}</td>` : ""}${multi ? `<td>${esc(String(t.pair || "").split("/")[0])}</td>` : ""}</tr>`;
+          <td>${esc(R[t.why] || t.why || "—")}</td>${d.source === "engine" && !d.experimental ? `<td class="dim">${SEG[sg] || "—"}</td>` : ""}${multi ? `<td>${esc(String(t.pair || "").split("/")[0])}</td>` : ""}</tr>`;
       }).join("") || `<tr><td colspan="11" class="dim">Нет сделок в этом фильтре.</td></tr>`;
       body.querySelectorAll("tr[data-n]").forEach((tr) => tr.onclick = () => {
         st.sel = +tr.dataset.n; body.querySelectorAll("tr.sel").forEach((x) => x.classList.remove("sel")); tr.classList.add("sel");

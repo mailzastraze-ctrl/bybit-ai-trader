@@ -206,8 +206,11 @@ def company(reg, system: dict | None, book: dict | None, positions_available: bo
                               and c.get("research_status") == "failed"), {})
             main, recent = match.get("A") or {}, match.get("B") or {}
             history = histories.get(row["id"]) or {}
-            if not main and history.get("pair") == row["pair"] and history.get("timeframe") == row.get("timeframe"):
-                main, recent = history.get("metrics") or {}, history.get("recent") or {}
+            same_history = history.get("pair") == row["pair"] and history.get("timeframe") == row.get("timeframe")
+            exact_experiment = (experimental and match and history.get("params") == match.get("params")
+                                and history.get("exits") == match.get("exits"))
+            if same_history and (not main or exact_experiment) and history.get("metrics"):
+                main, recent = history["metrics"], history.get("recent") or {}
             rows.append({
                 "coin": row["coin"], "id": row["id"], "method": row["method"], "timeframe": row.get("timeframe"),
                 "experimental": experimental, "research_status": "failed" if experimental else None,
