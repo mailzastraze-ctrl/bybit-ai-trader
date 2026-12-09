@@ -21,6 +21,8 @@
 
 
 
+- ChatGPT — 09.12: история графиков SOL/ETHFI/XRP, отдельный research-only workflow `.github/workflows/demo14-history.yml`, без изменения торговли.
+
 ## Правила, чтобы не мешать друг другу
 1. **Чужие ветки и PR не трогать.** Claude не пушит в `codex/*` и не мёржит / не закрывает PR ChatGPT; ChatGPT не
    пушит в `claude/*` и не мёржит / не закрывает PR Claude. Замечания к чужой работе — в журнал.
