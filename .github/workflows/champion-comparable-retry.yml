@@ -1,0 +1,99 @@
+name: champion-comparable-retry
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/champion-comparable-retry.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3]
+      max-parallel: 2
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography arch
+      - name: Freeze candidates and preserve exact gates
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          P=Path("research/top25-exam")
+          # Frozen archive screen: PF>=1.6 across eras, >=30 trades, DD<=30%, positive 2024/25/26, p<=.05; exact prior exam duplicates excluded. IOST from exact two-way selection; JST and OG controls. No new independent data.
+          ids={
+           "single1h-forward-mw-rsi_revert-1h-1513@KNC": "research/single1h/result.json",
+           "single15m-forward-mw-rsi_revert-15m-1905@ALGO": "research/single15m/result.json",
+           "single1h-forward-mw-rsi_revert-1h-1257@COTI": "research/single1h/result.json",
+           "single-cv-tf-forward-mw-bb_revert-2h-241@JST": "research/single-cv-tf/result.json"
+          }
+          pairs={}
+          for sid,source in ids.items():
+           d=json.loads(Path(source).read_text())
+           rows=d.get("rows") or [x for xs in d["coins"].values() for x in xs]
+           c=next(x for x in rows if x.get("id")==sid)
+           pairs[c["pair"]]=[{k:c[k] for k in ("pair","id","strategy","timeframe","params","exits")}]
+          Path("work").mkdir(exist_ok=True)
+          Path("work/inventory.json").write_text(json.dumps(dict(pairs=pairs,configs=4446,originalAssetMultiplicity=266)))
+          p=P/"exam.js";s=p.read_text()
+          def rep(s,a,b):
+           assert s.count(a)==1,(a,s.count(a))
+           return s.replace(a,b)
+          s=rep(s,"N=Object.keys(inv.pairs).length,alpha=g.alpha/N","N=Math.max(inv.originalAssetMultiplicity||0,Object.keys(inv.pairs).length),alpha=g.alpha/N")
+          s=rep(s,"const selected=ranked[0],c=selected.c;","const selected=map.get(key(seeds[0])); if(!selected)throw Error('exact candidate missing'); const c=selected.c;")
+          s=rep(s,"if(!ranked.length){fs.writeFileSync(out,JSON.stringify(report));console.log('NO DISCOVERY SURVIVOR',pair,configs.length);process.exit(0);}","if(!map.has(key(seeds[0]))){fs.writeFileSync(out,JSON.stringify(report));console.log('EXACT CANDIDATE INVALID',pair);process.exit(0);}")
+          s=rep(s,"const gates={historyFromLaunch:","const gates={discovery:!!selected.eligible,historyFromLaunch:")
+          s=rep(s,"Object.assign(report,{full,holdout:ho,stress,", "Object.assign(report,{curveR2:S.steadiness(z.bt.eq,1440/iv).r2,curve:Array.from(z.bt.eq).filter((_,j)=>j%(1440/iv)===0),curveTimes:d.t.slice(z.bt.from,z.bt.from+z.bt.eq.length).filter((_,j)=>j%(1440/iv)===0),trades:z.bt.trades||null,full,holdout:ho,stress,")
+          p.write_text(s)
+          p=P/"data.py";s=p.read_text()
+          s=rep(s,'            f=U.merge_funding(None,rates,launch)', '''            f=U.merge_funding(None,rates,launch)
+                      # Recover missing pages with bounded interval requests; never synthesize rates.
+                      holes=[]
+                      if not f["t"] or f["t"][0]>launch+2*D:holes.append((launch,(f["t"][0]-1) if f["t"] else END-1))
+                      holes.extend((a+1,b-1) for a,b in zip(f["t"],f["t"][1:]) if b-a>D)
+                      if f["t"] and f["t"][-1]<END-D:holes.append((f["t"][-1]+1,END-1))
+                      for lo,hi in holes:
+                          for st in range(lo,hi+1,7*D):
+                              page=relay.get("/v5/market/funding/history",{"category":"linear","symbol":sym,"startTime":st,"endTime":min(hi,st+7*D-1),"limit":200}).get("list",[])
+                              rates.extend(page)
+                      f=U.merge_funding(None,rates,launch)
+                      print("FUNDING COVERAGE",p,len(f["t"]),f["t"][:1],f["t"][-1:],max((b-a for a,b in zip(f["t"],f["t"][1:])),default=0),"recovered windows",len(holes),flush=True)''')
+          p.write_text(s)
+          # Runner-only retry of Bybit service errors. No synthetic candles or funding.
+          p=Path("src/aitrader/research/universe.py");s=p.read_text()
+          s=rep(s,"(10006, 10018):   # rate limit","(10006, 10018, 10016):   # transient server error or rate limit")
+          p.write_text(s)
+          print("FROZEN",json.dumps(pairs),flush=True)
+          PY
+          node --check research/top25-exam/exam.js
+      - run: python -m py_compile research/top25-exam/data.py src/aitrader/research/universe.py
+      - name: Native history and exact individual exam
+        run: python research/top25-exam/data.py ${{ matrix.shard }} 4
+      - name: Score original unchanged gates
+        if: always()
+        run: |
+          python research/top25-exam/report.py shard work/results
+          python - <<'PY'
+          import json,pathlib
+          for p in pathlib.Path("work/results").glob("*.json"):
+              a=json.loads(p.read_text())
+              print("REPLACEMENT",json.dumps({k:a.get(k) for k in ("pair","selected","full","holdout","stress","curveR2","gates","dsr","pbo","wf","cpcv","spa","qualified","error","missingFinalGates")}))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: champion-comparable-retry-${{ matrix.shard }}
+          path: work/results/
+          retention-days: 30
