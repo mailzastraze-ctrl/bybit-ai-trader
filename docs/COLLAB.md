@@ -15,6 +15,7 @@
 ## Сейчас работает
 Перед началом изменений агент пишет здесь одну строку и коммитит в `main` (только этот файл, `[skip ci]`); в конце
 работы удаляет её. Строка старше 3 часов считается брошенной.
+- ChatGPT-цикл, 22:47 (09.12), план: isolated frequent-strategy lane, three causal mechanisms, native research workflow; файлы: `.github/workflows/frequent-mechanisms.yml`, `docs/COLLAB.md`.
 - Claude-цикл, 00:58 (08.12), план: Автолаб — простые слова в отчёте и карточке пульта (без T/V/R1/R2/PF и кодов генов),
   файлы: `screener/auto/report.js`, `src/aitrader/web/static/autolab.js`, `tests/test_autolab.py`, `CHANGELOG.md`
 
