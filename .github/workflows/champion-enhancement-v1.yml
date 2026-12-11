@@ -1,0 +1,181 @@
+name: champion-enhancement-v1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/champion-enhancement-v1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Freeze one champion per coin, prefer active exact approval
+        run: |
+          python - <<'PY'
+          import json, sqlite3, gzip, urllib.request, os, pathlib, subprocess
+          from collections import defaultdict
+          P=pathlib.Path
+          P("work").mkdir(exist_ok=True)
+          approvals=json.loads(P("config/demo-approvals.json").read_text())
+          approved=set(approvals["approved"].values())
+          def key(c):
+              return json.dumps([c["pair"],c["strategy"],c["timeframe"],c["params"],c["exits"]],sort_keys=True,separators=(",",":"))
+          active=set()
+          for rows in approvals["coins"].values():
+              for c in rows:
+                  if c.get("id") in approved: active.add(key(c))
+          found={}; excluded=[]; sources=[]; unavailable=[]
+          def add(c,source,at):
+              if not isinstance(c,dict) or c.get("beats_luck") is not True:return
+              if not c.get("id") or not all(k in c for k in ("pair","strategy","timeframe","params","exits")):
+                  unavailable.append({"id":c.get("id"),"source":source,"reason":"missing exact recipe"});return
+              
+              if c["pair"].startswith("LIT/"):
+                  excluded.append({"id":c["id"],"reason":"known instrument identity error"});return
+              if not c["pair"].endswith("/USDT:USDT"):
+                  unavailable.append({"id":c["id"],"source":source,"reason":"not Bybit USDT linear"});return
+              k=key(c)
+              if k not in found:
+                  found[k]={x:c[x] for x in ("id","pair","strategy","timeframe","params","exits")}
+                  found[k]["aliases"]=[];found[k]["passEvidence"]=[];found[k]["quality"]=-1
+              m=c.get("A") or {}; q=c.get("calmar") or (c.get("cagr",0)/max(1,m.get("dd",100)))
+              q=float(q) if isinstance(q,(int,float)) else -1
+              if q>found[k]["quality"]:found[k]["quality"]=q
+              if c["id"] in approved:found[k]["id"]=c["id"];found[k]["active"]=True
+              v=found[k]
+              if c["id"] not in v["aliases"]:v["aliases"].append(c["id"])
+              evidence={"source":source,"at":at,"id":c["id"]}
+              if evidence not in v["passEvidence"]:v["passEvidence"].append(evidence)
+          def ingest(d,source):
+              for rows in (d.get("coins") or {}).values():
+                  if isinstance(rows,list):
+                      for c in rows:add(c,source,d.get("created") or d.get("ts"))
+              for h in (d.get("pass_history") or {}).values():
+                  if isinstance(h,dict):add(h.get("result"),source,h.get("at"))
+          # Read-only live snapshot; never upload or print the database or token.
+          req=urllib.request.Request(os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]+"&audience=aitrader-lab",headers={"Authorization":"Bearer "+os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
+          tok=json.load(urllib.request.urlopen(req,timeout=30))["value"]
+          req=urllib.request.Request(os.environ["LAB_SERVER"]+"/api/lab/backup",headers={"Authorization":"Bearer "+tok})
+          P("work/live.sqlite").write_bytes(gzip.decompress(urllib.request.urlopen(req,timeout=90).read()))
+          with sqlite3.connect("file:work/live.sqlite?mode=ro",uri=True) as db:
+              row=db.execute("SELECT value FROM kv WHERE key='universe_screen'").fetchone()
+              if not row:raise RuntimeError("live universe_screen absent")
+              ingest(json.loads(row[0]),"live universe_screen/pass_history")
+          P("work/live.sqlite").unlink()
+          for path in ("research/universe/best.json","research/deep/best.json","config/demo-approvals.json"):
+              revs=subprocess.check_output(["git","log","--format=%H","--",path],text=True).splitlines()
+              for rev in revs:
+                  p=subprocess.run(["git","show",rev+":"+path],capture_output=True,text=True)
+                  if p.returncode:continue
+                  try:d=json.loads(p.stdout)
+                  except ValueError:continue
+                  ingest(d,path+"@"+rev[:12])
+          ingest(approvals,"current exact approval")
+          pairs=defaultdict(list)
+          for c in found.values():pairs[c["pair"]].append(c)
+          pairs={p:[max(cs,key=lambda c:(bool(c.get("active")),c["quality"],c["id"]))] for p,cs in pairs.items()}
+          assert all(p in pairs and pairs[p][0]["id"]==sid for p,sid in approvals["approved"].items())
+          out={"pairs":dict(sorted(pairs.items())),"configs":max(3995,len(found)),"originalAssetMultiplicity":max(266,len(found)),"exactCount":len(pairs),"archiveRecipes":len(found),"activeIDs":sorted(approved),"excluded":excluded,"unavailable":unavailable}
+          assert pairs,"no previous passes"
+          P("work/inventory.json").write_text(json.dumps(out))
+          print("FROZEN",len(pairs),"one champion per asset, including active",len(approved))
+          for p,rows in pairs.items():print(p,[(x["id"],x["strategy"],x["timeframe"]) for x in rows])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: champion-enhancement-inventory
+          path: work/inventory.json
+          retention-days: 30
+  exam:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography arch
+      - uses: actions/download-artifact@v4
+        with:
+          name: champion-enhancement-inventory
+          path: work
+      - name: Runner-only data adapter
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("research/top25-exam/data.py")
+          s=p.read_text()
+          s=s.replace("datetime(2026,12,9,tzinfo=timezone.utc)","datetime(2026,12,12,tzinfo=timezone.utc)")
+          s=s.replace('END-launch<PRO["gates"]["minHistoryDays"]*D','END-launch<180*D')
+          s=s.replace('research/top25-exam/exam.js','research/top25-exam/champion-enhancement.js')
+          p.write_text(s)
+          PY
+          python -m py_compile research/top25-exam/data.py
+          node --check research/top25-exam/champion-enhancement.js
+      - name: Native history, diagnostics and optimization
+        run: python research/top25-exam/data.py ${{ matrix.shard }} 8
+      - name: Score SPA and all strict gates
+        if: always()
+        run: python research/top25-exam/report.py shard work/results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: champion-enhancement-shard-${{ matrix.shard }}
+          path: work/results/
+          retention-days: 30
+  report:
+    needs: [inventory, exam]
+    if: always() && needs.inventory.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: champion-enhancement-inventory
+          path: work
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: champion-enhancement-shard-*
+          path: work/shards
+      - name: Compare original vs enhanced; no automatic admission
+        run: |
+          python - <<'PY'
+          import json,pathlib,os
+          P=pathlib.Path
+          inv=json.loads(P("work/inventory.json").read_text())
+          by={}
+          for f in P("work/shards").rglob("*.json"):
+              a=json.loads(f.read_text())
+              if "pair" in a:by[a["pair"]]=a
+          rows=[]
+          for p,cs in inv["pairs"].items():
+              a=by.get(p,{"pair":p,"error":"no completed result"})
+              a["original"]=cs[0];a["qualified"]=False
+              rows.append(a)
+          P("work/final").mkdir()
+          P("work/final/results.json").write_text(json.dumps({"inventory":inv,"all":rows}))
+          print("CHAMPIONS",len(rows),"diagnosed",sum(bool(x.get("baselineDiag")) for x in rows),"variants",sum(x.get("computed",0) for x in rows),"historical survivors",sum(x.get("historicalSurvivor") is True for x in rows))
+          for a in rows:
+              print("COMPARISON",json.dumps({"pair":a["pair"],"original":a["original"]["id"],"baseline":a.get("baselineHoldout"),"enhanced":a.get("holdout"),"recipe":(a.get("selected") or {}).get("c"),"failed":[k for k,v in (a.get("gates") or {}).items() if not v],"error":a.get("error"),"scoreError":a.get("scoreError")}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: champion-enhancement-final
+          path: work/final/
+          retention-days: 30
