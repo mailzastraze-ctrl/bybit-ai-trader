@@ -1,0 +1,129 @@
+name: champion-structural-v2
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/champion-structural-v2.yml']
+  workflow_dispatch:
+concurrency:
+  group: champion-structural-v2
+  cancel-in-progress: true
+permissions:
+  contents: read
+  id-token: write
+  actions: read
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: champion-enhancement-inventory
+          run-id: 48895947766
+          github-token: ${{ github.token }}
+          path: work
+      - name: Verify exact previous nineteen champions, no selection using holdout
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("work/inventory.json")
+          a=json.loads(p.read_text())
+          assert len(a["pairs"])==19 and all(len(x)==1 for x in a["pairs"].values())
+          a["previousRun"]=48895947766
+          p.write_text(json.dumps(a))
+          print("FROZEN 19 prior champions", [(k,v[0]["id"]) for k,v in a["pairs"].items()])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: champion-structural-inventory
+          path: work/inventory.json
+          retention-days: 30
+  exam:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography arch
+      - uses: actions/download-artifact@v4
+        with:
+          name: champion-structural-inventory
+          path: work
+      - name: Runner-only data adapter
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("research/top25-exam/data.py")
+          s=p.read_text()
+          s=s.replace("datetime(2026,12,9,tzinfo=timezone.utc)","datetime(2026,12,11,tzinfo=timezone.utc)")
+          s=s.replace('END-launch<PRO["gates"]["minHistoryDays"]*D','END-launch<180*D')
+          s=s.replace('research/top25-exam/exam.js','research/top25-exam/champion-structural.js')
+          p.write_text(s)
+          PY
+          python -m py_compile research/top25-exam/data.py
+          node --check research/top25-exam/champion-structural.js
+          node research/top25-exam/structural-signals.js
+      - name: Native history, structural entry and exit optimization
+        run: python research/top25-exam/data.py ${{ matrix.shard }} 8
+      - name: Score SPA and all strict gates
+        if: always()
+        run: python research/top25-exam/report.py shard work/results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: champion-structural-shard-${{ matrix.shard }}
+          path: work/results/
+          retention-days: 30
+  report:
+    needs: [inventory, exam]
+    if: always() && needs.inventory.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: champion-structural-inventory
+          path: work
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: champion-structural-shard-*
+          path: work/shards
+      - name: Compare original vs enhanced; no automatic admission
+        run: |
+          python - <<'PY'
+          import json,pathlib,os
+          P=pathlib.Path
+          inv=json.loads(P("work/inventory.json").read_text())
+          by={}
+          for f in P("work/shards").rglob("*.json"):
+              a=json.loads(f.read_text())
+              if "pair" in a:by[a["pair"]]=a
+          rows=[]
+          for p,cs in inv["pairs"].items():
+              a=by.get(p,{"pair":p,"error":"no completed result"})
+              a["original"]=cs[0];a["qualified"]=False
+              rows.append(a)
+          P("work/final").mkdir()
+          P("work/final/results.json").write_text(json.dumps({"inventory":inv,"all":rows}))
+          print("CHAMPIONS",len(rows),"diagnosed",sum(bool(x.get("baselineDiag")) for x in rows),"variants",sum(x.get("computed",0) for x in rows),"historical survivors",sum(x.get("historicalSurvivor") is True for x in rows))
+          for a in rows:
+              print("COMPARISON",json.dumps({"pair":a["pair"],"original":a["original"]["id"],"baseline":a.get("baselineHoldout"),"enhanced":a.get("holdout"),"recipe":(a.get("selected") or {}).get("c"),"failed":[k for k,v in (a.get("gates") or {}).items() if not v],"error":a.get("error"),"scoreError":a.get("scoreError")}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: champion-structural-final
+          path: work/final/
+          retention-days: 30
