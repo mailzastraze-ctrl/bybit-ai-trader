@@ -1,0 +1,192 @@
+name: archived-pass-exact-reexam
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/archived-pass-exact-reexam.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Freeze previous actual exam passes, exclude current exact approvals
+        run: |
+          python - <<'PY'
+          import json, sqlite3, gzip, urllib.request, os, pathlib, subprocess
+          from collections import defaultdict
+          P=pathlib.Path
+          P("work").mkdir(exist_ok=True)
+          approvals=json.loads(P("config/demo-approvals.json").read_text())
+          approved=set(approvals["approved"].values())
+          def key(c):
+              return json.dumps([c["pair"],c["strategy"],c["timeframe"],c["params"],c["exits"]],sort_keys=True,separators=(",",":"))
+          active=set()
+          for rows in approvals["coins"].values():
+              for c in rows:
+                  if c.get("id") in approved: active.add(key(c))
+          found={}; excluded=[]; sources=[]; unavailable=[]
+          def add(c,source,at):
+              if not isinstance(c,dict) or c.get("beats_luck") is not True:return
+              if not c.get("id") or not all(k in c for k in ("pair","strategy","timeframe","params","exits")):
+                  unavailable.append({"id":c.get("id"),"source":source,"reason":"missing exact recipe"});return
+              if c["id"] in approved or key(c) in active:return
+              if c["pair"].startswith("LIT/"):
+                  excluded.append({"id":c["id"],"reason":"known instrument identity error"});return
+              if not c["pair"].endswith("/USDT:USDT"):
+                  unavailable.append({"id":c["id"],"source":source,"reason":"not Bybit USDT linear"});return
+              k=key(c)
+              if k not in found:
+                  found[k]={x:c[x] for x in ("id","pair","strategy","timeframe","params","exits")}
+                  found[k]["aliases"]=[];found[k]["passEvidence"]=[]
+              v=found[k]
+              if c["id"] not in v["aliases"]:v["aliases"].append(c["id"])
+              evidence={"source":source,"at":at,"id":c["id"]}
+              if evidence not in v["passEvidence"]:v["passEvidence"].append(evidence)
+          def ingest(d,source):
+              for rows in (d.get("coins") or {}).values():
+                  if isinstance(rows,list):
+                      for c in rows:add(c,source,d.get("created") or d.get("ts"))
+              for h in (d.get("pass_history") or {}).values():
+                  if isinstance(h,dict):add(h.get("result"),source,h.get("at"))
+          # Read-only live snapshot; never upload or print the database or token.
+          req=urllib.request.Request(os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"]+"&audience=aitrader-lab",headers={"Authorization":"Bearer "+os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]})
+          tok=json.load(urllib.request.urlopen(req,timeout=30))["value"]
+          req=urllib.request.Request(os.environ["LAB_SERVER"]+"/api/lab/backup",headers={"Authorization":"Bearer "+tok})
+          P("work/live.sqlite").write_bytes(gzip.decompress(urllib.request.urlopen(req,timeout=90).read()))
+          with sqlite3.connect("file:work/live.sqlite?mode=ro",uri=True) as db:
+              row=db.execute("SELECT value FROM kv WHERE key='universe_screen'").fetchone()
+              if not row:raise RuntimeError("live universe_screen absent")
+              ingest(json.loads(row[0]),"live universe_screen/pass_history")
+          P("work/live.sqlite").unlink()
+          for path in ("research/universe/best.json","research/deep/best.json","config/demo-approvals.json"):
+              revs=subprocess.check_output(["git","log","--format=%H","--",path],text=True).splitlines()
+              for rev in revs:
+                  p=subprocess.run(["git","show",rev+":"+path],capture_output=True,text=True)
+                  if p.returncode:continue
+                  try:d=json.loads(p.stdout)
+                  except ValueError:continue
+                  ingest(d,path+"@"+rev[:12])
+          pairs=defaultdict(list)
+          for c in found.values():pairs[c["pair"]].append(c)
+          out={"pairs":dict(sorted(pairs.items())),"configs":max(3995,len(found)),"originalAssetMultiplicity":max(266,len(found)),"exactCount":len(found),"activeIDs":sorted(approved),"excluded":excluded,"unavailable":unavailable}
+          assert pairs,"no previous passes"
+          P("work/inventory.json").write_text(json.dumps(out))
+          print("FROZEN",len(found),"exact recipes",len(pairs),"assets; excluded active",len(approved))
+          for p,rows in pairs.items():print(p,[(x["id"],x["strategy"],x["timeframe"]) for x in rows])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archived-pass-inventory
+          path: work/inventory.json
+          retention-days: 30
+  exam:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography arch
+      - uses: actions/download-artifact@v4
+        with:
+          name: archived-pass-inventory
+          path: work
+      - name: Apply runner-only exact-candidate adapter; preserve original gates
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          P=Path("research/top25-exam")
+          def rep(s,a,b):
+              assert s.count(a)==1,(a,s.count(a))
+              return s.replace(a,b)
+          p=P/"exam.js";s=p.read_text()
+          s=rep(s,"N=Object.keys(inv.pairs).length,alpha=g.alpha/N","N=Math.max(inv.originalAssetMultiplicity||0,Object.keys(inv.pairs).length),alpha=g.alpha/N")
+          s=rep(s,"const bestFirst=[...map.values()].sort((a,b)=>b.rank-a.rank).slice(0,3);","const targetSeed=seeds.find(x=>x.id===process.env.EXACT_ID); const bestFirst=targetSeed&&map.has(key(targetSeed))?[map.get(key(targetSeed))]:[];")
+          s=rep(s,"if(!ranked.length){fs.writeFileSync(out,JSON.stringify(report));console.log('NO DISCOVERY SURVIVOR',pair,configs.length);process.exit(0);}","if(!targetSeed||!map.has(key(targetSeed))){report.targetID=process.env.EXACT_ID;report.error='exact recipe unsupported or invalid';fs.writeFileSync(out,JSON.stringify(report));process.exit(0);}")
+          s=rep(s,"const selected=ranked[0],c=selected.c;","const selected=map.get(key(targetSeed)),c=selected.c; report.targetID=process.env.EXACT_ID;")
+          s=rep(s,"const gates={historyFromLaunch:","const gates={discovery:!!selected.eligible,historyFromLaunch:")
+          p.write_text(s)
+          p=P/"data.py";s=p.read_text()
+          s=rep(s,"datetime(2026,12,9,tzinfo=timezone.utc)","datetime(2026,12,11,tzinfo=timezone.utc)")
+          s=rep(s,'            rc=subprocess.run(["node","research/top25-exam/exam.js",p,str(C),"work/inventory.json","work/results"]).returncode\n            if rc:raise RuntimeError("engine return "+str(rc))','''            for i,c in enumerate(pairs[p]):
+                  out=P("work/results")/(p.split("/")[0]+"-"+str(i))
+                  out.mkdir(parents=True,exist_ok=True)
+                  env={**os.environ,"EXACT_ID":c["id"]}
+                  try:
+                      rc=subprocess.run(["node","research/top25-exam/exam.js",p,str(C),"work/inventory.json",str(out)],env=env,timeout=1800).returncode
+                      if rc:raise RuntimeError("engine return "+str(rc))
+                      subprocess.run([sys.executable,"research/top25-exam/report.py","shard",str(out)],check=True)
+                  except Exception as e:
+                      (out/"failure.json").write_text(json.dumps({"pair":p,"targetID":c["id"],"error":str(e),"qualified":False}))''')
+          p.write_text(s)
+          PY
+          node --check research/top25-exam/exam.js
+          python -m py_compile research/top25-exam/data.py
+      - name: Full Bybit history and individual strict exams
+        run: python research/top25-exam/data.py ${{ matrix.shard }} 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: archived-pass-shard-${{ matrix.shard }}
+          path: work/results/
+          retention-days: 30
+  report:
+    needs: [inventory, exam]
+    if: always() && needs.inventory.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: archived-pass-inventory
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: archived-pass-shard-*
+          path: work/shards
+      - name: Report every frozen recipe; missing is not pass
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          P=pathlib.Path
+          inv=json.loads(P("work/inventory.json").read_text())
+          by={};errors={}
+          for f in P("work/shards").rglob("*.json"):
+              a=json.loads(f.read_text())
+              sid=a.get("targetID") or ((a.get("selected") or {}).get("c") or {}).get("id")
+              if sid:by[sid]=a
+              elif a.get("error"):errors[a.get("pair")]=a["error"]
+          rows=[]
+          for p,cs in inv["pairs"].items():
+              for c in cs:
+                  a=by.get(c["id"],{"pair":p,"error":errors.get(p,"no completed exact result")})
+                  a["recipe"]=c
+                  a["qualified"]=False
+                  rows.append(a)
+          P("work/final").mkdir()
+          P("work/final/results.json").write_text(json.dumps({"inventory":inv,"all":rows}))
+          print("EXACT",len(rows),"completed",sum(bool(x.get("full")) for x in rows),"historical survivors",sum(x.get("historicalSurvivor") is True for x in rows),"independently qualified 0")
+          for a in rows:
+              print("EXAM_RESULT",json.dumps({"id":a["recipe"]["id"],"pair":a["recipe"]["pair"],"full":a.get("full"),"holdout":a.get("holdout"),"failed":[k for k,v in (a.get("gates") or {}).items() if not v],"error":a.get("error"),"scoreError":a.get("scoreError")}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archived-pass-final
+          path: work/final/
+          retention-days: 30
