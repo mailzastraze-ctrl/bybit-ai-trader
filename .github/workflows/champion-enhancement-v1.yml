@@ -4,6 +4,9 @@ on:
     branches: [main]
     paths: ['.github/workflows/champion-enhancement-v1.yml']
   workflow_dispatch:
+concurrency:
+  group: champion-enhancement-v1
+  cancel-in-progress: true
 permissions:
   contents: read
   id-token: write
@@ -121,7 +124,7 @@ jobs:
           from pathlib import Path
           p=Path("research/top25-exam/data.py")
           s=p.read_text()
-          s=s.replace("datetime(2026,12,9,tzinfo=timezone.utc)","datetime(2026,12,12,tzinfo=timezone.utc)")
+          s=s.replace("datetime(2026,12,9,tzinfo=timezone.utc)","datetime.now(timezone.utc).replace(hour=0,minute=0,second=0,microsecond=0)")
           s=s.replace('END-launch<PRO["gates"]["minHistoryDays"]*D','END-launch<180*D')
           s=s.replace('research/top25-exam/exam.js','research/top25-exam/champion-enhancement.js')
           p.write_text(s)
