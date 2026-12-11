@@ -28,6 +28,10 @@
 <main>
   <!-- ======================= ОБЗОР ======================= -->
   <section class="card c12" data-tab="overview"><div class="brief"><div id="brief">Загрузка…</div><div class="att" id="attention"></div></div></section>
+  <section class="card c12" data-tab="overview strategies">
+    <h2>Состав Bybit Demo <span class="sub" id="demoNowSub"></span></h2>
+    <div id="demoNow"><div class="empty">Загрузка…</div></div>
+  </section>
   <section class="c12 kpis" id="kpis" data-tab="overview"></section>
   <section class="card c12" data-tab="overview" id="eqCard">
     <h2>Доходность системы по часам <span class="sub">только сделки системы · закрытые + открытые позиции по цене каждого часа · просадка от пика</span></h2>
@@ -40,29 +44,13 @@
     <div class="sub" id="pmLine" style="margin-top:4px;line-height:1.5"></div>
   </section>
   <section class="card c12" data-tab="overview strategies">
-    <h2>Стратегии на Bybit Demo <span class="sub" id="demoNowSub"></span></h2>
-    <div class="scroll" id="demoNow"><div class="empty">Загрузка…</div></div>
-  </section>
-  <section class="card c12" data-tab="overview strategies">
     <h2>Результаты Bybit Demo <span class="sub" id="coSub"></span></h2>
     <div id="company"><div class="empty">Загрузка…</div></div>
   </section>
-  <div class="group-title c12" data-tab="overview">Исследования <span>· лаборатории ищут и проверяют стратегии на истории — нажмите на строку, чтобы открыть детали</span></div>
   <section class="card c12" data-tab="overview">
-    <h2>Классика · известные правила на длинной истории <span class="sub">% в год, худшее падение, итог на 10 000 $ — нажмите на строку</span></h2>
-    <div id="clOverview"><div class="empty">Загрузка…</div></div>
-  </section>
-  <section class="card c12" data-tab="overview">
-    <h2>Поток и стакан · топ-100 с объёмами, потоком сделок, стаканом и OI <span class="sub">четыре чемпиона и недельный экзамен на неделях, которых отбор не видел</span></h2>
-    <div id="flOverview"><div class="empty">Загрузка…</div></div>
-  </section>
-  <section class="card c12" data-tab="overview">
-    <h2>Поиск v3 · умеет ли отбор выбирать и есть ли преимущество на всём рынке <span class="sub">экзамен отбора + 2 000 конфигураций на всех монетах, 7 проверок</span></h2>
-    <div id="s3Overview"><div class="empty">Загрузка…</div></div>
-  </section>
-  <section class="card c12" data-tab="overview">
-    <h2>Надёжные сигналы по всему рынку · лаборатория <span class="sub">одно правило на всех монетах Bybit, только сильные сигналы, 6 проверок на везение</span></h2>
-    <div id="evOverview"><div class="empty">Загрузка…</div></div>
+    <h2>Автолаб</h2>
+    <div id="alOverview"><div class="empty">Загрузка…</div></div>
+    <button type="button" class="btn" id="openLab">Отчёт лаборатории</button>
   </section>
 
   <!-- ======================= СТРАТЕГИИ ======================= -->
@@ -70,7 +58,7 @@
     <h2>Монеты и их стратегии <span class="sub" id="deskSub"></span></h2>
     <p class="dim" style="margin:0 0 10px;font-size:12.5px">Все цифры — на этой монете. Нажмите на строку — график монеты со сделками демо и бэктеста на истории.</p>
     <div class="toolbar"><input id="deskQ" class="search" placeholder="Поиск монеты…" autocomplete="off">
-      <span class="seg" id="deskF"><button data-f="all" class="on">Все</button><button data-f="demo">На демо сейчас</button><button data-f="pos">В позиции</button><button data-f="luck">Проходили проверку</button><button data-f="closed">С закрытыми сделками</button></span>
+      <span class="seg" id="deskF"><button data-f="all" class="on">Все</button><button data-f="demo">С допуском</button><button data-f="pos">В позиции</button><button data-f="luck">Проходили проверку</button><button data-f="closed">С закрытыми сделками</button></span>
       <span style="flex:1"></span><button class="btn" id="addCoin">+ Добавить монету</button><a class="btn" href="/explorer">Вся база стратегий ↗</a></div>
     <div id="desks"></div>
     <h2 style="margin:22px 0 4px" id="tradfiH">TradFi — акции, ETF, металлы, нефть</h2>
@@ -79,7 +67,11 @@
   </section>
 
   <!-- ======================= ЛАБОРАТОРИЯ ======================= -->
-  <div class="group-title c12" data-tab="lab">Направления поиска <span>· каждая лаборатория — свой способ искать преимущество, всё по клику</span></div>
+  <section class="card c12" data-tab="lab">
+    <h2>Автолаб</h2>
+    <div id="alLab"><div class="empty">Загрузка…</div></div>
+  </section>
+  <div class="group-title c12" data-tab="lab">Другие исследования</div>
   <section class="card c12" data-tab="lab">
     <h2>Классика · известные правила на самой длинной истории <span class="sub">биткоин и эфир с 2017, золото с 2019, крупные монеты и мемкоины — в простых единицах</span></h2>
     <div id="clLab"><div class="empty">Загрузка…</div></div>
@@ -137,7 +129,7 @@
 
   <!-- ======================= СДЕЛКИ ======================= -->
   <section class="card c12" data-tab="trades">
-    <h2>Кто торгует сейчас <span class="sub" id="slvSub"></span></h2>
+    <h2>Сделки по стратегиям <span class="sub" id="slvSub"></span></h2>
     <div class="scroll" id="sleeves"></div>
   </section>
   <section class="card c12" data-tab="trades">
@@ -158,5 +150,6 @@
 <script src="/static/search3.js"></script>
 <script src="/static/flow.js"></script>
 <script src="/static/classic.js"></script>
+<script src="/static/autolab.js"></script>
 </body>
 </html>

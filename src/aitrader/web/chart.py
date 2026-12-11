@@ -270,11 +270,14 @@ def backtest(reg: Registry, sid: str, pair: str | None = None) -> dict:
         trades = [_engine_trade(sid, r) for r in rec.get("trades") or []]
         curve = [[int(t), float(v) / 100.0] for t, v in rec.get("curve") or []]
         days = (m["to"] - m["from"]) / 86_400_000 if m.get("to") and m.get("from") else None
+        experimental = m.get("strategy") == "demo14_frozen"
         return head | {"pair": m.get("pair"), "timeframe": m.get("timeframe"), "source": "engine", "ts": m.get("ts"),
+                       "experimental": experimental, "research_status": "failed" if experimental else None,
                        "from": m.get("from"), "to": m.get("to"), "holdout_from": m.get("holdout_from"),
                        "screen_at": m.get("screen_at"), "params": m.get("params"), "exits": m.get("exits"),
                        "engine": m.get("metrics") or {}, "stats": stats([t["ret"] for t in trades], days),
-                       "segments": _segments(trades, m.get("from"), m.get("to"), m.get("holdout_from"), m.get("screen_at")),
+                       "segments": [] if experimental else _segments(
+                           trades, m.get("from"), m.get("to"), m.get("holdout_from"), m.get("screen_at")),
                        "trades": trades, "curve": curve, "reasons": REASONS}
     h = (reg.kv_get(HISTORY_KEY) or {}).get(sid) or {}
     pairs = h.get("pairs") or {}

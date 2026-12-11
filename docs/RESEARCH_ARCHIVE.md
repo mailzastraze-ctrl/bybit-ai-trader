@@ -12,3 +12,15 @@
 | `docs/preview/console.txt`, `control-room-phone.png`, `control-room.png`, `hq-analysts.png`, `hq-mission.png`, `hq-overview.png`, `hq-person-ceo.png`, `hq-person-research.png`, `hq-person-trader.png`, `hq-research.png`, `hq-trading.png` | Генерируемые файлы `docs/preview/`, около 6,4 МиБ в рабочем дереве. Новый прогон сохраняет только лог ошибок как артефакт CI на неделю. [Исходные файлы](https://github.com/mailzastraze-ctrl/bybit-ai-trader/tree/1744dcfeaf308bd688c4180b9c28f57902b0fcf3/docs/preview). |
 
 Запланированные лаборатории, торговые тесты, история сделок и результаты экзаменов продолжают обслуживать свои исходные сценарии. Изменения не переписывают историю Git.
+
+## Разовые прогоны декабря
+
+Обёртки завершённых запусков сняты с рабочего дерева. Их исходники доступны в [Git](https://github.com/mailzastraze-ctrl/bybit-ai-trader/tree/916c0caae2258a6b8a990d22864799b1a682729f/.github/workflows).
+
+| Путь | Результат |
+|---|---|
+| `compare-two-years.yml` | Историческое сравнение фиксированных составов и плеч. [Запуск](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/48270991701) |
+| `demo14-exact-gates.yml` | Замороженный исследовательский экзамен SOL, ETHFI и XRP. [Запуск](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/48367794157) |
+| `demo14-guard-replay.yml` | Разовая перепроверка портфеля. Прогон завершился ошибкой. [Запуск](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/48367892174) |
+| `demo14-native-parity.yml` | Сверка точных сигналов исследовательского и торгового движков. [Запуск](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/48355594370) |
+| `demo14-preflight.yml` | Проверка экспериментальной конфигурации, закрытой для новых входов. [Запуск](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/48301802010) |

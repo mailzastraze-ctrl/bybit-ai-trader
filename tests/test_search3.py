@@ -322,5 +322,5 @@ def test_search3_page_and_api(tmp_path, monkeypatch):
     ch = client.get("/api/chart/trades", params={"pair": "SOL/USDT:USDT", "sid": "s3-g0001"}, auth=a).json()
     assert ch["history"]["s3-g0001"]["trades"] and ch["labels"]["s3-g0001"]["method"] == "MACD 4h"
     html = client.get("/", auth=a).text
-    assert 'id="s3Lab"' in html and 'id="s3Overview"' in html and "/static/search3.js" in html
+    assert 'id="s3Lab"' in html and "/static/search3.js" in html
     assert "openDetail" in client.get("/static/search3.js").text

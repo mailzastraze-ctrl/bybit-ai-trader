@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-11 — Control room: Demo roster and Autolab results
+
+The overview puts the live manifest first, with separate entry and position statuses and direct links to each strategy's chart and history. Missing position data is marked as unavailable. The Autolab card displays the paired benchmark, the blind comparison on the sealed tail, and portfolio and forward outcomes. Detailed research reports are in the Laboratory tab. Imported SOL, ETHFI and XRP charts are available as archived experiments with the failed exam status and the same entry permissions. Five completed one-off workflow wrappers are in the Git archive.
+
 ## 2026-12-11 — Autolab: regimes, portfolio contribution and matched blind exams
 
 Research genomes can combine a prior event with a funding or higher-timeframe regime and use observed OI, volume per unit of ATR and momentum acceleration. Discovery rewards include stressed performance, 15–40 monthly trades and incremental portfolio quality. Each sealed exam retains the statistical verdict and a separate portfolio decision against the exact approved roster. Transfers use pre-cutoff asset similarity. Recent failed regions reduce guided spending while blind exploration continues. The paired mode of autolab-bench runs the previous Autolab revision against the current one on observed and null histories. See `docs/AUTOLAB.md`.
