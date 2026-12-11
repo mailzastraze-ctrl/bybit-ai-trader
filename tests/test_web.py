@@ -219,6 +219,27 @@ def test_owner_backtests_show_up_under_the_active_demo_rules(client, monkeypatch
         result = client.get("/api/backtest", params={"sid": sid, "pair": data["pair"]}, auth=auth).json()
         assert result["source"] == "engine" and len(result["trades"]) == data["metrics"]["trades"] and result["curve"]
 
+    retired = [row for rows in approvals["coins"].values() for row in rows if row.get("family") == "demo14_frozen"]
+    assert len(retired) == 3
+    imported = [
+        {**row, "strategy": row["family"], "ok": True, "from": 1000, "to": 86400000 * 400, "holdout_from": 2000,
+         "metrics": {"trades": 1, "pf": 2.5, "tpm": 3.2, "dd": 8.4, "win": 60, "cagr": 21},
+         "trades": [[1000, 2000, 0, 100, 101, 1, "tp", .1, .01, 1]], "curve": [[1000, 0], [2000, 1]]}
+        for row in retired
+    ]
+    assert store_engine_history(reg, {"results": imported}) == 3
+    desks = client.get("/api/desks", auth=auth).json()
+    picks = {p["id"]: p for d in desks["desks"] for p in d["picks"]}
+    assert set(desks["trading_now"]) == set(approvals["approved"])
+    for row in retired:
+        pick = picks[row["id"]]
+        assert pick["experimental"] and pick["research_status"] == "failed"
+        assert not pick["demo_active"] and not pick["luck"] and pick["passed_at"] is None
+        assert pick["pf"] == 2.5 and pick["per_month"] == 3.2 and pick["timeframe"] == row["timeframe"]
+        backtest = client.get("/api/backtest", params={"sid": row["id"], "pair": row["pair"]}, auth=auth).json()
+        assert backtest["experimental"] and not backtest["segments"]
+        assert backtest["trades"] and backtest["curve"] and backtest["params"] == row["params"]
+
 
 def test_event_lab_page_api_and_chart(client):
     """Owner, 29.11: every result of the market-wide event lab in the control room – hypotheses,

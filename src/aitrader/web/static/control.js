@@ -40,27 +40,33 @@ function setTab(t) {
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
   try { history.replaceState(null, "", "#" + t); } catch (e) { /* ignore */ }
   if (t === "strategies") api("/api/desks").then((d) => { S.desks = d; safe(renderDesks); }).catch(() => {});
-  if ((t === "lab" || t === "overview") && window.EventLab) EventLab.load(true);
-  if ((t === "lab" || t === "overview") && window.Search3) Search3.load(true);
-  if ((t === "lab" || t === "overview") && window.Flow) Flow.load(true);
-  if ((t === "lab" || t === "overview") && window.Classic) Classic.load(true);
+  if (t === "lab") {
+    window.EventLab?.load(true);
+    window.Search3?.load(true);
+    window.Flow?.load(true);
+    window.Classic?.load(true);
+  }
+  window.Autolab?.load();
   renderAll();
 }
 document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => setTab(b.dataset.t));
+$("#openLab")?.addEventListener("click", () => { setTab("lab"); window.scrollTo(0, 0); });
 
 // ---------------------------------------------------------------------------- шапка + KPI
 function renderHeader() {
   const ov = S.ov || {}, rs = S.rs || {};
-  chip("#chBot", ov.bot_up ? "good live" : "crit", ov.bot_up ? "Бот онлайн · Bybit Demo" : "Бот не отвечает");
+  if (S.err) chip("#chBot", "warn", "Данные бота недоступны");
+  else if (!S.ov) chip("#chBot", "", "Проверка связи с ботом");
+  else chip("#chBot", ov.bot_up ? "good live" : "crit", ov.bot_up ? "Бот онлайн · Bybit Demo" : "Бот не отвечает");
   const running = (rs.experiments || []).filter((e) => e.status === "running" && e.progress?.stage !== "evaluated").length;
   chip("#chLab", labActive() ? "good live" : rs.paused ? "warn" : "", labActive() ? `Лаборатория: ${running} ${plural(running, "опыт идёт", "опыта идут", "опытов идут")}` : rs.paused ? "Лаборатория на паузе" : "Лаборатория между прогонами");
   const ks = ov.kill_switch, paused = ov.entries_paused;
   chip("#chRisk", ks ? "crit" : paused ? "warn" : "good", ks ? "Аварийный стоп" : paused ? "Входы на паузе" : "Риск в норме");
-  S.updated = new Date();
-  if ($("#updClock")) $("#updClock").textContent = `обновлено ${S.updated.toLocaleTimeString("ru-RU")}`;
+  if (S.updated) $("#updClock").textContent = `обновлено ${S.updated.toLocaleTimeString("ru-RU", {timeZone: "Europe/Oslo"})}`;
 }
 function kpi(label, value, sub, k = "") { return `<div class="kpi"><div class="l">${esc(label)}</div><div class="v num ${k}">${value}</div><div class="s">${sub}</div></div>`; }
 function renderKpis() {
+  if (!S.ov) return;
   const ov = S.ov || {}, eq = (ov.equity || []).filter((r) => r.equity > 0), G = S.goals || {};
   const now = eq.at(-1)?.equity, dayAgo = eq.find((r) => new Date(r.ts).getTime() >= Date.now() - 864e5)?.equity;
   const ch = now && dayAgo ? now / dayAgo - 1 : null;
@@ -78,14 +84,15 @@ function renderKpis() {
              `${sy.open ? ` · открыто ${sy.open} (${sgnUsd(sy.open_pnl)})` : ""}` +
              `${sy.manual?.n ? `<br>вне статистики: закрыто вручную ${sy.manual.n} (${sgnUsd(sy.manual.pnl)})` : ""}` +
              `${sy.manual?.pending?.length ? ` · найдено вручную закрытых позиций, ещё не сверено: ${sy.manual.pending.length}` : ""}` +
-             `<br><span class="dim">только сделки системы с первой сделки текущей конфигурации (MNT, ${dShort(sy.since)}): без прошлых этапов, тестов, сделок, закрытых вручную, и чужих проектов на демо-счёте</span>`)
+             `<br><span class="dim">Системные сделки за указанный период</span>`)
        : kpi("Торговый капитал", usd(now, 0), ch == null ? "копим снимки" : `<span class="${cls(ch)}">${pct(ch)}</span> за 24ч`),
-    sy ? kpi("Демо-счёт целиком", usd(now, 0), "баланс всего счёта: в него входят и другие проекты на том же ключе — это не результат системы") : "",
+    sy ? kpi("Демо-счёт целиком", usd(now, 0), "Баланс счёта с учётом других проектов") : "",
     sy ? "" : ov.experiment?.since
       ? kpi("Эксперимент «монеты»", `<span class="${cls(ov.experiment.closed_pnl)}">${sgnUsd(ov.experiment.closed_pnl)}</span>`,
             `${ov.experiment.closed_count} закрытых сделок с ${new Date(ov.experiment.since).toLocaleString("ru-RU", {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"})} · за всё время ${sgnUsd(ov.closed_pnl)}`)
       : kpi("Результат на демо", `<span class="${cls(ov.closed_pnl)}">${sgnUsd(ov.closed_pnl)}</span>`, `${ov.closed_count ?? 0} закрытых сделок${tr.length ? ` · ${Math.round(wins / tr.length * 100)}% в плюс` : ""}`),
-    kpi("Сейчас в рынке", `${open.length} ${plural(open.length, "позиция", "позиции", "позиций")}`, `<span class="${cls(upnl)}">${sgnUsd(upnl)}</span> · ${nTrading} стратегий на ${coins} монетах`),
+    kpi("Сейчас в рынке", ov.demo_book?.open_positions == null ? "—" : `${ov.demo_book.open_positions} ${plural(ov.demo_book.open_positions, "позиция", "позиции", "позиций")}`,
+      (ov.demo_book?.open_positions == null ? "Данные о позициях недоступны" : `<span class="${cls(upnl)}">${sgnUsd(upnl)}</span>`) + ` · ${nTrading} стратегий на ${coins} монетах`),
   ].filter(Boolean).join("");
   const gs = G.goals || [];
   if ($("#mission")) $("#mission").textContent = `Миссия: найти, доказать и масштабировать реальные торговые преимущества на Bybit Demo — без подгонки и без выдуманных результатов.${gs.length ? ` Целей достигнуто: ${gs.filter((g) => g.progress >= 1).length} из ${gs.length}.` : ""}`;
@@ -95,7 +102,7 @@ const span = (ms) => { const m = Math.max(0, Math.round(ms / 60000)); if (m < 60
 const whenRu = (iso) => new Date(iso).toLocaleString("ru-RU", {weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"});
 
 // ---------------------------------------------------------------------------- компания в целом
-const BOOK_STATUS = {ready: ["Допущена · ждёт сигнал", "good"], paused: ["Входы на паузе", "warn"],
+const BOOK_STATUS = {ready: ["✓ Вход разрешён", "good"], paused: ["Входы на паузе", "warn"],
   syncing: ["Бот загружает список", "warn"], offline: ["Бот не отвечает", "crit"], closing: ["Только выход", "warn"]};
 function demoPosition(pos) {
   if (!pos) return "—";
@@ -107,19 +114,32 @@ function demoPosition(pos) {
 function renderDemoNow() {
   const el = $("#demoNow");
   if (!el || !["overview", "strategies"].includes(S.tab)) return;
-  const book = (S.tab === "strategies" ? S.desks?.demo_book : null) || S.ov?.demo_book;
-  if (!book) { el.innerHTML = `<div class="empty">Загрузка…</div>`; return; }
-  $("#demoNowSub").textContent = `${book.strategies} стратегий · ${book.pairs} монет с допуском · ` +
-    (book.open_positions == null ? "позиции недоступны" : `открыто позиций ${book.open_positions}`);
+  const book = S.ov?.demo_book || S.desks?.demo_book;
+  if (!book) { el.innerHTML = `<div class="empty">${S.err ? "Данные недоступны" : "Загрузка…"}</div>`; return; }
+  $("#demoNowSub").textContent = `${book.strategies} ${plural(book.strategies, "стратегия", "стратегии", "стратегий")} · ` +
+    `${book.pairs} ${plural(book.pairs, "монета", "монеты", "монет")} с допуском · ` +
+    (book.open_positions == null ? "позиции недоступны" : `открыто позиций ${book.open_positions}`) +
+    (S.err ? " · последний снимок" : "");
   const {rows = []} = book;
+  const occupied = new Set(rows.filter((r) => r.position).map((r) => r.pair));
   const sizing = book.funding_mode === "equal_margin" && book.pairs > 0
-    ? `<div class="conote">На новый вход 1/${book.pairs} капитала (${pct(book.margin_fraction, 2)}) в марже при плече до ${nf(book.target_leverage, 1)}×` +
+    ? `<div class="conote">На новый вход 1/${book.pairs} капитала (${nf(100 * book.margin_fraction, 1)}%) в марже при плече до ${nf(book.target_leverage, 1)}×` +
       (book.target_margin == null ? "" : ` · маржа около ${usd(book.target_margin, 0)} · номинал до ${usd(book.target_notional, 0)}`) +
       `.</div>` : "";
-  el.innerHTML = rows.length ? `<table><thead><tr><th>Монета</th><th>Стратегия</th><th>Таймфрейм</th><th>Новые входы</th><th>Позиция</th></tr></thead><tbody>` +
-    rows.map((r) => `<tr><td><b>${esc(r.coin)}</b></td><td>${r.id ? `<a href="/explorer#${encodeURIComponent(r.id)}">${esc(r.method)}</a>` : esc(r.method)}</td>` +
-      `<td>${esc(r.timeframe || "—")}</td><td>${pill(...(BOOK_STATUS[r.status] || ["Нет допуска", ""]))}</td><td>${demoPosition(r.position)}</td></tr>`).join("") +
-    `</tbody></table>${sizing}` : `<div class="empty">${book.state === "offline" ? "Бот не отвечает" : "В списке демо пока нет стратегий"}.</div>`;
+  el.innerHTML = rows.length ? `<div class="scroll"><table class="demo-roster"><thead><tr><th>Монета</th><th>Стратегия</th><th>Новые входы</th><th>Позиция</th></tr></thead><tbody>` +
+    rows.map((r, i) => {
+      const status = r.admits_entry && S.err ? ["Статус не обновился", "warn"] : BOOK_STATUS[r.status] || ["Нет допуска", ""];
+      const position = r.position ? demoPosition(r.position) : book.open_positions == null ? "Нет данных" :
+        occupied.has(r.pair) ? "У другой стратегии" : "—";
+      const method = r.id ? `<a href="/explorer#${encodeURIComponent(r.id)}">${esc(r.method)}</a>` : esc(r.method);
+      return `<tr><td><b>${esc(r.coin)}</b><button type="button" class="btn demo-chart" data-roster-chart="${i}" aria-label="График ${esc(r.coin)}">График</button></td>` +
+        `<td>${method} <span class="dim">${esc(r.timeframe || "")}</span></td><td>${pill(...status)}</td><td>${position}</td></tr>`;
+    }).join("") + `</tbody></table></div>${sizing}` :
+    `<div class="empty">${book.state === "offline" ? "Бот не отвечает" : "В списке демо пока нет стратегий"}.</div>`;
+  el.querySelectorAll("[data-roster-chart]").forEach((button) => button.onclick = () => {
+    const row = rows[Number(button.dataset.rosterChart)];
+    openChart(row.pair, {sid: row.id, tf: row.timeframe || "1h", title: row.method});
+  });
 }
 
 function renderCompany() {
@@ -175,6 +195,7 @@ function renderCompany() {
 
 // ---------------------------------------------------------------------------- сводка + внимание
 function renderBrief() {
+  if (!S.ov && !S.err) return;
   if (S.tab !== "overview") return;
   const ov = S.ov || {}, rs = S.rs || {}, fw = S.fw || {}, sc = S.scr || {}, ctx = S.ctx || {};
   const open = ov.open_trades || [], upnl = open.reduce((a, t) => a + (+t.profit_abs || 0), 0);
@@ -207,7 +228,7 @@ function renderBrief() {
       ${ov.demo_book?.open_positions == null ? "Данные об открытых позициях недоступны." : `Открыто позиций ${ov.demo_book.open_positions}${open.length ? ` (<span class="${cls(upnl)}">${sgnUsd(upnl)}</span>)` : ""}.`}</p>
     <p>Исследования: ${labLine}; за 7 дней — ${(S.goals?.goals || []).find((g) => g.id === "research")?.value ?? 0} строгих проверок.${auto}</p>
     <p>Главный вопрос «может ли система зарабатывать»: ${fw.verdict === "works" ? "<b class=pos>да, форвард-тест подтвердил</b>" : fw.verdict === "not_working" ? "<b class=neg>пока нет</b>" : `копим данные — ${fw.top?.trades || 0} из ${fw.rules?.final_trades ?? 200} сделок форвард-теста`}.</p>
-    <div class="upd">обновлено ${S.updated ? S.updated.toLocaleTimeString("ru-RU") : "—"} · данные обновляются каждые 10 секунд</div>`;
+    <div class="upd">обновлено ${S.updated ? S.updated.toLocaleTimeString("ru-RU", {timeZone: "Europe/Oslo"}) : "—"}</div>`;
   $("#attention").innerHTML = `<div class="t">Требует внимания</div>` + (att.length
     ? att.map(([k, t]) => `<div class="it ${k}">${t}</div>`).join("")
     : `<div class="it good">Ничего — компания работает сама. Можно просто заглядывать.</div>`);
@@ -295,11 +316,17 @@ function renderEquity() {
 function sleeveOf(tag) { return (S.ov?.manifest?.sleeves || []).find((s) => s.id === tag) || (S.strats?.strategies || []).find((s) => s.id === tag); }
 function renderPositions() {
   if (S.tab !== "overview" && S.tab !== "trades") return;
+  if (S.err || S.ov?.demo_book?.open_positions == null) {
+    $("#posSub").textContent = "";
+    $("#positions").innerHTML = `<div class="empty">${S.err || S.ov ? "Данные о позициях недоступны" : "Загрузка…"}</div>`;
+    return;
+  }
   const open = S.ov?.open_trades || [];
   const ex = S.ov?.exposure || {};
   const bets = open.length && ex.eff_bets != null ? ` · ≈${ex.eff_bets.toLocaleString("ru-RU", {maximumFractionDigits: 1})} независимых ставок` +
     (ex.one_side_share != null ? `, ${Math.round(ex.one_side_share * 100)}% риска в одну сторону` : "") : "";
-  $("#posSub").textContent = open.length ? `${open.length} открыто · стоп у каждой позиции${bets}` : "";
+  const filled = S.ov.demo_book.open_positions;
+  $("#posSub").textContent = open.length ? `${filled} открыто${open.length > filled ? ` · ждут исполнения ${open.length - filled}` : ""}${bets}` : "";
   const sg = S.ov?.signals, MR = {pair_busy: "монета занята другой стратегией", same_candle: "два сигнала на одной свече", paused: "пауза",
     side_count: "лимит позиций в одну сторону", explore_count: "лимит позиций разведки", open_risk: "лимит общего риска",
     side_risk: "лимит риска на сторону", explore_risk: "лимит риска разведки", not_entered: "не вошёл (лимит бота/размер)"};
@@ -318,7 +345,7 @@ function renderPositions() {
     if (pm?.take_profit?.n && pm.take_profit.avg_further_r != null) parts.push(`после тейка цена уходила дальше в среднем на ${pm.take_profit.avg_further_r.toLocaleString("ru-RU")}R`);
     $("#pmLine").textContent = parts.length ? `Работа над ошибками (30 дней): ${parts.join("; ")}. Выводы — от 30 случаев.` : "";
   }
-  if (!open.length) { $("#positions").innerHTML = `<div class="empty">Открытых позиций нет. ${(S.ov?.manifest?.sleeves || []).filter((s) => s.stage !== "closing").length} стратегий ждут своих условий входа.</div>`; return; }
+  if (!open.length) { $("#positions").innerHTML = '<div class="empty">Открытых позиций нет.</div>'; return; }
   $("#positions").innerHTML = `<table><thead><tr><th>Монета</th><th>Стратегия</th><th class="r">P&L</th><th>Защита</th><th class="r">В сделке</th></tr></thead><tbody>${open.map((t) => {
     const sl = sleeveOf(t.enter_tag), short = !!t.is_short, entry = +t.open_rate, stop = +t.stop_loss_abs, amt = +t.amount || 0;
     const locked = stop && (short ? stop <= entry : stop >= entry);
@@ -610,11 +637,11 @@ function renderDesks() {
   safe(() => renderTradfi(d.tradfi || [], q, f));
   const keep = (k) => (!q || k.coin.toUpperCase().includes(q)) && (f === "all" || (f === "pos" && k.position) ||
     (f === "luck" && (k.picks || []).some(passed)) ||
-    (f === "demo" && ((k.picks || []).some((p) => p.demo_active || p.demo_position) || k.position)) ||
+    (f === "demo" && (k.picks || []).some((p) => p.demo_active)) ||
     (f === "closed" && (k.picks || []).some((p) => p.demo?.trades)));
   const rows = [];
   for (const k of all.filter(keep)) {
-    const picks = k.picks.filter((p) => (f !== "demo" || p.demo_active || p.demo_position) &&
+    const picks = k.picks.filter((p) => (f !== "demo" || p.demo_active) && (f !== "pos" || p.demo_position) &&
       (f !== "closed" || p.demo?.trades) && (f !== "luck" || passed(p)));
     (picks.length ? picks : [null]).forEach((p) => rows.push({k, p}));
   }
@@ -622,6 +649,7 @@ function renderDesks() {
   const code = (x) => x.code != null ? `#${esc(x.code)}` : "";
   const demoTxt = (dm) => dm && dm.trades ? `${dm.trades} · <span class="${cls(dm.pnl)}">${sgnUsd(dm.pnl)}</span>` : `<span class="dim">0</span>`;
   const luckTxt = (p) => {
+    if (p.experimental) return pill("Экзамен не пройден", "warn");
     if (p.luck) return `<span class="luck">✓ прошла последний экзамен</span>`;
     if (p.passed_at) {
       const date = new Date(p.passed_at).toLocaleDateString("ru-RU", {timeZone: "Europe/Oslo"});
@@ -747,7 +775,7 @@ function renderTrades() {
   if (S.tab !== "trades") return;
   const sl = (S.ov?.manifest?.sleeves || []).filter((s) => s.stage !== "closing");
   const byId = Object.fromEntries((S.strats?.strategies || []).map((x) => [x.id, x]));
-  $("#slvSub").textContent = `${sl.length} стратегий · ${new Set(sl.flatMap((s) => s.pairs)).size} монет под наблюдением`;
+  $("#slvSub").textContent = `${sl.length} стратегий в торговом манифесте`;
   $("#sleeves").innerHTML = sl.length ? `<table><thead><tr><th>Стратегия</th><th>Монеты</th><th class="r">Сделок на демо</th><th class="r">P&L</th></tr></thead><tbody>${sl.map((s) => {
     const lv = byId[s.id]?.live || {};
     return `<tr><td data-v="${esc(UI.code(s.id) || s.id)}"><span class="mono">${UI.code(s.id) ? "#" + esc(UI.code(s.id)) : esc(s.id)}</span> ${esc(UI.method(s.id, famName(s.family)))}</td>
@@ -786,13 +814,14 @@ function renderFlow() { if (window.Flow) Flow.render(); }
 function renderClassic() { if (window.Classic) Classic.render(); }
 function renderAll() { [renderHeader, renderKpis, renderDemoNow, renderCompany, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderEventLab, renderSearch3, renderFlow, renderClassic, renderTrades].forEach(safe); }
 async function fast() {
-  try {
-    const [ov, rs, desks] = await Promise.all([api("/api/overview"), api("/api/research"),
-      S.tab === "strategies" || !S.desks ? api("/api/desks").catch(() => null) : Promise.resolve(null)]);
-    Object.assign(S, {ov, rs}, desks ? {desks} : {}); renderAll();
-  }
-  catch (e) { S.err = e.message; safe(renderBrief); return; }
-  S.err = null;
+  const [overview, research, desks] = await Promise.allSettled([api("/api/overview"), api("/api/research"),
+    S.tab === "strategies" ? api("/api/desks") : null]);
+  if (overview.status === "fulfilled") {
+    Object.assign(S, {ov: overview.value, err: null, updated: new Date()});
+  } else S.err = overview.reason.message;
+  if (research.status === "fulfilled") S.rs = research.value;
+  if (desks.status === "fulfilled" && desks.value) S.desks = desks.value;
+  renderAll();
 }
 let lastSlow = 0;
 async function slow() {
@@ -802,10 +831,8 @@ async function slow() {
   const [goals, ready, strats, trades, ln, fw, ev, scr, cards, ctx] = await Promise.all([get("/api/goals"), get("/api/readiness"), get("/api/strategies"), get("/api/trades?limit=200"),
     get("/api/learnings"), get("/api/forward"), get("/api/events?limit=60"), get("/api/screen"), get("/api/cards"), get("/api/context")]);
   Object.assign(S, Object.fromEntries(Object.entries({goals, ready, strats, trades, ln, fw, ev, scr, cards, ctx}).filter(([, v]) => v)));
-  if (window.EventLab) await EventLab.load();
-  if (window.Search3) await Search3.load();
-  if (window.Flow) await Flow.load();
-  if (window.Classic) await Classic.load();
+  window.Autolab?.load();
+  if (S.tab === "lab") await Promise.all([window.EventLab?.load(), window.Search3?.load(), window.Flow?.load(), window.Classic?.load()]);
   renderAll();
 }
 // a hidden tab (another tab in front, minimised window, phone screen off) does not poll:

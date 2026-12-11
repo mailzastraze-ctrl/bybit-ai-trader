@@ -103,13 +103,32 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
     mine = {x["strategy"] for d in coin_rows.values() for x in D.picks(d)}
     from aitrader.web.chart import EH_INDEX
     histories = (reg.kv_get(EH_INDEX) or {}).get("configs") or {}
+    experiments = {}
+    for pair, results in (approved_snapshot or {}).get("coins", {}).items():
+        for result in results:
+            if (result.get("family") != "demo14_frozen" or result.get("research_status") != "failed"
+                    or result.get("beats_luck") is not False or result.get("pair") != pair):
+                continue
+            sid = result["id"]
+            history = histories.get(sid) or {}
+            exact = history.get("pair") == pair and all(history.get(key) == result.get(key)
+                                                       for key in ("timeframe", "params", "exits"))
+            experiments[(sid, pair)] = (result, history if exact else {})
+            if not exact:
+                continue
+            desk = coin_rows.get(pair) or {"pair": pair}
+            picks = list(D.picks(desk))
+            if not any(p["strategy"] == sid for p in picks):
+                coin_rows[pair] = {**desk, "picks": picks + [{"strategy": sid, "timeframe": result["timeframe"]}]}
 
     def hist(sid: str, pair: str) -> dict:
-        if (runtime.get((sid, pair)) or {}).get("experimental") is True:
-            row = next((c for c in (approved_snapshot or {}).get("coins", {}).get(pair, [])
-                        if c.get("id") == sid and c.get("research_status") == "failed"
-                        and c.get("beats_luck") is False), {})
-            return {"pf": (row.get("A") or {}).get("pf"), "ret_year": None, "win": None,
+        if (sid, pair) in experiments or (runtime.get((sid, pair)) or {}).get("experimental") is True:
+            row, history = experiments.get((sid, pair), ({}, {}))
+            a = history.get("metrics") or row.get("A") or {}
+            dd = a.get("dd")
+            return {"pf": a.get("pf"), "ret_year": a.get("cagr"), "win": a.get("win"),
+                    "per_month": a.get("tpm"), "max_dd": dd / 100 if dd is not None else None,
+                    "backtest_trades": a.get("trades"), "tf_name": history.get("name") or row.get("name"),
                     "luck": False, "passed_at": None, "luck_x": None, "source": "experiment",
                     "experimental": True, "research_status": "failed"}
         current = uni.get(sid) or {}
