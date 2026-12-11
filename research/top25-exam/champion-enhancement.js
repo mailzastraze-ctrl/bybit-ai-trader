@@ -136,7 +136,7 @@ function beats(a,b){return !!b&&a.c.id!==parent.id&&a.eligible&&a.t.net>b.t.net*
 const configs=[...map.values()],ranked=configs.filter(x=>x.eligible).sort((a,b)=>b.rank-a.rank||key(a.c).localeCompare(key(b.c)));
 const report={pair,parent,baselineDiag,comparisons:[...map.values()].map(x=>({id:x.c.id,recipe:x.c,train:x.t,validation:x.v,rank:x.rank,eligible:x.eligible})),history:{start,end,launch:meta.launch,fullCandleStart:Math.min(...[...raws.values()].map(d=>d.t[0])),coverage:meta.coverage||null},sourceCount:orig.length,supported:seeds.length,unsupported,computed:configs.length,discoveryPass:ranked.length,errors:errors.slice(0,50),alpha,selected:null,qualified:false};
 const out=path.join(outDir,pair.split('/')[0]+'.json');
-const improved=ranked.filter(a=>beats(a,baseline)); if(!improved.length){fs.writeFileSync(out,JSON.stringify(report));console.log('NO VALIDATED IMPROVEMENT',pair,configs.length);process.exit(0);}
+const improved=ranked.filter(a=>beats(a,baseline)); report.baselineHoldout=pack(run(parent,hold));report.baselineFull=pack(run(parent,[start,end])); if(!improved.length){fs.writeFileSync(out,JSON.stringify(report));console.log('NO VALIDATED IMPROVEMENT',pair,configs.length);process.exit(0);}
 const selected=improved[0],c=selected.c;
 report.selected={...selected,hash:L.sha(key(c))};
 fs.writeFileSync(out+'.frozen',JSON.stringify(report.selected));
