@@ -2,11 +2,11 @@
 from __future__ import annotations
 
 import argparse
+import json
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
-import json
 from pathlib import Path
-import time
 from urllib.parse import urlencode
 from urllib.request import urlopen
 

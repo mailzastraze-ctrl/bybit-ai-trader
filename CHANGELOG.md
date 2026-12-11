@@ -6,6 +6,8 @@ Research genomes can combine a prior event with a funding or higher-timeframe re
 
 The research review identified repeated trials in already examined families. Guided search now spends on eligible families, allocating at most eight elite slots per family. The repeat benchmark used 7,200 unique trials per arm on 12 Bybit markets and the same budget on null histories. Both arms returned zero strong candidates. Portfolio validation uses completed common UTC days and forward confirmation counts completed trades. Five one-off workflow wrappers and generated UI snapshots moved to the Git archive. The UI check still reports JavaScript errors. Project results and archive locations are in `docs/PROJECT_REVIEW.md` and `docs/RESEARCH_ARCHIVE.md`.
 
+The pre-release replay used a read-only copy of cycle 61 from the working lab. Two identical inputs produced the same 20,000-genome plan across 12 shards. The cycle now commits trial memory together with the state ledgers. The remaining UI smoke check preserves diagnostics when a page fails to get ready.
+
 ## 2026-12-07 — the labs' clock restarts itself when a tick never starts (no deploy)
 
 07.12 the lab-clock tick dispatched at 19:12 UTC stayed «queued» without a single job: the chain of ticks (#146) stopped,

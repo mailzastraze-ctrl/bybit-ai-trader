@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import json
 import math
 import os
 import random
@@ -176,25 +175,30 @@ def check_ui(port: int, out: Path) -> int:
 
     out.mkdir(parents=True, exist_ok=True)
     errors, failed = [], []
-    with sync_playwright() as pw:
-        b = pw.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
-        for width, height, pages in ((1600, 900, [("/", "__ready"), ("/hq", "__hqReady")]), (420, 900, [("/", "__ready")])):
-            pg = b.new_page(viewport={"width": width, "height": height}, http_credentials={"username": "admin", "password": "pw"})
-            pg.on("console", lambda m: errors.append(console_error(m)) if m.type == "error" else None)
-            pg.on("pageerror", lambda e: errors.append(str(e)))
-            watch_failures(pg, failed)
-            for route, flag in pages:
-                pg.goto(f"http://127.0.0.1:{port}{route}", wait_until="load")
-                pg.wait_for_function(f"window.{flag} === true", timeout=90_000)
-            pg.close()
-        b.close()
-    text = "\n".join(errors) or "no errors"
-    if failed:
-        text += "\n\nfailed loads (address):\n" + "\n".join(dict.fromkeys(failed))
-    (out / "console.txt").write_text(text)
-    print("console errors:", errors)
-    for f in dict.fromkeys(failed):
-        print("failed load:", f)
+    try:
+        with sync_playwright() as pw:
+            b = pw.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+            for width, height, pages in ((1600, 900, [("/", "__ready"), ("/hq", "__hqReady")]), (420, 900, [("/", "__ready")])):
+                pg = b.new_page(viewport={"width": width, "height": height}, http_credentials={"username": "admin", "password": "pw"})
+                pg.on("console", lambda m: errors.append(console_error(m)) if m.type == "error" else None)
+                pg.on("pageerror", lambda e: errors.append(str(e)))
+                watch_failures(pg, failed)
+                for route, flag in pages:
+                    print(f"Checking {route} at {width}×{height}", flush=True)
+                    response = pg.goto(f"http://127.0.0.1:{port}{route}", wait_until="load")
+                    if response is None or not response.ok:
+                        raise RuntimeError(f"{route} did not load: {response.status if response else 'no response'}")
+                    pg.wait_for_function(f"window.{flag} === true", timeout=90_000)
+                pg.close()
+            b.close()
+    finally:
+        text = "\n".join(errors) or "no errors"
+        if failed:
+            text += "\n\nfailed loads (address):\n" + "\n".join(dict.fromkeys(failed))
+        (out / "console.txt").write_text(text)
+        print("console errors:", errors)
+        for f in dict.fromkeys(failed):
+            print("failed load:", f)
     return len([e for e in errors if "favicon" not in e])
 
 

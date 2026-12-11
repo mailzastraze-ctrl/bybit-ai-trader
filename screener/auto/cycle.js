@@ -42,7 +42,17 @@ const writeJ = (f, x) => atomic(f, JSON.stringify(x));
 const STATE_FILES = ['learner', 'ledger', 'holdout', 'forward'];
 function recoverState(dir) {
   const pending = path.join(dir, '.commit');
-  if (!fs.existsSync(path.join(pending, 'ready'))) return;
+  const ready = path.join(pending, 'ready');
+  if (!fs.existsSync(ready)) return;
+  const { memoryFile } = readJ(ready);
+  if (memoryFile && /^c\d+\.jsonl\.gz$/.test(memoryFile)) {
+    const source = path.join(pending, memoryFile);
+    if (fs.existsSync(source)) {
+      const memory = path.join(dir, 'memory');
+      fs.mkdirSync(memory, { recursive: true });
+      fs.renameSync(source, path.join(memory, memoryFile));
+    }
+  }
   for (const k of STATE_FILES) {
     const f = k + '.json';
     if (fs.existsSync(path.join(pending, f))) fs.renameSync(path.join(pending, f), path.join(dir, f));
@@ -72,10 +82,12 @@ function loadState(dir, proto) {
   LR.migrate(st.learner);
   return st;
 }
-function saveState(dir, st) {
+function saveState(dir, st, recs) {
   const pending = path.join(dir, '.commit');
+  const memoryFile = `c${String(st.learner.cycle).padStart(6, '0')}.jsonl.gz`;
   for (const k of STATE_FILES) writeJ(path.join(pending, k + '.json'), st[k]);
-  atomic(path.join(pending, 'ready'), '1');
+  atomic(path.join(pending, memoryFile), zlib.gzipSync(recs.map(r => JSON.stringify(compact(r))).join('\n') + '\n'));
+  writeJ(path.join(pending, 'ready'), { memoryFile });
   recoverState(dir);
 }
 
@@ -178,6 +190,7 @@ function makePlan(o) {
   const shardOf = new Map(assets.map(a => [a.pair, a.shard]));
   const known = new Set(), known_in_shard = {}, regions = new Map();
   for (const r of memoryRows(o.state)) {
+    if (r.c >= cycle) continue; // a pre-upgrade crash could leave an uncommitted memory file
     const shard = shardOf.get(r.p);
     if (shard == null) continue;
     known.add(r.k);
@@ -312,11 +325,7 @@ function learn(o) {
       deltaPF: p.deltaPF, deltaDD: p.deltaDD, deltaNet: p.deltaNet };
     delete r._validationDaily;
   }
-  // memory first (append-only), then the learner (discovery results only), then the holdout ledger
-  const md = path.join(o.state, 'memory');
-  fs.mkdirSync(md, { recursive: true });
-  const memFile = path.join(md, `c${String(plan.cycle).padStart(6, '0')}.jsonl.gz`);
-  if (!fs.existsSync(memFile)) atomic(memFile, zlib.gzipSync(recs.map((r) => JSON.stringify(compact(r))).join('\n') + '\n'));
+  // The learner sees discovery records. Persistence commits them together with the ledgers below.
   const lu = LR.update(st.learner, proto, recs.map((r) => ({ k: r.k, g: r.g, op: r.op, grp: r.grp, stage: r.stage, r1: r.r1, v: r.v, tv: r.tv, stress: r.stress, portfolioV: r.portfolioV })), ab, abl, patterns, plan.cycle);
   // the queue for the holdout: every R2 passer of this cycle whose family never looked at the holdout
   const queue = st.ledger.queue || (st.ledger.queue = []);
@@ -364,7 +373,7 @@ function learn(o) {
   st.ledger.cycles = st.ledger.cycles.slice(-500);
   st.ledger.ingested.push(tag);
   st.ledger.ingested = st.ledger.ingested.slice(-500);
-  saveState(o.state, st);
+  saveState(o.state, st, recs);
   if (o.report) RP.write(o.report, { proto, st, plan, recs, ab, abl, exams, newEvidence, cycleRow, champions: roster, mem: newEvidence.length ? memory(o.state) : [] });
   console.log(`autolab learn: cycle ${plan.cycle}: ${evals} experiments (${cycleRow.r1} R1, ${cycleRow.r2} R2), ${exams.length} holdout looks ` +
     `(total ${st.ledger.looks}), ${newEvidence.length} passed something, learner weight ${lu.weight.toFixed(2)} (${lu.decision}, lift ${lu.lift == null ? '—' : lu.lift.toFixed(2)})`);

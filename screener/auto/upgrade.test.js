@@ -113,3 +113,31 @@ test('discovery windows require observed data in validation', () => {
   const d = D.series({ d: { ...data, t: data.t.map(t => t - 2 * 365 * L.DAY) } }, '1h');
   assert.equal(D.windows(d, proto).TV, undefined);
 });
+
+test('recovery publishes only a complete cycle with its trial memory', () => {
+  const fs = require('node:fs'), os = require('node:os'), path = require('node:path'), zlib = require('node:zlib');
+  const CY = require('./cycle'), proto = require('../../research/auto/protocol.json');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'autolab-cycle-'));
+  try {
+    const staging = path.join(dir, '.commit'), { learner, ledger } = CY.loadState(dir, proto);
+    fs.mkdirSync(staging);
+    learner.cycle = 1;
+    ledger.ingested = ['c1|15'];
+    fs.writeFileSync(path.join(staging, 'learner.json'), JSON.stringify(learner));
+    fs.writeFileSync(path.join(staging, 'ledger.json'), JSON.stringify(ledger));
+    const memoryFile = 'c000001.jsonl.gz';
+    fs.writeFileSync(path.join(staging, memoryFile), zlib.gzipSync('{"c":1,"k":"first-key"}\n'));
+    assert.equal(CY.loadState(dir, proto).learner.cycle, 0);
+    assert.deepEqual(CY.memory(dir), []);
+
+    fs.writeFileSync(path.join(staging, 'ready'), JSON.stringify({ memoryFile }));
+    const recovered = CY.loadState(dir, proto);
+    assert.equal(recovered.learner.cycle, 1);
+    assert.deepEqual(recovered.ledger.ingested, ['c1|15']);
+    assert.deepEqual(CY.memory(dir), [{ c: 1, k: 'first-key' }]);
+    assert.equal(fs.existsSync(staging), false);
+    assert.equal(CY.loadState(dir, proto).learner.cycle, 1);
+  } finally {
+    fs.rmSync(dir, { recursive: true });
+  }
+});
