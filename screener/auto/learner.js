@@ -4,7 +4,7 @@
  * update function reads `stage`, `r1`, `v` and the A/B outcomes and nothing else (tests/test_autolab.py checks it).
  *
  *   genes       for every gene value (timeframe 2h, condition «ложный пробой», stop 2.5 ATR, asset SKL, «4h × MACD» …)
- *               a Beta posterior of «this gene's genomes get through the rungs» (graded: R0 0.15, R1 1, R2 1 + bonus)
+ *               a Beta posterior of «this gene's genomes get through the rungs» (bounded discovery reward including validation/stress/portfolio quality)
  *   operators   the same for each way of making a genome (random, each mutation, crossover, transfer, corrective)
  *   diagnoses   for each kind of error analysis (side, volatility, trend, session, weekend, give-back, hold): how often
  *               its fix improved the parent on V – the causal test, since the fix was found on T
@@ -17,16 +17,46 @@
 'use strict';
 const L = require('./lib.js');
 const G = require('./genome.js');
+const { correlation } = require('./portfolio.js');
 
-const GRADE = [0, 0.15, 1, 1];
-const R2_BONUS = 2;
+const GRADE = [0, 0.04, 0.16, 0.50];
 const OPS = ['random', 'mutate:param', 'mutate:risk', 'mutate:tf', 'mutate:filter', 'mutate:add', 'mutate:drop', 'mutate:swap', 'mutate:exit',
   'mutate:side', 'crossover', 'transfer', 'pattern'];
 const DIAGS = ['side', 'vol', 'trend', 'session', 'weekend', 'giveback', 'hold'];
 
 function fresh(proto) {
-  return { v: 1, cycle: 0, weight: proto.search.learner_weight.start, genes: {}, ops: {}, diags: {}, comps: {}, patterns: {}, elites: [],
+  return { v: 2, cycle: 0, weight: proto.search.learner_weight.start, genes: {}, ops: {}, diags: {}, comps: {}, patterns: {}, elites: [],
     yields: [], evals: 0, history: [] };
+}
+
+// Old posteriors used a different reward. Keep their relative evidence as a weak prior and preserve all trial counts.
+function migrate(state) {
+  if (state.v >= 2) return state;
+  for (const p of [...Object.values(state.genes).flatMap(Object.values), ...Object.values(state.ops)]) {
+    const mean = p[0] / (p[0] + p[1]), n = Math.min(8, p[2]);
+    p[0] = 1 + n * mean; p[1] = 1 + n * (1 - mean);
+  }
+  state.yields = [];
+  for (const e of state.elites) e.score = GRADE[Math.min(3, e.stage)] || 0;
+  state.v = 2;
+  return state;
+}
+
+function frequency(tpm) {
+  if (!(tpm > 0)) return 0;
+  return Math.min(1, tpm / 15, 40 / tpm);
+}
+
+function score(r) {
+  const stage = Math.min(3, r.stage || 0);
+  if (stage < 2) return GRADE[stage];
+  const v = r.v || {}, stress = r.stress || {}, p = r.portfolioV;
+  const robust = stress.net > 0 ? Math.min(1, Math.max(0, (stress.pf - 1) / 0.3)) : 0;
+  const decorrelated = p && p.status !== 'unavailable' ? Math.max(0, 1 - Math.max(0, p.maxCorr)) : 0;
+  const contribution = p?.qualified ? (p.deltaNet > 0 ? 1 : 0.5) : 0;
+  const quality = (v.net > 0 && v.pf >= 1.2 ? frequency(v.tpm) : 0) * 0.4 +
+    0.25 * robust + 0.15 * decorrelated + 0.20 * contribution;
+  return GRADE[stage] + (stage === 3 ? 0.5 : 0.2) * quality;
 }
 
 function post(tab, gene, value) {
@@ -84,22 +114,70 @@ function thompsonPick(rnd, tab, names) {
 /* a statistical regularity of the asset (shard.js mine) turned into a testable genome: the condition as the entry, an
    exit that fits a short edge, a stop */
 function fromPattern(rnd, pat, pair, choose) {
-  const x = L.pick(rnd, ['cond_off', 'flip', 'none', 'none']);
-  const g = { v: 1, kind: 'combo', pair, tf: pat.tf, entry: [{ ...pat.cond }], filters: { htf: 0, vol: 0, session: 0, weekend: 0, adx: 0, side: 0 },
-    exit: { x, len: 0 }, risk: { sl: choose('risk.sl', G.RISK.sl), tp: choose('risk.tp', G.RISK.tp), tr: 0, hold: x === 'none' ? L.pick(rnd, [6, 12, 24]) : choose('risk.hold', G.RISK.hold) } };
+  const x = pat.horizon ? 'none' : L.pick(rnd, ['cond_off', 'flip', 'none', 'none']);
+  const g = { v: 1, kind: 'combo', pair, tf: pat.tf, entry: [{ ...pat.cond }], filters: { htf: 0, vol: 0, session: 0, weekend: 0, adx: 0, side: pat.side || 0 },
+    exit: { x, len: 0 }, risk: { sl: choose('risk.sl', G.RISK.sl), tp: choose('risk.tp', G.RISK.tp), tr: 0, hold: pat.horizon || (x === 'none' ? L.pick(rnd, [6, 12, 24]) : choose('risk.hold', G.RISK.hold)) } };
   return G.validGenome(G.norm(g)) ? g : null;
 }
 
-function plan(state, proto, assets, budget, seed, known, patterns) {
+function similarity(a, b) {
+  if (!a || !b) return null;
+  const x = [], y = [], fa = [], fb = [];
+  for (let i = 0; i < a.r.length; i++) {
+    const j = a.d0 + i - b.d0;
+    if (!Number.isFinite(a.r[i]) || !Number.isFinite(b.r[j])) continue;
+    x.push(a.r[i]); y.push(b.r[j]);
+    if (Number.isFinite(a.fund[i]) && Number.isFinite(b.fund[j])) { fa.push(a.fund[i]); fb.push(b.fund[j]); }
+  }
+  const corr = x.length >= 60 ? correlation(x, y) : null;
+  if (corr == null) return null;
+  const vol = Math.min(L.sd(x), L.sd(y)) / Math.max(L.sd(x), L.sd(y));
+  let funding = null;
+  if (fa.length >= 30) {
+    const distance = Math.abs(L.mean(fa) - L.mean(fb)) + Math.abs(L.sd(fa) - L.sd(fb));
+    funding = 1 / (1 + distance / Math.max(0.0001, L.sd(fa) + L.sd(fb)));
+  }
+  const score = 0.60 * (1 + corr) / 2 + 0.25 * vol + 0.15 * (funding ?? 0);
+  return { score: L.r4(score), corr: L.r4(corr), volatility: L.r4(vol), funding: L.r4(funding), days: x.length };
+}
+
+function region(g) {
+  const logic = g.kind === 'rule' ? g.rule : g.entry.map(e => e.p).sort().join('+') + (g.after ? '<' + g.after.event.p : '');
+  return [g.pair, g.tf, g.kind, logic].join('|');
+}
+
+// Discovery records only. Old low-rung rows lack a genome and contribute only to their broader cell.
+function observeRegion(index, m) {
+  if (m.w === 'short discovery' || m.w?.startsWith('error:')) return;
+  const keys = [`${m.p}|${m.tf}|${m.kd}`];
+  const fine = m.region || (m.g && region(m.g));
+  if (fine) keys.push(fine);
+  for (const key of keys) {
+    const cell = index.get(key) || [0, 0, 0];
+    cell[0]++; if (m.s >= 2) cell[1]++; if (m.s >= 3) cell[2]++;
+    index.set(key, cell);
+  }
+}
+
+function cold(index, g) {
+  const dead = c => c && ((c[0] >= 60 && !c[1]) || (c[0] >= 240 && !c[2] && c[1] / c[0] < 0.02));
+  const fine = index.get(region(g));
+  if (fine) return dead(fine);
+  // Historical coarse failures must not rule out newly introduced primitives and temporal entries.
+  return g.kind === 'rule' && dead(index.get(`${g.pair}|${g.tf}|${g.kind}`));
+}
+
+function plan(state, proto, assets, budget, seed, known, patterns, regions = new Map()) {
   const rnd = L.mulberry32(seed);
   const S = proto.search;
   const pool = assets.filter((a) => a.discOk);
   if (!pool.length) return [];
   const items = [], seen = new Set(), cnt = { control: 0, explore: 0, transfer: 0, guided: 0 };
   const push = (g, op, grp, parent) => {
-    if (!g) return false;
+    if (!g || !G.validGenome(g) || !G.supported(g, byPair.get(g.pair))) return false;
     const k = G.key(g);
     if (known.has(k) || seen.has(k)) return false;
+    if ((grp === 'guided' || grp === 'transfer') && cold(regions, g) && L.seedOf(seed, k, 'probe') % 10 !== 0) return false;
     seen.add(k);
     items.push({ g, k, op, grp, parent: parent || null });
     cnt[grp]++;
@@ -113,32 +191,54 @@ function plan(state, proto, assets, budget, seed, known, patterns) {
   // control: exactly the blind random search (asset, timeframe, kind and every gene uniform)
   for (let t = 0; t < nControl * 5 && cnt.control < nControl; t++) {
     const a = L.pick(rnd, pool);
-    push(G.random(rnd, { pair: a.pair, hasFund: a.hasFund }, G.uniform(rnd)), 'random', 'control');
+    push(G.random(rnd, { ...a }, G.uniform(rnd)), 'random', 'control');
   }
   // explore: uniform genes, assets weighted towards the least searched
   const tried = (p) => ((state.genes.pair || {})[p] || [1, 1, 0])[2];
   for (let t = 0; t < nExplore * 5 && cnt.explore < nExplore; t++) {
     const a = L.weightedPick(rnd, pool, pool.map((x) => 1 / Math.sqrt(1 + tried(x.pair))));
-    push(G.random(rnd, { pair: a.pair, hasFund: a.hasFund }, G.uniform(rnd)), 'random', 'explore');
+    push(G.random(rnd, { ...a }, G.uniform(rnd)), 'random', 'explore');
   }
-  // transfer: an elite's genome on another asset
+  // Transfer a frozen discovery parent unchanged; rank other assets on common pre-cutoff observations.
   const elites = state.elites;
-  for (let t = 0; t < nTransfer * 5 && elites.length && cnt.transfer < nTransfer; t++) {
-    const e = L.pick(rnd, elites.slice(0, 40));
-    const a = L.pick(rnd, pool);
-    if (a.pair === e.g.pair) continue;
-    const c = G.clone(e.g); c.pair = a.pair;
-    if (c.kind === 'combo' && c.entry.some((x) => x.p === 'fund') && !a.hasFund) continue;
-    push(G.norm(c), 'transfer', 'transfer', e.k);
+  const best = elites.filter(e => e.stage >= 3);
+  const parents = best.slice(0, 60).map(e => ({ g: e.g, k: e.k }));
+  for (const [pair, list] of Object.entries(patterns || {})) {
+    for (const pat of list.filter(p => p.t >= 3).slice(0, 2)) {
+      const g = fromPattern(rnd, pat, pair, chooser(state, rnd, { pair, tf: pat.tf }));
+      if (g) parents.push({ g, k: G.key(g) });
+    }
   }
-  // guided: the operator bandit decides between new genomes from the posteriors and evolution of the elites; an operator
-  // that cannot make a new genome this time (no elite of a pair, a duplicate) falls back to a guided random genome
-  const nG = nGuided - nTransfer;
+  const neighbors = new Map();
+  for (const parent of L.shuffle(rnd, parents)) {
+    if (cnt.transfer >= nTransfer) break;
+    const source = byPair.get(parent.g.pair);
+    if (!source?.profile) continue;
+    if (!neighbors.has(source.pair)) {
+      const sorted = pool.filter(a => a.pair !== source.pair).map(a => ({ a, sim: similarity(source.profile, a.profile) }))
+        .filter(x => x.sim).sort((a, b) => b.sim.score - a.sim.score || a.a.pair.localeCompare(b.a.pair));
+      neighbors.set(source.pair, sorted);
+    }
+    const targets = neighbors.get(source.pair).filter(x => G.supported(parent.g, x.a)).slice(0, 3);
+    for (const { a, sim } of targets) {
+      const g = { ...G.clone(parent.g), pair: a.pair };
+      if (push(g, 'transfer', 'transfer', parent.k)) {
+        items[items.length - 1].similarity = { source: source.pair, ...sim };
+        break;
+      }
+    }
+  }
+  const nG = budget - cnt.control - cnt.explore - cnt.transfer;
   const pats = {};
   for (const [p, list] of Object.entries(patterns || {})) { const pos = list.filter((x) => x.t > 0); if (pos.length && byPair.has(p)) pats[p] = pos; }
+  const leads = Object.entries(pats).flatMap(([pair, list]) => list.map(pat => ({ pair, pat })))
+    .sort((a, b) => b.pat.t - a.pat.t || a.pair.localeCompare(b.pair));
+  for (const { pair, pat } of leads.slice(0, Math.ceil(nG / 8))) {
+    push(fromPattern(rnd, pat, pair, chooser(state, rnd, { pair, tf: pat.tf })), 'pattern', 'guided');
+  }
   const guidedRandom = () => {
     const a = byPair.get(thompsonPick(rnd, state.genes.pair || {}, pool.map((x) => x.pair))) || L.pick(rnd, pool);
-    return push(G.random(rnd, { pair: a.pair, hasFund: a.hasFund }, chooser(state, rnd, { pair: a.pair })), 'random', 'guided');
+    return push(G.random(rnd, { ...a }, chooser(state, rnd, { pair: a.pair })), 'random', 'guided');
   };
   for (let t = 0; t < nG * 6 && cnt.guided < nG; t++) {
     const avail = OPS.filter((o) => o !== 'transfer' && (o !== 'pattern' || Object.keys(pats).length) && (elites.length || o === 'random' || o === 'pattern'));
@@ -154,9 +254,14 @@ function plan(state, proto, assets, budget, seed, known, patterns) {
     } else if (op !== 'random') {
       const e = elites[Math.min(elites.length - 1, Math.floor(Math.abs(L.gauss(rnd)) * 40))];
       const a = byPair.get(e.g.pair);
-      if (a) ok = push(G.mutate(rnd, e.g, op.split(':')[1], { hasFund: a.hasFund }, chooser(state, rnd, { pair: a.pair, tf: e.g.tf })), op, 'guided', e.k);
+      if (a) ok = push(G.mutate(rnd, e.g, op.split(':')[1], a, chooser(state, rnd, { pair: a.pair, tf: e.g.tf })), op, 'guided', e.k);
     }
     if (!ok) guidedRandom();
+  }
+  // Do not leave unused transfer or exhausted guided slots idle. The blind control allocation stays independent.
+  for (let i = 0; items.length < budget && i < budget * 8; i++) {
+    const a = L.pick(rnd, pool);
+    push(G.random(rnd, a), 'random', 'explore');
   }
   return items;
 }
@@ -171,16 +276,16 @@ function diagWeights(state, rnd) {
 /* ------------------------------------------------------------------ learning from one cycle's discovery results */
 /* recs: [{ k, g, op, grp, parent, stage, r1?, v?, score? }], ab: corrective A/B outcomes, abl: ablation outcomes */
 function update(state, proto, recs, ab, abl, patterns, cycle) {
+  migrate(state);
   const grp = {};
   for (const r of recs) {
     if (!r.g) continue;
-    const s = GRADE[Math.min(3, r.stage || 0)];
+    const s = score(r);
     for (const [gene, value] of learnGenes(r.g)) credit(state.genes, gene, value, s);
-    if (r.stage >= 3) for (const [gene, value] of learnGenes(r.g)) { const p = post(state.genes, gene, value); p[0] += R2_BONUS; }
     const op = r.op && r.op.startsWith('corrective') ? 'corrective' : r.op;
-    if (op) { const p = state.ops[op] || (state.ops[op] = [1, 1, 0]); p[0] += s + (r.stage >= 3 ? R2_BONUS : 0); p[1] += 1 - s; p[2]++; }
+    if (op) { const p = state.ops[op] || (state.ops[op] = [1, 1, 0]); p[0] += s; p[1] += 1 - s; p[2]++; }
     const G2 = grp[r.grp] || (grp[r.grp] = { n: 0, s: 0, r1: 0, r2: 0 });
-    G2.n++; G2.s += s + (r.stage >= 3 ? R2_BONUS : 0); if (r.stage >= 2) G2.r1++; if (r.stage >= 3) G2.r2++;
+    G2.n++; G2.s += s; if (r.stage >= 2) G2.r1++; if (r.stage >= 3) G2.r2++;
     state.evals++;
     if (r.stage >= 2) addElite(state, r);
   }
@@ -198,9 +303,10 @@ function update(state, proto, recs, ab, abl, patterns, cycle) {
   const lift = gS.n && cS.n ? (gS.s / gS.n) / Math.max(1e-9, cS.s / cS.n) : null;
   let decision = 'keep';
   if (gS.n >= 200 && cS.n >= 100) {
-    // per-eval grade: compare means with a normal approximation (grades are 0 / 0.15 / 1 / 3)
+    // per-eval grade: compare means with a normal approximation (grades lie in [0,1])
     const z = zDiff(win, 'guided', 'control');
-    if (z > 1.5) { state.weight = Math.min(W.max, state.weight + W.step); decision = 'up'; }
+    const passes = (grp, rung) => win.reduce((n, y) => n + y[grp][rung], 0) / (grp === 'guided' ? gS.n : cS.n);
+    if (z > 1.5 && passes('guided', 'r1') > passes('control', 'r1') && passes('guided', 'r2') > passes('control', 'r2')) { state.weight = Math.min(W.max, state.weight + W.step); decision = 'up'; }
     else if (z < -0.5) { state.weight = Math.max(W.min, state.weight - W.step); decision = 'down'; }
   }
   state.cycle = cycle;
@@ -217,23 +323,18 @@ function zDiff(win, a, b) {
     const A = win.reduce((s, y) => s + y[a].s, 0) / Math.max(1, win.reduce((s, y) => s + y[a].n, 0));
     const B = win.reduce((s, y) => s + y[b].s, 0) / Math.max(1, win.reduce((s, y) => s + y[b].n, 0));
     const nb = win.reduce((s, y) => s + y[b].n, 0), na = win.reduce((s, y) => s + y[a].n, 0);
-    const v = (A * (3 - A)) / Math.max(1, na) + (B * (3 - B)) / Math.max(1, nb);
+    const v = (A * (1 - A)) / Math.max(1, na) + (B * (1 - B)) / Math.max(1, nb);
     return v > 0 ? (A - B) / Math.sqrt(v) : 0;
   }
   const se = Math.sqrt(L.sd(ma) ** 2 / ma.length + L.sd(mb) ** 2 / mb.length);
   return se > 0 ? (L.mean(ma) - L.mean(mb)) / se : 0;
 }
 
-function score(r) {   // the elite order: Sharpe on T+V when known, else on T; trade frequency 15–30+/month gets a mild bonus
-  const base = r.tv ? r.tv.sharpe : r.r1 ? r.r1.sharpe : 0;
-  const tpm = r.r1 ? r.r1.tpm : 0;
-  return base * (1 + 0.15 * Math.min(1, tpm / 15)) + (r.stage >= 3 ? 1 : 0);
-}
 function addElite(state, r) {
   if (state.elites.some((e) => e.k === r.k)) return;
   state.elites.push({ k: r.k, g: r.g, score: +score(r).toFixed(4), stage: r.stage, cycle: state.cycle + 1 });
-  state.elites.sort((a, b) => b.score - a.score);
+  state.elites.sort((a, b) => b.score - a.score || a.k.localeCompare(b.k));
   state.elites = state.elites.slice(0, 300);
 }
 
-module.exports = { OPS, DIAGS, GRADE, fresh, plan, chooser, update, diagWeights, learnGenes, score, thompsonPick };
+module.exports = { OPS, DIAGS, GRADE, fresh, migrate, frequency, similarity, region, observeRegion, cold, plan, chooser, update, diagWeights, learnGenes, score, thompsonPick };

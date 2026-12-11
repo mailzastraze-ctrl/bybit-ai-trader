@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-11 — Autolab: regimes, portfolio contribution and matched blind exams
+
+Research genomes can combine a prior event with a funding or higher-timeframe regime and use observed OI, volume per unit of ATR and momentum acceleration. Discovery rewards include stressed performance, 15–40 monthly trades and incremental portfolio quality. Each sealed exam retains the statistical verdict and a separate portfolio decision against the exact approved roster. Transfers use pre-cutoff asset similarity. Recent failed regions reduce guided spending while blind exploration continues. The paired mode of autolab-bench runs the previous Autolab revision against the current one on observed and null histories. See `docs/AUTOLAB.md`.
+
 ## 2026-12-07 — the labs' clock restarts itself when a tick never starts (no deploy)
 
 07.12 the lab-clock tick dispatched at 19:12 UTC stayed «queued» without a single job: the chain of ticks (#146) stopped,

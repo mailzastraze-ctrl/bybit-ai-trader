@@ -52,17 +52,27 @@ function filtersFor(tf, choose) {
   return f;
 }
 
-function condFor(rnd, choose, tf, hasFund, avoid) {
-  for (let tries = 0; tries < 20; tries++) {
-    const p = choose('prim', PRIMS);
-    const def = PR.PRIMS[p];
-    if (def.fund && !hasFund) continue;
-    if (avoid && avoid.has(p)) continue;
-    const e = { p, ...drawParams(rnd, def.params, (g, o) => choose(`${p}.${g.split('.').pop()}`, o), p) };
-    if (def.valid && !def.valid(e, TF_H[tf])) continue;
-    return e;
+const AFTER_BARS = [1, 2, 3, 6];
+const REGIMES = PRIMS.filter(p => PR.PRIMS[p].regime);
+function available(p, ctx) {
+  const def = PR.PRIMS[p];
+  return (!def.fund || !!ctx?.hasFund) && (!def.oi || !!ctx?.hasOI);
+}
+function supported(g, ctx) {
+  return g.kind === 'rule' || [...g.entry, ...(g.after ? [g.after.event] : [])].every(e => available(e.p, ctx));
+}
+function condFor(rnd, choose, tf, ctx, avoid, choices = PRIMS, gene = 'prim') {
+  const pool = choices.filter(p => available(p, ctx) && !avoid?.has(p));
+  if (!pool.length) return null;
+  const p = choose(gene, pool), def = PR.PRIMS[p];
+  const e = { p };
+  for (const q of def.params) {
+    let grid = gridOf(q);
+    if (def.valid && q.key === 'hrs') grid = grid.filter(hrs => def.valid({ hrs }, TF_H[tf]));
+    if (!grid.length) return null;
+    e[q.key] = choose(`${p}.${q.key}`, grid);
   }
-  return { p: 'trend', len: 200 };
+  return e;
 }
 
 /* a new genome; ctx = { pair, tf?, kind?, hasFund } */
@@ -82,10 +92,20 @@ function random(rnd, ctx, choose) {
     }
   }
   const n = choose('ncond', NCOND), entry = [], used = new Set();
-  for (let k = 0; k < n; k++) { const e = condFor(rnd, choose, tf, ctx.hasFund, used); used.add(e.p); entry.push(e); }
+  // Temporal logic is optional so historical, simultaneous genomes keep their original identity.
+  const timed = choose('temporal', [0, 0, 0, 1]);
+  let after;
+  for (let k = 0; k < n; k++) {
+    const e = condFor(rnd, choose, tf, ctx, used, timed && k === 0 ? REGIMES : PRIMS);
+    if (e) { used.add(e.p); entry.push(e); }
+  }
+  if (timed) {
+    const event = condFor(rnd, choose, tf, ctx, used, PRIMS.filter(p => !REGIMES.includes(p)), 'event');
+    if (event) after = { event, bars: choose('after.bars', AFTER_BARS) };
+  }
   const x = choose('exit', EXITS);
   const exit = { x, len: x === 'ma_cross' || x === 'ma_touch' ? choose('exit.len', MA_LEN) : 0 };
-  return norm({ v: 1, kind: 'combo', pair: ctx.pair, tf, entry, filters, exit, risk });
+  return norm({ v: 1, kind: 'combo', pair: ctx.pair, tf, entry, ...(after ? { after } : {}), filters, exit, risk });
 }
 
 /* canonical order: conditions sorted, so the same logic is one key */
@@ -107,7 +127,11 @@ function genes(g) {
     out.push(['rule', g.rule]);
     for (const [k, v] of Object.entries(g.params)) out.push([`${g.rule}.${k}`, v]);
   } else {
-    out.push(['ncond', g.entry.length], ['exit', g.exit.x]);
+    out.push(['ncond', g.entry.length], ['exit', g.exit.x], ['temporal', g.after ? 1 : 0]);
+    if (g.after) {
+      out.push(['event', g.after.event.p], ['after.bars', g.after.bars]);
+      for (const [k, v] of Object.entries(g.after.event)) if (k !== 'p') out.push([`${g.after.event.p}.${k}`, v]);
+    }
     if (g.exit.len) out.push(['exit.len', g.exit.len]);
     for (const e of g.entry) { out.push(['prim', e.p]); for (const [k, v] of Object.entries(e)) if (k !== 'p') out.push([`${e.p}.${k}`, v]); }
   }
@@ -125,15 +149,18 @@ function compile(g) {
     signals(d) {
       const n = d.c.length, Lc = new Uint8Array(n).fill(1), Sc = new Uint8Array(n).fill(1);
       for (const e of g.entry) { const m = PR.masks(d, e); for (let i = 0; i < n; i++) { if (!m.L[i]) Lc[i] = 0; if (!m.S[i]) Sc[i] = 0; } }
-      const coreS = Uint8Array.from(Sc);
+      if (g.after) {
+        const prev = PR.afterMasks(d, g.after);
+        for (let i = 0; i < n; i++) { Lc[i] &= prev.L[i]; Sc[i] &= prev.S[i]; }
+      }
+      const coreL = g.exit.x === 'flip' ? Uint8Array.from(Lc) : null;
+      const coreS = g.exit.x === 'flip' ? Uint8Array.from(Sc) : null;
       const f = PR.filterMasks(d, g.filters);
       for (let i = 0; i < n; i++) { if (!f.long[i]) Lc[i] = 0; if (!f.short[i]) Sc[i] = 0; }
       const r = E.ta.signals(n);
       for (let i = 1; i < n; i++) { if (Lc[i] && !Lc[i - 1]) r.longEntry[i] = 1; if (Sc[i] && !Sc[i - 1]) r.shortEntry[i] = 1; }
       const x = g.exit.x;
       if (x === 'flip') {
-        const coreL = new Uint8Array(n).fill(1);
-        for (const e of g.entry) { const m = PR.masks(d, e); for (let i = 0; i < n; i++) if (!m.L[i]) coreL[i] = 0; }
         for (let i = 1; i < n; i++) { if (coreS[i] && !coreS[i - 1]) r.longExit[i] = 1; if (coreL[i] && !coreL[i - 1]) r.shortExit[i] = 1; }
       } else if (x === 'ma_cross' || x === 'ma_touch') {
         const e = PR.cache(d, 'ema' + g.exit.len, () => E.ta.ema(d.c, g.exit.len));
@@ -170,6 +197,10 @@ function numericSlots(g) {   // [path, grid] of every parameter that can move by
     }
   } else {
     g.entry.forEach((e, k) => { for (const q of PR.PRIMS[e.p].params) out.push([['entry', k, q.key], gridOf(q)]); });
+    if (g.after) {
+      out.push([['after', 'bars'], AFTER_BARS]);
+      for (const q of PR.PRIMS[g.after.event.p].params) out.push([['after', 'event', q.key], gridOf(q)]);
+    }
     if (g.exit.len) out.push([['exit', 'len'], MA_LEN]);
   }
   for (const k of Object.keys(RISK)) out.push([['risk', k], RISK[k]]);
@@ -181,7 +212,9 @@ const clone = (g) => JSON.parse(JSON.stringify(g));
 
 function validGenome(g) {
   if (g.kind === 'rule') { const st = E.STRATEGIES.find((x) => x.id === g.rule); return !st.valid || st.valid(S.symmetric(g.rule, { ...g.params })); }
-  for (const e of g.entry) { const def = PR.PRIMS[e.p]; if (def.valid && !def.valid(e, TF_H[g.tf])) return false; }
+  if (g.after && (!AFTER_BARS.includes(g.after.bars) || !g.entry.some(e => REGIMES.includes(e.p)) ||
+    !g.after.event || g.entry.some(e => e.p === g.after.event.p))) return false;
+  for (const e of [...g.entry, ...(g.after ? [g.after.event] : [])]) { const def = PR.PRIMS[e.p]; if (!def) return false; if (def.valid && !def.valid(e, TF_H[g.tf])) return false; }
   return g.entry.length >= 1 && g.entry.length <= 3 && new Set(g.entry.map((e) => e.p)).size === g.entry.length;
 }
 
@@ -206,12 +239,12 @@ function mutate(rnd, g, op, ctx, choose) {
   else if (op === 'tf') { const i = TFS.indexOf(g.tf); c.tf = TFS[Math.max(0, Math.min(TFS.length - 1, i + (rnd() < 0.5 ? -1 : 1)))]; if (TF_H[c.tf] > 2) c.filters.session = 0; }
   else if (op === 'filter') { const k = L.pick(rnd, Object.keys(FILTERS)); c.filters[k] = choose('f.' + k, k === 'session' && TF_H[c.tf] > 2 ? [0] : FILTERS[k]); }
   else if (op === 'side') c.filters.side = choose('f.side', [0, 1, 2].filter((v) => v !== g.filters.side));
-  else if (op === 'add' && c.kind === 'combo' && c.entry.length < 3) c.entry.push(condFor(rnd, choose, c.tf, ctx && ctx.hasFund, new Set(c.entry.map((e) => e.p))));
+  else if (op === 'add' && c.kind === 'combo' && c.entry.length < 3) c.entry.push(condFor(rnd, choose, c.tf, ctx, new Set([...c.entry.map((e) => e.p), c.after?.event.p])));
   else if (op === 'drop' && c.kind === 'combo' && c.entry.length > 1) c.entry.splice(Math.floor(rnd() * c.entry.length), 1);
   else if (op === 'swap' && c.kind === 'combo') {
     const k = Math.floor(rnd() * c.entry.length), cat = PR.PRIMS[c.entry[k].p].cat;
-    const same = PRIMS.filter((p) => PR.PRIMS[p].cat === cat && p !== c.entry[k].p && !c.entry.some((e) => e.p === p) && !(PR.PRIMS[p].fund && !(ctx && ctx.hasFund)));
-    const pool = same.length ? same : PRIMS.filter((p) => !c.entry.some((e) => e.p === p) && !(PR.PRIMS[p].fund && !(ctx && ctx.hasFund)));
+    const same = PRIMS.filter((p) => PR.PRIMS[p].cat === cat && p !== c.entry[k].p && !c.entry.some((e) => e.p === p) && available(p, ctx));
+    const pool = same.length ? same : PRIMS.filter((p) => !c.entry.some((e) => e.p === p) && available(p, ctx));
     const p = L.pick(rnd, pool), def = PR.PRIMS[p];
     const e = { p, ...drawParams(rnd, def.params, (gg, o) => choose(`${p}.${gg.split('.').pop()}`, o), p) };
     if (!def.valid || def.valid(e, TF_H[c.tf])) c.entry[k] = e;
@@ -240,6 +273,7 @@ function crossover(rnd, a, b) {
 /* ablation: every child with one component removed (a condition, a filter, the take profit, the trail, the time exit) */
 function ablations(g) {
   const out = [];
+  if (g.after) { const c = clone(g); delete c.after; out.push({ part: 'after:' + g.after.event.p, g: norm(c) }); }
   if (g.kind === 'combo' && g.entry.length > 1) g.entry.forEach((e, k) => { const c = clone(g); c.entry.splice(k, 1); out.push({ part: 'cond:' + e.p, g: norm(c) }); });
   for (const k of Object.keys(g.filters)) if (g.filters[k]) { const c = clone(g); c.filters[k] = 0; out.push({ part: 'filter:' + k, g: norm(c) }); }
   for (const k of ['tp', 'tr', 'hold']) if (g.risk[k]) { const c = clone(g); c.risk[k] = 0; out.push({ part: 'risk:' + k, g: norm(c) }); }
@@ -278,10 +312,11 @@ function describe(g) {
   const ent = g.entry.map((e) => PR.PRIMS[e.p].label(e)).join(' И ');
   const ex = { none: '', flip: '; выход по обратному сигналу', ma_cross: `; выход при пересечении EMA ${g.exit.len}`,
     ma_touch: `; выход при возврате к EMA ${g.exit.len}`, cond_off: '; выход, когда первое условие пропало' }[g.exit.x];
-  return `Вход: ${ent}` + (f ? ` + ${f}` : '') + ex + `; ${risk}`;
+  const timing = g.after ? `после события «${PR.PRIMS[g.after.event.p].label(g.after.event)}» в предыдущие ${g.after.bars} свечи, ` : '';
+  return `Вход: ${timing}${ent}` + (f ? ` + ${f}` : '') + ex + `; ${risk}`;
 }
 
 const tradable = (g) => g.kind === 'rule' && !C.needsBot(g.filters);
 
 module.exports = { TFS, TF_H, RULES, PRIMS, RISK, FILTERS, EXITS, KINDS, random, norm, key, genes, compile, settings, mutate, crossover,
-  ablations, neighbors, describe, validGenome, uniform, tradable, clone };
+  ablations, neighbors, describe, validGenome, supported, available, uniform, tradable, clone };

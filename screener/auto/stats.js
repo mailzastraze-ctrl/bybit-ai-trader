@@ -143,4 +143,43 @@ function fisher(ps) {
   return Math.min(1, sum);
 }
 
-module.exports = { expectedMaxZ, dsr, pbo, bootCI, ruin, bhThreshold, fisher };
+// Held outside the learner. Only paired, mature exams chosen together before opening H may support the claim.
+// Look at completed pairs at powers of two; spend alpha over those predeclared examinations.
+function blindAudit(history, cycles) {
+  const pairs = new Map();
+  for (const row of history) if (row.audit) {
+    const pair = pairs.get(row.audit) || {};
+    pair[row.group] = row; pairs.set(row.audit, pair);
+  }
+  const complete = [...pairs.values()].filter(p => p.guided && p.control);
+  const good = r => r.verdict.level !== 'fail' && r.h?.pf >= 1.3 && r.h.tpm >= 15 && r.h.tpm <= 40 &&
+    r.stress?.net > 0 && r.portfolio?.qualified;
+  const n = complete.length < 8 ? 0 : 2 ** Math.floor(Math.log2(complete.length));
+  let wins = 0, losses = 0;
+  for (const p of complete.slice(0, n)) {
+    if (good(p.guided) && !good(p.control)) wins++;
+    if (good(p.control) && !good(p.guided)) losses++;
+  }
+  const discord = wins + losses;
+  // One-sided exact paired sign test, using log probabilities to avoid underflow in long-running labs.
+  let logTerm = -discord * Math.log(2), pv = 0;
+  for (let k = 0; k <= discord; k++) {
+    if (k >= wins) pv += Math.exp(logTerm);
+    if (k < discord) logTerm += Math.log(discord - k) - Math.log(k + 1);
+  }
+  const look = n ? Math.log2(n) - 2 : 0;
+  const alpha = look ? 0.05 / (look * (look + 1)) : 0;
+  const origins = new Set(complete.slice(0, n).map(p => p.guided.origin));
+  const counts = {};
+  for (const arm of ['guided', 'control']) {
+    const sum = { n: 0, r1: 0, r2: 0 };
+    for (const c of cycles) if (origins.has(c.cycle) && c.groups?.[arm]) for (const k of Object.keys(sum)) sum[k] += c.groups[arm][k];
+    counts[arm] = sum;
+  }
+  const g = counts.guided, c = counts.control;
+  const rungs = [...origins].every(o => cycles.some(c => c.cycle === o)) && g.n > 0 && c.n > 0 && g.r1/g.n > c.r1/c.n && g.r2/g.n > c.r2/c.n;
+  return { pairs: complete.length, examined: n, wins, losses, p: n ? Math.min(1, pv) : null, alpha, counts,
+    proven: !!(n && rungs && wins > losses && pv <= alpha) };
+}
+
+module.exports = { expectedMaxZ, dsr, pbo, bootCI, ruin, blindAudit, bhThreshold, fisher };

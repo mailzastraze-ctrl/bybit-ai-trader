@@ -22,24 +22,6 @@ function topGenes(learner) {
   return out;
 }
 
-function align(a, b) {   // two daily series {d0, r} → aligned arrays on common days
-  if (!a || !b || !a.r || !b.r) return null;
-  const s = Math.max(a.d0, b.d0), e = Math.min(a.d0 + a.r.length, b.d0 + b.r.length);
-  if (e - s < 30) return null;
-  return [a.r.slice(s - a.d0, e - a.d0), b.r.slice(s - b.d0, e - b.d0)];
-}
-function corr(x, y) { const mx = L.mean(x), my = L.mean(y); let a = 0, b = 0, c = 0; for (let i = 0; i < x.length; i++) { a += (x[i] - mx) * (y[i] - my); b += (x[i] - mx) ** 2; c += (y[i] - my) ** 2; } return b > 0 && c > 0 ? a / Math.sqrt(b * c) : 0; }
-function portfolio(series) {   // equal weights, daily rebalanced: annualised Sharpe and worst drawdown
-  const s = Math.max(...series.map((x) => x.d0)), e = Math.min(...series.map((x) => x.d0 + x.r.length));
-  if (e - s < 30) return null;
-  const r = [];
-  for (let d = s; d < e; d++) r.push(L.mean(series.map((x) => x.r[d - x.d0])));
-  let eq = 1, peak = 1, dd = 0;
-  for (const v of r) { eq *= 1 + v; peak = Math.max(peak, eq); dd = Math.max(dd, 1 - eq / peak); }
-  const sd = L.sd(r);
-  return { days: r.length, sharpe: sd > 0 ? +(L.mean(r) / sd * Math.sqrt(365)).toFixed(3) : 0, dd: +(dd * 100).toFixed(2), net: +((eq - 1) * 100).toFixed(2) };
-}
-
 function lineage(k, mem) {
   const by = new Map(mem.map((r) => [r.k, r]));
   const out = [];
@@ -65,6 +47,7 @@ function gates(exam, rec, vd, proto) {
     row('Поправка на все взгляды на хвост', exam.p_null, `≤ ${vd.bonferroni && vd.bonferroni.toExponential(1)}`, exam.p_null != null && exam.p_null <= vd.bonferroni),
     row('Нижняя граница доходности (бутстрэп 95 %)', `${num(exam.boot.lo, 1)} % в год`, '> 0', exam.boot.lo > 0),
     row('Издержки ×2, проскальзывание ×3', pct(exam.stress.net), '> 0', exam.stress.net > 0),
+    row('Вклад в равновзвешенный портфель', exam.portfolio.status, 'qualified', exam.portfolio.qualified),
     row('Риск просадки 50 % за год при 1x', exam.ruin.x1.p, `≤ ${s.ruin_1x}`, exam.ruin.x1.p != null && exam.ruin.x1.p <= s.ruin_1x),
   ];
 }
@@ -72,27 +55,18 @@ function gates(exam, rec, vd, proto) {
 function evidence(dir, { e, vd }, ctx) {
   const { proto, st, mem } = ctx;
   const rec = e.rec, exam = e.exam, g = rec.g;
-  const champs = [];
-  const mine = exam._daily ? { d0: exam._daily.d0, r: exam._daily.r } : null;
-  const series = [];
-  for (const c of ctx.champions) {
-    const x = st.ledger.champions[c.id];
-    if (!x) continue;
-    series.push(x);
-    const al = align(mine, x);
-    champs.push({ id: c.id, name: c.name, holdout: x.h, corr: al ? +corr(al[0], al[1]).toFixed(3) : null });
-  }
-  const before = series.length ? portfolio(series) : null, after = series.length && mine ? portfolio([...series, mine]) : null;
+  const comparison = exam.portfolio;
+  const champs = comparison.each, before = comparison.before, after = comparison.after;
   const la = st.ledger.assets[g.pair] || {};
   const pkg = {
     key: e.k, created: new Date().toISOString(), verdict: vd, description: G.describe(g), genome: g, tradable_now: G.tradable(g),
     note: G.tradable(g) ? 'правило с двойником в боте: можно торговать после решения владельца' : 'новая логика или фильтр без двойника в боте: для торговли нужен код в боте и решение владельца',
-    hypothesis: { op: rec.op, group: rec.grp, parent: rec.parent, diagnosis: rec.diagnosis || null, lineage: lineage(e.k, mem) },
+    hypothesis: { op: rec.op, group: rec.grp, parent: rec.parent, transfer: rec.similarity, diagnosis: rec.diagnosis || null, lineage: lineage(e.k, mem) },
     data: { pair: g.pair, version: la.version, span: la.span, quality: la.quality, epochs: proto.epochs, engine: 'screener/engine.js', lab: 'screener/auto ' + (process.env.GITHUB_SHA || 'local') },
-    discovery: { r0: rec.r0, r1: rec.r1, v: rec.v, tv: rec.tv, stress: rec.stress, neighbors: rec.neighbors, dsr: rec.dsr, pbo: la.pbo || null },
+    discovery: { portfolio_validation: rec.portfolioV, r0: rec.r0, r1: rec.r1, v: rec.v, tv: rec.tv, stress: rec.stress, neighbors: rec.neighbors, dsr: rec.dsr, pbo: la.pbo || null },
     holdout: { window: exam.window, metrics: exam.h, p_null: exam.p_null, nulls: exam.nulls, null_median_sharpe: exam.null_median_sharpe, p_trades: exam.p_trades,
       boot: exam.boot, stress: exam.stress, ruin: exam.ruin, months: exam.months, years: exam.years, curve: exam.curve, trades: exam.trades },
-    champions: { each: champs, portfolio_before: before, portfolio_with_candidate: after },
+    champions: { ...comparison, portfolio_before: before, portfolio_with_candidate: after },
     gates: gates(exam, rec, vd, proto),
     looks_total: st.ledger.looks,
   };
@@ -110,7 +84,8 @@ function evidence(dir, { e, vd }, ctx) {
     '## Поиск (T и V)', '', `T: сделок ${rec.r1.trades}, доход ${pct(rec.r1.net)}, PF ${num(rec.r1.pf)}, просадка ${pct(rec.r1.dd)}; V: сделок ${rec.v.trades}, доход ${pct(rec.v.net)}, PF ${num(rec.v.pf)}.`, '',
     '## Рядом с чемпионами демо', '', champs.length ? '| Стратегия | Хвост: доход | PF | Корреляция по дням |\n|---|---|---|---|\n' +
       champs.map((c) => `| ${c.name} | ${pct(c.holdout && c.holdout.net)} | ${num(c.holdout && c.holdout.pf)} | ${num(c.corr)} |`).join('\n') : '_нет данных чемпионов_', '',
-    before && after ? `Портфель чемпионов поровну: Шарп ${before.sharpe}, просадка ${before.dd} %; с кандидатом: Шарп ${after.sharpe}, просадка ${after.dd} %.` : '', ''];
+    before && after ? `На одних и тех же ${comparison.days} днях дневной PF изменился с ${num(before.pf)} до ${num(after.pf)}, просадка с ${pct(before.dd)} до ${pct(after.dd)}. Изменение доходности ${pct(comparison.deltaNet)}.` : '',
+    `Портфельный допуск: ${comparison.status}. Доступны ${comparison.roster - comparison.missing.length} из ${comparison.roster} стратегий.`, ''];
   fs.writeFileSync(path.join(dir, 'evidence', `${e.k}.md`), md.join('\n'));
   return pkg;
 }
@@ -131,6 +106,8 @@ function write(dir, ctx) {
     totals: { ...tot, cycles: cyc.length, assets_ok: assets.filter(([, a]) => a.quality_ok && a.discOk).length, assets_bad: assets.filter(([, a]) => a.quality_ok === false || a.missing).length,
       looks: st.ledger.looks, bonferroni_now: 0.05 / Math.max(1, st.ledger.looks + 1), levels },
     efficiency: eff,
+    blindAudit: cycleRow.blindAudit,
+    portfolioQualifiedStrong: st.holdout.filter(h => h.portfolio?.qualified && ['strong', 'very_strong'].includes(h.verdict.level)).length,
     learner: { weight: st.learner.weight, history: st.learner.history.slice(-60), genes: topGenes(st.learner),
       ops: Object.entries(st.learner.ops).map(([op, p]) => ({ op, mean: +pm(p).toFixed(4), n: p[2] })).sort((a, b) => b.mean - a.mean),
       diags: Object.entries(st.learner.diags).map(([d, p]) => ({ d, helped: +pm(p).toFixed(3), n: p[2] })),
@@ -139,7 +116,7 @@ function write(dir, ctx) {
     cycles: cyc.slice(-60),
     holdout: st.holdout.slice().sort((a, b) => ['very_strong', 'strong', 'candidate', 'fail'].indexOf(a.verdict.level) - ['very_strong', 'strong', 'candidate', 'fail'].indexOf(b.verdict.level) || b.cycle - a.cycle)
       .slice(0, 200).map((h) => ({ k: h.k, pair: h.pair, tf: h.g.tf, kind: h.g.kind, desc: G.describe(h.g), level: h.verdict.level, label: h.verdict.label, why: h.verdict.why, cycle: h.cycle,
-        trades: h.h && h.h.trades, net: h.h && h.h.net, pf: h.h && h.h.pf, dd: h.h && h.h.dd, tpm: h.h && h.h.tpm, p_null: h.p_null, evidence: h.verdict.level !== 'fail' ? `research/auto/evidence/${h.k}.json` : null })),
+        portfolio: h.portfolio?.status, deltaPF: h.portfolio?.deltaPF, deltaDD: h.portfolio?.deltaDD, trades: h.h && h.h.trades, net: h.h && h.h.net, pf: h.h && h.h.pf, dd: h.h && h.h.dd, tpm: h.h && h.h.tpm, p_null: h.p_null, evidence: h.verdict.level !== 'fail' ? `research/auto/evidence/${h.k}.json` : null })),
     forward: st.forward.map((f) => ({ k: f.k, pair: f.g.pair, tf: f.g.tf, desc: G.describe(f.g), level: f.level, freeze: new Date(f.freeze).toISOString().slice(0, 10), last: f.last || null })),
     patterns: assets.flatMap(([pair, a]) => (a.patterns || []).slice(0, 3).map((p) => ({ pair, ...p }))).sort((a, b) => Math.abs(b.t) - Math.abs(a.t)).slice(0, 30),
     data: assets.map(([pair, a]) => ({ pair, ok: !!a.quality_ok, disc_days: a.disc_days, why: a.quality && a.quality.why, missing: !!a.missing, trials: a.trials ? a.trials.n : 0, pbo: a.pbo ? a.pbo.pbo : null })).sort((a, b) => b.trials - a.trials),
@@ -162,6 +139,7 @@ function write(dir, ctx) {
     '| Группа | Экспериментов | Прошли T | Прошли V |', '|---|---|---|---|',
     ...Object.entries(cycleRow.groups).filter(([, x]) => x.n).map(([k, x]) => `| ${{ control: 'контроль (слепой поиск)', explore: 'свободный поиск', guided: 'по учителю', transfer: 'перенос на другие активы', corrective: 'исправление ошибок', ablate: 'удаление частей' }[k]} | ${x.n} | ${x.r1} | ${x.r2} |`), '',
     `**Учитель:** вес ${num(cycleRow.learner.weight)}, его эксперименты лучше слепого контроля в ${cycleRow.learner.lift == null ? '—' : num(cycleRow.learner.lift)} раза (окно ${proto.search.learner_weight.window_cycles} циклов), решение: ${{ up: 'вес увеличен', down: 'вес уменьшен', keep: 'вес без изменений' }[cycleRow.learner.decision]}.`, '',
+    `Парный слепой экзамен хвоста: ${cycleRow.blindAudit.pairs} завершённых пар, преимущество ${cycleRow.blindAudit.proven ? 'подтверждено' : 'не доказано'}. Сильных с подтверждённым вкладом в портфель: ${summary.portfolioQualifiedStrong}.`, '',
     '## Чему научился', '',
     `- Таймфреймы: ${best('tf')}.`, `- Правила: ${best('rule')}.`, `- Условия новых логик: ${best('prim', 6)}.`, `- Выходы: ${best('exit')}; стоп: ${best('risk.sl')}; цель: ${best('risk.tp')}.`,
     `- Способы поиска: ${summary.learner.ops.filter((x) => x.n >= 20).slice(0, 6).map((x) => `${x.op} ${(x.mean * 100).toFixed(1)} %`).join(', ') || '—'}.`,
@@ -170,10 +148,10 @@ function write(dir, ctx) {
     summary.holdout.length ? '| Актив | ТФ | Логика | Вердикт | Сделок | Доход | PF | Просадка | Шанс везения |\n|---|---|---|---|---|---|---|---|---|\n' +
       summary.holdout.slice(0, 25).map((h) => `| ${h.pair.split('/')[0]} | ${h.tf} | ${h.desc.slice(0, 90)} | ${h.label} | ${h.trades ?? '—'} | ${pct(h.net)} | ${num(h.pf)} | ${pct(h.dd)} | ${h.p_null ?? '—'} |`).join('\n') : '_пока ни одна стратегия не дошла до хвоста_', '',
     '## Закономерности активов (подсказки учителю, найдены на T)', '',
-    summary.patterns.length ? summary.patterns.slice(0, 10).map((p) => `- ${p.pair.split('/')[0]} ${p.tf}: ${p.cond.p} — средний ход за 12 свечей ${pct(p.move_pct)}, событий ${p.events}`).join('\n') : '—', '',
+    summary.patterns.length ? summary.patterns.slice(0, 10).map((p) => `- ${p.pair.split('/')[0]} ${p.tf}: ${p.cond.p} — средний ход за ${p.horizon || 12} свечей ${pct(p.move_pct)}, событий ${p.events}`).join('\n') : '—', '',
     pkgs.length ? `Новые пакеты доказательств: ${pkgs.map((p) => `\`evidence/${p.key}.md\``).join(', ')}.` : '', '',
   ];
   fs.writeFileSync(path.join(dir, 'REPORT.md'), md.join('\n'));
 }
 
-module.exports = { write, evidence, topGenes, portfolio, corr, align };
+module.exports = { write, evidence, topGenes };

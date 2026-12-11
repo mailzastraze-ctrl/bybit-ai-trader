@@ -117,6 +117,7 @@ function rates(x) {
 async function main() {
   const a = process.argv.slice(2), o = { per: 600, cycles: 6, null: 0 };
   for (let i = 0; i < a.length; i += 2) o[a[i].replace(/^--/, '')] = isNaN(+a[i + 1]) ? a[i + 1] : +a[i + 1];
+  if (o.baseline) return require('./bench-paired').paired(o);
   let dir = o.data;
   const tmp = o.tmp || path.join(os.tmpdir(), 'autolab-bench-' + process.pid);
   let pairs = D.listPairs(dir);
