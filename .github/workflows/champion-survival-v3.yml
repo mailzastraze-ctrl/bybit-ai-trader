@@ -1,0 +1,164 @@
+name: champion-survival-v3
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/champion-survival-v3.yml']
+  workflow_dispatch:
+concurrency:
+  group: champion-survival-v3
+  cancel-in-progress: true
+permissions:
+  contents: read
+  id-token: write
+  actions: read
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: champion-enhancement-inventory
+          run-id: 48895947766
+          github-token: ${{ github.token }}
+          path: work
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography
+      - name: Freeze recipes and eligible universe; acquire BTC benchmark
+        run: |
+          python - <<'PY'
+          import json,pathlib,os,math,datetime as dt
+          from aitrader.research import universe as U
+          P=pathlib.Path
+          p=P("work/inventory.json");a=json.loads(p.read_text())
+          assert len(a["pairs"])==19 and all(len(x)==1 for x in a["pairs"].values())
+          seeds={k:dict(v[0],origin=k) for k,v in a["pairs"].items()}
+          end=int(dt.datetime(2026,12,11,tzinfo=dt.UTC).timestamp()*1000)
+          relay=U.Relay(os.environ["LAB_SERVER"],os.environ["GITHUB_RUN_ID"])
+          live=U.list_instruments(relay)
+          universe={}
+          for x in live:
+              if x.get("contractType")!="LinearPerpetual" or x.get("settleCoin")!="USDT" or x.get("status")!="Trading" or U.tradfi_kind(x):continue
+              base=x.get("baseCoin","")
+              if not base or not base.isalnum() or base=="LIT" or x.get("symbol")!=base+"USDT":continue
+              launch=int(x.get("launchTime") or 0)
+              pair=base+"/USDT:USDT"
+              if launch and (end-launch>=900*86400000 or pair in seeds):universe[pair]={"pair":pair,"symbol":x["symbol"],"launch":launch}
+          for pair in seeds:
+              if pair not in universe: print("ORIGINAL NOT ELIGIBLE",pair)
+          a["originals"]=seeds
+          a["pairs"]={k:[dict(c,pair=k) for c in seeds.values()] for k in sorted(set(universe)|set(seeds))}
+          a["originalAssetMultiplicity"]=max(266,len(a["pairs"]))
+          a["configs"]=max(a.get("configs",0),len(a["pairs"])*len(seeds)+14523)
+          a["note"]="Historical reused universe, not independent; transfer no reoptimization; only current live contracts included except original controls."
+          p.write_text(json.dumps(a))
+          coin=universe["BTC/USDT:USDT"]
+          U.HISTORY_DAYS=math.ceil((end-coin["launch"])/86400000)+2
+          U.download(relay,coin,"12h",P("work"),end)
+          d=json.loads((P("work")/U.series_file(coin["pair"],"12h")).read_text())
+          assert len(d["t"])>60 and d["t"][-1]==end-43200000 and all(b-a==43200000 for a,b in zip(d["t"],d["t"][1:]))
+          P("work/btc12h.json").write_text(json.dumps({"t":d["t"],"c":d["c"]}))
+          print("FROZEN",len(seeds),"recipes on",len(a["pairs"]),"assets",len(a["pairs"])*len(seeds),"fixed transfers including originals")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: champion-survival-inventory
+          path: |
+            work/inventory.json
+            work/btc12h.json
+          retention-days: 30
+  exam:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography arch
+      - uses: actions/download-artifact@v4
+        with:
+          name: champion-survival-inventory
+          path: work
+      - name: Runner-only data adapter
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("research/top25-exam/data.py")
+          s=p.read_text()
+          s=s.replace("datetime(2026,12,9,tzinfo=timezone.utc)","datetime(2026,12,11,tzinfo=timezone.utc)")
+          s=s.replace('END-launch<PRO["gates"]["minHistoryDays"]*D','END-launch<180*D')
+          s=s.replace('research/top25-exam/exam.js','research/top25-exam/champion-survival.js')
+          s=s.replace('    for p in selected[shard::n]:','    for p in selected[shard::n]:')
+          p.write_text(s)
+          PY
+          python -m py_compile research/top25-exam/data.py
+          node --check research/top25-exam/champion-survival.js
+      - name: Native history and frozen cross-asset tests
+        run: python research/top25-exam/data.py ${{ matrix.shard }} 16
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: champion-survival-shard-${{ matrix.shard }}
+          path: work/results/
+          retention-days: 30
+  report:
+    needs: [inventory, exam]
+    if: always() && needs.inventory.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: champion-survival-inventory
+          path: work
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: champion-survival-shard-*
+          path: work/shards
+      - name: Aggregate every asset and report fixed recipe survival
+        run: |
+          python - <<'PY'
+          import json,pathlib,statistics
+          P=pathlib.Path;inv=json.loads(P("work/inventory.json").read_text())
+          allrows=[];errors=[];seen=set()
+          for f in P("work/shards").rglob("*.json"):
+              a=json.loads(f.read_text());p=a.get("pair")
+              if not p:continue
+              seen.add(p);allrows+=a.get("result",[])
+              if a.get("error"):errors.append({"pair":p,"error":a["error"]})
+              errors.extend(dict(x,pair=p) for x in a.get("errors",[]))
+          missing=sorted(set(inv["pairs"])-seen)
+          summary=[]
+          for origin,c in inv["originals"].items():
+              rows=[x for x in allrows if x["source"]==origin]
+              trans=[x for x in rows if x["pair"]!=origin]
+              positive=[x for x in trans if x["holdout"]["net"]>0 and x["pre"]["net"]>0 and x["holdout"]["n"]>=20 and x["h2"]["pf"]>=1.2]
+              strong=[x for x in trans if x["screen"] and x["gate"]["history"] and x["gate"]["neighbor"] and x["gate"]["drop"]]
+              own=next((x for x in rows if x["pair"]==origin),None)
+              s={"source":origin,"id":c["id"],"original":own,"transferTested":len(trans),"transferPositive":len(positive),"positiveFraction":len(positive)/len(trans) if trans else None,"strongScreen":len(strong),"strongAssets":[x["pair"] for x in strong],"medianTransferHoldoutPF":statistics.median(x["holdout"]["pf"] for x in trans) if trans else None}
+              summary.append(s)
+              print("RECIPE",json.dumps(s,separators=(",",":")))
+          finalists=[x for x in allrows if x["source"]!=x["pair"] and x["screen"] and x["gate"]["history"] and x["gate"]["neighbor"] and x["gate"]["drop"]]
+          print("TOTAL",json.dumps({"plannedAssets":len(inv["pairs"]),"reportedAssets":len(seen),"missing":missing,"completedTests":len(allrows),"errors":len(errors),"screenFinalists":len(finalists),"qualified":0}))
+          for x in finalists:print("TRANSFER",json.dumps(x,separators=(",",":")))
+          P("work/final").mkdir()
+          P("work/final/results.json").write_text(json.dumps({"inventory":inv,"summary":summary,"all":allrows,"errors":errors,"missing":missing,"screenFinalists":finalists,"qualified":False}))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: champion-survival-final
+          path: work/final/
+          retention-days: 30
