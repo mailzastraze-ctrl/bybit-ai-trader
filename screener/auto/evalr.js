@@ -43,10 +43,13 @@ function discover(g, ctx, opt = {}) {
   let sg;
   try { sg = signalsOf(d, g); } catch (e) { rec.why = 'error:' + String(e.message || e).slice(0, 80); return rec; }
   // R0: the last third of T
-  const r0 = bt(d, sg, g, w.T3);
-  rec.r0 = brief(r0.m);
-  if (r0.m.trades < P.R0.trades) { rec.why = 'R0 trades'; return rec; }
-  if (!(r0.m.netPct > P.R0.net_gt) || r0.m.pf < P.R0.pf) { rec.why = 'R0 profit'; return rec; }
+  if (opt.passedR0) rec.r0 = opt.passedR0;
+  else {
+    const { m } = bt(d, sg, g, w.T3);
+    rec.r0 = brief(m);
+    if (m.trades < P.R0.trades) { rec.why = 'R0 trades'; return rec; }
+    if (!(m.netPct > P.R0.net_gt) || m.pf < P.R0.pf) { rec.why = 'R0 profit'; return rec; }
+  }
   rec.stage = 1;
   if (opt.r0Only) return rec;
   // R1: all of T, each block positive
@@ -60,7 +63,8 @@ function discover(g, ctx, opt = {}) {
   if (rec.r1.blocks.filter((x) => x > 0).length < P.R1.blocks_positive) { rec.why = 'R1 unstable'; return rec; }
   rec.stage = 2;
   // V (validation) and the TV curve for DSR / PBO
-  const v = bt(d, sg, g, w.V);
+  const v = bt(d, sg, g, w.V, { equity: true });
+  rec._validationDaily = calendar(d, v);
   rec.v = brief(v.m);
   const tv = bt(d, sg, g, w.TV, { equity: true });
   const dr = daily(d, tv);
@@ -89,12 +93,13 @@ function confirm(g, rec, ctx, trials) {
   rec.dsr = { p: L.r4(ds.dsr), sr: L.r4(ds.sr), sr0: L.r4(ds.sr0), trials: trials.n };
   if (ds.dsr < P.dsr_tv) fails.push('deflated Sharpe');
   if (ctx.pbo != null && ctx.pbo > P.pbo_max) fails.push('PBO of this asset\'s selection');
+  if (P.null_tv && !ctx.nullsTV) fails.push('missing null histories on T+V');
   if (P.null_tv && ctx.nullsTV && !fails.length) {   // only for those that passed everything else (it is the costly check)
     const real = bt(d, sg, g, w.TV).m.sharpe, ns = ctx.nullsTV(g.tf);
     let better = 0;
     for (const nd of ns) if (bt(nd, signalsOf(nd, g), g, w.TV).m.sharpe >= real) better++;
     rec.null_tv = { nulls: ns.length, p: +((1 + better) / (1 + ns.length)).toFixed(4) };
-    if (rec.null_tv.p > P.null_tv.p_max) fails.push('null histories on T+V');
+    if (ns.length < P.null_tv.nulls || rec.null_tv.p > P.null_tv.p_max) fails.push('null histories on T+V');
   }
   rec.r2fails = fails;
   if (!fails.length) rec.stage = 3;
@@ -160,6 +165,7 @@ function applyFix(g, fix) {
    sign) – volatility, tails, drift and costs stay, any predictability goes. */
 function holdoutMany(asset, gs, proto, opt = {}) {
   const H = proto.holdout;
+  asset = { ...asset, d: D.cut(asset.d, Date.parse(proto.epochs.h_end + 'T00:00:00Z')) };
   const byTf = {};
   const recs = gs.map((g) => {
     if (!byTf[g.tf]) { const d = D.series(asset, g.tf); byTf[g.tf] = { d, w: D.windows(d, proto.epochs) }; }
@@ -183,7 +189,7 @@ function holdoutMany(asset, gs, proto, opt = {}) {
     rec.years = Object.fromEntries(Object.entries(years).map(([k, v]) => [k, L.r2(v)]));
     rec.curve = equityDaily(d, r);
     rec.trades = r.trades.map((t) => ({ d: t.dir, et: t.et, xt: t.xt, ep: +t.ep.toPrecision(6), xp: +t.xp.toPrecision(6), pct: L.r2(t.pct), why: t.reason }));
-    rec._daily = { r: dr.r.map((x) => +x.toFixed(6)), d0: dr.days[0] };
+    rec._daily = calendar(d, r);
     rec._eligible = r.m.trades >= H.candidate.trades && r.m.netPct > 0;
     return rec;
   });
@@ -252,17 +258,37 @@ function forward(asset, g, proto, freeze) {
   const d = D.series(asset, g.tf), w = D.windows(d, proto.epochs, freeze);
   if (!w.F) return { status: 'no data yet', bars: 0 };
   const r = bt(d, signalsOf(d, g), g, w.F);
-  const pcts = r.trades.map((t) => t.pct);
-  return { status: 'ok', from: L.iso(d.t[w.F[0]]), to: L.iso(d.t[w.F[1]]), f: brief(r.m), p_mean: L.r4(L.pMeanPositive(pcts)) };
+  const gate = proto.forward.validated;
+  const closed = r.trades.filter(t => t.reason !== 'end');
+  const gain = closed.reduce((sum, t) => sum + Math.max(0, t.pnl), 0);
+  const loss = closed.reduce((sum, t) => sum + Math.max(0, -t.pnl), 0);
+  const realized = { trades: closed.length, net: 100 * (gain - loss) / G.settings(g, d).capital, pf: loss ? gain / loss : gain > 0 ? 99 : 0 };
+  const pMean = L.pMeanPositive(closed.map(t => t.pct)), allP = L.pMeanPositive(r.trades.map(t => t.pct));
+  const validated = r.m.trades >= gate.trades && r.m.netPct > gate.net_gt && r.m.pf >= gate.pf && allP <= gate.p_mean &&
+    realized.trades >= gate.trades && realized.net > gate.net_gt && realized.pf >= gate.pf && pMean <= gate.p_mean;
+  return { status: 'ok', validated, from: L.iso(d.t[w.F[0]]), to: L.iso(d.t[w.F[1]]), f: brief(r.m),
+    closed: { trades: realized.trades, net: L.r2(realized.net), pf: L.r3(Math.min(realized.pf, 99)) }, p_mean: L.r4(pMean) };
 }
 
-/* the daily returns of a frozen configuration (a champion) on the holdout calendar */
-function dailyOn(asset, g, proto) {
-  const d = D.series(asset, g.tf), w = D.windows(d, proto.epochs);
-  if (!w.H) return null;
-  const r = bt(d, signalsOf(d, g), g, w.H, { equity: true });
-  const dr = daily(d, r);
-  return { d0: dr.days[0], r: dr.r.map((x) => +x.toFixed(6)), h: brief(r.m) };
+// A daily return spanning a data gap cannot be paired with a one-day return on another asset.
+function calendar(d, run) {
+  const { r, days } = daily(d, run);
+  const ends = new Set();
+  for (let i = 0; i < run.eq.length; i++) {
+    const t = d.t[run.from + i];
+    if ((t + d._step) % L.DAY === 0) ends.add(Math.floor(t / L.DAY));
+  }
+  const keep = days.map((day, i) => i > 0 && day === days[i - 1] + 1 &&
+    ends.has(day - 1) && ends.has(day) && Number.isFinite(r[i]));
+  return { days: days.filter((_, i) => keep[i]), r: r.filter((_, i) => keep[i]) };
+}
+
+function dailyOn(asset, g, proto, field = 'H') {
+  const until = Date.parse((field === 'H' ? proto.epochs.h_end : proto.epochs.disc_end) + 'T00:00:00Z');
+  const d = D.series(asset, g.tf, until), w = D.windows(d, proto.epochs)[field];
+  if (!w) return null;
+  const r = bt(d, signalsOf(d, g), g, w, { equity: true });
+  return { ...calendar(d, r), h: brief(r.m) };
 }
 
 module.exports = { STRESS, signalsOf, bt, brief, discover, confirm, diagnose, applyFix, holdoutMany, verdict, forward, dailyOn, equityDaily };

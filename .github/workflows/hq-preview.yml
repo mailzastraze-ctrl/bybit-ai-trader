@@ -1,6 +1,5 @@
 name: hq-preview
-# Renders the control room and the 3D HQ in headless Chromium with demo data, fails on JavaScript errors and
-# commits screenshots to docs/preview/ (so UI changes are verified before anyone looks).
+# Checks the control room and HQ for JavaScript errors using synthetic demo data.
 on:
   push:
     branches: [main]
@@ -8,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: hq-preview
@@ -24,13 +23,12 @@ jobs:
         with: {python-version: "3.13"}
       - run: pip install -q -e . pandas numpy requests psutil fastapi uvicorn httpx playwright
       - run: python -m playwright install --with-deps chromium
-      - name: Render HQ and take screenshots
-        run: python scripts/hq_preview.py --out docs/preview
-      - name: Commit screenshots
+      - name: Check the control room and HQ
+        run: python scripts/hq_preview.py --out work/hq-check
+      - uses: actions/upload-artifact@v4
         if: always()
-        run: |
-          git config user.name "aitrader-preview"
-          git config user.email "aitrader-preview@users.noreply.github.com"
-          git add docs/preview
-          git commit -q -m "HQ preview screenshots [skip ci]" || exit 0
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+        with:
+          name: hq-console
+          path: work/hq-check/console.txt
+          if-no-files-found: ignore
+          retention-days: 7

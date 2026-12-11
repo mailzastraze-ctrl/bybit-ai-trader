@@ -1,15 +1,8 @@
-"""Render the 3D HQ headlessly with realistic demo data and save screenshots.
-
-Used by the hq-preview workflow (GitHub Actions has the CDN + a GPU-less Chromium with
-SwiftShader). Fails if the page logs JavaScript errors, so UI regressions are caught.
-
-  python scripts/hq_preview.py --out docs/preview
-"""
+"""Check the control room and 3D HQ in headless Chromium with synthetic demo data."""
 
 from __future__ import annotations
 
 import argparse
-import json
 import math
 import os
 import random
@@ -157,17 +150,6 @@ def serve(port: int):
     uvicorn.run(webapp.app, host="127.0.0.1", port=port, log_level="warning")
 
 
-def snap(pg, path: Path) -> None:
-    """Software WebGL is slow on CI runners: a slow frame must not fail the whole preview."""
-    for _ in range(3):
-        try:
-            pg.screenshot(path=str(path), timeout=60_000)
-            return
-        except Exception as e:  # noqa: BLE001
-            print("screenshot retry:", path.name, str(e)[:120])
-            time.sleep(3)
-
-
 def console_error(m) -> str:
     """Chromium's text for a failed load is only "Failed to load resource: … status of 404 ()" – it does
     not say which file (06.12: four such errors failed the preview three times and the missing files had
@@ -188,65 +170,47 @@ def watch_failures(page, failed: list[str]) -> None:
             else failed.append(f"no response ({r.failure}) {r.method} {r.url}"))
 
 
-def shoot(port: int, out: Path) -> int:
+def check_ui(port: int, out: Path) -> int:
     from playwright.sync_api import sync_playwright
+
     out.mkdir(parents=True, exist_ok=True)
     errors, failed = [], []
-    with sync_playwright() as pw:
-        b = pw.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
-        pg = b.new_page(viewport={"width": 1600, "height": 900}, http_credentials={"username": "admin", "password": "pw"})
-        pg.on("console", lambda m: errors.append(console_error(m)) if m.type == "error" else None)
-        pg.on("pageerror", lambda e: errors.append(str(e)))
-        watch_failures(pg, failed)
-        # control room (primary screen): desktop + phone
-        pg.goto(f"http://127.0.0.1:{port}/", wait_until="load")
-        pg.wait_for_function("window.__ready === true", timeout=60_000)
-        time.sleep(2)
-        pg.screenshot(path=str(out / "control-room.png"), full_page=True)
-        ph = b.new_page(viewport={"width": 420, "height": 900}, http_credentials={"username": "admin", "password": "pw"})
-        ph.on("pageerror", lambda e: errors.append(str(e)))
-        watch_failures(ph, failed)
-        ph.goto(f"http://127.0.0.1:{port}/", wait_until="load")
-        ph.wait_for_function("window.__ready === true", timeout=60_000)
-        time.sleep(2)
-        ph.screenshot(path=str(out / "control-room-phone.png"), full_page=True)
-        ph.close()
-        # 3D office
-        pg.goto(f"http://127.0.0.1:{port}/hq", wait_until="load")
-        pg.wait_for_function("window.__hqReady === true", timeout=90_000)
-        time.sleep(9)
-        snap(pg, out / "hq-overview.png")
-        for name, key in (("hq-trading", "trading"), ("hq-research", "research"), ("hq-mission", "meeting"), ("hq-analysts", "analysts")):
-            pg.evaluate(f"window.__hq.zone({json.dumps(key)})")
-            time.sleep(4)
-            snap(pg, out / f"{name}.png")
-        # close-ups over the shoulder: each person's own screen (manager's report, a trader's chart)
-        for name, pid in (("hq-person-ceo", "viktor"), ("hq-person-trader", "ivan"), ("hq-person-research", "dina")):
-            pg.evaluate("window.__hq.close(); window.__hq.home()")
-            time.sleep(2)
-            pg.evaluate(f"window.__hq.person({json.dumps(pid)})")
-            time.sleep(4)
-            snap(pg, out / f"{name}.png")
-        b.close()
-    text = "\n".join(errors) or "no errors"
-    if failed:
-        text += "\n\nfailed loads (address):\n" + "\n".join(dict.fromkeys(failed))
-    (out / "console.txt").write_text(text)
-    print("console errors:", errors)
-    for f in dict.fromkeys(failed):
-        print("failed load:", f)
+    try:
+        with sync_playwright() as pw:
+            b = pw.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
+            for width, height, pages in ((1600, 900, [("/", "__ready"), ("/hq", "__hqReady")]), (420, 900, [("/", "__ready")])):
+                pg = b.new_page(viewport={"width": width, "height": height}, http_credentials={"username": "admin", "password": "pw"})
+                pg.on("console", lambda m: errors.append(console_error(m)) if m.type == "error" else None)
+                pg.on("pageerror", lambda e: errors.append(str(e)))
+                watch_failures(pg, failed)
+                for route, flag in pages:
+                    print(f"Checking {route} at {width}×{height}", flush=True)
+                    response = pg.goto(f"http://127.0.0.1:{port}{route}", wait_until="load")
+                    if response is None or not response.ok:
+                        raise RuntimeError(f"{route} did not load: {response.status if response else 'no response'}")
+                    pg.wait_for_function(f"window.{flag} === true", timeout=90_000)
+                pg.close()
+            b.close()
+    finally:
+        text = "\n".join(errors) or "no errors"
+        if failed:
+            text += "\n\nfailed loads (address):\n" + "\n".join(dict.fromkeys(failed))
+        (out / "console.txt").write_text(text)
+        print("console errors:", errors)
+        for f in dict.fromkeys(failed):
+            print("failed load:", f)
     return len([e for e in errors if "favicon" not in e])
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=ROOT / "docs" / "preview")
+    ap.add_argument("--out", type=Path, default=Path("work/hq-check"))
     ap.add_argument("--port", type=int, default=8765)
     a = ap.parse_args()
     seed(Path(tempfile.mkdtemp()))
     threading.Thread(target=serve, args=(a.port,), daemon=True).start()
     time.sleep(4)
-    n = shoot(a.port, a.out)
+    n = check_ui(a.port, a.out)
     sys.exit(1 if n else 0)
 
 

@@ -17,7 +17,12 @@ const ST = require('./stats.js');
 const PR = require('./prims.js');
 const L = require('./lib.js');
 
-const famKey = (g) => [g.pair, g.tf, g.kind, g.kind === 'rule' ? g.rule : g.entry.map((e) => e.p).join('+')].join('|');
+const famKey = G.family;
+function canonicalFamily(key) {
+  const [pair, tf, kind, logic] = key.split('|');
+  if (kind !== 'combo' || !logic) return key;
+  return [pair, tf, kind, logic.split(/[+<]/).sort().join('+')].join('|');
+}
 
 /* conditional moves after each condition on T: the asset's statistical regularities (hints for the learner) */
 function mine(asset, proto) {
@@ -26,28 +31,34 @@ function mine(asset, proto) {
   for (const tf of ['1h', '4h']) {
     const d = D.series(asset, tf, until), w = D.windows(d, proto.epochs);
     if (!w.T) continue;
-    const h = 12, n = d.c.length;
-    const all = [];
-    for (let i = w.T[0]; i + h <= w.T[1]; i++) all.push(Math.log(d.c[i + h] / d.c[i]));
-    const drift = L.mean(all);
+    const horizons = [1, 6, 12], drift = {};
+    for (const h of horizons) {
+      let sum = 0, n = 0;
+      for (let i = w.T[0]; i + h <= w.T[1]; i++) { sum += Math.log(d.c[i + h] / d.o[i + 1]); n++; }
+      drift[h] = n ? sum / n : 0;
+    }
     for (const p of G.PRIMS) {
       const def = PR.PRIMS[p];
-      if (def.fund && !d._fund) continue;
+      if (!G.available(p, { hasFund: !!d._fundEvents, hasOI: !!d._oiEvents })) continue;
       const grid = def.params.map((q) => { const k = Math.round((q.max - q.min) / q.step); return [q.min + Math.round(k * 0.25) * q.step, q.min + Math.round(k * 0.5) * q.step, q.min + Math.round(k * 0.75) * q.step]; });
       for (let v = 0; v < 3; v++) {
         const e = { p };
         def.params.forEach((q, j) => { e[q.key] = +grid[j][v].toFixed(6); });
         if (def.valid && !def.valid(e, D.TF_MIN[tf] / 60)) continue;
-        const m = PR.masks(d, e), x = [];
-        for (let i = Math.max(1, w.T[0]); i + h <= w.T[1] && i < n; i++) {
-          const r = Math.log(d.c[i + h] / d.c[i]) - drift;
-          if (m.L[i] && !m.L[i - 1]) x.push(r);
-          if (!def.both && m.S[i] && !m.S[i - 1]) x.push(-r);
+        const m = PR.masks(d, e);
+        for (const h of horizons) for (const [side, mask, sign] of [[1, m.L, 1], [2, m.S, -1]]) {
+          const x = [];
+          for (let i = Math.max(1, w.T[0]); i + h <= w.T[1]; i++) if (mask[i] && !mask[i - 1]) {
+            x.push(sign * (Math.log(d.c[i + h] / d.o[i + 1]) - drift[h]));
+            i += h - 1; // non-overlapping outcome windows within this hypothesis
+          }
+          if (x.length < 30) continue;
+          const sd = L.sd(x), t = sd > 0 ? L.mean(x) / sd * Math.sqrt(x.length) : 0;
+          if (t >= 3) {
+            out.push({ tf, cond: e, side, horizon: h, events: x.length, move_pct: L.r3(L.mean(x) * 100), t: L.r2(t) });
+            hints[p] = Math.max(hints[p] || 0, Math.min(3, Math.round(t - 2)));
+          }
         }
-        if (x.length < 30) continue;
-        const sd = L.sd(x), t = sd > 0 ? L.mean(x) / sd * Math.sqrt(x.length) : 0;
-        if (Math.abs(t) >= 3) out.push({ tf, cond: e, events: x.length, move_pct: L.r3(L.mean(x) * 100), t: L.r2(t) });
-        if (t >= 3) hints[p] = Math.max(hints[p] || 0, Math.min(3, Math.round(t - 2)));
       }
     }
   }
@@ -56,7 +67,7 @@ function mine(asset, proto) {
 
 /* priority for the holdout queue: Pareto rank over the protocol's objectives, then the 15–30+ trades a month bonus */
 function pareto(recs) {
-  const obj = (r) => [r.tv.net, r.tv.pf, -r.tv.dd, r.v.sharpe / Math.max(0.1, Math.abs(r.r1.sharpe)), r.r1.tpm, r.stress.net];
+  const obj = (r) => [r.tv.net, r.tv.pf, -r.tv.dd, r.v.sharpe / Math.max(0.1, Math.abs(r.r1.sharpe)), require('./learner.js').frequency(r.v.tpm), r.stress.net];
   const o = recs.map(obj), rank = new Array(recs.length).fill(0);
   for (let i = 0; i < recs.length; i++) for (let j = 0; j < recs.length; j++) {
     if (i === j) continue;
@@ -67,24 +78,40 @@ function pareto(recs) {
 }
 
 function processAsset(job, ctx) {
-  const t0 = Date.now();   // one worker thread = one core busy: its wall time is its CPU time (process.cpuUsage counts every thread)
+  const start = process.threadCpuUsage?.(), wallStart = Date.now();
   const { proto, plan } = ctx;
   const R = require('../recheck.js');
   const res = { pair: job.pair, recs: [], ab: [], abl: [], holdout: [], forward: [], champions: [], patterns: null, pbo: null };
-  const asset = D.loadAsset(ctx.data, job.pair);
+  const until = Date.parse(proto.epochs.disc_end + 'T00:00:00Z');
+  const asset = D.loadAsset(ctx.data, job.pair, until);
+  // Keep quality/coverage decisions for discovery independent of everything at and after its cutoff.
+  const needsExam = job.holdout?.length || job.champions?.length;
+  const examAsset = needsExam ? D.loadAsset(ctx.data, job.pair, Date.parse(proto.epochs.h_end)) : null;
+  for (const c of job.champions || []) res.champions.push({ id: c.id, genome: G.key(c.g),
+    TV: asset?.quality.ok ? V.dailyOn(asset, c.g, proto, 'TV') : null,
+    H: examAsset?.quality.ok ? V.dailyOn(examAsset, c.g, proto, 'H') : null });
+  if (job.forward?.length) {
+    const forwardAsset = D.loadAsset(ctx.data, job.pair);
+    if (forwardAsset?.quality.ok) for (const f of job.forward) res.forward.push({ k: f.k, ...V.forward(forwardAsset, f.g, proto, f.freeze) });
+  }
+  if (job.holdout?.length) {
+    const ex = examAsset?.quality.ok ? V.holdoutMany(examAsset, job.holdout.map(x => x.g), proto, ctx.nulls || {}) : [];
+    job.holdout.forEach((x, j) => res.holdout.push({ k: x.k, family: x.family, rec: x.rec, audit: x.audit, exam: ex[j] || { status: 'missing or failed data quality' } }));
+  }
   if (!asset) { res.missing = true; return res; }
-  res.version = asset.version; res.quality = asset.quality; res.hasFund = !!asset.fund;
+  res.version = asset.version; res.quality = asset.quality;
   res.span = [L.iso(asset.from), L.iso(asset.to)];
   if (!asset.quality.ok) return res;
-  const until = Date.parse(proto.epochs.disc_end + 'T00:00:00Z');
   const S = {};
   const ser = (tf) => S[tf] || (S[tf] = (() => { const d = D.series(asset, tf, until); return { d, w: D.windows(d, proto.epochs), proto }; })());
   res.disc_days = ser('1h').w.disc_days;
+  res.hasFund = !!ser('1h').d._fundEvents; res.hasOI = !!ser('1h').d._oiEvents;
   const NT = {};   // null histories of the discovery window, built once per timeframe when an R2 candidate needs them
   const nullsTV = (tf) => NT[tf] || (NT[tf] = (() => { const cutD = D.cut(asset.d, until), out = [];
     for (let s = 1; s <= proto.rungs.R2.null_tv.nulls; s++) out.push(D.series({ ...asset, d: R.nullHistory(cutD, 9100 + s) }, tf));
     return out; })());
   res.discOk = !!ser('1h').w.T;
+  if (job.mine || !job.profiled) res.profile = D.profile(ser('1h').d, until);
   const seen = new Set(job.items.map((x) => x.k));
   const deadline = ctx.deadline || Infinity;
   // R0 for every planned genome
@@ -102,7 +129,7 @@ function processAsset(job, ctx) {
   live.sort((a, b) => b.r0.sharpe - a.r0.sharpe);
   const keep = Math.max(1, Math.ceil(live.length * proto.rungs.R0.keep_share));
   live.slice(keep).forEach((r) => { r.why = 'R0 halved'; });
-  const full = (rec) => { const r = V.discover(rec.g, ser(rec.g.tf)); Object.assign(rec, r, { k: rec.k }); return rec; };
+  const full = (rec) => { const r = V.discover(rec.g, ser(rec.g.tf), { passedR0: rec.r0 }); Object.assign(rec, r, { k: rec.k }); return rec; };
   for (const rec of live.slice(0, keep)) { if (Date.now() > deadline) { res.cut = true; break; } full(rec); }
   // error analysis → corrective experiments; the fix was found on T, its effect is judged on V against the parent
   const corrBudget = Math.round(job.items.length * proto.search.corrective_share_max);
@@ -160,21 +187,15 @@ function processAsset(job, ctx) {
       res.abl.push({ part: a.part.split(':')[0] + ':' + a.part.split(':')[1], parent: p.k, child: k, useful, parent_sharpe: p.tv.sharpe, child_sharpe: rec.tv ? rec.tv.sharpe : null });
     }
   }
-  // the sealed holdout: the candidates the learn step queued (best of all shards, one look per family), planned here
-  if ((job.holdout || []).length) {
-    const ex = V.holdoutMany(asset, job.holdout.map((x) => x.g), proto, ctx.nulls || {});
-    job.holdout.forEach((x, j) => res.holdout.push({ k: x.k, family: x.family, rec: x.rec, exam: ex[j] }));
-  }
-  for (const f of job.forward || []) res.forward.push({ k: f.k, ...V.forward(asset, f.g, proto, f.freeze) });
-  for (const c of job.champions || []) res.champions.push({ id: c.id, ...(V.dailyOn(asset, c.g, proto) || { r: null }) });
   if (job.mine) res.patterns = mine(asset, proto);
   for (const k of Object.keys(NT)) delete NT[k];
   for (const r of res.recs) { delete r._tv; delete r._tvDays; }
-  res.cpu_s = +((Date.now() - t0) / 1000).toFixed(1);
+  const cpu = start && process.threadCpuUsage(start);
+  res.cpu_s = cpu ? (cpu.user + cpu.system) / 1e6 : (Date.now() - wallStart) / 1000;
   return res;
 }
 
-function meta(it) { return { k: it.k, g: it.g, op: it.op, grp: it.grp, parent: it.parent, pair: it.g.pair, tf: it.g.tf, kind: it.g.kind }; }
+function meta(it) { return { k: it.k, g: it.g, op: it.op, grp: it.grp, parent: it.parent, similarity: it.similarity, pair: it.g.pair, tf: it.g.tf, kind: it.g.kind }; }
 
 /* ------------------------------------------------------------------ the shard: assets → workers, checkpoint per asset */
 function runShard(opt) {
@@ -248,4 +269,4 @@ if (!isMainThread && workerData && workerData.autolab === 'shard') {
   });
 }
 
-module.exports = { runShard, processAsset, mine, pareto, famKey };
+module.exports = { runShard, processAsset, mine, pareto, famKey, canonicalFamily };

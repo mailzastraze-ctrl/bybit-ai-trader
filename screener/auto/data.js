@@ -14,6 +14,7 @@
  */
 'use strict';
 const fs = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 const E = require('../engine.js');
 const PH = require('../prehistory.js');
@@ -56,7 +57,7 @@ function quality(d) {
 }
 
 /* the asset's joined 1h history, or null; deterministic version hash of what was loaded */
-function loadAsset(dir, pair) {
+function loadAsset(dir, pair, until = Infinity) {
   const parts = [];
   for (const k of ['pre', 'recent']) {
     const f = path.join(dir, seriesFile(pair, k));
@@ -65,10 +66,15 @@ function loadAsset(dir, pair) {
   if (!parts.length) return null;
   const rows = new Map();
   const fund = new Map();
+  const interest = new Map();
+  const oiFile = path.join(dir, seriesFile(pair, 'oi'));
+  if (fs.existsSync(oiFile)) addObservations(interest, JSON.parse(fs.readFileSync(oiFile, 'utf8')), 'v', true);
   for (const p of parts) {
-    for (let i = 0; i < p.t.length; i++) rows.set(+p.t[i], [+p.o[i], +p.h[i], +p.l[i], +p.c[i], +(p.v ? p.v[i] : 0) || 0]);
-    if (p.fund && p.fund.t) for (let i = 0; i < p.fund.t.length; i++) fund.set(+p.fund.t[i], +p.fund.r[i]);
+    for (let i = 0; i < p.t.length; i++) if (+p.t[i] < until) rows.set(+p.t[i], [+p.o[i], +p.h[i], +p.l[i], +p.c[i], +(p.v ? p.v[i] : 0) || 0]);
+    addObservations(fund, p.fund, 'r');
+    addObservations(interest, p.oi, 'v', true);
   }
+  if (!rows.size) return null;
   const ts = [...rows.keys()].sort((a, b) => a - b);
   const d = { t: [], o: [], h: [], l: [], c: [], v: [] };
   for (const t of ts) { const r = rows.get(t); d.t.push(t); d.o.push(r[0]); d.h.push(r[1]); d.l.push(r[2]); d.c.push(r[3]); d.v.push(r[4]); }
@@ -82,15 +88,40 @@ function loadAsset(dir, pair) {
       break;
     }
   }
-  const ft = [...fund.keys()].sort((a, b) => a - b);
-  const f = { t: ft, r: ft.map((t) => fund.get(t)) };
-  let s = 0;
-  for (let i = 0; i < d.c.length; i += 97) s += d.c[i];
-  const version = L.sha([pair, d.t.length, d.t[0], d.t[d.t.length - 1], s.toPrecision(12), f.t.length].join('|')).slice(0, 12);
+  const events = (map, key) => {
+    const t = [...map.keys()].filter(t => t < until && t >= d.t[0]).sort((a, b) => a - b);
+    return t.length ? { t, [key]: t.map((k) => map.get(k)) } : null;
+  };
+  const f = events(fund, 'r'), oi = events(interest, 'v');
+  const digest = crypto.createHash('sha256').update(pair);
+  for (const a of [...Object.values(d), f?.t, f?.r, oi?.t, oi?.v]) {
+    digest.update(`|${a?.length || 0}|`);
+    if (a) digest.update(Buffer.from(Float64Array.from(a).buffer));
+  }
+  const version = digest.digest('hex').slice(0, 16);
   const q = quality(d);
   if (trimmed) q.trimmed = trimmed;
   q.qa = QA_VERSION;
-  return { pair, d, fund: f.t.length ? f : null, version, from: d.t[0], to: d.t[d.t.length - 1], cutoff: parts[0].cutoff || null, quality: q };
+  return { pair, d, fund: f, oi, version, from: d.t[0], to: d.t[d.t.length - 1], cutoff: parts[0].cutoff || null, quality: q };
+}
+
+// Times are UTC milliseconds at which observations became available, including genuine zero funding.
+function addObservations(map, observations, key, positive = false) {
+  if (!observations?.t || !observations[key]) return;
+  for (let i = 0; i < observations.t.length; i++) {
+    const value = observations[key][i], timestamp = observations.t[i];
+    if (value == null || value === '' || timestamp == null) continue;
+    const t = Number(timestamp), v = Number(value);
+    if (Number.isSafeInteger(t) && t > 0 && Number.isFinite(v) && (!positive || v > 0)) map.set(t, v);
+  }
+}
+
+function before(obs, field, end) {
+  if (!obs || !obs.t.length || obs.t[0] >= end) return null;
+  if (obs.t[obs.t.length - 1] < end) return obs;
+  let lo = 0, hi = obs.t.length;
+  while (lo < hi) { const mid = (lo + hi) >>> 1; if (obs.t[mid] < end) lo = mid + 1; else hi = mid; }
+  return { t: obs.t.slice(0, lo), [field]: obs[field].slice(0, lo) };
 }
 
 /* one timeframe of the asset, optionally cut before `until` (ms): { d (with _fund, _step), n } */
@@ -99,7 +130,10 @@ function series(asset, tf, until) {
   const base = until ? cut(asset.d, until) : asset.d;
   const d = PH.aggregate(base, k, H1);
   d._step = k * H1;
-  if (asset.fund) d._fund = E.prepare(d, asset.fund.t, asset.fund.r, String(TF_MIN[tf])).fundBar;
+  const end = d.t.length ? d.t[d.t.length - 1] + d._step : 0;
+  d._fundEvents = before(asset.fund, 'r', end);
+  d._oiEvents = before(asset.oi, 'v', end);
+  if (d._fundEvents) d._fund = E.prepare(d, d._fundEvents.t, d._fundEvents.r, String(TF_MIN[tf])).fundBar;
   return d;
 }
 function cut(d, until) {
@@ -114,19 +148,41 @@ function windows(d, proto, freeze) {
   const idx = (t) => { let lo = 0, hi = n; while (lo < hi) { const m = (lo + hi) >> 1; if (d.t[m] < t) lo = m + 1; else hi = m; } return lo; };
   const discEnd = ms(proto.disc_end), hStart = ms(proto.h_start), hEnd = ms(proto.h_end), emb = proto.embargo_days * L.DAY;
   const start = d.t[Math.min(WARM, n - 1)];
-  const discDays = (discEnd - start) / L.DAY;
+  const end = Math.min(discEnd, d.t[n - 1] + d._step);
+  const discDays = (end - start) / L.DAY;
   const w = { disc_days: Math.round(discDays) };
   if (discDays >= proto.min_disc_days) {
     const vStart = start + (discEnd - start) * proto.t_share;
     const tEnd = vStart - emb;
     const t0 = idx(start), t1 = idx(tEnd) - 1, v0 = idx(vStart), v1 = idx(discEnd) - 1;
     const third = Math.floor((t1 - t0 + 1) / 3);
-    Object.assign(w, { T: [t0, t1], T1: [t0, t0 + third - 1], T2: [t0 + third, t0 + 2 * third - 1], T3: [t0 + 2 * third, t1], V: [v0, v1], TV: [t0, v1] });
+    if (third > 0 && v1 > v0) Object.assign(w, { T: [t0, t1], T1: [t0, t0 + third - 1], T2: [t0 + third, t0 + 2 * third - 1], T3: [t0 + 2 * third, t1], V: [v0, v1], TV: [t0, v1] });
   }
   const h0 = Math.max(idx(hStart), WARM), h1 = idx(hEnd) - 1;
   if (h1 - h0 > 24 && (d.t[h1] - d.t[h0]) / L.DAY >= proto.min_h_days) w.H = [h0, h1];
   if (freeze != null) { const f0 = Math.max(idx(Math.max(hEnd, freeze)), WARM); if (f0 < n - 1) w.F = [f0, n - 1]; }
   return w;
+}
+
+// Discovery-only calendar for transfer; native funding is a daily sum of observed settlements, with missing days explicit.
+function profile(d, until) {
+  const close = new Map(), funding = new Map();
+  const lastDay = Math.floor(until / L.DAY) - 1, start = lastDay - 180;
+  d.t.forEach((t, i) => {
+    const day = Math.floor(t / L.DAY);
+    if (day >= start && day <= lastDay && (t + H1) % L.DAY === 0) close.set(day, d.c[i]);
+  });
+  const f = d._fundEvents;
+  if (f) f.t.forEach((t, i) => {
+    const day = Math.floor(t / L.DAY);
+    if (day > start && day <= lastDay) funding.set(day, (funding.get(day) || 0) + f.r[i]);
+  });
+  const r = [], fund = [];
+  for (let day = start + 1; day <= lastDay; day++) {
+    r.push(close.has(day) && close.has(day - 1) ? L.r4(Math.log(close.get(day) / close.get(day - 1))) : null);
+    fund.push(funding.has(day) ? +(funding.get(day)).toFixed(8) : null);
+  }
+  return { d0: start + 1, r, fund };
 }
 
 function listPairs(dir) {
@@ -144,4 +200,4 @@ function listPairs(dir) {
   return [...out].sort();
 }
 
-module.exports = { QA_VERSION, TF_MIN, WARM, seriesFile, quality, loadAsset, series, cut, windows, listPairs };
+module.exports = { QA_VERSION, TF_MIN, WARM, seriesFile, quality, loadAsset, profile, series, cut, windows, listPairs };

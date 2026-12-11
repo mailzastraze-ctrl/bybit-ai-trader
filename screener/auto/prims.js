@@ -11,6 +11,7 @@
 'use strict';
 const E = require('../engine.js');
 const C = require('../combo.js');
+const { aggregate } = require('../prehistory.js');
 
 const ta = E.ta;
 const P = (key, min, max, step) => ({ key, min, max, step });
@@ -70,6 +71,65 @@ function pctRank(x, w) {
     if (cnt >= w * 0.8) out[i] = 100 * below / cnt;
   }
   return out;
+}
+
+// Project observations onto decision closes. A value published exactly at the next open is conservatively deferred.
+function asOf(d, times, values, maxAge) {
+  const out = new Float64Array(d.t.length).fill(NaN);
+  let j = -1;
+  for (let i = 0; i < out.length; i++) {
+    const end = d.t[i] + d._step;
+    while (j + 1 < times.length && times[j + 1] < end) j++;
+    if (j >= 0 && end - times[j] <= maxAge) out[i] = values[j];
+  }
+  return out;
+}
+
+const HOURS = 3600000;
+const FUND_MODES = ['высокий', 'низкий', 'растущий', 'падающий'];
+const REGIMES = ['направленный тренд', 'флэт', 'высокая волатильность'];
+
+function fundingState(d, p) {
+  const L = u8(d.c.length), f = d._fundEvents;
+  if (!f) return { L, S: L };
+  const codes = new Uint8Array(f.t.length);
+  const w = p.n;
+  for (let j = w; j < codes.length; j++) {
+    // A missing settlement history cannot define a consecutive regime.
+    if (f.t[j] - f.t[j - w] > w * 12 * HOURS || f.t[j] - f.t[j - 1] > 12 * HOURS) continue;
+    const rate = f.r[j];
+    let below = 0, above = 0;
+    for (let k = j - w; k < j; k++) { if (f.r[k] < rate) below++; if (f.r[k] > rate) above++; }
+    codes[j] = [below >= 0.8 * w, above >= 0.8 * w, rate > f.r[j - 1], rate < f.r[j - 1]][p.mode - 1];
+  }
+  const projected = asOf(d, f.t, codes, 12 * HOURS);
+  for (let i = 0; i < L.length; i++) L[i] = projected[i] === 1;
+  return { L, S: L };
+}
+
+function multiRegime(d, p) {
+  const n = d.c.length, L = u8(n), S = u8(n), duration = p.hrs * HOURS;
+  const regime = cache(d, 'regime|' + p.hrs, () => {
+    const b = aggregate(d, duration / d._step, d._step), tr = ta.atr(b.h, b.l, b.c, 14);
+    const frac = Float64Array.from(tr, (v, j) => v / b.c[j]), reference = ta.sma(frac, 40);
+    const code = new Int8Array(b.c.length);
+    for (let j = 40; j < b.c.length; j++) {
+      if (b.t[j] - b.t[j - 40] !== 40 * duration || !ok(reference[j - 1])) continue;
+      let path = 0;
+      for (let k = j - 11; k <= j; k++) path += Math.abs(Math.log(b.c[k] / b.c[k - 1]));
+      const move = Math.log(b.c[j] / b.c[j - 12]), efficiency = path > 0 ? Math.abs(move) / path : 0;
+      if (frac[j] > 1.5 * reference[j - 1]) code[j] = 3;
+      else if (efficiency >= 0.35) code[j] = Math.sign(move);
+      else if (efficiency <= 0.2) code[j] = 2;
+    }
+    // Completed HTF bar is known ON its close; exclude it from every earlier constituent candle.
+    return asOf(d, b.t.map(t => t + duration - 1), code, duration);
+  });
+  for (let i = 0; i < n; i++) {
+    L[i] = regime[i] === p.mode;
+    S[i] = regime[i] === (p.mode === 1 ? -1 : p.mode);
+  }
+  return { L, S };
 }
 
 const PRIMS = {
@@ -136,6 +196,42 @@ const PRIMS = {
         for (let i = 0; i < n; i++) { if (f[i] !== 0) cur = f[i]; x[i] = cur; } return x; });
       const z = cache(d, 'fz' + p.len, () => ta.zscore(last, p.len));
       for (let i = 0; i < n; i++) if (ok(z[i])) { L[i] = z[i] < -p.z; S[i] = z[i] > p.z; } return { L, S }; } },
+  fundreg: { cat: 'funding', fund: true, regime: true, both: true, params: [P('mode', 1, 4, 1), P('n', 8, 32, 8)],
+    label: p => `фандинг ${FUND_MODES[p.mode - 1]} (окно ${p.n} расчётов)`, make: fundingState },
+  oi: { cat: 'positioning', oi: true, both: true, params: [P('mode', 1, 2, 1), P('k', 4, 48, 4), P('pct', 1, 5, 1)],
+    label: p => `OI ${p.mode === 1 ? 'вырос' : 'упал'} на ${p.pct}% за ${p.k} свечей`,
+    make(d, p) { const L = u8(d.c.length), oi = d._oiEvents;
+      if (oi) {
+        const a = cache(d, 'oi-close', () => asOf(d, oi.t, oi.v, 36 * HOURS));
+        for (let i = p.k; i < L.length; i++) if (d.t[i] - d.t[i - p.k] === p.k * d._step && a[i - p.k] > 0) {
+          const change = 100 * (a[i] / a[i - p.k] - 1);
+          L[i] = (p.mode === 1 ? change : -change) >= p.pct;
+        }
+      }
+      return { L, S: L }; } },
+  volatr: { cat: 'volume', both: true, params: [P('n', 24, 96, 24), P('ratio', 1.25, 3, 0.25)],
+    label: p => `относительный объём / относительный ATR выше ${p.ratio} (база ${p.n} свечей)`,
+    make(d, p) { const L = u8(d.c.length);
+      const ratio = cache(d, 'volatr|' + p.n, () => {
+        const frac = Float64Array.from(atr(d, 14), (v, i) => v / d.c[i]);
+        const baseATR = ta.sma(frac, p.n), baseVol = ta.sma(d.v, p.n);
+        return Float64Array.from(frac, (a, i) => i && a > 0 && baseVol[i - 1] > 0 ? (d.v[i] / baseVol[i - 1]) * (baseATR[i - 1] / a) : NaN);
+      });
+      for (let i = 0; i < L.length; i++) L[i] = ratio[i] > p.ratio;
+      return { L, S: L }; } },
+  accel: { cat: 'momentum', params: [P('mode', 1, 2, 1), P('k', 2, 16, 2), P('bps', 5, 40, 5)],
+    label: p => `${p.mode === 1 ? 'ускорение' : 'замедление'} импульса за два окна по ${p.k} свечей, порог ${p.bps} б.п.`,
+    make(d, p) { const L = u8(d.c.length), S = u8(d.c.length);
+      for (let i = 2 * p.k; i < L.length; i++) {
+        const now = Math.log(d.c[i] / d.c[i - p.k]), prev = Math.log(d.c[i - p.k] / d.c[i - 2 * p.k]);
+        const delta = (now - prev) * (p.mode === 1 ? 10000 : -10000);
+        L[i] = now > 0 && prev > 0 && delta >= p.bps; S[i] = now < 0 && prev < 0 && -delta >= p.bps;
+      }
+      return { L, S }; } },
+  mtreg: { cat: 'regime', regime: true, params: [P('hrs', 4, 48, 4), P('mode', 1, 3, 1)],
+    valid: (p, tf) => p.hrs > tf && p.hrs % tf === 0 && (24 % p.hrs === 0 || p.hrs === 48),
+    label: p => `${REGIMES[p.mode - 1]} на закрытом ТФ ${p.hrs} ч`, make: multiRegime },
+
 };
 
 /* masks of one condition on one series */
@@ -145,7 +241,23 @@ function masks(d, e) {
   return cache(d, 'm|' + JSON.stringify(e), () => def.make(d, e));
 }
 
+function afterMasks(d, after) {
+  return cache(d, 'after|' + JSON.stringify(after), () => {
+    const m = masks(d, after.event);
+    const lag = (x) => {
+      const out = u8(x.length);
+      let last = -Infinity;
+      for (let i = 1; i < x.length; i++) {
+        if (i >= 2 && x[i - 1] && !x[i - 2]) last = d.t[i - 1];
+        out[i] = d.t[i] - last <= after.bars * d._step;
+      }
+      return out;
+    };
+    return { L: lag(m.L), S: lag(m.S) };
+  });
+}
+
 /* allowed entries of the bot-twin filters (combo.js: htf, vol, session, weekend, adx, side) */
 function filterMasks(d, f) { return C.entryMasks(d, f || {}); }
 
-module.exports = { PRIMS, masks, filterMasks, cache, setCap, htf, pctRank };
+module.exports = { PRIMS, masks, afterMasks, filterMasks, cache, setCap, htf, pctRank };
