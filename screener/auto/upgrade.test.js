@@ -76,11 +76,40 @@ test('only discovery fields affect reward, cold regions retain blind probes, sim
 
 test('proof needs matched exams, discovery lift on both rungs, target frequency and portfolio qualification', () => {
   const hit = { verdict: { level: 'strong' }, h: { pf: 1.4, tpm: 25 }, stress: { net: 1 }, portfolio: { qualified: true }, origin: 1 };
-  const rows = Array.from({ length: 8 }, (_, i) => [{ ...hit, group: 'guided', audit: 'p'+i },
-    { ...hit, verdict: { level: 'fail' }, group: 'control', audit: 'p'+i }]).flat();
+  const rows = Array.from({ length: 8 }, (_, i) => [{ ...hit, pair: 'A'+i, group: 'guided', audit: 'p'+i },
+    { ...hit, pair: 'A'+i, verdict: { level: 'fail' }, group: 'control', audit: 'p'+i }]).flat();
   const cycle = [{ cycle: 1, groups: { guided: { n: 100, r1: 20, r2: 10 }, control: { n: 100, r1: 9, r2: 1 } } }];
   assert.equal(ST.blindAudit(rows.slice(0, -1), cycle).proven, false);
   assert.equal(ST.blindAudit(rows, cycle).proven, true);
+  assert.equal(ST.blindAudit(rows.map(r => ({ ...r, pair: 'A' })), cycle).pairs, 1);
   assert.equal(ST.blindAudit(rows, []).proven, false);
   assert.equal(ST.blindAudit(rows.map(r => ({ ...r, h: { pf: 1.4, tpm: 3 } })), cycle).proven, false);
+});
+
+test('an examined set of conditions cannot get another look by changing its timing', () => {
+  const { canonicalFamily } = require('./shard');
+  const proto = require('../../research/auto/protocol.json');
+  const rnd = L.mulberry32(91), asset = { pair: 'EDGE', discOk: true, hasFund: true };
+  const g = G.random(rnd, { ...asset, kind: 'combo', tf: '1h' });
+  g.entry = [{ p: 'mtreg', mode: 2, hrs: 4 }, { p: 'rsi', len: 5, lvl: 15 }];
+  delete g.after;
+  const temporal = { ...g, entry: g.entry.slice(0, 1), after: { event: g.entry[1], bars: 3 } };
+  assert.equal(G.family(temporal), G.family(g));
+  assert.equal(canonicalFamily('EDGE|1h|combo|mtreg<rsi'), G.family(g));
+
+  const state = LR.fresh(proto);
+  const first = LR.plan(state, proto, [asset], 400, 414, new Set(), {});
+  const examined = new Set(first.filter(x => x.grp === 'guided').map(x => G.family(x.g)));
+  assert.ok(examined.size > 0);
+  const next = LR.plan(state, proto, [asset], 400, 414, new Set(), {}, new Map(), examined);
+  const control = items => items.filter(x => x.grp === 'control').map(x => x.k);
+  assert.deepEqual(control(next), control(first));
+  assert.equal(next.length, 400);
+  assert.ok(next.filter(x => x.grp === 'guided').every(x => !examined.has(G.family(x.g))));
+});
+
+test('discovery windows require observed data in validation', () => {
+  const proto = require('../../research/auto/protocol.json').epochs;
+  const d = D.series({ d: { ...data, t: data.t.map(t => t - 2 * 365 * L.DAY) } }, '1h');
+  assert.equal(D.windows(d, proto).TV, undefined);
 });

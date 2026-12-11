@@ -24,6 +24,7 @@ const D = require('./data.js');
 
 const ROOT = path.join(__dirname, '..', '..');
 const PROTO = path.join(ROOT, 'research', 'auto', 'protocol.json');
+const APPROVALS = path.join(ROOT, 'config', 'demo-approvals.json');
 const VERSION = 'autolab-2';
 
 function args() {
@@ -57,7 +58,7 @@ function loadState(dir, proto) {
     holdout: readJ(path.join(dir, 'holdout.json'), []),
     forward: readJ(path.join(dir, 'forward.json'), []),
   };
-  if (st.ledger.v < 2) {
+  if (st.ledger.v < 3) {
     const families = {};
     for (const [f, cycle] of Object.entries(st.ledger.families || {})) families[SH.canonicalFamily(f)] = cycle;
     st.ledger.families = families;
@@ -66,7 +67,7 @@ function loadState(dir, proto) {
       q.family = SH.famKey(q.g);
       if (!families[q.family] && (!queue.has(q.family) || q.score > queue.get(q.family).score)) queue.set(q.family, q);
     }
-    st.ledger.queue = [...queue.values()]; st.ledger.v = 2;
+    st.ledger.queue = [...queue.values()]; st.ledger.v = 3;
   }
   LR.migrate(st.learner);
   return st;
@@ -90,9 +91,8 @@ const memory = dir => Array.from(memoryRows(dir));
 
 /* Current approved demo strategies as genomes (config/demo-approvals.json) – for the comparison in the evidence packages */
 function champions() {
-  const f = path.join(ROOT, 'config', 'demo-approvals.json');
-  if (!fs.existsSync(f)) return [];
-  const a = JSON.parse(fs.readFileSync(f, 'utf8')), out = [];
+  if (!fs.existsSync(APPROVALS)) return [];
+  const a = readJ(APPROVALS), out = [];
   const approved = { ...(a.experimental?.approved || {}), ...a.approved };
   for (const [pair, id] of Object.entries(approved).sort(([a], [b]) => a.localeCompare(b))) {
     const c = (a.coins[pair] || []).find(x => x.id === id);
@@ -102,6 +102,13 @@ function champions() {
     out.push({ id, pair, g, name: c ? `${pair.split('/')[0]} ${c.name} ${c.timeframe}` : pair });
   }
   return out;
+}
+
+// A historical benchmark runs from a scratch checkout. Both arms read the same approvals file.
+function linkBenchmarkApprovals(checkout) {
+  const parent = path.join(checkout, 'config');
+  fs.mkdirSync(parent);
+  if (fs.existsSync(APPROVALS)) fs.symlinkSync(APPROVALS, path.join(parent, path.basename(APPROVALS)));
 }
 
 // Pinned research observations for members absent from a market-data shard. Accept only exact approved
@@ -179,7 +186,7 @@ function makePlan(o) {
   }
   const patterns = {};
   for (const [pair, a] of Object.entries(st.ledger.assets)) if (a.patterns && a.patterns.length) patterns[pair] = a.patterns;
-  const items = LR.plan(st.learner, proto, assets, +o.budget || 6000, seed, known, patterns, regions);
+  const items = LR.plan(st.learner, proto, assets, +o.budget || 6000, seed, known, patterns, regions, new Set(Object.keys(st.ledger.families)));
   const rnd = L.mulberry32(seed ^ 0x5bd1e995);
   const shards = {};
   const job = (pair) => {
@@ -388,4 +395,4 @@ if (require.main === module) {
   else { console.error('usage: cycle.js plan|shard|learn|local …'); process.exit(2); }
 }
 
-module.exports = { makePlan, learn, local, loadState, memory, champions, assetList, compact, VERSION };
+module.exports = { makePlan, learn, local, loadState, memory, champions, linkBenchmarkApprovals, assetList, compact, VERSION };

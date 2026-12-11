@@ -24,7 +24,7 @@ function checkout(rev, root) {
   const archive = execFileSync('git', ['archive', rev, 'screener', 'research/auto/protocol.json'], { cwd: ROOT, maxBuffer: 128e6 });
   execFileSync('tar', ['-xf', '-', '-C', root], { input: archive });
   // Both arms compare against the same currently approved roster.
-  fs.symlinkSync(path.join(ROOT, 'config'), path.join(root, 'config'), 'dir');
+  CY.linkBenchmarkApprovals(root);
   if (L.canon(read(path.join(root, 'research/auto/protocol.json'))) !== L.canon(proto)) throw Error('Protocol differs between arms');
 }
 

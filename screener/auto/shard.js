@@ -17,11 +17,11 @@ const ST = require('./stats.js');
 const PR = require('./prims.js');
 const L = require('./lib.js');
 
-const famKey = g => require('./learner.js').region(g);
+const famKey = G.family;
 function canonicalFamily(key) {
   const [pair, tf, kind, logic] = key.split('|');
-  if (kind !== 'combo' || !logic || logic.includes('<')) return key;
-  return [pair, tf, kind, logic.split('+').sort().join('+')].join('|');
+  if (kind !== 'combo' || !logic) return key;
+  return [pair, tf, kind, logic.split(/[+<]/).sort().join('+')].join('|');
 }
 
 /* conditional moves after each condition on T: the asset's statistical regularities (hints for the learner) */
@@ -78,19 +78,21 @@ function pareto(recs) {
 }
 
 function processAsset(job, ctx) {
-  const t0 = Date.now();   // one worker thread = one core busy: its wall time is its CPU time (process.cpuUsage counts every thread)
+  const start = process.threadCpuUsage?.(), wallStart = Date.now();
   const { proto, plan } = ctx;
   const R = require('../recheck.js');
   const res = { pair: job.pair, recs: [], ab: [], abl: [], holdout: [], forward: [], champions: [], patterns: null, pbo: null };
   const until = Date.parse(proto.epochs.disc_end + 'T00:00:00Z');
   const asset = D.loadAsset(ctx.data, job.pair, until);
   // Keep quality/coverage decisions for discovery independent of everything at and after its cutoff.
-  const needsExam = job.holdout?.length || job.forward?.length || job.champions?.length;
-  const examAsset = needsExam ? D.loadAsset(ctx.data, job.pair) : null;
-  if (examAsset?.quality.ok) {
-    for (const c of job.champions || []) res.champions.push({ id: c.id, genome: G.key(c.g),
-      TV: asset?.quality.ok ? V.dailyOn(asset, c.g, proto, 'TV') : null, H: V.dailyOn(examAsset, c.g, proto, 'H') });
-    for (const f of job.forward || []) res.forward.push({ k: f.k, ...V.forward(examAsset, f.g, proto, f.freeze) });
+  const needsExam = job.holdout?.length || job.champions?.length;
+  const examAsset = needsExam ? D.loadAsset(ctx.data, job.pair, Date.parse(proto.epochs.h_end)) : null;
+  for (const c of job.champions || []) res.champions.push({ id: c.id, genome: G.key(c.g),
+    TV: asset?.quality.ok ? V.dailyOn(asset, c.g, proto, 'TV') : null,
+    H: examAsset?.quality.ok ? V.dailyOn(examAsset, c.g, proto, 'H') : null });
+  if (job.forward?.length) {
+    const forwardAsset = D.loadAsset(ctx.data, job.pair);
+    if (forwardAsset?.quality.ok) for (const f of job.forward) res.forward.push({ k: f.k, ...V.forward(forwardAsset, f.g, proto, f.freeze) });
   }
   if (job.holdout?.length) {
     const ex = examAsset?.quality.ok ? V.holdoutMany(examAsset, job.holdout.map(x => x.g), proto, ctx.nulls || {}) : [];
@@ -127,7 +129,7 @@ function processAsset(job, ctx) {
   live.sort((a, b) => b.r0.sharpe - a.r0.sharpe);
   const keep = Math.max(1, Math.ceil(live.length * proto.rungs.R0.keep_share));
   live.slice(keep).forEach((r) => { r.why = 'R0 halved'; });
-  const full = (rec) => { const r = V.discover(rec.g, ser(rec.g.tf)); Object.assign(rec, r, { k: rec.k }); return rec; };
+  const full = (rec) => { const r = V.discover(rec.g, ser(rec.g.tf), { passedR0: rec.r0 }); Object.assign(rec, r, { k: rec.k }); return rec; };
   for (const rec of live.slice(0, keep)) { if (Date.now() > deadline) { res.cut = true; break; } full(rec); }
   // error analysis → corrective experiments; the fix was found on T, its effect is judged on V against the parent
   const corrBudget = Math.round(job.items.length * proto.search.corrective_share_max);
@@ -188,7 +190,8 @@ function processAsset(job, ctx) {
   if (job.mine) res.patterns = mine(asset, proto);
   for (const k of Object.keys(NT)) delete NT[k];
   for (const r of res.recs) { delete r._tv; delete r._tvDays; }
-  res.cpu_s = +((Date.now() - t0) / 1000).toFixed(1);
+  const cpu = start && process.threadCpuUsage(start);
+  res.cpu_s = cpu ? (cpu.user + cpu.system) / 1e6 : (Date.now() - wallStart) / 1000;
   return res;
 }
 

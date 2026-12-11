@@ -70,7 +70,7 @@ function loadAsset(dir, pair, until = Infinity) {
   const oiFile = path.join(dir, seriesFile(pair, 'oi'));
   if (fs.existsSync(oiFile)) addObservations(interest, JSON.parse(fs.readFileSync(oiFile, 'utf8')), 'v', true);
   for (const p of parts) {
-    for (let i = 0; i < p.t.length && +p.t[i] < until; i++) rows.set(+p.t[i], [+p.o[i], +p.h[i], +p.l[i], +p.c[i], +(p.v ? p.v[i] : 0) || 0]);
+    for (let i = 0; i < p.t.length; i++) if (+p.t[i] < until) rows.set(+p.t[i], [+p.o[i], +p.h[i], +p.l[i], +p.c[i], +(p.v ? p.v[i] : 0) || 0]);
     addObservations(fund, p.fund, 'r');
     addObservations(interest, p.oi, 'v', true);
   }
@@ -148,14 +148,15 @@ function windows(d, proto, freeze) {
   const idx = (t) => { let lo = 0, hi = n; while (lo < hi) { const m = (lo + hi) >> 1; if (d.t[m] < t) lo = m + 1; else hi = m; } return lo; };
   const discEnd = ms(proto.disc_end), hStart = ms(proto.h_start), hEnd = ms(proto.h_end), emb = proto.embargo_days * L.DAY;
   const start = d.t[Math.min(WARM, n - 1)];
-  const discDays = (discEnd - start) / L.DAY;
+  const end = Math.min(discEnd, d.t[n - 1] + d._step);
+  const discDays = (end - start) / L.DAY;
   const w = { disc_days: Math.round(discDays) };
   if (discDays >= proto.min_disc_days) {
     const vStart = start + (discEnd - start) * proto.t_share;
     const tEnd = vStart - emb;
     const t0 = idx(start), t1 = idx(tEnd) - 1, v0 = idx(vStart), v1 = idx(discEnd) - 1;
     const third = Math.floor((t1 - t0 + 1) / 3);
-    Object.assign(w, { T: [t0, t1], T1: [t0, t0 + third - 1], T2: [t0 + third, t0 + 2 * third - 1], T3: [t0 + 2 * third, t1], V: [v0, v1], TV: [t0, v1] });
+    if (third > 0 && v1 > v0) Object.assign(w, { T: [t0, t1], T1: [t0, t0 + third - 1], T2: [t0 + third, t0 + 2 * third - 1], T3: [t0 + 2 * third, t1], V: [v0, v1], TV: [t0, v1] });
   }
   const h0 = Math.max(idx(hStart), WARM), h1 = idx(hEnd) - 1;
   if (h1 - h0 > 24 && (d.t[h1] - d.t[h0]) / L.DAY >= proto.min_h_days) w.H = [h0, h1];

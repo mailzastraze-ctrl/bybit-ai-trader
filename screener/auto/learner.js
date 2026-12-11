@@ -167,17 +167,24 @@ function cold(index, g) {
   return g.kind === 'rule' && dead(index.get(`${g.pair}|${g.tf}|${g.kind}`));
 }
 
-function plan(state, proto, assets, budget, seed, known, patterns, regions = new Map()) {
+function plan(state, proto, assets, budget, seed, known, patterns, regions = new Map(), examined = new Set()) {
   const rnd = L.mulberry32(seed);
   const S = proto.search;
   const pool = assets.filter((a) => a.discOk);
   if (!pool.length) return [];
   const items = [], seen = new Set(), cnt = { control: 0, explore: 0, transfer: 0, guided: 0 };
+  const plannedByFamily = new Map();
+  const familyBudget = Math.max(8, Math.ceil(budget * 0.02));
   const push = (g, op, grp, parent) => {
     if (!g || !G.validGenome(g) || !G.supported(g, byPair.get(g.pair))) return false;
     const k = G.key(g);
     if (known.has(k) || seen.has(k)) return false;
-    if ((grp === 'guided' || grp === 'transfer') && cold(regions, g) && L.seedOf(seed, k, 'probe') % 10 !== 0) return false;
+    if (grp === 'guided' || grp === 'transfer') {
+      const family = G.family(g), n = plannedByFamily.get(family) || 0;
+      if (examined.has(family) || n >= familyBudget) return false;
+      if (cold(regions, g) && L.seedOf(seed, k, 'probe') % 10 !== 0) return false;
+      plannedByFamily.set(family, n + 1);
+    }
     seen.add(k);
     items.push({ g, k, op, grp, parent: parent || null });
     cnt[grp]++;
@@ -200,7 +207,7 @@ function plan(state, proto, assets, budget, seed, known, patterns, regions = new
     push(G.random(rnd, { ...a }, G.uniform(rnd)), 'random', 'explore');
   }
   // Transfer a frozen discovery parent unchanged; rank other assets on common pre-cutoff observations.
-  const elites = state.elites;
+  const elites = diverseElites(state.elites);
   const best = elites.filter(e => e.stage >= 3);
   const parents = best.slice(0, 60).map(e => ({ g: e.g, k: e.k }));
   for (const [pair, list] of Object.entries(patterns || {})) {
@@ -330,11 +337,20 @@ function zDiff(win, a, b) {
   return se > 0 ? (L.mean(ma) - L.mean(mb)) / se : 0;
 }
 
+function diverseElites(elites) {
+  const count = new Map();
+  return elites.filter(e => {
+    const key = G.family(e.g), n = (count.get(key) || 0) + 1;
+    count.set(key, n);
+    return n <= 8;
+  }).slice(0, 300);
+}
+
 function addElite(state, r) {
   if (state.elites.some((e) => e.k === r.k)) return;
   state.elites.push({ k: r.k, g: r.g, score: +score(r).toFixed(4), stage: r.stage, cycle: state.cycle + 1 });
   state.elites.sort((a, b) => b.score - a.score || a.k.localeCompare(b.k));
-  state.elites = state.elites.slice(0, 300);
+  state.elites = diverseElites(state.elites);
 }
 
 module.exports = { OPS, DIAGS, GRADE, fresh, migrate, frequency, similarity, region, observeRegion, cold, plan, chooser, update, diagWeights, learnGenes, score, thompsonPick };

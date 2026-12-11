@@ -151,7 +151,14 @@ function blindAudit(history, cycles) {
     const pair = pairs.get(row.audit) || {};
     pair[row.group] = row; pairs.set(row.audit, pair);
   }
-  const complete = [...pairs.values()].filter(p => p.guided && p.control);
+  // Reusing the same asset's sealed price path in multiple discovery cycles does not add independent evidence.
+  const assets = new Set(), complete = [];
+  for (const p of pairs.values()) {
+    const pair = p.guided?.pair;
+    if (!pair || p.control?.pair !== pair || !p.guided.h || !p.control.h || assets.has(pair)) continue;
+    assets.add(pair);
+    complete.push(p);
+  }
   const good = r => r.verdict.level !== 'fail' && r.h?.pf >= 1.3 && r.h.tpm >= 15 && r.h.tpm <= 40 &&
     r.stress?.net > 0 && r.portfolio?.qualified;
   const n = complete.length < 8 ? 0 : 2 ** Math.floor(Math.log2(complete.length));

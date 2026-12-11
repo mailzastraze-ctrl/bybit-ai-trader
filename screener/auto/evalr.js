@@ -43,10 +43,13 @@ function discover(g, ctx, opt = {}) {
   let sg;
   try { sg = signalsOf(d, g); } catch (e) { rec.why = 'error:' + String(e.message || e).slice(0, 80); return rec; }
   // R0: the last third of T
-  const r0 = bt(d, sg, g, w.T3);
-  rec.r0 = brief(r0.m);
-  if (r0.m.trades < P.R0.trades) { rec.why = 'R0 trades'; return rec; }
-  if (!(r0.m.netPct > P.R0.net_gt) || r0.m.pf < P.R0.pf) { rec.why = 'R0 profit'; return rec; }
+  if (opt.passedR0) rec.r0 = opt.passedR0;
+  else {
+    const { m } = bt(d, sg, g, w.T3);
+    rec.r0 = brief(m);
+    if (m.trades < P.R0.trades) { rec.why = 'R0 trades'; return rec; }
+    if (!(m.netPct > P.R0.net_gt) || m.pf < P.R0.pf) { rec.why = 'R0 profit'; return rec; }
+  }
   rec.stage = 1;
   if (opt.r0Only) return rec;
   // R1: all of T, each block positive
@@ -255,16 +258,28 @@ function forward(asset, g, proto, freeze) {
   const d = D.series(asset, g.tf), w = D.windows(d, proto.epochs, freeze);
   if (!w.F) return { status: 'no data yet', bars: 0 };
   const r = bt(d, signalsOf(d, g), g, w.F);
-  const pcts = r.trades.map((t) => t.pct);
-  const chance = L.pMeanPositive(pcts), gate = proto.forward.validated;
-  const validated = r.m.trades >= gate.trades && r.m.netPct > gate.net_gt && r.m.pf >= gate.pf && chance <= gate.p_mean;
-  return { status: 'ok', validated, from: L.iso(d.t[w.F[0]]), to: L.iso(d.t[w.F[1]]), f: brief(r.m), p_mean: L.r4(chance) };
+  const gate = proto.forward.validated;
+  const closed = r.trades.filter(t => t.reason !== 'end');
+  const gain = closed.reduce((sum, t) => sum + Math.max(0, t.pnl), 0);
+  const loss = closed.reduce((sum, t) => sum + Math.max(0, -t.pnl), 0);
+  const realized = { trades: closed.length, net: 100 * (gain - loss) / G.settings(g, d).capital, pf: loss ? gain / loss : gain > 0 ? 99 : 0 };
+  const pMean = L.pMeanPositive(closed.map(t => t.pct)), allP = L.pMeanPositive(r.trades.map(t => t.pct));
+  const validated = r.m.trades >= gate.trades && r.m.netPct > gate.net_gt && r.m.pf >= gate.pf && allP <= gate.p_mean &&
+    realized.trades >= gate.trades && realized.net > gate.net_gt && realized.pf >= gate.pf && pMean <= gate.p_mean;
+  return { status: 'ok', validated, from: L.iso(d.t[w.F[0]]), to: L.iso(d.t[w.F[1]]), f: brief(r.m),
+    closed: { trades: realized.trades, net: L.r2(realized.net), pf: L.r3(Math.min(realized.pf, 99)) }, p_mean: L.r4(pMean) };
 }
 
 // A daily return spanning a data gap cannot be paired with a one-day return on another asset.
 function calendar(d, run) {
   const { r, days } = daily(d, run);
-  const keep = days.map((day, i) => i > 0 && day === days[i - 1] + 1 && Number.isFinite(r[i]));
+  const ends = new Set();
+  for (let i = 0; i < run.eq.length; i++) {
+    const t = d.t[run.from + i];
+    if ((t + d._step) % L.DAY === 0) ends.add(Math.floor(t / L.DAY));
+  }
+  const keep = days.map((day, i) => i > 0 && day === days[i - 1] + 1 &&
+    ends.has(day - 1) && ends.has(day) && Number.isFinite(r[i]));
   return { days: days.filter((_, i) => keep[i]), r: r.filter((_, i) => keep[i]) };
 }
 

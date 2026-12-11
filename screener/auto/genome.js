@@ -116,6 +116,12 @@ function norm(g) {
 }
 const key = (g) => L.keyOf(g);
 
+// The registered family is independent of parameters, the order of conditions, and the timing of a setup.
+function family(g) {
+  const logic = g.kind === 'rule' ? g.rule : [...g.entry, ...(g.after ? [g.after.event] : [])].map(e => e.p).sort().join('+');
+  return [g.pair, g.tf, g.kind, logic].join('|');
+}
+
 /* the genes a genome is made of – the learner credits each of them with the genome's result */
 function genes(g) {
   const out = [['tf', g.tf], ['kind', g.kind], ['pair', g.pair], ['risk.sl', g.risk.sl], ['risk.tp', g.risk.tp], ['risk.tr', g.risk.tr],
@@ -318,5 +324,5 @@ function describe(g) {
 
 const tradable = (g) => g.kind === 'rule' && !C.needsBot(g.filters);
 
-module.exports = { TFS, TF_H, RULES, PRIMS, RISK, FILTERS, EXITS, KINDS, random, norm, key, genes, compile, settings, mutate, crossover,
+module.exports = { TFS, TF_H, RULES, PRIMS, RISK, FILTERS, EXITS, KINDS, random, norm, key, family, genes, compile, settings, mutate, crossover,
   ablations, neighbors, describe, validGenome, supported, available, uniform, tradable, clone };
