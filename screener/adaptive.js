@@ -53,6 +53,34 @@ function alphaP(r, label) {
   }));
 }
 
+function dailyLiquidity(d) {
+  const totals = new Map();
+  for (let i = 0; i < d.t.length; i++) {
+    const day = Math.floor(d.t[i] / DAY);
+    const previous = totals.get(day);
+    totals.set(day, {turn: (previous?.turn || 0) + d.c[i] * d.v[i], close: d.c[i]});
+  }
+  const cache = new Map();
+  return {
+    hourTurnover: () => null,  // The current Demo's equal-margin sizing has no turnover cap.
+    day(t) {
+      const end = Math.floor(t / DAY) - 1;
+      if (cache.has(end)) return cache.get(end);
+      const turn = [], ret = [];
+      for (let day = end - 29; day <= end; day++) {
+        const a = totals.get(day - 1), b = totals.get(day);
+        if (a && b) {
+          turn.push(b.turn);
+          ret.push(Math.log(b.close / a.close));
+        }
+      }
+      const summary = {turn: L.mean(turn), vol: L.sd(ret)};
+      cache.set(end, summary);
+      return summary;
+    },
+  };
+}
+
 function makeReplay(root, market, costs) {
   const d = market.candles[root.timeframe], mins = E.intervalMinutes(String(
     root.timeframe.endsWith('h') ? 60 * parseInt(root.timeframe, 10) : parseInt(root.timeframe, 10)));
@@ -73,7 +101,7 @@ function makeReplay(root, market, costs) {
     }
     return signals.get(k);
   }
-  function replay(recipe, begin, end, {stress = 1, leverage = 1, changes = [], path = false} = {}) {
+  function replay(recipe, begin, end, {stress = 1, leverage = 1, changes = [], path = false, maintenance = 100 * market.maintenance} = {}) {
     const from = lower(d.t, begin), to = lower(d.t, end) - 1;
     if (from < WARM || to <= from || d.t[from] !== begin || d.t[to] + step !== end ||
         gaps.some(t => t > d.t[from - WARM] && t <= end) ||
@@ -94,7 +122,7 @@ function makeReplay(root, market, costs) {
       direction: root.sides?.length === 1 ? root.sides[0] : 'both',
       // Taker charged at both ends and 5 bp or the calibrated fill haircut per side.
       takerFee: 100 * costs.fee * stress, makerFee: 100 * costs.fee * stress, tpMaker: false,
-      slippage: 100 * costs.slip * stress, mmr: 100 * market.maintenance,
+      slippage: 100 * costs.slip * stress, mmr: maintenance,
       qtyStep: market.qty_step, minQty: market.min_qty};
     if (path) Object.assign(settings, {capital: 1e9, sizing: 'fixed', sizeValue: 1e5});
     const bt = E.backtest(d, base, settings, {from, to, fundBar: fund, equity: true, markEnd: !path, slippageOnTakeProfit: true, signalsAt});
@@ -103,7 +131,7 @@ function makeReplay(root, market, costs) {
         dir: t.dir, ep: t.ep, xp: t.xp, r: t.pnl / t.notional, liq: t.reason === 'liq', sd: t.sd}));
       const close = new Map();
       for (let i = from; i <= to; i++) close.set(Math.floor(d.t[i] / DAY), d.c[i]);
-      return {pair: root.pair, data: {d}, close, tf: step, mmr: 100 * market.maintenance,
+      return {pair: root.pair, data: {d}, close, tf: step, mmr: maintenance, market: dailyLiquidity(d),
         tiers: market.tiers, from: begin, to: end - 1, by: {[leverage]: {base: trades}}};
     }
     const m = E.computeMetrics(bt, d, settings, String(mins));
@@ -228,9 +256,25 @@ function retrospective(row, market, costs, cutoff, leverage, begin, evaluationMo
   return {root, first, start, recent, common, policies};
 }
 
-function sharedWallet(items, begin, end, leverage, capital, stress) {
-  const paths = items.map(({row, market, costs}) => makeReplay(row.root, market, costs).replay(
-    row.current || row.root, begin, end, {leverage, stress, path: true, changes: row.changes || []}));
+function sharedWallet(items, begin, end, leverage, capital, stress, tierAware = false) {
+  const paths = items.map(({row, market, costs}) => {
+    const {replay} = makeReplay(row.root, market, costs);
+    const settings = {leverage, stress, path: true, changes: row.changes || []};
+    const recipe = row.current || row.root;
+    if (!tierAware || !market.tiers?.length) return replay(recipe, begin, end, settings);
+    const base = replay(recipe, begin, end, {...settings, maintenance: market.tiers[0][1]});
+    if (base) {
+      const reruns = new Map();
+      base.by[leverage].at = maintenance => {
+        if (!reruns.has(maintenance)) {
+          const alternative = replay(recipe, begin, end, {...settings, maintenance});
+          reruns.set(maintenance, new Map(alternative.by[leverage].base.map(t => [t.et, t])));
+        }
+        return reruns.get(maintenance);
+      };
+    }
+    return base;
+  });
   if (paths.some(x => !x)) return null;
   const sim = Portfolio.simulate(paths, leverage, {fromMs: begin, toMs: end, capital, cm: stress});
   if (!sim.series.length) return null;
@@ -247,12 +291,12 @@ function sharedWallet(items, begin, end, leverage, capital, stress) {
     final: sim.series.at(-1).v / capital,
     pf: pf ? closed.filter(t => t.pnl > 0).reduce((sum, x) => sum + x.pnl, 0) / pf : null,
     n: closed.length, entries: sim.st.entries, liq: sim.st.liquidations, stopBeyondLiq: sim.st.stop_beyond_liq,
-    daily};
+    mismatchedTiers: sim.st.unmatched, daily};
 }
 
 function run(input) {
   const {mode, row, market, costs, leverage, cutoff} = input;
-  if (mode === 'wallet') return sharedWallet(input.items, input.begin, cutoff, leverage, input.capital, input.stress);
+  if (mode === 'wallet') return sharedWallet(input.items, input.begin, cutoff, leverage, input.capital, input.stress, input.tierAware);
   if (mode === 'screen') return input.rows.map(root => {
     try {
       const {replay, first, start} = makeReplay(root, market, costs);

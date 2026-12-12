@@ -138,6 +138,7 @@ def review(s, reg: Registry, book: adaptive.AdaptiveBook, cutoff, market=None) -
             new = run_engine(s.app_dir, options | {"items": proposed_items})
             wallet = {"capital": capital, "current": without_daily(old), "proposed": without_daily(new)}
             if (not old or not new or new["final"] <= old["final"] or new["ddi"] > old["ddi"]
+                    or new["ddi"] >= s.lifecycle.account_kill_dd * 100
                     or new["liq"] or new["stopBeyondLiq"] > old["stopBeyondLiq"]):
                 changes = {}
         else:
