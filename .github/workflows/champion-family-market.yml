@@ -1,0 +1,172 @@
+name: champion-family-market
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/champion-family-market.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+concurrency:
+  group: champion-family-market
+  cancel-in-progress: false
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography
+      - uses: actions/download-artifact@v4
+        with:
+          name: champion-survival-inventory
+          run-id: 48902053111
+          github-token: ${{ github.token }}
+          path: work
+      - name: Freeze five exact original families and entire listed crypto USDT market
+        run: |
+          python - <<'PY'
+          import json,pathlib,os,datetime as dt
+          from aitrader.research import universe as U
+          p=pathlib.Path("work/inventory.json")
+          a=json.loads(p.read_text())
+          symbols=["MNT","VET","ARPA","BNB","1000000MOG"]
+          seeds={k:a["originals"][k] for k in [s+"/USDT:USDT" for s in symbols]}
+          assert [x["id"] for x in seeds.values()]==["uni-eb93b51347","uni-0050e75726","uni-0d81fda780","uni-9a82e0b46f","uni-772461050a"]
+          relay=U.Relay(os.environ["LAB_SERVER"],os.environ["GITHUB_RUN_ID"])
+          end=int(dt.datetime(2026,12,11,tzinfo=dt.UTC).timestamp()*1000)
+          eligible={};excluded=[]
+          for x in U.list_instruments(relay):
+              if x.get("contractType")!="LinearPerpetual" or x.get("settleCoin")!="USDT" or x.get("status")!="Trading" or U.tradfi_kind(x):continue
+              base=x.get("baseCoin","");sym=x.get("symbol","");launch=int(x.get("launchTime") or 0)
+              if not base.isalnum() or sym!=base+"USDT" or base=="LIT":
+                  excluded.append({"symbol":sym,"reason":"instrument identity or symbol unsupported"});continue
+              if not launch or end-launch<180*86400000:
+                  excluded.append({"symbol":sym,"reason":"less than 180 days history or missing launch"});continue
+              eligible[base+"/USDT:USDT"]=[{"timeframe":tf} for tf in ("1h","2h","4h","6h","12h")]
+          a={"originals":seeds,"pairs":dict(sorted(eligible.items())),"excluded":excluded,"configs":int(a.get("configs",0))+16128,"cutoff":end}
+          p.write_text(json.dumps(a))
+          print("FAMILY INVENTORY",len(eligible),"eligible",len(excluded),"excluded",flush=True)
+          for c in seeds.values():print("FAMILY SEED",json.dumps(c),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: family-market-inventory
+          path: work/inventory.json
+          retention-days: 30
+  search:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography arch
+      - uses: actions/download-artifact@v4
+        with:
+          name: family-market-inventory
+          path: work
+      - name: Isolated runner adapters and syntax tests
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("research/top25-exam/data.py")
+          s=p.read_text()
+          def rep(s,a,b):
+              assert s.count(a)==1,a
+              return s.replace(a,b)
+          s=rep(s,"datetime(2026,12,9,tzinfo=timezone.utc)","datetime(2026,12,11,tzinfo=timezone.utc)")
+          s=rep(s,'END-launch<PRO["gates"]["minHistoryDays"]*D','END-launch<180*D')
+          s=rep(s,'research/top25-exam/exam.js','research/top25-exam/family-market-search.js')
+          p.write_text(s)
+          p=Path("research/top25-exam/top9-strict-exam.js")
+          s=p.read_text()
+          s=rep(s,"N=Math.max(266,Object.keys(inv.pairs).length)","N=Math.max(266,inv.assetMultiplicity||0,Object.keys(inv.pairs).length)")
+          s=rep(s,"let start=Math.ceil(Math.max(...seeds.map(c=>get(c.timeframe).t[500]),fund.t[0])/D)*D;","let start=Math.max(inv.searchStart||0,Math.ceil(Math.max(...seeds.map(c=>get(c.timeframe).t[500]),fund.t[0])/D)*D);")
+          s=rep(s,"const bestFirst=[...map.values()];","const bestFirst=[map.get(key(seeds[0]))].filter(Boolean);")
+          s=rep(s,"const trialSD=L.sd(sr);","const trialSD=L.sd(inv.trialSR||sr);")
+          s=rep(s,"sr.length>1&&trialSD>0","(inv.trialSR||sr).length>1&&trialSD>0")
+          s=rep(s,"dsrScope:'local cohort variance only; complete historical search distribution unavailable; independent qualification blocked'","dsrScope:'current asset all training trials; earlier historic trial distribution unavailable; PBO and SPA on frozen train-selected cohort plus neighbors; independent qualification blocked'")
+          Path("research/top25-exam/family-exam-runner.js").write_text(s)
+          PY
+          python -m py_compile research/top25-exam/data.py
+          node --check research/top25-exam/family-market-search.js
+          node --check research/top25-exam/family-exam-runner.js
+          node - <<'JS'
+          const a=require('./research/top25-exam/family-market-search.js'),L=require('./screener/auto/lib.js');
+          for(const f of ['macd_adx','rsi_revert','zscore','macd','ema_cross']){
+            const r=L.mulberry32(42);let n=0;
+            for(let i=0;i<200;i++){const c=a.propose(f,'1h',r);if(a.valid(c)){n++;if(!a.neighbors(c).every(a.valid))throw Error('invalid neighbor');}}
+            if(n<50)throw Error('proposal coverage '+f);
+          }
+          console.log('proposal smoke test passed');
+          JS
+      - name: Search market, freeze candidates and apply strict exam
+        run: python research/top25-exam/data.py ${{ matrix.shard }} 32
+      - name: SPA and statistical report
+        if: always()
+        run: |
+          if test -d work/results/exam; then python research/top25-exam/report.py shard work/results/exam; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: family-market-shard-${{ matrix.shard }}
+          path: work/results/
+          retention-days: 30
+  report:
+    needs: [inventory,search]
+    if: always() && needs.inventory.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: family-market-inventory
+          path: work
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: family-market-shard-*
+          path: work/shards
+      - name: Final comparison, explicit coverage, no automatic admission
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path;inv=json.loads(p("work/inventory.json").read_text());rows={}
+          for f in p("work/shards").rglob("*.json"):
+              if f.name.endswith(".frozen.json"):continue
+              try:a=json.loads(f.read_text())
+              except Exception:continue
+              k=a.get("pair")
+              if not k:continue
+              row=rows.setdefault(k,{"pair":k})
+              row["search" if f.name.endswith(".search.json") else "dataError" if f.name.endswith(".error.json") else "exam"]=a
+          missing=sorted(set(inv["pairs"])-set(rows))
+          allrows=[]
+          for k,r in sorted(rows.items()):
+              s=r.get("search",{});e=r.get("exam",{});r["qualified"]=False
+              allrows.append(r)
+              if s.get("selected"):
+                  print("CANDIDATE",json.dumps({"pair":k,"recipe":s["selected"]["c"],"full":s.get("full"),"holdout":s.get("holdout"),"stress2":s.get("holdout2"),"tested":s.get("tested"),"status":s.get("strictStatus"),"failed":[k for k,v in e.get("gates",{}).items() if not v],"historicalSurvivor":e.get("historicalSurvivor",False),"score":e.get("score")},ensure_ascii=False))
+          summary={"eligible":len(inv["pairs"]),"excluded":len(inv["excluded"]),"reported":len(rows),"missing":missing,"tested":sum(r.get("search",{}).get("tested",0) for r in allrows),"locked":sum(bool(r.get("search",{}).get("selected")) for r in allrows),"examined":sum(bool(r.get("exam",{}).get("full")) for r in allrows),"historicalSurvivors":sum(r.get("exam",{}).get("historicalSurvivor") is True for r in allrows),"qualified":0}
+          p("work/final").mkdir();p("work/final/results.json").write_text(json.dumps({"summary":summary,"inventory":inv,"all":allrows}))
+          print("TOTAL",json.dumps(summary))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: family-market-final
+          path: work/final/
+          retention-days: 30
