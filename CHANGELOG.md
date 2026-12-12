@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## Bybit Demo order sizing at the exchange risk ceiling
+
+Bybit rejected the 12 December SIGN entry with error 110090. Its requested order was computed close to the 34,000 USDT maximum at 7× using the limit price. The same quantity valued at Bybit's mark price exceeded that ceiling. Translate the exchange cap back to collateral at the order price in Bybit Demo equal-margin mode. The strategy inputs, 7× target, capital allocations and exits retain their existing settings.
+
 ## 2026-12-12 — Remove VET from new Bybit Demo entries
 
 Owner: «В дополнение к этому убери vet.» VET is retired from new entries and any open VET trade keeps its original exit rules. The nine active recipes each use 10% of realised collateral at the existing 7× target. VET's allocation stays unused. Monthly review covers the four remaining original strategies and uses the same sizing as the live portfolio.

@@ -101,6 +101,42 @@ def test_equal_demo_entries_accept_same_side_at_full_share(tmp_path, monkeypatch
     assert not confirm(pairs[0], "s0", 100)
 
 
+def test_demo_tier_limit_uses_mark_price_without_increasing_margin(tmp_path):
+    from AIPortfolio import AIPortfolio
+
+    pair = "SIGN/USDT:USDT"
+    price, mark, leverage, max_notional = 0.008916, 0.008926, 7, 34_000
+    path = tmp_path / "manifest.json"
+    Manifest(sleeves=[sleeve(0, pair)], capital_slots=10).save(path)
+    st = AIPortfolio({"aitrader": {"manifest_path": str(path), "stake_mode": "equal_demo_margin", "max_leverage": 7},
+                      "runmode": RunMode.LIVE, "exchange": {"name": "bybit", "demo_trading": True}})
+    quotes = []
+
+    def exchange_max_market_stake(symbol, rate, lev):
+        quotes.append((symbol, rate, lev))
+        return max_notional / lev
+
+    st.dp = SimpleNamespace(get_analyzed_dataframe=lambda *_: (pd.DataFrame({"atr": [0.0001]}), None),
+                            ticker=lambda _: {"info": {"markPrice": str(mark)}},
+                            _exchange=SimpleNamespace(get_max_pair_stake_amount=exchange_max_market_stake))
+    st.wallets = SimpleNamespace(get_total_stake_amount=lambda: 49_000.)
+
+    def stake(max_stake=max_notional / leverage, min_stake=None):
+        return st.custom_stake_amount(pair, None, price, 10, min_stake, max_stake, leverage, "s0", "long")
+
+    requested = max_notional / leverage
+    assert requested * leverage * mark / price > max_notional
+    capped = stake()
+    assert capped < requested
+    assert capped * leverage * mark / price <= max_notional
+    assert quotes == [(pair, mark, leverage)]
+    assert stake(max_stake=1000) == 1000
+    assert stake(min_stake=capped + 0.1) == 0
+    assert st.leverage(pair, None, price, 1, 25, "s0", "long") == leverage
+    st.dp.ticker = lambda _: {}
+    assert stake() == requested
+
+
 def test_demo_book_exposes_active_coin_with_no_trades_and_old_exit_owner(tmp_path):
     path = tmp_path / "manifest.json"
     pair = "AAA/USDT:USDT"
