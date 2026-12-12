@@ -137,7 +137,7 @@ function write(dir, ctx) {
     `Запланировано ${cycleRow.planned}, проверено ${cycleRow.evaluated} (активов ${cycleRow.assets} из ${cycleRow.assets_planned}), R1 ${cycleRow.r1}, R2 ${cycleRow.r2}, на хвосте ${cycleRow.holdout}. ` +
     `Процессор ${Math.round(cycleRow.cpu_s / 60)} мин.`, '',
     '| Группа | Экспериментов | Прошли T | Прошли V |', '|---|---|---|---|',
-    ...Object.entries(cycleRow.groups).filter(([, x]) => x.n).map(([k, x]) => `| ${{ control: 'контроль (слепой поиск)', explore: 'свободный поиск', guided: 'по учителю', transfer: 'перенос на другие активы', corrective: 'исправление ошибок', ablate: 'удаление частей' }[k]} | ${x.n} | ${x.r1} | ${x.r2} |`), '',
+    ...Object.entries(cycleRow.groups).filter(([, x]) => x.n).map(([k, x]) => `| ${{ control: 'контроль (слепой поиск)', explore: 'свободный поиск', guided: 'по учителю', transfer: 'перенос на другие активы', replay: 'повторный экзамен', corrective: 'исправление ошибок', ablate: 'удаление частей' }[k]} | ${x.n} | ${x.r1} | ${x.r2} |`), '',
     `**Учитель:** вес ${num(cycleRow.learner.weight)}, его эксперименты лучше слепого контроля в ${cycleRow.learner.lift == null ? '—' : num(cycleRow.learner.lift)} раза (окно ${proto.search.learner_weight.window_cycles} циклов), решение: ${{ up: 'вес увеличен', down: 'вес уменьшен', keep: 'вес без изменений' }[cycleRow.learner.decision]}.`, '',
     `Парный слепой экзамен хвоста: ${cycleRow.blindAudit.pairs} завершённых пар, преимущество ${cycleRow.blindAudit.proven ? 'подтверждено' : 'не доказано'}. Сильных с подтверждённым вкладом в портфель: ${summary.portfolioQualifiedStrong}.`, '',
     '## Чему научился', '',

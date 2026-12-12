@@ -8,15 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/theme.css">
-<link rel="stylesheet" href="/static/control.css">
+<link rel="stylesheet" href="/static/control.css?v=20261212">
 </head>
 <body class="t-overview">
 <header class="app-head">
-  <div class="brand"><div class="logo">AI</div><div>AI Trader<small>Bybit Demo · торговая исследовательская компания</small></div></div>
+  <div class="brand"><div class="logo">AI</div><div>AI Trader<small>Bybit Demo</small></div></div>
   <nav class="tabs navlinks" id="tabs">
-    <button data-t="overview" class="on">Обзор</button><button data-t="strategies">Монеты</button>
-    <button data-t="lab">Лаборатория</button><button data-t="trades">Сделки</button><button data-t="office">3D-офис</button>
-    <a href="/explorer" class="ext">База стратегий</a>
+    <button data-t="overview" class="on">Демо</button><button data-t="strategies">Стратегии</button>
+    <button data-t="lab">Автолаб</button><button data-t="trades">Сделки</button><button data-t="archive">Архив</button>
   </nav>
   <div class="chips">
     <div class="chip" id="chBot"><i></i><span>Бот</span></div>
@@ -26,44 +25,36 @@
   </div>
 </header>
 <main>
-  <!-- ======================= ОБЗОР ======================= -->
-  <section class="card c12" data-tab="overview"><div class="brief"><div id="brief">Загрузка…</div><div class="att" id="attention"></div></div></section>
-  <section class="card c12" data-tab="overview strategies">
-    <h2>Состав Bybit Demo <span class="sub" id="demoNowSub"></span></h2>
+  <section class="page-intro c12" data-tab="overview">
+    <h1>Bybit Demo</h1>
+    <p id="demoNowSub" class="dim" aria-live="polite"></p>
+  </section>
+  <section class="card c12" data-tab="overview">
+    <h2>Результат торговли <span class="sub" id="coSub"></span></h2>
+    <div id="company"><div class="empty">Загрузка…</div></div>
+  </section>
+  <section class="card c12" data-tab="overview">
+    <h2>Состав и позиции</h2>
     <div id="demoNow"><div class="empty">Загрузка…</div></div>
   </section>
-  <section class="c12 kpis" id="kpis" data-tab="overview"></section>
   <section class="card c12" data-tab="overview" id="eqCard">
-    <h2>Доходность системы по часам <span class="sub">только сделки системы · закрытые + открытые позиции по цене каждого часа · просадка от пика</span></h2>
+    <h2>Капитал системы <span class="sub">Закрытые сделки и текущие позиции</span></h2>
     <div id="eqChart"></div>
-  </section>
-  <section class="card c12" data-tab="overview trades">
-    <h2>Открытые позиции <span class="sub" id="posSub"></span></h2>
-    <div class="scroll" id="positions"></div>
-    <div class="sub" id="sigLine" style="margin-top:8px;line-height:1.5"></div>
-    <div class="sub" id="pmLine" style="margin-top:4px;line-height:1.5"></div>
-  </section>
-  <section class="card c12" data-tab="overview strategies">
-    <h2>Результаты Bybit Demo <span class="sub" id="coSub"></span></h2>
-    <div id="company"><div class="empty">Загрузка…</div></div>
   </section>
   <section class="card c12" data-tab="overview">
     <h2>Автолаб</h2>
     <div id="alOverview"><div class="empty">Загрузка…</div></div>
-    <button type="button" class="btn" id="openLab">Отчёт лаборатории</button>
+    <button type="button" class="btn" id="openLab">Открыть Автолаб</button>
   </section>
 
   <!-- ======================= СТРАТЕГИИ ======================= -->
   <section class="card c12" data-tab="strategies">
-    <h2>Монеты и их стратегии <span class="sub" id="deskSub"></span></h2>
-    <p class="dim" style="margin:0 0 10px;font-size:12.5px">Все цифры — на этой монете. Нажмите на строку — график монеты со сделками демо и бэктеста на истории.</p>
-    <div class="toolbar"><input id="deskQ" class="search" placeholder="Поиск монеты…" autocomplete="off">
-      <span class="seg" id="deskF"><button data-f="all" class="on">Все</button><button data-f="demo">С допуском</button><button data-f="pos">В позиции</button><button data-f="luck">Проходили проверку</button><button data-f="closed">С закрытыми сделками</button></span>
-      <span style="flex:1"></span><button class="btn" id="addCoin">+ Добавить монету</button><a class="btn" href="/explorer">Вся база стратегий ↗</a></div>
-    <div id="desks"></div>
-    <h2 style="margin:22px 0 4px" id="tradfiH">TradFi — акции, ETF, металлы, нефть</h2>
-    <div class="dim" style="margin-bottom:8px">Правило тренда без подгонки (история Bybit по ним с апреля 2026 — мала для отбора). Бэктест — год на Bybit тем же кодом, что торгует на демо. Нажмите на строку — график и все сделки бэктеста.</div>
-    <div id="tradfiDesks"></div>
+    <h2>Стратегии <span class="sub" id="deskSub"></span></h2>
+    <div class="toolbar"><input id="deskQ" class="search" placeholder="Поиск актива…" aria-label="Поиск актива" autocomplete="off">
+      <span class="seg" id="deskF"><button data-f="demo" class="on">С допуском</button><button data-f="reserve">Резерв</button><button data-f="pos">В позиции</button></span>
+      <button class="btn" id="addCoin">+ Добавить монету</button></div>
+    <div class="scroll" id="desks"></div>
+    <details class="more" id="tradfiGroup" hidden><summary>TradFi</summary><div id="tradfiDesks"></div></details>
   </section>
 
   <!-- ======================= ЛАБОРАТОРИЯ ======================= -->
@@ -71,63 +62,78 @@
     <h2>Автолаб</h2>
     <div id="alLab"><div class="empty">Загрузка…</div></div>
   </section>
-  <div class="group-title c12" data-tab="lab">Другие исследования</div>
-  <section class="card c12" data-tab="lab">
+  <section class="card c12" data-tab="archive">
+    <h2>Архив и диагностика</h2>
+    <div class="toolbar"><a class="btn" href="/explorer">База стратегий</a><a class="btn" href="/hq">3D-офис</a></div>
+    <details class="more"><summary>Состояние сервера и источников</summary>
+      <div class="brief"><div id="brief">Загрузка…</div><div class="att" id="attention"></div></div>
+    </details>
+  </section>
+  <section class="c12 kpis" id="kpis" data-tab="archive"></section>
+  <div class="group-title c12" data-tab="archive">Другие исследования</div>
+  <section class="card c12" data-tab="archive">
     <h2>Классика · известные правила на самой длинной истории <span class="sub">биткоин и эфир с 2017, золото с 2019, крупные монеты и мемкоины — в простых единицах</span></h2>
     <div id="clLab"><div class="empty">Загрузка…</div></div>
   </section>
-  <section class="card c12" data-tab="lab">
+  <section class="card c12" data-tab="archive">
     <h2>Поток и стакан · новые данные и свежие окна <span class="sub">топ-100, чемпионы, экзамен по неделям, вклад каждой группы данных — всё по клику</span></h2>
     <div id="flLab"><div class="empty">Загрузка…</div></div>
   </section>
-  <section class="card c12" data-tab="lab">
+  <section class="card c12" data-tab="archive">
     <h2>Поиск v3 · экзамен отбора и весь рынок <span class="sub">всё по клику: даты, конфигурации, сделки на графиках</span></h2>
     <div id="s3Lab"><div class="empty">Загрузка…</div></div>
   </section>
-  <section class="card c12" data-tab="lab">
+  <section class="card c12" data-tab="archive">
     <h2>Надёжные сигналы по всему рынку · лаборатория событий <span class="sub">гипотезы, все варианты, сделки — всё по клику</span></h2>
     <div id="evLab"><div class="empty">Загрузка…</div></div>
   </section>
-  <div class="group-title c12" data-tab="lab">Конвейер стратегий <span>· от массового поиска до допуска на демо</span></div>
-  <section class="c12" data-tab="lab"><div class="autopilot" id="autopilot"></div></section>
-  <section class="card c12" data-tab="lab">
+  <div class="group-title c12" data-tab="archive">Конвейер стратегий <span>· от массового поиска до допуска на демо</span></div>
+  <section class="c12" data-tab="archive"><div class="autopilot" id="autopilot"></div></section>
+  <section class="card c12" data-tab="archive">
     <h2>Вычислители на GitHub · сейчас <span class="sub" id="labSub"></span></h2>
     <div class="lanes" id="lanes"></div>
   </section>
-  <section class="card c12" data-tab="lab">
+  <section class="card c12" data-tab="archive">
     <h2>Ступень 1 · массовый скринер <span class="sub" id="scrSub">ваш движок Strategy Lab · поиск на первых 60% истории, проверка на невиданных 40%</span></h2>
     <div class="scroll" id="screen"></div>
   </section>
-  <section class="card c7" data-tab="lab">
+  <section class="card c7" data-tab="archive">
     <h2>Ступень 2 · последние строгие проверки <span class="sub">4 окна по 90 дней, которых подбор не видел; после комиссий</span></h2>
     <div class="scroll" id="results"></div>
   </section>
-  <section class="card c5" data-tab="lab">
+  <section class="card c5" data-tab="archive">
     <h2>Семейства стратегий <span class="sub">средняя оценка · число опытов</span></h2>
     <div id="families"></div>
     <h2 style="margin-top:16px">Почему отсеиваются чаще всего</h2>
     <div id="gates"></div>
   </section>
-  <section class="card c6" data-tab="lab">
+  <section class="card c6" data-tab="archive">
     <h2>Готовность к реальному счёту <span class="sub" id="rdSub"></span></h2>
     <div id="readiness"></div>
   </section>
-  <section class="card c6" data-tab="lab">
+  <section class="card c6" data-tab="archive">
     <h2>Чему научилась компания</h2>
     <div class="log" id="learn"></div>
   </section>
 
-  <section class="card c12" data-tab="lab">
+  <section class="card c12" data-tab="archive">
     <h2>Как работает компания <span class="sub">путь каждой стратегии к реальному счёту</span></h2>
     <div class="funnel" id="pipeline"></div>
     <details class="more"><summary>Форвард-тест: держат ли найденные стратегии прибыль на новых данных</summary><div id="forward"></div></details>
   </section>
-  <section class="card c12" data-tab="lab">
+  <section class="card c12" data-tab="archive">
     <h2>Журнал компании</h2>
     <div class="log" id="log"></div>
   </section>
 
   <!-- ======================= СДЕЛКИ ======================= -->
+  <section class="card c12" data-tab="trades">
+    <h2>Открытые позиции <span class="sub" id="posSub"></span></h2>
+    <div class="scroll" id="positions"></div>
+    <details class="more"><summary>Сигналы и разбор сделок</summary>
+      <p class="sub" id="sigLine"></p><p class="sub" id="pmLine"></p>
+    </details>
+  </section>
   <section class="card c12" data-tab="trades">
     <h2>Сделки по стратегиям <span class="sub" id="slvSub"></span></h2>
     <div class="scroll" id="sleeves"></div>
@@ -145,11 +151,11 @@
 <script src="/static/chart.js"></script>
 <script src="/static/backtest.js"></script>
 <script src="/static/equity.js"></script>
-<script src="/static/control.js"></script>
-<script src="/static/eventlab.js"></script>
-<script src="/static/search3.js"></script>
-<script src="/static/flow.js"></script>
-<script src="/static/classic.js"></script>
-<script src="/static/autolab.js"></script>
+<script src="/static/control.js?v=20261212"></script>
+<script src="/static/eventlab.js?v=20261212"></script>
+<script src="/static/search3.js?v=20261212"></script>
+<script src="/static/flow.js?v=20261212"></script>
+<script src="/static/classic.js?v=20261212"></script>
+<script src="/static/autolab.js?v=20261212"></script>
 </body>
 </html>

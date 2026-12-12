@@ -83,15 +83,17 @@ function processAsset(job, ctx) {
   const R = require('../recheck.js');
   const res = { pair: job.pair, recs: [], ab: [], abl: [], holdout: [], forward: [], champions: [], patterns: null, pbo: null };
   const until = Date.parse(proto.epochs.disc_end + 'T00:00:00Z');
-  const asset = D.loadAsset(ctx.data, job.pair, until);
+  const data = job.native ? ctx.nativeData : ctx.data;
+  if (!data) throw new Error('Native data directory was not supplied');
+  const asset = D.loadAsset(data, job.pair, until);
   // Keep quality/coverage decisions for discovery independent of everything at and after its cutoff.
   const needsExam = job.holdout?.length || job.champions?.length;
-  const examAsset = needsExam ? D.loadAsset(ctx.data, job.pair, Date.parse(proto.epochs.h_end)) : null;
+  const examAsset = needsExam ? D.loadAsset(data, job.pair, Date.parse(proto.epochs.h_end)) : null;
   for (const c of job.champions || []) res.champions.push({ id: c.id, genome: G.key(c.g),
     TV: asset?.quality.ok ? V.dailyOn(asset, c.g, proto, 'TV') : null,
     H: examAsset?.quality.ok ? V.dailyOn(examAsset, c.g, proto, 'H') : null });
   if (job.forward?.length) {
-    const forwardAsset = D.loadAsset(ctx.data, job.pair);
+    const forwardAsset = D.loadAsset(data, job.pair);
     if (forwardAsset?.quality.ok) for (const f of job.forward) res.forward.push({ k: f.k, ...V.forward(forwardAsset, f.g, proto, f.freeze) });
   }
   if (job.holdout?.length) {
@@ -239,7 +241,8 @@ function runShard(opt) {
     let next = 0, alive = workers;
     const known = plan.known_in_shard ? plan.known_in_shard[String(opt.shard)] || [] : [];
     for (let w = 0; w < workers; w++) {
-      const wk = new Worker(__filename, { workerData: { autolab: 'shard', s3: 'autolab', data: opt.data, plan: opt.plan, deadline: deadline - 5 * 60e3, memCap, known, nulls: opt.nulls } });
+      const wk = new Worker(__filename, { workerData: { autolab: 'shard', s3: 'autolab', data: opt.data,
+        nativeData: opt['native-data'], plan: opt.plan, deadline: deadline - 5 * 60e3, memCap, known, nulls: opt.nulls } });
       const feed = () => {
         if (next < todo.length && Date.now() < deadline - Math.min(10 * 60e3, (deadline - started) / 4)) wk.postMessage(todo[next++]);
         else wk.postMessage(null);
@@ -260,7 +263,8 @@ function runShard(opt) {
 if (!isMainThread && workerData && workerData.autolab === 'shard') {
   PR.setCap(workerData.memCap);
   const plan = JSON.parse(fs.readFileSync(workerData.plan, 'utf8'));
-  const ctx = { proto: plan.proto, plan, data: workerData.data, deadline: workerData.deadline, known: new Set(workerData.known), nulls: workerData.nulls };
+  const ctx = { proto: plan.proto, plan, data: workerData.data, nativeData: workerData.nativeData,
+    deadline: workerData.deadline, known: new Set(workerData.known), nulls: workerData.nulls };
   parentPort.on('message', (job) => {
     if (!job) process.exit(0);
     let r;

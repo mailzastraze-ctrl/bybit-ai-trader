@@ -35,7 +35,7 @@
   }
 
   async function load(force) {
-    if (!force && !["lab", "overview"].includes(S.tab)) return;
+    if (!force && S.tab !== "archive") return;
     if (!force && Date.now() - X.at < 5 * 60e3 && X.early) return render();
     X.at = Date.now();
     const [e, r, d, sh, pk, me, mr, rp, rr, re, bk, na, ss, sg, sgr, sgs, h1, h1s, h1r, y1, m15, pl, cv, cvf, cvr, cv1, cvf1, cvr1, cv15] = await Promise.allSettled([get("research/prehistory/report.json"),
@@ -438,7 +438,7 @@
     if (ov && !$("#msOverview")) ov.insertAdjacentHTML("beforebegin", `<section class="card c12" data-tab="overview">
       <h2>Новые чемпионы · одно правило на всём рынке <span class="sub">держится на годах до Bybit, которых не видел ни один поиск, и на последних годах Bybit</span></h2>
       <div id="msOverview"><div class="empty">Загрузка…</div></div></section>`);
-    if (lab && !$("#msLab")) lab.insertAdjacentHTML("beforebegin", `<section class="card c12" data-tab="lab">
+    if (lab && !$("#msLab")) lab.insertAdjacentHTML("beforebegin", `<section class="card c12" data-tab="archive">
       <h2>Массовый поиск · ранняя история · одно правило на всём рынке <span class="sub">все находки поиска на годах до Bybit и на других монетах — всё по клику</span></h2>
       <div id="msLab"><div class="empty">Загрузка…</div></div></section>`);
     const C = window.Classic;
@@ -448,7 +448,7 @@
       C.render = function () { R(); try { render(); } catch (e) { console.warn("MassSearch", e); } };
       C.__mass = true;
     }
-    if (["lab", "overview"].includes(S.tab)) load(true).catch(() => {});
+    if (S.tab === "archive") load(true).catch(() => {});
   }
 
   window.MassSearch = {load, render};

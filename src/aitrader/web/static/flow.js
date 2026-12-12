@@ -16,7 +16,7 @@
   const when = (ms) => new Date(ms).toLocaleString("ru-RU", {day: "2-digit", month: "short", year: "2-digit", hour: "2-digit", minute: "2-digit"});
 
   async function load(force) {
-    if (!force && !["lab", "overview"].includes(S.tab)) return;
+    if (!force && S.tab !== "archive") return;
     try { X.data = await api("/api/flow"); } catch (e) { X.err = e.message; }
     render();
   }
@@ -51,7 +51,7 @@
         <p class="dim">${focusLine(f)}</p><button class="btn" onclick="setTab('lab');scrollTo(0,0)">Открыть «Поток и стакан» →</button></div>`;
     }
     const el = $("#flLab");
-    if (!el || S.tab !== "lab") return;
+    if (!el || S.tab !== "archive") return;
     el.innerHTML = `<div class="dim" style="margin:-4px 0 10px">${statusLine(st, rep)} · протокол записан до первого экзамена (<span class="mono">research/flow/protocol.json</span>)</div>
       <div class="box" style="margin-bottom:12px">${focusLine(f)}</div>
       ${champions(ch)}

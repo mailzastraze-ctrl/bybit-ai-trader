@@ -10,7 +10,7 @@
   const when = (ms) => new Date(ms).toLocaleString("ru-RU", {day: "2-digit", month: "short", year: "2-digit", hour: "2-digit", minute: "2-digit"});
 
   async function load(force) {
-    if (!force && !["lab", "overview"].includes(S.tab)) return;
+    if (!force && S.tab !== "archive") return;
     try { X.data = await api("/api/classic"); } catch (e) { X.err = e.message; }
     render();
   }
@@ -114,9 +114,9 @@
 
 // «Массовый поиск · ранняя история» (06.12.2026) подключается отсюда: control.html и control.js сейчас в открытом PR ChatGPT,
 // правило docs/COLLAB.md — не править одни файлы параллельно. masssearch.js сама встаёт рядом с «Классикой».
-(() => { const s = document.createElement("script"); s.src = "/static/masssearch.js"; document.body.appendChild(s); })();
+(() => { const s = document.createElement("script"); s.src = "/static/masssearch.js?v=20261212"; document.body.appendChild(s); })();
 // «Портфельный тест · общий кошелёк» (07.12.2026): pooledtest.js сама встаёт рядом с «Классикой».
-(() => { const s = document.createElement("script"); s.src = "/static/pooledtest.js"; document.body.appendChild(s); })();
+(() => { const s = document.createElement("script"); s.src = "/static/pooledtest.js?v=20261212"; document.body.appendChild(s); })();
 // «Перепроверка портфеля и аудит демо» (07.12.2026, патч «TRADING RELIABILITY & PORTFOLIO VALIDATION»): auditcard.js встаёт
 // в «Лаборатории» под портфельным тестом.
-(() => { const s = document.createElement("script"); s.src = "/static/auditcard.js"; document.body.appendChild(s); })();
+(() => { const s = document.createElement("script"); s.src = "/static/auditcard.js?v=20261212"; document.body.appendChild(s); })();

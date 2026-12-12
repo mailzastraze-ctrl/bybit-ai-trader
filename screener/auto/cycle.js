@@ -186,7 +186,12 @@ function makePlan(o) {
   const nShards = +o.shards || 12;
   const cycle = st.learner.cycle + 1;
   const seed = o.seed != null ? +o.seed : L.seedOf('autolab', cycle);
+  const replayFile = path.join(__dirname, 'replay-nominations.json');
+  const replay = !o['plan-data'] && fs.existsSync(replayFile) ? readJ(replayFile).nominations : [];
+  const nativePairs = new Set(replay.filter(r => r.source === 'bybit').map(r => r.g.pair));
   const assets = assetList(st, nShards, o['plan-data']).filter((a) => !o.pairs || String(o.pairs).split(',').includes(a.pair));
+  // These pairs have native data independent of the legacy archive's quality record. The shard still applies all QA.
+  for (const a of assets) if (nativePairs.has(a.pair)) a.discOk = true;
   const shardOf = new Map(assets.map(a => [a.pair, a.shard]));
   const known = new Set(), known_in_shard = {}, regions = new Map();
   for (const r of memoryRows(o.state)) {
@@ -199,7 +204,8 @@ function makePlan(o) {
   }
   const patterns = {};
   for (const [pair, a] of Object.entries(st.ledger.assets)) if (a.patterns && a.patterns.length) patterns[pair] = a.patterns;
-  const items = LR.plan(st.learner, proto, assets, +o.budget || 6000, seed, known, patterns, regions, new Set(Object.keys(st.ledger.families)));
+  const items = LR.plan(st.learner, proto, assets, +o.budget || 6000, seed, known, patterns, regions,
+    new Set(Object.keys(st.ledger.families)), replay);
   const rnd = L.mulberry32(seed ^ 0x5bd1e995);
   const shards = {};
   const job = (pair) => {
@@ -208,7 +214,8 @@ function makePlan(o) {
     let j = shards[s].find((x) => x.pair === pair);
     if (!j) {
       const la = st.ledger.assets[pair] || {};
-      j = { pair, items: [], trials: la.trials || { n: 0, s: 0, s2: 0 }, holdout: [], forward: [], champions: [], profiled: !!la.profile, mine: !la.profile || !la.mined || la.mined !== la.version };
+      j = { pair, items: [], trials: la.trials || { n: 0, s: 0, s2: 0 }, holdout: [], forward: [], champions: [],
+        native: nativePairs.has(pair), profiled: !!la.profile, mine: !la.profile || !la.mined || la.mined !== la.version };
       shards[s].push(j);
     }
     return j;
@@ -367,7 +374,7 @@ function learn(o) {
     evaluated: evals, unique: new Set(recs.map((r) => r.k)).size, r0: by((r) => r.stage >= 1), r1: by((r) => r.stage >= 2), r2: by((r) => r.stage >= 3),
     holdout: exams.length, holdout_pass: newEvidence.length, queue: st.ledger.queue.length, cpu_s: +cpu.toFixed(1), wall_s: wall, assets: assets.size,
     assets_planned: Object.values(plan.shards).reduce((s, x) => s + x.length, 0), learner: { weight: +lu.weight.toFixed(3), lift: lu.lift, decision: lu.decision },
-    groups: ['control', 'explore', 'guided', 'transfer', 'corrective', 'ablate'].reduce((acc, g) => { const x = recs.filter((r) => r.grp === g); acc[g] = { n: x.length, r1: x.filter((r) => r.stage >= 2).length, r2: x.filter((r) => r.stage >= 3).length }; return acc; }, {}) };
+    groups: ['control', 'explore', 'guided', 'transfer', 'replay', 'corrective', 'ablate'].reduce((acc, g) => { const x = recs.filter((r) => r.grp === g); acc[g] = { n: x.length, r1: x.filter((r) => r.stage >= 2).length, r2: x.filter((r) => r.stage >= 3).length }; return acc; }, {}) };
   st.ledger.cycles.push(cycleRow);
   cycleRow.blindAudit = ST.blindAudit(st.holdout, st.ledger.cycles);
   st.ledger.cycles = st.ledger.cycles.slice(-500);

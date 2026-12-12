@@ -103,7 +103,8 @@ def healthz() -> dict:
 def demo_book(man: Manifest, positions: list[dict] | None, up: bool, equity: float | None = None) -> dict:
     from aitrader.web import demo
     cfg = read_json(S.config_dir / "trade.json", {})
-    return demo.overview(reg(), man, positions, up, manifest_loaded(S.manifest_path, man), cfg, equity)
+    return demo.overview(reg(), man, positions, up, manifest_loaded(S.manifest_path, man), cfg, equity,
+                         demo_approvals.snapshot(S.config_dir))
 
 
 @app.get("/", dependencies=[Depends(auth)])

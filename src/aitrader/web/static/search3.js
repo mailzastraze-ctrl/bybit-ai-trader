@@ -23,7 +23,7 @@
   const when = (ms) => new Date(ms).toLocaleString("ru-RU", {day: "2-digit", month: "short", year: "2-digit", hour: "2-digit", minute: "2-digit"});
 
   async function load(force) {
-    if (!force && !["lab", "overview"].includes(S.tab)) return;
+    if (!force && S.tab !== "archive") return;
     try { X.data = await api("/api/search3"); } catch (e) { X.err = e.message; }
     render();
   }
@@ -65,7 +65,7 @@
         : `<div class="box">${statusLine(st, rep)}<br>Экзамен отбора и поиск по всему рынку идут на GitHub; результат появится здесь сам.</div>`;
     }
     const el = $("#s3Lab");
-    if (!el || S.tab !== "lab") return;
+    if (!el || S.tab !== "archive") return;
     if (!rep.created) {
       el.innerHTML = `<div class="box">${statusLine(st, rep)}<br>Сначала загружается история всех монет Bybit с даты запуска (включая снятые с торгов), затем
         экзамен отбора (сегодняшний отбор, повторённый каждые 21 день за ~1,5 года) и 2 000 конфигураций на всём рынке с 200 мирами без закономерностей. Всё придёт сюда.</div>`;

@@ -23,7 +23,7 @@
   const when = (ms) => new Date(ms).toLocaleString("ru-RU", {day: "2-digit", month: "short", year: "2-digit", hour: "2-digit", minute: "2-digit"});
 
   async function load(force) {
-    if (!force && !["lab", "overview"].includes(S.tab)) return;
+    if (!force && S.tab !== "archive") return;
     try { EV.data = await api("/api/eventlab"); } catch (e) { EV.err = e.message; }
     render();
   }
@@ -62,7 +62,7 @@
         <button class="btn" onclick="setTab('lab');scrollTo(0,0)">Открыть лабораторию →</button></div>`;
     }
     const el = $("#evLab");
-    if (!el || S.tab !== "lab") return;
+    if (!el || S.tab !== "archive") return;
     if (!rep.created) {
       el.innerHTML = `<div class="box">${statusLine(st, rep)}<br>Когда история всех монет загрузится, лаборатория сама проверит 5 гипотез на ~500 монетах и пришлёт сюда всё: вердикт, каждый вариант, сделки лучших.</div>`;
       return;

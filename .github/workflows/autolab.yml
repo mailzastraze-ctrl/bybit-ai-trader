@@ -16,8 +16,8 @@ on:
         description: "New genomes per cycle (all shards together)"
         default: "20000"
   push:
-    branches: ["claude/autolab-*"]
-    paths: ["research/auto/run.trigger"]
+    branches: ["main", "claude/autolab-*"]
+    paths: ["research/auto/run.trigger", "screener/auto/replay-nominations.json"]
 
 permissions:
   contents: write
@@ -73,6 +73,10 @@ jobs:
     needs: plan
     runs-on: ubuntu-latest
     timeout-minutes: 200
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
     strategy:
       fail-fast: false
       matrix:
@@ -117,13 +121,40 @@ jobs:
           key: autolab-h1-${{ matrix.shard }}-${{ env.MONTH }}
       - uses: actions/download-artifact@v4
         with: {name: autolab-plan, path: work/plan}
+      - name: Native Bybit markets requested by this shard
+        id: native
+        env:
+          NATIVE_SHARD: ${{ matrix.shard }}
+        run: |
+          node -e '
+            const p = require("./work/plan/plan.json");
+            const markets = (p.shards[process.env.NATIVE_SHARD] || []).filter(j => j.native).map(j => j.pair.split("/")[0]);
+            console.log("markets=" + markets.join(" "));
+            console.log("day=" + p.created.slice(0, 10));
+          ' >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        if: steps.native.outputs.markets != ''
+        with:
+          path: work/native
+          key: autolab-native-v1-${{ matrix.shard }}-${{ steps.native.outputs.day }}
+          restore-keys: autolab-native-v1-${{ matrix.shard }}-
+      - name: Fetch completed Bybit history for the nominated market
+        if: steps.native.outputs.markets != ''
+        continue-on-error: true
+        env:
+          NATIVE_MARKETS: ${{ steps.native.outputs.markets }}
+          NATIVE_DAY: ${{ steps.native.outputs.day }}
+          LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+        run: |
+          read -ra markets <<< "$NATIVE_MARKETS"
+          python screener/auto/bench-bybit.py --out work/native --until "$NATIVE_DAY" --relay "$LAB_SERVER" --markets "${markets[@]}"
       - name: Checkpoint of an earlier attempt of this job (re-run of a failed job)
         if: github.run_attempt > 1
         continue-on-error: true
         run: gh run download ${{ github.run_id }} -R "$GITHUB_REPOSITORY" -n autolab-res-${{ matrix.shard }}-a$(( ${{ github.run_attempt }} - 1 )) -D work/res
       - name: The cycle's genomes of this shard
         run: |
-          node screener/auto/cycle.js shard --plan work/plan/plan.json --shard ${{ matrix.shard }} --data work/h1 \
+          node screener/auto/cycle.js shard --plan work/plan/plan.json --shard ${{ matrix.shard }} --data work/h1 --native-data work/native \
             --out work/res/res-${{ matrix.shard }}.json --deadline-min 170
       - uses: actions/upload-artifact@v4
         if: always()

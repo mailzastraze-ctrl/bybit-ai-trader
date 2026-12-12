@@ -3,14 +3,14 @@
 // Отчёты GitHub Actions обновляются после каждого цикла без перезапуска бота.
 (() => {
   const RAW = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/main/";
-  const X = {sum: null, bench: null, err: "", at: 0, sig: ""};
+  const X = {sum: null, bench: null, replay: null, err: "", at: 0, sig: ""};
   const p1 = (v) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + nf(Math.abs(v), 1) + " %";
   const coin = (pair) => String(pair || "").split("/")[0];
   const LV = {very_strong: ["✓✓ очень сильная", "good"], strong: ["✓ сильная", "good"], candidate: ["кандидат", "warn"], fail: ["не прошла", ""]};
   const PORTFOLIO = {qualified: ["Вклад подтверждён", "good"], correlated: ["Высокая корреляция", "warn"],
     weak_contribution: ["Слабый вклад", "warn"], unavailable: ["Мало данных", ""]};
   const GRP = {control: "контроль (слепой поиск)", explore: "свободный поиск", guided: "по учителю", transfer: "перенос на другие активы",
-    corrective: "исправление ошибок", ablate: "удаление частей"};
+    replay: "повторный экзамен", corrective: "исправление ошибок", ablate: "удаление частей"};
 
   async function get(path) {
     const r = await fetch(RAW + path + "?t=" + Math.floor(Date.now() / 300000), {cache: "no-store"});
@@ -21,13 +21,22 @@
     if (!["lab", "overview"].includes(S.tab)) return;
     if (Date.now() - X.at < (X.err ? 30 * 1000 : 5 * 60e3)) return;
     X.at = Date.now();
-    const [s, b] = await Promise.allSettled([
+    const [s, b, r] = await Promise.allSettled([
       get("research/auto/summary.json"), X.bench || get("screener/auto/bench-results.json"),
+      X.replay || get("research/auto/replay-2026-12-11/summary.json"),
     ]);
     if (s.status === "fulfilled") { X.sum = s.value; X.err = ""; } else X.err = s.reason.message;
     if (b.status === "fulfilled") X.bench = b.value;
+    if (r.status === "fulfilled") X.replay = r.value;
     X.sig = "";
     render();
+    safe(renderHeader);
+  }
+
+  function badge() {
+    if (!X.sum) return X.err ? ["warn", "Автолаб: отчёт недоступен"] : ["", "Автолаб"];
+    const late = Date.now() - Date.parse(X.sum.updated) > 3 * 3600e3;
+    return [late || X.err ? "warn" : "good", late ? "Автолаб: отчёт задержан" : `Автолаб · цикл ${X.sum.cycle}`];
   }
 
   function overview(d) {
@@ -58,7 +67,7 @@
       const {real: r, null: n} = X.bench.markets;
       const strong = (v) => v.strong + v.veryStrong;
       const row = (name, a, b) => `<tr><td>${name}</td><td class="r num">${a}</td><td class="r num">${b}</td></tr>`;
-      return `<h2 style="margin:16px 0 4px">Сравнение версий <span class="sub">${X.bench.pairs.length} рынков Bybit</span></h2>
+      return `<details class="more"><summary>Сравнение версий · ${X.bench.pairs.length} рынков Bybit</summary>
         <div class="scroll"><table><thead><tr><th>Показатель</th><th class="r">Старая</th><th class="r">Новая</th></tr></thead><tbody>
         ${row("Экспериментов", nf(r.old.tests, 0), nf(r.new.tests, 0))}
         ${row("Время CPU, с", nf(r.old.cpu_s), nf(r.new.cpu_s))}
@@ -68,37 +77,40 @@
         ${row("Сильных на час CPU", r.old.strongPerCpuHour, r.new.strongPerCpuHour)}
         ${row("На хвосте с PF ≥ 1,3 и 15–40 сделками в месяц", r.old.target, r.new.target)}
         ${n ? row("Ложных сильных на случайных историях", strong(n.old), strong(n.new)) : ""}
-        </tbody></table></div>`;
+        </tbody></table></div></details>`;
     })() : "";
-    return `<div class="dim" style="font-size:12.5px;line-height:1.55;margin-bottom:10px">
-      Поиск → валидация → запечатанный хвост → форвард после заморозки. Учитель учится до хвоста, 15 % гипотез отведено слепому контролю.
-      Портфельная проверка сравнивает корреляцию, PF и просадку рядом с действующим демо-ростером.</div>
-      ${overview(d)}
-      <h2 style="margin:14px 0 4px">Последний цикл <span class="sub">кто что нашёл</span></h2>
+    const replay = X.replay;
+    const experiment = replay ? `<section class="box" style="margin:16px 0">
+      <h3>Повторный экзамен чемпионов</h3>
+      <p>${replay.reserves} резервных и ${replay.incumbents} действующих конфигураций. ${replay.evaluated} проверенных правил и вариантов.</p>
+      <p><b>${esc(replay.winner.name)}</b> · PF ${nf(replay.winner.parentPF)} → ${nf(replay.winner.pf)} · просадка ${nf(replay.winner.parentDD, 1)}% → ${nf(replay.winner.dd, 1)}% · ${nf(replay.winner.tpm, 1)} сделки в месяц на валидации.</p>
+    </section>` : "";
+    return `${overview(d)}
+      <h2 style="margin:14px 0 4px">Последний цикл <span class="sub">${nf(last.evaluated ?? 0, 0)} проверено · ${last.r2 ?? 0} прошли валидацию · ${last.holdout ?? 0} экзаменов хвоста</span></h2>
+      ${experiment}
+      <details class="more"><summary>Разбивка поиска и обучение</summary>
       <table><thead><tr><th>Группа</th><th class="r">Экспериментов</th><th class="r">Прошли поиск</th><th class="r">Прошли проверку</th></tr></thead><tbody>
       ${Object.entries(last.groups || {}).filter(([, x]) => x.n).map(([k, x]) => `<tr><td>${GRP[k] || k}</td><td class="r num">${x.n}</td><td class="r num">${x.r1}</td><td class="r num">${x.r2}</td></tr>`).join("")}</tbody></table>
       <h2 style="margin:14px 0 4px">Чему научился <span class="sub">доля прошедших ступени · сколько проверено</span></h2>
       <div class="dim" style="line-height:1.7">Таймфреймы: ${best("tf", 5)}<br>Правила: ${best("rule", 5)}<br>Условия новых логик: ${best("prim", 6)}<br>
         Выходы: ${best("exit", 4)}<br>Стоп: ${best("risk.sl", 3)} · Цель: ${best("risk.tp", 3)}<br>
         Способы поиска: ${(d.learner.ops || []).filter((x) => x.n >= 20).slice(0, 6).map((x) => `${esc(x.op)} <span class="dim">${nf(x.mean * 100, 1)} %</span>`).join(", ") || "—"}<br>
-        Исправления ошибок, помогли на проверке: ${(d.learner.diags || []).filter((x) => x.n).map((x) => `${esc(x.d)} ${Math.round(x.helped * 100)} % (${x.n})`).join(", ") || "—"}</div>
-      <h2 style="margin:14px 0 4px">Хвост истории <span class="sub">все вердикты; клик — пакет доказательств</span></h2>
+        Исправления ошибок, помогли на проверке: ${(d.learner.diags || []).filter((x) => x.n).map((x) => `${esc(x.d)} ${Math.round(x.helped * 100)} % (${x.n})`).join(", ") || "—"}</div></details>
+      <details class="more"><summary>Вердикты запечатанного хвоста · ${d.totals.looks}</summary>
       <div class="scroll" style="max-height:520px"><table><thead><tr><th>Актив</th><th>Логика</th><th>Вердикт</th><th class="r">Сделок</th><th class="r">В месяц</th>
         <th class="r">Доход</th><th class="r">PF</th><th class="r">Просадка</th><th class="r">Шанс везения</th><th>Портфель</th><th>Почему нет</th></tr></thead>
-        <tbody>${holdoutRows(d.holdout || []) || `<tr><td colspan="11" class="empty">Пока ни одна стратегия не дошла до хвоста</td></tr>`}</tbody></table></div>
+        <tbody>${holdoutRows(d.holdout || []) || `<tr><td colspan="11" class="empty">Пока ни одна стратегия не дошла до хвоста</td></tr>`}</tbody></table></div></details>
       ${(d.forward || []).length ? `<h2 style="margin:14px 0 4px">Вперёд после заморозки <span class="sub">единственная окончательная проверка</span></h2>
         <table><tbody>${d.forward.map((f) => `<tr><td><b>${esc(coin(f.pair))}</b> ${esc(f.tf)}</td><td>${esc(f.desc)}</td><td class="num">с ${esc(f.freeze)}</td>
         <td class="num">${f.last && f.last.f ? `${f.last.f.trades} сделок, ${p1(f.last.f.net)}` : "ждёт свечей"}</td></tr>`).join("")}</tbody></table>` : ""}
-      ${bench}
-      ${(d.patterns || []).length ? `<h2 style="margin:14px 0 4px">Закономерности активов <span class="sub">подсказки учителю, найдены только на поиске</span></h2>
-        <div class="dim" style="line-height:1.6">${d.patterns.slice(0, 10).map((p) => `${esc(coin(p.pair))} ${esc(p.tf)}: ${esc(p.cond.p)} — ход за 12 свечей ${p1(p.move_pct)}, событий ${p.events}`).join("<br>")}</div>` : ""}`;
+      ${bench}`;
   }
 
   function render() {
     const ov = $("#alOverview"), lb = $("#alLab");
     if (!ov && !lb) return;
     const d = X.sum;
-    const sig = JSON.stringify([d?.updated, X.err, X.bench?.code]);
+    const sig = JSON.stringify([d?.updated, X.err, X.bench?.code, X.replay?.id]);
     if (sig === X.sig) return;
     X.sig = sig;
     if (!d) { const m = `<div class="empty">${X.err ? "Автолаб ещё не опубликовал отчёт" : "Загрузка…"}</div>`; if (ov) ov.innerHTML = m; if (lb) lb.innerHTML = m; return; }
@@ -143,6 +155,6 @@
     }
   }
 
-  window.Autolab = {load, render, openEvidence};
+  window.Autolab = {load, render, badge};
   load();
 })();

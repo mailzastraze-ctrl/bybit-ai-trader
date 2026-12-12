@@ -3,7 +3,7 @@
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const api = async (p) => { const r = await fetch(p, {cache: "no-store"}); if (!r.ok) throw new Error(`${p} → ${r.status}`); return r.json(); };
-const S = {eqHours: 168, filter: "all", tab: "overview"};
+const S = {eqHours: 168, filter: "all", tab: "overview", deskF: "demo"};
 const FAM = {trend_ema: "EMA-тренд + откат", meanrev_bb: "Боллинджер (с фильтрами)", donchian_breakout: "Пробой канала",
   squeeze_momentum: "Сжатие → импульс", tsmom: "Импульс за дни", funding_reversal: "Перекос фандинга",
   zscore_revert: "Z-score: возврат", supertrend: "SuperTrend", macd_cross: "MACD", adx_di: "ADX + DI",
@@ -37,16 +37,14 @@ function setTab(t) {
   S.tab = t; document.body.className = "t-" + t;
   const fr = $("#officeFrame");  // the 3D office loads only when its tab is opened (GPU/CPU heavy)
   if (t === "office" && !fr.src) fr.src = "/hq";
-  document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll("#tabs button").forEach((b) => {
+    const current = b.dataset.t === t;
+    b.classList.toggle("on", current);
+    b.setAttribute("aria-pressed", String(current));
+  });
   try { history.replaceState(null, "", "#" + t); } catch (e) { /* ignore */ }
   if (t === "strategies") api("/api/desks").then((d) => { S.desks = d; safe(renderDesks); }).catch(() => {});
-  if (t === "lab") {
-    window.EventLab?.load(true);
-    window.Search3?.load(true);
-    window.Flow?.load(true);
-    window.Classic?.load(true);
-  }
-  window.Autolab?.load();
+  slow();
   renderAll();
 }
 document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => setTab(b.dataset.t));
@@ -54,19 +52,18 @@ $("#openLab")?.addEventListener("click", () => { setTab("lab"); window.scrollTo(
 
 // ---------------------------------------------------------------------------- шапка + KPI
 function renderHeader() {
-  const ov = S.ov || {}, rs = S.rs || {};
+  const ov = S.ov || {};
   if (S.err) chip("#chBot", "warn", "Данные бота недоступны");
   else if (!S.ov) chip("#chBot", "", "Проверка связи с ботом");
   else chip("#chBot", ov.bot_up ? "good live" : "crit", ov.bot_up ? "Бот онлайн · Bybit Demo" : "Бот не отвечает");
-  const running = (rs.experiments || []).filter((e) => e.status === "running" && e.progress?.stage !== "evaluated").length;
-  chip("#chLab", labActive() ? "good live" : rs.paused ? "warn" : "", labActive() ? `Лаборатория: ${running} ${plural(running, "опыт идёт", "опыта идут", "опытов идут")}` : rs.paused ? "Лаборатория на паузе" : "Лаборатория между прогонами");
+  chip("#chLab", ...(window.Autolab?.badge?.() || ["", "Автолаб"]));
   const ks = ov.kill_switch, paused = ov.entries_paused;
   chip("#chRisk", ks ? "crit" : paused ? "warn" : "good", ks ? "Аварийный стоп" : paused ? "Входы на паузе" : "Риск в норме");
   if (S.updated) $("#updClock").textContent = `обновлено ${S.updated.toLocaleTimeString("ru-RU", {timeZone: "Europe/Oslo"})}`;
 }
 function kpi(label, value, sub, k = "") { return `<div class="kpi"><div class="l">${esc(label)}</div><div class="v num ${k}">${value}</div><div class="s">${sub}</div></div>`; }
 function renderKpis() {
-  if (!S.ov) return;
+  if (!S.ov || S.tab !== "archive") return;
   const ov = S.ov || {}, eq = (ov.equity || []).filter((r) => r.equity > 0), G = S.goals || {};
   const now = eq.at(-1)?.equity, dayAgo = eq.find((r) => new Date(r.ts).getTime() >= Date.now() - 864e5)?.equity;
   const ch = now && dayAgo ? now / dayAgo - 1 : null;
@@ -113,7 +110,7 @@ function demoPosition(pos) {
 }
 function renderDemoNow() {
   const el = $("#demoNow");
-  if (!el || !["overview", "strategies"].includes(S.tab)) return;
+  if (!el || S.tab !== "overview") return;
   const book = S.ov?.demo_book || S.desks?.demo_book;
   if (!book) { el.innerHTML = `<div class="empty">${S.err ? "Данные недоступны" : "Загрузка…"}</div>`; return; }
   $("#demoNowSub").textContent = `${book.strategies} ${plural(book.strategies, "стратегия", "стратегии", "стратегий")} · ` +
@@ -144,7 +141,7 @@ function renderDemoNow() {
 
 function renderCompany() {
   const panel = $("#company");
-  if (!panel || !["overview", "strategies"].includes(S.tab)) return;
+  if (!panel || S.tab !== "overview") return;
   const report = S.ov?.company;
   if (!report) {
     panel.innerHTML = `<div class="empty">${S.ov ? "Данные недоступны" : "Загрузка…"}</div>`;
@@ -195,7 +192,7 @@ function renderCompany() {
 
 // ---------------------------------------------------------------------------- сводка + внимание
 function renderBrief() {
-  if (!S.ov && !S.err) return;
+  if (S.tab !== "archive" || (!S.ov && !S.err)) return;
   if (S.tab !== "overview") return;
   const ov = S.ov || {}, rs = S.rs || {}, fw = S.fw || {}, sc = S.scr || {}, ctx = S.ctx || {};
   const open = ov.open_trades || [], upnl = open.reduce((a, t) => a + (+t.profit_abs || 0), 0);
@@ -315,7 +312,7 @@ function renderEquity() {
 // ---------------------------------------------------------------------------- позиции
 function sleeveOf(tag) { return (S.ov?.manifest?.sleeves || []).find((s) => s.id === tag) || (S.strats?.strategies || []).find((s) => s.id === tag); }
 function renderPositions() {
-  if (S.tab !== "overview" && S.tab !== "trades") return;
+  if (S.tab !== "trades") return;
   if (S.err || S.ov?.demo_book?.open_positions == null) {
     $("#posSub").textContent = "";
     $("#positions").innerHTML = `<div class="empty">${S.err || S.ov ? "Данные о позициях недоступны" : "Загрузка…"}</div>`;
@@ -485,7 +482,7 @@ function stageText(p) {
   return {download: "Загрузка истории Bybit", robustness: "Стресс-тест и устойчивость", evaluated: "Готово · ждёт сводки", failed: "Ошибка"}[st] || st;
 }
 function renderLab() {
-  if (S.tab !== "lab") return;
+  if (S.tab !== "archive") return;
   safe(renderAutopilot);
   const rs = S.rs || {}, lab = rs.lab || {}, exps = rs.experiments || [];
   const run = exps.filter((e) => e.status === "running" && e.progress?.remote && (!lab.run_id || e.progress.run_id == lab.run_id));
@@ -556,7 +553,7 @@ function renderReadiness() {
     + `<p class="dim" style="margin:8px 0 0;font-size:11.5px">Система никогда не переключится на реальный счёт сама — только по вашему решению.</p>`;
 }
 function renderForward() {
-  if (S.tab !== "lab") return;
+  if (S.tab !== "archive") return;
   const f = S.fw || {}, t = f.top || {}, rest = f.rest || {}, p = f.persistence || {};
   const v = {works: ["Работает", "good"], not_working: ["Не работает", "crit"], inconclusive: ["Неясно", "warn"], early_positive: ["Ранний сигнал: скорее плюс", "blue"], early_negative: ["Ранний сигнал: скорее минус", "warn"], too_early: ["Копим данные", ""]}[f.verdict] || ["Копим данные", ""];
   const n = t.trades || 0, need = f.rules?.final_trades ?? 200;
@@ -609,7 +606,7 @@ const ruEvent = (msg) => { for (const [re, f] of RU_EVENTS) { const m = re.exec(
 // long internal ids in messages → the strategy's code ("#1047")
 const withCodes = (msg) => String(msg).replace(/\b(?:b\d{8}-\d+-[a-z_]+-\d+|fw-[\w-]+|x[0-9a-f]{10}x?\d?)\b/g, (id) => UI.code(id) ? "#" + UI.code(id) : id);
 function renderLog() {
-  if (S.tab !== "overview" && S.tab !== "lab") return;
+  if (S.tab !== "archive") return;
   const ev = S.ev?.events || S.ov?.events || [];
   const SRC = {research: "исследования", lifecycle: "отбор", strategy: "стратегия", manager: "менеджер", supervisor: "система", scanner: "рынок", risk: "риск", web: "пульт", learner: "обучение"};
   $("#log").innerHTML = ev.slice(0, 60).map((e) => `<div class="${esc(e.level)}"><time class="num">${esc((e.ts || "").slice(11, 16))}</time><span class="src">${esc(SRC[e.source] || e.source)}</span><span class="msg">${esc(withCodes(ruEvent(e.message)))}</span></div>`).join("") || `<div class="empty">тихо</div>`;
@@ -629,58 +626,42 @@ function renderDesks() {
   const d = S.desks;
   if (!d) { $("#desks").innerHTML = `<div class="empty">Загрузка…</div>`; return; }
   const all = d.desks || [];
-  const passed = (p) => p.luck || !!p.passed_at;
-  const nLuck = all.filter((k) => (k.picks || []).some(passed)).length;
-  $("#deskSub").textContent = `${all.length} монет в базе · ${nLuck} проходили экзамен · ${d.demo_book?.pairs ?? 0} с допуском на демо`;
-  if ($("#addCoin")) $("#addCoin").hidden = !!d.passed_only;
-  const q = (S.deskQ || "").trim().toUpperCase(), f = S.deskF || "all";
-  safe(() => renderTradfi(d.tradfi || [], q, f));
-  const keep = (k) => (!q || k.coin.toUpperCase().includes(q)) && (f === "all" || (f === "pos" && k.position) ||
-    (f === "luck" && (k.picks || []).some(passed)) ||
-    (f === "demo" && (k.picks || []).some((p) => p.demo_active)) ||
-    (f === "closed" && (k.picks || []).some((p) => p.demo?.trades)));
+  const f = S.deskF, q = (S.deskQ || "").trim().toUpperCase();
+  $("#addCoin").hidden = !!d.passed_only;
+  const tradfi = d.tradfi || [];
+  $("#tradfiGroup").hidden = !tradfi.length || f === "reserve";
+  safe(() => renderTradfi(tradfi, q, f));
+
   const rows = [];
-  for (const k of all.filter(keep)) {
-    const picks = k.picks.filter((p) => (f !== "demo" || p.demo_active) && (f !== "pos" || p.demo_position) &&
-      (f !== "closed" || p.demo?.trades) && (f !== "luck" || passed(p)));
-    (picks.length ? picks : [null]).forEach((p) => rows.push({k, p}));
+  for (const k of all) {
+    if (q && !k.coin.toUpperCase().includes(q)) continue;
+    const picks = (k.picks || []).filter(p => {
+      if (f === "pos") return p.demo_position;
+      if (f === "reserve") return !p.demo_active && (p.luck || p.passed_at);
+      return p.demo_active;
+    });
+    for (const p of picks) rows.push({k, p});
+    if (f === "pos" && k.position && !picks.length) rows.push({k, p: null});
   }
-  if (!rows.length) { $("#desks").innerHTML = `<div class="empty">${all.length ? "Ничего не найдено." : "Столы ещё не назначены."}</div>`; return; }
-  const code = (x) => x.code != null ? `#${esc(x.code)}` : "";
-  const demoTxt = (dm) => dm && dm.trades ? `${dm.trades} · <span class="${cls(dm.pnl)}">${sgnUsd(dm.pnl)}</span>` : `<span class="dim">0</span>`;
-  const luckTxt = (p) => {
-    if (p.experimental) return pill("Экзамен не пройден", "warn");
-    if (p.luck) return `<span class="luck">✓ прошла последний экзамен</span>`;
-    if (p.passed_at) {
-      const date = new Date(p.passed_at).toLocaleDateString("ru-RU", {timeZone: "Europe/Oslo"});
-      return `<span class="luck" title="В последнем прогоне отметки нет">✓ проходила ${esc(date)}</span>`;
-    }
-    if (p.source === "engine" && p.manual) return `<span class="dim">допуск по выбору</span>`;
-    if (p.source === "screen") return `<span class="dim" title="≈ ${p.luck_x ?? "—"} совпадений на перемешанной истории">без отметки</span>`;
-    return `<span class="dim">прежняя база</span>`;
-  };
-  $("#desks").innerHTML = `<table><thead><tr><th>Монета</th><th>Стратегия</th>
-    <th class="r">PF<br><span class="dim">история</span></th><th class="r">Доход в год<br><span class="dim">история</span></th>
-    <th class="r">Прибыльных<br><span class="dim">история</span></th><th class="r">Просадка<br><span class="dim">история</span></th>
-    <th class="r">Сделок в месяц<br><span class="dim">на монете</span></th><th>Проверка<br><span class="dim">на везение</span></th>
-    <th class="r">Демо<br><span class="dim">сделок · P&L</span></th><th>Сейчас</th><th class="nosort"></th></tr></thead><tbody>${rows.map(({k, p}) => {
+  $("#deskSub").textContent = `${rows.length} ${plural(rows.length, "запись", "записи", "записей")}`;
+  if (!rows.length) {
+    $("#desks").innerHTML = '<div class="empty">Стратегии по этому фильтру не найдены.</div>';
+    return;
+  }
+  $("#desks").innerHTML = `<table class="demo-roster"><thead><tr><th>Актив</th><th>Стратегия</th>
+    <th class="r">PF</th><th class="r">Просадка</th><th class="r">Сделок/мес.</th><th>Статус</th></tr></thead><tbody>${rows.map(({k, p}) => {
       const pos = p?.demo_position || (!p && k.position ? {...k.position, is_filled: true} : null);
-      const now = (p?.demo_status ? pill(...(BOOK_STATUS[p.demo_status] || ["Нет допуска", ""])) : `<span class="dim">Нет допуска</span>`) +
-        (pos ? ` ${demoPosition(pos)}` : "");
-      const choose = d.passed_only ? "" : `<button class="btn" data-pick="${esc(k.pair)}">Выбрать</button>`;
-      const tf = p?.timeframe || "1h";
-      if (!p) return `<tr class="click" data-chart="${esc(k.pair)}" data-tf="1h"><td><b>${esc(k.coin)}</b></td><td class="dim">не торгует (выбрано: ничего)</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td class="r">—</td><td>—</td><td class="r">—</td><td>${now}</td>
-        <td>${choose}</td></tr>`;
-      return `<tr class="click" data-chart="${esc(k.pair)}" data-tf="${esc(tf)}" data-sid="${esc(p.id)}"><td data-v="${esc(k.coin)}"><b>${esc(k.coin)}</b>${p.manual ? ` ${pill("ваш выбор", "good")}` : p.previous_choice ? ` ${pill("прежний выбор")}` : ""}</td>
-        <td data-v="${esc(p.code ?? "")}"><a class="mono" href="/explorer#${esc(p.id)}">${code(p) || "—"}</a> ${esc(p.method)}${d.passed_only && !p.demo_active && p.luck && (k.picks || []).some(x => x.demo_active) ? ` ${pill("резерв")}` : ""}</td>
-        <td class="r num ${p.pf != null && p.pf >= 1 ? "" : "neg"}" data-v="${p.pf ?? -1}">${p.pf != null ? nf(p.pf, 2) : "—"}</td>
-        <td class="r num ${cls(p.ret_year)}" data-v="${p.ret_year ?? -1e9}">${p.ret_year != null ? (p.ret_year > 0 ? "+" : "") + nf(p.ret_year, 1) + "%" : "—"}</td>
-        <td class="r num" data-v="${p.win ?? -1}">${p.win != null ? Math.round(p.win) + "%" : "—"}</td>
-        <td class="r num" data-v="${p.max_dd ?? 9}">${p.max_dd != null ? nf(p.max_dd * 100, 1) + "%" : "—"}</td>
-        <td class="r num" data-v="${p.per_month ?? -1}">${p.per_month != null ? nf(p.per_month, 1) : "—"}</td>
-        <td data-v="${p.luck ? 2 : p.passed_at ? 1 : 0}">${luckTxt(p)}</td>
-        <td class="r num" data-v="${p.demo?.pnl ?? 0}">${demoTxt(p.demo)}</td><td>${now}</td>
-        <td>${choose}</td></tr>`;
+      const state = p?.demo_status ? pill(...(BOOK_STATUS[p.demo_status] || ["Нет допуска", ""])) :
+        (p?.luck || p?.passed_at ? pill("Ранее прошла экзамен") : pill("Только выход", "warn"));
+      const method = p?.id ? `<a href="/explorer#${encodeURIComponent(p.id)}">${esc(p.method)}</a>` : esc(k.position?.method || "—");
+      const chart = p?.id ? ` data-sid="${esc(p.id)}"` : "";
+      const choose = !d.passed_only ? ` <button type="button" class="btn" data-pick="${esc(k.pair)}">Выбрать</button>` : "";
+      return `<tr class="click" data-chart="${esc(k.pair)}" data-tf="${esc(p?.timeframe || "1h")}"${chart}>
+        <td><b>${esc(k.coin)}</b></td><td>${method} <span class="dim">${esc(p?.timeframe || "")}</span>${choose}</td>
+        <td class="r num" data-v="${p?.pf ?? -1}">${pfTxt(p?.pf)}</td>
+        <td class="r num" data-v="${p?.max_dd ?? 9}">${p?.max_dd != null ? nf(p.max_dd * 100, 1) + "%" : "—"}</td>
+        <td class="r num" data-v="${p?.per_month ?? -1}">${p?.per_month != null ? nf(p.per_month, 1) : "—"}</td>
+        <td>${state}${pos ? ` ${demoPosition(pos)}` : ""}</td></tr>`;
     }).join("")}</tbody></table>`;
   document.querySelectorAll("#desks [data-pick]").forEach((b) => b.onclick = (e) => { e.stopPropagation(); openDeskChooser(b.dataset.pick); });
   document.querySelectorAll("#desks a").forEach((a) => a.onclick = (e) => e.stopPropagation());
@@ -696,7 +677,6 @@ function renderTradfi(all, q, f) {
   const keep = (r) => (!q || r.coin.toUpperCase().includes(q) || String(r.name || "").toUpperCase().includes(q)) &&
     (f === "all" || (f === "pos" && r.position) || f === "demo" || (f === "closed" && r.demo?.trades));
   const rows = all.filter(keep);
-  $("#tradfiH").style.display = all.length ? "" : "none";
   if (!rows.length) { el.innerHTML = all.length ? `<div class="empty">Ничего не найдено.</div>` : ""; return; }
   const kind = {stock: "акция / ETF", metal: "металл", energy: "нефть / газ"};
   el.innerHTML = `<div class="scroll"><table id="tradfiTable"><thead><tr><th>Инструмент</th><th>Стратегия</th>
@@ -814,25 +794,35 @@ function renderFlow() { if (window.Flow) Flow.render(); }
 function renderClassic() { if (window.Classic) Classic.render(); }
 function renderAll() { [renderHeader, renderKpis, renderDemoNow, renderCompany, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderEventLab, renderSearch3, renderFlow, renderClassic, renderTrades].forEach(safe); }
 async function fast() {
-  const [overview, research, desks] = await Promise.allSettled([api("/api/overview"), api("/api/research"),
+  const [overview, research, desks] = await Promise.allSettled([api("/api/overview"), S.tab === "archive" ? api("/api/research") : null,
     S.tab === "strategies" ? api("/api/desks") : null]);
   if (overview.status === "fulfilled") {
     Object.assign(S, {ov: overview.value, err: null, updated: new Date()});
   } else S.err = overview.reason.message;
-  if (research.status === "fulfilled") S.rs = research.value;
+  if (research.status === "fulfilled" && research.value) S.rs = research.value;
   if (desks.status === "fulfilled" && desks.value) S.desks = desks.value;
   renderAll();
 }
-let lastSlow = 0;
+const lastSlow = {};
 async function slow() {
-  if (Date.now() - lastSlow < 50000) return; lastSlow = Date.now();
+  const tab = S.tab;
+  window.Autolab?.load();
+  if (Date.now() - (lastSlow[tab] || 0) < 50000) return;
+  lastSlow[tab] = Date.now();
   const get = (p) => api(p).catch(() => null);
-  await UI.loadNames();  // code + method of every strategy for every table
+  if (tab === "trades") {
+    const [strats, trades] = await Promise.all([get("/api/strategies"), get("/api/trades?limit=200"), UI.loadNames()]);
+    if (strats) S.strats = strats;
+    if (trades) S.trades = trades;
+    safe(renderTrades);
+    return;
+  }
+  if (tab !== "archive") return;
+  await UI.loadNames();
   const [goals, ready, strats, trades, ln, fw, ev, scr, cards, ctx] = await Promise.all([get("/api/goals"), get("/api/readiness"), get("/api/strategies"), get("/api/trades?limit=200"),
     get("/api/learnings"), get("/api/forward"), get("/api/events?limit=60"), get("/api/screen"), get("/api/cards"), get("/api/context")]);
   Object.assign(S, Object.fromEntries(Object.entries({goals, ready, strats, trades, ln, fw, ev, scr, cards, ctx}).filter(([, v]) => v)));
-  window.Autolab?.load();
-  if (S.tab === "lab") await Promise.all([window.EventLab?.load(), window.Search3?.load(), window.Flow?.load(), window.Classic?.load()]);
+  if (S.tab === "archive") await Promise.all([window.EventLab?.load(), window.Search3?.load(), window.Flow?.load(), window.Classic?.load()]);
   renderAll();
 }
 // a hidden tab (another tab in front, minimised window, phone screen off) does not poll:
@@ -840,6 +830,6 @@ async function slow() {
 async function tick() { if (document.hidden && window.__ready) return; await fast(); await slow(); window.__ready = true; }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
 const startTab = (location.hash || "").slice(1);
-if (["overview", "strategies", "lab", "trades", "office"].includes(startTab)) setTab(startTab);
+if (["overview", "strategies", "lab", "trades", "archive", "office"].includes(startTab)) setTab(startTab);
 tick(); setInterval(tick, 10000);
 addEventListener("resize", () => safe(renderEquity));

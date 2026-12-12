@@ -1,0 +1,614 @@
+{
+  "source_run": 48887976658,
+  "artifact_digest": "bc0a1c0fcb29a5d9ca16fa45b719efeef90327552a8cbd94af81d7353f58f0c2",
+  "screen": "2026-12-11T04:50:46.618406Z",
+  "seeds": [
+    {
+      "source": "demo",
+      "asset": "ARPA/USDT:USDT",
+      "config": {
+        "id": "uni-0d81fda780",
+        "pair": "ARPA/USDT:USDT",
+        "name": "Z-score: возврат к среднему",
+        "timeframe": "1h",
+        "strategy": "zscore",
+        "params": {
+          "len": 20,
+          "entry": 3.5,
+          "exit": 1.25
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2.5,
+          "tp": 0,
+          "tr": 0
+        },
+        "family": "zscore_revert"
+      }
+    },
+    {
+      "source": "demo",
+      "asset": "BNB/USDT:USDT",
+      "config": {
+        "id": "uni-9a82e0b46f",
+        "pair": "BNB/USDT:USDT",
+        "name": "MACD",
+        "timeframe": "12h",
+        "strategy": "macd",
+        "params": {
+          "fast": 6,
+          "slow": 60,
+          "signal": 10,
+          "zero": 1
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2.5,
+          "tp": 4,
+          "tr": 0
+        },
+        "family": "macd_cross"
+      }
+    },
+    {
+      "source": "demo",
+      "asset": "CHZ/USDT:USDT",
+      "config": {
+        "id": "uni-37e8f3e735",
+        "pair": "CHZ/USDT:USDT",
+        "name": "MACD",
+        "timeframe": "4h",
+        "strategy": "macd",
+        "params": {
+          "fast": 17,
+          "slow": 70,
+          "signal": 9,
+          "zero": 1
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2.5,
+          "tp": 3,
+          "tr": 0
+        },
+        "family": "macd_cross"
+      }
+    },
+    {
+      "source": "demo",
+      "asset": "JST/USDT:USDT",
+      "config": {
+        "id": "uni-a88461bdce",
+        "pair": "JST/USDT:USDT",
+        "name": "Полосы Боллинджера: возврат",
+        "timeframe": "2h",
+        "strategy": "bb_revert",
+        "params": {
+          "len": 52,
+          "mult": 3.5
+        },
+        "filters": null,
+        "exits": {
+          "sl": 1.5,
+          "tp": 3,
+          "tr": 3
+        },
+        "family": "bb_revert"
+      }
+    },
+    {
+      "source": "demo",
+      "asset": "MNT/USDT:USDT",
+      "config": {
+        "id": "uni-eb93b51347",
+        "pair": "MNT/USDT:USDT",
+        "name": "MACD + ADX (MNT, архив uni-eb93b51347)",
+        "timeframe": "2h",
+        "strategy": "external_frozen",
+        "params": {
+          "model": "macd_adx",
+          "fast": 14,
+          "slow": 34,
+          "signal": 9,
+          "zero": 1,
+          "adx": 20
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2,
+          "tp": 2,
+          "tr": 3,
+          "hold": 500
+        },
+        "family": "external_frozen"
+      }
+    },
+    {
+      "source": "demo",
+      "asset": "OG/USDT:USDT",
+      "config": {
+        "id": "uni-70ec7b4d36",
+        "pair": "OG/USDT:USDT",
+        "name": "RSI: возврат к среднему",
+        "timeframe": "1h",
+        "strategy": "rsi_revert",
+        "params": {
+          "len": 5,
+          "lower": 10,
+          "upper": 90,
+          "exitL": 55,
+          "exitS": 45,
+          "trend": 350
+        },
+        "filters": null,
+        "exits": {
+          "sl": 1.5,
+          "tp": 1.5,
+          "tr": 0
+        },
+        "family": "rsi_revert"
+      }
+    },
+    {
+      "source": "demo",
+      "asset": "SKL/USDT:USDT",
+      "config": {
+        "id": "uni-eb6b2d45c0",
+        "pair": "SKL/USDT:USDT",
+        "name": "Z-score: возврат к среднему",
+        "timeframe": "1h",
+        "strategy": "zscore",
+        "params": {
+          "len": 20,
+          "entry": 3.5,
+          "exit": 0.25
+        },
+        "filters": null,
+        "exits": {
+          "sl": 3,
+          "tp": 4,
+          "tr": 0
+        },
+        "family": "zscore_revert"
+      }
+    },
+    {
+      "source": "demo",
+      "asset": "UMA/USDT:USDT",
+      "config": {
+        "id": "uni-5f012907f0",
+        "pair": "UMA/USDT:USDT",
+        "name": "Z-score: возврат к среднему",
+        "timeframe": "4h",
+        "strategy": "zscore",
+        "params": {
+          "len": 10,
+          "entry": 2.75,
+          "exit": 1.25
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2.5,
+          "tp": 3,
+          "tr": 3
+        },
+        "family": "zscore_revert"
+      }
+    },
+    {
+      "source": "demo",
+      "asset": "VET/USDT:USDT",
+      "config": {
+        "id": "uni-0050e75726",
+        "pair": "VET/USDT:USDT",
+        "name": "RSI: возврат к среднему",
+        "timeframe": "1h",
+        "strategy": "rsi_revert",
+        "params": {
+          "len": 11,
+          "lower": 30,
+          "upper": 70,
+          "exitL": 55,
+          "exitS": 45,
+          "trend": 100
+        },
+        "filters": null,
+        "exits": {
+          "sl": 4,
+          "tp": 4,
+          "tr": 0
+        },
+        "family": "rsi_revert"
+      }
+    },
+    {
+      "source": "demo",
+      "asset": "ZEC/USDT:USDT",
+      "config": {
+        "id": "uni-2aa1811082",
+        "pair": "ZEC/USDT:USDT",
+        "name": "MACD",
+        "timeframe": "6h",
+        "strategy": "macd",
+        "params": {
+          "fast": 22,
+          "slow": 56,
+          "signal": 15,
+          "zero": 1
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2.5,
+          "tp": 2,
+          "tr": 3
+        },
+        "family": "macd_cross"
+      }
+    },
+    {
+      "source": "previous_pass",
+      "asset": "CAKE/USDT:USDT",
+      "passed_at": "2026-12-11T04:50:46.618406Z",
+      "exam_run": "48715217045",
+      "config": {
+        "id": "uni-24e16294f2",
+        "pair": "CAKE/USDT:USDT",
+        "name": "Z-score: возврат к среднему",
+        "timeframe": "12h",
+        "strategy": "zscore",
+        "params": {
+          "len": 160,
+          "entry": 1.75,
+          "exit": 0
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2,
+          "tp": 3,
+          "tr": 2
+        },
+        "family": "zscore_revert"
+      }
+    },
+    {
+      "source": "previous_pass",
+      "asset": "CAKE/USDT:USDT",
+      "passed_at": "2026-12-11T04:50:46.618406Z",
+      "exam_run": "48715217045",
+      "config": {
+        "id": "uni-2cad57158d",
+        "pair": "CAKE/USDT:USDT",
+        "name": "MACD",
+        "timeframe": "6h",
+        "strategy": "macd",
+        "params": {
+          "fast": 19,
+          "slow": 54,
+          "signal": 9,
+          "zero": 1
+        },
+        "filters": null,
+        "exits": {
+          "sl": 1.5,
+          "tp": 3,
+          "tr": 3
+        },
+        "family": "macd_cross"
+      }
+    },
+    {
+      "source": "previous_pass",
+      "asset": "MNT/USDT:USDT",
+      "passed_at": "2026-12-11T04:50:46.618406Z",
+      "exam_run": "48715217045",
+      "config": {
+        "id": "uni-352cdd929a",
+        "pair": "MNT/USDT:USDT",
+        "name": "MACD",
+        "timeframe": "2h",
+        "strategy": "macd",
+        "params": {
+          "fast": 14,
+          "slow": 34,
+          "signal": 9,
+          "zero": 1
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2,
+          "tp": 2,
+          "tr": 3
+        },
+        "family": "macd_cross"
+      }
+    },
+    {
+      "source": "previous_pass",
+      "asset": "BEL/USDT:USDT",
+      "passed_at": "2026-12-07T00:00:00Z",
+      "exam_run": "47702217329",
+      "config": {
+        "id": "uni-480b16e390",
+        "pair": "BEL/USDT:USDT",
+        "name": "RSI: возврат к среднему",
+        "timeframe": "1h",
+        "strategy": "rsi_revert",
+        "params": {
+          "len": 39,
+          "lower": 30,
+          "upper": 70,
+          "exitL": 40,
+          "exitS": 60,
+          "trend": 0
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2,
+          "tp": 3,
+          "tr": 3
+        },
+        "family": "rsi_revert"
+      }
+    },
+    {
+      "source": "previous_pass",
+      "asset": "ETHFI/USDT:USDT",
+      "passed_at": "2026-12-11T04:50:46.618406Z",
+      "exam_run": "48715217045",
+      "config": {
+        "id": "uni-66b4845786",
+        "pair": "ETHFI/USDT:USDT",
+        "name": "RSI: возврат к среднему",
+        "timeframe": "2h",
+        "strategy": "rsi_revert",
+        "params": {
+          "len": 10,
+          "lower": 25,
+          "upper": 75,
+          "exitL": 65,
+          "exitS": 35,
+          "trend": 200
+        },
+        "filters": null,
+        "exits": {
+          "sl": 3,
+          "tp": 1.5,
+          "tr": 0
+        },
+        "family": "rsi_revert"
+      }
+    },
+    {
+      "source": "previous_pass",
+      "asset": "CAKE/USDT:USDT",
+      "passed_at": "2026-12-11T04:50:46.618406Z",
+      "exam_run": "48715217045",
+      "config": {
+        "id": "uni-94ebe89579",
+        "pair": "CAKE/USDT:USDT",
+        "name": "Z-score: возврат к среднему",
+        "timeframe": "12h",
+        "strategy": "zscore",
+        "params": {
+          "len": 150,
+          "entry": 1.75,
+          "exit": 1
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2.5,
+          "tp": 3,
+          "tr": 2
+        },
+        "family": "zscore_revert"
+      }
+    },
+    {
+      "source": "previous_pass",
+      "asset": "MNT/USDT:USDT",
+      "passed_at": "2026-12-11T04:50:46.618406Z",
+      "exam_run": "48715217045",
+      "config": {
+        "id": "uni-9891763663",
+        "pair": "MNT/USDT:USDT",
+        "name": "MACD",
+        "timeframe": "2h",
+        "strategy": "macd",
+        "params": {
+          "fast": 24,
+          "slow": 72,
+          "signal": 6,
+          "zero": 1
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2,
+          "tp": 1.5,
+          "tr": 3
+        },
+        "family": "macd_cross"
+      }
+    },
+    {
+      "source": "previous_pass",
+      "asset": "UMA/USDT:USDT",
+      "passed_at": "2026-12-10T06:07:45.342428Z",
+      "exam_run": "48483708679",
+      "config": {
+        "id": "uni-a3444e9ec7",
+        "pair": "UMA/USDT:USDT",
+        "name": "Полосы Боллинджера: возврат",
+        "timeframe": "4h",
+        "strategy": "bb_revert",
+        "params": {
+          "len": 10,
+          "mult": 2.5
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2,
+          "tp": 4,
+          "tr": 2
+        },
+        "family": "bb_revert"
+      }
+    },
+    {
+      "source": "previous_pass",
+      "asset": "SUI/USDT:USDT",
+      "passed_at": "2026-12-07T17:30:00Z",
+      "exam_run": "47865214449",
+      "config": {
+        "id": "uni-b5a61aa27d",
+        "pair": "SUI/USDT:USDT",
+        "name": "RSI: возврат к среднему",
+        "timeframe": "12h",
+        "strategy": "rsi_revert",
+        "params": {
+          "len": 5,
+          "lower": 25,
+          "upper": 75,
+          "exitL": 45,
+          "exitS": 55,
+          "trend": 100
+        },
+        "filters": null,
+        "exits": {
+          "sl": 4,
+          "tp": 4,
+          "tr": 0
+        },
+        "family": "rsi_revert"
+      }
+    },
+    {
+      "source": "previous_pass",
+      "asset": "ATH/USDT:USDT",
+      "passed_at": "2026-12-11T04:50:46.618406Z",
+      "exam_run": "48715217045",
+      "config": {
+        "id": "uni-d41eea121d",
+        "pair": "ATH/USDT:USDT",
+        "name": "Z-score: возврат к среднему",
+        "timeframe": "4h",
+        "strategy": "zscore",
+        "params": {
+          "len": 60,
+          "entry": 3.25,
+          "exit": 0.75
+        },
+        "filters": null,
+        "exits": {
+          "sl": 1.5,
+          "tp": 1.5,
+          "tr": 0
+        },
+        "family": "zscore_revert"
+      }
+    },
+    {
+      "source": "previous_pass",
+      "asset": "MNT/USDT:USDT",
+      "passed_at": "2026-12-07T00:00:00Z",
+      "exam_run": "47702217329",
+      "config": {
+        "id": "uni-e40b80cc37",
+        "pair": "MNT/USDT:USDT",
+        "name": "MACD",
+        "timeframe": "2h",
+        "strategy": "macd",
+        "params": {
+          "fast": 18,
+          "slow": 48,
+          "signal": 9,
+          "zero": 1
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2.5,
+          "tp": 3,
+          "tr": 3
+        },
+        "family": "macd_cross"
+      }
+    },
+    {
+      "source": "previous_pass",
+      "asset": "MNT/USDT:USDT",
+      "passed_at": "2026-12-11T04:50:46.618406Z",
+      "exam_run": "48715217045",
+      "config": {
+        "id": "uni-f0f8891ecc",
+        "pair": "MNT/USDT:USDT",
+        "name": "MACD",
+        "timeframe": "2h",
+        "strategy": "macd",
+        "params": {
+          "fast": 23,
+          "slow": 46,
+          "signal": 13,
+          "zero": 1
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2,
+          "tp": 1.5,
+          "tr": 3
+        },
+        "family": "macd_cross"
+      }
+    },
+    {
+      "source": "previous_pass",
+      "asset": "MNT/USDT:USDT",
+      "passed_at": "2026-12-08T03:43:07.980074Z",
+      "exam_run": "47979931240",
+      "config": {
+        "id": "uni-f3e0be67d9",
+        "pair": "MNT/USDT:USDT",
+        "name": "MACD",
+        "timeframe": "2h",
+        "strategy": "macd",
+        "params": {
+          "fast": 15,
+          "slow": 58,
+          "signal": 10,
+          "zero": 1
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2,
+          "tp": 1.5,
+          "tr": 3
+        },
+        "family": "macd_cross"
+      }
+    },
+    {
+      "source": "previous_pass",
+      "asset": "MNT/USDT:USDT",
+      "passed_at": "2026-12-11T04:50:46.618406Z",
+      "exam_run": "48715217045",
+      "config": {
+        "id": "uni-fb48d6d528",
+        "pair": "MNT/USDT:USDT",
+        "name": "MACD",
+        "timeframe": "2h",
+        "strategy": "macd",
+        "params": {
+          "fast": 14,
+          "slow": 56,
+          "signal": 19,
+          "zero": 1
+        },
+        "filters": null,
+        "exits": {
+          "sl": 2,
+          "tp": 3,
+          "tr": 2
+        },
+        "family": "macd_cross"
+      }
+    }
+  ]
+}
