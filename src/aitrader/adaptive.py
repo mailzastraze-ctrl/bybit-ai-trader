@@ -28,6 +28,7 @@ class AdaptiveBook:
     roots: dict[str, dict]
     leverage: float
     adaptable: frozenset[str]
+    capital_slots: int
 
 
 def book(doc: dict, trade_config: dict) -> AdaptiveBook | None:
@@ -48,8 +49,10 @@ def book(doc: dict, trade_config: dict) -> AdaptiveBook | None:
     profile = settings.get("profile")
     if profile == demo_year.PROFILE and ids == (demo_year.ORIGINALS | demo_year.APPROVED):
         adaptable = frozenset(demo_year.ORIGINALS)
+        capital_slots = demo_year.CAPITAL_SLOTS
     elif profile is None and len(ids) == CAPITAL_SLOTS and len(set(ids.values())) == CAPITAL_SLOTS:
         adaptable = frozenset(ids)
+        capital_slots = CAPITAL_SLOTS
     else:
         return None
     leverage = min(leverage, EQUAL_DEMO_LEVERAGE)
@@ -76,8 +79,8 @@ def book(doc: dict, trade_config: dict) -> AdaptiveBook | None:
     proof = {p: {k: row[k] for k in ("id", "family", "strategy", "timeframe", "params", "exits")}
              for p, row in roots.items()}
     identity = stable_hash({"protocol": 1, "profile": profile, "window": window, "roots": proof,
-                            "leverage": leverage, "adaptable": sorted(adaptable)})
-    return AdaptiveBook(identity, window, roots, float(leverage), adaptable)
+                            "leverage": leverage, "adaptable": sorted(adaptable), "capital_slots": capital_slots})
+    return AdaptiveBook(identity, window, roots, float(leverage), adaptable, capital_slots)
 
 
 def current_configs(reg: Registry, roster: AdaptiveBook) -> dict[str, dict]:

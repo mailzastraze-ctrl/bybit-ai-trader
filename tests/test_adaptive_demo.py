@@ -7,6 +7,7 @@ from AIPortfolio import AIPortfolio
 from freqtrade.enums import RunMode
 
 from aitrader import adaptive, demo_approvals
+from aitrader.families import demo_year
 from aitrader.lifecycle import Lifecycle
 from aitrader.manifest import ManifestWatcher
 from aitrader.registry import Registry
@@ -26,8 +27,7 @@ def setup(tmp_path, monkeypatch):
     s.ensure_dirs()
     r = Registry(s.registry_path)
     doc = demo_approvals.snapshot(s.config_dir)
-    doc["approved"] = {p: sid for p, sid in doc["approved"].items() if p in ("MNT/USDT:USDT", "ARPA/USDT:USDT", "BNB/USDT:USDT", "1000000MOG/USDT:USDT")}
-    doc["approved"]["VET/USDT:USDT"] = "uni-0050e75726"  # historical five-strategy test fixture only
+    doc["approved"] = demo_year.ORIGINALS | {"VET/USDT:USDT": "uni-0050e75726"}
     for pair, rows in doc["coins"].items():
         if pair in doc["approved"]:
             rows[0]["adaptive_exam"] = {"strict_pass": True, "independent_forward": True, "evidence": "fixture"}
@@ -139,6 +139,7 @@ def test_monthly_runner_freezes_once_and_only_uses_a_subsequent_holdout(setup, m
             assert payload["cutoff"] == ms(month(cutoff, 3))
             return {"pass": True, "reason": "confirmed"}
         assert mode == "wallet"
+        assert payload["capitalSlots"] == book.capital_slots
         frozen.append(payload)
         return {"final": 1.05 + 0.05 * (len(frozen) == 2), "ddi": 7, "liq": 0, "stopBeyondLiq": 0}
 
@@ -179,6 +180,25 @@ def test_node_replay_keeps_entry_version_exit_and_marks_unclosed_trade():
 
     # The actual worker entry point accepts a whole screen batch on native input.
     assert run_engine(ROOT, {"mode": "screen", "rows": []}) == []
+
+
+def test_wallet_stress_keeps_unallocated_margin_out_of_remaining_positions():
+    import shutil
+    import subprocess
+
+    if not shutil.which("node"):
+        pytest.skip("Node is required for the replay engine")
+    code = """
+    const assert = require('node:assert/strict');
+    const {simulate} = require('./screener/portfolio_audit.js');
+    const day = 86400000;
+    const trade = {et:day, xt:day + 1, ep:1, r:0.02, dir:1};
+    const strategy = {from:0, to:2*day, tiers:[], mmr:0.005, by:{7:{base:[trade]}}};
+    const options = {fromMs:0, toMs:3*day, capital:1000};
+    assert.equal(simulate([strategy], 7, options).done[0].margin, 1000);
+    assert.equal(simulate([strategy], 7, {...options, capitalSlots:10}).done[0].margin, 100);
+    """
+    subprocess.run(["node", "-e", code], cwd=ROOT, check=True, capture_output=True)
 
 
 def test_exact_year_signals_match_the_native_replay():

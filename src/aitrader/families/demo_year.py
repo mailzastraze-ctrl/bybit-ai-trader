@@ -10,6 +10,7 @@ from aitrader.families.external import EXTERNAL, MODELS
 
 NAME = "demo_year_frozen"
 PROFILE = "owner-2026-12-12-5plus5"
+CAPITAL_SLOTS = 10  # VET's allocation stays unused after its removal from entries.
 ORIGINALS = {
     "MNT/USDT:USDT": "uni-eb93b51347",
     "ARPA/USDT:USDT": "uni-0d81fda780",

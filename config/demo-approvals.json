@@ -755,7 +755,7 @@
         "desk_score": 10.699,
         "id": "uni-772461050a",
         "beats_luck": true,
-        "luck": 1,
+        "luck": 1.0,
         "evidence": "research/deep/best.json"
       }
     ],
@@ -1151,7 +1151,7 @@
     },
     "date": "2026-12-09",
     "reason": "owner-directed removal; archived strategy rows and exits retained",
-    "vet_owner_decision": "2026-12-12: ГОВОРЮ УБЕРИ VET"
+    "vet_owner_decision": "2026-12-12: В дополнение к этому убери vet."
   },
   "year_experiment": {
     "profile": "owner-2026-12-12-5plus5",

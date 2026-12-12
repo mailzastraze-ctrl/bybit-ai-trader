@@ -2,7 +2,7 @@
 
 ## 2026-12-12 — Remove VET from new Bybit Demo entries
 
-Owner: «Ты можешь убрать vet из торговли просто и всё. Разрешаю» and «ГОВОРЮ УБЕРИ VET». Remove only VET's approval; retain its immutable recipe and existing position exit rules. The other nine approved recipes, 7× leverage, research thresholds and protections are unchanged. Equal margin uses nine slots and monthly review remains restricted to the four remaining original strategies.
+Owner: «В дополнение к этому убери vet.» VET is retired from new entries and any open VET trade keeps its original exit rules. The nine active recipes each use 10% of realised collateral at the existing 7× target. VET's allocation stays unused. Monthly review covers the four remaining original strategies and uses the same sizing as the live portfolio.
 
 ## 2026-12-12 — Owner-approved Bybit Demo 5+5 portfolio
 

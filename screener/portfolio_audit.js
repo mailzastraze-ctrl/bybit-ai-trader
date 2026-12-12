@@ -187,7 +187,7 @@ function loadStrategies(o, appr, levs, cm, delay, start) {
 
 // ------------------------------------------------------------------ one wallet
 function simulate(strats, L, x) {
-  const N = strats.length, cm = x.cm || 1, liqShare = x.liqShare;
+  const N = Math.max(x.capitalSlots ?? strats.length, strats.length), cm = x.cm || 1, liqShare = x.liqShare;
   const toMs = x.toMs, rnd = x.skip ? mulberry(x.seed || 1) : null;
   const ev = [];
   strats.forEach((s, i) => s.by[L].base.forEach((t) => { if (t.et < toMs && t.et >= x.fromMs) ev.push([t.et, i, t]); }));

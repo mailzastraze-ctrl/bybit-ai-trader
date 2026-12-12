@@ -1,4 +1,4 @@
-"""The deployed demo roster (config/demo-approvals.json) builds the owner's nine retained strategies, including retired VET.
+"""The deployed Demo roster admits nine strategies and retains retired configurations for exits.
 
 Owner, 07.12.2026 16:48 (Осло): «Заменить только MNT на новую конфигурацию. Сохранить остальные 10 стратегий, плечо 7× и
 текущую экономику. На 8× не переходить. Не трогать существующие открытые позиции.»
@@ -13,6 +13,7 @@ from aitrader.families import demo_year
 from aitrader.families.demo14 import candidate_rows
 from aitrader.families.external import MODELS
 from aitrader.lifecycle import Lifecycle
+from aitrader.manifest import Manifest
 from aitrader.registry import Registry
 from aitrader.research.screen import to_params
 from aitrader.settings import EQUAL_DEMO_LEVERAGE, Settings
@@ -69,7 +70,8 @@ def test_manifest_admits_nine_and_an_open_old_mnt_trade_keeps_its_own_rules(env)
     man = life.build_manifest([{"enter_tag": OLD_MNT, "pair": "MNT/USDT:USDT"}], set(), False)
     entry = {(p, x.id) for x in man.sleeves if x.accept_entries for p in x.pairs}
     assert entry == set(ROSTER.items())
-    assert len(man.entry_pairs()) == 9 and man.capital_slots == 9
+    assert len(man.entry_pairs()) == 9 and man.capital_slots == 10
+    assert Manifest.from_dict(man.to_dict()).capital_slots == 10
     for pair, sid in REMOVED.items():
         assert pair not in man.entry_pairs()
         assert man.by_id(sid) is None or not man.by_id(sid).accept_entries
