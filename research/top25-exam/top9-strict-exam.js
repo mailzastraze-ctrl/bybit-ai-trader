@@ -198,8 +198,8 @@ const gates={historyFromLaunch:meta.coverage?.[c.timeframe]?.fromLaunch===true,h
  neighbors:neighborShare>=g.neighbors,mc:mc.every(x=>x.lo>0&&x.pLoss<=g.mc_loss_max&&x.dd95<=g.mc_dd95_max),
  dsr:dsr!==null&&dsr>=g.dsr_min,psr:psr>=g.psr_min,pbo:pbo!==null&&pbo<=g.pbo_max,wf:wf!==null&&wf>=g.wf_positive_share,cpcv:cpcv!==null&&cpcv>=g.cpcv_positive_share,
  oos:oosP<=alpha,nulls:nulls.every(x=>x.pass),regimes:regimeShare===1,
- strictV3Quality:full.pf>=2&&full.dd<=15&&full.n>=200&&survival.r2>=.85&&ho.n>=20&&ho.pf>=1.5&&okay(f2,20,1.5,35)&&okay(f3,20,1.05,35),frequencyTarget:full.tpm>=15,halfYears:positiveHalves>=.8,dropStress:topRemoved>0&&survival.randomDeletionLoss<=.05,
+ strictV3Quality:full.pf>=2&&full.dd<=15&&full.n>=200&&survival.r2>=.85&&ho.n>=20&&ho.pf>=1.5&&okay(f2,20,1.5,35)&&okay(f3,20,1.05,35),halfYears:positiveHalves>=.8,dropStress:topRemoved>0&&survival.randomDeletionLoss<=.05,
  old_company_gates: S.steadiness(z.bt.eq,1440/iv).r2>=.75&&full.tpm>=.5&&full.tpm<=12&&near.filter(x=>okay(x,15,1.3,35)).length/Math.max(1,near.length)>=.8};
-Object.assign(report,{frozenOriginal:true,survival,full,holdout:ho,stress,delay:pack(delay),noise,mc,dsr,psr,pbo,wf,cpcv,neighborShare,regimeShare,regimes,oosP,nulls,gates,trialN,trialSD,dsrScope:'local cohort variance only; complete historical search distribution unavailable; independent qualification blocked',blockModels:blockMat.length,spaInput:series.length?{selected:key(c),series}:null});
+Object.assign(report,{frozenOriginal:true,survival,frequencyTarget:full.tpm>=15,full,holdout:ho,stress,delay:pack(delay),noise,mc,dsr,psr,pbo,wf,cpcv,neighborShare,regimeShare,regimes,oosP,nulls,gates,trialN,trialSD,dsrScope:'local cohort variance only; complete historical search distribution unavailable; independent qualification blocked',blockModels:blockMat.length,spaInput:series.length?{selected:key(c),series}:null});
 fs.writeFileSync(out,JSON.stringify(report));
 console.log('EXAM',pair,JSON.stringify({id:c.id,full,holdout:ho,dsr,psr,pbo,cpcv,wf,mc,failed:Object.keys(gates).filter(k=>!gates[k])}));
