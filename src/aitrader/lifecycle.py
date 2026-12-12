@@ -791,7 +791,7 @@ class Lifecycle:
                                           sides=r.get("sides") or ["long", "short"], timeframe=self.strategy_tf(r)))
                     live_ids.add(tag)
         return Manifest(sleeves=sleeves, entries_paused=paused,
-                        capital_slots=len(roster.roots) if roster else None)
+                        capital_slots=roster.capital_slots if roster else None)
 
     # ------------------------------------------------------------------ coin desks (owner, 2026-11-23)
     DESK_POOL = ("validated", "exploratory", "exploration", "incubation", "eligible", "production")

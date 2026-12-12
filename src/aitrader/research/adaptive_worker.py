@@ -137,7 +137,8 @@ def review(s, reg: Registry, book: adaptive.AdaptiveBook, cutoff, market=None) -
         capital = float(reg.kv_get("last_equity") or 0)
         if math.isfinite(capital) and capital > 0:
             options = {"mode": "wallet", "begin": max(begin_times), "cutoff": at,
-                       "leverage": book.leverage, "capital": capital, "stress": 2}
+                       "leverage": book.leverage, "capital": capital, "stress": 2,
+                       "capitalSlots": book.capital_slots}
             old = run_engine(s.app_dir, options | {"items": wallet_items})
             new = run_engine(s.app_dir, options | {"items": proposed_items})
             wallet = {"capital": capital, "current": without_daily(old), "proposed": without_daily(new)}

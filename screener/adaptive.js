@@ -256,7 +256,7 @@ function retrospective(row, market, costs, cutoff, leverage, begin, evaluationMo
   return {root, first, start, recent, common, policies};
 }
 
-function sharedWallet(items, begin, end, leverage, capital, stress, tierAware = false) {
+function sharedWallet(items, begin, end, leverage, capital, stress, tierAware = false, capitalSlots) {
   const paths = items.map(({row, market, costs}) => {
     const {replay} = makeReplay(row.root, market, costs);
     const settings = {leverage, stress, path: true, changes: row.changes || []};
@@ -276,7 +276,7 @@ function sharedWallet(items, begin, end, leverage, capital, stress, tierAware = 
     return base;
   });
   if (paths.some(x => !x)) return null;
-  const sim = Portfolio.simulate(paths, leverage, {fromMs: begin, toMs: end, capital, cm: stress});
+  const sim = Portfolio.simulate(paths, leverage, {fromMs: begin, toMs: end, capital, cm: stress, capitalSlots});
   if (!sim.series.length) return null;
   const adverse = Portfolio.intraday(paths, sim, capital);
   const daily = [];
@@ -296,7 +296,8 @@ function sharedWallet(items, begin, end, leverage, capital, stress, tierAware = 
 
 function run(input) {
   const {mode, row, market, costs, leverage, cutoff} = input;
-  if (mode === 'wallet') return sharedWallet(input.items, input.begin, cutoff, leverage, input.capital, input.stress, input.tierAware);
+  if (mode === 'wallet') return sharedWallet(input.items, input.begin, cutoff, leverage, input.capital,
+    input.stress, input.tierAware, input.capitalSlots);
   if (mode === 'screen') return input.rows.map(root => {
     try {
       const {replay, first, start} = makeReplay(root, market, costs);
