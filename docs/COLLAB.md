@@ -16,6 +16,7 @@
 - ChatGPT, 12.12, план: research-only champion family adaptive market scan, research/top25-exam/family-* and .github/workflows/champion-family-market.yml; no deploy.
 Перед началом изменений агент пишет здесь одну строку и коммитит в `main` (только этот файл, `[skip ci]`); в конце
 работы удаляет её. Строка старше 3 часов считается брошенной.
+- ChatGPT, 12:26 (12.12), план: пилот Bybit 15m/30m/1h и сравнение с Автолабом, файлы: новые research/short-tf-pilot/.
 - Claude-цикл, 00:58 (08.12), план: Автолаб — простые слова в отчёте и карточке пульта (без T/V/R1/R2/PF и кодов генов),
   файлы: `screener/auto/report.js`, `src/aitrader/web/static/autolab.js`, `tests/test_autolab.py`, `CHANGELOG.md`
 
