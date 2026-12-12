@@ -1,0 +1,22 @@
+{
+  "baselineRevision": "de31966165c899bd22e1e9a6284e920a6bea5b0a",
+  "start": "2022-01-01",
+  "markets": ["ARPA", "BNB", "BTC", "ETH", "LINK", "MNT", "MOG", "SKL", "SOL", "VET", "XRP", "ZEC"],
+  "symbolOverrides": {"MOG": "1000000MOGUSDT"},
+  "btcReference": "BTC",
+  "rosterOnly": ["CHZ", "JST", "OG", "UMA"],
+  "timeframes": {"15m": 15, "30m": 30, "1h": 60},
+  "families": {
+    "failed_breakout": {"lookbacks": [12, 24, 48, 72], "thresholds": [0.1, 0.3, 0.6], "filter": "volume >= 1.25 * preceding 20-bar mean"},
+    "compression_breakout": {"lookbacks": [12, 24, 48, 72], "thresholds": [0.65, 0.8, 0.95], "filter": "volume >= 1.25 * preceding 20-bar mean"},
+    "btc_relative_strength": {"lookbacks": [12, 24, 48, 72], "thresholds": [0.8, 1.25, 1.8], "filter": "absolute lookback return agrees with the signal"}
+  },
+  "exits": [{"sl": 2, "tp": 3, "hours": 8}, {"sl": 3, "tp": 4.5, "hours": 24}],
+  "target": {"minTpm": 15, "maxTpm": 40, "validationPf": 1.2, "holdoutPf": 1.3},
+  "controlCycles": 6,
+  "seed": 20261212,
+  "screen": "On T3 keep the upper half of the R0 passers by the Autolab score for each asset, timeframe and family (balanced by filter). Apply R1 and then T-only selection per paired recipe. Apply existing R2 to the T-selected variants that satisfy frequency on V. Require positive V after the simultaneous cost stress as an additional short-timeframe screen.",
+  "holdout": "Use Autolab epochs and unchanged R2 and H thresholds. Lock at most one V-selected R2 pass per pilot family before reading H. At most one control recipe per distinct Autolab family, with three looks per arm at most. Portfolio uses ten exact approved IDs, common UTC dates and daily equal weights at 1x.",
+  "baseline": "Run the current Autolab planner, shard and learner on the same native 15m source aggregated to UTC hours, with the same total unique discovery budget and eligible symbols. Six cycles from an empty research ledger.",
+  "clock": "Dates are exclusive UTC cutoffs inherited from research/auto/protocol.json. Both arms use the same source calendar, costs, and separate train and validation blocks. The short-timeframe split anchors to each asset's 1h calendar."
+}
