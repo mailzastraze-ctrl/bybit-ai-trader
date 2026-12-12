@@ -13,6 +13,7 @@
 - Кто бы ни начинал — сначала читает раздел «Сейчас работает», журнал, открытые PR и ветки другого агента.
 
 ## Сейчас работает
+- ChatGPT, 12.12 — isolated retrospective 365-day replay of frozen family search candidates and original champions; only .github/workflows/family-year-replay.yml; no demo changes.
 Перед началом изменений агент пишет здесь одну строку и коммитит в `main` (только этот файл, `[skip ci]`); в конце
 работы удаляет её. Строка старше 3 часов считается брошенной.
 - Codex, 2026-12-12 14:56 Oslo — Adaptive Trading Company: перепроверка стратегий Bybit, скользящая оптимизация, интеграция только с утверждённым Demo-портфелем.
