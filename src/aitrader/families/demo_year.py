@@ -12,7 +12,6 @@ NAME = "demo_year_frozen"
 PROFILE = "owner-2026-12-12-5plus5"
 ORIGINALS = {
     "MNT/USDT:USDT": "uni-eb93b51347",
-    "VET/USDT:USDT": "uni-0050e75726",
     "ARPA/USDT:USDT": "uni-0d81fda780",
     "BNB/USDT:USDT": "uni-9a82e0b46f",
     "1000000MOG/USDT:USDT": "uni-772461050a",

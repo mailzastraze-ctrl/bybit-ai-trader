@@ -26,7 +26,8 @@ def setup(tmp_path, monkeypatch):
     s.ensure_dirs()
     r = Registry(s.registry_path)
     doc = demo_approvals.snapshot(s.config_dir)
-    doc["approved"] = dict(list(doc["approved"].items())[:5])
+    doc["approved"] = {p: sid for p, sid in doc["approved"].items() if p in ("MNT/USDT:USDT", "ARPA/USDT:USDT", "BNB/USDT:USDT", "1000000MOG/USDT:USDT")}
+    doc["approved"]["VET/USDT:USDT"] = "uni-0050e75726"  # historical five-strategy test fixture only
     for pair, rows in doc["coins"].items():
         if pair in doc["approved"]:
             rows[0]["adaptive_exam"] = {"strict_pass": True, "independent_forward": True, "evidence": "fixture"}

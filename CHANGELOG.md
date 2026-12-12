@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-12 — Remove VET from new Bybit Demo entries
+
+Owner: «Ты можешь убрать vet из торговли просто и всё. Разрешаю» and «ГОВОРЮ УБЕРИ VET». Remove only VET's approval; retain its immutable recipe and existing position exit rules. The other nine approved recipes, 7× leverage, research thresholds and protections are unchanged. Equal margin uses nine slots and monthly review remains restricted to the four remaining original strategies.
+
 ## 2026-12-12 — Owner-approved Bybit Demo 5+5 portfolio
 
 «Добавь к этой пятерке сильнейших ещё одну пятерку которая проявила себя на последнем году очень хорошо, сразу деплой и запускай новую конфигурацию компании на демо торговлю». The ten entry allocations are MNT, VET, ARPA, BNB, 1000000MOG, SIGN, RAYDIUM, CORE, DEXE and WAL. Positions may use one tenth of realised collateral and the existing 7× target. Trades opened by prior versions keep their own exits. The five new yearly replay recipes use the owner's exact parameters and remain Demo experiments in the research record. The monthly reviewer runs for the original five with the documented forward, cost and portfolio checks.

@@ -61,6 +61,9 @@ rules keep them from breaking each other and the live demo bot. History of every
   configurations continue their open trades on their own rules. Only parameters of the original five
   can be updated through the monthly walk-forward and current-risk gates. Booking any other change
   requires the owner. The five new exact recipes keep their failed research status.
+  **Owner decision 12.12.2026 21:24 Oslo:** «ГОВОРЮ УБЕРИ VET». VET is removed from new entries only;
+  the other nine exact allocations remain at 7x, 1/9 of realised collateral. Existing VET trades keep their own exits.
+  Only the four remaining original strategies are eligible for monthly parameter review.
 - Add strategy families or genes to what trades during the observation period (22.11 → ≈ 13.12.2026). The owner's
   exceptions are research or shadow only – outside the search that feeds the desks, outside `src/**` except their
   read-only control-room pages, nothing of them trades on demo without his explicit OK; each with his words in its doc:

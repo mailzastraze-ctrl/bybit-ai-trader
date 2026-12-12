@@ -11,7 +11,6 @@
   },
   "approved": {
     "MNT/USDT:USDT": "uni-eb93b51347",
-    "VET/USDT:USDT": "uni-0050e75726",
     "ARPA/USDT:USDT": "uni-0d81fda780",
     "BNB/USDT:USDT": "uni-9a82e0b46f",
     "1000000MOG/USDT:USDT": "uni-772461050a",
@@ -756,7 +755,7 @@
         "desk_score": 10.699,
         "id": "uni-772461050a",
         "beats_luck": true,
-        "luck": 1.0,
+        "luck": 1,
         "evidence": "research/deep/best.json"
       }
     ],
@@ -1147,10 +1146,12 @@
       "UMA/USDT:USDT": "uni-5f012907f0",
       "JST/USDT:USDT": "uni-a88461bdce",
       "CHZ/USDT:USDT": "uni-37e8f3e735",
-      "ZEC/USDT:USDT": "uni-2aa1811082"
+      "ZEC/USDT:USDT": "uni-2aa1811082",
+      "VET/USDT:USDT": "uni-0050e75726"
     },
     "date": "2026-12-09",
-    "reason": "owner-directed removal; archived strategy rows and exits retained"
+    "reason": "owner-directed removal; archived strategy rows and exits retained",
+    "vet_owner_decision": "2026-12-12: ГОВОРЮ УБЕРИ VET"
   },
   "year_experiment": {
     "profile": "owner-2026-12-12-5plus5",

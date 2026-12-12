@@ -1,4 +1,4 @@
-"""The deployed demo roster (config/demo-approvals.json) builds the owner's ten retained strategies, with four removed from entries.
+"""The deployed demo roster (config/demo-approvals.json) builds the owner's nine retained strategies, including retired VET.
 
 Owner, 07.12.2026 16:48 (Осло): «Заменить только MNT на новую конфигурацию. Сохранить остальные 10 стратегий, плечо 7× и
 текущую экономику. На 8× не переходить. Не трогать существующие открытые позиции.»
@@ -61,7 +61,7 @@ def test_exact_owner_roster_and_7x():
     assert MODELS[int(p["ext_model"])] == "macd_adx" and (p["sl_atr"], p["lab_tp"], p["lab_trail"], p["max_hold"]) == (2, 2, 3, 500)
 
 
-def test_manifest_admits_ten_and_an_open_old_mnt_trade_keeps_its_own_rules(env):
+def test_manifest_admits_nine_and_an_open_old_mnt_trade_keeps_its_own_rules(env):
     s, reg = env
     life = Lifecycle(Settings(data_dir=s.data_dir, app_dir=ROOT), reg)
     # the old MNT strategy is known to the registry (it traded) and holds an open trade
@@ -69,7 +69,7 @@ def test_manifest_admits_ten_and_an_open_old_mnt_trade_keeps_its_own_rules(env):
     man = life.build_manifest([{"enter_tag": OLD_MNT, "pair": "MNT/USDT:USDT"}], set(), False)
     entry = {(p, x.id) for x in man.sleeves if x.accept_entries for p in x.pairs}
     assert entry == set(ROSTER.items())
-    assert len(man.entry_pairs()) == 10 and man.capital_slots == 10
+    assert len(man.entry_pairs()) == 9 and man.capital_slots == 9
     for pair, sid in REMOVED.items():
         assert pair not in man.entry_pairs()
         assert man.by_id(sid) is None or not man.by_id(sid).accept_entries
