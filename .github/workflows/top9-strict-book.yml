@@ -1,0 +1,155 @@
+name: top9-strict-book
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/top9-strict-book.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: top9-strict-book
+  cancel-in-progress: false
+jobs:
+  strict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        symbol: [MNT,VET,1000000MOG,SKL,CHZ,ETHFI,CAKE,UMA,ATH]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy arch
+      - uses: actions/download-artifact@v4
+        with:
+          name: top9-inventory
+          run-id: 48914655406
+          github-token: ${{ github.token }}
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: top9-native-*
+          run-id: 48914655406
+          github-token: ${{ github.token }}
+          merge-multiple: true
+          path: work/native
+      - name: Exact frozen original and strict statistical gates
+        run: |
+          mkdir -p work/exam work/search work/newexam
+          node --check research/top25-exam/top9-strict-exam.js
+          node research/top25-exam/top9-strict-exam.js '${{ matrix.symbol }}/USDT:USDT' work/native work/inventory.json work/exam
+          python research/top25-exam/report.py shard work/exam
+      - name: Independent new hypotheses, select on train and validation only
+        if: always()
+        run: |
+          mkdir -p work/search work/newexam
+          node --check research/top25-exam/top9-new-edge.js
+          node research/top25-exam/top9-new-edge.js '${{ matrix.symbol }}/USDT:USDT' work/native work/inventory.json work/search
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("work/search/${{ matrix.symbol }}.json")
+          a=json.loads(p.read_text())
+          if a.get("selected"):
+              i=json.loads(pathlib.Path("work/inventory.json").read_text())
+              i["pairs"][a["pair"]]=[a["selected"]["c"]]
+              i["configs"]=(i.get("configs") or 0)+20000
+              pathlib.Path("work/new-inventory.json").write_text(json.dumps(i))
+          p=pathlib.Path("research/top25-exam/top9-strict-exam.js")
+          s=p.read_text().replace("(c.strategy==='external_frozen'?X.native:E.getBuiltin(c.strategy))","(c.strategy==='edge_v4'?require('./top9-new-edge.js').model:c.strategy==='external_frozen'?X.native:E.getBuiltin(c.strategy))")
+          # Copy in same directory for relative imports; only runner-local.
+          pathlib.Path("research/top25-exam/top9-new-exam-runner.js").write_text(s)
+          PY
+          if test -f work/new-inventory.json; then
+            node research/top25-exam/top9-new-exam-runner.js '${{ matrix.symbol }}/USDT:USDT' work/native work/new-inventory.json work/newexam
+            python research/top25-exam/report.py shard work/newexam
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: strict-${{ matrix.symbol }}
+          path: |
+            work/exam/
+            work/search/
+            work/newexam/
+          retention-days: 30
+  book:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        symbol: [MNT,VET,1000000MOG,SKL,CHZ,ETHFI,CAKE,UMA,ATH]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q requests
+      - uses: actions/download-artifact@v4
+        with:
+          name: top9-pooled-result
+          run-id: 48914655406
+          github-token: ${{ github.token }}
+          path: work/portfolio
+      - name: Historical L2 audit on all available trade-event dates
+        run: |
+          python -m py_compile research/top25-exam/top9-book-audit.py
+          python -u research/top25-exam/top9-book-audit.py ${{ matrix.symbol }}USDT
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: book-${{ matrix.symbol }}
+          path: work/book/
+          retention-days: 30
+  report:
+    needs: [strict,book]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: strict-*
+          path: work/strict
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: book-*
+          path: work/book
+      - name: Summary of frozen originals, new candidates and actual book evidence
+        run: |
+          python - <<'PY'
+          import json,pathlib
+          from collections import defaultdict
+          rows=defaultdict(dict)
+          for p in pathlib.Path("work/strict").rglob("*.json"):
+              a=json.loads(p.read_text())
+              k=p.parent.name
+              rows[a["pair"]][k]=a
+          for p in pathlib.Path("work/book").rglob("*.json"):
+              a=json.loads(p.read_text())["summary"]
+              rows[a["symbol"][:-4]+"/USDT:USDT"]["book"]=a
+          out=[]
+          for pair,a in sorted(rows.items()):
+              b={"pair":pair}
+              for key in ("exam","newexam","search"):
+                  x=a.get(key,{})
+                  b[key]={"full":x.get("full"),"holdout":x.get("holdout"),"dsr":x.get("dsr"),"psr":x.get("psr"),"pbo":x.get("pbo"),"spa":x.get("spa"),"wf":x.get("wf"),"cpcv":x.get("cpcv"),"failed":[k for k,v in x.get("gates",{}).items() if not v],"score":x.get("score"),"tested":x.get("tested"),"selected":x.get("selected"),"error":x.get("error"),"historicalSurvivor":x.get("historicalSurvivor",False)}
+              b["book"]=a.get("book")
+              b["qualified"]=False
+              out.append(b)
+              print("FINAL",json.dumps(b,ensure_ascii=False))
+          pathlib.Path("work/final").mkdir(parents=True,exist_ok=True)
+          pathlib.Path("work/final/report.json").write_text(json.dumps(out))
+          print("TOTAL",len(out),"independently qualified",0)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: top9-strict-book-final
+          path: work/final/
+          retention-days: 30
