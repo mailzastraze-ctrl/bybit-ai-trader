@@ -48,6 +48,7 @@ class Manifest:
     updated: str = ""
     version: int = 1
     entries_paused: bool = False  # global kill-switch (account drawdown)
+    capital_slots: int | None = None
 
     # ------------------------------------------------------------------ queries
     def by_id(self, sleeve_id: str | None) -> Sleeve | None:
@@ -93,6 +94,7 @@ class Manifest:
             "updated": self.updated,
             "entries_paused": self.entries_paused,
             "sleeves": [asdict(s) for s in self.sleeves],
+            **({"capital_slots": self.capital_slots} if self.capital_slots else {}),
         }
 
     @classmethod
@@ -103,6 +105,7 @@ class Manifest:
             updated=d.get("updated", ""),
             version=int(d.get("version", 1)),
             entries_paused=bool(d.get("entries_paused", False)),
+            capital_slots=5 if d.get("capital_slots") == 5 else None,
         )
 
     @classmethod

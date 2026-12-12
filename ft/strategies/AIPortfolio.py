@@ -5,6 +5,7 @@ import pandas as pd
 from freqtrade.exchange import timeframe_to_minutes
 from freqtrade.strategy import merge_informative_pair
 
+from aitrader.adaptive import VERSION_PREFIX
 from aitrader.demo14_data import closed_frame
 from aitrader.families import get_family
 from aitrader.families.demo14 import FROZEN, NAME
@@ -122,9 +123,15 @@ class AIPortfolio(PortfolioBase):
                         enter = False
         return super().should_exit(trade, rate, current_time, enter=enter, exit_=exit_, **kwargs)
 
+    def _equal_margin_pair_count(self):
+        count = super()._equal_margin_pair_count()
+        return (self._watcher().manifest.capital_slots or count) if count else count
+
     def confirm_trade_entry(self, pair, order_type, amount, rate, time_in_force,
                             current_time, entry_tag, side, **kwargs):
-        if entry_tag in FROZEN_IDS and self.config.get("exchange", {}).get("demo_trading") is not True:
+        if (entry_tag in FROZEN_IDS or (entry_tag or "").startswith(VERSION_PREFIX)) and (
+            self.config.get("exchange", {}).get("demo_trading") is not True
+        ):
             return False
         return super().confirm_trade_entry(pair, order_type, amount, rate, time_in_force,
                                            current_time, entry_tag, side, **kwargs)

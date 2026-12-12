@@ -16,7 +16,7 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
     }
     equal = equal_demo_margin(config)
     pairs = manifest.entry_pairs()
-    slots = len(pairs)
+    slots = manifest.capital_slots if equal and manifest.capital_slots else len(pairs)
     leverage = min(EQUAL_DEMO_LEVERAGE, float(config.get("aitrader", {}).get("max_leverage", EQUAL_DEMO_LEVERAGE)))
     state = "offline" if not bot_up else "paused" if manifest.entries_paused else "syncing" if not loaded else "ready"
     labels = names(reg)
@@ -56,7 +56,7 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
     margin = equity / slots if equal and slots and equity is not None and equity > 0 else None
     return {
         "state": state, "manifest_loaded": loaded, "version": manifest.version, "updated": manifest.updated,
-        "pairs": slots, "strategies": len({r["id"] for r in rows if r["admits_entry"]}),
+        "pairs": len(pairs), "strategies": len({r["id"] for r in rows if r["admits_entry"]}),
         "closing": sum(not r["admits_entry"] for r in rows),
         "open_positions": None if positions is None else sum(entry_filled(t) for t in positions if isinstance(t, dict)),
         "funding_mode": "equal_margin" if equal else "risk", "margin_fraction": 1 / slots if equal and slots else None,

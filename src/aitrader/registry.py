@@ -47,6 +47,14 @@ CREATE TABLE IF NOT EXISTS market (
     pair TEXT PRIMARY KEY, ts TEXT, data TEXT
 );
 CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS adaptive_runs (
+    book TEXT, month INTEGER, created TEXT, proposals TEXT, decisions TEXT,
+    PRIMARY KEY (book, month)
+);
+CREATE TABLE IF NOT EXISTS adaptive_versions (
+    book TEXT, month INTEGER, pair TEXT, previous TEXT, version TEXT, params TEXT, applied TEXT,
+    loaded TEXT, rollback TEXT, PRIMARY KEY (book, month, pair)
+);
 CREATE INDEX IF NOT EXISTS ix_events_ts ON events(ts);
 CREATE INDEX IF NOT EXISTS ix_trades_sleeve ON live_trades(sleeve_id);
 CREATE INDEX IF NOT EXISTS ix_strat_stage ON strategies(stage);
