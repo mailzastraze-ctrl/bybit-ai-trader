@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-12 — Owner-approved Bybit Demo 5+5 portfolio
+
+«Добавь к этой пятерке сильнейших ещё одну пятерку которая проявила себя на последнем году очень хорошо, сразу деплой и запускай новую конфигурацию компании на демо торговлю». The ten entry allocations are MNT, VET, ARPA, BNB, 1000000MOG, SIGN, RAYDIUM, CORE, DEXE and WAL. Positions may use one tenth of realised collateral and the existing 7× target. Trades opened by prior versions keep their own exits. The five new yearly replay recipes use the owner's exact parameters and remain Demo experiments in the research record. The monthly reviewer runs for the original five with the documented forward, cost and portfolio checks.
+
+## 2026-12-12 — Monthly adaptive Bybit Demo portfolio
+
+The monthly review uses closed Bybit candles, funding and recorded Demo costs. It seals a challenger before its comparison window, tests it against the incumbent after costs, and checks the effect at the configured leverage in a shared wallet. A checked batch goes through the ordinary Demo manifest when the affected pairs are flat. Each version has its own trade tag. The position keeps its entry version's exits, and a missing manifest receipt rolls back the batch. An approved five-strategy portfolio uses five equal capital shares.
+
+Owner decision: «Владелец разрешает первоначальную замену состава портфеля и дальнейшую автоматическую переоптимизацию пяти выбранных стратегий исключительно на Demo. Замена самих стратегий и изменение риск-параметров требуют отдельного разрешения.» The integration is gated by five independently confirmed approvals and a portfolio exam.
+
 ## 2026-12-12 — Focused Demo console and native Autolab replay
 
 The Demo view shows trading results and the confirmed portfolio. Strategies open with the admitted roster, and the reserve filter shows historical exam passes. Legacy reports and diagnostics are accessible in Archive. Autolab shows the published cycle and the replay results, with the trial breakdown and benchmark available on demand.

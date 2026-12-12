@@ -16,11 +16,11 @@ import threading
 import time
 from dataclasses import dataclass, field
 
-from aitrader import observe
+from aitrader import adaptive, demo_approvals, observe
 from aitrader.lifecycle import Lifecycle
 from aitrader.registry import Registry
 from aitrader.settings import get_settings
-from aitrader.util import iso, parse_dt, setup_logging, utcnow
+from aitrader.util import iso, parse_dt, read_json, setup_logging, utcnow
 
 log = setup_logging("supervisor")
 
@@ -142,6 +142,10 @@ def main() -> None:
     elif os.environ.get("RESEARCH_ENABLED", "1") != "0":
         # research (and every freqtrade hyperopt/backtest it spawns) is the first OOM victim
         procs.append(Proc("research", ["nice", "-n", "10", py, "-m", "aitrader.research.worker"],
+                          oom_score=1000))
+    if (key and secret and s.lifecycle.demo_mode == "desks" and s.lifecycle.demo_passed_only
+            and adaptive.book(demo_approvals.snapshot(s.config_dir), read_json(s.config_dir / "trade.json", {}))):
+        procs.append(Proc("adaptive", ["nice", "-n", "12", py, "-m", "aitrader.research.adaptive_worker"],
                           oom_score=1000))
     port = os.environ.get("PORT", "8000")
     procs.append(Proc("web", [py, "-m", "uvicorn", "aitrader.web.app:app", "--host", "0.0.0.0",

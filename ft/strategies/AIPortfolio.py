@@ -5,27 +5,34 @@ import pandas as pd
 from freqtrade.exchange import timeframe_to_minutes
 from freqtrade.strategy import merge_informative_pair
 
+from aitrader.adaptive import VERSION_PREFIX
 from aitrader.demo14_data import closed_frame
-from aitrader.families import get_family
+from aitrader.families import demo_year, get_family
 from aitrader.families.demo14 import FROZEN, NAME
 from aitrader.ftbase import PortfolioBase
 from aitrader.riskcore import signal_row
 
 logger = logging.getLogger(__name__)
-FROZEN_IDS = frozenset(x[2] for x in FROZEN)
+FROZEN_IDS = frozenset(x[2] for x in FROZEN) | frozenset(demo_year.APPROVED.values())
+FROZEN_FAMILIES = {NAME, demo_year.NAME}
 
 
 class AIPortfolio(PortfolioBase):
     def _sleeve_signals(self, dataframe, pair, sleeve, cols):
         # Never change the existing sleeves or the shared ftbase implementation.
-        if sleeve.family != NAME:
+        if sleeve.family not in FROZEN_FAMILIES:
             return super()._sleeve_signals(dataframe, pair, sleeve, cols)
         tf = self._tf(sleeve)
-        variant = int(sleeve.params["d14_variant"])
-        if (pair, tf, sleeve.id) != FROZEN[variant][:3] or not self.dp or dataframe.empty:
+        if not self.dp or dataframe.empty:
+            return None
+        if sleeve.family == NAME:
+            variant = int(sleeve.params["d14_variant"])
+            if (pair, tf, sleeve.id) != FROZEN[variant][:3]:
+                return None
+        elif not demo_year.matches(pair, tf, sleeve.id, sleeve.params):
             return None
         ready = True
-        if self._live():
+        if self._live() and sleeve.family == NAME:
             try:
                 cut = pd.Timestamp(dataframe.date.iloc[-1]) + pd.Timedelta(
                     minutes=timeframe_to_minutes(self.timeframe))
@@ -41,7 +48,9 @@ class AIPortfolio(PortfolioBase):
         if inf is None or inf.empty:
             return None
         inf = inf.copy()
-        res = get_family(NAME).populate(inf, sleeve.params)
+        if self._live() and sleeve.family == demo_year.NAME:
+            inf = self._with_base_candles(inf, dataframe, tf, pair)
+        res = get_family(sleeve.family).populate(inf, sleeve.params)
         if not ready:
             res[["long_sig", "short_sig"]] = False
         keep = res[["date", "atr", "long_sig", "short_sig", "exit_long_sig", "exit_short_sig", "conviction"]].copy()
@@ -65,7 +74,7 @@ class AIPortfolio(PortfolioBase):
 
 
     def _own_entry_rule(self, sleeve, ls, ss, xl, xs):
-        if sleeve.family != NAME or sleeve.id not in FROZEN_IDS:
+        if sleeve.family not in FROZEN_FAMILIES or sleeve.id not in FROZEN_IDS:
             return super()._own_entry_rule(sleeve, ls, ss, xl, xs)
         # JS engine: if flat, a same-side exit is irrelevant; entry wins.
         # If holding, the position-specific exit is resolved by should_exit below.
@@ -112,7 +121,7 @@ class AIPortfolio(PortfolioBase):
     def should_exit(self, trade, rate, current_time, *, enter, exit_, **kwargs):
         if getattr(trade, "enter_tag", None) in FROZEN_IDS:
             sleeve = self.sleeve_for_trade(trade)
-            if sleeve is not None and sleeve.family == NAME:
+            if sleeve is not None and sleeve.family in FROZEN_FAMILIES:
                 due = self._frozen_exit_due(trade, sleeve, current_time)
                 if due is not None:
                     exit_ = due
@@ -122,9 +131,15 @@ class AIPortfolio(PortfolioBase):
                         enter = False
         return super().should_exit(trade, rate, current_time, enter=enter, exit_=exit_, **kwargs)
 
+    def _equal_margin_pair_count(self):
+        count = super()._equal_margin_pair_count()
+        return (self._watcher().manifest.capital_slots or count) if count else count
+
     def confirm_trade_entry(self, pair, order_type, amount, rate, time_in_force,
                             current_time, entry_tag, side, **kwargs):
-        if entry_tag in FROZEN_IDS and self.config.get("exchange", {}).get("demo_trading") is not True:
+        if (entry_tag in FROZEN_IDS or (entry_tag or "").startswith(VERSION_PREFIX)) and (
+            self.config.get("exchange", {}).get("demo_trading") is not True
+        ):
             return False
         return super().confirm_trade_entry(pair, order_type, amount, rate, time_in_force,
                                            current_time, entry_tag, side, **kwargs)
@@ -134,6 +149,7 @@ class AIPortfolio(PortfolioBase):
         # Original candidate backtest has maxBars=0 (no time exit). Keep all stop/TP logic.
         if reason == "time_exit":
             sleeve = self.sleeve_for_trade(trade)
-            if sleeve is not None and sleeve.family == NAME:
+            if sleeve is not None and (sleeve.family == NAME or
+                                       (sleeve.family == demo_year.NAME and demo_year.unlimited_hold(sleeve.id))):
                 return None
         return reason

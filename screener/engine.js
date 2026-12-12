@@ -593,7 +593,6 @@ function backtest(d, sg, st, o) {
   const fund = (!spot && s.funding && o.fundBar) ? o.fundBar : null;
   const liqOn = !spot && s.liquidation;
   const isolated = s.marginMode === 'isolated';
-  const LE = sg.longEntry, LX = sg.longExit, SE = sg.shortEntry, SX = sg.shortExit;
   const T = d.t, O = d.o, H = d.h, Lw = d.l, C = d.c;
   const eq = o.equity ? new Float64Array(span) : scratch(span);
   const trades = res.trades;
@@ -673,22 +672,23 @@ function backtest(d, sg, st, o) {
     let stop = sl, why = 'sl';
     if (isNum(trail) && (!isNum(stop) || (pos > 0 ? trail > stop : trail < stop))) { stop = trail; why = 'trail'; }
     const liq = liqOn ? liqPrice() : NaN;
+    const takeProfit = price => o.slippageOnTakeProfit ? (pos > 0 ? sell(price) : buy(price)) : price;
     if (pos > 0) {
       const liqFirst = isNum(liq) && (!isNum(stop) || liq >= stop);
       if (liqFirst && l_ <= liq) { liquidate(i, Math.min(o_, liq)); return true; }
       if (isNum(stop) && o_ <= stop) { if (isNum(liq) && o_ <= liq) liquidate(i, o_); else closePos(sell(o_), i, why, false); return true; }
-      if (isNum(tp) && o_ >= tp) { closePos(o_, i, 'tp', s.tpMaker); return true; }
+      if (isNum(tp) && o_ >= tp) { closePos(takeProfit(o_), i, 'tp', s.tpMaker); return true; }
       if (isNum(stop) && l_ <= stop) { closePos(sell(stop), i, why, false); return true; }
       if (isNum(liq) && l_ <= liq) { liquidate(i, liq); return true; }
-      if (isNum(tp) && h_ >= tp) { closePos(tp, i, 'tp', s.tpMaker); return true; }
+      if (isNum(tp) && h_ >= tp) { closePos(takeProfit(tp), i, 'tp', s.tpMaker); return true; }
     } else {
       const liqFirst = isNum(liq) && (!isNum(stop) || liq <= stop);
       if (liqFirst && h_ >= liq) { liquidate(i, Math.max(o_, liq)); return true; }
       if (isNum(stop) && o_ >= stop) { if (isNum(liq) && o_ >= liq) liquidate(i, o_); else closePos(buy(o_), i, why, false); return true; }
-      if (isNum(tp) && o_ <= tp) { closePos(o_, i, 'tp', s.tpMaker); return true; }
+      if (isNum(tp) && o_ <= tp) { closePos(takeProfit(o_), i, 'tp', s.tpMaker); return true; }
       if (isNum(stop) && h_ >= stop) { closePos(buy(stop), i, why, false); return true; }
       if (isNum(liq) && h_ >= liq) { liquidate(i, liq); return true; }
-      if (isNum(tp) && l_ <= tp) { closePos(tp, i, 'tp', s.tpMaker); return true; }
+      if (isNum(tp) && l_ <= tp) { closePos(takeProfit(tp), i, 'tp', s.tpMaker); return true; }
     }
     return false;
   }
@@ -722,12 +722,15 @@ function backtest(d, sg, st, o) {
     }
     // 4) сигналы на закрытии бара
     if (!ruined && (execClose || i < to)) {
+      const enterSignals = o.signalsAt ? o.signalsAt(i + (execClose ? 0 : 1)) : sg;
+      const exitSignals = pos && o.signalsAt ? o.signalsAt(entryIdx) : sg;
+      const le = enterSignals.longEntry[i], se = enterSignals.shortEntry[i];
       let wantExit = false, enter = 0;
-      if (pos > 0 && (LX[i] || (s.reverse && SE[i]))) wantExit = true;
-      else if (pos < 0 && (SX[i] || (s.reverse && LE[i]))) wantExit = true;
-      if ((pos === 0 || wantExit) && !(LE[i] && SE[i])) {
-        if (LE[i] && allowLong && pos <= 0) enter = 1;
-        else if (SE[i] && allowShort && pos >= 0) enter = -1;
+      if (pos > 0 && (exitSignals.longExit[i] || (s.reverse && exitSignals.shortEntry[i]))) wantExit = true;
+      else if (pos < 0 && (exitSignals.shortExit[i] || (s.reverse && exitSignals.longEntry[i]))) wantExit = true;
+      if ((pos === 0 || wantExit) && !(le && se)) {
+        if (le && allowLong && pos <= 0) enter = 1;
+        else if (se && allowShort && pos >= 0) enter = -1;
       }
       if (execClose) {
         if (wantExit) closePos(pos > 0 ? sell(C[i]) : buy(C[i]), i, 'signal', false);
@@ -738,9 +741,13 @@ function backtest(d, sg, st, o) {
     eq[i - from] = cash + (pos !== 0 ? (C[i] - entryPx) * qty * pos : 0);
     if (cash <= 1e-9 && pos === 0) ruined = true;
   }
-  if (pos !== 0) { closePos(pos > 0 ? sell(C[to]) : buy(C[to]), to, 'end', false); eq[span - 1] = cash; }
+  if (pos !== 0) {
+    const px = pos > 0 ? sell(C[to]) : buy(C[to]);
+    if (o.markEnd) eq[span - 1] = cash + qty * (pos * (px - entryPx) - px * fT);
+    else { closePos(px, to, 'end', false); eq[span - 1] = cash; }
+  }
 
-  res.eq = eq; res.fees = totalFees; res.funding = totalFund; res.exposure = barsIn / span; res.final = cash; res.ruined = ruined;
+  res.eq = eq; res.fees = totalFees; res.funding = totalFund; res.exposure = barsIn / span; res.final = eq[span - 1]; res.ruined = ruined;
   return res;
 }
 

@@ -1,6 +1,7 @@
 """Read model for the bot's live assignments, shared by the Overview and Coins pages."""
 
 from aitrader.desks import coin_name
+from aitrader.families import demo_year
 from aitrader.lifecycle import OWNER_DEMO
 from aitrader.manifest import Manifest
 from aitrader.perf import entry_filled
@@ -16,7 +17,7 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
     }
     equal = equal_demo_margin(config)
     pairs = manifest.entry_pairs()
-    slots = len(pairs)
+    slots = manifest.capital_slots if equal and manifest.capital_slots else len(pairs)
     leverage = min(EQUAL_DEMO_LEVERAGE, float(config.get("aitrader", {}).get("max_leverage", EQUAL_DEMO_LEVERAGE)))
     state = "offline" if not bot_up else "paused" if manifest.entries_paused else "syncing" if not loaded else "ready"
     labels = names(reg)
@@ -30,7 +31,7 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
         if owner and (pair != owner[0] or sleeve is None or sleeve.timeframe != owner[1]):
             owner = None
         method = owner[2] if owner else frozen_names.get((sid, pair)) or label.get("method") or sid or "Позиция без стратегии"
-        experimental = sleeve is not None and sleeve.family == "demo14_frozen"
+        experimental = sleeve is not None and sleeve.family in {"demo14_frozen", demo_year.NAME}
         if experimental:
             method = "Эксперимент (экзамен не пройден): " + coin_name(pair)
         return {
@@ -56,7 +57,7 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
     margin = equity / slots if equal and slots and equity is not None and equity > 0 else None
     return {
         "state": state, "manifest_loaded": loaded, "version": manifest.version, "updated": manifest.updated,
-        "pairs": slots, "strategies": len({r["id"] for r in rows if r["admits_entry"]}),
+        "pairs": len(pairs), "strategies": len({r["id"] for r in rows if r["admits_entry"]}),
         "closing": sum(not r["admits_entry"] for r in rows),
         "open_positions": None if positions is None else sum(entry_filled(t) for t in positions if isinstance(t, dict)),
         "funding_mode": "equal_margin" if equal else "risk", "margin_fraction": 1 / slots if equal and slots else None,

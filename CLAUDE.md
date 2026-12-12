@@ -54,6 +54,13 @@ rules keep them from breaking each other and the live demo bot. History of every
   research gates stay unchanged; no other exception, automatic promotion, or roster change without the owner's word.
   **Superseding owner decision 09.12 21:19 Oslo:** «SOL, ETHFI, XRP и SUI убрать из демо торговли. Добавть только самых сильных несколько стратегий.» SOL/ETHFI/XRP/SUI are removed from new entries. Ten retained immutable strategies, pooled 1/10 at 7x; preserve open positions and history. No new candidate admitted without the original exam. The prior experimental entry allocation is revoked. The owner's `OWNER_DEMO` (UMA Bollinger, FLOKI) open nothing new; a new screen or search
   updates the evidence, never the roster. Earlier rosters (desks, top-100, core): `CHANGELOG.md`.
+  **Owner decision 12.12.2026:** «Добавь к этой пятерке сильнейших ещё одну пятерку которая проявила себя на
+  последнем году очень хорошо, сразу деплой и запускай новую конфигурацию компании на демо торговлю».
+  New entries: the original MNT, VET, ARPA, BNB, 1000000MOG, plus the exact SIGN, RAYDIUM, CORE, DEXE, WAL
+  recipes approved by the owner as Demo experiments. 10 shares of the realised wallet at 7x. The removed
+  configurations continue their open trades on their own rules. Only parameters of the original five
+  can be updated through the monthly walk-forward and current-risk gates. Booking any other change
+  requires the owner. The five new exact recipes keep their failed research status.
 - Add strategy families or genes to what trades during the observation period (22.11 → ≈ 13.12.2026). The owner's
   exceptions are research or shadow only – outside the search that feeds the desks, outside `src/**` except their
   read-only control-room pages, nothing of them trades on demo without his explicit OK; each with his words in its doc:

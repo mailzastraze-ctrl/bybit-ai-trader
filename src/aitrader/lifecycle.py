@@ -7,7 +7,7 @@ from __future__ import annotations
 import logging
 from datetime import timedelta
 
-from aitrader import demo_approvals, tradfi
+from aitrader import adaptive, demo_approvals, tradfi
 from aitrader import desks as D
 from aitrader import evidence as EV
 from aitrader.families import FAMILIES, get_family
@@ -739,8 +739,22 @@ class Lifecycle:
 
     def build_manifest(self, open_trades: list[dict], excluded: set[str], paused: bool) -> Manifest:
         scale = self.portfolio_scale()
+        roster = None
         if self.lc.demo_mode == "desks":
-            sleeves = self.desk_sleeves(excluded, scale)
+            if self.lc.demo_passed_only:
+                approved = demo_approvals.snapshot(self.s.config_dir)
+                roster = adaptive.book(approved, read_json(self.s.config_dir / "trade.json", {}))
+                if "adaptive" in approved and roster is None:
+                    raise ValueError("Invalid adaptive Demo approvals")
+            if roster:
+                blocked = excluded | {t.get("pair") for t in open_trades if t.get("pair")}
+                health = self.reg.kv_get("health") or {}
+                versions = adaptive.resolve(self.reg, roster, self.s.manifest_path,
+                                            paused=paused or not health or bool(health.get("no_exchange_stop")),
+                                            blocked=blocked)
+                sleeves = self.passed_desk_sleeves(excluded, scale, versions)
+            else:
+                sleeves = self.desk_sleeves(excluded, scale)
             if not self.lc.demo_passed_only:
                 sleeves += self.tradfi_sleeves(excluded, scale)
         else:
@@ -776,7 +790,8 @@ class Lifecycle:
                                           pairs=[], stage="closing", risk=0.0, leverage=self.lc.leverage,
                                           sides=r.get("sides") or ["long", "short"], timeframe=self.strategy_tf(r)))
                     live_ids.add(tag)
-        return Manifest(sleeves=sleeves, entries_paused=paused)
+        return Manifest(sleeves=sleeves, entries_paused=paused,
+                        capital_slots=len(roster.roots) if roster else None)
 
     # ------------------------------------------------------------------ coin desks (owner, 2026-11-23)
     DESK_POOL = ("validated", "exploratory", "exploration", "incubation", "eligible", "production")
@@ -1054,7 +1069,8 @@ class Lifecycle:
         coins = (self.reg.kv_get("universe_screen") or {}).get("coins") or {}
         return {c["id"] for xs in coins.values() for c in xs or [] if isinstance(c, dict) and c.get("id") and c.get("beats_luck")}
 
-    def passed_desk_sleeves(self, excluded: set[str], scale: float) -> list[Sleeve]:
+    def passed_desk_sleeves(self, excluded: set[str], scale: float,
+                            versions: dict[str, dict] | None = None) -> list[Sleeve]:
         """Open Demo entries only for the deployed approvals and explicit owner assignments."""
         from aitrader.research import screen
 
@@ -1068,6 +1084,7 @@ class Lifecycle:
         demo_config = read_json(self.s.config_dir / "trade.json", {})
         from aitrader.families.demo14 import NAME as DEMO14_NAME
         from aitrader.families.demo14 import to_params as exact_demo14_params
+        from aitrader.families.demo_year import NAME as DEMO_YEAR_NAME
 
         for pair, sid in approved.items():
             c = next((r for r in uni.get(pair) or [] if isinstance(r, dict) and r.get("id") == sid), None)
@@ -1081,13 +1098,15 @@ class Lifecycle:
                 and demo_config.get("exchange", {}).get("demo_trading") is True
                 and exact_demo14_params(c) is not None
             )
-            green = c is not None and c.get("beats_luck") is True and c.get("family") != DEMO14_NAME
-            if (c is None or c.get("pair") != pair or not (green or is_experiment)
+            year_experiment = c is not None and demo_approvals.year_experiment(c, doc, demo_config)
+            green = (c is not None and c.get("beats_luck") is True
+                     and c.get("family") not in {DEMO14_NAME, DEMO_YEAR_NAME})
+            if (c is None or c.get("pair") != pair or not (green or is_experiment or year_experiment)
                     or c.get("timeframe") not in BOT_TIMEFRAMES):
                 raise ValueError(f"Invalid approval for {pair}: {sid}")
             if pair in excluded or tradfi.is_tradfi(pair) or not pair.endswith("/USDT:USDT"):
                 continue
-            candidates.append((pair, c))
+            candidates.append((pair, versions.get(pair, c) if versions is not None else c))
         candidates.sort(key=lambda pc: (-float(pc[1].get("desk_score") or 0), pc[0], pc[1]["id"]))
         by: dict[str, Sleeve] = {}
         active: dict[str, dict] = {}
@@ -1102,7 +1121,8 @@ class Lifecycle:
 
         # Explicit allocations approved by the owner are independent of the lab's green exam.
         for sid, (pair, timeframe, method) in OWNER_DEMO.items():
-            if sid not in OWNER_DEMO_ENTRIES or pair in excluded or len(active) >= self.lc.max_whitelist:
+            if (versions is not None or sid not in OWNER_DEMO_ENTRIES or pair in excluded
+                    or len(active) >= self.lc.max_whitelist):
                 continue
             manual = self.reg.one("SELECT * FROM strategies WHERE id=? AND stage != 'retired'", (sid,))
             if (manual and manual["family"] == "external_frozen" and manual["pairs"] == [pair]
@@ -1276,7 +1296,8 @@ class Lifecycle:
         """Persist manifest + pairlist if the content changed. Returns True if changed."""
         old = Manifest.load(self.s.manifest_path)
         same = (old.to_dict()["sleeves"] == manifest.to_dict()["sleeves"]
-                and old.entries_paused == manifest.entries_paused)
+                and old.entries_paused == manifest.entries_paused
+                and old.capital_slots == manifest.capital_slots)
         pairs = manifest.all_pairs()
         for t in open_trades:
             if t.get("pair") and t["pair"] not in pairs:

@@ -2,7 +2,7 @@
   "source_revision": "7e999b605d4b3dcc62b8d9a8c1e1734218c62095",
   "run_id": "47865214449",
   "created": "2026-12-07T17:30:00Z",
-  "owner_decision": "SOL, ETHFI, XRP и SUI убрать из демо торговли. Добавть только самых сильных несколько стратегий.",
+  "owner_decision": "Добавь к этой пятерке сильнейших ещё одну пятерку которая проявила себя на последнем году очень хорошо, сразу деплой и запускай новую конфигурацию компании на демо торговлю",
   "sources": {
     "single": "research/single/result.json (2h–12h, chosen on the early history, tested on the Bybit years)",
     "single1h": "research/single1h/result.json run 47702217329 (1h, same; pooled correction over 535 checks)",
@@ -10,16 +10,16 @@
     "portfolio_audit": "research/portfolio-audit/ (protocol before the run, swap rule A–D)"
   },
   "approved": {
-    "SKL/USDT:USDT": "uni-eb6b2d45c0",
+    "MNT/USDT:USDT": "uni-eb93b51347",
     "VET/USDT:USDT": "uni-0050e75726",
-    "OG/USDT:USDT": "uni-70ec7b4d36",
     "ARPA/USDT:USDT": "uni-0d81fda780",
-    "UMA/USDT:USDT": "uni-5f012907f0",
-    "JST/USDT:USDT": "uni-a88461bdce",
-    "CHZ/USDT:USDT": "uni-37e8f3e735",
-    "ZEC/USDT:USDT": "uni-2aa1811082",
     "BNB/USDT:USDT": "uni-9a82e0b46f",
-    "MNT/USDT:USDT": "uni-eb93b51347"
+    "1000000MOG/USDT:USDT": "uni-772461050a",
+    "SIGN/USDT:USDT": "demo-year-sign-v1",
+    "RAYDIUM/USDT:USDT": "demo-year-raydium-v1",
+    "CORE/USDT:USDT": "demo-year-core-v1",
+    "DEXE/USDT:USDT": "demo-year-dexe-v1",
+    "WAL/USDT:USDT": "demo-year-wal-v1"
   },
   "coins": {
     "SKL/USDT:USDT": [
@@ -687,6 +687,446 @@
         "evidence": "GitHub Actions 48367794157; historical exam failed; signals verified in 48355594370",
         "verdict": "Эксперимент Bybit Demo; экзамен не пройден"
       }
+    ],
+    "1000000MOG/USDT:USDT": [
+      {
+        "strategy": "ema_cross",
+        "family": "ema_cross",
+        "name": "Пересечение EMA",
+        "pair": "1000000MOG/USDT:USDT",
+        "timeframe": "6h",
+        "params": {
+          "fast": 5,
+          "slow": 56,
+          "trend": 150
+        },
+        "exits": {
+          "sl": 1.5,
+          "tp": 1.5,
+          "tr": 2
+        },
+        "A": {
+          "trades": 52,
+          "pf": 2.852,
+          "net": 955.3,
+          "dd": 18.43,
+          "sharpe": 2.528,
+          "win": 55.8,
+          "tpm": 2.06,
+          "years": 2.1
+        },
+        "B": {
+          "trades": 9,
+          "pf": 3.208,
+          "net": 18.48,
+          "dd": 10.39,
+          "sharpe": 2.392,
+          "win": 44.4
+        },
+        "r2": 0.952,
+        "robust": 1,
+        "wf": {
+          "trades": 44,
+          "pf": 1.858,
+          "net": 99.41,
+          "dd": 14.69,
+          "sharpe": 1.828,
+          "win": 43.2,
+          "params": {
+            "fast": 5,
+            "slow": 54,
+            "trend": 50
+          },
+          "exits": {
+            "sl": 1.5,
+            "tp": 1.5,
+            "tr": 2
+          }
+        },
+        "mc": {
+          "dd95": 34.9,
+          "ploss": 0
+        },
+        "p": 0.023955235553154326,
+        "score": 2.407,
+        "holdout_from": 1788717600000,
+        "wf_from": 1757181600000,
+        "cagr": 207.13,
+        "calmar": 11.239,
+        "desk_score": 10.699,
+        "id": "uni-772461050a",
+        "beats_luck": true,
+        "luck": 1.0,
+        "evidence": "research/deep/best.json"
+      }
+    ],
+    "SIGN/USDT:USDT": [
+      {
+        "id": "demo-year-sign-v1",
+        "pair": "SIGN/USDT:USDT",
+        "timeframe": "1h",
+        "family": "demo_year_frozen",
+        "strategy": "rsi_revert",
+        "params": {
+          "len": 5,
+          "lower": 20,
+          "upper": 80,
+          "exitL": 55,
+          "exitS": 45,
+          "trend": 480
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 1.5,
+          "tr": 3,
+          "hold": 0
+        },
+        "source_id": "family-867a302361d578",
+        "admission": "owner_demo_experiment",
+        "research_status": "failed",
+        "beats_luck": false,
+        "name": "RSI",
+        "desk_score": 0,
+        "evidence": "https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/48983702040",
+        "annual_replay": {
+          "start": 1767398400000,
+          "end": 1796947200000,
+          "complete": false,
+          "normal": {
+            "n": 131,
+            "pf": 2.4437627098745383,
+            "net": 157.32536093454019,
+            "dd": 9.971907130316765,
+            "tpm": 11.659766081871346,
+            "win": 77.86259541984732,
+            "r2": 0.9805378839165583,
+            "liq": 0,
+            "days": 342,
+            "sharpe": 3.809723002576804
+          },
+          "double": {
+            "n": 131,
+            "pf": 2.095343846393535,
+            "net": 113.89232982522772,
+            "dd": 10.73177076689884,
+            "tpm": 11.659766081871346,
+            "win": 76.33587786259542,
+            "r2": 0.9739766763484414,
+            "liq": 0,
+            "days": 342,
+            "sharpe": 3.0845303360839638
+          }
+        },
+        "A": {
+          "trades": 131,
+          "pf": 2.4437627098745383,
+          "net": 157.32536093454019,
+          "dd": 9.971907130316765,
+          "sharpe": 3.809723002576804,
+          "win": 77.86259541984732,
+          "tpm": 11.659766081871346,
+          "years": 0.9363449691991786
+        },
+        "test_window": {
+          "from": 1767398400000,
+          "to": 1796947200000,
+          "prices": "bybit"
+        }
+      }
+    ],
+    "RAYDIUM/USDT:USDT": [
+      {
+        "id": "demo-year-raydium-v1",
+        "pair": "RAYDIUM/USDT:USDT",
+        "timeframe": "6h",
+        "family": "demo_year_frozen",
+        "strategy": "rsi_revert",
+        "params": {
+          "len": 3,
+          "lower": 30,
+          "upper": 70,
+          "exitL": 60,
+          "exitS": 40,
+          "trend": 200
+        },
+        "exits": {
+          "sl": 2.4,
+          "tp": 2,
+          "tr": 0,
+          "hold": 12
+        },
+        "source_id": "family-8992738dc77211",
+        "admission": "owner_demo_experiment",
+        "research_status": "failed",
+        "beats_luck": false,
+        "name": "RSI",
+        "desk_score": 0,
+        "evidence": "https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/48983702040",
+        "annual_replay": {
+          "start": 1765411200000,
+          "end": 1796947200000,
+          "complete": true,
+          "normal": {
+            "n": 84,
+            "pf": 2.4523681709563387,
+            "net": 133.92525678528654,
+            "dd": 17.152303727306908,
+            "tpm": 7.005369863013699,
+            "win": 78.57142857142857,
+            "r2": 0.8771866522251786,
+            "liq": 0,
+            "days": 365,
+            "sharpe": 2.433920170412872
+          },
+          "double": {
+            "n": 84,
+            "pf": 2.1764777898952166,
+            "net": 106.63979133796424,
+            "dd": 17.808281965228847,
+            "tpm": 7.005369863013699,
+            "win": 73.80952380952381,
+            "r2": 0.854319952860418,
+            "liq": 0,
+            "days": 365,
+            "sharpe": 2.1067497400445734
+          }
+        },
+        "A": {
+          "trades": 84,
+          "pf": 2.4523681709563387,
+          "net": 133.92525678528654,
+          "dd": 17.152303727306908,
+          "sharpe": 2.433920170412872,
+          "win": 78.57142857142857,
+          "tpm": 7.005369863013699,
+          "years": 0.999315537303217
+        },
+        "test_window": {
+          "from": 1765411200000,
+          "to": 1796947200000,
+          "prices": "bybit"
+        }
+      }
+    ],
+    "CORE/USDT:USDT": [
+      {
+        "id": "demo-year-core-v1",
+        "pair": "CORE/USDT:USDT",
+        "timeframe": "4h",
+        "family": "demo_year_frozen",
+        "strategy": "external_frozen",
+        "params": {
+          "model": "macd_adx",
+          "fast": 6,
+          "slow": 34,
+          "signal": 8,
+          "zero": 1,
+          "adx": 18
+        },
+        "exits": {
+          "sl": 4,
+          "tp": 3,
+          "tr": 1.8,
+          "hold": 48
+        },
+        "source_id": "family-ca2899afac0f21",
+        "admission": "owner_demo_experiment",
+        "research_status": "failed",
+        "beats_luck": false,
+        "name": "MACD / ADX",
+        "desk_score": 0,
+        "evidence": "https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/48983702040",
+        "annual_replay": {
+          "start": 1765411200000,
+          "end": 1796947200000,
+          "complete": true,
+          "normal": {
+            "n": 40,
+            "pf": 3.086615422589639,
+            "net": 172.3345803720187,
+            "dd": 19.065716753966964,
+            "tpm": 3.3358904109589043,
+            "win": 52.5,
+            "r2": 0.9017442219532663,
+            "liq": 0,
+            "days": 365,
+            "sharpe": 2.63567547104071
+          },
+          "double": {
+            "n": 40,
+            "pf": 2.8600149068926606,
+            "net": 156.86146218693017,
+            "dd": 19.740735707290003,
+            "tpm": 3.3358904109589043,
+            "win": 52.5,
+            "r2": 0.8859527660223856,
+            "liq": 0,
+            "days": 365,
+            "sharpe": 2.4894000723102105
+          }
+        },
+        "A": {
+          "trades": 40,
+          "pf": 3.086615422589639,
+          "net": 172.3345803720187,
+          "dd": 19.065716753966964,
+          "sharpe": 2.63567547104071,
+          "win": 52.5,
+          "tpm": 3.3358904109589043,
+          "years": 0.999315537303217
+        },
+        "test_window": {
+          "from": 1765411200000,
+          "to": 1796947200000,
+          "prices": "bybit"
+        }
+      }
+    ],
+    "DEXE/USDT:USDT": [
+      {
+        "id": "demo-year-dexe-v1",
+        "pair": "DEXE/USDT:USDT",
+        "timeframe": "4h",
+        "family": "demo_year_frozen",
+        "strategy": "macd",
+        "params": {
+          "fast": 10,
+          "slow": 56,
+          "signal": 8,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 1.5,
+          "tr": 1.5,
+          "hold": 12
+        },
+        "source_id": "family-07857333b7aca4",
+        "admission": "owner_demo_experiment",
+        "research_status": "failed",
+        "beats_luck": false,
+        "name": "MACD",
+        "desk_score": 0,
+        "evidence": "https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/48983702040",
+        "annual_replay": {
+          "start": 1765411200000,
+          "end": 1796947200000,
+          "complete": true,
+          "normal": {
+            "n": 76,
+            "pf": 2.225236480568789,
+            "net": 240.8765338777525,
+            "dd": 18.233578520296692,
+            "tpm": 6.338191780821918,
+            "win": 42.10526315789473,
+            "r2": 0.9337475768461393,
+            "liq": 0,
+            "days": 365,
+            "sharpe": 2.78183125742981
+          },
+          "double": {
+            "n": 76,
+            "pf": 2.047629463833759,
+            "net": 208.41759799484342,
+            "dd": 19.009476751431386,
+            "tpm": 6.338191780821918,
+            "win": 39.473684210526315,
+            "r2": 0.9249680340560335,
+            "liq": 0,
+            "days": 365,
+            "sharpe": 2.5706195546063104
+          }
+        },
+        "A": {
+          "trades": 76,
+          "pf": 2.225236480568789,
+          "net": 240.8765338777525,
+          "dd": 18.233578520296692,
+          "sharpe": 2.78183125742981,
+          "win": 42.10526315789473,
+          "tpm": 6.338191780821918,
+          "years": 0.999315537303217
+        },
+        "test_window": {
+          "from": 1765411200000,
+          "to": 1796947200000,
+          "prices": "bybit"
+        }
+      }
+    ],
+    "WAL/USDT:USDT": [
+      {
+        "id": "demo-year-wal-v1",
+        "pair": "WAL/USDT:USDT",
+        "timeframe": "4h",
+        "family": "demo_year_frozen",
+        "strategy": "rsi_revert",
+        "params": {
+          "len": 5,
+          "lower": 45,
+          "upper": 55,
+          "exitL": 55,
+          "exitS": 45,
+          "trend": 300
+        },
+        "exits": {
+          "sl": 2.5,
+          "tp": 1,
+          "tr": 0,
+          "hold": 24
+        },
+        "source_id": "family-5ff9a6062592f1",
+        "admission": "owner_demo_experiment",
+        "research_status": "failed",
+        "beats_luck": false,
+        "name": "RSI",
+        "desk_score": 0,
+        "evidence": "https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/48983702040",
+        "annual_replay": {
+          "start": 1765411200000,
+          "end": 1796947200000,
+          "complete": true,
+          "normal": {
+            "n": 149,
+            "pf": 1.920916929723642,
+            "net": 94.05362846822554,
+            "dd": 14.783294253800602,
+            "tpm": 12.426191780821918,
+            "win": 67.78523489932886,
+            "r2": 0.8692187463470403,
+            "liq": 0,
+            "days": 365,
+            "sharpe": 2.099347836573647
+          },
+          "double": {
+            "n": 149,
+            "pf": 1.5524526364070215,
+            "net": 55.639228711211764,
+            "dd": 17.365434178361415,
+            "tpm": 12.426191780821918,
+            "win": 60.40268456375839,
+            "r2": 0.7220962401388649,
+            "liq": 0,
+            "days": 365,
+            "sharpe": 1.454994918663445
+          }
+        },
+        "A": {
+          "trades": 149,
+          "pf": 1.920916929723642,
+          "net": 94.05362846822554,
+          "dd": 14.783294253800602,
+          "sharpe": 2.099347836573647,
+          "win": 67.78523489932886,
+          "tpm": 12.426191780821918,
+          "years": 0.999315537303217
+        },
+        "test_window": {
+          "from": 1765411200000,
+          "to": 1796947200000,
+          "prices": "bybit"
+        }
+      }
     ]
   },
   "experimental": {
@@ -701,9 +1141,34 @@
       "SOL/USDT:USDT": "demo14-sol-rsi5-v1",
       "ETHFI/USDT:USDT": "demo14-ethfi-climax-v1",
       "XRP/USDT:USDT": "demo14-xrp-z52-v1",
-      "SUI/USDT:USDT": "uni-b5a61aa27d"
+      "SUI/USDT:USDT": "uni-b5a61aa27d",
+      "SKL/USDT:USDT": "uni-eb6b2d45c0",
+      "OG/USDT:USDT": "uni-70ec7b4d36",
+      "UMA/USDT:USDT": "uni-5f012907f0",
+      "JST/USDT:USDT": "uni-a88461bdce",
+      "CHZ/USDT:USDT": "uni-37e8f3e735",
+      "ZEC/USDT:USDT": "uni-2aa1811082"
     },
     "date": "2026-12-09",
     "reason": "owner-directed removal; archived strategy rows and exits retained"
+  },
+  "year_experiment": {
+    "profile": "owner-2026-12-12-5plus5",
+    "owner_decision": "Добавь к этой пятерке сильнейших ещё одну пятерку которая проявила себя на последнем году очень хорошо, сразу деплой и запускай новую конфигурацию компании на демо торговлю",
+    "approved": {
+      "SIGN/USDT:USDT": "demo-year-sign-v1",
+      "RAYDIUM/USDT:USDT": "demo-year-raydium-v1",
+      "CORE/USDT:USDT": "demo-year-core-v1",
+      "DEXE/USDT:USDT": "demo-year-dexe-v1",
+      "WAL/USDT:USDT": "demo-year-wal-v1"
+    },
+    "research_status": "failed",
+    "evidence": "https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/48983702040"
+  },
+  "adaptive": {
+    "protocol": 1,
+    "profile": "owner-2026-12-12-5plus5",
+    "window_months": 12,
+    "portfolio_exam": "owner Demo decision / research findings in PR #159"
   }
 }
