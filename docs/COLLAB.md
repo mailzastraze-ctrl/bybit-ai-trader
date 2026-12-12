@@ -13,6 +13,7 @@
 - Кто бы ни начинал — сначала читает раздел «Сейчас работает», журнал, открытые PR и ветки другого агента.
 
 ## Сейчас работает
+- ChatGPT, 12.12, план: отдельный TOP9 frozen statistical + historical L2 execution audit; only research/top25-exam/top9-* and .github/workflows/top9-strict-book.yml; no deploy.
 Перед началом изменений агент пишет здесь одну строку и коммитит в `main` (только этот файл, `[skip ci]`); в конце
 работы удаляет её. Строка старше 3 часов считается брошенной.
 - ChatGPT, 23:28 (11.12), план: пульт Bybit Demo, совместимость отчёта Autolab, архив разовых workflow и выкладка Railway.
