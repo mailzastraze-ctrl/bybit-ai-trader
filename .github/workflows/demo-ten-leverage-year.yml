@@ -1,0 +1,128 @@
+name: demo-ten-leverage-year
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/demo-ten-leverage-year.yml']
+  workflow_dispatch:
+concurrency:
+  group: demo-ten-leverage-year
+  cancel-in-progress: true
+permissions:
+  contents: read
+  id-token: write
+  actions: read
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Freeze exact ten approvals
+        run: |
+          mkdir -p work
+          git show HEAD:config/demo-approvals.json > work/approvals.json
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("work")
+          j=json.loads((p/"approvals.json").read_text())
+          expected=["MNT","VET","ARPA","BNB","1000000MOG","SIGN","RAYDIUM","CORE","DEXE","WAL"]
+          assert set(j["approved"])=={s+"/USDT:USDT" for s in expected}
+          pairs={}
+          for s in expected:
+              k=s+"/USDT:USDT"
+              c=next(c for c in j["coins"][k] if c["id"]==j["approved"][k])
+              pairs[k]=[dict(c)]
+          (p/"inventory.json").write_text(json.dumps({"pairs":pairs}))
+          print("FROZEN",[(k,v[0]["id"],v[0]["timeframe"]) for k,v in pairs.items()])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-ten-inventory
+          path: work/inventory.json
+  data:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0,1,2]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography
+      - uses: actions/download-artifact@v4
+        with:
+          name: demo-ten-inventory
+          path: work
+      - name: Acquire native and hourly execution history with funding
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("research/top25-exam/data.py")
+          s=p.read_text()
+          def rep(a,b):
+              global s
+              assert s.count(a)==1,a
+              s=s.replace(a,b)
+          rep("datetime(2026,12,9,tzinfo=timezone.utc)","datetime(2026,12,11,tzinfo=timezone.utc)")
+          rep('END-launch<PRO["gates"]["minHistoryDays"]*D','END-launch<180*D')
+          rep('tfset=sorted({c["timeframe"] for c in pairs[p]})','tfset=sorted({c["timeframe"] for c in pairs[p]}|{"1h"})')
+          rep('"tiers":tiers,"coverage":coverage','"tiers":tiers,"coverage":coverage,"qty":row.get("lotSizeFilter") or {}')
+          rep('rc=subprocess.run(["node","research/top25-exam/exam.js",p,str(C),"work/inventory.json","work/results"]).returncode','rc=0')
+          rep('for f in P("work/native").glob(p.split("/")[0]+"_USDT_USDT__*.json"):f.unlink()','pass')
+          p.write_text(s)
+          PY
+          python -m py_compile research/top25-exam/data.py
+          python research/top25-exam/data.py ${{ matrix.shard }} 3
+          if find work/results -name '*.error.json' | grep -q .; then cat work/results/*.error.json; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-ten-native-${{ matrix.shard }}
+          path: work/native/
+          retention-days: 7
+  replay:
+    needs: [inventory,data]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - uses: actions/download-artifact@v4
+        with:
+          name: demo-ten-inventory
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: demo-ten-native-*
+          merge-multiple: true
+          path: work/native
+      - run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("research/top25-exam/top9-pooled-replay.js")
+          s=p.read_text()
+          def rep(a,b):
+              global s
+              assert s.count(a)==1,a
+              s=s.replace(a,b)
+          rep("if(data.length!==9)throw Error('expected all 9');","if(data.length!==10)throw Error('expected all 10');")
+          rep("const rows=[simulate(first,7,1,'staggered'),simulate(common,7,1,'common'),simulate(first,7,2,'staggered stress2'),simulate(first,1,1,'staggered 1x')];","const start=end-365*D; const rows=[]; for(let lev=1;lev<=10;lev++){rows.push(simulate(start,lev,1,'annual'));rows.push(simulate(start,lev,2,'annual stress2'));}")
+          rep("const first=Math.ceil(Math.max(d.t[500]+iv,h.t[0],fund.t[0])/D)*D;","const first=Math.ceil(Math.max(d.t[500]+iv,h.t[0],fund.t[0],c.annual_replay?.start||0)/D)*D;")
+          rep("const locked=[...pos.values()].reduce((z,p)=>z+p.margin,0),lv=Math.min(lev,x.levMax);","const locked=[...pos.values()].reduce((z,p)=>z+p.margin,0),lv=Math.min(lev,x.levMax); if(lv<lev)cap++;")
+          rep("const years=(end-start)/D/365,ret=","if(curve.length)curve[curve.length-1][1]=wallet; months[new Date(end-1).toISOString().slice(0,7)]=wallet; const years=(end-start)/D/365,ret=")
+          p.with_name("demo-ten-leverage-year.js").write_text(s)
+          PY
+          node --check research/top25-exam/demo-ten-leverage-year.js
+      - run: node research/top25-exam/demo-ten-leverage-year.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: demo-ten-leverage-result
+          path: work/final/
+          retention-days: 30
