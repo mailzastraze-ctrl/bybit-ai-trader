@@ -9,7 +9,7 @@ from aitrader.web.names import names
 
 
 def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool, loaded: bool,
-             config: dict, equity: float | None = None) -> dict:
+             config: dict, equity: float | None = None, approvals: dict | None = None) -> dict:
     current = {
         (trade.get("enter_tag"), trade["pair"]): trade for trade in (positions or [])
         if isinstance(trade, dict) and trade.get("pair")
@@ -20,6 +20,8 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
     leverage = min(EQUAL_DEMO_LEVERAGE, float(config.get("aitrader", {}).get("max_leverage", EQUAL_DEMO_LEVERAGE)))
     state = "offline" if not bot_up else "paused" if manifest.entries_paused else "syncing" if not loaded else "ready"
     labels = names(reg)
+    frozen_names = {(r.get("id"), pair): r.get("name") for pair, rows in (approvals or {}).get("coins", {}).items()
+                    for r in rows if r.get("strategy") == "external_frozen"}
     rows = []
 
     def assignment(sid: str | None, pair: str, sleeve, admits_entry: bool, position: dict | None) -> dict:
@@ -27,7 +29,7 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
         owner = OWNER_DEMO.get(sid)
         if owner and (pair != owner[0] or sleeve is None or sleeve.timeframe != owner[1]):
             owner = None
-        method = owner[2] if owner else label.get("method") or sid or "Позиция без стратегии"
+        method = owner[2] if owner else frozen_names.get((sid, pair)) or label.get("method") or sid or "Позиция без стратегии"
         experimental = sleeve is not None and sleeve.family == "demo14_frozen"
         if experimental:
             method = "Эксперимент (экзамен не пройден): " + coin_name(pair)

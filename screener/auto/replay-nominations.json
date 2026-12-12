@@ -1,0 +1,37 @@
+{
+  "nominations": [
+    {
+      "source": "bybit",
+      "parent": "bde4b67f49bcf2",
+      "g": {
+        "v": 1,
+        "kind": "rule",
+        "pair": "MNT/USDT:USDT",
+        "tf": "2h",
+        "rule": "macd",
+        "params": {
+          "fast": 16,
+          "slow": 58,
+          "signal": 10,
+          "zero": 1
+        },
+        "filters": {
+          "htf": 0,
+          "vol": 0,
+          "session": 0,
+          "weekend": 0,
+          "event": 0,
+          "side": 0,
+          "adx": 0,
+          "btc": 0
+        },
+        "risk": {
+          "sl": 2,
+          "tp": 1.5,
+          "tr": 3,
+          "hold": 0
+        }
+      }
+    }
+  ]
+}

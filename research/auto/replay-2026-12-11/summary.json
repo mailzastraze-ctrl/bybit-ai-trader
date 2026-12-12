@@ -1,0 +1,26 @@
+{
+  "id": "replay-2026-12-11",
+  "reserves": 14,
+  "incumbents": 10,
+  "evaluated": 277,
+  "r2": 71,
+  "fixedR2": 25,
+  "reserveExactR2": 4,
+  "winner": {
+    "name": "MNT MACD 16/58/10 · 2h",
+    "key": "020310362c6165",
+    "parentPF": 2.309,
+    "pf": 2.74,
+    "parentDD": 12.4,
+    "dd": 8.45,
+    "tpm": 6.88,
+    "net": 91.42,
+    "stressPF": 1.879
+  },
+  "short": [
+    "CAKE",
+    "ETHFI",
+    "ATH"
+  ],
+  "submitted": 332
+}

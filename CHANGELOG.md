@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-12 — Focused Demo console and native Autolab replay
+
+The Demo view shows trading results and the confirmed portfolio. Strategies open with the admitted roster, and the reserve filter shows historical exam passes. Legacy reports and diagnostics are accessible in Archive. Autolab shows the published cycle and the replay results, with the trial breakdown and benchmark available on demand.
+
+The first replay used 24 frozen configurations on 15 Bybit markets. Four reserve configurations passed R2, all on MNT. The existing archive lacked MNT data in production. Autolab now fetches that market from Bybit, nominates one validated derivative for the standard cycle and keeps replay trials separate from the blind comparison. The sealed family ledger, maturity, trading configuration and all research thresholds are preserved.
+
 ## 2026-12-11 — Control room: Demo roster and Autolab results
 
 The overview puts the live manifest first, with separate entry and position statuses and direct links to each strategy's chart and history. Missing position data is marked as unavailable. The Autolab card displays the paired benchmark, the blind comparison on the sealed tail, and portfolio and forward outcomes. Detailed research reports are in the Laboratory tab. Imported SOL, ETHFI and XRP charts are available as archived experiments with the failed exam status and the same entry permissions. Five completed one-off workflow wrappers are in the Git archive.

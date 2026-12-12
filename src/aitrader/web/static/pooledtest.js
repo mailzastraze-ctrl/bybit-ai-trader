@@ -12,7 +12,7 @@
   const pc = (v) => v == null ? "—" : nf(v, 1) + " %";
 
   async function load(force) {
-    if (!force && !["lab", "overview"].includes(S.tab)) return;
+    if (!force && S.tab !== "archive") return;
     if (!force && Date.now() - X.at < 5 * 60e3 && X.d) return render();
     X.at = Date.now();
     try {
@@ -97,7 +97,7 @@
     if (ov && !$("#ptOverview")) ov.insertAdjacentHTML("beforebegin", `<section class="card c12" data-tab="overview">
       <h2>Портфельный тест · общий кошелёк <span class="sub">11 стратегий демо, 1/11 капитала, 7x, депозит 1 000 USDT</span></h2>
       <div id="ptOverview"><div class="empty">Загрузка…</div></div></section>`);
-    if (lb && !$("#ptLab")) lb.insertAdjacentHTML("beforebegin", `<section class="card c12" data-tab="lab">
+    if (lb && !$("#ptLab")) lb.insertAdjacentHTML("beforebegin", `<section class="card c12" data-tab="archive">
       <h2>Портфельный тест · общий кошелёк <span class="sub">11 стратегий без BEL, 1 000 USDT, плечи 1–7x</span></h2>
       <div id="ptLab"><div class="empty">Загрузка…</div></div></section>`);
     const C = window.Classic;
@@ -107,7 +107,7 @@
       C.render = function () { Rd(); try { render(); } catch (e) { console.warn("PooledTest", e); } };
       C.__pooled = true;
     }
-    if (["lab", "overview"].includes(S.tab)) load(true).catch(() => {});
+    if (S.tab === "archive") load(true).catch(() => {});
   }
 
   window.PooledTest = {load, render};

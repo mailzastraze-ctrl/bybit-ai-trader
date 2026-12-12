@@ -167,7 +167,7 @@ function cold(index, g) {
   return g.kind === 'rule' && dead(index.get(`${g.pair}|${g.tf}|${g.kind}`));
 }
 
-function plan(state, proto, assets, budget, seed, known, patterns, regions = new Map(), examined = new Set()) {
+function plan(state, proto, assets, budget, seed, known, patterns, regions = new Map(), examined = new Set(), replay = []) {
   const rnd = L.mulberry32(seed);
   const S = proto.search;
   const pool = assets.filter((a) => a.discOk);
@@ -182,11 +182,11 @@ function plan(state, proto, assets, budget, seed, known, patterns, regions = new
     if (grp === 'guided' || grp === 'transfer') {
       const family = G.family(g), n = plannedByFamily.get(family) || 0;
       if (examined.has(family) || n >= familyBudget) return false;
-      if (cold(regions, g) && L.seedOf(seed, k, 'probe') % 10 !== 0) return false;
+      if (op !== 'replay' && cold(regions, g) && L.seedOf(seed, k, 'probe') % 10 !== 0) return false;
       plannedByFamily.set(family, n + 1);
     }
     seen.add(k);
-    items.push({ g, k, op, grp, parent: parent || null });
+    items.push({ g, k, op, grp: op === 'replay' ? 'replay' : grp, parent: parent || null });
     cnt[grp]++;
     return true;
   };
@@ -236,11 +236,16 @@ function plan(state, proto, assets, budget, seed, known, patterns, regions = new
     }
   }
   const nG = budget - cnt.control - cnt.explore - cnt.transfer;
+  for (const { g, parent } of replay) {
+    if (cnt.guided >= nG) break;
+    if (byPair.has(g.pair)) push(g, 'replay', 'guided', parent);
+  }
   const pats = {};
   for (const [p, list] of Object.entries(patterns || {})) { const pos = list.filter((x) => x.t > 0); if (pos.length && byPair.has(p)) pats[p] = pos; }
   const leads = Object.entries(pats).flatMap(([pair, list]) => list.map(pat => ({ pair, pat })))
     .sort((a, b) => b.pat.t - a.pat.t || a.pair.localeCompare(b.pair));
   for (const { pair, pat } of leads.slice(0, Math.ceil(nG / 8))) {
+    if (cnt.guided >= nG) break;
     push(fromPattern(rnd, pat, pair, chooser(state, rnd, { pair, tf: pat.tf })), 'pattern', 'guided');
   }
   const guidedRandom = () => {
