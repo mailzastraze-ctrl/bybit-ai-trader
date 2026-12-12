@@ -1,0 +1,111 @@
+name: top9-pooled-replay
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/top9-pooled-replay.yml']
+  workflow_dispatch:
+concurrency:
+  group: top9-pooled-replay
+  cancel-in-progress: true
+permissions:
+  contents: read
+  id-token: write
+  actions: read
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: champion-enhancement-inventory
+          run-id: 48895947766
+          github-token: ${{ github.token }}
+          path: work
+      - name: Freeze exact top nine from the published ranking
+        run: |
+          python - <<'PY'
+          import pathlib,json
+          p=pathlib.Path("work/inventory.json")
+          a=json.loads(p.read_text())
+          names=["MNT","VET","1000000MOG","SKL","CHZ","ETHFI","CAKE","UMA","ATH"]
+          a["pairs"]={k+"/USDT:USDT":a["pairs"][k+"/USDT:USDT"] for k in names}
+          assert len(a["pairs"])==9 and all(len(v)==1 for v in a["pairs"].values())
+          p.write_text(json.dumps(a))
+          print("FROZEN",[(k,v[0]["id"],v[0]["timeframe"]) for k,v in a["pairs"].items()])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: top9-inventory
+          path: work/inventory.json
+  data:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0,1,2]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography
+      - uses: actions/download-artifact@v4
+        with:
+          name: top9-inventory
+          path: work
+      - name: Acquire native and hourly execution history with funding
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("research/top25-exam/data.py")
+          s=p.read_text()
+          def rep(a,b):
+              global s
+              assert s.count(a)==1,a
+              s=s.replace(a,b)
+          rep("datetime(2026,12,9,tzinfo=timezone.utc)","datetime(2026,12,11,tzinfo=timezone.utc)")
+          rep('END-launch<PRO["gates"]["minHistoryDays"]*D','END-launch<180*D')
+          rep('tfset=sorted({c["timeframe"] for c in pairs[p]})','tfset=sorted({c["timeframe"] for c in pairs[p]}|{"1h"})')
+          rep('"tiers":tiers,"coverage":coverage','"tiers":tiers,"coverage":coverage,"qty":row.get("lotSizeFilter") or {}')
+          rep('rc=subprocess.run(["node","research/top25-exam/exam.js",p,str(C),"work/inventory.json","work/results"]).returncode','rc=0')
+          rep('for f in P("work/native").glob(p.split("/")[0]+"_USDT_USDT__*.json"):f.unlink()','pass')
+          p.write_text(s)
+          PY
+          python -m py_compile research/top25-exam/data.py
+          python research/top25-exam/data.py ${{ matrix.shard }} 3
+          if find work/results -name '*.error.json' | grep -q .; then cat work/results/*.error.json; exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: top9-native-${{ matrix.shard }}
+          path: work/native/
+          retention-days: 7
+  replay:
+    needs: [inventory,data]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - uses: actions/download-artifact@v4
+        with:
+          name: top9-inventory
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: top9-native-*
+          merge-multiple: true
+          path: work/native
+      - run: node --check research/top25-exam/top9-pooled-replay.js
+      - run: node research/top25-exam/top9-pooled-replay.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: top9-pooled-result
+          path: work/final/
+          retention-days: 30
