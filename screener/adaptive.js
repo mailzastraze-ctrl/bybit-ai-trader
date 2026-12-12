@@ -118,7 +118,7 @@ function makeReplay(root, market, costs) {
       signalsAt = i => byBar[i] ? versions[byBar[i] - 1] : base;
     }
     const settings = {...S.settings(root.exits, d), leverage, funding: true, liquidation: true,
-      maxBars: root.exits.hold || 500, timeExitAtOpen: !!root.exits.hold_at_open,
+      maxBars: root.exits.hold ?? 500, timeExitAtOpen: !!root.exits.hold_at_open,
       direction: root.sides?.length === 1 ? root.sides[0] : 'both',
       // Taker charged at both ends and 5 bp or the calibrated fill haircut per side.
       takerFee: 100 * costs.fee * stress, makerFee: 100 * costs.fee * stress, tpMaker: false,

@@ -91,6 +91,11 @@ def review(s, reg: Registry, book: adaptive.AdaptiveBook, cutoff, market=None) -
     for pair, root in book.roots.items():
         snapshot = cost_snapshot(reg, pair, book, cutoff)
         data = market.history(pair, [root["timeframe"]], at, s.state_dir / "adaptive-market", book.leverage)
+        wallet_items.append({"row": {"root": root, "current": current[pair]}, "market": data,
+                             "costs": snapshot})
+        if pair not in book.adaptable:
+            decisions[pair] = {"pass": False, "reason": "owner_fixed_recipe", "modeled_costs": snapshot}
+            continue
         row = {"root": root, "current": current[pair], "variants": [root, *choices(root)]}
         payload = {"row": row, "market": data, "costs": snapshot, "cutoff": at, "leverage": book.leverage}
         fit = run_engine(s.app_dir, payload | {"mode": "select", "window": book.window})
@@ -123,8 +128,7 @@ def review(s, reg: Registry, book: adaptive.AdaptiveBook, cutoff, market=None) -
                 changes[pair] = candidate["params"]
                 begin_times.append(begin)
         decisions[pair] = result | {"modeled_costs": comparison_costs}
-        wallet_items.append({"row": {"root": root, "current": current[pair]}, "market": data,
-                             "costs": comparison_costs})
+        wallet_items[-1]["costs"] = comparison_costs
     wallet = None
     if changes:
         proposed_items = [x | {"row": x["row"] | {"current": x["row"]["current"] | {
@@ -165,6 +169,7 @@ def main() -> None:
     s = get_settings()
     reg = Registry(s.registry_path)
     market = BybitMarket()
+    log.info("Rolling Bybit Demo review worker started")
     while True:
         try:
             roster = adaptive.book(demo_approvals.snapshot(s.config_dir), read_json(s.config_dir / "trade.json", {}))
@@ -172,6 +177,8 @@ def main() -> None:
                 cutoff = month(utcnow())
                 if not reg.one("SELECT 1 FROM adaptive_runs WHERE book = ? AND month = ?",
                                (roster.identity, ms(cutoff))) and memguard.wait_for_headroom(320, timeout_s=1):
+                    log.info("Rolling Demo review %s: %s strategies eligible for parameter updates, %s in roster",
+                             cutoff.strftime("%Y-%m"), len(roster.adaptable), len(roster.roots))
                     review(s, reg, roster, cutoff, market)
         except Exception as error:  # noqa: BLE001 – a failed research task is retried and cannot block the bot
             log.warning("Adaptive Demo research deferred: %s", error)

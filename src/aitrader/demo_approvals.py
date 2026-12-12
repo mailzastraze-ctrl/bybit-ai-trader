@@ -31,3 +31,17 @@ def pass_history(screen: dict, seed: dict | None = None) -> dict:
                     history[row["id"]] = {"at": at, "run_id": exam.get("run_id"),
                                           "result": {k: v for k, v in row.items() if k != "curve"}}
     return history
+
+
+def year_experiment(row: dict, doc: dict, config: dict) -> bool:
+    """The owner's five exact allowances use their own route, with no research promotion."""
+    from aitrader.families import demo_year
+
+    record = doc.get("year_experiment") or {}
+    exchange = config.get("exchange") or {}
+    return (exchange.get("name") == "bybit" and exchange.get("demo_trading") is True
+            and record.get("profile") == demo_year.PROFILE and bool(record.get("owner_decision"))
+            and record.get("approved") == demo_year.APPROVED
+            and row.get("admission") == "owner_demo_experiment"
+            and row.get("research_status") == "failed" and row.get("beats_luck") is False
+            and demo_year.to_params(row) is not None)

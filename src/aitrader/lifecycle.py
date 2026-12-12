@@ -791,7 +791,7 @@ class Lifecycle:
                                           sides=r.get("sides") or ["long", "short"], timeframe=self.strategy_tf(r)))
                     live_ids.add(tag)
         return Manifest(sleeves=sleeves, entries_paused=paused,
-                        capital_slots=adaptive.CAPITAL_SLOTS if roster else None)
+                        capital_slots=len(roster.roots) if roster else None)
 
     # ------------------------------------------------------------------ coin desks (owner, 2026-11-23)
     DESK_POOL = ("validated", "exploratory", "exploration", "incubation", "eligible", "production")
@@ -1084,6 +1084,7 @@ class Lifecycle:
         demo_config = read_json(self.s.config_dir / "trade.json", {})
         from aitrader.families.demo14 import NAME as DEMO14_NAME
         from aitrader.families.demo14 import to_params as exact_demo14_params
+        from aitrader.families.demo_year import NAME as DEMO_YEAR_NAME
 
         for pair, sid in approved.items():
             c = next((r for r in uni.get(pair) or [] if isinstance(r, dict) and r.get("id") == sid), None)
@@ -1097,8 +1098,10 @@ class Lifecycle:
                 and demo_config.get("exchange", {}).get("demo_trading") is True
                 and exact_demo14_params(c) is not None
             )
-            green = c is not None and c.get("beats_luck") is True and c.get("family") != DEMO14_NAME
-            if (c is None or c.get("pair") != pair or not (green or is_experiment)
+            year_experiment = c is not None and demo_approvals.year_experiment(c, doc, demo_config)
+            green = (c is not None and c.get("beats_luck") is True
+                     and c.get("family") not in {DEMO14_NAME, DEMO_YEAR_NAME})
+            if (c is None or c.get("pair") != pair or not (green or is_experiment or year_experiment)
                     or c.get("timeframe") not in BOT_TIMEFRAMES):
                 raise ValueError(f"Invalid approval for {pair}: {sid}")
             if pair in excluded or tradfi.is_tradfi(pair) or not pair.endswith("/USDT:USDT"):

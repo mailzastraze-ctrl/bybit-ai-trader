@@ -105,7 +105,7 @@ class Manifest:
             updated=d.get("updated", ""),
             version=int(d.get("version", 1)),
             entries_paused=bool(d.get("entries_paused", False)),
-            capital_slots=5 if d.get("capital_slots") == 5 else None,
+            capital_slots=d.get("capital_slots") if d.get("capital_slots") in (5, 10) else None,
         )
 
     @classmethod

@@ -9,6 +9,7 @@ from pathlib import Path
 import pytest
 
 from aitrader import demo_approvals, tradfi
+from aitrader.families import demo_year
 from aitrader.families.demo14 import candidate_rows
 from aitrader.families.external import MODELS
 from aitrader.lifecycle import Lifecycle
@@ -25,8 +26,8 @@ TEN = {"SKL/USDT:USDT": "uni-eb6b2d45c0", "VET/USDT:USDT": "uni-0050e75726", "OG
        "CHZ/USDT:USDT": "uni-37e8f3e735", "ZEC/USDT:USDT": "uni-2aa1811082", "BNB/USDT:USDT": "uni-9a82e0b46f",
        "SUI/USDT:USDT": "uni-b5a61aa27d"}
 EXPERIMENTS = {r["pair"]: r["id"] for r in candidate_rows()}
-REMOVED = {**EXPERIMENTS, "SUI/USDT:USDT": TEN["SUI/USDT:USDT"]}
-ROSTER = {p: sid for p, sid in {**TEN, "MNT/USDT:USDT": NEW_MNT}.items() if p not in REMOVED}
+REMOVED = {**EXPERIMENTS, **{p: sid for p, sid in TEN.items() if p not in demo_year.ORIGINALS}}
+ROSTER = demo_year.ORIGINALS | demo_year.APPROVED
 
 
 @pytest.fixture
@@ -41,7 +42,7 @@ def env(tmp_path, monkeypatch):
     tradfi._apply({})
 
 
-def test_only_mnt_changed_the_other_ten_and_7x_stay():
+def test_exact_owner_roster_and_7x():
     doc = json.loads((ROOT / "config" / "demo-approvals.json").read_text())
     assert doc["approved"] == ROSTER
     assert doc["experimental"]["approved"] == {}
@@ -60,7 +61,7 @@ def test_only_mnt_changed_the_other_ten_and_7x_stay():
     assert MODELS[int(p["ext_model"])] == "macd_adx" and (p["sl_atr"], p["lab_tp"], p["lab_trail"], p["max_hold"]) == (2, 2, 3, 500)
 
 
-def test_manifest_admits_the_eleven_and_an_open_old_mnt_trade_keeps_its_own_rules(env):
+def test_manifest_admits_ten_and_an_open_old_mnt_trade_keeps_its_own_rules(env):
     s, reg = env
     life = Lifecycle(Settings(data_dir=s.data_dir, app_dir=ROOT), reg)
     # the old MNT strategy is known to the registry (it traded) and holds an open trade
@@ -68,7 +69,7 @@ def test_manifest_admits_the_eleven_and_an_open_old_mnt_trade_keeps_its_own_rule
     man = life.build_manifest([{"enter_tag": OLD_MNT, "pair": "MNT/USDT:USDT"}], set(), False)
     entry = {(p, x.id) for x in man.sleeves if x.accept_entries for p in x.pairs}
     assert entry == set(ROSTER.items())
-    assert len(man.entry_pairs()) == 10
+    assert len(man.entry_pairs()) == 10 and man.capital_slots == 10
     for pair, sid in REMOVED.items():
         assert pair not in man.entry_pairs()
         assert man.by_id(sid) is None or not man.by_id(sid).accept_entries
@@ -83,6 +84,7 @@ def test_manifest_admits_the_eleven_and_an_open_old_mnt_trade_keeps_its_own_rule
 def test_experiment_does_not_generalize_research_gate(env, monkeypatch, corrupt):
     s, reg = env
     doc = json.loads((ROOT / "config" / "demo-approvals.json").read_text())
+    doc.pop("adaptive", None)
     pair = "SOL/USDT:USDT"
     row = doc["coins"][pair][0]
     doc["approved"][pair] = row["id"]
@@ -115,3 +117,26 @@ def test_removed_strategy_retains_open_position_exit_rules(env, pair, sid):
     assert held.params == frozen["params"] and held.timeframe == row["timeframe"]
     assert pair not in man.entry_pairs()
     assert set(man.entry_pairs()) == set(ROSTER)
+
+
+@pytest.mark.parametrize("candidate", demo_year.candidate_rows(), ids=lambda row: row["pair"])
+def test_year_recipe_keeps_exact_exits_and_has_no_research_pass(candidate, env):
+    from aitrader import adaptive
+    from aitrader.util import read_json
+
+    s, reg = env
+    doc = demo_approvals.snapshot(s.config_dir)
+    trade = read_json(s.config_dir / "trade.json")
+    live = Lifecycle(s, reg).build_manifest([], set(), False)
+    row = next(x for x in doc["coins"][candidate["pair"]] if x["id"] == candidate["id"])
+    sleeve = live.owner_of(candidate["pair"])
+    assert sleeve.id == candidate["id"] and sleeve.timeframe == candidate["timeframe"]
+    x = candidate["exits"]
+    assert (sleeve.params["sl_atr"], sleeve.params["lab_tp"], sleeve.params["lab_trail"]) == (x["sl"], x["tp"], x["tr"])
+    assert sleeve.params["max_hold"] == (x["hold"] or 500)
+    assert demo_year.unlimited_hold(sleeve.id) is (x["hold"] == 0)
+    assert demo_approvals.year_experiment(row, doc, trade)
+    assert not demo_approvals.year_experiment(row, doc, trade | {"exchange": {"name": "bybit", "demo_trading": False}})
+    assert not demo_approvals.year_experiment(row | {"exits": x | {"sl": x["sl"] + 0.1}}, doc, trade)
+    assert set(adaptive.book(doc, trade).adaptable) == set(demo_year.ORIGINALS)
+    assert row["id"] not in demo_approvals.pass_history({}, doc)

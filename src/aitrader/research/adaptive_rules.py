@@ -10,7 +10,7 @@ import subprocess
 from datetime import UTC, datetime
 from pathlib import Path
 
-from aitrader.families import get_family
+from aitrader.families import demo_year, get_family
 from aitrader.research import screen
 
 FAMILY = {
@@ -37,6 +37,8 @@ def ms(t: datetime) -> int:
 
 
 def live_params(recipe: dict) -> dict | None:
+    if recipe.get("family") == demo_year.NAME:
+        return demo_year.to_params(recipe)
     rule = recipe.get("strategy")
     if rule not in FAMILY or recipe.get("family") != FAMILY[rule]:
         return None

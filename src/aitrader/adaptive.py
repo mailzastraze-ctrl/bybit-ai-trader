@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
+from aitrader import demo_approvals
+from aitrader.families import demo_year
 from aitrader.manifest import Manifest, manifest_loaded
 from aitrader.registry import Registry
 from aitrader.research.adaptive_market import TIMEFRAMES
@@ -25,6 +27,7 @@ class AdaptiveBook:
     window: int
     roots: dict[str, dict]
     leverage: float
+    adaptable: frozenset[str]
 
 
 def book(doc: dict, trade_config: dict) -> AdaptiveBook | None:
@@ -40,26 +43,41 @@ def book(doc: dict, trade_config: dict) -> AdaptiveBook | None:
     ids = doc.get("approved")
     window = settings.get("window_months")
     if (settings.get("protocol") != 1 or window not in (6, 12, 24)
-            or not isinstance(ids, dict) or len(ids) != CAPITAL_SLOTS
-            or len(set(ids.values())) != CAPITAL_SLOTS or not settings.get("portfolio_exam")):
+            or not isinstance(ids, dict) or not settings.get("portfolio_exam")):
+        return None
+    profile = settings.get("profile")
+    if profile == demo_year.PROFILE and ids == (demo_year.ORIGINALS | demo_year.APPROVED):
+        adaptable = frozenset(demo_year.ORIGINALS)
+    elif profile is None and len(ids) == CAPITAL_SLOTS and len(set(ids.values())) == CAPITAL_SLOTS:
+        adaptable = frozenset(ids)
+    else:
         return None
     leverage = min(leverage, EQUAL_DEMO_LEVERAGE)
     roots = {}
     for pair, sid in sorted(ids.items()):
         rows = (doc.get("coins") or {}).get(pair, [])
         row = next((r for r in rows if r.get("id") == sid and r.get("pair") == pair), None)
-        if row is None or row.get("beats_luck") is not True or row.get("admission") == "owner_demo_experiment":
+        if row is None or row.get("timeframe") not in TIMEFRAMES or not pair.endswith("/USDT:USDT"):
             return None
-        exam = row.get("adaptive_exam") or {}
-        if (row.get("timeframe") not in TIMEFRAMES or not pair.endswith("/USDT:USDT")
-                or exam.get("strict_pass") is not True or exam.get("independent_forward") is not True
-                or not exam.get("evidence") or live_params(row) is None or not choices(row)):
-            return None
+        if pair not in adaptable:
+            if not demo_approvals.year_experiment(row, doc, trade_config):
+                return None
+        else:
+            if row.get("beats_luck") is not True or row.get("admission") == "owner_demo_experiment":
+                return None
+            if profile is None:
+                exam = row.get("adaptive_exam") or {}
+                if (exam.get("strict_pass") is not True or exam.get("independent_forward") is not True
+                        or not exam.get("evidence")):
+                    return None
+            if live_params(row) is None or not choices(row):
+                return None
         roots[pair] = row
     proof = {p: {k: row[k] for k in ("id", "family", "strategy", "timeframe", "params", "exits")}
              for p, row in roots.items()}
-    identity = stable_hash({"protocol": 1, "window": window, "roots": proof, "leverage": leverage})
-    return AdaptiveBook(identity, window, roots, float(leverage))
+    identity = stable_hash({"protocol": 1, "profile": profile, "window": window, "roots": proof,
+                            "leverage": leverage, "adaptable": sorted(adaptable)})
+    return AdaptiveBook(identity, window, roots, float(leverage), adaptable)
 
 
 def current_configs(reg: Registry, roster: AdaptiveBook) -> dict[str, dict]:
@@ -91,6 +109,8 @@ def _promote(conn, roster, cutoff, current, blocked, now):
         return
     changes = []
     for pair, params in decisions["changes"].items():
+        if pair not in roster.adaptable:
+            raise ValueError(f"{pair}: this strategy's parameters are fixed by the owner")
         root = roster.roots[pair]
         if not any(r["params"] == params for r in [root, *choices(root)]):
             raise ValueError(f"{pair}: attempted update outside the approved strategy")

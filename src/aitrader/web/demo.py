@@ -1,6 +1,7 @@
 """Read model for the bot's live assignments, shared by the Overview and Coins pages."""
 
 from aitrader.desks import coin_name
+from aitrader.families import demo_year
 from aitrader.lifecycle import OWNER_DEMO
 from aitrader.manifest import Manifest
 from aitrader.perf import entry_filled
@@ -30,7 +31,7 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
         if owner and (pair != owner[0] or sleeve is None or sleeve.timeframe != owner[1]):
             owner = None
         method = owner[2] if owner else frozen_names.get((sid, pair)) or label.get("method") or sid or "Позиция без стратегии"
-        experimental = sleeve is not None and sleeve.family == "demo14_frozen"
+        experimental = sleeve is not None and sleeve.family in {"demo14_frozen", demo_year.NAME}
         if experimental:
             method = "Эксперимент (экзамен не пройден): " + coin_name(pair)
         return {

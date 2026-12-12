@@ -178,3 +178,30 @@ def test_node_replay_keeps_entry_version_exit_and_marks_unclosed_trade():
 
     # The actual worker entry point accepts a whole screen batch on native input.
     assert run_engine(ROOT, {"mode": "screen", "rows": []}) == []
+
+
+def test_exact_year_signals_match_the_native_replay():
+    import shutil
+
+    import numpy as np
+    import pandas as pd
+
+    from aitrader.families import demo_year
+
+    if not shutil.which("node"):
+        pytest.skip("Node is required for the execution parity check")
+    rng = np.random.default_rng(20261212)
+    c = 100 * np.exp(rng.normal(0, 0.015, 1100).cumsum())
+    o = np.r_[c[0], c[:-1]]
+    data = {"o": o, "h": np.maximum(o, c) * 1.003, "l": np.minimum(o, c) * 0.997,
+            "c": c, "v": np.full(len(c), 1000)}
+    columns = {"o": "open", "h": "high", "l": "low", "c": "close", "v": "volume"}
+    for row in demo_year.candidate_rows():
+        interval = int(row["timeframe"][0]) * 3_600_000
+        t = 1767225600000 + np.arange(len(c)) * interval
+        df = pd.DataFrame({columns[key]: x for key, x in data.items()})
+        df["date"] = pd.to_datetime(t, unit="ms", utc=True)
+        market = {"candles": {row["timeframe"]: {key: a.tolist() for key, a in data.items()} | {"t": t.tolist()}},
+                  "funding": {"t": [int(t[0])], "r": [0.]}}
+        assert adaptive_worker._parity(ROOT, {"row": {"root": row}, "market": market,
+                                              "costs": {}, "cutoff": int(t[-1])}, row, int(t[500]))
