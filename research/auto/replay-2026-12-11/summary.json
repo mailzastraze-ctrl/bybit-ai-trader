@@ -7,7 +7,7 @@
   "fixedR2": 25,
   "reserveExactR2": 4,
   "winner": {
-    "name": "MNT MACD 16/58/10 · 2h",
+    "name": "MNT MACD 16/58/10 · 2h · отказ на R2 рабочего цикла",
     "key": "020310362c6165",
     "parentPF": 2.309,
     "pf": 2.74,
@@ -22,5 +22,16 @@
     "ETHFI",
     "ATH"
   ],
-  "submitted": 332
+  "submitted": 332,
+  "production": {
+    "run": 48918470694,
+    "cycle": 65,
+    "decision": "R2 fail",
+    "reason": "Deflated Sharpe",
+    "mntPBO": 0.635,
+    "r2": 25,
+    "queued": [
+      "XVG/USDT:USDT|1h|rule|macd"
+    ]
+  }
 }
