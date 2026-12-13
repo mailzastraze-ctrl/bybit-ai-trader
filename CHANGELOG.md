@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-13 — Demo: UMA back in the roster (owner's word; deploy)
+
+Owner, 13.12.2026 11:10 Oslo: «Также верни uma, на долгосрок это очень доходная стратегия.» The exact archived champion UMA Z-score 4h (`uni-5f012907f0`, len 10, entry 2.75, exit 1.25; stop 2.5 ATR, target 3R, trail 3 ATR) takes new entries again in the idle tenth share: ten strategies, 1/10 each, 7x with the liquidation-safe leverage of this morning. Stability scorecard of 13.12: UMA alone at 1x +36.6 % a year over 3.3 years, 11 of 13 quarters positive, drawdown 13.4 %, profit factor 4.4, ~7 trades a year (stop beyond the 7x liquidation price at 16 % of its entries – the new sizing gives those entries less leverage). It keeps its fixed recipe and is not part of the monthly parameter review (`demo_year.RETURNED`; `adaptive.book` admits it next to the four originals and the five experiments). The other nine, open positions and history are unchanged.
+
 ## 2026-12-13 — Control room: «Лаборатория паттернов» on the Автолаб tab (deploy, trading unchanged)
 
 `static/patternlab.js` shows the pattern lab from `research/patternlab/leaders.json` (pairs, rules tested, memory of tested rules, the fast kernel's parity and speed, the best rule of every coin × timeframe with its selection, holdout, last year, last 3 months and quarters; details on click) and the owner's desktop export of 13.12 (`owner-pc/summary.json`: 1 419 520 rules, 504 ranked, none at «Цель» or «Строгий», 30 history-download error records). Read straight from the repository; new runs need no restart. The stability scorecard now replays the demo portfolio with the liquidation-safe sizing deployed today (`live`), the previous plain 7x stays as a comparison (`plain7x`). Nothing trades.

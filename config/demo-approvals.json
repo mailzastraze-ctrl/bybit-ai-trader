@@ -18,7 +18,8 @@
     "RAYDIUM/USDT:USDT": "demo-year-raydium-v1",
     "CORE/USDT:USDT": "demo-year-core-v1",
     "DEXE/USDT:USDT": "demo-year-dexe-v1",
-    "WAL/USDT:USDT": "demo-year-wal-v1"
+    "WAL/USDT:USDT": "demo-year-wal-v1",
+    "UMA/USDT:USDT": "uni-5f012907f0"
   },
   "coins": {
     "SKL/USDT:USDT": [
@@ -1143,7 +1144,6 @@
       "SUI/USDT:USDT": "uni-b5a61aa27d",
       "SKL/USDT:USDT": "uni-eb6b2d45c0",
       "OG/USDT:USDT": "uni-70ec7b4d36",
-      "UMA/USDT:USDT": "uni-5f012907f0",
       "JST/USDT:USDT": "uni-a88461bdce",
       "CHZ/USDT:USDT": "uni-37e8f3e735",
       "ZEC/USDT:USDT": "uni-2aa1811082",
@@ -1171,5 +1171,13 @@
     "profile": "owner-2026-12-12-5plus5",
     "window_months": 12,
     "portfolio_exam": "owner Demo decision / research findings in PR #159"
+  },
+  "returned": {
+    "UMA/USDT:USDT": {
+      "id": "uni-5f012907f0",
+      "date": "2026-12-13",
+      "owner_decision": "Также верни uma, на долгосрок это очень доходная стратегия.",
+      "note": "fixed recipe, takes the idle tenth share; not in the monthly parameter review"
+    }
   }
 }

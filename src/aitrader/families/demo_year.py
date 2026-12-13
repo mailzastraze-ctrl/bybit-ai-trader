@@ -10,7 +10,10 @@ from aitrader.families.external import EXTERNAL, MODELS
 
 NAME = "demo_year_frozen"
 PROFILE = "owner-2026-12-12-5plus5"
-CAPITAL_SLOTS = 10  # VET's allocation stays unused after its removal from entries.
+CAPITAL_SLOTS = 10  # VET's allocation went unused after its removal from entries; UMA takes it since 13.12.
+# Owner 13.12.2026 11:10 Oslo: «Также верни uma, на долгосрок это очень доходная стратегия.» The exact archived champion
+# (Z-score 4h) trades again with its own fixed recipe; it is not part of the monthly parameter review.
+RETURNED = {"UMA/USDT:USDT": "uni-5f012907f0"}
 ORIGINALS = {
     "MNT/USDT:USDT": "uni-eb93b51347",
     "ARPA/USDT:USDT": "uni-0d81fda780",
