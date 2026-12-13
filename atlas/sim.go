@@ -284,7 +284,7 @@ func (p *tape) replay(signals []signal, cfg config, quarter int, model assumptio
 	out := audit{stats: newStats()}
 	lo, hi := p.quarter[quarter], p.quarter[quarter+1]
 	if mark {
-		out.daily = make([]float64, (hi-lo)/96+1)
+		out.daily = make([]float64, (hi-lo)/barsPerDay+1)
 		out.daily[0] = 1
 	}
 	d := float64(cfg.Entry.Side)
@@ -295,8 +295,8 @@ func (p *tape) replay(signals []signal, cfg config, quarter int, model assumptio
 			return
 		}
 		for markAt < until {
-			if (markAt-lo+1)%96 == 0 {
-				out.daily[(markAt-lo+1)/96] = out.stats.equity
+			if (markAt-lo+1)%barsPerDay == 0 {
+				out.daily[(markAt-lo+1)/barsPerDay] = out.stats.equity
 			}
 			markAt++
 		}
@@ -310,7 +310,7 @@ func (p *tape) replay(signals []signal, cfg config, quarter int, model assumptio
 		}
 		next(s.at)
 		stop, target := p.levels(s, d, cfg.Stop, cfg.Target)
-		hold := s.at + holds[cfg.Hold]*cfg.Frame/15
+		hold := s.at + holds[cfg.Hold]*cfg.Frame/baseMinutes
 		var raw float64
 		for i := s.at; i < hi; i++ {
 			bar := p.c[i]
@@ -333,8 +333,8 @@ func (p *tape) replay(signals []signal, cfg config, quarter int, model assumptio
 				if mark {
 					equity := out.stats.equity * max(0, 1+p.pnl(s.at, i, bar.C, d, model).net)
 					out.stats.mark(equity)
-					if (i-lo+1)%96 == 0 {
-						out.daily[(i-lo+1)/96] = equity
+					if (i-lo+1)%barsPerDay == 0 {
+						out.daily[(i-lo+1)/barsPerDay] = equity
 					}
 					markAt = i + 1
 				}

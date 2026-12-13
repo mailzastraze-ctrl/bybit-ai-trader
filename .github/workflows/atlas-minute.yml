@@ -1,0 +1,87 @@
+name: atlas-minute
+# Research only – the 1-minute pilot (owner, 13.12.2026: «смотрел и разбирал с самых малых таймфреймов, чуть ли не с 1м, и
+# смотрел годовую историю … закономерности которые постоянно повторяются»). Atlas 2.2 built on 1-minute candles
+# (-tags minute: frames 1–30 min, same catalogue, same costs incl. its slippage model) run as of six past quarter dates on
+# the year before each, its choices traded forward against random configurations – the time machine of
+# atlas-timemachine.yml at one minute. Writes research/atlas/{MINUTE.md,MINUTE.json}. Nothing trades.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/atlas-minute.yml']
+  workflow_dispatch:
+concurrency:
+  group: atlas-minute
+  cancel-in-progress: true
+permissions:
+  contents: write
+  id-token: write
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+  DATES: 2025-06-13,2025-09-13,2025-12-13,2026-03-13,2026-06-13,2026-09-13
+jobs:
+  run:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        symbols: ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: atlas/go.mod
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -q requests pyjwt cryptography
+      - run: cd atlas && go build -buildvcs=false -tags minute -o ../work-atlas .
+      - name: Relay to Bybit
+        run: |
+          python - <<'PY'
+          import os
+          from aitrader.research.labclient import LabClient
+          r = LabClient(os.environ["LAB_SERVER"], os.environ["GITHUB_RUN_ID"]).relay()
+          assert r, "relay unavailable"
+          base, token = r
+          print("::add-mask::" + token)
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"ATLAS_BYBIT_BASE={base}https://api.bybit.com\nATLAS_BYBIT_TOKEN={token}\n")
+          PY
+      - name: Atlas as of past dates, its choices traded forward
+        run: |
+          mkdir -p out
+          name=$(echo "${{ matrix.symbols }}" | tr ' ' '-')
+          ./work-atlas -timemachine "$DATES" -tm-symbols "${{ matrix.symbols }}" -budget 6291456 -workers 4 -tm-random 100 -tm-from 2024-06-13 \
+            -cache work/cache -out "out/tm-$name.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tm1m-${{ strategy.job-index }}
+          path: out/
+          retention-days: 3
+  report:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tm1m-*
+          merge-multiple: true
+          path: out
+      - name: Report
+        run: |
+          python3 research/atlas/timemachine.py out/*.json research/atlas/MINUTE.md
+          sed -i "1s/.*/# Минутный пилот: Atlas на 1-минутных свечах по прошлым датам и что было потом/" research/atlas/MINUTE.md
+      - name: Commit
+        run: |
+          git config user.name "aitrader-lab"
+          git config user.email "lab@users.noreply.github.com"
+          git add research/atlas/MINUTE.md research/atlas/MINUTE.json
+          git commit -q -m "atlas-minute: run ${GITHUB_RUN_ID} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*7)); done
+          exit 1

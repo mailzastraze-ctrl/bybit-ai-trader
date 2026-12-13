@@ -106,7 +106,7 @@ func examineFull(m *marketData, s examSpec) examResult {
 	end := m.Prices[n-1].T + barMS
 	r := examResult{Symbol: s.Symbol, ID: s.ID, Name: s.Name, Config: s.Config, From: dateMS(m.Prices[0].T), To: dateMS(end),
 		Rule: "owner-v2: PF ≥ 1.3, ≥ 70 % кварталов в плюсе, PF за год ≥ 1.2, ≥ 6 кварталов, просадка ≤ 35 %, худший квартал ≥ −15 %"}
-	r.Years = float64(n) / 96 / 365.25
+	r.Years = float64(n) / barsPerDay / 365.25
 	full := run(0, n, baseline)
 	r.Full = windowOf(m, full, 0, n)
 	r.Stress = windowOf(m, run(0, n, stressed), 0, n)
@@ -124,10 +124,10 @@ func examineFull(m *marketData, s examSpec) examResult {
 	for k := 0; ; k++ {
 		hiMS, loMS := monthsBack(end, 3*k), monthsBack(end, 3*k+3)
 		hi, lo := at(hiMS), at(loMS)
-		if hi <= signalWarmup*s.Config.Frame/15 {
+		if hi <= signalWarmup*s.Config.Frame/baseMinutes {
 			break
 		}
-		partial := lo < signalWarmup*s.Config.Frame/15
+		partial := lo < signalWarmup*s.Config.Frame/baseMinutes
 		lo = max(lo, 0)
 		w := windowOf(m, run(lo, hi, baseline), lo, hi)
 		w.Partial = partial
@@ -211,6 +211,9 @@ func atlasYear(m *marketData, s examSpec, end int64) []examWindow {
 
 // ---------------------------------------------------------------- full history
 
+// historyFrom (UTC midnight, ms) limits the history loaded (-tm-from): the 1-minute pilot needs only the years it tests.
+var historyFrom int64
+
 func fullCandles(ctx context.Context, api *bybit, symbol, path string, from, end int64) ([]candle, int, error) {
 	n := int((end - from) / barMS)
 	rows := make([]candle, n)
@@ -264,7 +267,7 @@ func loadFull(ctx context.Context, api *bybit, symbol string, end int64) (*marke
 	if err != nil {
 		return nil, nil, err
 	}
-	day := (launch / dayMS) * dayMS
+	day := max((launch/dayMS)*dayMS, historyFrom)
 	from, _, err := api.availableHistory(ctx, symbol, boundaries{day, 0, 0, 0, end}, launch)
 	if err != nil {
 		return nil, nil, err

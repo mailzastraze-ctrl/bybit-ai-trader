@@ -185,7 +185,7 @@ func (u *streamSearch) evaluate(plan plannedTask, scratch [3][]preparedSignal) (
 	t := plan.t
 	prior := oldRule(t, u.state.LegacyBudget)
 	out := taskResult{group: groupNumber(t)}
-	prepare := u.p.prepareInto(u.index, plan.signals, t.e.Side, t.frame/15, scratch)
+	prepare := u.p.prepareInto(u.index, plan.signals, t.e.Side, t.frame/baseMinutes, scratch)
 	for i := range t.count {
 		c, id := exitGrid(t, i)
 		if prior.contains(c) {

@@ -9,8 +9,6 @@ import (
 
 const signalWarmup = 96
 
-var frames = []int{15, 30, 45, 60, 90, 120, 180, 240, 360}
-
 type family struct {
 	Key, Name string
 	Periods   []int
@@ -64,7 +62,7 @@ type frameData struct {
 }
 
 func makeFrame(c []candle, minutes int) *frameData {
-	factor := minutes / 15
+	factor := minutes / baseMinutes
 	n := len(c) / factor
 	f := &frameData{factor: factor, open: make([]float64, n), volume: make([]float64, n), close: make([]float64, n), high: make([]float64, n), low: make([]float64, n), quote: make([]float64, n)}
 	tr := make([]float64, n)

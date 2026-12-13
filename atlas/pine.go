@@ -196,7 +196,7 @@ func pine(f finding, b boundaries) string {
 		"@B0@", strconv.FormatInt(b[0], 10), "@B1@", strconv.FormatInt(b[1], 10),
 		"@B2@", strconv.FormatInt(b[2], 10), "@B3@", strconv.FormatInt(b[3], 10), "@B4@", strconv.FormatInt(b[4], 10),
 		"@SIDE@", strconv.Itoa(f.Side), "@LENGTH@", strconv.Itoa(spec.Periods[e.Period]),
-		"@HOLD@", strconv.Itoa(holds[f.Cfg.Hold]*f.Frame/15),
+		"@HOLD@", strconv.Itoa(holds[f.Cfg.Hold]*f.Frame/baseMinutes),
 		"@SLOWX@", strconv.Itoa(emaX), "@MACDLEN@", strconv.Itoa(macLen),
 		"@SIGNAL@", pineSignal(f.Cfg), "@EXTRA@", pineExtra(spec.Key),
 		"@FILTER_A@", pineTerm(filter.first), "@FILTER_B@", pineTerm(filter.second),

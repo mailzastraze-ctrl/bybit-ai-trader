@@ -91,7 +91,7 @@ func (f *forwardTape) run(cfg config, from int64) tmForward {
 				return nil
 			}
 		}
-		if hi-lo < 96 {
+		if hi-lo < barsPerDay {
 			return nil
 		}
 		f.tape.quarter[0], f.tape.quarter[1] = lo, hi
