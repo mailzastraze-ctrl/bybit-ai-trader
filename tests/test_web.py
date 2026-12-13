@@ -195,8 +195,8 @@ def test_owner_backtests_show_up_under_the_active_demo_rules(client, monkeypatch
     auth = ("admin", "pw")
     view = client.get("/api/overview", auth=auth).json()
     approvals = demo_approvals.snapshot(webapp.S.config_dir)
-    assert view["demo_book"]["state"] == "ready" and view["company"]["tested"] == len(approvals["approved"]) == 9
-    assert view["demo_book"]["strategies"] == 9
+    assert view["demo_book"]["state"] == "ready" and view["company"]["tested"] == len(approvals["approved"]) == 10
+    assert view["demo_book"]["strategies"] == 10  # UMA back (owner 13.12)
     assert view["demo_book"]["target_leverage"] == 7
     assert view["demo_book"]["margin_fraction"] == 1 / 10
     # owner, 06.12.2026 22:42: «Ставь новый состав» – only the approvals open Demo trades, his UMA and FLOKI do not
