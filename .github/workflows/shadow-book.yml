@@ -95,6 +95,25 @@ jobs:
           p.with_name("shadow_data.py").write_text(s)
           PY
           python research/top25-exam/shadow_data.py ${{ matrix.shard }} 6
+          # the relay is shared with the trading bot and drops a page now and then: retry what is missing, three times
+          for pass in 1 2 3; do
+            python3 - <<'PY'
+          import json, pathlib
+          inv = json.loads(pathlib.Path("work/inventory.json").read_text())["pairs"]
+          mine = sorted(inv)[${{ matrix.shard }}::6]
+          def ok(p):
+              pre = "work/native/" + p.replace("/", "_").replace(":", "_") + "__"
+              tfs = {c["timeframe"] for c in inv[p]} | {"1h", "meta", "funding"}
+              return all(pathlib.Path(pre + tf + ".json").exists() for tf in tfs)
+          miss = [p for p in mine if not ok(p)]
+          pathlib.Path("work/retry-pairs.json").write_text(json.dumps(miss))
+          print("MISSING after pass", miss)
+          PY
+            [ "$(cat work/retry-pairs.json)" = "[]" ] && break
+            sleep 30
+            python research/top25-exam/shadow_data.py 0 1
+          done
+          rm -f work/retry-pairs.json
           if find work/results -name '*.error.json' | grep -q .; then cat work/results/*.error.json; fi
       - uses: actions/upload-artifact@v4
         if: always()
