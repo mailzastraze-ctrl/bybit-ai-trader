@@ -1,6 +1,6 @@
 # Архив стратегий по критериям владельца — данные по 2026-12-13
 
-Проверено 3596 точных рецептов на 243 активах (каждый — один на своей монете, 1x, весь кошелёк, свечи и фандинг Bybit). 🟢 942, 🟡 1819, 🔴 835. Кандидатов по критериям владельца: 815 (🟢 + плюс при издержках ×2 за всю историю и за год, ≥ 30 сделок, ≥ 6 сделок за год).
+Проверено 3404 точных рецептов на 229 активах (каждый — один на своей монете, 1x, весь кошелёк, свечи и фандинг Bybit). 🟢 905, 🟡 1717, 🔴 782. Кандидатов по критериям владельца: 781 (🟢 + плюс при издержках ×2 за всю историю и за год, ≥ 30 сделок, ≥ 6 сделок за год).
 
 Важно: рецепты выбраны из истории, на которой здесь же и измерены, — это сортировка, а не доказательство. Подтвердить кандидата может только запись вперёд; допуск на демо — только словом владельца.
 
@@ -12,7 +12,6 @@
 | ZK | 12h | supertrend {"len": 10, "mult": 2.5} | 7 из 7 | +257,0 % / 28,5 % | +223,3 % / 18 | +36,4 % | +217,7 % |  |
 | FIDA | 4h | ema_cross {"fast": 28, "slow": 78, "trend": 150} | 7 из 7 | +261,5 % / 29,3 % | +229,1 % / 20 | +13,1 % | +222,4 % |  |
 | PIXEL | 2h | ema_cross {"fast": 41, "slow": 60, "trend": 50} | 10 из 10 | +124,8 % / 15,1 % | +97,9 % / 44 | +32,1 % | +85,9 % |  |
-| 1000000MOG | 6h | ema_cross {"fast": 5, "slow": 56, "trend": 150} | 8 из 8 | +173,8 % / 22,0 % | +47,7 % / 24 | +12,8 % | +43,8 % | да |
 | MNT | 2h | macd {"fast": 16, "signal": 20, "slow": 56, "zero": 1} | 12 из 12 | +128,3 % / 16,4 % | +65,5 % / 54 | +10,9 % | +55,0 % | да |
 | POL | 6h | supertrend {"len": 33, "mult": 4} | 7 из 7 | +173,1 % / 23,8 % | +191,7 % / 18 | +35,2 % | +186,4 % |  |
 | GRASS | 2h | zscore {"len": 170, "entry": 2.75, "exit": 1.25} | 8 из 8 | +217,6 % / 30,6 % | +123,8 % / 32 | +0,1 % | +113,5 % |  |
@@ -26,7 +25,6 @@
 | 1000NEIROCTO | 4h | rsi_revert {"len": 5, "lower": 20, "upper": 80, "exitL": 50, "exitS": 50, "trend": 250} | 8 из 8 | +90,5 % / 15,5 % | +49,3 % / 26 | +10,3 % | +43,6 % |  |
 | CAKE | 12h | zscore {"len": 150, "entry": 1.75, "exit": 1} | 9 из 9 | +105,0 % / 18,2 % | +35,3 % / 15 | +3,4 % | +32,3 % |  |
 | POLYX | 4h | ema_cross {"fast": 29, "slow": 60, "trend": 150} | 11 из 11 | +179,4 % / 31,4 % | +324,2 % / 15 | +26,0 % | +313,5 % |  |
-| W | 2h | ema_cross {"fast": 10, "slow": 112, "trend": 250} | 10 из 10 | +175,2 % / 32,9 % | +72,1 % / 45 | +28,5 % | +59,7 % |  |
 | DBR | 2h | zscore {"len": 130, "entry": 1, "exit": 0.5} | 8 из 8 | +149,6 % / 30,1 % | +61,3 % / 148 | +1,1 % | +29,5 % |  |
 | BB | 12h | macd {"fast": 26, "slow": 60, "signal": 4, "zero": 1} | 7 из 7 | +148,5 % / 30,0 % | +133,9 % / 25 | +9,5 % | +127,1 % |  |
 | BLUR | 6h | supertrend {"len": 16, "mult": 5} | 13 из 13 | +163,3 % / 34,2 % | +401,8 % / 14 | +47,7 % | +395,3 % |  |
@@ -45,10 +43,9 @@
 | ZRO | 4h | zscore {"len": 120, "entry": 2.25, "exit": 1.25} | 9 из 9 | +118,1 % / 31,2 % | +70,9 % / 26 | +49,5 % | +64,6 % |  |
 | 1000BONK | 4h | macd {"fast": 26, "slow": 74, "signal": 15, "zero": 1} | 14 из 14 | +112,7 % / 32,1 % | +92,4 % / 35 | +16,6 % | +85,3 % |  |
 | POWR | 6h | ema_cross {"fast": 33, "slow": 148, "trend": 200} | 11 из 11 | +44,2 % / 13,2 % | +46,0 % / 8 | +8,5 % | +44,8 % |  |
-| KAS | 12h | rsi_revert {"len": 24, "lower": 35, "upper": 65, "exitL": 40, "exitS": 60, "trend": 0} | 10 из 10 | +74,4 % / 23,1 % | +25,1 % / 12 | +3,4 % | +23,0 % |  |
 | NOT | 1h | zscore {"len": 160, "entry": 3.5, "exit": 0.25} | 10 из 10 | +87,2 % / 31,3 % | +81,8 % / 30 | +7,6 % | +74,8 % |  |
 | GLM | 12h | adx_di {"len": 17, "thr": 15} | 10 из 10 | +73,3 % / 28,1 % | +33,8 % / 14 | +10,2 % | +31,6 % |  |
-| UMA | 4h | zscore {"len": 70, "entry": 3, "exit": 0} | 13 из 13 | +74,3 % / 30,6 % | +21,4 % / 22 | +4,0 % | +18,2 % |  |
+| UMA | 4h | zscore {"len": 70, "entry": 3, "exit": 0} | 13 из 13 | +74,3 % / 30,6 % | +21,4 % / 22 | +4,0 % | +18,2 % | да |
 | ZBCN | 4h | rsi_revert {"len": 19, "lower": 40, "upper": 60, "exitL": 45, "exitS": 55, "trend": 150} | 9 из 9 | +41,2 % / 17,8 % | +27,4 % / 9 | +3,8 % | +25,7 % |  |
 | MERL | 6h | ema_cross {"fast": 22, "slow": 112, "trend": 150} | 9 из 9 | +75,0 % / 33,4 % | +71,8 % / 7 | +10,6 % | +70,7 % |  |
 | STRK | 2h | rsi_revert {"len": 9, "lower": 30, "upper": 70, "exitL": 45, "exitS": 55, "trend": 100} | 10 из 10 | +36,7 % / 19,0 % | +53,5 % / 35 | +23,8 % | +45,8 % |  |
@@ -68,5 +65,8 @@
 | XVS | 4h | rsi_revert {"len": 6, "lower": 15, "upper": 85, "exitL": 40, "exitS": 60, "trend": 0} | 11 из 12 | +52,5 % / 17,4 % | +60,2 % / 43 | +11,1 % | +50,5 % |  |
 | XVG | 4h | ema_cross {"fast": 44, "slow": 56, "trend": 100} | 11 из 12 | +75,7 % / 25,0 % | +90,1 % / 20 | +27,2 % | +86,5 % |  |
 | PYTH | 1h | ema_cross {"fast": 51, "slow": 162, "trend": 400} | 11 из 12 | +95,0 % / 33,2 % | +147,4 % / 38 | +49,1 % | +137,7 % |  |
+| NMR | 2h | rsi_revert {"len": 20, "lower": 40, "upper": 60, "exitL": 45, "exitS": 55, "trend": 100} | 11 из 12 | +14,5 % / 10,9 % | +2,4 % / 7 | +0,4 % | +1,3 % |  |
+| ALT | 2h | ema_cross {"fast": 57, "slow": 74, "trend": 400} | 10 из 11 | +115,2 % / 27,1 % | +79,3 % / 30 | +29,6 % | +73,3 % |  |
+| JTO | 4h | supertrend {"len": 7, "mult": 4.75} | 10 из 11 | +97,6 % / 24,8 % | +73,4 % / 20 | +10,5 % | +69,2 % |  |
 
-Не посчитано: 37 (первые: 1000000BABYDOGE/USDT:USDT: ENOENT: no such file or directory, open 'work/native/1000000BABYDOGE_USDT_USDT__4h.json'; 1000000BABYDOGE/USDT:USDT: ENOENT: no such file or directory, open 'work/native/1000000BABYDOGE_USDT_USDT__4h.json'; 1000000BABYDOGE/USDT:USDT: ENOENT: no such file or directory, open 'work/native/1000000BABYDOGE_USDT_USDT__4h.json'; 1000000BABYDOGE/USDT:USDT: ENOENT: no such file or directory, open 'work/native/1000000BABYDOGE_USDT_USDT__4h.json'; 1000000BABYDOGE/USDT:USDT: ENOENT: no such file or directory, open 'work/native/1000000BABYDOGE_USDT_USDT__4h.json'; 1000BONK/USDT:USDT: ENOENT: no such file or directory, open 'work/native/1000BONK_USDT_USDT__2h.json'; 1000BONK/USDT:USDT: ENOENT: no such file or directory, open 'work/native/1000BONK_USDT_USDT__2h.json'; 1000BONK/USDT:USDT: ENOENT: no such file or directory, open 'work/native/1000BONK_USDT_USDT__2h.json').
+Не посчитано: 93 (первые: BTC/USDT:USDT: benchmark: ENOENT: no such file or directory, open 'work/native/BTC_USDT_USDT__1h.json'; 1000000MOG/USDT:USDT: engine return 1; BTC/USDT:USDT: benchmark: ENOENT: no such file or directory, open 'work/native/BTC_USDT_USDT__1h.json'; BTC/USDT:USDT: benchmark: ENOENT: no such file or directory, open 'work/native/BTC_USDT_USDT__1h.json'; AAVE/USDT:USDT: ENOENT: no such file or directory, open 'work/native/AAVE_USDT_USDT__2h.json'; AAVE/USDT:USDT: ENOENT: no such file or directory, open 'work/native/AAVE_USDT_USDT__2h.json'; AAVE/USDT:USDT: ENOENT: no such file or directory, open 'work/native/AAVE_USDT_USDT__2h.json'; AAVE/USDT:USDT: ENOENT: no such file or directory, open 'work/native/AAVE_USDT_USDT__2h.json').
