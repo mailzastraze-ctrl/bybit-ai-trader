@@ -16,7 +16,7 @@ import threading
 import time
 from dataclasses import dataclass, field
 
-from aitrader import adaptive, demo_approvals, observe
+from aitrader import adaptive, atlaswatch, demo_approvals, observe
 from aitrader.lifecycle import Lifecycle
 from aitrader.registry import Registry
 from aitrader.settings import get_settings
@@ -176,9 +176,12 @@ def main() -> None:
             subprocess.run([py, "-m", "aitrader.selftest", "240"], env=os.environ.copy())
         threading.Thread(target=_selftest, daemon=True).start()
 
-    last_status = last_disk_line = 0.0
+    last_status = last_disk_line = last_atlas = 0.0
     while not stopping.is_set():
         now = time.time()
+        if now - last_atlas > atlaswatch.POLL_S:  # the owner's main engine (13.12); its own thread: never delays this loop
+            last_atlas = now
+            threading.Thread(target=atlaswatch.poll_quietly, args=(reg,), name="atlas-watch", daemon=True).start()
         if now - last_status > 300:
             last_status = now
             try:

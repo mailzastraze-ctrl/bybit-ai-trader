@@ -20,6 +20,8 @@ Owner, 13.12.2026 ≈ 14:00 Oslo: «Продолжай работу, я пере
   criteria (rule v2 of `research/stability`): Atlas chooses on the last year only.
 - Control room: «Автолаб» → «Atlas — основной движок» (`/api/atlas`); the program's own interface behind the control
   room's login at `/atlas/` (start/stop, tickers, results, Pine export).
+- The bot watches it (`aitrader.atlaswatch`, every 15 min): `atlas=[…]` in the `HEALTH` line, red flag
+  `atlas silent > 6h` when the engine neither answers nor moves for 6 hours (a finished snapshot or a pause is normal).
 
 ## The two strategies of the screenshot (`research/atlas/EXAM.md`, workflow `atlas-exam.yml`)
 - The harness repeats Atlas' own year exactly (all four quarters: same trades, returns, PF).

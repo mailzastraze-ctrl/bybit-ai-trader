@@ -359,10 +359,8 @@ ATLAS_KEEP = ("content-type", "content-disposition", "content-security-policy", 
 
 
 def _atlas_base() -> str | None:
-    token = os.environ.get("ATLAS_TOKEN")
-    if not token:
-        return None
-    return os.environ.get("ATLAS_URL", "http://atlas.railway.internal:8080").rstrip("/") + "/" + token + "/"
+    from aitrader import atlaswatch
+    return atlaswatch.base()  # one place for the address and the token (the supervisor's watch uses it too)
 
 
 @app.get("/api/atlas", dependencies=[Depends(auth)])

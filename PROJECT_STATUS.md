@@ -50,10 +50,12 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
 
 ## What to watch
 - `HEALTH` every 5 min: positions, `no_exchange_stop`, risk at stops, `entries_24h`, lab import age, disk, forward, `v3=[…]`,
+  `atlas=[…]` (the Atlas engine: phase, share searched, findings, exams, last movement),
   `flags=`. `SIGNALS` hourly (signal journal) and `SIGCHECK` (signals on the bot's own candles: taken / busy / missed).
 - **Red flags:** `no entry > 6h`; `signals not acted on N` (≥ 3); manager silent > 15 min; a position without an exchange
   stop; lab import > 24 h or > 20 % failed; `forward > 24h`, `v3 error`, `v3 partial F/N`; disk < 20 % or full in < 14 days;
-  kill-switch; `PARITY ALARM`; `closed outside the bot, still open: …`, `position bigger than the bot's trade: …`.
+  kill-switch; `PARITY ALARM`; `atlas silent > 6h`; `closed outside the bot, still open: …`, `position bigger than the
+  bot's trade: …`.
 - **Closed by hand** (`aitrader/reconcile.py`): found within ~10 min, settled from the exchange, kept out of statistics.
 
 ## Runs by itself
