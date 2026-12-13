@@ -90,6 +90,11 @@ def review(s, reg: Registry, book: adaptive.AdaptiveBook, cutoff, market=None) -
     begin_times = []
     for pair, root in book.roots.items():
         snapshot = cost_snapshot(reg, pair, book, cutoff)
+        if root.get("family") == "atlas_frozen":
+            # The owner's Atlas recipe (45m frames from 15m candles) has no twin in the JS replay; it is fixed and
+            # left out of both sides of the wallet comparison (research/atlas measures it on its own).
+            decisions[pair] = {"pass": False, "reason": "owner_fixed_recipe", "modeled_costs": snapshot}
+            continue
         data = market.history(pair, [root["timeframe"]], at, s.state_dir / "adaptive-market", book.leverage)
         wallet_items.append({"row": {"root": root, "current": current[pair]}, "market": data,
                              "costs": snapshot})

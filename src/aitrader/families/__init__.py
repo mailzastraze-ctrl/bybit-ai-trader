@@ -538,6 +538,9 @@ def get_family(name: str) -> Family:
     if name == "demo_year_frozen":
         from aitrader.families.demo_year import FAMILY
         return FAMILY
+    if name == "atlas_frozen":
+        from aitrader.families.atlas import FAMILY as ATLAS_FAMILY
+        return ATLAS_FAMILY
     if name == "external_frozen":
         from aitrader.families.external import EXTERNAL
         return EXTERNAL

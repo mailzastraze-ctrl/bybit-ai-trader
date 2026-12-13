@@ -108,10 +108,10 @@ def test_existing_roster_untouched():
     doc = json.loads(path.read_text())
     approved = doc["approved"]
     removed = (doc.get("removals") or {}).get("retired_from_entries") or {}
-    assert all(pair not in approved for pair in removed)
+    assert all(approved.get(pair) != sid for pair, sid in removed.items())  # SOL: Atlas' strategy since 13.12
     # Compatibility itself cannot approve a substitute configuration.
     for pair, _, sid, *_ in FROZEN:
-        assert pair not in approved or approved[pair] == sid
+        assert pair not in approved or approved[pair] == sid or not approved[pair].startswith("demo14-")
 
 
 def test_host_does_not_change_existing_strategy_or_suppress_protective_exit(monkeypatch):

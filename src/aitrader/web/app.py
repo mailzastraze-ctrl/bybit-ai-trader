@@ -350,6 +350,60 @@ def flow_overview() -> dict:
     return flowlab.overview(reg())
 
 
+# ------------------------------------------------------------------ Atlas 2.2 (owner, 13.12.2026)
+# «основной движок будет вот этот. Пусть он считает у меня на сервере …»: the engine runs as its own Railway service
+# (atlas/server.go, private network only). The control room shows its state and, behind the owner's login, the
+# program's own interface at /atlas/. Nothing of it trades.
+ATLAS_KEEP = ("content-type", "content-disposition", "content-security-policy", "x-content-type-options",
+              "cache-control", "x-atlas-version")
+
+
+def _atlas_base() -> str | None:
+    token = os.environ.get("ATLAS_TOKEN")
+    if not token:
+        return None
+    return os.environ.get("ATLAS_URL", "http://atlas.railway.internal:8080").rstrip("/") + "/" + token + "/"
+
+
+@app.get("/api/atlas", dependencies=[Depends(auth)])
+def atlas_summary() -> dict:
+    import requests as rq
+    base = _atlas_base()
+    if base is None:
+        return {"available": False, "reason": "Atlas server not configured"}
+    try:
+        r = rq.get(base + "api/summary", timeout=8)
+        r.raise_for_status()
+        return {"available": True, **r.json()}
+    except (rq.RequestException, ValueError) as e:
+        return {"available": False, "reason": type(e).__name__}
+
+
+@app.get("/atlas", dependencies=[Depends(auth)])
+def atlas_root() -> Response:
+    return Response(status_code=307, headers={"Location": "/atlas/"})
+
+
+@app.api_route("/atlas/{rest:path}", methods=["GET", "POST"], dependencies=[Depends(auth)])
+async def atlas_ui(rest: str, request: Request) -> Response:
+    import requests as rq
+    from starlette.concurrency import run_in_threadpool
+    base = _atlas_base()
+    if base is None:
+        raise HTTPException(404, "Atlas server not configured")
+    if ".." in rest or rest.startswith("/"):
+        raise HTTPException(400, "bad path")
+    body = await request.body() if request.method == "POST" else None
+    headers = {"Content-Type": request.headers.get("content-type", "application/json"), "X-Atlas": "1"} if body is not None else {}
+    try:
+        r = await run_in_threadpool(rq.request, request.method, base + rest, params=dict(request.query_params),
+                                    data=body, headers=headers, timeout=30)
+    except rq.RequestException as e:
+        raise HTTPException(502, f"Atlas server unavailable: {type(e).__name__}") from e
+    return Response(r.content, status_code=r.status_code,
+                    headers={k: v for k, v in r.headers.items() if k.lower() in ATLAS_KEEP})
+
+
 @app.get("/api/flow/detail", dependencies=[Depends(auth)])
 def flow_detail(id: str) -> dict:  # noqa: A002
     from aitrader import flowlab

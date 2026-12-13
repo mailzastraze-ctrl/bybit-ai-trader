@@ -70,6 +70,11 @@ rules keep them from breaking each other and the live demo bot. History of every
   margin + 0.5 % (`AIBase._liquidation_safe_leverage`); the margin grows instead. #161 (SIGN mark-price ceiling) released.
   **Owner decision 13.12.2026 11:10 Oslo:** «Также верни uma, на долгосрок это очень доходная стратегия.» UMA Z-score 4h
   (`uni-5f012907f0`) trades again in the tenth share – ten strategies at 1/10; fixed recipe, outside the monthly review.
+  **Owner decision 13.12.2026 ≈ 14:00 Oslo:** «основной движок будет вот этот [Bybit Atlas 2.2] … sol добавь в торговлю».
+  Atlas' SOL strategy (`atlas-sol-eff8-v1` = Atlas `173183c8917dcd`, Kaufman efficiency 45m short, `aitrader.families.atlas`,
+  45m bars rebuilt from 15m candles, Bybit's own turnover) is the eleventh – eleven strategies at 1/11 × 7x; fixed recipe,
+  its own admission route (`atlas_experiment`), outside the monthly review. Its whole history is red by the owner's
+  criteria (`research/atlas/EXAM.md`) – he was told. The new MNT from Atlas is compared, not traded.
 - Add strategy families or genes to what trades during the observation period (22.11 → ≈ 13.12.2026). The owner's
   exceptions are research or shadow only – outside the search that feeds the desks, outside `src/**` except their
   read-only control-room pages, nothing of them trades on demo without his explicit OK; each with his words in its doc:
@@ -78,6 +83,8 @@ rules keep them from breaking each other and the live demo bot. History of every
   (30.11, `docs/SEARCH3.md`), flow lab «Поток и стакан» with the liquidation recorder (30.11, `docs/FLOW.md`), Autolab
   (07.12, `docs/AUTOLAB.md`; its state branches `autolab-state` / `autolab-state-dev` are the lab's own – no agent pushes there).
   Pattern lab (13.12, `docs/PATTERNLAB.md`; its per-pair state caches `pl-state-v1-…` are the lab's own).
+  Atlas 2.2 – the owner's main engine since 13.12 (`docs/ATLAS.md`): the Railway service «atlas» (root directory
+  `/atlas`, watch `/atlas/**`, its own volume) searches continuously; its state is the service's own – no agent edits it.
 
 ## Before merging
 - `ruff check src ft tests` and `pytest -q` locally.

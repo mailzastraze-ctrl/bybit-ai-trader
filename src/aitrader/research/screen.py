@@ -99,6 +99,9 @@ def to_params(sv: dict) -> dict | None:
     if sv.get("family") == "demo_year_frozen":
         from aitrader.families.demo_year import to_params as demo_year_params
         return demo_year_params(sv)
+    if sv.get("family") == "atlas_frozen":
+        from aitrader.families.atlas import to_params as atlas_params
+        return atlas_params(sv)
     if sv.get("strategy") == "external_frozen" and sv.get("family") == "external_frozen":
         from aitrader.families.external import EXTERNAL, MODELS
         p, x = sv.get("params") or {}, sv.get("exits") or {}
