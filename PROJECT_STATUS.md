@@ -24,7 +24,8 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
 - **Stability by the owner's criteria** (13.12): control room «Демо» → «Стабильность по кварталам»; whole history, last
   year, last 3 months and every 3-month block with the market regime (`research/stability/REPORT.md`, refreshed weekly and
   on roster changes); archive reserve by the same criteria (`research/stability/POOL.md`).
-- **Size and leverage** (owner 07.12 02:38; 12.12): each admitted strategy 1/10 of the realised wallet at 7x (equal margin, one
+- **Size and leverage** (owner 07.12 02:38; 12.12; 13.12 liquidation-safe): each admitted strategy 1/10 of the realised wallet × 7x
+  as position size; an entry whose stop would lie beyond the 7x liquidation price gets less leverage and more margin (equal margin, one
   wallet: every result is shared and reinvested); open trades keep
   their leverage; real money stays 1x. Research behind it: `research/portfolio-pooled/RECHECK.md`.
 - **Strictly by strategy:** every entry is a strategy's signal, every exit its own stop, target, trail, time or exit
@@ -33,6 +34,8 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
 - **Limits:** exchange stops, 25 % kill-switch, no daily loss limit on demo (owner), up to 80 open trades / 40 per side.
 
 ## Research (nothing of it trades without the owner)
+- **Pattern lab** (13.12, `docs/PATTERNLAB.md`): the owner's Pattern Engine 6.0 on 17 coins × 30/60/120 min, incremental
+  parallel history, exact fast kernel (~3 500 rules/s per pair), 8 bytes per tested rule; control room «Автолаб» → «Лаборатория паттернов».
 - **Autolab** (07.12, `docs/AUTOLAB.md`): continuous self-learning search; report `research/auto/REPORT.md`, control room
   «Лаборатория» → «Автолаб». First cycles: no strategy passed the sealed holdout.
 - **Labs** (owner's exceptions, see `CLAUDE.md`): «Классика» `classic/`, intraday «Отбор v2», «Поиск v3», flow «Поток и
