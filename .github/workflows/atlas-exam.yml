@@ -1,0 +1,88 @@
+name: atlas-exam
+# Research only (owner, 13.12.2026: «основной движок будет вот этот … протестируй их и сравни новую mnt с той что
+# сейчас торгует»). The Atlas 2.2 engine (atlas/) replays fixed configurations (research/atlas/specs.json) on the
+# whole Bybit history through the lab relay, in 3-month blocks by the owner's criteria; the bot's Atlas family is
+# checked signal by signal against the engine. Writes research/atlas/{exam.json,parity.json,EXAM.md}. Nothing trades.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/atlas-exam.yml'
+      - 'research/atlas/specs.json'
+      - 'research/atlas/parity.py'
+      - 'research/atlas/report.py'
+      - 'atlas/**'
+      - 'src/aitrader/families/atlas.py'
+  workflow_dispatch:
+    inputs:
+      family_ref:
+        description: 'Branch with src/aitrader/families/atlas.py when main does not have it yet'
+        required: false
+        default: ''
+concurrency:
+  group: atlas-exam
+  cancel-in-progress: true
+permissions:
+  contents: write
+  id-token: write
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+jobs:
+  exam:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: atlas/go.mod
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests pandas numpy pyjwt cryptography
+      - name: Engine tests and build
+        run: |
+          mkdir -p work
+          cd atlas && go vet -buildvcs=false . && go test -buildvcs=false -count=1 ./... && go build -buildvcs=false -o ../work/atlas .
+      - name: Relay to Bybit (Bybit blocks US runners)
+        run: |
+          python - <<'PY'
+          import os
+          from aitrader.research.labclient import LabClient
+          r = LabClient(os.environ["LAB_SERVER"], os.environ["GITHUB_RUN_ID"]).relay()
+          assert r, "relay unavailable"
+          base, token = r
+          print("::add-mask::" + token)
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"ATLAS_BYBIT_BASE={base}https://api.bybit.com\nATLAS_BYBIT_TOKEN={token}\n")
+          PY
+      - name: Whole-history exam
+        run: ./work/atlas -exam research/atlas/specs.json -out research/atlas/exam.json -data work/atlas-data -cache work/atlas-cache
+      - name: Bot family against the engine
+        run: |
+          FAM=src
+          if [ ! -f src/aitrader/families/atlas.py ] && [ -n "${{ inputs.family_ref }}" ]; then
+            git fetch -q origin "${{ inputs.family_ref }}"
+            mkdir -p work/famsrc/aitrader/families
+            cp -r src/aitrader/. work/famsrc/aitrader/
+            git show FETCH_HEAD:src/aitrader/families/atlas.py > work/famsrc/aitrader/families/atlas.py
+            FAM=work/famsrc
+          fi
+          if [ -f "$FAM/aitrader/families/atlas.py" ]; then PYTHONPATH=$FAM python research/atlas/parity.py "$FAM"; fi
+      - name: Report
+        run: python research/atlas/report.py
+      - name: Commit
+        run: |
+          git config user.name "aitrader-lab"
+          git config user.email "lab@users.noreply.github.com"
+          git add research/atlas/exam.json research/atlas/EXAM.md
+          [ -f research/atlas/parity.json ] && git add research/atlas/parity.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "atlas-exam: run ${GITHUB_RUN_ID} [skip ci]"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*7)); done
+          exit 1

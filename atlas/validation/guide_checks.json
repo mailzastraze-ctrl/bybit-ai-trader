@@ -1,0 +1,65 @@
+{
+  "windowUTCEpochMs": [
+    1765584000000,
+    1773360000000,
+    1781308800000,
+    1789257600000,
+    1797120000000
+  ],
+  "benchmark": [
+    {
+      "version": "2.1.0",
+      "workers": 6,
+      "considered": 16777216,
+      "simulated": 4080384,
+      "searchSeconds": 3.157951709,
+      "simulationsPerSecond": 1292098.2890178831,
+      "processSeconds": 3.74903927,
+      "frozenSHA256": "3c56724bf270a6fa5cd39e676b738f1acd71526cbed7dea26d3fa1c7c1eaeb4e"
+    },
+    {
+      "version": "2.2.0",
+      "workers": 6,
+      "considered": 16777216,
+      "simulated": 4080384,
+      "searchSeconds": 3.098765974,
+      "simulationsPerSecond": 1316777.07649955,
+      "processSeconds": 3.60760835,
+      "frozenSHA256": "3c56724bf270a6fa5cd39e676b738f1acd71526cbed7dea26d3fa1c7c1eaeb4e"
+    }
+  ],
+  "originalAndUpdatedBacktestFieldsMatch": true,
+  "campaignUpgrade": {
+    "markets": [
+      "MNT",
+      "SOL"
+    ],
+    "window": [
+      1765584000000,
+      1773360000000,
+      1781308800000,
+      1789257600000,
+      1797120000000
+    ],
+    "before": 5640192,
+    "after": 10948608,
+    "minFrozenIdsPreserved": 4,
+    "passedBefore": 0,
+    "passedAfter": 0,
+    "legacyResultVersion": "2.1.0",
+    "resumedVersion": "2.2.0"
+  },
+  "chromiumVersion": "156.0.8078.129",
+  "tested": [
+    "sortable search, quarterly and Walk-Forward tables",
+    "keyboard sorting and focus retention",
+    "legacy report migration",
+    "partial, failed, forward and training states",
+    "sticky search headers",
+    "Pine and JSON exporters",
+    "narrow viewport",
+    "Go tests and race detector",
+    "AMD64 Windows GUI cross-build"
+  ],
+  "nativeWindowsExecution": false
+}

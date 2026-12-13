@@ -1,0 +1,6 @@
+[
+  {"symbol": "SOLUSDT", "id": "173183c8917dcd", "name": "Atlas SOL: импульс эффективности Кауфмана 45m, шорт",
+   "config": {"frame": 45, "entry": {"family": 18, "periodIndex": 2, "levelIndex": 4, "side": -1, "filter": 68}, "stopIndex": 11, "targetIndex": 6, "holdIndex": 4}},
+  {"symbol": "MNTUSDT", "id": "f31fe013050a83", "name": "Atlas MNT: пробой после сжатия 45m, шорт",
+   "config": {"frame": 45, "entry": {"family": 5, "periodIndex": 3, "levelIndex": 8, "side": -1, "filter": 139}, "stopIndex": 3, "targetIndex": 7, "holdIndex": 7}}
+]
