@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 240
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 2
       matrix:
         symbols: ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT"]
     steps:
@@ -64,7 +64,7 @@ jobs:
           retention-days: 3
   report:
     needs: run
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -75,6 +75,7 @@ jobs:
           path: out
       - name: Report
         run: |
+          ls out/*.json >/dev/null 2>&1 || { echo 'no shard produced a result'; exit 1; }
           python3 research/atlas/timemachine.py out/*.json research/atlas/MINUTE.md
           sed -i "1s/.*/# Минутный пилот: Atlas на 1-минутных свечах по прошлым датам и что было потом/" research/atlas/MINUTE.md
       - name: Commit

@@ -16,6 +16,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"sync"
 	"time"
 )
@@ -214,6 +215,57 @@ func atlasYear(m *marketData, s examSpec, end int64) []examWindow {
 // historyFrom (UTC midnight, ms) limits the history loaded (-tm-from): the 1-minute pilot needs only the years it tests.
 var historyFrom int64
 
+// lenientPage is candlePage that skips a malformed candle (Bybit has a few in old history, e.g. XRP 10.06.2021) –
+// the exam treats it as a gap – and waits out a rate limit instead of giving up.
+func (a *bybit) lenientPage(ctx context.Context, symbol, path string, first, end int64) ([]candle, int, error) {
+	q := symbolQuery(symbol)
+	q.Set("interval", strconv.Itoa(baseMinutes))
+	q.Set("limit", strconv.FormatInt((end-first)/barMS, 10))
+	q.Set("start", strconv.FormatInt(first, 10))
+	q.Set("end", strconv.FormatInt(end-1, 10))
+	var reply apiResponse
+	var err error
+	for attempt := range 6 {
+		if reply, err = a.request(ctx, path, q); err == nil {
+			break
+		}
+		var api *bybitAPIError
+		if !errors.As(err, &api) || attempt == 5 {
+			return nil, 0, err
+		}
+		select {
+		case <-time.After(time.Duration(10+10*attempt) * time.Second):
+		case <-ctx.Done():
+			return nil, 0, ctx.Err()
+		}
+	}
+	var parsed struct {
+		Symbol, Category string
+		List             [][]string
+	}
+	if err = json.Unmarshal(reply.Result, &parsed); err != nil {
+		return nil, 0, err
+	}
+	if parsed.Symbol != symbol || parsed.Category != "linear" {
+		return nil, 0, errors.New("ответ свечей относится к другому контракту")
+	}
+	result, bad := make([]candle, 0, len(parsed.List)), 0
+	for _, raw := range parsed.List {
+		row, err := parseCandle(raw, path == "mark-price-kline")
+		if err != nil {
+			bad++
+			continue
+		}
+		if row.T >= first && row.T < end {
+			result = append(result, row)
+		}
+	}
+	return result, bad, nil
+}
+
+// fullCandles loads [from, end) page by page (3 at a time: the lab relay shares one address with the trading bot),
+// fills gaps with flat candles without volume (Atlas never enters after a candle without volume) and starts at the
+// first candle Bybit really has.
 func fullCandles(ctx context.Context, api *bybit, symbol, path string, from, end int64) ([]candle, int, error) {
 	n := int((end - from) / barMS)
 	rows := make([]candle, n)
@@ -222,12 +274,12 @@ func fullCandles(ctx context.Context, api *bybit, symbol, path string, from, end
 	var wg sync.WaitGroup
 	var mu sync.Mutex
 	var firstErr error
-	for range 5 {
+	for range 3 {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
 			for j := range jobs {
-				chunk, err := api.candlePage(ctx, symbol, path, j.a, j.b)
+				chunk, _, err := api.lenientPage(ctx, symbol, path, j.a, j.b)
 				mu.Lock()
 				if err != nil && firstErr == nil {
 					firstErr = err
@@ -254,7 +306,10 @@ func fullCandles(ctx context.Context, api *bybit, symbol, path string, from, end
 		}
 		gaps++
 		if i == 0 {
-			return nil, 0, fmt.Errorf("%s %s: нет первой свечи %s", symbol, path, timeMS(from))
+			continue
+		}
+		if rows[i-1].T == 0 {
+			continue
 		}
 		p := rows[i-1].C
 		rows[i] = candle{T: from + int64(i)*barMS, O: p, H: p, L: p, C: p}
@@ -287,6 +342,26 @@ func loadFull(ctx context.Context, api *bybit, symbol string, end int64) (*marke
 		return nil, nil, err
 	}
 	gaps["mark"] = g
+	// the first UTC day on which both series exist (Bybit's own history can start later than its listing data says)
+	skip := 0
+	for skip < len(m.Prices) && (m.Prices[skip].T == 0 || m.Marks[skip].T == 0) {
+		skip++
+	}
+	skip = (skip + barsPerDay - 1) / barsPerDay * barsPerDay
+	if skip >= len(m.Prices)-90*barsPerDay {
+		return nil, nil, errors.New("слишком короткая история")
+	}
+	if skip > 0 {
+		from += int64(skip) * barMS
+		m.Prices, m.Marks = m.Prices[skip:], m.Marks[skip:]
+		m.Window, m.AvailableFrom = boundaries{from, end, end, end, end}, from
+		gaps["skipped_days"] = skip / barsPerDay
+	}
+	for i := range m.Prices {
+		if m.Prices[i].T == 0 || m.Marks[i].T == 0 {
+			return nil, nil, fmt.Errorf("%s: пропуск без предыдущей свечи %s", symbol, timeMS(from+int64(i)*barMS))
+		}
+	}
 	if m.Rates, err = api.getFunding(ctx, symbol, from-8*hourMS, end); err != nil {
 		return nil, nil, err
 	}
