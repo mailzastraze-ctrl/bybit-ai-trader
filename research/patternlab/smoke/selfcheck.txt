@@ -1,0 +1,2 @@
+{"rules": 400, "trades": 14948, "identical": true, "engine_s": 0.0029, "fast_s": 0.0024, "speedup": 1.21}
+{"rules": 2000, "trades": 72569, "identical": true, "engine_s": 0.0119, "fast_s": 0.0116, "speedup": 1.02}

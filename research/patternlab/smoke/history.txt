@@ -1,0 +1,30 @@
+4.9M	plhist/BTCUSDT
+2.3M	plhist/MNTUSDT
+plhist/BTCUSDT:
+total 5012
+drwxr-xr-x 2 runner runner    4096 Dec 13 09:40 .
+drwxr-xr-x 4 runner runner    4096 Dec 13 09:52 ..
+-rw-r--r-- 1 runner runner   58038 Dec 13 09:39 funding.npz
+-rw-r--r-- 1 runner runner  561441 Dec 13 09:39 kline_120.npz
+-rw-r--r-- 1 runner runner 2137244 Dec 13 09:39 kline_30.npz
+-rw-r--r-- 1 runner runner 1097513 Dec 13 09:39 kline_60.npz
+-rw-r--r-- 1 runner runner      46 Dec 13 09:38 meta.json
+-rw-r--r-- 1 runner runner  419548 Dec 13 09:39 oi_1h.npz
+-rw-r--r-- 1 runner runner  835572 Dec 13 09:40 oi_30min.npz
+
+plhist/MNTUSDT:
+total 2316
+drwxr-xr-x 2 runner runner   4096 Dec 13 09:41 .
+drwxr-xr-x 4 runner runner   4096 Dec 13 09:52 ..
+-rw-r--r-- 1 runner runner  27447 Dec 13 09:41 funding.npz
+-rw-r--r-- 1 runner runner 254960 Dec 13 09:41 kline_120.npz
+-rw-r--r-- 1 runner runner 956214 Dec 13 09:41 kline_30.npz
+-rw-r--r-- 1 runner runner 493694 Dec 13 09:41 kline_60.npz
+-rw-r--r-- 1 runner runner     46 Dec 13 09:41 meta.json
+-rw-r--r-- 1 runner runner 204979 Dec 13 09:41 oi_1h.npz
+-rw-r--r-- 1 runner runner 408621 Dec 13 09:41 oi_30min.npz
+total 6828
+drwxr-xr-x  2 runner runner    4096 Dec 13 09:56 .
+drwxrwxrwt 15 root   root      4096 Dec 13 09:56 ..
+-rw-r--r--  1 runner runner 6635648 Dec 13 09:56 seen.npy
+-rw-r--r--  1 runner runner  342082 Dec 13 09:56 state.json

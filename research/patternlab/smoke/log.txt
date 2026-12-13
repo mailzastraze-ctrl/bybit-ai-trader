@@ -1,0 +1,110 @@
+[MNTUSDT 120] Feature cache: built / mmap
+[MNTUSDT 120] Symbolic discovery: 32 formulas / 256 trials
+[MNTUSDT 120] GP2: 27 новых формул, 192 геномов (train only)
+[MNTUSDT 120] Индикаторы: добавлено 87 конфигураций, пороги рассчитаны на обучении
+[MNTUSDT 120] snapshot ae5683451c4214d1ffe0: 13,869 candles, 335 features; resume at 0 rules
+[MNTUSDT 120] 10,240 rules (1,263/s), leaders 300, strict 0
+[MNTUSDT 120] 20,480 rules (1,869/s), leaders 300, strict 0
+[MNTUSDT 120] 30,720 rules (2,228/s), leaders 300, strict 0
+[MNTUSDT 120] 40,960 rules (2,464/s), leaders 300, strict 0
+[MNTUSDT 120] 51,200 rules (2,626/s), leaders 300, strict 0
+[MNTUSDT 120] 61,440 rules (2,752/s), leaders 300, strict 0
+[MNTUSDT 120] 71,680 rules (2,848/s), leaders 300, strict 0
+[MNTUSDT 120] 81,920 rules (2,924/s), leaders 300, strict 0
+[MNTUSDT 120] 92,160 rules (2,988/s), leaders 300, strict 0
+[MNTUSDT 120] 102,400 rules (3,040/s), leaders 300, strict 0
+[MNTUSDT 120] 112,640 rules (3,086/s), leaders 300, strict 0
+[MNTUSDT 120] 122,880 rules (3,125/s), leaders 300, strict 0
+[MNTUSDT 120] 133,120 rules (3,159/s), leaders 300, strict 0
+[MNTUSDT 120] 143,360 rules (3,189/s), leaders 300, strict 0
+[MNTUSDT 120] 153,600 rules (3,199/s), leaders 300, strict 0
+[MNTUSDT 120] 163,840 rules (3,220/s), leaders 300, strict 0
+[MNTUSDT 120] 174,080 rules (3,245/s), leaders 300, strict 0
+[MNTUSDT 120] 184,320 rules (3,263/s), leaders 300, strict 0
+[MNTUSDT 120] 194,560 rules (3,281/s), leaders 300, strict 0
+[MNTUSDT 120] 204,800 rules (3,298/s), leaders 300, strict 0
+[MNTUSDT 120] 215,040 rules (3,311/s), leaders 300, strict 0
+[MNTUSDT 120] 225,280 rules (3,326/s), leaders 300, strict 0
+[MNTUSDT 120] 235,520 rules (3,339/s), leaders 300, strict 0
+[MNTUSDT 120] 245,760 rules (3,349/s), leaders 300, strict 0
+[MNTUSDT 120] 256,000 rules (3,363/s), leaders 300, strict 0
+[MNTUSDT 120] 266,240 rules (3,372/s), leaders 300, strict 0
+[MNTUSDT 120] 276,480 rules (3,383/s), leaders 300, strict 0
+[MNTUSDT 120] 286,720 rules (3,392/s), leaders 300, strict 0
+[MNTUSDT 120] 296,960 rules (3,400/s), leaders 300, strict 0
+[MNTUSDT 120] 307,200 rules (3,408/s), leaders 300, strict 0
+[MNTUSDT 120] 317,440 rules (3,414/s), leaders 300, strict 0
+[MNTUSDT 120] 327,680 rules (3,419/s), leaders 300, strict 0
+[MNTUSDT 120] 337,920 rules (3,427/s), leaders 300, strict 0
+[MNTUSDT 120] 348,160 rules (3,432/s), leaders 300, strict 0
+[MNTUSDT 120] 358,400 rules (3,439/s), leaders 300, strict 0
+[MNTUSDT 120] 368,640 rules (3,443/s), leaders 300, strict 0
+[MNTUSDT 120] 378,880 rules (3,441/s), leaders 300, strict 0
+[MNTUSDT 120] 389,120 rules (3,447/s), leaders 300, strict 0
+[MNTUSDT 120] 399,360 rules (3,451/s), leaders 300, strict 0
+[MNTUSDT 120] 409,600 rules (3,454/s), leaders 300, strict 0
+[MNTUSDT 120] 419,840 rules (3,459/s), leaders 300, strict 0
+[MNTUSDT 120] 430,080 rules (3,461/s), leaders 300, strict 0
+[MNTUSDT 120] 440,320 rules (3,465/s), leaders 300, strict 0
+[MNTUSDT 120] 450,560 rules (3,469/s), leaders 300, strict 0
+[MNTUSDT 120] 460,800 rules (3,470/s), leaders 300, strict 0
+[MNTUSDT 120] 471,040 rules (3,474/s), leaders 300, strict 0
+[MNTUSDT 120] 481,280 rules (3,475/s), leaders 300, strict 0
+[MNTUSDT 120] 491,520 rules (3,476/s), leaders 300, strict 0
+[MNTUSDT 120] 501,760 rules (3,481/s), leaders 300, strict 0
+[MNTUSDT 120] 512,000 rules (3,482/s), leaders 300, strict 0
+[MNTUSDT 120] 522,240 rules (3,485/s), leaders 300, strict 0
+[MNTUSDT 120] 532,480 rules (3,486/s), leaders 300, strict 0
+[MNTUSDT 120] 542,720 rules (3,486/s), leaders 300, strict 0
+[MNTUSDT 120] 552,960 rules (3,489/s), leaders 300, strict 0
+[MNTUSDT 120] 563,200 rules (3,490/s), leaders 300, strict 0
+[MNTUSDT 120] 573,440 rules (3,491/s), leaders 300, strict 0
+[MNTUSDT 120] 583,680 rules (3,494/s), leaders 300, strict 0
+[MNTUSDT 120] 593,920 rules (3,491/s), leaders 300, strict 0
+[MNTUSDT 120] 604,160 rules (3,492/s), leaders 300, strict 0
+[MNTUSDT 120] 614,400 rules (3,493/s), leaders 300, strict 0
+[MNTUSDT 120] 624,640 rules (3,493/s), leaders 300, strict 0
+[MNTUSDT 120] 634,880 rules (3,496/s), leaders 300, strict 0
+[MNTUSDT 120] 645,120 rules (3,496/s), leaders 300, strict 0
+[MNTUSDT 120] 655,360 rules (3,496/s), leaders 300, strict 0
+[MNTUSDT 120] 665,600 rules (3,499/s), leaders 300, strict 0
+[MNTUSDT 120] 675,840 rules (3,500/s), leaders 300, strict 0
+[MNTUSDT 120] 686,080 rules (3,502/s), leaders 300, strict 0
+[MNTUSDT 120] 696,320 rules (3,502/s), leaders 300, strict 0
+[MNTUSDT 120] 706,560 rules (3,502/s), leaders 300, strict 0
+[MNTUSDT 120] 716,800 rules (3,504/s), leaders 300, strict 0
+[MNTUSDT 120] 727,040 rules (3,503/s), leaders 300, strict 0
+[MNTUSDT 120] 737,280 rules (3,502/s), leaders 300, strict 0
+[MNTUSDT 120] 747,520 rules (3,504/s), leaders 300, strict 0
+[MNTUSDT 120] 757,760 rules (3,502/s), leaders 300, strict 0
+[MNTUSDT 120] 768,000 rules (3,503/s), leaders 300, strict 0
+[MNTUSDT 120] 778,240 rules (3,501/s), leaders 300, strict 0
+[MNTUSDT 120] 788,480 rules (3,499/s), leaders 300, strict 0
+[MNTUSDT 120] 798,720 rules (3,497/s), leaders 300, strict 0
+[MNTUSDT 120] 808,960 rules (3,496/s), leaders 300, strict 0
+[MNTUSDT 120] 819,200 rules (3,494/s), leaders 300, strict 0
+[MNTUSDT 120] 829,440 rules (3,496/s), leaders 300, strict 0
+[MNTUSDT 120] done: +829,440 rules in 237s (3,496/s), total 829,440, state 6.6 MB
+	Command being timed: "python patternlab/lean.py MNTUSDT 120 --history plhist --state /tmp/st --out /tmp/out --minutes 6 --threads 4"
+	User time (seconds): 459.82
+	System time (seconds): 0.52
+	Percent of CPU this job got: 190%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:02.23
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 440844
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 80142
+	Voluntary context switches: 5139
+	Involuntary context switches: 22489
+	Swaps: 0
+	File system inputs: 32
+	File system outputs: 231360
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
