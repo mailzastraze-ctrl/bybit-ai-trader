@@ -2,7 +2,7 @@
 
 ## 2026-12-13 — Control room: «Лаборатория паттернов» on the Автолаб tab (deploy, trading unchanged)
 
-`static/patternlab.js` shows the pattern lab from `research/patternlab/leaders.json` (pairs, rules tested, memory of tested rules, the fast kernel's parity and speed, the best rule of every coin × timeframe with its selection, holdout, last year, last 3 months and quarters; details on click) and the owner's desktop export of 13.12 (`owner-pc/summary.json`: 1 419 520 rules, 504 ranked, none at «Цель» or «Строгий», 30 history-download error records). Read straight from the repository; new runs need no restart. Nothing trades.
+`static/patternlab.js` shows the pattern lab from `research/patternlab/leaders.json` (pairs, rules tested, memory of tested rules, the fast kernel's parity and speed, the best rule of every coin × timeframe with its selection, holdout, last year, last 3 months and quarters; details on click) and the owner's desktop export of 13.12 (`owner-pc/summary.json`: 1 419 520 rules, 504 ranked, none at «Цель» or «Строгий», 30 history-download error records). Read straight from the repository; new runs need no restart. The stability scorecard now replays the demo portfolio with the liquidation-safe sizing deployed today (`live`), the previous plain 7x stays as a comparison (`plain7x`). Nothing trades.
 
 ## 2026-12-13 — Pattern lab: the owner's Pattern Engine 6.0 in the lab (research only, no deploy)
 
