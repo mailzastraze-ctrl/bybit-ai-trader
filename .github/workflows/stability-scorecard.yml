@@ -48,7 +48,7 @@ jobs:
               pairs[p] = [{**c, "role": role}]
           pairs.setdefault("BTC/USDT:USDT", [{"id": "benchmark", "strategy": "benchmark", "timeframe": "1h", "params": {}, "exits": {}, "role": "benchmark"}])
           rev = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-          inv = {"pairs": pairs, "benchmark": "BTC/USDT:USDT", "portfolio": {"shares": 10, "leverage": 7}, "source_revision": rev}
+          inv = {"pairs": pairs, "benchmark": "BTC/USDT:USDT", "portfolio": {"shares": 10, "leverage": 7, "capital": 60000}, "source_revision": rev}
           pathlib.Path("work/inventory.json").write_text(json.dumps(inv, ensure_ascii=False))
           print("FROZEN", [(k, v[0]["id"], v[0]["timeframe"], v[0]["role"]) for k, v in pairs.items()])
           PY
