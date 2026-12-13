@@ -15,7 +15,7 @@ concurrency:
 permissions:
   contents: write
   id-token: write
-  actions: read
+  actions: write
 env:
   LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
   PYTHONPATH: src:.
@@ -130,3 +130,7 @@ jobs:
           git add research/stability/pool.json research/stability/POOL.md research/stability/pool-all.json research/selection/result.json research/selection/REPORT.md
           git commit -q -m "stability-pool: run ${{ github.run_id }} [skip ci]" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
+      - name: Freeze the shadow book's group B now (research/shadow-book)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run shadow-book.yml --ref main || true

@@ -33,3 +33,8 @@ Owner, 13.12.2026 ≈ 14:00 Oslo: «Продолжай работу, я пере
   12 of 12 quarters. Not swapped.
 - The bot's family (`aitrader.families.atlas`) reproduces the engine's signals exactly: 955 SOL and 799 MNT signals of the
   whole history, the bot's 720/1000-candle window included (`research/atlas/parity.json`).
+
+## Pause (13.12.2026)
+Owner: «40-50 долларов в месяц только на сервер ради эксперимента — много». `ATLAS_PAUSED=1` on the service: it stays up
+with its state, interface and archive, searches nothing, costs next to nothing; «Старт» in `/atlas/` resumes it (until
+the next restart; remove the variable to resume for good). The search itself can run in GitHub Actions for free.

@@ -31,6 +31,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: Freeze group B once every recipe's last year is known (research/stability/pool-all.json)
+        run: |
+          if [ -f research/stability/pool-all.json ] && ! grep -q '"group": "B"' research/shadow-book/book.json; then
+            python3 research/shadow-book/freeze.py B
+            git config user.name "shadow-book"
+            git config user.email "actions@users.noreply.github.com"
+            git add research/shadow-book/book.json
+            git commit -q -m "shadow-book: group B frozen [skip ci]"
+            for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
+          fi
       - name: The frozen book as the downloader's inventory
         run: |
           mkdir -p work
