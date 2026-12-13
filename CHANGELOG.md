@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-13 — Atlas engine watched from the bot: `atlas=[…]` in HEALTH, flag `atlas silent > 6h` (monitoring; deploy)
+
+Owner, 13.12.2026 ≈ 14:00 Oslo: «основной движок будет вот этот» – but the engine's own Railway service logs were the only
+place its failures showed, and the cycles read only the bot's. `aitrader.atlaswatch`: every 15 minutes the supervisor (in
+its own thread, never delaying the loop) asks Atlas for `/api/summary` over the private network with the token the
+control room already uses, keeps a compact state in kv `atlas`, and the HEALTH line shows
+`atlas=[search 12.5%, contracts 24, findings N passed P, exams E green G, moved 0.1h]` (`off` without a token,
+`unreachable <reason>, seen <age>` when it does not answer). A configured engine that neither answers nor moves for 6 hours
+raises the red flag `atlas silent > 6h`; a finished snapshot («exhausted») and the owner's pause are normal. The control
+room's Atlas proxy uses the same address helper. Nothing about trading changes; tests `tests/test_atlaswatch.py`.
+
 ## 2026-12-13 — Atlas 2.2 is the main engine; Atlas' SOL on the demo (owner's word; deploy)
 
 Owner, 13.12.2026 ≈ 14:00 Oslo: «основной движок будет вот этот. Пусть он считает у меня на сервере огромное количество вариантов и очищает всё лишнее (и заново не считает) … протестируй их и сравни новую mnt с той что сейчас торгует, sol добавь в торговлю». The engine runs as the Railway service «atlas» (`atlas/server.go`, own volume, 2 vCPU, root directory `/atlas`; `docs/ATLAS.md`); every Q4 finding is replayed on its whole history by the owner's criteria. The two strategies of his screenshot on the whole Bybit history (`research/atlas/EXAM.md`; the harness repeats Atlas' year exactly): SOL +161 % last year but red over 5.2 years (PF 1.25, drawdown 72 % at 1x, 12/20 quarters); the new MNT +314 % last year but red over 3.2 years (drawdown 43 %, 8/12 quarters) – the MACD+ADX MNT that trades (12/12 quarters, drawdown 15.5 %) stays. SOL trades by his word as the eleventh strategy (`atlas-sol-eff8-v1`, `aitrader.families.atlas`: 45m bars from the bot's 15m candles, Bybit's own turnover, stop 5.7 ATR, target 5.4 ATR, 75 candles; signals equal to the engine's on the whole history and in the bot's window, `research/atlas/parity.json`); 1/11 × 7x, its own admission route `atlas_experiment`, outside the monthly review (the review's wallet replay leaves it out). Control room: «Автолаб» → «Atlas» and the program's interface at `/atlas/`; the pattern lab card shows the owner-objective tiers. `railway.json` watches `/Dockerfile` only (the Atlas service has its own). During setup the new service first built the bot's image for two minutes without exchange keys (failed health check, stopped); fixed by its root directory.

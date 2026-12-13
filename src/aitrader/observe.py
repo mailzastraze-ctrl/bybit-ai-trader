@@ -18,8 +18,8 @@ import os
 from datetime import timedelta
 from pathlib import Path
 
+from aitrader import atlaswatch, reconcile
 from aitrader import desks as D
-from aitrader import reconcile
 from aitrader.util import iso, parse_dt, utcnow
 
 log = logging.getLogger(__name__)
@@ -789,6 +789,7 @@ def red_flags(reg, now=None) -> list[str]:
     if (sc.get("missed") or 0) >= SIGNAL_GAP_ALARM:
         out.append(f"signals not acted on {sc['missed']}")
     out += reconcile.flags(reg, now)  # positions changed by hand on Bybit that the reload could not settle
+    out += atlaswatch.flags(reg, now)  # the owner's main engine (13.12): neither answering nor moving for hours
     return out
 
 
@@ -830,7 +831,8 @@ def status_line(reg, now=None) -> str:
     return (f"HEALTH positions={h.get('positions', '?')} no_exchange_stop={len(h.get('no_exchange_stop') or [])} "
             f"risk={h.get('risk_pct', '?')}% {activity_part(reg)} {reconcile.summary_part(reg)} import_age={imp} disk=[{disk}] "
             f"forward=[{fw.get('verdict', '?')}, days {fw.get('forward_days', '?')}, benchmark trades {bench}, "
-            f"P(top>bench) {vs}] v3=[{v3s}] tradfi=[{tradfi_part(reg)}] flags={flags or 'none'}")
+            f"P(top>bench) {vs}] v3=[{v3s}] tradfi=[{tradfi_part(reg)}] atlas=[{atlaswatch.part(reg, now)}] "
+            f"flags={flags or 'none'}")
 
 
 def tradfi_part(reg) -> str:
