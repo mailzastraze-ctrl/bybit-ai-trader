@@ -5,7 +5,8 @@
 // research/stability/scorecard.json прямо из репозитория (обновляет stability-scorecard.yml без перезапуска бота).
 (() => {
   const RAW = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/main/research/stability/scorecard.json";
-  const X = {d: null, err: "", at: 0, sig: "", open: new Set(), retired: false};
+  const POOL = RAW.replace("scorecard.json", "pool.json");
+  const X = {d: null, pool: null, err: "", at: 0, sig: "", open: new Set(), retired: false, reserve: false};
   const f1 = (v) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("ru-RU", {maximumFractionDigits: 1, minimumFractionDigits: 1}) + " %";
   const p1 = (v) => v == null || isNaN(v) ? "—" : Math.abs(v).toLocaleString("ru-RU", {maximumFractionDigits: 1, minimumFractionDigits: 1}) + " %";
   const n2 = (v) => v == null ? "—" : (+v).toLocaleString("ru-RU", {maximumFractionDigits: 2});
@@ -18,8 +19,10 @@
     if (!force && Date.now() - X.at < 10 * 60e3 && X.d) return render();
     X.at = Date.now();
     try {
-      const r = await fetch(RAW + "?t=" + Math.floor(Date.now() / 600000), {cache: "no-store"});
+      const t = "?t=" + Math.floor(Date.now() / 600000);
+      const [r, q] = await Promise.all([fetch(RAW + t, {cache: "no-store"}), fetch(POOL + t, {cache: "no-store"}).catch(() => null)]);
       X.d = r.ok ? await r.json() : null; X.err = r.ok ? "" : "нет данных";
+      X.pool = q && q.ok ? await q.json().catch(() => null) : null;
     } catch (e) { X.err = e.message; }
     X.sig = "";
     render();
@@ -65,6 +68,19 @@
         <td class="r"><span class="dim">${open ? "▲" : "▼"}</span></td></tr>${open ? details(s) : ""}`;
     }).join("");
   }
+  // Резерв: лучший рецепт архива на каждом активе по тем же критериям (research/stability/pool.json, stability-pool.yml).
+  function reserve(pl) {
+    if (!pl || !pl.best_per_asset) return "";
+    const list = pl.best_per_asset.slice(0, 25);
+    return `<button type="button" class="btn" id="stReserve">${X.reserve ? "Скрыть" : "Показать"} резерв архива (${pl.candidates} кандидатов из ${pl.recipes} рецептов)</button>
+      ${X.reserve ? `<div class="dim st-alt">Каждый рецепт, когда-либо сохранённый лабораториями, проверен по тем же критериям: 🟢 + плюс при издержках ×2 за всю историю и за год, ≥ 30 сделок.
+        Лучший на каждом активе. Это сортировка по той же истории, а не доказательство: подтвердить может только запись вперёд, допуск — только словом владельца. Данные по ${dm(pl.end)}.</div>
+      <div class="scroll st-wrap"><table><thead><tr><th>Актив</th><th>Стратегия</th><th class="r">Кварталов в плюсе</th><th class="r">Вся история</th><th class="r">Последний год</th><th class="r">3 месяца</th><th class="r">Издержки ×2, год</th></tr></thead><tbody>
+      ${list.map((r) => `<tr><td><b>${esc(r.coin)}</b> ${r.in_roster ? pill("в составе", "good") : ""}</td><td><span class="dim">${esc(r.timeframe)} · ${esc(r.strategy)} ${esc(JSON.stringify(r.params))}</span></td>
+        <td class="r num">${r.full.positiveBlocks} из ${r.full.blocks}</td><td class="r num"><b class="${sg(r.full.cagr)}">${f1(r.full.cagr)}</b> <span class="dim">в год · ${p1(r.full.dd)}</span></td>
+        <td class="r num"><span class="${sg(r.year?.ret)}">${f1(r.year?.ret)}</span> <span class="dim">${r.year?.n ?? 0} сд.</span></td><td class="r num ${sg(r.q?.ret)}">${f1(r.q?.ret)}</td>
+        <td class="r num ${sg(r.stress2?.year?.ret)}">${f1(r.stress2?.year?.ret)}</td></tr>`).join("")}</tbody></table></div>` : ""}`;
+  }
   function body(d) {
     const p = d.portfolio?.live, act = d.strategies.filter((s) => s.role === "active"), ret = d.strategies.filter((s) => s.role !== "active");
     const box = (t, w, extra) => `<div><span>${t}</span><b class="${sg(w?.ret)}">${f1(w?.ret)}</b><span class="num">${extra || ""}просадка ${p1(w?.dd)}</span></div>`;
@@ -73,7 +89,7 @@
     return `<div class="dim st-note">Точные рецепты, свечи и фандинг Bybit по ${dm(d.end)}, исполнение по часу, все издержки. Стратегия — одна на своей монете, весь кошелёк, без плеча;
         портфель — как на демо (общий кошелёк, 1/${p?.shares ?? 10} на вход, ${p?.leverage ?? 7}x). Кварталы — по 3 месяца от последнего полного дня; рынок квартала — движение BTC
         (больше +10 % — рост, меньше −10 % — падение, иначе боковик). Наведите на клетку квартала, нажмите на строку — подробности.</div>
-      ${p ? `<h3 class="st-h">Портфель демо: ${esc(p.strategies.join(", "))}</h3>
+      ${p && p.fresh ? `<h3 class="st-h">Портфель демо: ${esc(p.strategies.join(", "))}</h3>
       <div class="dim st-note">Год, 3 месяца и каждый квартал — отдельный прогон с депозита ${Math.round(p.fresh.capital).toLocaleString("ru-RU")} USDT, как если бы компания стартовала в начале периода.</div>
       <div class="kv2">${box("Последний год", p.fresh.year, `ликвидаций ${p.fresh.year.liqs} · `)}${box("Последние 3 месяца", p.fresh.q, `ликвидаций ${p.fresh.q.liqs} · `)}
         <div><span>Кварталов в плюсе</span><b>${p.fresh.positiveBlocks} из ${p.fresh.wholeBlocks}</b><span class="num">худший ${f1(p.fresh.worstBlock)} · ликвидаций ${p.fresh.liqs}</span></div>
@@ -84,6 +100,7 @@
         <tbody>${rows(act)}</tbody></table></div>
       ${ret.length ? `<button type="button" class="btn" id="stRetired">${X.retired ? "Скрыть" : "Показать"} снятые с новых входов (${ret.length})</button>
         ${X.retired ? `<div class="scroll st-wrap" id="stTableR"><table><thead><tr><th>Стратегия</th><th class="r">Вся история</th><th>Кварталы</th><th class="r">Последний год</th><th class="r">3 месяца</th><th class="nosort"></th></tr></thead><tbody>${rows(ret)}</tbody></table></div>` : ""}` : ""}
+      ${reserve(X.pool)}
       <div class="dim st-alt">Правило: 🟢 стабильная — за всю историю прибыль ≥ ${n2(d.rule.fullPF)} убытков, в плюсе ≥ ${d.rule.positiveShare} % кварталов, просадка ≤ ${d.rule.maxDD ?? 35} %, худший квартал не хуже ${d.rule.worstBlock ?? -15} %, последний год в плюсе, последние 3 месяца не в минусе, история ≥ 1,5 лет;
         🔴 слабая — вся история или последний год в минусе, либо в плюсе меньше половины кварталов; иначе 🟡. Прогон ${esc(d.run_id || "—")}.
         ${d.errors?.length ? "Не посчитано: " + d.errors.map((e) => esc(e.pair.replace("/USDT:USDT", "") + " — " + e.error)).join("; ") : ""}</div>`;
@@ -91,7 +108,7 @@
   function render() {
     const el = $("#stab");
     if (!el) return;
-    const sig = JSON.stringify([X.d && X.d.run_id, X.d && X.d.generated, X.err, [...X.open], X.retired]);
+    const sig = JSON.stringify([X.d && X.d.run_id, X.d && X.d.generated, X.pool && X.pool.recipes, X.err, [...X.open], X.retired, X.reserve]);
     if (sig === X.sig) return;
     X.sig = sig;
     el.innerHTML = X.d && X.d.strategies ? body(X.d) : `<div class="empty">${X.err ? "Карта стабильности ещё не опубликована" : "Загрузка…"}</div>`;
@@ -114,6 +131,7 @@
     document.head.appendChild(css);
     document.addEventListener("click", (e) => {
       if (e.target.closest("#stRetired")) { X.retired = !X.retired; X.sig = ""; render(); return; }
+      if (e.target.closest("#stReserve")) { X.reserve = !X.reserve; X.sig = ""; render(); return; }
       const tr = e.target.closest(".st-row");
       if (!tr || !tr.closest("#stab")) return;
       const k = tr.dataset.k; X.open.has(k) ? X.open.delete(k) : X.open.add(k); X.sig = ""; render();
