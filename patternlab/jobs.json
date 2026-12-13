@@ -1,5 +1,5 @@
 {
-  "note": "Pattern lab jobs (owner 13.12.2026). Symbols: the owner's desktop run plus the demo roster. Per run each pair adds up to budget_per_run new rules (≈ 5 min at ~3 500 rules/s), at most cap_per_snapshot per monthly snapshot (8 bytes each in its cache).",
+  "note": "Pattern lab jobs (owner 13.12.2026). objective owner = patternlab/owner.py (every 3-month block, the last 3 months sealed); engine = Pattern Engine 6.0 ranking. Per run each pair adds up to budget_per_run new rules, at most cap_per_snapshot per monthly snapshot.",
   "symbols": [
     "BTCUSDT",
     "ETHUSDT",
@@ -29,9 +29,10 @@
   "settings": {
     "fee_bp": 5.5,
     "slip_bp": 3.0,
-    "min_trades_month": 15,
+    "min_trades_month": 3,
     "min_pf": 1.2
   },
   "budget_per_run": 1000000,
-  "cap_per_snapshot": 5000000
+  "cap_per_snapshot": 5000000,
+  "objective": "owner"
 }

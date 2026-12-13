@@ -332,6 +332,8 @@ def main():
     ap.add_argument("--slip-bp", type=float, default=3.0)
     ap.add_argument("--min-trades-month", type=float, default=15.0)
     ap.add_argument("--min-pf", type=float, default=1.2)
+    ap.add_argument("--objective", choices=("owner", "engine"), default="owner",
+                    help="owner: every 3-month block, sealed last 3 months (owner.py); engine: Pattern Engine 6.0 ranking")
     ap.add_argument("--budget", type=int, default=0, help="new rules per run (0: until the time is up)")
     ap.add_argument("--cap", type=int, default=0, help="rules per monthly snapshot; then the pair only reports until the next month")
     ap.add_argument("--history", help="incremental history store (patternlab/history.py); default: the engine's own downloader")
@@ -355,9 +357,14 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     try:
         r = build(args.symbol, args.interval, cfg, log, stop)
-        sf, hf = state_dir / "state.json", state_dir / "seen.npy"
+        owner_mode = args.objective == "owner"
+        if owner_mode:
+            import owner as O
+        sf, hf = (state_dir / "owner_state.json", state_dir / "owner_seen.npy") if owner_mode else (state_dir / "state.json", state_dir / "seen.npy")
         state = json.loads(sf.read_text()) if sf.exists() else {}
         settings = {k: cfg[k] for k in ("fee_bp", "slip_bp", "min_trades_month", "min_pf")}
+        if owner_mode:
+            settings.update(objective=O.OBJECTIVE, rule=O.RULE)
         if state.get("digest") != r.digest or state.get("settings") != settings or state.get("engine") != "6.0.0":
             if state:
                 log(f"new snapshot or settings: previous state ({state.get('trials', 0):,} rules) dropped")
@@ -365,11 +372,15 @@ def main():
         else:
             seen = Seen(np.load(hf) if hf.exists() else None)
         log(f"snapshot {r.digest}: {len(r.t):,} candles, {len(r.allowed)} features; resume at {state.get('trials', 0):,} rules")
-        added, secs = search(r, state, seen, deadline - 120, log, args.budget, args.cap)
+        if owner_mode:
+            added, secs, lay, moves = O.search(r, state, seen, deadline - 120, log, cfg, args.budget, args.cap)
+        else:
+            added, secs = search(r, state, seen, deadline - 120, log, args.budget, args.cap)
         np.save(hf, seen.compact())
         sf.write_text(json.dumps(clean(state), separators=(",", ":"), allow_nan=False))
         top, entries = [], set()
-        for x in state["leaders"]:  # one report per distinct entry (exit / onset variants of it collapse)
+        pool = (state.get("candidates", []) + state["leaders"]) if owner_mode else state["leaders"]
+        for x in pool:  # one report per distinct entry (exit / onset variants of it collapse)
             c = list(map(int, x["k"].split(",")))
             if tuple(c[:11]) not in entries:
                 entries.add(tuple(c[:11]))
@@ -381,7 +392,9 @@ def main():
                   "rate": round(added / max(secs, 1e-3), 1), "seen_bytes": int(hf.stat().st_size),
                   "strict": len(state.get("strict", [])), "history": {"start": int(r.t[0]), "end": int(r.t[-1]),
                   "selection": int(r.t[r.train]), "holdout": int(r.t[r.lock]), "candles": len(r.t)},
-                  "leaders": [report_leader(r, x) for x in top]}
+                  "objective": state.get("objective", "engine-6.0"), "candidates": len(state.get("candidates", [])),
+                  "leaders": [O.report(r, lay, moves, x, i) for i, x in enumerate(top)] if owner_mode
+                  else [report_leader(r, x) for x in top]}
         (out / f"{args.symbol}_{args.interval}.json").write_text(json.dumps(clean(result), allow_nan=False))
         log(f"done: +{added:,} rules in {secs:,.0f}s ({result['rate']:,.0f}/s), total {state['trials']:,}, "
             f"state {result['seen_bytes'] / 1e6:.1f} MB")

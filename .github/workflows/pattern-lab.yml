@@ -9,7 +9,7 @@ name: pattern-lab
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/pattern-lab.yml', 'patternlab/jobs.json', 'patternlab/lean.py', 'patternlab/fastsim.py', 'patternlab/history.py']
+    paths: ['.github/workflows/pattern-lab.yml', 'patternlab/jobs.json', 'patternlab/lean.py', 'patternlab/fastsim.py', 'patternlab/history.py', 'patternlab/owner.py']
   schedule:
     - cron: "17 2 * * *"
   workflow_dispatch:
@@ -37,6 +37,8 @@ jobs:
       parallel: ${{ steps.p.outputs.parallel }}
       budget: ${{ steps.p.outputs.budget }}
       cap: ${{ steps.p.outputs.cap }}
+      objective: ${{ steps.p.outputs.objective }}
+      mintpm: ${{ steps.p.outputs.mintpm }}
     steps:
       - uses: actions/checkout@v5
       - id: p
@@ -52,6 +54,8 @@ jobs:
           print("parallel=" + str(j["max_parallel"]))
           print("budget=" + str(j.get("budget_per_run", 0)))
           print("cap=" + str(j.get("cap_per_snapshot", 0)))
+          print("objective=" + j.get("objective", "owner"))
+          print("mintpm=" + str(j.get("settings", {}).get("min_trades_month", 3)))
           PY
         env:
           IN_MIN: ${{ github.event.inputs.minutes }}
@@ -139,7 +143,8 @@ jobs:
           python patternlab/lean.py ${{ matrix.job.symbol }} ${{ matrix.job.interval }} --history plhist \
             --state plstate/${{ matrix.job.symbol }}_${{ matrix.job.interval }} --out plout \
             --minutes ${{ needs.plan.outputs.minutes }} --threads 4 \
-            --budget ${{ needs.plan.outputs.budget }} --cap ${{ needs.plan.outputs.cap }}
+            --budget ${{ needs.plan.outputs.budget }} --cap ${{ needs.plan.outputs.cap }} \
+            --objective ${{ needs.plan.outputs.objective }} --min-trades-month ${{ needs.plan.outputs.mintpm }}
       - uses: actions/cache/save@v4
         if: always()
         with:
