@@ -185,3 +185,25 @@ def test_an_entry_with_nothing_filled_is_no_position_even_without_order_details(
     assert h["no_exchange_stop"] == [] and h["risk_pct"] == 0.0
     later = parse_dt("2026-11-23T17:20:05Z")  # still nothing after 20 min: a stuck entry is reported
     assert observe.health([t], 46_000.0, later)["no_exchange_stop"] == ["BTC/USDT:USDT"]
+
+
+def test_lab_contact_keeps_the_import_flag_honest(tmp_path):
+    """13.12.2026: experiment batches only come by hand since 07.12; the forward test and daily labs still arrive.
+    A successful import with data is a contact; an empty import is not; last_import and the counters stay."""
+    from aitrader import lab
+    from aitrader.settings import Settings
+    reg = Registry(tmp_path / "r.db")
+    reg.heartbeat("manager", "ok", {})
+    old = iso(utcnow() - timedelta(hours=138))
+    reg.kv_set("lab", {"last_import": old, "last_batch_total": 40, "last_batch_failed": 0, "experiments_total": 7})
+    assert "lab import > 24h" in observe.red_flags(reg)
+    s = Settings(data_dir=tmp_path / "data")
+    lab.apply_import(s, reg, {"batch_id": "empty"})  # nothing recognised: not a contact
+    assert "lab import > 24h" in observe.red_flags(reg)
+    lab.apply_import(s, reg, {"screen": {"evaluated": 10, "series": 2, "n_survivors": 0}})
+    st = reg.kv_get("lab")
+    assert st["last_import"] == old and st["experiments_total"] == 7 and st["last_contact"]
+    assert "lab import > 24h" not in observe.red_flags(reg)
+    assert "import_age=0.0h" in observe.status_line(reg)
+    reg.kv_set("lab", st | {"last_contact": iso(utcnow() - timedelta(hours=30))})
+    assert "lab import > 24h" in observe.red_flags(reg)

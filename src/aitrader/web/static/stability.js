@@ -1,0 +1,122 @@
+"use strict";
+// «Стабильность по кварталам» на вкладке «Демо» (владелец, 13.12.2026: «показательными результатами является общая
+// хорошая доходность и стабильность + конкретно доходность и стабильность за последний год и последние 3 месяца, а также
+// разбиение всей истории на промежутки по 3 месяца»). Только просмотр: ничего здесь не торгует. Данные —
+// research/stability/scorecard.json прямо из репозитория (обновляет stability-scorecard.yml без перезапуска бота).
+(() => {
+  const RAW = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/main/research/stability/scorecard.json";
+  const X = {d: null, err: "", at: 0, sig: "", open: new Set(), retired: false};
+  const f1 = (v) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("ru-RU", {maximumFractionDigits: 1, minimumFractionDigits: 1}) + " %";
+  const p1 = (v) => v == null || isNaN(v) ? "—" : Math.abs(v).toLocaleString("ru-RU", {maximumFractionDigits: 1, minimumFractionDigits: 1}) + " %";
+  const n2 = (v) => v == null ? "—" : (+v).toLocaleString("ru-RU", {maximumFractionDigits: 2});
+  const sg = (v) => v > 0 ? "pos" : v < 0 ? "neg" : "";
+  const dm = (s) => s ? `${s.slice(8, 10)}.${s.slice(5, 7)}.${s.slice(2, 4)}` : "";
+  const DOT = {green: "good", yellow: "warn", red: "crit"};
+
+  async function load(force) {
+    if (!force && S.tab !== "overview") return;
+    if (!force && Date.now() - X.at < 10 * 60e3 && X.d) return render();
+    X.at = Date.now();
+    try {
+      const r = await fetch(RAW + "?t=" + Math.floor(Date.now() / 600000), {cache: "no-store"});
+      X.d = r.ok ? await r.json() : null; X.err = r.ok ? "" : "нет данных";
+    } catch (e) { X.err = e.message; }
+    X.sig = "";
+    render();
+  }
+
+  // Полоса кварталов: одна клетка на 3 месяца, цвет — знак доходности, подсказка — даты, просадка, рынок.
+  function strip(blocks, small) {
+    const max = Math.max(5, ...blocks.map((b) => Math.abs(b.ret || 0)));
+    return `<div class="st-strip${small ? " sm" : ""}">${blocks.map((b) => {
+      const a = Math.min(1, Math.abs(b.ret || 0) / max), bg = b.ret > 0 ? `rgba(10,172,35,${.18 + .6 * a})` : b.ret < 0 ? `rgba(220,60,61,${.18 + .6 * a})` : "var(--surface-3)";
+      const t = `${dm(b.from)}–${dm(b.to)}${b.partial ? " (неполный)" : ""}: ${f1(b.ret)}, просадка ${p1(b.dd)}, сделок ${b.n}; BTC ${f1(b.btc)} — ${b.regime}`;
+      return `<i style="background:${bg}" title="${esc(t)}">${small ? "" : f1(b.ret).replace(" %", "")}</i>`;
+    }).join("")}</div>`;
+  }
+  function spark(curve) {
+    if (!curve || curve.length < 3) return "";
+    const ys = curve.map((c) => Math.log(Math.max(c[1], 1e-6))), lo = Math.min(...ys), hi = Math.max(...ys), w = 120, h = 28;
+    const pts = ys.map((y, i) => `${(i / (ys.length - 1) * w).toFixed(1)},${(h - 2 - (hi > lo ? (y - lo) / (hi - lo) : .5) * (h - 4)).toFixed(1)}`).join(" ");
+    const up = curve.at(-1)[1] >= curve[0][1];
+    return `<svg class="st-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--${up ? "pos" : "neg"})" stroke-width="1.5"/></svg>`;
+  }
+  function details(s) {
+    const reg = Object.entries(s.regimes || {}).map(([k, v]) => `${esc(k)}: ${v.n} сделок, в среднем ${f1(v.avg)}, прибыль/убыток ${n2(v.pf)}`).join(" · ");
+    return `<tr class="st-det"><td colspan="6">
+      ${s.verdict.why.length ? `<div><b>Почему ${esc(s.verdict.text)}:</b> ${s.verdict.why.map(esc).join("; ")}.</div>` : ""}
+      <div class="dim">История с ${dm(s.first)} (${n2(s.full.years)} г.) · прибыль/убыток ${n2(s.full.pf)} · сделок ${s.full.n} · ровность роста ${n2(s.full.r2)} · стоп в среднем в ${n2(s.medianStop)} % от входа, при 7x дальше ликвидации у ${n2(s.stopBeyondLiq7)} % входов ·
+        издержки ×2: вся история ${f1(s.stress2.full?.ret)}, год ${f1(s.stress2.year?.ret)} · параметры ${esc(JSON.stringify(s.params))} · выходы ${esc(JSON.stringify(s.exits))}</div>
+      ${reg ? `<div class="dim">Рынок за 30 дней до входа (BTC) — ${reg}</div>` : ""}
+      <table class="st-q"><thead><tr><th>Квартал</th><th class="r">Стратегия</th><th class="r">Просадка</th><th class="r">Сделок</th><th class="r">Монета</th><th class="r">BTC</th><th>Рынок</th></tr></thead><tbody>
+      ${s.blocks.slice().reverse().map((b) => `<tr><td>${dm(b.from)}–${dm(b.to)}${b.partial ? " <span class='dim'>(неполный)</span>" : ""}</td><td class="r num ${sg(b.ret)}">${f1(b.ret)}</td>
+        <td class="r num">${p1(b.dd)}</td><td class="r num">${b.n}</td><td class="r num ${sg(b.coin)}">${f1(b.coin)}</td><td class="r num ${sg(b.btc)}">${f1(b.btc)}</td><td>${esc(b.regime)}</td></tr>`).join("")}
+      </tbody></table></td></tr>`;
+  }
+  function rows(list) {
+    return list.map((s) => {
+      const k = s.coin + s.id, open = X.open.has(k), f = s.full, y = s.year, q = s.q;
+      return `<tr class="st-row" data-k="${esc(k)}"><td><span class="pill ${DOT[s.verdict.level]}">${esc(s.verdict.text)}</span>
+          <b>${esc(s.coin)}</b> <span class="dim">${esc(s.timeframe)} · ${esc(s.name)}</span></td>
+        <td class="r num" data-v="${f.cagr}"><b class="${sg(f.cagr)}">${f1(f.cagr)}</b><br><span class="dim">в год · просадка ${p1(f.dd)}</span></td>
+        <td data-v="${f.positiveShare ?? ""}">${strip(s.blocks)}<span class="dim">в плюсе ${f.positiveBlocks} из ${f.blocks}</span> ${spark(s.curve)}</td>
+        <td class="r num" data-v="${y?.ret ?? ""}"><b class="${sg(y?.ret)}">${f1(y?.ret)}</b><br><span class="dim">просадка ${p1(y?.dd)} · ${y?.n ?? 0} сд.</span></td>
+        <td class="r num" data-v="${q?.ret ?? ""}"><b class="${sg(q?.ret)}">${f1(q?.ret)}</b><br><span class="dim">${q?.n ?? 0} сд.</span></td>
+        <td class="r"><span class="dim">${open ? "▲" : "▼"}</span></td></tr>${open ? details(s) : ""}`;
+    }).join("");
+  }
+  function body(d) {
+    const p = d.portfolio?.live, act = d.strategies.filter((s) => s.role === "active"), ret = d.strategies.filter((s) => s.role !== "active");
+    const box = (t, w, extra) => `<div><span>${t}</span><b class="${sg(w?.ret)}">${f1(w?.ret)}</b><span class="num">${extra || ""}просадка ${p1(w?.dd)}</span></div>`;
+    const alt = (k, t) => { const v = d.portfolio?.[k]; return v ? `<span>${t}: вся история ${f1(v.full.ret)}, год ${f1(v.year.ret)}, 3 мес. ${f1(v.q.ret)}, просадка ${p1(v.full.dd)}, ликвидаций ${v.liqs}</span>` : ""; };
+    const cnt = (lv) => act.filter((s) => s.verdict.level === lv).length;
+    return `<div class="dim st-note">Точные рецепты, свечи и фандинг Bybit по ${dm(d.end)}, исполнение по часу, все издержки. Стратегия — одна на своей монете, весь кошелёк, без плеча;
+        портфель — как на демо (общий кошелёк, 1/${p?.shares ?? 10} на вход, ${p?.leverage ?? 7}x). Кварталы — по 3 месяца от последнего полного дня; рынок квартала — движение BTC
+        (больше +10 % — рост, меньше −10 % — падение, иначе боковик). Наведите на клетку квартала, нажмите на строку — подробности.</div>
+      ${p ? `<h3 class="st-h">Портфель демо: ${esc(p.strategies.join(", "))}</h3>
+      <div class="kv2">${box("Вся история с " + dm(p.full.from), p.full, `в год ${f1(p.full.cagr)} · `)}${box("Последний год", p.year)}${box("Последние 3 месяца", p.q)}
+        <div><span>Кварталов в плюсе</span><b>${p.full.positiveBlocks} из ${p.full.blocks}</b><span class="num">худший ${f1(p.full.worstBlock)} · ликвидаций ${p.liqs}</span></div></div>
+      ${strip(p.blocks)}<div class="dim st-alt">${alt("live_stress2", "Издержки ×2")}${alt("even_shares", `Доля 1/${act.length} вместо 1/${p.shares}`)}${alt("live_1x", "Без плеча")}${alt("live_safe", "Тот же размер позиции, ликвидация всегда дальше стопа")}</div>` : ""}
+      <h3 class="st-h">Стратегии в торговле <span class="sub">🟢 ${cnt("green")} · 🟡 ${cnt("yellow")} · 🔴 ${cnt("red")}</span></h3>
+      <div class="scroll st-wrap" id="stTable"><table><thead><tr><th>Стратегия</th><th class="r">Вся история</th><th>Кварталы (старые → новые)</th><th class="r">Последний год</th><th class="r">3 месяца</th><th class="nosort"></th></tr></thead>
+        <tbody>${rows(act)}</tbody></table></div>
+      ${ret.length ? `<button type="button" class="btn" id="stRetired">${X.retired ? "Скрыть" : "Показать"} снятые с новых входов (${ret.length})</button>
+        ${X.retired ? `<div class="scroll st-wrap" id="stTableR"><table><thead><tr><th>Стратегия</th><th class="r">Вся история</th><th>Кварталы</th><th class="r">Последний год</th><th class="r">3 месяца</th><th class="nosort"></th></tr></thead><tbody>${rows(ret)}</tbody></table></div>` : ""}` : ""}
+      <div class="dim st-alt">Правило: 🟢 стабильная — за всю историю прибыль ≥ ${n2(d.rule.fullPF)} убытков, в плюсе ≥ ${d.rule.positiveShare} % кварталов, просадка ≤ ${d.rule.maxDD ?? 35} %, худший квартал не хуже ${d.rule.worstBlock ?? -15} %, последний год в плюсе, последние 3 месяца не в минусе, история ≥ 1,5 лет;
+        🔴 слабая — вся история или последний год в минусе, либо в плюсе меньше половины кварталов; иначе 🟡. Прогон ${esc(d.run_id || "—")}.
+        ${d.errors?.length ? "Не посчитано: " + d.errors.map((e) => esc(e.pair.replace("/USDT:USDT", "") + " — " + e.error)).join("; ") : ""}</div>`;
+  }
+  function render() {
+    const el = $("#stab");
+    if (!el) return;
+    const sig = JSON.stringify([X.d && X.d.run_id, X.d && X.d.generated, X.err, [...X.open], X.retired]);
+    if (sig === X.sig) return;
+    X.sig = sig;
+    el.innerHTML = X.d && X.d.strategies ? body(X.d) : `<div class="empty">${X.err ? "Карта стабильности ещё не опубликована" : "Загрузка…"}</div>`;
+    const sub = $("#stabSub"); if (sub && X.d) sub.textContent = `данные по ${dm(X.d.end)}`;
+  }
+  function mount() {
+    if ($("#stab")) return;
+    const after = $("#demoNow")?.closest("section");
+    if (!after) return;
+    after.insertAdjacentHTML("afterend", `<section class="card c12" data-tab="overview">
+      <h2>Стабильность по кварталам <span class="sub" id="stabSub">вся история · последний год · последние 3 месяца</span></h2>
+      <div id="stab"><div class="empty">Загрузка…</div></div></section>`);
+    const css = document.createElement("style");
+    css.textContent = `.st-strip{display:flex;gap:2px;margin:4px 0 2px;flex-wrap:nowrap}.st-strip i{flex:1 1 0;min-width:30px;height:22px;border-radius:4px;font-style:normal;font-size:10.5px;
+      line-height:22px;text-align:center;color:var(--text);font-variant-numeric:tabular-nums;cursor:default}.st-strip.sm i{height:10px;min-width:8px}
+      .st-wrap{max-height:none}.st-wrap td{vertical-align:top}.st-row{cursor:pointer}.st-spark{width:120px;height:28px;display:block;margin-top:2px}
+      .st-det td{background:var(--surface-2);font-size:12.5px;line-height:1.5}.st-q{margin-top:6px}.st-h{margin:14px 0 4px;font-size:14px}
+      .st-note,.st-alt{font-size:12px;line-height:1.5;margin:6px 0}.st-alt span{display:block}`;
+    document.head.appendChild(css);
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("#stRetired")) { X.retired = !X.retired; X.sig = ""; render(); return; }
+      const tr = e.target.closest(".st-row");
+      if (!tr || !tr.closest("#stab")) return;
+      const k = tr.dataset.k; X.open.has(k) ? X.open.delete(k) : X.open.add(k); X.sig = ""; render();
+    });
+    X.sig = "";
+    load(true).catch(() => {});
+  }
+  setInterval(() => { mount(); load(false).catch(() => {}); }, 3000);
+})();

@@ -750,7 +750,7 @@ def red_flags(reg, now=None) -> list[str]:
     if h.get("no_exchange_stop"):
         out.append("no exchange stop: " + ",".join(str(p).split("/")[0] for p in h["no_exchange_stop"]))
     lab = reg.kv_get("lab") or {}
-    li = parse_dt(lab.get("last_import"))
+    li = lab_contact(lab)
     if li is None or (now - li).total_seconds() > 24 * 3600:
         out.append("lab import > 24h")
     if lab.get("last_batch_total") and lab.get("last_batch_failed", 0) > 0.2 * lab["last_batch_total"]:
@@ -792,6 +792,12 @@ def red_flags(reg, now=None) -> list[str]:
     return out
 
 
+def lab_contact(lab: dict):
+    """The newest successful lab import: an experiment batch or any other lab data (``lab.CONTACT_PARTS``)."""
+    ts = [t for t in (parse_dt(lab.get("last_import")), parse_dt(lab.get("last_contact"))) if t is not None]
+    return max(ts) if ts else None
+
+
 def activity_part(reg) -> str:
     """Entries in the last 24 h and the coin desks in the HEALTH line."""
     a, d = reg.kv_get("activity") or {}, reg.kv_get("desks") or {}
@@ -805,7 +811,7 @@ def status_line(reg, now=None) -> str:
     """Compact health for the supervisor's STATUS log line (readable without passwords)."""
     now = now or utcnow()
     h, d, lab, fw = (reg.kv_get(k) or {} for k in ("health", "disk", "lab", "forward"))
-    li = parse_dt(lab.get("last_import"))
+    li = lab_contact(lab)
     imp = f"{(now - li).total_seconds() / 3600:.1f}h" if li else "never"
     g = d.get("growth") or {}
     disk = (f"{d.get('free_pct', 0):.0%} free" if d.get("free_pct") is not None else "?") + \

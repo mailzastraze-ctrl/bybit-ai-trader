@@ -396,6 +396,22 @@ def apply_universe(s: Settings, reg: Registry, doc: dict) -> dict:
     return {"coins": len(coins), "tradfi": n_tf}
 
 
+# Parts of a lab import that show the labs reached the server (13.12.2026). Since 07.12 the walk-forward search runs only
+# by hand, so experiment batches (``last_import``) are rare while the forward test and the daily labs keep arriving: the
+# red flag and ``import_age`` follow the last successful import that carried any of these parts (``last_contact``).
+CONTACT_PARTS = ("shadow", "history", "engine_history", "screen", "event_lab_status", "event_lab", "search3_status",
+                 "search3", "classic", "flow_status", "flow_champions", "flow", "universe_screen", "experiments_full",
+                 "candidates")
+
+
+def _contact(reg: Registry, data: dict, now: str) -> None:
+    """Record a successful import that carried data; an empty or failed import is not a contact."""
+    if any(data.get(k) for k in CONTACT_PARTS):
+        lab = reg.kv_get("lab") or {}
+        lab["last_contact"] = now
+        reg.kv_set("lab", lab)
+
+
 def apply_import(s: Settings, reg: Registry, data: dict) -> dict:
     """Store finished experiments, candidates, market scores; learn; act on revalidations."""
     now = iso()
@@ -463,6 +479,7 @@ def apply_import(s: Settings, reg: Registry, data: dict) -> dict:
                   f"{pr.get('id')} {'confirmed' if pr.get('confirmed') else 'not confirmed'}", data={"lab": True})
     uni = apply_universe(s, reg, data["universe_screen"]) if data.get("universe_screen") else None
     if not data.get("experiments_full") and not data.get("candidates"):
+        _contact(reg, data, now)
         return {"experiments": 0, "candidates": 0, "forward": fw, **({"universe": uni} if uni else {})}
     n_exp = 0
     for e in data.get("experiments_full", []):
@@ -515,7 +532,7 @@ def apply_import(s: Settings, reg: Registry, data: dict) -> dict:
     Learner(s, reg).learn_from_research()
     lab = reg.kv_get("lab") or {}
     full = data.get("experiments_full") or []
-    lab.update({"last_import": now, "last_batch": data.get("batch_id"),
+    lab.update({"last_import": now, "last_contact": now, "last_batch": data.get("batch_id"),
                 "last_batch_total": len(full), "last_batch_failed": sum(1 for e in full if e.get("result") is None),
                 "experiments_total": int(lab.get("experiments_total", 0)) + n_exp})
     reg.kv_set("lab", lab)
