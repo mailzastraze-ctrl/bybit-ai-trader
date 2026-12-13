@@ -13,7 +13,8 @@ PL = ROOT / "patternlab"
 
 
 def run(code, tmp_path):
-    env = dict(os.environ, BPE_DATA_DIR=str(tmp_path / "bpe"))
+    # numba writes its compile cache next to the sources unless told otherwise; /app is read-only in the image.
+    env = dict(os.environ, BPE_DATA_DIR=str(tmp_path / "bpe"), NUMBA_CACHE_DIR=str(tmp_path / "numba"))
     path = [str(PL / "engine"), str(PL), str(PL / "testdata")]
     try:
         import numba  # noqa: F401
