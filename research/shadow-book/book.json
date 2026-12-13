@@ -1661,6 +1661,714 @@
    "rank": 10,
    "frozen": "2026-12-13T16:00:00Z",
    "evidence": {}
+  },
+  {
+   "id": "singlerev-mw-zscore-12h-698@1000RATS",
+   "pair": "1000RATS/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "12h",
+   "params": {
+    "len": 90,
+    "entry": 2,
+    "exit": 0
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 0,
+    "tr": 2
+   },
+   "group": "B",
+   "rank": 1,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 398.5,
+    "dd": 42.05,
+    "blocks": "8/9",
+    "year": 689.77,
+    "year_dd": 23.82,
+    "year_n": 15,
+    "q": 35.4
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-2h-725@SAGA",
+   "pair": "SAGA/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 3,
+    "lower": 10,
+    "upper": 90,
+    "exitL": 70,
+    "exitS": 30,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "B",
+   "rank": 2,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 104.07,
+    "dd": 25.52,
+    "blocks": "8/10",
+    "year": 253.31,
+    "year_dd": 12.11,
+    "year_n": 45,
+    "q": 91.26
+   }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-2h-682@PORTAL",
+   "pair": "PORTAL/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 54,
+    "slow": 86,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "B",
+   "rank": 3,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 110.35,
+    "dd": 31.98,
+    "blocks": "8/10",
+    "year": 295.05,
+    "year_dd": 14.97,
+    "year_n": 23,
+    "q": 39.77
+   }
+  },
+  {
+   "id": "singlerev-mw-bb_revert-2h-19@HNT",
+   "pair": "HNT/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 12,
+    "mult": 3
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "B",
+   "rank": 4,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 22.28,
+    "dd": 32.74,
+    "blocks": "11/19",
+    "year": 185.72,
+    "year_dd": 9.81,
+    "year_n": 31,
+    "q": 62.15
+   }
+  },
+  {
+   "id": "singlerev-mw-zscore-6h-414@1000RATS",
+   "pair": "1000RATS/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "6h",
+   "params": {
+    "len": 160,
+    "entry": 2.25,
+    "exit": 0
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "B",
+   "rank": 5,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 252.33,
+    "dd": 36.39,
+    "blocks": "9/10",
+    "year": 304.89,
+    "year_dd": 16.2,
+    "year_n": 17,
+    "q": 60.22
+   }
+  },
+  {
+   "id": "uni-b07bd279bf",
+   "pair": "DASH/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 47,
+    "slow": 130,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "B",
+   "rank": 6,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 25.05,
+    "dd": 31.32,
+    "blocks": "14/19",
+    "year": 154.49,
+    "year_dd": 8.91,
+    "year_n": 10,
+    "q": 6.74
+   }
+  },
+  {
+   "id": "singlerev-mw-zscore-2h-445@ACE",
+   "pair": "ACE/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "2h",
+   "params": {
+    "len": 90,
+    "entry": 3.25,
+    "exit": 0.5
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "B",
+   "rank": 7,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 113.63,
+    "dd": 22.46,
+    "blocks": "8/11",
+    "year": 352.59,
+    "year_dd": 21.45,
+    "year_n": 30,
+    "q": 281.18
+   }
+  },
+  {
+   "id": "uni-3016a74c21",
+   "pair": "ARB/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 53,
+    "slow": 68,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "B",
+   "rank": 8,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 60.42,
+    "dd": 21.8,
+    "blocks": "11/13",
+    "year": 136.86,
+    "year_dd": 8.35,
+    "year_n": 12,
+    "q": 3.91
+   }
+  },
+  {
+   "id": "uni-11a67419cd",
+   "pair": "ZETA/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 28,
+    "slow": 114,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "B",
+   "rank": 9,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 95.47,
+    "dd": 20.51,
+    "blocks": "9/10",
+    "year": 184.45,
+    "year_dd": 11.43,
+    "year_n": 29,
+    "q": 75.47
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-6h-257@BIGTIME",
+   "pair": "BIGTIME/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 15,
+    "slow": 46,
+    "signal": 10,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "B",
+   "rank": 10,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 156.81,
+    "dd": 30.06,
+    "blocks": "9/11",
+    "year": 293.92,
+    "year_dd": 18.51,
+    "year_n": 39,
+    "q": 44.93
+   }
+  },
+  {
+   "id": "uni-a7dd074df5",
+   "pair": "ARB/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 25,
+    "slow": 62,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "B",
+   "rank": 11,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 67.23,
+    "dd": 15.99,
+    "blocks": "12/13",
+    "year": 118,
+    "year_dd": 7.62,
+    "year_n": 12,
+    "q": 3.72
+   }
+  },
+  {
+   "id": "singlerev-mw-bb_revert-2h-42@CYBER",
+   "pair": "CYBER/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 16,
+    "mult": 3.25
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "B",
+   "rank": 12,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 57.53,
+    "dd": 27,
+    "blocks": "6/12",
+    "year": 151.79,
+    "year_dd": 9.99,
+    "year_n": 16,
+    "q": 77.69
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-4h-872@LSK",
+   "pair": "LSK/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 21,
+    "slow": 32,
+    "signal": 20,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "B",
+   "rank": 13,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 68.74,
+    "dd": 27.2,
+    "blocks": "9/10",
+    "year": 187.37,
+    "year_dd": 12.51,
+    "year_n": 33,
+    "q": 50.89
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-12h-225@10000SATS",
+   "pair": "10000SATS/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 6,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "B",
+   "rank": 14,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 62.79,
+    "dd": 39,
+    "blocks": "8/9",
+    "year": 135.2,
+    "year_dd": 9.34,
+    "year_n": 35,
+    "q": 1.88
+   }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-6h-570@POLYX",
+   "pair": "POLYX/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 8,
+    "slow": 78,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "B",
+   "rank": 15,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 135.26,
+    "dd": 30.85,
+    "blocks": "9/11",
+    "year": 202.09,
+    "year_dd": 14.67,
+    "year_n": 8,
+    "q": 37.49
+   }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-4h-251@DASH",
+   "pair": "DASH/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 40,
+    "slow": 130,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "B",
+   "rank": 16,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 17.97,
+    "dd": 38.39,
+    "blocks": "10/19",
+    "year": 110.94,
+    "year_dd": 8.27,
+    "year_n": 9,
+    "q": -4.56
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-adx_di-1h-24@CVX",
+   "pair": "CVX/USDT:USDT",
+   "strategy": "adx_di",
+   "timeframe": "1h",
+   "params": {
+    "len": 10,
+    "thr": 25
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "B",
+   "rank": 17,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 37.16,
+    "dd": 66.33,
+    "blocks": "10/18",
+    "year": 282.47,
+    "year_dd": 21.3,
+    "year_n": 268,
+    "q": 78.39
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-2h-221@BOBA",
+   "pair": "BOBA/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 19,
+    "lower": 20,
+    "upper": 80,
+    "exitL": 75,
+    "exitS": 25,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "B",
+   "rank": 18,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 57.6,
+    "dd": 21.04,
+    "blocks": "16/18",
+    "year": 168.39,
+    "year_dd": 12.72,
+    "year_n": 13,
+    "q": 22
+   }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-2h-69@ZETA",
+   "pair": "ZETA/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 30,
+    "slow": 108,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "B",
+   "rank": 19,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 89.99,
+    "dd": 17.06,
+    "blocks": "8/10",
+    "year": 155.18,
+    "year_dd": 11.76,
+    "year_n": 29,
+    "q": 75.03
+   }
+  },
+  {
+   "id": "uni-ef17a5e2d4",
+   "pair": "ARB/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 40,
+    "slow": 62,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "B",
+   "rank": 20,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 63.02,
+    "dd": 24.34,
+    "blocks": "12/13",
+    "year": 143.25,
+    "year_dd": 10.93,
+    "year_n": 13,
+    "q": 19.7
+   }
+  },
+  {
+   "id": "scr-784eb6249b",
+   "pair": "MNT/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 16,
+    "signal": 8,
+    "slow": 18,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "B",
+   "rank": 21,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 134.99,
+    "dd": 20.1,
+    "blocks": "10/10",
+    "year": 157.51,
+    "year_dd": 12.24,
+    "year_n": 28,
+    "q": 41.83
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-bb_revert-1h-54@CYBER",
+   "pair": "CYBER/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "1h",
+   "params": {
+    "len": 18,
+    "mult": 3.5
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "B",
+   "rank": 22,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 52.1,
+    "dd": 19.76,
+    "blocks": "8/13",
+    "year": 122.31,
+    "year_dd": 9.52,
+    "year_n": 22,
+    "q": 68.95
+   }
+  },
+  {
+   "id": "singlerev-mw-supertrend-12h-176@IMX",
+   "pair": "IMX/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "12h",
+   "params": {
+    "len": 13,
+    "mult": 3
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "B",
+   "rank": 23,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 75.9,
+    "dd": 53.41,
+    "blocks": "10/17",
+    "year": 239.66,
+    "year_dd": 18.86,
+    "year_n": 12,
+    "q": 30.96
+   }
+  },
+  {
+   "id": "uni-4ca6745626",
+   "pair": "DASH/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 59,
+    "slow": 116,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "B",
+   "rank": 24,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 22.38,
+    "dd": 30.28,
+    "blocks": "14/19",
+    "year": 104.9,
+    "year_dd": 8.33,
+    "year_n": 8,
+    "q": 3.85
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-4h-488@PIXEL",
+   "pair": "PIXEL/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 29,
+    "slow": 56,
+    "signal": 8,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "B",
+   "rank": 25,
+   "frozen": "2026-12-13T18:00:00Z",
+   "evidence": {
+    "cagr": 194.34,
+    "dd": 31.45,
+    "blocks": "7/10",
+    "year": 250.57,
+    "year_dd": 20.55,
+    "year_n": 36,
+    "q": 99.23
+   }
   }
  ]
 }
