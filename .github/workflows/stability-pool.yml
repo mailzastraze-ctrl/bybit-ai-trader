@@ -1,0 +1,130 @@
+name: stability-pool
+# Research only (owner, 13.12.2026): every exact archived recipe (research/top25-exam/data.py inventory – all plausible
+# configurations ever stored by the labs, deduplicated) by the owner's criteria: the whole history, the last year, the last
+# 3 months and every 3-month block, alone on its coin at 1x, plus doubled costs. Per asset the data is downloaded through
+# the lab relay, scored (research/stability/scorecard.js --pool) and deleted. Writes research/stability/{pool.json,POOL.md}.
+# A ranking on the same history, not a proof; nothing here trades and nothing is admitted automatically.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/stability-pool.yml', 'research/stability/pool.py']
+  workflow_dispatch:
+concurrency:
+  group: stability-pool
+  cancel-in-progress: true
+permissions:
+  contents: write
+  id-token: write
+  actions: read
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+jobs:
+  inventory:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: {fetch-depth: 0}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: python research/top25-exam/data.py inventory
+      - name: Keep replayable 1h–1d recipes, add the BTC benchmark
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          p = pathlib.Path("work/inventory.json"); j = json.loads(p.read_text())
+          pairs = {}
+          for k, cs in j["pairs"].items():
+              keep = [c for c in cs if c["timeframe"] != "15m" and not str(c["strategy"]).startswith("demo14")]
+              if keep: pairs[k] = keep
+          pairs.pop("BTC/USDT:USDT", None)
+          btc = j["pairs"].get("BTC/USDT:USDT", [])
+          pairs = dict(sorted(pairs.items()))
+          if btc: pairs["BTC/USDT:USDT"] = [c for c in btc if c["timeframe"] != "15m"] or [{"id": "benchmark", "strategy": "benchmark", "timeframe": "1h", "params": {}, "exits": {}}]
+          else: pairs["BTC/USDT:USDT"] = [{"id": "benchmark", "strategy": "benchmark", "timeframe": "1h", "params": {}, "exits": {}}]
+          j["pairs"] = pairs; j["benchmark"] = "BTC/USDT:USDT"
+          p.write_text(json.dumps(j, ensure_ascii=False))
+          print("POOL INVENTORY", len(pairs), "assets", sum(len(v) for v in pairs.values()), "recipes")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pool-inventory
+          path: work/inventory.json
+  score:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography
+      - uses: actions/download-artifact@v4
+        with:
+          name: pool-inventory
+          path: work
+      - name: Patch the native downloader to score each asset and delete its data
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("research/top25-exam/data.py")
+          s = p.read_text()
+          def rep(a, b):
+              global s
+              assert s.count(a) == 1, a
+              s = s.replace(a, b)
+          rep("datetime(2026,12,9,tzinfo=timezone.utc)", "datetime.now(timezone.utc).replace(hour=0,minute=0,second=0,microsecond=0)")
+          rep('END-launch<PRO["gates"]["minHistoryDays"]*D', 'END-launch<180*D')
+          rep('tfset=sorted({c["timeframe"] for c in pairs[p]})', 'tfset=sorted({c["timeframe"] for c in pairs[p]}|{"1h"})')
+          rep('"tiers":tiers,"coverage":coverage', '"tiers":tiers,"coverage":coverage,"qty":row.get("lotSizeFilter") or {}')
+          rep('rc=subprocess.run(["node","research/top25-exam/exam.js",p,str(C),"work/inventory.json","work/results"]).returncode',
+              'rc=subprocess.run(["node","--max-old-space-size=6000","research/stability/scorecard.js","--pool",p,"work","work/results"]).returncode')
+          rep('for f in P("work/native").glob(p.split("/")[0]+"_USDT_USDT__*.json"):f.unlink()',
+              'for f in ([] if p.startswith("BTC/") else P("work/native").glob(p.split("/")[0]+"_USDT_USDT__*.json")):f.unlink()')
+          p.with_name("pool_data.py").write_text(s)
+          PY
+      - name: BTC benchmark first, then this shard's assets
+        run: |
+          echo '["BTC/USDT:USDT"]' > work/retry-pairs.json
+          python research/top25-exam/pool_data.py 0 1
+          python - <<'PY'
+          import json, pathlib
+          pairs = sorted(p for p in json.loads(pathlib.Path("work/inventory.json").read_text())["pairs"] if not p.startswith("BTC/"))
+          pathlib.Path("work/retry-pairs.json").write_text(json.dumps(pairs))
+          PY
+          python research/top25-exam/pool_data.py ${{ matrix.shard }} 10
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pool-results-${{ matrix.shard }}
+          path: work/results/
+          retention-days: 7
+  publish:
+    needs: score
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pool-results-*
+          merge-multiple: true
+          path: work/results
+      - run: python3 research/stability/pool.py work/results config/demo-approvals.json work/final
+      - name: Commit the ranking
+        run: |
+          mkdir -p research/stability
+          cp work/final/pool.json work/final/POOL.md research/stability/
+          git config user.name "stability-pool"
+          git config user.email "actions@users.noreply.github.com"
+          git add research/stability/pool.json research/stability/POOL.md
+          git commit -q -m "stability-pool: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done

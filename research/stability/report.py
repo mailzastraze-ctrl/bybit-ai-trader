@@ -32,7 +32,7 @@ def render(sc):
       "своей монете, весь кошелёк, без плеча. Портфель — как на демо: общий кошелёк, 1/10 на вход, 7x.")
     w("")
     w(f"Правило вердикта (зафиксировано до прогона): 🟢 стабильная — за всю историю прибыль ≥ {num(sc['rule']['fullPF'])} убытков, "
-      f"в плюсе ≥ {sc['rule']['positiveShare']} % кварталов, последний год в плюсе, последние 3 месяца не в минусе, история ≥ 1,5 лет; "
+      f"в плюсе ≥ {sc['rule']['positiveShare']} % кварталов, просадка ≤ {sc['rule'].get('maxDD', 35)} %, худший квартал не хуже {sc['rule'].get('worstBlock', -15)} %, последний год в плюсе, последние 3 месяца не в минусе, история ≥ 1,5 лет; "
       "🔴 слабая — вся история или последний год в минусе, либо в плюсе меньше половины кварталов; иначе 🟡 под наблюдением.")
     w("")
     p = sc.get("portfolio", {}).get("live")
@@ -47,7 +47,8 @@ def render(sc):
         w(f"| Последние 3 месяца | {pct(q['ret'])} | {pct(q['dd'], False)} | {q['n']} | {num(q['pf'])} |")
         w("")
         w(f"Кварталов в плюсе: {f['positiveBlocks']} из {f['blocks']}; худший квартал {pct(f['worstBlock'])}; ликвидаций {p['liqs']}.")
-        for key, label in (("live_stress2", "издержки ×2"), ("live_1x", "без плеча (1x)"), ("even_shares", f"1/{len(p['strategies'])} вместо 1/{p['shares']}")):
+        for key, label in (("live_stress2", "издержки ×2"), ("live_1x", "без плеча (1x)"), ("even_shares", f"1/{len(p['strategies'])} вместо 1/{p['shares']}"),
+                           ("live_safe", "тот же размер позиции, но ликвидация всегда дальше стопа"), ("live_safe_stress2", "то же + издержки ×2")):
             v = sc["portfolio"].get(key)
             if v:
                 w(f"- {label}: вся история {pct(v['full']['ret'])}, просадка {pct(v['full']['dd'], False)}; год {pct(v['year']['ret'])}; 3 месяца {pct(v['q']['ret'])}; ликвидаций {v['liqs']}.")
@@ -75,7 +76,8 @@ def render(sc):
             w(f"### {ICON[s['verdict']['level']]} {s['coin']} — {s['name']}, {s['timeframe']} ({s['verdict']['text']})")
             if s["verdict"]["why"]:
                 w("Почему: " + "; ".join(s["verdict"]["why"]) + ".")
-            w(f"История с {s['first']} ({num(s['full']['years'])} г.), прибыль/убыток {num(s['full']['pf'])}, ровность роста {num(s['full'].get('r2'))}.")
+            w(f"История с {s['first']} ({num(s['full']['years'])} г.), прибыль/убыток {num(s['full']['pf'])}, ровность роста {num(s['full'].get('r2'))}; "
+              f"стоп в среднем в {num(s.get('medianStop'))} % от входа, при 7x стоп дальше ликвидации у {num(s.get('stopBeyondLiq7'))} % входов.")
             w("")
             w("| Квартал | Стратегия | Просадка | Сделок | Монета | BTC | Рынок |")
             w("|---|---|---|---|---|---|---|")

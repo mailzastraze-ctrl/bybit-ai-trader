@@ -10,19 +10,22 @@
 const fs = require('fs'), path = require('path');
 const E = require('../../screener/engine.js'), X = require('../../screener/external-models.js');
 const H = 3600000, D = 24 * H;
-const W = process.argv[2] || 'work', OUT = process.argv[3] || path.join(W, 'final');
+// Pool mode (`--pool PAIR`): every archived recipe of one asset alone at 1x, compact result per recipe, no portfolio.
+const argv = process.argv.slice(2), POOL = argv.includes('--pool') ? argv[argv.indexOf('--pool') + 1] : null;
+const pos_ = argv.filter((a, i) => a !== '--pool' && argv[i - 1] !== '--pool');
+const W = pos_[0] || 'work', OUT = pos_[1] || path.join(W, 'final');
 const inv = JSON.parse(fs.readFileSync(path.join(W, 'inventory.json')));
 const file = (p, k) => path.join(W, 'native', p.replace(/[/:]/g, '_') + '__' + k + '.json');
 const read = (p, k) => JSON.parse(fs.readFileSync(file(p, k)));
 const BENCH = inv.benchmark || 'BTC/USDT:USDT';
 
 // ---------- data ----------
-const data = [], errors = [];
+const data = [], errors = [], CACHE = new Map();
+const cached = (p, k) => { const key = p + '|' + k; if (!CACHE.has(key)) CACHE.set(key, read(p, k)); return CACHE.get(key); };
 for (const [pair, cs] of Object.entries(inv.pairs)) {
-  if (pair === BENCH) continue;
-  const c = cs[0];
-  try {
-    const meta = read(pair, 'meta'), fund = read(pair, 'funding'), d = read(pair, c.timeframe), h = read(pair, '1h');
+  if (POOL ? pair !== POOL : pair === BENCH) continue;
+  for (const c of POOL ? cs : cs.slice(0, 1)) try {
+    const meta = cached(pair, 'meta'), fund = cached(pair, 'funding'), d = cached(pair, c.timeframe), h = cached(pair, '1h');
     const iv = parseInt(c.timeframe) * H;
     if (!meta.coverage[c.timeframe]?.usable || !meta.coverage['1h']?.usable) throw Error('missing timeframe');
     if (!fund.t.length || fund.t[0] > meta.launch + 2 * D || fund.t.at(-1) < meta.end - D) throw Error('funding coverage');
@@ -45,7 +48,9 @@ let bench = null;
 try { bench = read(BENCH, '1h'); } catch (e) { errors.push({pair: BENCH, error: 'benchmark: ' + e.message}); }
 
 // ---------- one wallet, hourly execution (same rules as research/top25-exam/top9-pooled-replay.js) ----------
-function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END}) {
+// safe: the same position size as the live sizing (1/shares of the wallet × lev), but each entry's leverage lowered
+// (margin raised) so the liquidation price lies beyond the stop: 1/lev ≥ 1.25 × stop distance + 1 % maintenance.
+function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = false}) {
   const fee = .00055 * cm, maker = .0002 * cm, slip = .0002 * cm;
   let wallet = 1000, liqs = 0, cap = 0, skip = 0;
   const pos = new Map(), trades = [], hours = Math.round((end - start) / H);
@@ -57,7 +62,7 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END}) {
     wallet += gross - fx;
     const pnl = gross - fx - p.entryFee + p.fund;
     if (why === 'liq') liqs++;
-    trades.push({coin: x.pair, entry: p.et, exit: ts, dir: p.dir, pnl, ret: 100 * pnl / p.base, reason: why, lev: p.lev});
+    trades.push({coin: x.pair, entry: p.et, exit: ts, dir: p.dir, pnl, ret: 100 * pnl / p.base, reason: why, lev: p.lev, dist: p.dist});
     pos.delete(x);
   };
   for (let t = start, j = 0; t < end; t += H, j++) {
@@ -75,9 +80,11 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END}) {
       if (!Number.isInteger(k) || k < 500 || k >= x.d.t.length || !Number.isInteger(i) || i < 0 || i >= x.h.t.length) continue;
       const l = x.sg.longEntry[k], s = x.sg.shortEntry[k]; if (!l === !s) continue;
       const dir = l ? 1 : -1, a = x.atr[k]; if (!(a > 0)) continue;
-      const locked = [...pos.values()].reduce((z, p) => z + p.margin, 0), lv = Math.min(lev, x.levMax);
-      const avail = Math.max(0, wallet - locked), target = baseWallet / shares;
-      let m = Math.min(target, avail / (1 + lv * fee));
+      const locked = [...pos.values()].reduce((z, p) => z + p.margin, 0);
+      let lv = Math.min(lev, x.levMax);
+      const avail = Math.max(0, wallet - locked), target = baseWallet / shares, want = target * lv;
+      if (safe) lv = Math.max(1, Math.min(lv, 1 / (1.25 * x.c.exits.sl * a / x.h.o[i] + .01)));
+      let m = Math.min(want / lv, avail / (1 + lv * fee));
       const tiers = x.meta.tiers.filter((z) => z[2] >= lv), maxNotional = Math.max(...tiers.map((z) => z[0]));
       if (!Number.isFinite(maxNotional) || maxNotional <= 0) throw Error('tier missing ' + x.pair);
       if (m * lv > maxNotional) { m = maxNotional / lv; cap++; }
@@ -88,7 +95,7 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END}) {
       m = notional / lv; const tier = tiers.find((z) => z[0] >= notional) || tiers.at(-1), mmr = tier[1] / 100, ef = notional * fee;
       wallet -= ef;
       const sl = ep - dir * x.c.exits.sl * a, tp = x.c.exits.tp > 0 ? ep + dir * x.c.exits.tp * x.c.exits.sl * a : null;
-      pos.set(x, {dir, ep, qty, margin: m, base: baseWallet, lev: lv, mmr, entryFee: ef, fund: 0, et: t, sl, tp,
+      pos.set(x, {dir, ep, qty, margin: m, base: baseWallet, lev: lv, mmr, entryFee: ef, fund: 0, et: t, sl, tp, dist: x.c.exits.sl * a / ep,
         trail: x.c.exits.tr > 0 ? ep - dir * x.c.exits.tr * a : null, hi: ep, lo: ep});
     }
     for (const [x, p] of [...pos]) {
@@ -205,7 +212,8 @@ function summary(sim, coin) {
   return {full, year, q, blocks: bl};
 }
 // Plain verdict by the owner's three questions; thresholds fixed before the run (13.12.2026) and shown in the report.
-const RULE = {fullPF: 1.3, positiveShare: 70, yearPF: 1.2, minBlocks: 6};
+// v2 (13.12, after the first run): green also needs a drawdown limit – DEXE was green with a −41 % quarter.
+const RULE = {fullPF: 1.3, positiveShare: 70, yearPF: 1.2, minBlocks: 6, maxDD: 35, worstBlock: -15, version: 2};
 function verdict(s) {
   const f = s.full, y = s.year, q = s.q, why = [];
   if (!(f.cagr > 0)) why.push('за всю историю в минусе');
@@ -217,6 +225,8 @@ function verdict(s) {
   if (y.pf !== null && y.pf < RULE.yearPF) why.push('слабый последний год');
   if (q && q.ret < 0) why.push('последние 3 месяца в минусе');
   if (f.blocks < RULE.minBlocks) why.push('история короче 1,5 лет — мало кварталов для вывода');
+  if (f.dd > RULE.maxDD) why.push('просадка за всю историю ' + f.dd + ' % (больше ' + RULE.maxDD + ' %)');
+  if (f.worstBlock !== null && f.worstBlock < RULE.worstBlock) why.push('худший квартал ' + f.worstBlock + ' %');
   return why.length ? {level: 'yellow', text: 'под наблюдением', why} : {level: 'green', text: 'стабильная', why: []};
 }
 
@@ -229,18 +239,37 @@ const strategies = data.map((x) => {
   return {pair: x.pair, coin: x.pair.split('/')[0], id: x.c.id, role: role(x), name: x.c.name || x.c.strategy, strategy: x.c.strategy,
     timeframe: x.c.timeframe, params: x.c.params, exits: x.c.exits, launch: new Date(x.meta.launch).toISOString().slice(0, 10),
     first: new Date(x.first).toISOString().slice(0, 10), ...s, stress2: {full: window(st, st.start, st.end), year: window(st, addMonths(END, -12), END)},
-    regimes: tradeRegimes(sim), verdict: verdict(s), curve: curve(sim)};
+    regimes: tradeRegimes(sim), verdict: verdict(s), curve: curve(sim),
+    // Share of entries whose stop lies beyond the 7x liquidation price (stop distance ≥ 1/7 − 1 % maintenance): at 7x such a
+    // trade is liquidated instead of stopped.
+    stopBeyondLiq7: sim.trades.length ? r2(100 * sim.trades.filter((t) => t.dist >= 1 / 7 - .01).length / sim.trades.length) : null,
+    medianStop: sim.trades.length ? r2(100 * sim.trades.map((t) => t.dist).sort((a, b) => a - b)[Math.floor(sim.trades.length / 2)]) : null};
 });
+if (POOL) {
+  // Compact per-recipe result for the archive ranking (research/stability/pool.py merges the shards).
+  const slim = (w) => w && {ret: w.ret, dd: w.dd, n: w.n, pf: w.pf, days: w.days};
+  const rows = strategies.map((s) => ({pair: s.pair, coin: s.coin, id: s.id, strategy: s.strategy, timeframe: s.timeframe, params: s.params, exits: s.exits,
+    sources: (inv.pairs[s.pair].find((c) => c.id === s.id) || {}).sources?.slice(0, 3), first: s.first,
+    full: {...slim(s.full), cagr: s.full.cagr, years: s.full.years, calmar: s.full.calmar, blocks: s.full.blocks, positiveBlocks: s.full.positiveBlocks,
+      positiveShare: s.full.positiveShare, worstBlock: s.full.worstBlock, r2: s.full.r2},
+    year: slim(s.year), q: slim(s.q), stress2: {full: slim(s.stress2.full), year: slim(s.stress2.year)},
+    blocks: s.blocks.map((b) => [b.from, b.ret, b.dd, b.n, b.regime, b.partial ? 1 : 0]), regimes: s.regimes, verdict: s.verdict}));
+  fs.mkdirSync(OUT, {recursive: true});
+  fs.writeFileSync(path.join(OUT, POOL.split('/')[0] + '.json'), JSON.stringify({pair: POOL, end: new Date(END).toISOString().slice(0, 10), rows, errors}));
+  console.log('POOL', POOL, rows.length, 'recipes', rows.filter((r) => r.verdict.level === 'green').length, 'green', errors.length, 'errors');
+  process.exit(0);
+}
 const active = data.filter((x) => role(x) === 'active');
 const port = {};
 if (active.length) {
   const first = Math.min(...active.map((x) => x.first));
   const shares = inv.portfolio?.shares || 10, lev = inv.portfolio?.leverage || 7;
   for (const [key, opt] of Object.entries({
-    live: {lev, shares}, live_stress2: {lev, shares, cm: 2}, live_1x: {lev: 1, shares}, even_shares: {lev, shares: active.length}})) {
+    live: {lev, shares}, live_stress2: {lev, shares, cm: 2}, live_1x: {lev: 1, shares}, even_shares: {lev, shares: active.length},
+    live_safe: {lev, shares, safe: true}, live_safe_stress2: {lev, shares, cm: 2, safe: true}})) {
     const sim = simulate(active, {...opt, start: first});
-    port[key] = {leverage: opt.lev, shares: opt.shares, costs: opt.cm || 1, strategies: active.map((x) => x.pair.split('/')[0]),
-      ...summary(sim, null), liqs: sim.liqs, notionalCaps: sim.notionalCaps, curve: key === 'live' || key === 'even_shares' ? curve(sim) : undefined,
+    port[key] = {leverage: opt.lev, shares: opt.shares, costs: opt.cm || 1, safe: !!opt.safe, strategies: active.map((x) => x.pair.split('/')[0]),
+      ...summary(sim, null), liqs: sim.liqs, notionalCaps: sim.notionalCaps, curve: key === 'live' || key === 'live_safe' ? curve(sim) : undefined,
       byCoin: Object.fromEntries(active.map((x) => { const tr = sim.trades.filter((t) => t.coin === x.pair);
         return [x.pair.split('/')[0], {n: tr.length, pnl: r2(tr.reduce((a, t) => a + t.pnl, 0)), liqs: tr.filter((t) => t.reason === 'liq').length}]; }))};
   }
