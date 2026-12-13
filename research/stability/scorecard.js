@@ -269,8 +269,9 @@ if (active.length) {
   const first = Math.min(...active.map((x) => x.first));
   const shares = inv.portfolio?.shares || 10, lev = inv.portfolio?.leverage || 7;
   for (const [key, opt] of Object.entries({
-    live: {lev, shares}, live_stress2: {lev, shares, cm: 2}, live_1x: {lev: 1, shares}, even_shares: {lev, shares: active.length},
-    live_safe: {lev, shares, safe: true}, live_safe_stress2: {lev, shares, cm: 2, safe: true}})) {
+    // Since 13.12.2026 (owner's word) the demo lowers an entry's leverage so the liquidation lies beyond the stop.
+    live: {lev, shares, safe: true}, live_stress2: {lev, shares, cm: 2, safe: true}, live_1x: {lev: 1, shares},
+    even_shares: {lev, shares: active.length, safe: true}, plain7x: {lev, shares}})) {
     const sim = simulate(active, {...opt, start: first, capital: CAPITAL});
     // Fresh replays from the demo deposit for the last year, the last 3 months and every 3-month block: what the owner
     // would have got starting the company with his deposit at that moment (no compounding from earlier years, which at
@@ -289,7 +290,7 @@ if (active.length) {
       positiveBlocks: whole.filter((b) => b.ret > 0).length, wholeBlocks: whole.length, worstBlock: whole.length ? Math.min(...whole.map((b) => b.ret)) : null,
       liqs: freshBlocks.reduce((t, b) => t + b.liqs, 0), capital: CAPITAL};
     port[key] = {leverage: opt.lev, shares: opt.shares, costs: opt.cm || 1, safe: !!opt.safe, fresh: freshOut, strategies: active.map((x) => x.pair.split('/')[0]),
-      ...summary(sim, null), liqs: sim.liqs, notionalCaps: sim.notionalCaps, curve: key === 'live' || key === 'live_safe' ? curve(sim) : undefined,
+      ...summary(sim, null), liqs: sim.liqs, notionalCaps: sim.notionalCaps, curve: key === 'live' || key === 'plain7x' ? curve(sim) : undefined,
       byCoin: Object.fromEntries(active.map((x) => { const tr = sim.trades.filter((t) => t.coin === x.pair);
         return [x.pair.split('/')[0], {n: tr.length, pnl: r2(tr.reduce((a, t) => a + t.pnl, 0)), liqs: tr.filter((t) => t.reason === 'liq').length}]; }))};
   }
