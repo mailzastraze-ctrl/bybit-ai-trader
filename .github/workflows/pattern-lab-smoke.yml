@@ -1,0 +1,46 @@
+name: pattern-lab-smoke
+# Research only: a short end-to-end run of the pattern lab on one pair whose output and log are committed
+# (research/patternlab/smoke/) so the speed, the kernel parity and the history snapshot can be read without artifacts.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pattern-lab-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+  NUMBA_CACHE_DIR: /home/runner/numba-cache
+jobs:
+  smoke:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: patternlab/requirements.txt}
+      - run: pip install -q -r patternlab/requirements.txt
+      - uses: actions/cache/restore@v4
+        with: {path: plhist/MNTUSDT, key: pl-hist-v1-MNTUSDT-x, restore-keys: pl-hist-v1-MNTUSDT-}
+      - uses: actions/cache/restore@v4
+        with: {path: plhist/BTCUSDT, key: pl-hist-v1-BTCUSDT-x, restore-keys: pl-hist-v1-BTCUSDT-}
+      - name: Run
+        run: |
+          mkdir -p research/patternlab/smoke
+          ( du -sh plhist/* ; ls -la plhist/MNTUSDT plhist/BTCUSDT ) > research/patternlab/smoke/history.txt 2>&1 || true
+          python patternlab/selfcheck.py 400 > research/patternlab/smoke/selfcheck.txt 2>&1 || true
+          python patternlab/selfcheck.py 2000 >> research/patternlab/smoke/selfcheck.txt 2>&1 || true
+          /usr/bin/time -v python patternlab/lean.py MNTUSDT 120 --history plhist --state /tmp/st --out /tmp/out --minutes 6 --threads 4 \
+            > research/patternlab/smoke/log.txt 2>&1 || true
+          tail -c 20000 research/patternlab/smoke/log.txt > /tmp/l && mv /tmp/l research/patternlab/smoke/log.txt
+          cp /tmp/out/*.json research/patternlab/smoke/ 2>/dev/null || true
+          ls -la /tmp/st >> research/patternlab/smoke/history.txt 2>&1 || true
+      - name: Commit
+        run: |
+          git config user.name "pattern-lab"; git config user.email "actions@users.noreply.github.com"
+          git add research/patternlab/smoke
+          git commit -q -m "pattern-lab-smoke: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
