@@ -685,10 +685,10 @@
         "source_id": "atlas-173183c8917dcd",
         "atlas_id": "173183c8917dcd",
         "admission": "owner_demo_experiment",
-        "research_status": "owner_atlas",
+        "research_status": "failed",
         "beats_luck": false,
         "engine": "Bybit Atlas 2.2",
-        "verdict": "эксперимент владельца (Atlas)",
+        "verdict": "эксперимент владельца (Atlas); вся история — красный по критериям владельца",
         "atlas_report": {
           "window": "2025-12-13 → 2026-12-13",
           "trades": 140,
@@ -701,7 +701,26 @@
           "passed": false,
           "reason": "Устойчивость OOS не подтвердилась блочным тестом с поправкой"
         },
-        "evidence": "atlas/validation/SOL_MNT_Q4_replay.json; research/atlas/EXAM.md (whole history)"
+        "evidence": "atlas/validation/SOL_MNT_Q4_replay.json; research/atlas/EXAM.md (whole history)",
+        "A": {
+          "trades": 680,
+          "pf": 1.25,
+          "dd": 72.42,
+          "win": 52.79,
+          "tpm": 10.98,
+          "years": 5.16,
+          "net": 377.51,
+          "window": "2021-10-15 → 2026-12-13 (whole Bybit history, Atlas engine, 1x)"
+        },
+        "B": {
+          "trades": 140,
+          "pf": 2.13,
+          "dd": 13.78,
+          "win": 59.29,
+          "net": 161.44,
+          "window": "2025-12-13 → 2026-12-13"
+        },
+        "cagr": 35.38
       }
     ],
     "ETHFI/USDT:USDT": [
