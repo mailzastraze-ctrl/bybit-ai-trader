@@ -68,15 +68,17 @@
   function body(d) {
     const p = d.portfolio?.live, act = d.strategies.filter((s) => s.role === "active"), ret = d.strategies.filter((s) => s.role !== "active");
     const box = (t, w, extra) => `<div><span>${t}</span><b class="${sg(w?.ret)}">${f1(w?.ret)}</b><span class="num">${extra || ""}просадка ${p1(w?.dd)}</span></div>`;
-    const alt = (k, t) => { const v = d.portfolio?.[k]; return v ? `<span>${t}: вся история ${f1(v.full.ret)}, год ${f1(v.year.ret)}, 3 мес. ${f1(v.q.ret)}, просадка ${p1(v.full.dd)}, ликвидаций ${v.liqs}</span>` : ""; };
+    const alt = (k, t) => { const v = d.portfolio?.[k]?.fresh; return v ? `<span>${t}: год ${f1(v.year.ret)} (просадка ${p1(v.year.dd)}), 3 мес. ${f1(v.q.ret)}, кварталов в плюсе ${v.positiveBlocks} из ${v.wholeBlocks}, ликвидаций ${v.liqs}</span>` : ""; };
     const cnt = (lv) => act.filter((s) => s.verdict.level === lv).length;
     return `<div class="dim st-note">Точные рецепты, свечи и фандинг Bybit по ${dm(d.end)}, исполнение по часу, все издержки. Стратегия — одна на своей монете, весь кошелёк, без плеча;
         портфель — как на демо (общий кошелёк, 1/${p?.shares ?? 10} на вход, ${p?.leverage ?? 7}x). Кварталы — по 3 месяца от последнего полного дня; рынок квартала — движение BTC
         (больше +10 % — рост, меньше −10 % — падение, иначе боковик). Наведите на клетку квартала, нажмите на строку — подробности.</div>
       ${p ? `<h3 class="st-h">Портфель демо: ${esc(p.strategies.join(", "))}</h3>
-      <div class="kv2">${box("Вся история с " + dm(p.full.from), p.full, `в год ${f1(p.full.cagr)} · `)}${box("Последний год", p.year)}${box("Последние 3 месяца", p.q)}
-        <div><span>Кварталов в плюсе</span><b>${p.full.positiveBlocks} из ${p.full.blocks}</b><span class="num">худший ${f1(p.full.worstBlock)} · ликвидаций ${p.liqs}</span></div></div>
-      ${strip(p.blocks)}<div class="dim st-alt">${alt("live_stress2", "Издержки ×2")}${alt("even_shares", `Доля 1/${act.length} вместо 1/${p.shares}`)}${alt("live_1x", "Без плеча")}${alt("live_safe", "Тот же размер позиции, ликвидация всегда дальше стопа")}</div>` : ""}
+      <div class="dim st-note">Год, 3 месяца и каждый квартал — отдельный прогон с депозита ${Math.round(p.fresh.capital).toLocaleString("ru-RU")} USDT, как если бы компания стартовала в начале периода.</div>
+      <div class="kv2">${box("Последний год", p.fresh.year, `ликвидаций ${p.fresh.year.liqs} · `)}${box("Последние 3 месяца", p.fresh.q, `ликвидаций ${p.fresh.q.liqs} · `)}
+        <div><span>Кварталов в плюсе</span><b>${p.fresh.positiveBlocks} из ${p.fresh.wholeBlocks}</b><span class="num">худший ${f1(p.fresh.worstBlock)} · ликвидаций ${p.fresh.liqs}</span></div>
+        <div><span>Вся история подряд с ${dm(p.full.from)}</span><b class="${sg(p.full.cagr)}">${f1(p.full.cagr)} в год</b><span class="num">просадка ${p1(p.full.dd)} · ликвидаций ${p.liqs}</span></div></div>
+      ${strip(p.fresh.blocks)}<div class="dim st-alt">${alt("live_stress2", "Издержки ×2")}${alt("even_shares", `Доля 1/${act.length} вместо 1/${p.shares}`)}${alt("live_1x", "Без плеча")}${alt("live_safe", "Тот же размер позиции, ликвидация всегда дальше стопа")}</div>` : ""}
       <h3 class="st-h">Стратегии в торговле <span class="sub">🟢 ${cnt("green")} · 🟡 ${cnt("yellow")} · 🔴 ${cnt("red")}</span></h3>
       <div class="scroll st-wrap" id="stTable"><table><thead><tr><th>Стратегия</th><th class="r">Вся история</th><th>Кварталы (старые → новые)</th><th class="r">Последний год</th><th class="r">3 месяца</th><th class="nosort"></th></tr></thead>
         <tbody>${rows(act)}</tbody></table></div>
