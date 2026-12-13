@@ -161,7 +161,7 @@ def build(symbol, iv, cfg, log, stop):
     return Lean()
 
 
-def search(r, state, seen, deadline, log):
+def search(r, state, seen, deadline, log, budget=0, cap=0):
     import discovery as D
     from search_space import SEARCH_HORIZONS, Explorer, seeds
 
@@ -178,7 +178,7 @@ def search(r, state, seen, deadline, log):
     baseline = D.directional_baselines(r.a, horizons, r.bounds, r.cost)
     explorer, next_refresh, trials0, t0 = None, -1, int(state.get("trials", 0)), time.monotonic()
     trials, batches = trials0, 0
-    while time.monotonic() < deadline:
+    while time.monotonic() < deadline and (not budget or trials - trials0 < budget) and (not cap or trials < cap):
         if trials >= next_refresh:
             top = sorted(leaders.values(), key=lambda x: (x["level"], x["score"]), reverse=True)[:160]
             parents = [list(map(int, x["k"].split(","))) for x in top]
@@ -332,6 +332,8 @@ def main():
     ap.add_argument("--slip-bp", type=float, default=3.0)
     ap.add_argument("--min-trades-month", type=float, default=15.0)
     ap.add_argument("--min-pf", type=float, default=1.2)
+    ap.add_argument("--budget", type=int, default=0, help="new rules per run (0: until the time is up)")
+    ap.add_argument("--cap", type=int, default=0, help="rules per monthly snapshot; then the pair only reports until the next month")
     ap.add_argument("--history", help="incremental history store (patternlab/history.py); default: the engine's own downloader")
     ap.add_argument("--cutoff", type=int, default=0, help="snapshot cutoff in ms (default: end of the previous month)")
     args = ap.parse_args()
@@ -363,10 +365,17 @@ def main():
         else:
             seen = Seen(np.load(hf) if hf.exists() else None)
         log(f"snapshot {r.digest}: {len(r.t):,} candles, {len(r.allowed)} features; resume at {state.get('trials', 0):,} rules")
-        added, secs = search(r, state, seen, deadline - 120, log)
+        added, secs = search(r, state, seen, deadline - 120, log, args.budget, args.cap)
         np.save(hf, seen.compact())
         sf.write_text(json.dumps(clean(state), separators=(",", ":"), allow_nan=False))
-        top = state["leaders"][:REPORTED]
+        top, entries = [], set()
+        for x in state["leaders"]:  # one report per distinct entry (exit / onset variants of it collapse)
+            c = list(map(int, x["k"].split(",")))
+            if tuple(c[:11]) not in entries:
+                entries.add(tuple(c[:11]))
+                top.append(x)
+            if len(top) >= REPORTED:
+                break
         result = {"symbol": args.symbol, "interval": args.interval, "digest": r.digest, "coverage": r.coverage,
                   "settings": settings, "trials": state["trials"], "added": added, "seconds": round(secs, 1),
                   "rate": round(added / max(secs, 1e-3), 1), "seen_bytes": int(hf.stat().st_size),

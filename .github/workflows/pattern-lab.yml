@@ -3,7 +3,8 @@ name: pattern-lab
 # 1. history: every asset's candles, funding and open interest kept in a per-asset cache and only extended (new
 #    candles), full downloads in parallel windows through the lab relay; older cache entries are deleted.
 # 2. search: one job per coin × timeframe on a month-frozen snapshot, exact fast kernel, ~8 bytes per tested rule,
-#    resumes where the previous run stopped (state branch `patternlab-state`, one commit, force-pushed).
+#    a budget of new rules per run and a cap per snapshot; resumes where the previous run stopped (per-pair cache
+#    `pl-state-v1-…`, older entries deleted).
 # 3. publish: research/patternlab/{leaders.json,REPORT.md}; the control room reads them. Nothing here trades.
 on:
   push:
@@ -34,6 +35,8 @@ jobs:
       jobs: ${{ steps.p.outputs.jobs }}
       minutes: ${{ steps.p.outputs.minutes }}
       parallel: ${{ steps.p.outputs.parallel }}
+      budget: ${{ steps.p.outputs.budget }}
+      cap: ${{ steps.p.outputs.cap }}
     steps:
       - uses: actions/checkout@v5
       - id: p
@@ -47,6 +50,8 @@ jobs:
           print("jobs=" + json.dumps(jobs))
           print("minutes=" + (os.environ.get("IN_MIN") or str(j["minutes"])))
           print("parallel=" + str(j["max_parallel"]))
+          print("budget=" + str(j.get("budget_per_run", 0)))
+          print("cap=" + str(j.get("cap_per_snapshot", 0)))
           PY
         env:
           IN_MIN: ${{ github.event.inputs.minutes }}
@@ -120,30 +125,51 @@ jobs:
         with:
           path: /home/runner/numba-cache
           key: pl-numba-${{ hashFiles('patternlab/**/*.py') }}
-      - name: Previous state of this coin × timeframe
-        run: |
-          S=${{ matrix.job.symbol }}_${{ matrix.job.interval }}
-          mkdir -p plstate/$S
-          if git fetch -q --depth=1 origin patternlab-state 2>/dev/null; then
-            for f in state.json seen.npy; do git show FETCH_HEAD:$S/$f > plstate/$S/$f 2>/dev/null || rm -f plstate/$S/$f; done
-          fi
-          ls -la plstate/$S
+      - uses: actions/cache/restore@v4
+        with:
+          path: plstate/${{ matrix.job.symbol }}_${{ matrix.job.interval }}
+          key: pl-state-v1-${{ matrix.job.symbol }}_${{ matrix.job.interval }}-${{ github.run_id }}
+          restore-keys: pl-state-v1-${{ matrix.job.symbol }}_${{ matrix.job.interval }}-
       - name: Exact fast kernel vs the engine (every metric must be identical)
         run: |
           mkdir -p plout
-          python patternlab/selfcheck.py 400 | tee plout/${{ matrix.job.symbol }}_${{ matrix.job.interval }}.selfcheck.txt
+          python patternlab/selfcheck.py 600 15000 | tee plout/${{ matrix.job.symbol }}_${{ matrix.job.interval }}.selfcheck.txt
       - name: Search
         run: |
           python patternlab/lean.py ${{ matrix.job.symbol }} ${{ matrix.job.interval }} --history plhist \
             --state plstate/${{ matrix.job.symbol }}_${{ matrix.job.interval }} --out plout \
-            --minutes ${{ needs.plan.outputs.minutes }} --threads 4
+            --minutes ${{ needs.plan.outputs.minutes }} --threads 4 \
+            --budget ${{ needs.plan.outputs.budget }} --cap ${{ needs.plan.outputs.cap }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: plstate/${{ matrix.job.symbol }}_${{ matrix.job.interval }}
+          key: pl-state-v1-${{ matrix.job.symbol }}_${{ matrix.job.interval }}-${{ github.run_id }}
+      - name: Delete this pair's older state caches
+        if: always()
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          repo, tok = os.environ["GITHUB_REPOSITORY"], os.environ["GH_TOKEN"]
+          prefix = "pl-state-v1-${{ matrix.job.symbol }}_${{ matrix.job.interval }}-"
+          keep = prefix + "${{ github.run_id }}"
+          def call(method, url):
+              req = urllib.request.Request(url, method=method, headers={"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json"})
+              with urllib.request.urlopen(req) as r:
+                  return json.loads(r.read() or b"{}")
+          caches = call("GET", f"https://api.github.com/repos/{repo}/actions/caches?key={prefix}&per_page=100").get("actions_caches", [])
+          if any(c["key"] == keep for c in caches):
+              for c in caches:
+                  if c["key"] != keep:
+                      call("DELETE", f"https://api.github.com/repos/{repo}/actions/caches/{c['id']}")
+                      print("deleted", c["key"])
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: pl-${{ matrix.job.symbol }}_${{ matrix.job.interval }}
-          path: |
-            plstate/
-            plout/
+          path: plout/
           retention-days: 3
   publish:
     needs: search
@@ -156,17 +182,9 @@ jobs:
           pattern: pl-*
           merge-multiple: true
           path: new
-      - name: State branch – one commit, the previous states kept for jobs without a new one
-        run: |
-          git config user.name "pattern-lab"; git config user.email "actions@users.noreply.github.com"
-          mkdir -p state
-          if git fetch -q --depth=1 origin patternlab-state 2>/dev/null; then git archive FETCH_HEAD | tar -x -C state; fi
-          if [ -d new/plstate ]; then cp -r new/plstate/. state/; fi
-          cd state && git init -q -b patternlab-state && git add -A && git -c user.name=pattern-lab -c user.email=actions@users.noreply.github.com commit -qm "pattern-lab state, run ${{ github.run_id }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" patternlab-state
       - name: Results to main
         run: |
-          python3 patternlab/report.py new/plout research/patternlab
+          python3 patternlab/report.py new research/patternlab
           git config user.name "pattern-lab"; git config user.email "actions@users.noreply.github.com"
           git add research/patternlab/leaders.json research/patternlab/REPORT.md
           git commit -q -m "pattern-lab: run ${{ github.run_id }} [skip ci]" || exit 0
