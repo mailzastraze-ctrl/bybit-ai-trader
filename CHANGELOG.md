@@ -2,7 +2,7 @@
 
 ## 2026-12-13 — Atlas whole-history loader: Bybit's real first day, malformed old candles, rate limits (research only)
 
-The first runs of the time machines lost coins to the loader, not to the market: BTC (Bybit's kline starts later than the listing data says), XRP (a malformed candle of 10.06.2021) and three 1-minute coins (rate limit through the lab relay, which shares one address with the trading bot). `atlas/exam.go`: history starts on the first UTC day both series really have, a malformed candle is a gap, a rate-limited page waits and retries, three pages at a time instead of five; the time-machine workflows run two jobs at a time and their report never runs after a cancel.
+The first runs of the time machines lost coins to the loader, not to the market: BTC (Bybit's kline starts later than the listing data says), XRP (a malformed candle of 10.06.2021) and three 1-minute coins (rate limit through the lab relay, which shares one address with the trading bot). `atlas/exam.go`: history starts on the first UTC day both series really have, a malformed candle is a gap, a rate-limited page waits and retries, three pages at a time instead of five; the time-machine workflows run two jobs at a time and their report never runs after a cancel. `shadow-book.yml` retries the assets whose download the shared relay dropped (three passes), so the forward record does not lose a different handful of strategies each day.
 
 ## 2026-12-13 — The 1-minute pilot: Atlas on 1-minute candles through the time machine (research only)
 
