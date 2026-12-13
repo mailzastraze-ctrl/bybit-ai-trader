@@ -37,26 +37,31 @@ def render(sc):
     w("")
     p = sc.get("portfolio", {}).get("live")
     if p:
-        f, y, q = p["full"], p["year"], p["q"]
+        fr = p["fresh"]
+        y, q, f = fr["year"], fr["q"], p["full"]
+        cap = f"{fr['capital']:,}".replace(",", " ")
         w(f"## Портфель демо ({', '.join(p['strategies'])}; 1/{p['shares']} на вход, {p['leverage']}x)")
         w("")
-        w("| | Доходность | Худшая просадка | Сделок | Прибыль/убыток |")
-        w("|---|---|---|---|---|")
-        w(f"| Вся история ({f['from']} → {f['to']}) | {pct(f['ret'])} (в год {pct(f['cagr'])}) | {pct(f['dd'], False)} | {f['n']} | {num(f['pf'])} |")
-        w(f"| Последний год | {pct(y['ret'])} | {pct(y['dd'], False)} | {y['n']} | {num(y['pf'])} |")
-        w(f"| Последние 3 месяца | {pct(q['ret'])} | {pct(q['dd'], False)} | {q['n']} | {num(q['pf'])} |")
+        w(f"Год, 3 месяца и каждый квартал — отдельный прогон с депозита {cap} USDT (как если бы компания стартовала в начале периода).")
         w("")
-        w(f"Кварталов в плюсе: {f['positiveBlocks']} из {f['blocks']}; худший квартал {pct(f['worstBlock'])}; ликвидаций {p['liqs']}.")
+        w("| | Доходность | Худшая просадка | Сделок | Прибыль/убыток | Ликвидаций |")
+        w("|---|---|---|---|---|---|")
+        w(f"| Последний год | {pct(y['ret'])} | {pct(y['dd'], False)} | {y['n']} | {num(y['pf'])} | {y['liqs']} |")
+        w(f"| Последние 3 месяца | {pct(q['ret'])} | {pct(q['dd'], False)} | {q['n']} | {num(q['pf'])} | {q['liqs']} |")
+        w(f"| Вся история подряд ({f['from']} → {f['to']}, с реинвестированием) | в год {pct(f['cagr'])} | {pct(f['dd'], False)} | {f['n']} | {num(f['pf'])} | {p['liqs']} |")
+        w("")
+        w(f"Кварталов в плюсе: {fr['positiveBlocks']} из {fr['wholeBlocks']}; худший квартал {pct(fr['worstBlock'])}; ликвидаций во всех кварталах {fr['liqs']}.")
         for key, label in (("live_stress2", "издержки ×2"), ("live_1x", "без плеча (1x)"), ("even_shares", f"1/{len(p['strategies'])} вместо 1/{p['shares']}"),
                            ("live_safe", "тот же размер позиции, но ликвидация всегда дальше стопа"), ("live_safe_stress2", "то же + издержки ×2")):
             v = sc["portfolio"].get(key)
             if v:
-                w(f"- {label}: вся история {pct(v['full']['ret'])}, просадка {pct(v['full']['dd'], False)}; год {pct(v['year']['ret'])}; 3 месяца {pct(v['q']['ret'])}; ликвидаций {v['liqs']}.")
+                vf = v["fresh"]
+                w(f"- {label}: год {pct(vf['year']['ret'])} (просадка {pct(vf['year']['dd'], False)}), 3 месяца {pct(vf['q']['ret'])}; кварталов в плюсе {vf['positiveBlocks']} из {vf['wholeBlocks']}, худший {pct(vf['worstBlock'])}; ликвидаций в кварталах {vf['liqs']}.")
         w("")
-        w("| Квартал | Портфель | Просадка | BTC | Рынок |")
-        w("|---|---|---|---|---|")
-        for b in p["blocks"]:
-            w(f"| {block_label(b)}{' (неполный)' if b['partial'] else ''} | {pct(b['ret'])} | {pct(b['dd'], False)} | {pct(b['btc'])} | {b['regime']} |")
+        w("| Квартал | Портфель | Просадка | Ликвидаций | Стратегий с историей | BTC | Рынок |")
+        w("|---|---|---|---|---|---|---|")
+        for b in fr["blocks"]:
+            w(f"| {block_label(b)}{' (неполный)' if b['partial'] else ''} | {pct(b['ret'])} | {pct(b['dd'], False)} | {b['liqs']} | {b.get('live', '—')} | {pct(b['btc'])} | {b['regime']} |")
         w("")
     for role, title in (("active", "Стратегии в торговле"), ("retired", "Снятые с новых входов (для сравнения)")):
         rows = [s for s in sc["strategies"] if s["role"] == role]

@@ -50,9 +50,9 @@ try { bench = read(BENCH, '1h'); } catch (e) { errors.push({pair: BENCH, error: 
 // ---------- one wallet, hourly execution (same rules as research/top25-exam/top9-pooled-replay.js) ----------
 // safe: the same position size as the live sizing (1/shares of the wallet × lev), but each entry's leverage lowered
 // (margin raised) so the liquidation price lies beyond the stop: 1/lev ≥ 1.25 × stop distance + 1 % maintenance.
-function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = false}) {
+function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = false, capital = 1000}) {
   const fee = .00055 * cm, maker = .0002 * cm, slip = .0002 * cm;
-  let wallet = 1000, liqs = 0, cap = 0, skip = 0;
+  let wallet = capital, liqs = 0, cap = 0, skip = 0;
   const pos = new Map(), trades = [], hours = Math.round((end - start) / H);
   const eq = new Float64Array(hours + 1), worst = new Float64Array(hours + 1);
   eq[0] = worst[0] = wallet;
@@ -83,7 +83,10 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
       const locked = [...pos.values()].reduce((z, p) => z + p.margin, 0);
       let lv = Math.min(lev, x.levMax);
       const avail = Math.max(0, wallet - locked), target = baseWallet / shares, want = target * lv;
-      if (safe) lv = Math.max(1, Math.min(lv, 1 / (1.25 * x.c.exits.sl * a / x.h.o[i] + .01)));
+      if (safe) {
+        const mmrWant = ((x.meta.tiers.find((z) => z[0] >= want) || x.meta.tiers.at(-1))[1]) / 100;
+        lv = Math.max(1, Math.min(lv, 1 / (1.25 * x.c.exits.sl * a / x.h.o[i] + mmrWant + .005)));
+      }
       let m = Math.min(want / lv, avail / (1 + lv * fee));
       const tiers = x.meta.tiers.filter((z) => z[2] >= lv), maxNotional = Math.max(...tiers.map((z) => z[0]));
       if (!Number.isFinite(maxNotional) || maxNotional <= 0) throw Error('tier missing ' + x.pair);
@@ -193,7 +196,7 @@ function summary(sim, coin) {
   const full = window(sim, sim.start, sim.end), year = window(sim, addMonths(END, -12), END), q = window(sim, addMonths(END, -3), END);
   const bl = blocks(sim, coin), whole = bl.filter((b) => !b.partial);
   const years = (sim.end - sim.start) / D / 365.25;
-  full.cagr = r2(sim.eq.at(-1) > 0 ? 100 * (Math.pow(sim.eq.at(-1) / 1000, 1 / years) - 1) : -100);
+  full.cagr = r2(sim.eq.at(-1) > 0 ? 100 * (Math.pow(sim.eq.at(-1) / sim.eq[0], 1 / years) - 1) : -100);
   full.years = r2(years);
   full.calmar = full.dd > 0 ? r2(full.cagr / full.dd) : null;
   full.blocks = whole.length;
@@ -260,6 +263,7 @@ if (POOL) {
   process.exit(0);
 }
 const active = data.filter((x) => role(x) === 'active');
+const CAPITAL = inv.portfolio?.capital || 50000;
 const port = {};
 if (active.length) {
   const first = Math.min(...active.map((x) => x.first));
@@ -267,8 +271,24 @@ if (active.length) {
   for (const [key, opt] of Object.entries({
     live: {lev, shares}, live_stress2: {lev, shares, cm: 2}, live_1x: {lev: 1, shares}, even_shares: {lev, shares: active.length},
     live_safe: {lev, shares, safe: true}, live_safe_stress2: {lev, shares, cm: 2, safe: true}})) {
-    const sim = simulate(active, {...opt, start: first});
-    port[key] = {leverage: opt.lev, shares: opt.shares, costs: opt.cm || 1, safe: !!opt.safe, strategies: active.map((x) => x.pair.split('/')[0]),
+    const sim = simulate(active, {...opt, start: first, capital: CAPITAL});
+    // Fresh replays from the demo deposit for the last year, the last 3 months and every 3-month block: what the owner
+    // would have got starting the company with his deposit at that moment (no compounding from earlier years, which at
+    // 7x would push positions into the exchange's largest risk tiers).
+    const fresh = (a, b) => { const z = simulate(active, {...opt, start: Math.max(a, first), end: b, capital: CAPITAL}); return {...window(z, z.start, z.end), liqs: z.liqs}; };
+    const freshBlocks = [];
+    for (let k = 0; ; k++) {
+      const b = addMonths(END, -3 * k), a = addMonths(END, -3 * (k + 1));
+      if (b <= first || (b - Math.max(a, first)) / (b - a) < 0.5) break;
+      const w = fresh(a, b), btc = priceRet(bench, Math.max(a, first), b);
+      freshBlocks.push({...w, partial: a < first, btc, coin: null, regime: regimeOf(btc), live: active.filter((x) => x.first <= a).length});
+    }
+    freshBlocks.reverse();
+    const whole = freshBlocks.filter((b) => !b.partial);
+    const freshOut = {year: fresh(addMonths(END, -12), END), q: fresh(addMonths(END, -3), END), blocks: freshBlocks,
+      positiveBlocks: whole.filter((b) => b.ret > 0).length, wholeBlocks: whole.length, worstBlock: whole.length ? Math.min(...whole.map((b) => b.ret)) : null,
+      liqs: freshBlocks.reduce((t, b) => t + b.liqs, 0), capital: CAPITAL};
+    port[key] = {leverage: opt.lev, shares: opt.shares, costs: opt.cm || 1, safe: !!opt.safe, fresh: freshOut, strategies: active.map((x) => x.pair.split('/')[0]),
       ...summary(sim, null), liqs: sim.liqs, notionalCaps: sim.notionalCaps, curve: key === 'live' || key === 'live_safe' ? curve(sim) : undefined,
       byCoin: Object.fromEntries(active.map((x) => { const tr = sim.trades.filter((t) => t.coin === x.pair);
         return [x.pair.split('/')[0], {n: tr.length, pnl: r2(tr.reduce((a, t) => a + t.pnl, 0)), liqs: tr.filter((t) => t.reason === 'liq').length}]; }))};
@@ -284,5 +304,6 @@ const out = {generated: new Date().toISOString(), end: new Date(END).toISOString
 fs.mkdirSync(OUT, {recursive: true});
 fs.writeFileSync(path.join(OUT, 'scorecard.json'), JSON.stringify(out));
 for (const s of strategies) console.log('STRATEGY', s.coin, s.role, s.timeframe, s.verdict.text, JSON.stringify({full: {cagr: s.full.cagr, dd: s.full.dd, pf: s.full.pf, pos: s.full.positiveBlocks + '/' + s.full.blocks}, year: s.year && {ret: s.year.ret, dd: s.year.dd, n: s.year.n}, q: s.q && {ret: s.q.ret, n: s.q.n}}));
-for (const [k, p] of Object.entries(port)) console.log('PORTFOLIO', k, JSON.stringify({full: {ret: p.full.ret, cagr: p.full.cagr, dd: p.full.dd, pos: p.full.positiveBlocks + '/' + p.full.blocks}, year: {ret: p.year.ret, dd: p.year.dd}, q: {ret: p.q.ret, dd: p.q.dd}, liqs: p.liqs}));
+for (const [k, p] of Object.entries(port)) console.log('PORTFOLIO', k, JSON.stringify({full: {ret: p.full.ret, cagr: p.full.cagr, dd: p.full.dd, liqs: p.liqs},
+  fresh: {year: {ret: p.fresh.year.ret, dd: p.fresh.year.dd, liqs: p.fresh.year.liqs}, q: {ret: p.fresh.q.ret, dd: p.fresh.q.dd}, pos: p.fresh.positiveBlocks + '/' + p.fresh.wholeBlocks, worst: p.fresh.worstBlock, liqs: p.fresh.liqs}}));
 if (errors.length) console.log('ERRORS', JSON.stringify(errors));
