@@ -129,3 +129,19 @@ def simulate_batch(a, X, Q, atr, funding, C, bounds, cost, slippage_atr_mult, li
             out[r, k] = simulate_sig(a, sig, atr, funding, C[r], bounds[k], bounds[k + 1], cost,
                                      slippage_atr_mult, liq_threshold, baseline[k, h, side_index])
     return out
+
+
+@njit(cache=True, nogil=True, parallel=True)
+def simulate_blocks(a, X, Q, atr, funding, C, idx, cost, slippage_atr_mult, liq_threshold):
+    """Owner objective (13.12.2026): every 3-month block of the history up to idx[-1], one signal pass per rule.
+    idx: increasing bar indices of block boundaries. Output (len(C), len(idx) - 1, 11) in engine.simulate's layout."""
+    nb = len(idx) - 1
+    out = np.zeros((len(C), nb, 11), np.float64)
+    upto = idx[nb]
+    for r in prange(len(C)):
+        sig = np.empty(upto, np.uint8)
+        rule_signal(X, Q, C[r], upto, sig)
+        for k in range(nb):
+            out[r, k] = simulate_sig(a, sig, atr, funding, C[r], idx[k], idx[k + 1], cost,
+                                     slippage_atr_mult, liq_threshold, 0.0)
+    return out

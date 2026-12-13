@@ -59,3 +59,29 @@ assert set(one[4]) == {{'oi', 'btc', 'funding'}}
 print('ok')
 """
     assert run(code, tmp_path).strip().endswith("ok")
+
+
+def test_owner_objective_needs_every_quarter_not_one_good_period(tmp_path):
+    """Owner 13.12: «он мог выдать лучший короткий период при ужасной общей истории». One great recent stretch with a
+    poor long history must not qualify; steady quarters must."""
+    code = """
+import numpy as np
+from owner import Layout, summarize
+H = 3600000
+t = 1700000000000 // (2 * H) * (2 * H) + np.arange(14000) * 2 * H      # ~3.2 years of 2h candles
+lay = Layout(t, 2 * H)
+nb = len(lay.idx) - 1
+def blocks(rets, trades=12):
+    m = np.zeros((nb, 11))
+    for k, r in enumerate(rets):
+        m[k, 0] = trades; m[k, 1] = trades // 2
+        m[k, 3] = r; m[k, 2] = 3.0 if r > 0 else 0.5
+        m[k, 5] = np.log1p(r); m[k, 4] = .05
+    return m
+steady = summarize(blocks([.06] * nb), lay, [None] * nb, 3)
+burst = summarize(blocks([-.08] * (nb - 3) + [.5, .5, .5]), lay, [None] * nb, 3)
+assert nb >= 8 and lay.seal < len(t) and steady["qualified_core"] and not burst["qualified_core"]
+assert steady["score"] > burst["score"] and steady["positive_share"] == 1.0
+print("ok")
+"""
+    assert run(code, tmp_path).strip().endswith("ok")

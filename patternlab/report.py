@@ -23,7 +23,7 @@ def build(results):
             errors.append(d)
             continue
         jobs.append({k: d.get(k) for k in ("symbol", "interval", "digest", "trials", "added", "seconds", "rate",
-                                            "seen_bytes", "strict", "history")})
+                                            "seen_bytes", "strict", "history", "objective", "candidates")})
         for x in d.get("leaders", []):
             leaders.append({"symbol": d["symbol"], "interval": d["interval"], "digest": d["digest"], **x})
 
@@ -45,6 +45,9 @@ def build(results):
     return {"generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "jobs": jobs, "errors": errors,
             "trials": sum(j["trials"] or 0 for j in jobs), "added": sum(j["added"] or 0 for j in jobs),
             "state_bytes": sum(j["seen_bytes"] or 0 for j in jobs), "strict": sum(j["strict"] or 0 for j in jobs),
+            "objective": next((j["objective"] for j in jobs if j.get("objective")), None),
+            "candidates": sum(j.get("candidates") or 0 for j in jobs),
+            "confirmed": sum(1 for x in leaders if x.get("tier") == "CONFIRMED"),
             "leaders": leaders[:200], "best_per_job": list(best.values()),
             "kernel": {"checks": len(checks), "identical": all(c.get("identical") for c in checks) if checks else None,
                        "speedup": round(sorted(c["speedup"] for c in checks)[len(checks) // 2], 2) if checks else None}}
@@ -62,12 +65,17 @@ def render(p):
         w.append(f"Быстрое ядро: результаты совпадают с движком {'во всех' if k['identical'] else 'НЕ во всех'} {k['checks']} проверках, "
                  f"в {num(k['speedup'], 1)} раза быстрее (медиана).")
     w.append("")
-    w.append("Отбор — на обучении и трёх блоках отбора (первые 80 % снимка). Последние 20 % (holdout) в поиске не участвуют: "
-             "они и вся история по кварталам показаны для лидеров после отбора, только для проверки.")
+    if p.get("objective") == "owner-v1":
+        w.append(f"Цель поиска — критерии владельца (`patternlab/owner.py`): каждый квартал истории до проверки, ≥ 75 % кварталов в плюсе, "
+                 f"сильный последний год, просадка, частота, издержки ×2, соседние параметры. Последние 3 месяца закрыты и проверяют лидеров. "
+                 f"Кандидатов {p['candidates']}, подтверждено закрытыми 3 месяцами {p['confirmed']}.")
+    else:
+        w.append("Отбор — на обучении и трёх блоках отбора (первые 80 % снимка). Последние 20 % (holdout) в поиске не участвуют: "
+                 "они и вся история по кварталам показаны для лидеров после отбора, только для проверки.")
     w.append("")
     w.append("## Лучший на каждой паре")
     w.append("")
-    w.append("| Пара | Уровень | Правило | Отбор: сделок/мес, худший PF блока | Holdout: сделок, PF, доходность | Год | 3 мес. | Кварталов в плюсе |")
+    w.append("| Пара | Уровень | Правило | До проверки: сделок/мес, прибыль/убыток | Проверка: сделок, PF, доходность | Год | 3 мес. | Кварталов в плюсе |")
     w.append("|---|---|---|---|---|---|---|---|")
     for x in p["best_per_job"]:
         s, h, o = x["selection"], x["holdout"], x["owner"]
