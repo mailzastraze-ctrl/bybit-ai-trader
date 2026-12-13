@@ -25,11 +25,12 @@ import (
 )
 
 const (
-	barMS     = int64(15 * 60 * 1000)
-	hourMS    = 4 * barMS
-	dayMS     = 24 * hourMS
-	cacheV    = 3
-	candleMax = 1000
+	barMS      = int64(baseMinutes * 60 * 1000)
+	hourMS     = int64(60 * 60 * 1000)
+	dayMS      = 24 * hourMS
+	cacheV     = 3
+	candleMax  = 1000
+	barsPerDay = 1440 / baseMinutes
 )
 
 var symbolPattern = regexp.MustCompile(`^[A-Z0-9]{1,22}USDT$`)
@@ -309,7 +310,7 @@ func parseCandle(raw []string, mark bool) (c candle, err error) {
 
 func (a *bybit) candlePage(ctx context.Context, symbol, path string, first, end int64) ([]candle, error) {
 	q := symbolQuery(symbol)
-	q.Set("interval", "15")
+	q.Set("interval", strconv.Itoa(baseMinutes))
 	q.Set("limit", strconv.FormatInt((end-first)/barMS, 10))
 	q.Set("start", strconv.FormatInt(first, 10))
 	q.Set("end", strconv.FormatInt(end-1, 10))
@@ -761,5 +762,5 @@ func (m *marketData) summary(hist map[string]int, hash string, cached bool, elap
 		sort.Search(len(m.Rates), func(i int) bool { return m.Rates[i].T >= m.start() })
 	return dataSummary{Source: m.Source, Bars: len(m.Prices), MarkBars: len(m.Marks), FundingEvents: n,
 		FundingGaps: hist, Cache: cached, SHA256: hash, Seconds: elapsed.Seconds(), AvailableFrom: m.start(),
-		FirstTrade: m.FirstTrade, Days: len(m.Prices) / 96, Partial: m.start() > m.Window[0]}
+		FirstTrade: m.FirstTrade, Days: len(m.Prices) / barsPerDay, Partial: m.start() > m.Window[0]}
 }

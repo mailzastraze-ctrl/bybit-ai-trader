@@ -401,6 +401,7 @@ func appMain() error {
 	tmDates := flag.String("timemachine", "", "Машина времени: даты ГГГГ-ММ-ДД через запятую (timemachine.go)")
 	tmSymbols := flag.String("tm-symbols", "", "Тикеры машины времени")
 	tmRandom := flag.Int("tm-random", 200, "Случайных конфигураций на дату для сравнения")
+	tmFrom := flag.String("tm-from", "", "История не раньше этой даты ГГГГ-ММ-ДД (машина времени, экзамен)")
 	flag.Parse()
 	root := *cache
 	if root == "" {
@@ -409,6 +410,13 @@ func appMain() error {
 		} else {
 			return err
 		}
+	}
+	if *tmFrom != "" {
+		d, err := time.Parse("2006-01-02", *tmFrom)
+		if err != nil {
+			return err
+		}
+		historyFrom = d.UnixMilli()
 	}
 	if *tmDates != "" {
 		return timeMachineMain(*tmDates, *tmSymbols, *budget, min(*workers, runtime.GOMAXPROCS(0)), *tmRandom, *out)
