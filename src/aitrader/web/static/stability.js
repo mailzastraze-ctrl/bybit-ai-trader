@@ -26,12 +26,12 @@
   }
 
   // Полоса кварталов: одна клетка на 3 месяца, цвет — знак доходности, подсказка — даты, просадка, рынок.
-  function strip(blocks, small) {
+  function strip(blocks, small, labels) {
     const max = Math.max(5, ...blocks.map((b) => Math.abs(b.ret || 0)));
-    return `<div class="st-strip${small ? " sm" : ""}">${blocks.map((b) => {
+    return `<div class="st-strip${small ? " sm" : ""}${labels ? " lb" : ""}">${blocks.map((b) => {
       const a = Math.min(1, Math.abs(b.ret || 0) / max), bg = b.ret > 0 ? `rgba(10,172,35,${.18 + .6 * a})` : b.ret < 0 ? `rgba(220,60,61,${.18 + .6 * a})` : "var(--surface-3)";
       const t = `${dm(b.from)}–${dm(b.to)}${b.partial ? " (неполный)" : ""}: ${f1(b.ret)}, просадка ${p1(b.dd)}, сделок ${b.n}; BTC ${f1(b.btc)} — ${b.regime}`;
-      return `<i style="background:${bg}" title="${esc(t)}">${small ? "" : f1(b.ret).replace(" %", "")}</i>`;
+      return `<i style="background:${bg}" title="${esc(t)}">${small ? "" : f1(b.ret).replace(" %", "")}${labels ? `<small>${b.from.slice(5, 7)}.${b.from.slice(2, 4)}</small>` : ""}</i>`;
     }).join("")}</div>`;
   }
   function spark(curve) {
@@ -78,7 +78,7 @@
       <div class="kv2">${box("Последний год", p.fresh.year, `ликвидаций ${p.fresh.year.liqs} · `)}${box("Последние 3 месяца", p.fresh.q, `ликвидаций ${p.fresh.q.liqs} · `)}
         <div><span>Кварталов в плюсе</span><b>${p.fresh.positiveBlocks} из ${p.fresh.wholeBlocks}</b><span class="num">худший ${f1(p.fresh.worstBlock)} · ликвидаций ${p.fresh.liqs}</span></div>
         <div><span>Вся история подряд с ${dm(p.full.from)}</span><b class="${sg(p.full.cagr)}">${f1(p.full.cagr)} в год</b><span class="num">просадка ${p1(p.full.dd)} · ликвидаций ${p.liqs}</span></div></div>
-      ${strip(p.fresh.blocks)}<div class="dim st-alt">${alt("live_stress2", "Издержки ×2")}${alt("even_shares", `Доля 1/${act.length} вместо 1/${p.shares}`)}${alt("live_1x", "Без плеча")}${alt("live_safe", "Тот же размер позиции, ликвидация всегда дальше стопа")}</div>` : ""}
+      ${strip(p.fresh.blocks, false, true)}<div class="dim st-alt">${alt("live_stress2", "Издержки ×2")}${alt("even_shares", `Доля 1/${act.length} вместо 1/${p.shares}`)}${alt("live_1x", "Без плеча")}${alt("live_safe", "Тот же размер позиции, ликвидация всегда дальше стопа")}</div>` : ""}
       <h3 class="st-h">Стратегии в торговле <span class="sub">🟢 ${cnt("green")} · 🟡 ${cnt("yellow")} · 🔴 ${cnt("red")}</span></h3>
       <div class="scroll st-wrap" id="stTable"><table><thead><tr><th>Стратегия</th><th class="r">Вся история</th><th>Кварталы (старые → новые)</th><th class="r">Последний год</th><th class="r">3 месяца</th><th class="nosort"></th></tr></thead>
         <tbody>${rows(act)}</tbody></table></div>
@@ -105,7 +105,8 @@
       <h2>Стабильность по кварталам <span class="sub" id="stabSub">вся история · последний год · последние 3 месяца</span></h2>
       <div id="stab"><div class="empty">Загрузка…</div></div></section>`);
     const css = document.createElement("style");
-    css.textContent = `.st-strip{display:flex;gap:2px;margin:4px 0 2px;flex-wrap:nowrap}.st-strip i{flex:1 1 0;min-width:30px;height:22px;border-radius:4px;font-style:normal;font-size:10.5px;
+    css.textContent = `.st-strip{display:flex;gap:2px;margin:4px 0 2px;flex-wrap:nowrap;overflow-x:auto}.st-strip.lb i{height:34px;line-height:15px;padding-top:2px}
+      .st-strip small{display:block;font-size:9px;color:var(--muted)}.st-strip i{flex:1 1 0;min-width:30px;height:22px;border-radius:4px;font-style:normal;font-size:10.5px;
       line-height:22px;text-align:center;color:var(--text);font-variant-numeric:tabular-nums;cursor:default}.st-strip.sm i{height:10px;min-width:8px}
       .st-wrap{max-height:none}.st-wrap td{vertical-align:top}.st-row{cursor:pointer}.st-spark{width:120px;height:28px;display:block;margin-top:2px}
       .st-det td{background:var(--surface-2);font-size:12.5px;line-height:1.5}.st-q{margin-top:6px}.st-h{margin:14px 0 4px;font-size:14px}
