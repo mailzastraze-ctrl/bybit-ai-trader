@@ -1,5 +1,5 @@
 {
- "family_file": "/home/runner/work/bybit-ai-trader/bybit-ai-trader/work/famsrc/aitrader/families/atlas.py",
+ "family_file": "/home/runner/work/bybit-ai-trader/bybit-ai-trader/src/aitrader/families/atlas.py",
  "results": [
   {
    "symbol": "MNTUSDT",
@@ -24,7 +24,7 @@
     "differ": 0,
     "examples": []
    },
-   "seconds": 80.6
+   "seconds": 76.0
   },
   {
    "symbol": "SOLUSDT",
@@ -49,7 +49,7 @@
     "differ": 0,
     "examples": []
    },
-   "seconds": 75.7
+   "seconds": 71.4
   }
  ]
 }
