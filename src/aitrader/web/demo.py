@@ -22,7 +22,7 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
     state = "offline" if not bot_up else "paused" if manifest.entries_paused else "syncing" if not loaded else "ready"
     labels = names(reg)
     frozen_names = {(r.get("id"), pair): r.get("name") for pair, rows in (approvals or {}).get("coins", {}).items()
-                    for r in rows if r.get("strategy") == "external_frozen"}
+                    for r in rows if r.get("strategy") == "external_frozen" or r.get("family") == "atlas_frozen"}
     rows = []
 
     def assignment(sid: str | None, pair: str, sleeve, admits_entry: bool, position: dict | None) -> dict:
@@ -31,8 +31,10 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
         if owner and (pair != owner[0] or sleeve is None or sleeve.timeframe != owner[1]):
             owner = None
         method = owner[2] if owner else frozen_names.get((sid, pair)) or label.get("method") or sid or "Позиция без стратегии"
-        experimental = sleeve is not None and sleeve.family in {"demo14_frozen", demo_year.NAME}
-        if experimental:
+        experimental = sleeve is not None and sleeve.family in {"demo14_frozen", demo_year.NAME, "atlas_frozen"}
+        if experimental and sleeve.family == "atlas_frozen":
+            method = frozen_names.get((sid, pair)) or "Atlas: " + coin_name(pair)
+        elif experimental:
             method = "Эксперимент (экзамен не пройден): " + coin_name(pair)
         return {
             "id": sid, "pair": pair, "coin": coin_name(pair), "code": label.get("code"), "method": method,

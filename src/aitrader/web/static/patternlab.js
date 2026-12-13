@@ -10,7 +10,9 @@
   const int = (v) => v == null ? "—" : Math.round(v).toLocaleString("ru-RU");
   const sg = (v) => v > 0 ? "pos" : v < 0 ? "neg" : "";
   const day = (ms) => ms ? new Date(ms).toISOString().slice(0, 10).split("-").reverse().join(".") : "—";
-  const TIER = {STRICT: ["строгий", "good"], TARGET: ["цель", "blue"], RESEARCH: ["поиск", "off"]};
+  const TIER = {STRICT: ["строгий", "good"], TARGET: ["цель", "blue"], RESEARCH: ["поиск", "off"],
+    CONFIRMED: ["подтверждён", "good"], CANDIDATE: ["кандидат", "blue"]};
+  const REG = (r) => Object.entries(r || {}).map(([k, v]) => `${esc(k)}: ${v.positive} из ${v.blocks} кв. в плюсе, рост ${f1(100 * (Math.exp(v.log_growth) - 1))}`).join(" · ");
 
   async function load(force) {
     if (!force && S.tab !== "lab") return;
@@ -37,11 +39,18 @@
     return `<tr class="pl-row" data-k="${esc(k)}"><td><b>${esc(x.symbol.replace("USDT", ""))}</b> <span class="dim">${esc(x.interval)}m</span> ${pill(t[0], t[1])}</td>
       <td class="pl-rule">${esc(x.direction === "LONG" ? "лонг" : "шорт")}: ${(x.conditions || []).map((c) => esc(`${c.feature} ${c.op} ${n2(c.threshold, 4)}`)).join(" и ")}
         <span class="dim">· ${x.horizon_bars} св., стоп ${n2(x.stop_atr)} ATR, тейк ${n2(x.take_atr)} ATR${x.trail_atr ? ", трейл " + n2(x.trail_atr) + " ATR" : ""}</span></td>
-      <td class="r num">${n2(s.trades_month, 1)}<br><span class="dim">PF ${n2(s.worst_block_pf)}</span></td>
+      <td class="r num">${n2(s.trades_month, 1)}<br><span class="dim">${x.objective ? `${n2((s.positive_share || 0) * 100, 0)} % кв. в плюсе · ` : ""}PF ${n2(s.worst_block_pf)}</span></td>
       <td class="r num"><b class="${sg(h.growth)}">${f1(h.growth)}</b><br><span class="dim">${h.trades ?? 0} сд. · PF ${n2(h.pf)}</span></td>
       <td class="r num ${sg(o.year?.ret)}">${f1(o.year?.ret)}</td><td class="r num ${sg(o.q?.ret)}">${f1(o.q?.ret)}</td>
       <td>${strip(o.blocks || [])}<span class="dim">в плюсе ${o.positive_blocks ?? 0} из ${o.whole_blocks ?? 0}</span></td></tr>
-      ${open ? `<tr class="pl-det"><td colspan="7"><div class="dim">Правило движка: ${esc(x.rule)}</div>
+      ${open && x.objective ? `<tr class="pl-det"><td colspan="7"><div class="dim">Правило движка: ${esc(x.rule)}</div>
+        <div class="dim">До проверки: ${s.blocks} кварталов, в плюсе ${n2((s.positive_share || 0) * 100, 0)} %, худший ${f1((s.worst_block || 0) * 100)},
+        в год ${f1((s.cagr || 0) * 100)}, просадка ${n2((s.dd || 0) * 100, 1)} %, прибыль/убыток ${n2(s.worst_block_pf)}, сделок ${s.trades};
+        последний год ${f1((s.year?.growth || 0) * 100)} (${s.year?.positive ?? 0} из 4 кв. в плюсе, PF ${n2(s.year?.pf)})${s.stress2 ? `; издержки ×2: в год ${f1(s.stress2.cagr * 100)}` : ""}${s.neighbours != null ? `; соседние параметры устойчивы в ${n2(s.neighbours * 100, 0)} %` : ""}</div>
+        <div class="dim">По режимам рынка (BTC за квартал): ${REG(s.regimes) || "—"}</div>
+        <div class="dim">${(s.reasons || []).length ? "Не прошло: " + s.reasons.map(esc).join("; ") : "Все условия кандидата выполнены"}</div>
+        <div class="dim">Закрытые 3 месяца с ${day(h.from)}: ${h.trades} сделок, PF ${n2(h.pf)}, доходность ${f1(h.growth)}, просадка ${n2(h.dd, 1)} %; издержки ×2: ${f1(h.stress2_growth)}</div></td></tr>`
+        : open ? `<tr class="pl-det"><td colspan="7"><div class="dim">Правило движка: ${esc(x.rule)}</div>
         <div class="dim">Отбор: сделок ${n2(s.trades, 0)}, выигрышных ${n2((s.win_rate || 0) * 100, 1)} %, худший PF блока ${n2(s.worst_block_pf)}, просадка ${n2((s.worst_block_dd || 0) * 100, 1)} %,
         обучение PF ${n2(s.train_pf)} · ${(s.reasons || []).map(esc).join("; ") || "все пороги пройдены"}</div>
         <div class="dim">Holdout с ${day(h.from)}: ${h.trades} сделок (${n2(h.per_month, 1)} в месяц), PF ${n2(h.pf)}, доходность ${f1(h.growth)}, просадка ${n2(h.dd, 1)} %,
@@ -59,7 +68,10 @@
         <div><span>Память проверенных правил</span><b>${n2(d.state_bytes / 1e6, 1)} МБ</b><span class="num">8 байт на правило</span></div>
         <div><span>Быстрое ядро</span><b>${k.speedup ? "×" + n2(k.speedup, 1) : "—"}</b><span class="num">${k.checks ? (k.identical ? "результаты совпадают с движком" : "РАСХОЖДЕНИЕ с движком") : ""}</span></div>
         <div><span>Строгих правил</span><b>${d.strict}</b><span class="num">прогон ${esc(d.generated.slice(0, 16).replace("T", " "))} UTC</span></div></div>
-        <div class="scroll pl-wrap" id="plTable"><table><thead><tr><th>Пара</th><th>Правило</th><th class="r">Отбор: сд./мес</th><th class="r">Holdout</th><th class="r">Год</th><th class="r">3 мес.</th><th>Кварталы</th></tr></thead>
+        ${d.objective === "owner-v1" ? `<div class="dim pl-note">Цель поиска — ваши критерии: каждый квартал истории (≥ 75 % в плюсе, ни один хуже −12 %), сильный последний год,
+          просадка, частота, издержки ×2, соседние параметры. Последние 3 месяца закрыты от поиска и проверяют лидеров: «подтверждён» — кандидат, прошедший и их.
+          Кандидатов ${d.candidates}, подтверждено ${d.confirmed}.</div>` : ""}
+        <div class="scroll pl-wrap" id="plTable"><table><thead><tr><th>Пара</th><th>Правило</th><th class="r">До проверки: сд./мес</th><th class="r">Проверка</th><th class="r">Год</th><th class="r">3 мес.</th><th>Кварталы</th></tr></thead>
         <tbody>${d.best_per_job.map(row).join("")}</tbody></table></div>
         ${d.errors.length ? `<div class="dim pl-note">Ошибки: ${d.errors.map((e) => esc(`${e.symbol} ${e.interval}: ${e.error}`)).join("; ")}</div>` : ""}`;
     } else {

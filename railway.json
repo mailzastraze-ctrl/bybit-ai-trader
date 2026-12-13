@@ -15,7 +15,7 @@
       "screener/auto/lib.js",
       "ft/**",
       "config/**",
-      "Dockerfile",
+      "/Dockerfile",
       "pyproject.toml",
       ".dockerignore",
       "railway.json",

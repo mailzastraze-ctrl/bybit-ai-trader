@@ -106,7 +106,7 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
     experiments = {}
     for pair, results in (approved_snapshot or {}).get("coins", {}).items():
         for result in results:
-            if (result.get("family") != "demo14_frozen" or result.get("research_status") != "failed"
+            if (result.get("family") not in ("demo14_frozen", "atlas_frozen") or result.get("research_status") != "failed"
                     or result.get("beats_luck") is not False or result.get("pair") != pair):
                 continue
             sid = result["id"]

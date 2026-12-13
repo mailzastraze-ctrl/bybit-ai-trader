@@ -29,7 +29,8 @@ TEN = {"SKL/USDT:USDT": "uni-eb6b2d45c0", "VET/USDT:USDT": "uni-0050e75726", "OG
 EXPERIMENTS = {r["pair"]: r["id"] for r in candidate_rows()}
 REMOVED = {**EXPERIMENTS, **{p: sid for p, sid in TEN.items()
                              if p not in demo_year.ORIGINALS and p not in demo_year.RETURNED}}
-ROSTER = demo_year.ORIGINALS | demo_year.APPROVED | demo_year.RETURNED  # UMA back by the owner's word, 13.12
+# UMA back by the owner's word, 13.12; Atlas' SOL added by his word the same day (aitrader.families.atlas)
+ROSTER = demo_year.ORIGINALS | demo_year.APPROVED | demo_year.RETURNED | demo_year.ATLAS
 
 
 @pytest.fixture
@@ -71,10 +72,10 @@ def test_manifest_admits_ten_and_an_open_old_mnt_trade_keeps_its_own_rules(env):
     man = life.build_manifest([{"enter_tag": OLD_MNT, "pair": "MNT/USDT:USDT"}], set(), False)
     entry = {(p, x.id) for x in man.sleeves if x.accept_entries for p in x.pairs}
     assert entry == set(ROSTER.items())
-    assert len(man.entry_pairs()) == 10 and man.capital_slots == 10  # UMA back in the tenth share (13.12)
-    assert Manifest.from_dict(man.to_dict()).capital_slots == 10
+    assert len(man.entry_pairs()) == 11 and man.capital_slots == 11  # UMA back (13.12), Atlas SOL the eleventh
+    assert Manifest.from_dict(man.to_dict()).capital_slots == 11
     for pair, sid in REMOVED.items():
-        assert pair not in man.entry_pairs()
+        assert pair not in man.entry_pairs() or ROSTER.get(pair) not in (None, sid)  # SOL: Atlas' strategy since 13.12
         assert man.by_id(sid) is None or not man.by_id(sid).accept_entries
     new = man.by_id(NEW_MNT)
     assert new.family == "external_frozen" and new.timeframe == "2h" and new.pairs == ["MNT/USDT:USDT"]
@@ -118,7 +119,7 @@ def test_removed_strategy_retains_open_position_exit_rules(env, pair, sid):
     held = man.by_id(sid)
     assert held is not None and held.stage == "closing" and not held.accept_entries
     assert held.params == frozen["params"] and held.timeframe == row["timeframe"]
-    assert pair not in man.entry_pairs()
+    assert pair not in man.entry_pairs() or ROSTER.get(pair) not in (None, sid)  # SOL: Atlas' strategy since 13.12
     assert set(man.entry_pairs()) == set(ROSTER)
 
 

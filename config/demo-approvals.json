@@ -19,7 +19,8 @@
     "CORE/USDT:USDT": "demo-year-core-v1",
     "DEXE/USDT:USDT": "demo-year-dexe-v1",
     "WAL/USDT:USDT": "demo-year-wal-v1",
-    "UMA/USDT:USDT": "uni-5f012907f0"
+    "UMA/USDT:USDT": "uni-5f012907f0",
+    "SOL/USDT:USDT": "atlas-sol-eff8-v1"
   },
   "coins": {
     "SKL/USDT:USDT": [
@@ -653,6 +654,73 @@
         },
         "evidence": "GitHub Actions 48367794157; historical exam failed; signals verified in 48355594370",
         "verdict": "Эксперимент Bybit Demo; экзамен не пройден"
+      },
+      {
+        "id": "atlas-sol-eff8-v1",
+        "pair": "SOL/USDT:USDT",
+        "timeframe": "15m",
+        "frame": "45m",
+        "family": "atlas_frozen",
+        "strategy": "efficiency",
+        "name": "Atlas: Импульс эффективности Кауфмана 45m, шорт",
+        "params": {
+          "frame": 45,
+          "period": 8,
+          "level": 0.46,
+          "side": "short",
+          "filters": [
+            [
+              "flow_low",
+              64,
+              0.65
+            ]
+          ]
+        },
+        "exits": {
+          "sl": 5.7,
+          "tp_atr": 5.4,
+          "tr": 0,
+          "hold": 75
+        },
+        "source_id": "atlas-173183c8917dcd",
+        "atlas_id": "173183c8917dcd",
+        "admission": "owner_demo_experiment",
+        "research_status": "failed",
+        "beats_luck": false,
+        "engine": "Bybit Atlas 2.2",
+        "verdict": "эксперимент владельца (Atlas); вся история — красный по критериям владельца",
+        "atlas_report": {
+          "window": "2025-12-13 → 2026-12-13",
+          "trades": 140,
+          "pf": 2.19,
+          "return_pct": 168.0,
+          "dd_pct": 15.7,
+          "q4_return_pct": 36.8,
+          "q4_pf": 2.66,
+          "q4_trades": 33,
+          "passed": false,
+          "reason": "Устойчивость OOS не подтвердилась блочным тестом с поправкой"
+        },
+        "evidence": "atlas/validation/SOL_MNT_Q4_replay.json; research/atlas/EXAM.md (whole history)",
+        "A": {
+          "trades": 680,
+          "pf": 1.25,
+          "dd": 72.42,
+          "win": 52.79,
+          "tpm": 10.98,
+          "years": 5.16,
+          "net": 377.51,
+          "window": "2021-10-15 → 2026-12-13 (whole Bybit history, Atlas engine, 1x)"
+        },
+        "B": {
+          "trades": 140,
+          "pf": 2.13,
+          "dd": 13.78,
+          "win": 59.29,
+          "net": 161.44,
+          "window": "2025-12-13 → 2026-12-13"
+        },
+        "cagr": 35.38
       }
     ],
     "ETHFI/USDT:USDT": [
@@ -1179,5 +1247,18 @@
       "owner_decision": "Также верни uma, на долгосрок это очень доходная стратегия.",
       "note": "fixed recipe, takes the idle tenth share; not in the monthly parameter review"
     }
+  },
+  "atlas_experiment": {
+    "date": "2026-12-13",
+    "owner_decision": "Продолжай работу, я передумал, основной движок будет вот этот. … Он уже нашёл 2 очень перспективные стратегии (скриншот) протестируй их и сравни новую mnt с той что сейчас торгует, sol добавь в торговлю.",
+    "engine": "Bybit Atlas 2.2 (atlas/)",
+    "approved": {
+      "SOL/USDT:USDT": "atlas-sol-eff8-v1"
+    },
+    "atlas_ids": {
+      "SOL/USDT:USDT": "173183c8917dcd"
+    },
+    "capital": "11 equal shares of the realised wallet at 7x (the owner's 1/N rule)",
+    "note": "Exact recipe of aitrader.families.atlas; Demo only; not part of the monthly parameter review. The new MNT (f31fe013050a83) is compared, not traded."
   }
 }

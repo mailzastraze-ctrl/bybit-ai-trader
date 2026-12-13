@@ -1,8 +1,8 @@
 # Bybit Atlas 2.2 – headless server (Railway service «atlas», research only, never trades).
-# Built from the repository root: RAILWAY_DOCKERFILE_PATH=atlas/atlas.Dockerfile, watch pattern atlas/**.
+# The service builds with root directory /atlas (this folder is the build context) and watches /atlas/**.
 FROM golang:1.24-alpine AS build
 WORKDIR /src
-COPY atlas/ ./
+COPY . ./
 RUN CGO_ENABLED=0 go build -buildvcs=false -trimpath -ldflags="-s -w" -o /atlas .
 
 FROM alpine:3.20

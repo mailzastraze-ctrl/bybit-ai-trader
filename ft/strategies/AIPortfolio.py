@@ -9,7 +9,7 @@ from freqtrade.strategy import merge_informative_pair
 
 from aitrader.adaptive import VERSION_PREFIX
 from aitrader.demo14_data import closed_frame
-from aitrader.families import demo_year, get_family
+from aitrader.families import atlas, demo_year, get_family
 from aitrader.families.demo14 import FROZEN, NAME
 from aitrader.ftbase import EXEC_TEST_TAG, PortfolioBase
 from aitrader.riskcore import signal_row
@@ -20,7 +20,22 @@ FROZEN_FAMILIES = {NAME, demo_year.NAME}
 
 
 class AIPortfolio(PortfolioBase):
+    def _atlas_signals(self, dataframe, pair, sleeve, cols):
+        """Atlas 2.2 recipes (owner, 13.12.2026): 45m frames rebuilt from the bot's 15m candles, Bybit's own
+        turnover live (aitrader.families.atlas); without it a candle uses volume × typical price."""
+        if not atlas.matches(pair, self._tf(sleeve), sleeve.id, sleeve.params) or dataframe.empty:
+            return None
+        d = dataframe[cols].copy()
+        if self._live():
+            try:
+                d["quote"] = atlas.native_quote(pair, d["date"]).to_numpy()
+            except Exception as exc:  # noqa: BLE001 – the fallback turnover keeps the strategy running
+                logger.warning("atlas: native turnover unavailable for %s: %s", pair, exc)
+        return get_family(sleeve.family).populate(d, sleeve.params)
+
     def _sleeve_signals(self, dataframe, pair, sleeve, cols):
+        if sleeve.family == atlas.NAME:
+            return self._atlas_signals(dataframe, pair, sleeve, cols)
         # Never change the existing sleeves or the shared ftbase implementation.
         if sleeve.family not in FROZEN_FAMILIES:
             return super()._sleeve_signals(dataframe, pair, sleeve, cols)

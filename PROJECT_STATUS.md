@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-_Last updated: 2026-12-13 (owner gave Claude full control back; stability scorecard). One screen of current state; history in `CHANGELOG.md`, forward-test rules `docs/DECISIONS.md`,
+_Last updated: 2026-12-13 (Atlas 2.2 is the main engine; SOL from Atlas on the demo). One screen of current state; history in `CHANGELOG.md`, forward-test rules `docs/DECISIONS.md`,
 rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
 
 ## What runs
@@ -16,15 +16,16 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
   `SYSTEM_SINCE`), never the account balance (other projects use the same demo key); the owner's manual closes are kept out.
 
 ## What trades on demo
-- **Roster** (owner 12.12: 5+5, then «убери vet»): nine strategies take new entries – MNT MACD+ADX 2h, ARPA Z-score 1h, BNB
-  MACD 12h, 1000000MOG EMA 6h (the original champions) and the owner's yearly-replay experiments SIGN RSI 1h, RAYDIUM RSI 6h,
-  CORE MACD+ADX 4h, DEXE MACD 4h, WAL RSI 4h (`research_status=failed`, admitted by his word). Each entry 1/10 of the
-  realised wallet (the 10th share idle). Removed configurations keep their own exits. Monthly parameter review only for
-  MNT, ARPA, BNB, 1000000MOG (`research/adaptive/PROTOCOL.md`).
+- **Roster** (owner 12.12: 5+5, «убери vet»; 13.12: UMA back, SOL from Atlas): eleven strategies take new entries – MNT
+  MACD+ADX 2h, ARPA Z-score 1h, BNB MACD 12h, 1000000MOG EMA 6h (the original champions), UMA Z-score 4h (returned), the
+  owner's yearly-replay experiments SIGN RSI 1h, RAYDIUM RSI 6h, CORE MACD+ADX 4h, DEXE MACD 4h, WAL RSI 4h and Atlas' SOL
+  Kaufman efficiency 45m short (`research_status=failed`/owner's Atlas experiment, admitted by his word; SOL's whole history
+  is red by his criteria, `research/atlas/EXAM.md`). Each entry 1/11 of the realised wallet. Removed configurations keep
+  their own exits. Monthly parameter review only for MNT, ARPA, BNB, 1000000MOG (`research/adaptive/PROTOCOL.md`).
 - **Stability by the owner's criteria** (13.12): control room «Демо» → «Стабильность по кварталам»; whole history, last
   year, last 3 months and every 3-month block with the market regime (`research/stability/REPORT.md`, refreshed weekly and
   on roster changes); archive reserve by the same criteria (`research/stability/POOL.md`).
-- **Size and leverage** (owner 07.12 02:38; 12.12; 13.12 liquidation-safe): each admitted strategy 1/10 of the realised wallet × 7x
+- **Size and leverage** (owner 07.12 02:38; 12.12; 13.12 liquidation-safe): each admitted strategy 1/11 of the realised wallet × 7x
   as position size; an entry whose stop would lie beyond the 7x liquidation price gets less leverage and more margin (equal margin, one
   wallet: every result is shared and reinvested); open trades keep
   their leverage; real money stays 1x. Research behind it: `research/portfolio-pooled/RECHECK.md`.
@@ -34,6 +35,9 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
 - **Limits:** exchange stops, 25 % kill-switch, no daily loss limit on demo (owner), up to 80 open trades / 40 per side.
 
 ## Research (nothing of it trades without the owner)
+- **Atlas 2.2 — the main engine** (13.12, `docs/ATLAS.md`): Railway service «atlas» (2 vCPU, own volume) searches 24 contracts
+  without stopping, keeps its cursor and never recomputes; every finding that reaches its Q4 exam is replayed on its whole
+  history in 3-month blocks. Control room «Автолаб» → «Atlas»; the program's own interface at `/atlas/`.
 - **Pattern lab** (13.12, `docs/PATTERNLAB.md`): the owner's Pattern Engine 6.0 on 17 coins × 30/60/120 min, incremental
   parallel history, exact fast kernel (~3 500 rules/s per pair), 8 bytes per tested rule; control room «Автолаб» → «Лаборатория паттернов».
 - **Autolab** (07.12, `docs/AUTOLAB.md`): continuous self-learning search; report `research/auto/REPORT.md`, control room

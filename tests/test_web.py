@@ -195,10 +195,10 @@ def test_owner_backtests_show_up_under_the_active_demo_rules(client, monkeypatch
     auth = ("admin", "pw")
     view = client.get("/api/overview", auth=auth).json()
     approvals = demo_approvals.snapshot(webapp.S.config_dir)
-    assert view["demo_book"]["state"] == "ready" and view["company"]["tested"] == len(approvals["approved"]) == 10
-    assert view["demo_book"]["strategies"] == 10  # UMA back (owner 13.12)
+    assert view["demo_book"]["state"] == "ready" and view["company"]["tested"] == len(approvals["approved"]) == 11
+    assert view["demo_book"]["strategies"] == 11  # UMA back, Atlas' SOL the eleventh (owner 13.12)
     assert view["demo_book"]["target_leverage"] == 7
-    assert view["demo_book"]["margin_fraction"] == 1 / 10
+    assert view["demo_book"]["margin_fraction"] == 1 / 11
     # owner, 06.12.2026 22:42: «Ставь новый состав» – only the approvals open Demo trades, his UMA and FLOKI do not
     assert manifest.entry_pairs() == set(approvals["approved"])
     desks = client.get("/api/desks", auth=auth).json()
@@ -279,3 +279,34 @@ def test_system_curve_and_shared_design(client):
     page = client.get("/", auth=a).text
     assert "/static/theme.css" in page and "/static/equity.js" in page
     assert "/static/theme.css" in client.get("/explorer", auth=a).text
+
+
+def test_atlas_card_and_interface_go_through_the_owner_login(client, monkeypatch):
+    import requests
+
+    a = ("admin", "pw")
+    assert client.get("/api/atlas").status_code == 401 and client.get("/atlas/").status_code == 401
+    monkeypatch.delenv("ATLAS_TOKEN", raising=False)
+    assert client.get("/api/atlas", auth=a).json()["available"] is False
+    assert client.get("/atlas/", auth=a).status_code == 404
+    monkeypatch.setenv("ATLAS_TOKEN", "t" * 20)
+    monkeypatch.setenv("ATLAS_URL", "http://atlas.test:8080")
+    seen = []
+
+    class R:
+        status_code, content = 200, b'{"running": true}'
+        headers = {"Content-Type": "application/json", "Set-Cookie": "x=1"}
+
+        def raise_for_status(self):
+            pass
+
+        def json(self):
+            return {"running": True}
+
+    monkeypatch.setattr(requests, "get", lambda url, timeout: seen.append(url) or R())
+    monkeypatch.setattr(requests, "request", lambda m, url, **kw: seen.append((m, url, kw.get("data"))) or R())
+    assert client.get("/api/atlas", auth=a).json() == {"available": True, "running": True}
+    r = client.post("/atlas/api/stop", auth=a, content=b"{}", headers={"Content-Type": "application/json"})
+    assert r.status_code == 200 and "set-cookie" not in r.headers
+    assert seen == ["http://atlas.test:8080/" + "t" * 20 + "/api/summary",
+                    ("POST", "http://atlas.test:8080/" + "t" * 20 + "/api/stop", b"{}")]
