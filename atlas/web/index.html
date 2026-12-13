@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru" translate="no" class="notranslate">
+<head>
+  <meta charset="utf-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Bybit Atlas 2.2</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Bybit Atlas</div>
+      <div class="top-actions"><span class="product">USDT-перпетуалы</span><button id="quit" class="quiet" type="button">Выход</button></div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Поиск стратегий</h1>
+        <p>Непрерывный поиск на Bybit. Точка продолжения сохраняется автоматически.</p>
+      </div>
+      <div class="window" id="dateWindow" hidden><span>Окно анализа · UTC</span><strong id="dates"></strong></div>
+    </section>
+    <section class="panel search-panel" aria-label="Запуск поиска">
+      <form id="search">
+        <div class="form-field">
+          <label for="symbols">Монеты Bybit</label>
+          <input id="symbols" name="symbols" type="text" placeholder="BTC ETH MNT XAU" spellcheck="false" autocomplete="off" maxlength="4000" required>
+        </div>
+        <button id="start" type="submit" class="primary">Старт <span aria-hidden="true">→</span></button>
+        <button id="stop" type="button" class="secondary" hidden>Пауза</button>
+        <button id="refresh" type="button" class="secondary" hidden>Обновить историю</button>
+      </form>
+      <div id="runStatus" class="run-status" aria-live="polite" hidden>
+        <div class="run-label"><span id="stateDetail"></span><span id="statePercent"></span></div>
+        <progress id="bar" value="0" max="100" aria-label="Прогресс поиска"></progress>
+      </div>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+    <section class="panel q4-panel" aria-labelledby="q4Title">
+      <div class="q4-overview">
+        <h2 id="q4Title">Последние три месяца · Q4</h2>
+        <strong id="q4Dates" hidden></strong>
+        <p id="q4Status" role="status">После отбора Atlas автоматически рассчитает сделки за последние три месяца.</p>
+      </div>
+      <div class="q4-actions">
+        <button id="audit" type="button" class="secondary" disabled>Рассчитать Q4</button>
+        <button id="openQ4" type="button" class="primary" hidden>Результаты Q4</button>
+      </div>
+    </section>
+    <section id="kpis" class="kpis" aria-label="Сводка поиска" hidden>
+      <div class="panel kpi"><span>Симуляции на обучении</span><strong id="tested"></strong><small id="active"></small></div>
+      <div class="panel kpi"><span>Годовой допуск</span><strong id="passed"></strong><small id="candidates"></small></div>
+      <div class="panel kpi"><span>Скорость поиска</span><strong id="speed"></strong><small id="cpu"></small></div>
+      <div class="panel kpi"><span>История Bybit</span><strong id="candles"></strong><small id="funding"></small></div>
+    </section>
+    <section id="dashboard" hidden aria-labelledby="results-title">
+      <div class="section-head">
+        <div><h2 id="results-title">Результаты поиска</h2><p id="outcome"></p></div>
+        <a class="secondary" href="api/report.json" download>Отчёт JSON <span aria-hidden="true">↓</span></a>
+      </div>
+      <div id="markets" class="markets" aria-label="Состояние контрактов"></div>
+      <div id="findingsPanel" class="panel findings" hidden>
+        <div class="table-toolbar">
+          <div class="tabs" role="group" aria-label="Фильтр кандидатов">
+            <button id="q4Results" class="tab" type="button" aria-pressed="false" disabled>Последние три месяца <small id="q4Count"></small></button>
+            <button id="all" class="tab selected" type="button" aria-pressed="true">Все кандидаты <small id="allCount"></small></button>
+            <button id="forward" class="tab" type="button" aria-pressed="false">На форвард <small id="forwardCount"></small></button>
+            <button id="approved" class="tab" type="button" aria-pressed="false">Годовой допуск <small id="approvedCount"></small></button>
+          </div>
+          <div class="table-actions">
+            <span id="listCount"></span>
+            <button id="openDetails" class="tab jump" type="button">К проверке <span aria-hidden="true">↓</span></button>
+          </div>
+        </div>
+        <div class="table-scroll results-scroll">
+          <table aria-label="Стратегии Bybit">
+            <thead><tr id="candidateHeaders"></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="empty" id="emptyFilter" hidden>В этом запуске нет кандидатов, прошедших все проверки.</p>
+      </div>
+      <div id="details" hidden>
+        <div class="section-head details-head">
+          <div><h2 id="detailTitle"></h2><p id="detailRule"></p></div>
+          <a id="pine" class="secondary" download>Pine Script v6 <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="details-grid">
+          <section class="panel chart-panel" aria-labelledby="chartTitle">
+            <div class="chart-head"><div><h3 id="chartTitle">Кривая капитала</h3><span>После комиссий, funding и проскальзывания</span></div><strong id="annualReturn"></strong></div>
+            <div class="chart-wrap" id="chartWrap"><canvas id="chart" aria-label="Дневная кривая доходности с выделением четвёртого квартала" role="img"></canvas><div id="tooltip" class="tooltip" hidden></div></div>
+            <div class="chart-legend"><span><i></i> Капитал</span><span id="qLegend"><i></i> Независимый квартал</span></div>
+          </section>
+          <section class="panel audit-panel" aria-labelledby="auditTitle">
+            <h3 id="auditTitle">Независимая проверка Q4</h3>
+            <p id="verdict"></p>
+            <p id="verdictDetail" class="verdict-detail" hidden></p>
+            <ul id="reasons" class="reasons"></ul>
+            <dl class="audit-stats" id="auditStats"></dl>
+          </section>
+        </div>
+        <div class="details-grid detail-bottom">
+          <section class="panel table-panel" aria-labelledby="quartersTitle">
+            <h3 id="quartersTitle">Четыре квартала</h3>
+            <div class="table-scroll"><table>
+              <thead><tr id="quarterHeaders"></tr></thead>
+              <tbody id="quarters"></tbody>
+            </table></div>
+          </section>
+          <section class="panel table-panel" aria-labelledby="wfTitle">
+            <h3 id="wfTitle">Rolling Walk-Forward</h3>
+            <div class="table-scroll"><table>
+              <thead><tr id="foldHeaders"></tr></thead>
+              <tbody id="folds"></tbody>
+            </table></div>
+            <p id="noFolds" class="empty" hidden>В отчёте нет сохранённых прогонов Walk-Forward.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+    <details id="eventPanel" class="panel event-panel" hidden>
+      <summary>Журнал загрузки и расчёта</summary>
+      <ul id="logs"></ul>
+    </details>
+  </main>
+  <footer class="shell">Локальное исследование · данные публичного API Bybit</footer>
+</body>
+</html>
