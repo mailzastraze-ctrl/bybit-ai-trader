@@ -101,6 +101,42 @@ def test_equal_demo_entries_accept_same_side_at_full_share(tmp_path, monkeypatch
     assert not confirm(pairs[0], "s0", 100)
 
 
+def test_demo_tier_limit_uses_mark_price_without_increasing_margin(tmp_path):
+    from AIPortfolio import AIPortfolio
+
+    pair = "SIGN/USDT:USDT"
+    price, mark, leverage, max_notional = 0.008916, 0.008926, 7, 34_000
+    path = tmp_path / "manifest.json"
+    Manifest(sleeves=[sleeve(0, pair)], capital_slots=10).save(path)
+    st = AIPortfolio({"aitrader": {"manifest_path": str(path), "stake_mode": "equal_demo_margin", "max_leverage": 7},
+                      "runmode": RunMode.LIVE, "exchange": {"name": "bybit", "demo_trading": True}})
+    quotes = []
+
+    def exchange_max_market_stake(symbol, rate, lev):
+        quotes.append((symbol, rate, lev))
+        return max_notional / lev
+
+    st.dp = SimpleNamespace(get_analyzed_dataframe=lambda *_: (pd.DataFrame({"atr": [0.0001]}), None),
+                            ticker=lambda _: {"info": {"markPrice": str(mark)}},
+                            _exchange=SimpleNamespace(get_max_pair_stake_amount=exchange_max_market_stake))
+    st.wallets = SimpleNamespace(get_total_stake_amount=lambda: 49_000.)
+
+    def stake(max_stake=max_notional / leverage, min_stake=None):
+        return st.custom_stake_amount(pair, None, price, 10, min_stake, max_stake, leverage, "s0", "long")
+
+    requested = max_notional / leverage
+    assert requested * leverage * mark / price > max_notional
+    capped = stake()
+    assert capped < requested
+    assert capped * leverage * mark / price <= max_notional
+    assert quotes == [(pair, mark, leverage)]
+    assert stake(max_stake=1000) == 1000
+    assert stake(min_stake=capped + 0.1) == 0
+    assert st.leverage(pair, None, price, 1, 25, "s0", "long") == leverage
+    st.dp.ticker = lambda _: {}
+    assert stake() == requested
+
+
 def test_demo_book_exposes_active_coin_with_no_trades_and_old_exit_owner(tmp_path):
     path = tmp_path / "manifest.json"
     pair = "AAA/USDT:USDT"
@@ -128,3 +164,44 @@ def test_demo_book_exposes_active_coin_with_no_trades_and_old_exit_owner(tmp_pat
     assert demo.overview(reg, m, [], True, False, options)["state"] == "syncing"
     m.entries_paused = True
     assert demo.overview(reg, m, [], True, True, options)["rows"][0]["status"] == "paused"
+
+
+def test_equal_demo_leverage_keeps_liquidation_beyond_the_stop(tmp_path):
+    """Owner 13.12.2026 («Даю разрешения делаю всё»): the share keeps its position size at 7x, but an entry whose
+    stop lies near or beyond the isolated-margin liquidation price gets less leverage and more margin."""
+    from AIPortfolio import AIPortfolio
+
+    from aitrader.families import get_family
+
+    pairs = [f"COIN{i}/USDT:USDT" for i in range(10)]
+    path = tmp_path / "manifest.json"
+    Manifest(sleeves=[sleeve(i, pair) for i, pair in enumerate(pairs)]).save(path)
+    st = AIPortfolio({"aitrader": {"manifest_path": str(path), "stake_mode": "equal_demo_margin", "max_leverage": 7},
+                      "runmode": RunMode.LIVE, "exchange": {"demo_trading": True}})
+    st.wallets = SimpleNamespace(get_total_stake_amount=lambda: 60_000.)
+    sl = float(get_family("trend_ema").normalize({})["sl_atr"])
+
+    def entry(atr, price=100.0, max_leverage=25.0):
+        st.dp = SimpleNamespace(get_analyzed_dataframe=lambda *args: (pd.DataFrame({"atr": [atr]}), None))
+        lev = st.leverage(pairs[0], None, price, 1.0, max_leverage, "s0", "long")
+        stake = st.custom_stake_amount(pairs[0], None, price, 0.0, None, 1e9, lev, "s0", "long")
+        return lev, stake
+
+    # Narrow stop (1 % of price): 7x stays, 1/10 of the wallet as margin.
+    lev, stake = entry(1.0 / sl)
+    assert lev == 7 and stake == pytest.approx(6000.)
+    # Wide stop (12 %): 1/lev = 1.25 × 0.12 + 0.025 + 0.005 → lev 5.56; same 42 000 USDT position, more margin.
+    lev, stake = entry(12.0 / sl)
+    assert lev == pytest.approx(1 / (1.25 * 0.12 + 0.03)) and stake * lev == pytest.approx(42_000.)
+    long_liq = 100 * (1 - 1 / lev + 0.025)
+    assert long_liq < 100 * (1 - 0.12)                    # the stop is hit before the liquidation price
+    # Bybit's own maintenance margin from the tiers when the exchange knows it.
+    st.dp._exchange = SimpleNamespace(get_maintenance_ratio_and_amt=lambda pair, notional: (0.01, 0.0))
+    lev = st.leverage(pairs[0], None, 100.0, 1.0, 25.0, "s0", "long")
+    assert lev == pytest.approx(1 / (1.25 * 0.12 + 0.015))
+    # Never above what Bybit allows for the pair, never below 1x, and the exchange cap still binds the margin.
+    assert entry(1.0 / sl, max_leverage=5)[0] == 5
+    assert entry(200.0 / sl)[0] == 1.0
+    st.dp._exchange = None
+    lev = st.leverage(pairs[0], None, 100.0, 1.0, 25.0, "s0", "long")
+    assert st.custom_stake_amount(pairs[0], None, 100.0, 0.0, None, 5_000., lev, "s0", "long") == pytest.approx(5_000.)

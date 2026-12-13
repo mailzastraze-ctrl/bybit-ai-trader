@@ -1,7 +1,9 @@
 """Live multi-sleeve strategy. Configuration and risk remain in the manifest."""
 import logging
+import math
 
 import pandas as pd
+from freqtrade.exceptions import OperationalException
 from freqtrade.exchange import timeframe_to_minutes
 from freqtrade.strategy import merge_informative_pair
 
@@ -9,7 +11,7 @@ from aitrader.adaptive import VERSION_PREFIX
 from aitrader.demo14_data import closed_frame
 from aitrader.families import demo_year, get_family
 from aitrader.families.demo14 import FROZEN, NAME
-from aitrader.ftbase import PortfolioBase
+from aitrader.ftbase import EXEC_TEST_TAG, PortfolioBase
 from aitrader.riskcore import signal_row
 
 logger = logging.getLogger(__name__)
@@ -134,6 +136,31 @@ class AIPortfolio(PortfolioBase):
     def _equal_margin_pair_count(self):
         count = super()._equal_margin_pair_count()
         return (self._watcher().manifest.capital_slots or count) if count else count
+
+    def custom_stake_amount(self, pair, current_time, current_rate, proposed_stake, min_stake,
+                            max_stake, leverage, entry_tag, side, **kwargs):
+        stake = super().custom_stake_amount(pair, current_time, current_rate, proposed_stake, min_stake,
+                                            max_stake, leverage, entry_tag, side, **kwargs)
+        if (stake <= 0 or (entry_tag or "").startswith(EXEC_TEST_TAG)
+                or self.config.get("exchange", {}).get("name") != "bybit"
+                or not self._equal_margin_pair_count() or not 0 < current_rate < math.inf):
+            return stake
+        exchange = getattr(self.dp, "_exchange", None)
+        if exchange is None:
+            return stake
+        try:
+            ticker = self.dp.ticker(pair) or {}
+            mark = float((ticker.get("info") or {}).get("markPrice") or 0)
+            if not current_rate <= mark < math.inf:
+                return stake
+            cap_at_mark = exchange.get_max_pair_stake_amount(pair, mark, leverage)
+        except (OperationalException, TypeError, ValueError):
+            return stake
+        # Freqtrade converts stake to quantity at the order price. Bybit applies the
+        # tier to that quantity at mark price, so keep it strictly below the ceiling.
+        cap_at_order = math.nextafter(cap_at_mark * (current_rate / mark), 0.0)
+        stake = min(stake, cap_at_order)
+        return stake if stake >= (min_stake or 0.0) else 0.0
 
     def confirm_trade_entry(self, pair, order_type, amount, rate, time_in_force,
                             current_time, entry_tag, side, **kwargs):
