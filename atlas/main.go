@@ -398,6 +398,9 @@ func appMain() error {
 	server := flag.Bool("server", false, "Режим сервера: непрерывный поиск без окна (ATLAS_TOKEN, ATLAS_SYMBOLS)")
 	examSpecs := flag.String("exam", "", "Экзамен на всей истории: JSON со списком конфигураций (exam.go)")
 	dataDir := flag.String("data", "", "Каталог для свечей экзамена (CLI)")
+	tmDates := flag.String("timemachine", "", "Машина времени: даты ГГГГ-ММ-ДД через запятую (timemachine.go)")
+	tmSymbols := flag.String("tm-symbols", "", "Тикеры машины времени")
+	tmRandom := flag.Int("tm-random", 200, "Случайных конфигураций на дату для сравнения")
 	flag.Parse()
 	root := *cache
 	if root == "" {
@@ -406,6 +409,9 @@ func appMain() error {
 		} else {
 			return err
 		}
+	}
+	if *tmDates != "" {
+		return timeMachineMain(*tmDates, *tmSymbols, *budget, min(*workers, runtime.GOMAXPROCS(0)), *tmRandom, *out)
 	}
 	if *examSpecs != "" {
 		return examMain(*examSpecs, *out, *dataDir)

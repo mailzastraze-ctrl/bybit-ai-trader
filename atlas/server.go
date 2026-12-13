@@ -384,8 +384,10 @@ func serverMain(root string) error {
 			ctrl.state.Progress = finishedProgress(&report)
 		}
 	}
+	// ATLAS_PAUSED=1 (owner, 13.12.2026: the paid server only on demand): the service stays up with its state and
+	// interface but searches nothing until «Старт» in /atlas/ – an idle container costs next to nothing.
 	s := &atlasServer{ctrl: ctrl, root: root, symbols: symbols, roll: time.Duration(envInt("ATLAS_ROLL_DAYS", 30)) * 24 * time.Hour,
-		started: time.Now()}
+		started: time.Now(), paused: os.Getenv("ATLAS_PAUSED") == "1"}
 	s.loadExams()
 	prefix := "/" + token + "/"
 	inner := ctrl.handler(serverHost, prefix, func() {})
@@ -443,7 +445,8 @@ func serverMain(root string) error {
 		}
 		_ = srv.Close()
 	}()
-	s.logf("Atlas %s на сервере: %d потоков, %d контрактов, новый снимок каждые %d дней", buildVersion, workers, len(symbols), int(s.roll.Hours()/24))
+	s.logf("Atlas %s на сервере: %d потоков, %d контрактов, новый снимок каждые %d дней%s", buildVersion, workers, len(symbols),
+		int(s.roll.Hours()/24), map[bool]string{true: " · пауза (ATLAS_PAUSED=1)", false: ""}[s.paused])
 	if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
