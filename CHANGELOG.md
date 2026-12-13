@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-13 — Atlas whole-history loader: Bybit's real first day, malformed old candles, rate limits (research only)
+
+The first runs of the time machines lost coins to the loader, not to the market: BTC (Bybit's kline starts later than the listing data says), XRP (a malformed candle of 10.06.2021) and three 1-minute coins (rate limit through the lab relay, which shares one address with the trading bot). `atlas/exam.go`: history starts on the first UTC day both series really have, a malformed candle is a gap, a rate-limited page waits and retries, three pages at a time instead of five; the time-machine workflows run two jobs at a time and their report never runs after a cancel.
+
 ## 2026-12-13 — The 1-minute pilot: Atlas on 1-minute candles through the time machine (research only)
 
 Owner, 13.12.2026: «я бы смотрел и разбирал с самых малых таймфреймов, чуть ли не с 1м, и смотрел годовую историю … закономерности которые постоянно постоянно повторяются». Atlas' base candle is now a build-time constant (`atlas/base.go`: 15 minutes as before; `atlas/base_minute.go`, `-tags minute`: 1-minute candles, frames 1–30 minutes; the hour is no longer derived from the base candle) – the 15-minute engine and its tests are unchanged. `atlas-minute.yml`: on BTC, ETH, SOL, XRP and DOGE, as of six past quarter dates (06.2025–09.2026), Atlas searches the year of 1-minute candles before each date and its choices are traded forward next to 100 random configurations per date (`research/atlas/MINUTE.md`), with its own costs and slippage model – whether frequent short patterns survive fees.
