@@ -27,8 +27,9 @@ TEN = {"SKL/USDT:USDT": "uni-eb6b2d45c0", "VET/USDT:USDT": "uni-0050e75726", "OG
        "CHZ/USDT:USDT": "uni-37e8f3e735", "ZEC/USDT:USDT": "uni-2aa1811082", "BNB/USDT:USDT": "uni-9a82e0b46f",
        "SUI/USDT:USDT": "uni-b5a61aa27d"}
 EXPERIMENTS = {r["pair"]: r["id"] for r in candidate_rows()}
-REMOVED = {**EXPERIMENTS, **{p: sid for p, sid in TEN.items() if p not in demo_year.ORIGINALS}}
-ROSTER = demo_year.ORIGINALS | demo_year.APPROVED
+REMOVED = {**EXPERIMENTS, **{p: sid for p, sid in TEN.items()
+                             if p not in demo_year.ORIGINALS and p not in demo_year.RETURNED}}
+ROSTER = demo_year.ORIGINALS | demo_year.APPROVED | demo_year.RETURNED  # UMA back by the owner's word, 13.12
 
 
 @pytest.fixture
@@ -62,7 +63,7 @@ def test_exact_owner_roster_and_7x():
     assert MODELS[int(p["ext_model"])] == "macd_adx" and (p["sl_atr"], p["lab_tp"], p["lab_trail"], p["max_hold"]) == (2, 2, 3, 500)
 
 
-def test_manifest_admits_nine_and_an_open_old_mnt_trade_keeps_its_own_rules(env):
+def test_manifest_admits_ten_and_an_open_old_mnt_trade_keeps_its_own_rules(env):
     s, reg = env
     life = Lifecycle(Settings(data_dir=s.data_dir, app_dir=ROOT), reg)
     # the old MNT strategy is known to the registry (it traded) and holds an open trade
@@ -70,7 +71,7 @@ def test_manifest_admits_nine_and_an_open_old_mnt_trade_keeps_its_own_rules(env)
     man = life.build_manifest([{"enter_tag": OLD_MNT, "pair": "MNT/USDT:USDT"}], set(), False)
     entry = {(p, x.id) for x in man.sleeves if x.accept_entries for p in x.pairs}
     assert entry == set(ROSTER.items())
-    assert len(man.entry_pairs()) == 9 and man.capital_slots == 10
+    assert len(man.entry_pairs()) == 10 and man.capital_slots == 10  # UMA back in the tenth share (13.12)
     assert Manifest.from_dict(man.to_dict()).capital_slots == 10
     for pair, sid in REMOVED.items():
         assert pair not in man.entry_pairs()

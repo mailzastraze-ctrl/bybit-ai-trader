@@ -68,6 +68,8 @@ rules keep them from breaking each other and the live demo bot. History of every
   **Owner decision 13.12.2026 10:14 Oslo** («Даю разрешения делаю всё»): liquidation always beyond the stop – an entry
   keeps its share's position size (1/10 × 7x) but its leverage is lowered until 1/lev ≥ 1.25 × stop distance + maintenance
   margin + 0.5 % (`AIBase._liquidation_safe_leverage`); the margin grows instead. #161 (SIGN mark-price ceiling) released.
+  **Owner decision 13.12.2026 11:10 Oslo:** «Также верни uma, на долгосрок это очень доходная стратегия.» UMA Z-score 4h
+  (`uni-5f012907f0`) trades again in the tenth share – ten strategies at 1/10; fixed recipe, outside the monthly review.
 - Add strategy families or genes to what trades during the observation period (22.11 → ≈ 13.12.2026). The owner's
   exceptions are research or shadow only – outside the search that feeds the desks, outside `src/**` except their
   read-only control-room pages, nothing of them trades on demo without his explicit OK; each with his words in its doc:

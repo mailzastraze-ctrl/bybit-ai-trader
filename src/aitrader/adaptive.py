@@ -47,7 +47,7 @@ def book(doc: dict, trade_config: dict) -> AdaptiveBook | None:
             or not isinstance(ids, dict) or not settings.get("portfolio_exam")):
         return None
     profile = settings.get("profile")
-    if profile == demo_year.PROFILE and ids == (demo_year.ORIGINALS | demo_year.APPROVED):
+    if profile == demo_year.PROFILE and ids == (demo_year.ORIGINALS | demo_year.APPROVED | demo_year.RETURNED):
         adaptable = frozenset(demo_year.ORIGINALS)
         capital_slots = demo_year.CAPITAL_SLOTS
     elif profile is None and len(ids) == CAPITAL_SLOTS and len(set(ids.values())) == CAPITAL_SLOTS:
@@ -63,7 +63,10 @@ def book(doc: dict, trade_config: dict) -> AdaptiveBook | None:
         if row is None or row.get("timeframe") not in TIMEFRAMES or not pair.endswith("/USDT:USDT"):
             return None
         if pair not in adaptable:
-            if not demo_approvals.year_experiment(row, doc, trade_config):
+            if pair in demo_year.RETURNED:  # the owner's returned champion: fixed recipe, no monthly review
+                if row.get("beats_luck") is not True or row.get("family") == demo_year.NAME or live_params(row) is None:
+                    return None
+            elif not demo_approvals.year_experiment(row, doc, trade_config):
                 return None
         else:
             if row.get("beats_luck") is not True or row.get("admission") == "owner_demo_experiment":
