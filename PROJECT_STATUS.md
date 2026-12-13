@@ -1,6 +1,6 @@
 # PROJECT_STATUS
 
-_Last updated: 2026-12-09. One screen of current state; history in `CHANGELOG.md`, forward-test rules `docs/DECISIONS.md`,
+_Last updated: 2026-12-13 (owner gave Claude full control back; stability scorecard). One screen of current state; history in `CHANGELOG.md`, forward-test rules `docs/DECISIONS.md`,
 rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
 
 ## What runs
@@ -16,8 +16,15 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
   `SYSTEM_SINCE`), never the account balance (other projects use the same demo key); the owner's manual closes are kept out.
 
 ## What trades on demo
-- **Roster** (owner 09.12 21:19 Oslo): only ten existing strategies remain authorized for new entries: SKL, VET, OG, ARPA, UMA Z-score 4h, JST, CHZ, ZEC, BNB and MNT MACD+ADX 2h. SOL, ETHFI, XRP and SUI have been removed from new entries; exact configurations and history retained. New candidates require unchanged research and portfolio gates. No manual position closures.
-- **Size and leverage** (owner 07.12 02:38, 13:40): each admitted strategy 1/N of the wallet (N = 10) at 7x (equal margin, one
+- **Roster** (owner 12.12: 5+5, then «убери vet»): nine strategies take new entries – MNT MACD+ADX 2h, ARPA Z-score 1h, BNB
+  MACD 12h, 1000000MOG EMA 6h (the original champions) and the owner's yearly-replay experiments SIGN RSI 1h, RAYDIUM RSI 6h,
+  CORE MACD+ADX 4h, DEXE MACD 4h, WAL RSI 4h (`research_status=failed`, admitted by his word). Each entry 1/10 of the
+  realised wallet (the 10th share idle). Removed configurations keep their own exits. Monthly parameter review only for
+  MNT, ARPA, BNB, 1000000MOG (`research/adaptive/PROTOCOL.md`).
+- **Stability by the owner's criteria** (13.12): control room «Демо» → «Стабильность по кварталам»; whole history, last
+  year, last 3 months and every 3-month block with the market regime (`research/stability/REPORT.md`, refreshed weekly and
+  on roster changes); archive reserve by the same criteria (`research/stability/POOL.md`).
+- **Size and leverage** (owner 07.12 02:38; 12.12): each admitted strategy 1/10 of the realised wallet at 7x (equal margin, one
   wallet: every result is shared and reinvested); open trades keep
   their leverage; real money stays 1x. Research behind it: `research/portfolio-pooled/RECHECK.md`.
 - **Strictly by strategy:** every entry is a strategy's signal, every exit its own stop, target, trail, time or exit
