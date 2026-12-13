@@ -1,0 +1,131 @@
+name: stability-scorecard
+# Research only (owner, 13.12.2026): every demo strategy and the demo portfolio by the owner's criteria – the whole
+# history, the last year, the last 3 months and every 3-month block, with the market regime of each block.
+# Exact frozen recipes from config/demo-approvals.json (admitted + retired from new entries), native Bybit candles and
+# funding through the lab relay, the hourly replay of research/top25-exam. Writes research/stability/{scorecard.json,
+# REPORT.md}; the control room reads them from the repository (no restart). Nothing here trades.
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/stability-scorecard.yml'
+      - 'research/stability/scorecard.js'
+      - 'research/stability/report.py'
+      - 'config/demo-approvals.json'
+  schedule:
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+concurrency:
+  group: stability-scorecard
+  cancel-in-progress: true
+permissions:
+  contents: write
+  id-token: write
+  actions: read
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+jobs:
+  inventory:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Freeze the exact recipes (admitted and retired) and the BTC benchmark
+        run: |
+          mkdir -p work
+          python - <<'PY'
+          import json, pathlib, subprocess
+          j = json.loads(pathlib.Path("config/demo-approvals.json").read_text())
+          ids = {p: ("active", i) for p, i in j["approved"].items()}
+          for p, i in (j.get("removals", {}).get("retired_from_entries") or {}).items():
+              ids.setdefault(p, ("retired", i))
+          pairs = {}
+          for p, (role, i) in ids.items():
+              c = next((c for c in j["coins"].get(p, []) if c["id"] == i), None)
+              if not c or str(c.get("strategy", "")).startswith("demo14"):
+                  print("SKIP", p, i, "no replayable recipe"); continue
+              pairs[p] = [{**c, "role": role}]
+          pairs.setdefault("BTC/USDT:USDT", [{"id": "benchmark", "strategy": "benchmark", "timeframe": "1h", "params": {}, "exits": {}, "role": "benchmark"}])
+          rev = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+          inv = {"pairs": pairs, "benchmark": "BTC/USDT:USDT", "portfolio": {"shares": 10, "leverage": 7}, "source_revision": rev}
+          pathlib.Path("work/inventory.json").write_text(json.dumps(inv, ensure_ascii=False))
+          print("FROZEN", [(k, v[0]["id"], v[0]["timeframe"], v[0]["role"]) for k, v in pairs.items()])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stability-inventory
+          path: work/inventory.json
+  data:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography
+      - uses: actions/download-artifact@v4
+        with:
+          name: stability-inventory
+          path: work
+      - name: Native candles, hourly execution candles, funding and risk tiers (to the last complete UTC day)
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("research/top25-exam/data.py")
+          s = p.read_text()
+          def rep(a, b):
+              global s
+              assert s.count(a) == 1, a
+              s = s.replace(a, b)
+          rep("datetime(2026,12,9,tzinfo=timezone.utc)", "datetime.now(timezone.utc).replace(hour=0,minute=0,second=0,microsecond=0)")
+          rep('END-launch<PRO["gates"]["minHistoryDays"]*D', 'END-launch<120*D')
+          rep('tfset=sorted({c["timeframe"] for c in pairs[p]})', 'tfset=sorted({c["timeframe"] for c in pairs[p]}|{"1h"})')
+          rep('"tiers":tiers,"coverage":coverage', '"tiers":tiers,"coverage":coverage,"qty":row.get("lotSizeFilter") or {}')
+          rep('rc=subprocess.run(["node","research/top25-exam/exam.js",p,str(C),"work/inventory.json","work/results"]).returncode', 'rc=0')
+          rep('for f in P("work/native").glob(p.split("/")[0]+"_USDT_USDT__*.json"):f.unlink()', 'pass')
+          p.with_name("stability_data.py").write_text(s)
+          PY
+          python research/top25-exam/stability_data.py ${{ matrix.shard }} 4
+          if find work/results -name '*.error.json' | grep -q .; then cat work/results/*.error.json; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stability-native-${{ matrix.shard }}
+          path: work/native/
+          retention-days: 3
+  score:
+    needs: [inventory, data]
+    if: always() && needs.inventory.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - uses: actions/download-artifact@v4
+        with:
+          name: stability-inventory
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: stability-native-*
+          merge-multiple: true
+          path: work/native
+      - run: node research/stability/scorecard.js work work/final
+      - run: python3 research/stability/report.py work/final/scorecard.json work/final/REPORT.md
+      - name: Commit the scorecard
+        run: |
+          mkdir -p research/stability
+          cp work/final/scorecard.json work/final/REPORT.md research/stability/
+          git config user.name "stability-scorecard"
+          git config user.email "actions@users.noreply.github.com"
+          git add research/stability/scorecard.json research/stability/REPORT.md
+          git commit -q -m "stability-scorecard: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done

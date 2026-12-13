@@ -1,0 +1,99 @@
+"""Research only: plain-language report of research/stability/scorecard.json (owner's criteria, 13.12.2026)."""
+import json
+import sys
+from pathlib import Path
+
+ICON = {"green": "🟢", "yellow": "🟡", "red": "🔴"}
+
+
+def pct(v, sign=True):
+    if v is None:
+        return "—"
+    s = f"{v:+.1f}" if sign else f"{v:.1f}"
+    return s.replace(".", ",") + " %"
+
+
+def num(v):
+    return "—" if v is None else str(v).replace(".", ",")
+
+
+def block_label(b):
+    return f"{b['from'][8:10]}.{b['from'][5:7]}.{b['from'][2:4]}–{b['to'][8:10]}.{b['to'][5:7]}.{b['to'][2:4]}"
+
+
+def render(sc):
+    out = []
+    w = out.append
+    w(f"# Карта стабильности стратегий — данные по {sc['end']}")
+    w("")
+    w("Критерии владельца (13.12.2026): общая доходность и стабильность за всю историю, доходность и стабильность за "
+      "последний год и за последние 3 месяца, вся история по кварталам (по 3 месяца, отсчёт от последнего полного дня). "
+      "Точные рецепты, свечи и фандинг Bybit, исполнение по часу, комиссии и проскальзывание. Каждая стратегия — одна на "
+      "своей монете, весь кошелёк, без плеча. Портфель — как на демо: общий кошелёк, 1/10 на вход, 7x.")
+    w("")
+    w(f"Правило вердикта (зафиксировано до прогона): 🟢 стабильная — за всю историю прибыль ≥ {num(sc['rule']['fullPF'])} убытков, "
+      f"в плюсе ≥ {sc['rule']['positiveShare']} % кварталов, последний год в плюсе, последние 3 месяца не в минусе, история ≥ 1,5 лет; "
+      "🔴 слабая — вся история или последний год в минусе, либо в плюсе меньше половины кварталов; иначе 🟡 под наблюдением.")
+    w("")
+    p = sc.get("portfolio", {}).get("live")
+    if p:
+        f, y, q = p["full"], p["year"], p["q"]
+        w(f"## Портфель демо ({', '.join(p['strategies'])}; 1/{p['shares']} на вход, {p['leverage']}x)")
+        w("")
+        w("| | Доходность | Худшая просадка | Сделок | Прибыль/убыток |")
+        w("|---|---|---|---|---|")
+        w(f"| Вся история ({f['from']} → {f['to']}) | {pct(f['ret'])} (в год {pct(f['cagr'])}) | {pct(f['dd'], False)} | {f['n']} | {num(f['pf'])} |")
+        w(f"| Последний год | {pct(y['ret'])} | {pct(y['dd'], False)} | {y['n']} | {num(y['pf'])} |")
+        w(f"| Последние 3 месяца | {pct(q['ret'])} | {pct(q['dd'], False)} | {q['n']} | {num(q['pf'])} |")
+        w("")
+        w(f"Кварталов в плюсе: {f['positiveBlocks']} из {f['blocks']}; худший квартал {pct(f['worstBlock'])}; ликвидаций {p['liqs']}.")
+        for key, label in (("live_stress2", "издержки ×2"), ("live_1x", "без плеча (1x)"), ("even_shares", f"1/{len(p['strategies'])} вместо 1/{p['shares']}")):
+            v = sc["portfolio"].get(key)
+            if v:
+                w(f"- {label}: вся история {pct(v['full']['ret'])}, просадка {pct(v['full']['dd'], False)}; год {pct(v['year']['ret'])}; 3 месяца {pct(v['q']['ret'])}; ликвидаций {v['liqs']}.")
+        w("")
+        w("| Квартал | Портфель | Просадка | BTC | Рынок |")
+        w("|---|---|---|---|---|")
+        for b in p["blocks"]:
+            w(f"| {block_label(b)}{' (неполный)' if b['partial'] else ''} | {pct(b['ret'])} | {pct(b['dd'], False)} | {pct(b['btc'])} | {b['regime']} |")
+        w("")
+    for role, title in (("active", "Стратегии в торговле"), ("retired", "Снятые с новых входов (для сравнения)")):
+        rows = [s for s in sc["strategies"] if s["role"] == role]
+        if not rows:
+            continue
+        w(f"## {title}")
+        w("")
+        w("| | Монета | Вся история: в год / просадка / кварталов в плюсе | Последний год: доходность / просадка / сделок | 3 месяца: доходность / сделок | Издержки ×2, год |")
+        w("|---|---|---|---|---|---|")
+        for s in rows:
+            f, y, q = s["full"], s["year"], s["q"]
+            w(f"| {ICON[s['verdict']['level']]} | {s['coin']} {s['timeframe']} | {pct(f['cagr'])} / {pct(f['dd'], False)} / {f['positiveBlocks']} из {f['blocks']} "
+              f"| {pct(y['ret'])} / {pct(y['dd'], False)} / {y['n']} | {pct(q['ret']) if q else '—'} / {q['n'] if q else 0} "
+              f"| {pct(s['stress2']['year']['ret']) if s['stress2'].get('year') else '—'} |")
+        w("")
+        for s in rows:
+            w(f"### {ICON[s['verdict']['level']]} {s['coin']} — {s['name']}, {s['timeframe']} ({s['verdict']['text']})")
+            if s["verdict"]["why"]:
+                w("Почему: " + "; ".join(s["verdict"]["why"]) + ".")
+            w(f"История с {s['first']} ({num(s['full']['years'])} г.), прибыль/убыток {num(s['full']['pf'])}, ровность роста {num(s['full'].get('r2'))}.")
+            w("")
+            w("| Квартал | Стратегия | Просадка | Сделок | Монета | BTC | Рынок |")
+            w("|---|---|---|---|---|---|---|")
+            for b in s["blocks"]:
+                w(f"| {block_label(b)}{' (неполный)' if b['partial'] else ''} | {pct(b['ret'])} | {pct(b['dd'], False)} | {b['n']} | {pct(b['coin'])} | {pct(b['btc'])} | {b['regime']} |")
+            reg = s.get("regimes") or {}
+            if reg:
+                parts = [f"{k}: {v['n']} сделок, в среднем {pct(v['avg'])}, прибыль/убыток {num(v['pf'])}" for k, v in sorted(reg.items())]
+                w("")
+                w("Рынок за 30 дней до входа (BTC) — " + "; ".join(parts) + ".")
+            w("")
+    if sc.get("errors"):
+        w("## Не посчитано")
+        for e in sc["errors"]:
+            w(f"- {e['pair']}: {e['error']}")
+    return "\n".join(out) + "\n"
+
+
+if __name__ == "__main__":
+    src, dst = Path(sys.argv[1]), Path(sys.argv[2])
+    dst.write_text(render(json.loads(src.read_text())))
