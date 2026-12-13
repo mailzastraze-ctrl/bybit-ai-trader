@@ -54,7 +54,24 @@ def build(results_dir, approvals):
             best.append(r)
     count = {lv: sum(r["verdict"]["level"] == lv for r in rows) for lv in ("green", "yellow", "red")}
     return {"end": end, "assets": assets, "recipes": len(rows), "count": count, "candidates": len(cands),
-            "best_per_asset": best[:60], "top": cands[:150], "errors": errors[:200]}
+            "best_per_asset": best[:60], "top": cands[:150], "errors": errors[:200], "_rows": rows}
+
+
+def compact(rows):
+    """Every recipe, compact (13.12.2026): the shadow book's «last year» group and the test of selection rules need
+    all recipes, not only the candidates (choosing among candidates would use the future)."""
+    keep = ("ret", "dd", "n", "pf")
+    out = []
+    for r in rows:
+        f, y, q = r.get("full") or {}, r.get("year") or {}, r.get("q") or {}
+        out.append({"id": r["id"], "pair": r["pair"], "strategy": r["strategy"], "timeframe": r["timeframe"],
+                    "params": r["params"], "exits": r["exits"], "first": r.get("first"), "level": r["verdict"]["level"],
+                    "candidate": r["candidate"],
+                    "full": {k: f.get(k) for k in (*keep, "cagr", "blocks", "positiveBlocks", "worstBlock")},
+                    "year": {k: y.get(k) for k in keep}, "q": {k: q.get(k) for k in keep},
+                    "s2year": ((r.get("stress2") or {}).get("year") or {}).get("ret"),
+                    "blocks": [b[:4] + [b[5] if len(b) > 5 else 0] for b in r.get("blocks") or []]})
+    return out
 
 
 def render(p):
@@ -84,7 +101,10 @@ def render(p):
 if __name__ == "__main__":
     res, approvals, dst = sys.argv[1], sys.argv[2], Path(sys.argv[3])
     pool = build(res, approvals)
+    rows = pool.pop("_rows")
     dst.mkdir(parents=True, exist_ok=True)
     (dst / "pool.json").write_text(json.dumps(pool, ensure_ascii=False))
+    (dst / "pool-all.json").write_text(json.dumps({"end": pool["end"], "rows": compact(rows)}, ensure_ascii=False,
+                                                  separators=(",", ":")))
     (dst / "POOL.md").write_text(render(pool))
     print("POOL", pool["recipes"], "recipes", pool["candidates"], "candidates", len(pool["best_per_asset"]), "assets")

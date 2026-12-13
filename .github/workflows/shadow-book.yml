@@ -1,0 +1,132 @@
+name: shadow-book
+# Research only (owner, 13.12.2026: «хотя бы лучшие 50 конфигураций стратегий (не по одной на монету а включая разные лучшие
+# на одной и той же монете) … должны постоянно делаться виртуально»). Every frozen recipe of research/shadow-book/book.json
+# trades virtually from its own freeze hour (research/shadow-book/shadow.js: the hourly execution of the stability
+# scorecard, native Bybit candles and funding through the lab relay). Daily after the UTC day closes; writes
+# research/shadow-book/{state.json,REPORT.md}; the control room reads them from the repository. Nothing here trades.
+on:
+  schedule:
+    - cron: "23 0 * * *"
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/shadow-book.yml'
+      - 'research/shadow-book/book.json'
+      - 'research/shadow-book/shadow.js'
+      - 'research/shadow-book/report.py'
+  workflow_dispatch:
+concurrency:
+  group: shadow-book
+  cancel-in-progress: true
+permissions:
+  contents: write
+  id-token: write
+  actions: read
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+jobs:
+  inventory:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Freeze group B once every recipe's last year is known (research/stability/pool-all.json)
+        run: |
+          if [ -f research/stability/pool-all.json ] && ! grep -q '"group": "B"' research/shadow-book/book.json; then
+            python3 research/shadow-book/freeze.py B
+            git config user.name "shadow-book"
+            git config user.email "actions@users.noreply.github.com"
+            git add research/shadow-book/book.json
+            git commit -q -m "shadow-book: group B frozen [skip ci]"
+            for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
+          fi
+      - name: The frozen book as the downloader's inventory
+        run: |
+          mkdir -p work
+          python3 - <<'PY'
+          import json, pathlib
+          b = json.loads(pathlib.Path("research/shadow-book/book.json").read_text())
+          pairs = {}
+          for e in b["entries"]:
+              pairs.setdefault(e["pair"], []).append(e)
+          inv = {"pairs": dict(sorted(pairs.items())), "benchmark": "BTC/USDT:USDT", "created": b["created"]}
+          pathlib.Path("work/inventory.json").write_text(json.dumps(inv, ensure_ascii=False))
+          print("BOOK", len(b["entries"]), "recipes on", len(pairs), "assets")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-inventory
+          path: work/inventory.json
+  data:
+    needs: inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography
+      - uses: actions/download-artifact@v4
+        with:
+          name: shadow-inventory
+          path: work
+      - name: Native candles, hourly execution candles, funding and risk tiers (to the last complete UTC day)
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("research/top25-exam/data.py")
+          s = p.read_text()
+          def rep(a, b):
+              global s
+              assert s.count(a) == 1, a
+              s = s.replace(a, b)
+          rep("datetime(2026,12,9,tzinfo=timezone.utc)", "datetime.now(timezone.utc).replace(hour=0,minute=0,second=0,microsecond=0)")
+          rep('END-launch<PRO["gates"]["minHistoryDays"]*D', 'END-launch<120*D')
+          rep('tfset=sorted({c["timeframe"] for c in pairs[p]})', 'tfset=sorted({c["timeframe"] for c in pairs[p]}|{"1h"})')
+          rep('"tiers":tiers,"coverage":coverage', '"tiers":tiers,"coverage":coverage,"qty":row.get("lotSizeFilter") or {}')
+          rep('rc=subprocess.run(["node","research/top25-exam/exam.js",p,str(C),"work/inventory.json","work/results"]).returncode', 'rc=0')
+          rep('for f in P("work/native").glob(p.split("/")[0]+"_USDT_USDT__*.json"):f.unlink()', 'pass')
+          p.with_name("shadow_data.py").write_text(s)
+          PY
+          python research/top25-exam/shadow_data.py ${{ matrix.shard }} 6
+          if find work/results -name '*.error.json' | grep -q .; then cat work/results/*.error.json; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shadow-native-${{ matrix.shard }}
+          path: work/native/
+          retention-days: 2
+  record:
+    needs: [inventory, data]
+    if: always() && needs.inventory.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - uses: actions/download-artifact@v4
+        with:
+          name: shadow-inventory
+          path: work
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shadow-native-*
+          merge-multiple: true
+          path: work/native
+      - run: node --max-old-space-size=6000 research/shadow-book/shadow.js work work/final
+      - run: python3 research/shadow-book/report.py work/final/state.json work/final/REPORT.md
+      - name: Commit the forward record
+        run: |
+          cp work/final/state.json work/final/REPORT.md research/shadow-book/
+          git config user.name "shadow-book"
+          git config user.email "actions@users.noreply.github.com"
+          git add research/shadow-book/state.json research/shadow-book/REPORT.md
+          git commit -q -m "shadow-book: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done

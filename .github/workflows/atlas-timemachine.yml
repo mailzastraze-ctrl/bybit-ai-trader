@@ -1,0 +1,83 @@
+name: atlas-timemachine
+# Research only (owner, 13.12.2026: «стратегии которые работают последний год тоже интересны … тут нужен какой-то
+# баланс»). Atlas 2.2 run as of past quarter dates on the year before each date only; every configuration it would have
+# handed over is traded forward on what followed, next to random configurations of the same catalogue
+# (atlas/timemachine.go). Writes research/atlas/{timemachine.json,TIMEMACHINE.md}. Nothing trades.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/atlas-timemachine.yml', 'atlas/timemachine.go', 'research/atlas/timemachine.py']
+  workflow_dispatch:
+concurrency:
+  group: atlas-timemachine
+  cancel-in-progress: true
+permissions:
+  contents: write
+  id-token: write
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+  DATES: 2024-06-13,2024-09-13,2024-12-13,2025-03-13,2025-06-13,2025-09-13,2025-12-13,2026-03-13,2026-06-13,2026-09-13
+jobs:
+  run:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        symbols: ["BTCUSDT ETHUSDT", "SOLUSDT XRPUSDT", "DOGEUSDT BNBUSDT", "ADAUSDT LINKUSDT", "AVAXUSDT MNTUSDT"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache-dependency-path: atlas/go.mod
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -q requests pyjwt cryptography
+      - run: cd atlas && go build -buildvcs=false -o ../work-atlas .
+      - name: Relay to Bybit
+        run: |
+          python - <<'PY'
+          import os
+          from aitrader.research.labclient import LabClient
+          r = LabClient(os.environ["LAB_SERVER"], os.environ["GITHUB_RUN_ID"]).relay()
+          assert r, "relay unavailable"
+          base, token = r
+          print("::add-mask::" + token)
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"ATLAS_BYBIT_BASE={base}https://api.bybit.com\nATLAS_BYBIT_TOKEN={token}\n")
+          PY
+      - name: Atlas as of past dates, its choices traded forward
+        run: |
+          mkdir -p out
+          name=$(echo "${{ matrix.symbols }}" | tr ' ' '-')
+          ./work-atlas -timemachine "$DATES" -tm-symbols "${{ matrix.symbols }}" -budget 33554432 -workers 4 -tm-random 200 \
+            -cache work/cache -out "out/tm-$name.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tm-${{ strategy.job-index }}
+          path: out/
+          retention-days: 3
+  report:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tm-*
+          merge-multiple: true
+          path: out
+      - run: python3 research/atlas/timemachine.py out/*.json research/atlas/TIMEMACHINE.md
+      - name: Commit
+        run: |
+          git config user.name "aitrader-lab"
+          git config user.email "lab@users.noreply.github.com"
+          git add research/atlas/TIMEMACHINE.md research/atlas/TIMEMACHINE.json
+          git commit -q -m "atlas-timemachine: run ${GITHUB_RUN_ID} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i*7)); done
+          exit 1

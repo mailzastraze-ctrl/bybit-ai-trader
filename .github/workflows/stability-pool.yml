@@ -7,7 +7,7 @@ name: stability-pool
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/stability-pool.yml', 'research/stability/pool.py']
+    paths: ['.github/workflows/stability-pool.yml', 'research/stability/pool.py', 'research/selection/test.py']
   workflow_dispatch:
 concurrency:
   group: stability-pool
@@ -15,7 +15,7 @@ concurrency:
 permissions:
   contents: write
   id-token: write
-  actions: read
+  actions: write
 env:
   LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
   PYTHONPATH: src:.
@@ -119,12 +119,18 @@ jobs:
           merge-multiple: true
           path: work/results
       - run: python3 research/stability/pool.py work/results config/demo-approvals.json work/final
+      - name: Which way of choosing keeps earning after the choice (research/selection)
+        run: python3 research/selection/test.py work/final/pool-all.json research/selection
       - name: Commit the ranking
         run: |
           mkdir -p research/stability
-          cp work/final/pool.json work/final/POOL.md research/stability/
+          cp work/final/pool.json work/final/POOL.md work/final/pool-all.json research/stability/
           git config user.name "stability-pool"
           git config user.email "actions@users.noreply.github.com"
-          git add research/stability/pool.json research/stability/POOL.md
+          git add research/stability/pool.json research/stability/POOL.md research/stability/pool-all.json research/selection/result.json research/selection/REPORT.md
           git commit -q -m "stability-pool: run ${{ github.run_id }} [skip ci]" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
+      - name: Freeze the shadow book's group B now (research/shadow-book)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run shadow-book.yml --ref main || true
