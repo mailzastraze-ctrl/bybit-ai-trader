@@ -64,6 +64,9 @@ rules keep them from breaking each other and the live demo bot. History of every
   **Owner decision 12.12.2026:** «В дополнение к этому убери vet.» VET is removed from new entries only;
   the nine active strategies each retain 10% of realised collateral at 7x. Existing VET trades keep their own exits.
   Only the four remaining original strategies are eligible for monthly parameter review.
+  **Owner decision 13.12.2026 10:14 Oslo** («Даю разрешения делаю всё»): liquidation always beyond the stop – an entry
+  keeps its share's position size (1/10 × 7x) but its leverage is lowered until 1/lev ≥ 1.25 × stop distance + maintenance
+  margin + 0.5 % (`AIBase._liquidation_safe_leverage`); the margin grows instead. #161 (SIGN mark-price ceiling) released.
 - Add strategy families or genes to what trades during the observation period (22.11 → ≈ 13.12.2026). The owner's
   exceptions are research or shadow only – outside the search that feeds the desks, outside `src/**` except their
   read-only control-room pages, nothing of them trades on demo without his explicit OK; each with his words in its doc:

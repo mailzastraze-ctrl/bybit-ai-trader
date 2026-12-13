@@ -1148,7 +1148,11 @@ class AIBase(IStrategy):
         equity = float(self.wallets.get_total_stake_amount())
         count = self._equal_margin_pair_count()
         if count is not None:
-            return stake_for_equal_margin(equity, count, min_stake, max_stake)
+            # Liquidation-safe (owner 13.12.2026): the position keeps the size of its share at the target leverage;
+            # when leverage() lowered the leverage so the liquidation price lies beyond the stop, the margin grows.
+            nominal = self.__dict__.get("_lev_plan", {}).get(pair, (None, None))
+            scale = nominal[0] / leverage if nominal[1] == leverage and nominal[0] and leverage > 0 else 1.0
+            return stake_for_equal_margin(equity * scale, count, min_stake, max_stake)
         return stake_for_risk(
             equity=equity,
             risk=sleeve.risk,
@@ -1170,7 +1174,44 @@ class AIBase(IStrategy):
         ceiling = EQUAL_DEMO_LEVERAGE if equal_demo else MAX_LEVERAGE
         cap = min(float(self.config.get("aitrader", {}).get("max_leverage", ceiling)), ceiling)
         lev = ceiling if equal_demo else sleeve.leverage if sleeve else 1.0
-        return float(max(1.0, min(lev, max_leverage, cap)))
+        lev = float(max(1.0, min(lev, max_leverage, cap)))
+        if equal_demo:
+            safe = self._liquidation_safe_leverage(pair, sleeve, current_rate, lev)
+            self.__dict__.setdefault("_lev_plan", {})[pair] = (lev, safe)
+            return safe
+        return lev
+
+    # Owner 13.12.2026 («Даю разрешения делаю всё», after research/stability: 20 liquidations in the quarters of the
+    # 7x replay, 0 with this rule and better return and drawdown): at the target leverage the stop of a wide-stop
+    # strategy (CORE 4h: 42 % of entries, RAYDIUM 6h: 25 %) lies beyond the isolated-margin liquidation price, so the
+    # whole margin is lost instead of the stop. The entry's leverage is lowered until 1/lev ≥ LIQ_SAFETY × stop
+    # distance + maintenance margin + LIQ_BUFFER; custom_stake_amount keeps the position size of the share.
+    LIQ_SAFETY = 1.25
+    LIQ_BUFFER = 0.005
+    LIQ_MMR_FALLBACK = 0.025
+
+    def _liquidation_safe_leverage(self, pair: str, sleeve: Sleeve | None, rate: float, lev: float) -> float:
+        try:
+            p = get_family(sleeve.family).normalize(sleeve.params)
+            df, _ = self.dp.get_analyzed_dataframe(pair, self.timeframe)
+            last = df.iloc[-1]
+            atr = float(last.get(f"at:{sleeve.id}", last.get("atr", float("nan"))))
+            dist = float(p["sl_atr"]) * atr / float(rate)
+        except Exception:  # noqa: BLE001 – no stop distance: keep the leverage the share always had
+            return lev
+        if not math.isfinite(dist) or dist <= 0:
+            return lev
+        mmr = self.LIQ_MMR_FALLBACK
+        try:
+            equity = float(self.wallets.get_total_stake_amount())
+            count = self._equal_margin_pair_count() or 1
+            ratio, _ = self.dp._exchange.get_maintenance_ratio_and_amt(pair, equity / count * lev)
+            if ratio is not None and math.isfinite(float(ratio)) and 0 <= float(ratio) < 0.5:
+                mmr = float(ratio)
+        except Exception:  # noqa: BLE001 – tiers unknown: the conservative fallback stands
+            pass
+        safe = 1.0 / (self.LIQ_SAFETY * dist + mmr + self.LIQ_BUFFER)
+        return float(max(1.0, min(lev, safe)))
 
 
 # ---------------------------------------------------------------------------- research
