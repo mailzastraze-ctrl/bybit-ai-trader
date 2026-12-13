@@ -1,0 +1,289 @@
+{
+  "version": "6.0.0",
+  "metric_order": [
+    "trades_month",
+    "win_rate",
+    "worst_block_pf",
+    "worst_block_intrabar_dd",
+    "sum_log_growth",
+    "trades",
+    "direction_rate",
+    "direction_baseline",
+    "direction_events"
+  ],
+  "block_metric_order": [
+    "trades",
+    "wins",
+    "pf",
+    "sum_trade_returns",
+    "intrabar_dd",
+    "log_growth",
+    "liquidations",
+    "funding_sum",
+    "direction_events",
+    "direction_wins",
+    "direction_baseline"
+  ],
+  "jobs": [
+    {
+      "symbol": "BTCUSDT",
+      "interval": "30",
+      "trials": 68480
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "60",
+      "trials": 68480
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "120",
+      "trials": 68480
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "30",
+      "trials": 68480
+    },
+    {
+      "symbol": "XRPUSDT",
+      "interval": "60",
+      "trials": 67840
+    },
+    {
+      "symbol": "XRPUSDT",
+      "interval": "120",
+      "trials": 67840
+    },
+    {
+      "symbol": "MNTUSDT",
+      "interval": "30",
+      "trials": 67840
+    },
+    {
+      "symbol": "MNTUSDT",
+      "interval": "60",
+      "trials": 67840
+    },
+    {
+      "symbol": "MNTUSDT",
+      "interval": "120",
+      "trials": 67840
+    },
+    {
+      "symbol": "SUIUSDT",
+      "interval": "30",
+      "trials": 67200
+    },
+    {
+      "symbol": "SUIUSDT",
+      "interval": "60",
+      "trials": 67200
+    },
+    {
+      "symbol": "SUIUSDT",
+      "interval": "120",
+      "trials": 67200
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "interval": "30",
+      "trials": 67200
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "interval": "60",
+      "trials": 67200
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "interval": "120",
+      "trials": 67200
+    },
+    {
+      "symbol": "VETUSDT",
+      "interval": "30",
+      "trials": 67200
+    },
+    {
+      "symbol": "VETUSDT",
+      "interval": "60",
+      "trials": 67200
+    },
+    {
+      "symbol": "VETUSDT",
+      "interval": "120",
+      "trials": 67200
+    },
+    {
+      "symbol": "SKLUSDT",
+      "interval": "30",
+      "trials": 67200
+    },
+    {
+      "symbol": "SKLUSDT",
+      "interval": "60",
+      "trials": 67200
+    },
+    {
+      "symbol": "SKLUSDT",
+      "interval": "120",
+      "trials": 67200
+    }
+  ],
+  "errors": [
+    {
+      "symbol": "ETHUSDT",
+      "interval": "60",
+      "error": "Bybit недоступен (https://api.bytick.com, /v5/market/instruments-info): HTTPSConnectionPool(host='api.bytick.com', port=443): Max retries exceeded with url: /v5/market/instruments-info?category=linear&symbol=ETHUSDT (Caused by NameResolutionError(\"HTTPSConnection(host='api.bytick.com', port=443): Failed to resolve 'api.bytick.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "120",
+      "error": "Bybit недоступен (https://api.bytick.com, /v5/market/instruments-info): HTTPSConnectionPool(host='api.bytick.com', port=443): Max retries exceeded with url: /v5/market/instruments-info?category=linear&symbol=ETHUSDT (Caused by NameResolutionError(\"HTTPSConnection(host='api.bytick.com', port=443): Failed to resolve 'api.bytick.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "interval": "30",
+      "error": "Bybit недоступен (https://api.bytick.com, /v5/market/instruments-info): HTTPSConnectionPool(host='api.bytick.com', port=443): Max retries exceeded with url: /v5/market/instruments-info?category=linear&symbol=SOLUSDT (Caused by NameResolutionError(\"HTTPSConnection(host='api.bytick.com', port=443): Failed to resolve 'api.bytick.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "interval": "60",
+      "error": "Bybit недоступен (https://api.bytick.com, /v5/market/instruments-info): HTTPSConnectionPool(host='api.bytick.com', port=443): Max retries exceeded with url: /v5/market/instruments-info?category=linear&symbol=SOLUSDT (Caused by NameResolutionError(\"HTTPSConnection(host='api.bytick.com', port=443): Failed to resolve 'api.bytick.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "symbol": "SOLUSDT",
+      "interval": "120",
+      "error": "Bybit недоступен (https://api.bytick.com, /v5/market/instruments-info): HTTPSConnectionPool(host='api.bytick.com', port=443): Max retries exceeded with url: /v5/market/instruments-info?category=linear&symbol=SOLUSDT (Caused by NameResolutionError(\"HTTPSConnection(host='api.bytick.com', port=443): Failed to resolve 'api.bytick.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "symbol": "BNBUSDT",
+      "interval": "30",
+      "error": "Bybit недоступен (https://api.bytick.com, /v5/market/instruments-info): HTTPSConnectionPool(host='api.bytick.com', port=443): Max retries exceeded with url: /v5/market/instruments-info?category=linear&symbol=BNBUSDT (Caused by NameResolutionError(\"HTTPSConnection(host='api.bytick.com', port=443): Failed to resolve 'api.bytick.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "symbol": "BNBUSDT",
+      "interval": "60",
+      "error": "Bybit недоступен (https://api.bytick.com, /v5/market/instruments-info): HTTPSConnectionPool(host='api.bytick.com', port=443): Max retries exceeded with url: /v5/market/instruments-info?category=linear&symbol=BNBUSDT (Caused by NameResolutionError(\"HTTPSConnection(host='api.bytick.com', port=443): Failed to resolve 'api.bytick.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "symbol": "BNBUSDT",
+      "interval": "120",
+      "error": "Bybit недоступен (https://api.bytick.com, /v5/market/instruments-info): HTTPSConnectionPool(host='api.bytick.com', port=443): Max retries exceeded with url: /v5/market/instruments-info?category=linear&symbol=BNBUSDT (Caused by NameResolutionError(\"HTTPSConnection(host='api.bytick.com', port=443): Failed to resolve 'api.bytick.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "symbol": "XRPUSDT",
+      "interval": "30",
+      "error": "Bybit недоступен (https://api.bytick.com, /v5/market/instruments-info): HTTPSConnectionPool(host='api.bytick.com', port=443): Max retries exceeded with url: /v5/market/instruments-info?category=linear&symbol=XRPUSDT (Caused by NameResolutionError(\"HTTPSConnection(host='api.bytick.com', port=443): Failed to resolve 'api.bytick.com' ([Errno 11001] getaddrinfo failed)\"))"
+    },
+    {
+      "symbol": "SUIUSDT",
+      "interval": "30",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "SUIUSDT",
+      "interval": "60",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "SUIUSDT",
+      "interval": "120",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "interval": "30",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "interval": "60",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "DOGEUSDT",
+      "interval": "120",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "VETUSDT",
+      "interval": "30",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "VETUSDT",
+      "interval": "60",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "VETUSDT",
+      "interval": "120",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "SKLUSDT",
+      "interval": "30",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "SKLUSDT",
+      "interval": "60",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "SKLUSDT",
+      "interval": "120",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "30",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "60",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "interval": "120",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "ETHUSDT",
+      "interval": "30",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "XRPUSDT",
+      "interval": "60",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "XRPUSDT",
+      "interval": "120",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "MNTUSDT",
+      "interval": "30",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "MNTUSDT",
+      "interval": "60",
+      "error": "disk I/O error"
+    },
+    {
+      "symbol": "MNTUSDT",
+      "interval": "120",
+      "error": "disk I/O error"
+    }
+  ],
+  "holdout_exams": {},
+  "statistical_audits": {},
+  "scope": "Backtests on selection ranges; holdout exams reported separately."
+}

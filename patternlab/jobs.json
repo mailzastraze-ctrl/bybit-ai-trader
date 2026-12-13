@@ -1,0 +1,9 @@
+{
+  "note": "Pattern lab jobs (owner 13.12.2026). Symbols: the owner's desktop run plus the demo roster. Edit to add pairs.",
+  "symbols": ["BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "DOGEUSDT", "BNBUSDT", "SUIUSDT", "MNTUSDT", "VETUSDT", "SKLUSDT",
+              "ARPAUSDT", "1000000MOGUSDT", "SIGNUSDT", "RAYDIUMUSDT", "COREUSDT", "DEXEUSDT", "WALUSDT"],
+  "intervals": ["30", "60", "120"],
+  "minutes": 25,
+  "max_parallel": 12,
+  "settings": {"fee_bp": 5.5, "slip_bp": 3.0, "min_trades_month": 15, "min_pf": 1.2}
+}

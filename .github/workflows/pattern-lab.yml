@@ -1,0 +1,173 @@
+name: pattern-lab
+# Research only (owner, 13.12.2026): the owner's Pattern Engine 6.0 as a lab (`patternlab/`, `docs/PATTERNLAB.md`).
+# 1. history: every asset's candles, funding and open interest kept in a per-asset cache and only extended (new
+#    candles), full downloads in parallel windows through the lab relay; older cache entries are deleted.
+# 2. search: one job per coin × timeframe on a month-frozen snapshot, exact fast kernel, ~8 bytes per tested rule,
+#    resumes where the previous run stopped (state branch `patternlab-state`, one commit, force-pushed).
+# 3. publish: research/patternlab/{leaders.json,REPORT.md}; the control room reads them. Nothing here trades.
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pattern-lab.yml', 'patternlab/jobs.json', 'patternlab/lean.py', 'patternlab/fastsim.py', 'patternlab/history.py']
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+    inputs:
+      minutes: {description: "search minutes per coin × timeframe", default: ""}
+concurrency:
+  group: pattern-lab
+  cancel-in-progress: false
+permissions:
+  contents: write
+  id-token: write
+  actions: write
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+  NUMBA_CACHE_DIR: /home/runner/numba-cache
+jobs:
+  plan:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    outputs:
+      symbols: ${{ steps.p.outputs.symbols }}
+      jobs: ${{ steps.p.outputs.jobs }}
+      minutes: ${{ steps.p.outputs.minutes }}
+      parallel: ${{ steps.p.outputs.parallel }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: p
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          j = json.load(open("patternlab/jobs.json"))
+          syms = list(dict.fromkeys(["BTCUSDT"] + j["symbols"]))
+          jobs = [{"symbol": s, "interval": iv} for s in j["symbols"] for iv in j["intervals"]]
+          print("symbols=" + json.dumps(syms))
+          print("jobs=" + json.dumps(jobs))
+          print("minutes=" + (os.environ.get("IN_MIN") or str(j["minutes"])))
+          print("parallel=" + str(j["max_parallel"]))
+          PY
+        env:
+          IN_MIN: ${{ github.event.inputs.minutes }}
+  history:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        symbol: ${{ fromJSON(needs.plan.outputs.symbols) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: patternlab/requirements.txt}
+      - run: pip install -q -r patternlab/requirements.txt pyjwt cryptography
+      - uses: actions/cache/restore@v4
+        with:
+          path: plhist/${{ matrix.symbol }}
+          key: pl-hist-v1-${{ matrix.symbol }}-${{ github.run_id }}
+          restore-keys: pl-hist-v1-${{ matrix.symbol }}-
+      - name: Extend the stored history (only new candles; full history in parallel windows when new)
+        run: python patternlab/history.py ${{ matrix.symbol }} --intervals 30,60,120 --root plhist
+      - uses: actions/cache/save@v4
+        with:
+          path: plhist/${{ matrix.symbol }}
+          key: pl-hist-v1-${{ matrix.symbol }}-${{ github.run_id }}
+      - name: Delete this asset's older history caches
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          repo, tok, keep = os.environ["GITHUB_REPOSITORY"], os.environ["GH_TOKEN"], "pl-hist-v1-${{ matrix.symbol }}-${{ github.run_id }}"
+          def call(method, url):
+              req = urllib.request.Request(url, method=method, headers={"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json"})
+              with urllib.request.urlopen(req) as r:
+                  return json.loads(r.read() or b"{}")
+          caches = call("GET", f"https://api.github.com/repos/{repo}/actions/caches?key=pl-hist-v1-${{ matrix.symbol }}-&per_page=100").get("actions_caches", [])
+          for c in caches:
+              if c["key"] != keep:
+                  call("DELETE", f"https://api.github.com/repos/{repo}/actions/caches/{c['id']}")
+                  print("deleted", c["key"])
+          PY
+  search:
+    needs: [plan, history]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.plan.outputs.parallel) }}
+      matrix:
+        job: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: patternlab/requirements.txt}
+      - run: pip install -q -r patternlab/requirements.txt
+      - uses: actions/cache/restore@v4
+        with:
+          path: plhist/${{ matrix.job.symbol }}
+          key: pl-hist-v1-${{ matrix.job.symbol }}-${{ github.run_id }}
+          restore-keys: pl-hist-v1-${{ matrix.job.symbol }}-
+      - uses: actions/cache/restore@v4
+        with:
+          path: plhist/BTCUSDT
+          key: pl-hist-v1-BTCUSDT-${{ github.run_id }}
+          restore-keys: pl-hist-v1-BTCUSDT-
+      - uses: actions/cache@v4
+        with:
+          path: /home/runner/numba-cache
+          key: pl-numba-${{ hashFiles('patternlab/**/*.py') }}
+      - name: Previous state of this coin × timeframe
+        run: |
+          S=${{ matrix.job.symbol }}_${{ matrix.job.interval }}
+          mkdir -p plstate/$S
+          if git fetch -q --depth=1 origin patternlab-state 2>/dev/null; then
+            for f in state.json seen.npy; do git show FETCH_HEAD:$S/$f > plstate/$S/$f 2>/dev/null || rm -f plstate/$S/$f; done
+          fi
+          ls -la plstate/$S
+      - name: Exact fast kernel vs the engine (every metric must be identical)
+        run: |
+          mkdir -p plout
+          python patternlab/selfcheck.py 400 | tee plout/${{ matrix.job.symbol }}_${{ matrix.job.interval }}.selfcheck.txt
+      - name: Search
+        run: |
+          python patternlab/lean.py ${{ matrix.job.symbol }} ${{ matrix.job.interval }} --history plhist \
+            --state plstate/${{ matrix.job.symbol }}_${{ matrix.job.interval }} --out plout \
+            --minutes ${{ needs.plan.outputs.minutes }} --threads 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pl-${{ matrix.job.symbol }}_${{ matrix.job.interval }}
+          path: |
+            plstate/
+            plout/
+          retention-days: 3
+  publish:
+    needs: search
+    if: always() && needs.search.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pl-*
+          merge-multiple: true
+          path: new
+      - name: State branch – one commit, the previous states kept for jobs without a new one
+        run: |
+          git config user.name "pattern-lab"; git config user.email "actions@users.noreply.github.com"
+          mkdir -p state
+          if git fetch -q --depth=1 origin patternlab-state 2>/dev/null; then git archive FETCH_HEAD | tar -x -C state; fi
+          if [ -d new/plstate ]; then cp -r new/plstate/. state/; fi
+          cd state && git init -q -b patternlab-state && git add -A && git -c user.name=pattern-lab -c user.email=actions@users.noreply.github.com commit -qm "pattern-lab state, run ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" patternlab-state
+      - name: Results to main
+        run: |
+          python3 patternlab/report.py new/plout research/patternlab
+          git config user.name "pattern-lab"; git config user.email "actions@users.noreply.github.com"
+          git add research/patternlab/leaders.json research/patternlab/REPORT.md
+          git commit -q -m "pattern-lab: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done

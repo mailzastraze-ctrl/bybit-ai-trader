@@ -11,7 +11,8 @@ rules keep them from breaking each other and the live demo bot. History of every
   `screener/auto/` – Autolab, the continuous self-learning search (`docs/AUTOLAB.md`).
 - `research/` – results committed by the GitHub workflows (`.github/workflows/`); the server reads only
   `research/{imports,external,hypotheses,tradfi}` and `owner-demo-history.json`.
-- Lab packages at the top level (`intraday/`, `search3/`, `flow/`, `classic/`, `portfolio/`, `cameron/`) – research only.
+- Lab packages at the top level (`intraday/`, `search3/`, `flow/`, `classic/`, `portfolio/`, `cameron/`, `patternlab/` –
+  the owner's Pattern Engine 6.0, `docs/PATTERNLAB.md`) – research only.
 - State: `PROJECT_STATUS.md` (one screen), forward-test rules `docs/DECISIONS.md`, joint work `docs/COLLAB.md`.
 
 ## Deploys and the owner's word
@@ -74,6 +75,7 @@ rules keep them from breaking each other and the live demo bot. History of every
   H9–H11 (29.11, `docs/ROSS_CAMERON.md`), intraday lab «Отбор v2» (29.11, `docs/INTRADAY.md`), search3 «Поиск v3»
   (30.11, `docs/SEARCH3.md`), flow lab «Поток и стакан» with the liquidation recorder (30.11, `docs/FLOW.md`), Autolab
   (07.12, `docs/AUTOLAB.md`; its state branches `autolab-state` / `autolab-state-dev` are the lab's own – no agent pushes there).
+  Pattern lab (13.12, `docs/PATTERNLAB.md`; its state branch `patternlab-state` is the lab's own).
 
 ## Before merging
 - `ruff check src ft tests` and `pytest -q` locally.
