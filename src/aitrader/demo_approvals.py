@@ -45,3 +45,16 @@ def year_experiment(row: dict, doc: dict, config: dict) -> bool:
             and row.get("admission") == "owner_demo_experiment"
             and row.get("research_status") == "failed" and row.get("beats_luck") is False
             and demo_year.to_params(row) is not None)
+
+
+def atlas_experiment(row: dict, doc: dict, config: dict) -> bool:
+    """The owner's Atlas 2.2 strategies (13.12.2026): exact recipes of aitrader.families.atlas, Bybit Demo only."""
+    from aitrader.families import atlas, demo_year
+
+    record = doc.get("atlas_experiment") or {}
+    exchange = config.get("exchange") or {}
+    return (exchange.get("name") == "bybit" and exchange.get("demo_trading") is True
+            and bool(record.get("owner_decision")) and record.get("approved") == atlas.APPROVED
+            and atlas.APPROVED == demo_year.ATLAS
+            and row.get("admission") == "owner_demo_experiment" and row.get("family") == atlas.NAME
+            and row.get("beats_luck") is False and atlas.to_params(row) is not None)

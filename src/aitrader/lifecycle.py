@@ -1082,6 +1082,7 @@ class Lifecycle:
         experimental = doc.get("experimental") or {}
         exp_approved = experimental.get("approved") or {}
         demo_config = read_json(self.s.config_dir / "trade.json", {})
+        from aitrader.families.atlas import NAME as ATLAS_NAME
         from aitrader.families.demo14 import NAME as DEMO14_NAME
         from aitrader.families.demo14 import to_params as exact_demo14_params
         from aitrader.families.demo_year import NAME as DEMO_YEAR_NAME
@@ -1098,9 +1099,10 @@ class Lifecycle:
                 and demo_config.get("exchange", {}).get("demo_trading") is True
                 and exact_demo14_params(c) is not None
             )
-            year_experiment = c is not None and demo_approvals.year_experiment(c, doc, demo_config)
+            year_experiment = c is not None and (demo_approvals.year_experiment(c, doc, demo_config)
+                                                 or demo_approvals.atlas_experiment(c, doc, demo_config))
             green = (c is not None and c.get("beats_luck") is True
-                     and c.get("family") not in {DEMO14_NAME, DEMO_YEAR_NAME})
+                     and c.get("family") not in {DEMO14_NAME, DEMO_YEAR_NAME, ATLAS_NAME})
             if (c is None or c.get("pair") != pair or not (green or is_experiment or year_experiment)
                     or c.get("timeframe") not in BOT_TIMEFRAMES):
                 raise ValueError(f"Invalid approval for {pair}: {sid}")
