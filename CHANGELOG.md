@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-14 — Stability scorecard: retry what the relay dropped (research only)
+
+The scorecard run of 13.12 13:42 UTC started together with the bot's restart (#169): the lab relay answered 502 and
+Bybit 10016, MNT's 1h and CORE's 4h candles never arrived, and the run still finished green – so the owner's card
+«Стабильность по кварталам» and its demo portfolio were missing two strategies of the current roster. The data job now
+checks, per pair, that the recipe's timeframe, 1h, funding and meta are there and marked usable, and retries the missing
+pairs three times a minute apart (the way `shadow-book.yml` does since #174; the BTC benchmark needs only its 1h).
+`scorecard.js` writes each error's role, so the control room names the current-roster strategies a run could not count.
+Merging re-runs the scorecard (its own path), nothing trades from it.
+
 ## 2026-12-13 — Atlas whole-history loader: Bybit's real first day, malformed old candles, rate limits (research only)
 
 The first runs of the time machines lost coins to the loader, not to the market: BTC (Bybit's kline starts later than the listing data says), XRP (a malformed candle of 10.06.2021) and three 1-minute coins (rate limit through the lab relay, which shares one address with the trading bot). `atlas/exam.go`: history starts on the first UTC day both series really have, a malformed candle is a gap, a rate-limited page waits and retries, three pages at a time instead of five; the time-machine workflows run two jobs at a time and their report never runs after a cancel. `shadow-book.yml` retries the assets whose download the shared relay dropped (three passes), so the forward record does not lose a different handful of strategies each day.

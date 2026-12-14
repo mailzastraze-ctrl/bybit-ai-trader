@@ -95,6 +95,32 @@ jobs:
           p.with_name("stability_data.py").write_text(s)
           PY
           python research/top25-exam/stability_data.py ${{ matrix.shard }} 4
+          # The relay is shared with the trading bot (502 while it restarts) and Bybit answers 10016 now and then: the run of
+          # 13.12 13:42 UTC lost MNT 1h and CORE 4h that way and still looked green. Retry every pair whose recipe timeframe,
+          # 1h, funding or meta is missing or marked unusable, three times, a minute apart (as shadow-book.yml does).
+          for pass in 1 2 3; do
+            python3 - <<'PY'
+          import json, pathlib
+          inv = json.loads(pathlib.Path("work/inventory.json").read_text())["pairs"]
+          mine = sorted(inv)[${{ matrix.shard }}::4]
+          def ok(p):
+              pre = "work/native/" + p.replace("/", "_").replace(":", "_") + "__"
+              if inv[p][0].get("role") == "benchmark":  # BTC: only its 1h candles are used
+                  return pathlib.Path(pre + "1h.json").exists()
+              tfs = {c["timeframe"] for c in inv[p]} | {"1h"}
+              if not all(pathlib.Path(pre + k + ".json").exists() for k in tfs | {"meta", "funding"}):
+                  return False
+              cov = json.loads(pathlib.Path(pre + "meta.json").read_text()).get("coverage", {})
+              return all((cov.get(tf) or {}).get("usable") for tf in tfs)
+          miss = [p for p in mine if not ok(p)]
+          pathlib.Path("work/retry-pairs.json").write_text(json.dumps(miss))
+          print("MISSING after pass", miss)
+          PY
+            [ "$(cat work/retry-pairs.json)" = "[]" ] && break
+            sleep 60
+            python research/top25-exam/stability_data.py 0 1
+          done
+          rm -f work/retry-pairs.json
           if find work/results -name '*.error.json' | grep -q .; then cat work/results/*.error.json; fi
       - uses: actions/upload-artifact@v4
         if: always()
