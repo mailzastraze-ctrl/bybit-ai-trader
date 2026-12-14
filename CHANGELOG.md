@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## 2026-12-14 — The time machines in the control room: Atlas (15-minute and 1-minute) and the selection rules (control room only; deploy, trading unchanged)
+
+The three time machines of 13.12 were committed only as markdown in the repository. Now they are in the control room,
+read straight from `main` like the other research cards (no restart needed when they refresh). «Автолаб» → «Atlas»:
+«Машина времени: что выбрал бы Atlas раньше и что было потом» – for the main run (15-minute candles,
+`research/atlas/TIMEMACHINE.json`) and the 1-minute pilot (`MINUTE.json`): Atlas' choice, the ones that passed its own
+exam and random configurations of the same catalogue over the next 3 months, 6 months and up to today (average, median,
+share in profit, count), what Atlas saw in the year before the date for comparison, a one-line verdict in plain words
+(«выбор хуже случайного» / «лучше случайного, но в минусе» / «выбор работает») and, on a button, every date with the coins'
+own move. «Демо» → «Стабильность по кварталам»: a button «Показать проверку правил отбора» with
+`research/selection/result.json` – each selection rule's next-quarter average, on the common boundaries, share of picks in
+profit, how often it beat picking blindly, the result of re-choosing every quarter and a strip of every boundary, with the
+caveat written before the run. Also the Atlas card's red/yellow verdict pills now use the theme's red/yellow (they were grey),
+and the stability card says at the top, with a red pill, which strategies its run could not count (the run of 13.12 13:42
+UTC coincided with the bot's restart: MNT and CORE of the current roster are missing from its table and portfolio – until
+now this was only in small print at the bottom).
+`atlas.js`, `stability.js` only; checked in a browser at 1440 and 420 px with the real files, no console errors.
+
 ## 2026-12-13 — Atlas whole-history loader: Bybit's real first day, malformed old candles, rate limits (research only)
 
 The first runs of the time machines lost coins to the loader, not to the market: BTC (Bybit's kline starts later than the listing data says), XRP (a malformed candle of 10.06.2021) and three 1-minute coins (rate limit through the lab relay, which shares one address with the trading bot). `atlas/exam.go`: history starts on the first UTC day both series really have, a malformed candle is a gap, a rate-limited page waits and retries, three pages at a time instead of five; the time-machine workflows run two jobs at a time and their report never runs after a cancel. `shadow-book.yml` retries the assets whose download the shared relay dropped (three passes), so the forward record does not lose a different handful of strategies each day.

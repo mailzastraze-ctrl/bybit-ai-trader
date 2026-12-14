@@ -6,7 +6,10 @@
 (() => {
   const RAW = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/main/research/stability/scorecard.json";
   const POOL = RAW.replace("scorecard.json", "pool.json");
-  const X = {d: null, pool: null, err: "", at: 0, sig: "", open: new Set(), retired: false, reserve: false};
+  // Машина времени правил отбора (research/selection/test.py после stability-pool.yml): какое правило выбора по прошлым
+  // кварталам зарабатывало в следующем квартале.
+  const SEL = RAW.replace("stability/scorecard.json", "selection/result.json");
+  const X = {d: null, pool: null, sel: null, err: "", at: 0, sig: "", open: new Set(), retired: false, reserve: false, select: false};
   const f1 = (v) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("ru-RU", {maximumFractionDigits: 1, minimumFractionDigits: 1}) + " %";
   const p1 = (v) => v == null || isNaN(v) ? "—" : Math.abs(v).toLocaleString("ru-RU", {maximumFractionDigits: 1, minimumFractionDigits: 1}) + " %";
   const n2 = (v) => v == null ? "—" : (+v).toLocaleString("ru-RU", {maximumFractionDigits: 2});
@@ -20,9 +23,11 @@
     X.at = Date.now();
     try {
       const t = "?t=" + Math.floor(Date.now() / 600000);
-      const [r, q] = await Promise.all([fetch(RAW + t, {cache: "no-store"}), fetch(POOL + t, {cache: "no-store"}).catch(() => null)]);
+      const [r, q, s] = await Promise.all([fetch(RAW + t, {cache: "no-store"}), fetch(POOL + t, {cache: "no-store"}).catch(() => null),
+        fetch(SEL + t, {cache: "no-store"}).catch(() => null)]);
       X.d = r.ok ? await r.json() : null; X.err = r.ok ? "" : "нет данных";
       X.pool = q && q.ok ? await q.json().catch(() => null) : null;
+      X.sel = s && s.ok ? await s.json().catch(() => null) : null;
     } catch (e) { X.err = e.message; }
     X.sig = "";
     render();
@@ -81,12 +86,51 @@
         <td class="r num"><span class="${sg(r.year?.ret)}">${f1(r.year?.ret)}</span> <span class="dim">${r.year?.n ?? 0} сд.</span></td><td class="r num ${sg(r.q?.ret)}">${f1(r.q?.ret)}</td>
         <td class="r num ${sg(r.stress2?.year?.ret)}">${f1(r.stress2?.year?.ret)}</td></tr>`).join("")}</tbody></table></div>` : ""}`;
   }
+  // Какой способ отбора зарабатывает после выбора: на каждой границе квартала правило выбирает рецепты только по прошлому,
+  // считается следующий квартал. Подписи правил — как в research/selection/test.py.
+  const RULES = [["year", "Лучшие за последний год", "доходность за 4 квартала на худшую просадку"],
+    ["year_all4", "Последний год, все 4 квартала в плюсе", "по доходности за год"],
+    ["whole", "Вся история", "≥ 70 % кварталов в плюсе (не меньше 6), затем доходность на просадку"],
+    ["blend", "Смесь", "последний год весь в плюсе и раньше ≥ 60 % кварталов в плюсе"],
+    ["all", "Все подряд", "без отбора — то, что даёт выбор вслепую"]];
+  function selection(sl) {
+    if (!sl || !sl.summary) return "";
+    const btn = `<button type="button" class="btn" id="stSelect">${X.select ? "Скрыть" : "Показать"} проверку правил отбора (машина времени по ${sl.recipes} рецептам архива)</button>`;
+    if (!X.select) return btn;
+    const dates = (sl.dates || []).slice(4);
+    const cells = (rule) => {
+      const by = {}; for (const x of (sl.by_boundary || {})[rule] || []) by[x.T] = x;
+      const max = Math.max(5, ...dates.map((t) => Math.abs(by[t]?.next || 0)));
+      return `<div class="st-strip sm">${dates.map((t) => {
+        const x = by[t];
+        if (!x) return `<i title="${esc(dm(t) + ": правилу не хватило истории")}"></i>`;
+        const a = Math.min(1, Math.abs(x.next) / max), bg = x.next > 0 ? `rgba(10,172,35,${.18 + .6 * a})` : x.next < 0 ? `rgba(220,60,61,${.18 + .6 * a})` : "var(--surface-3)";
+        return `<i style="background:${bg}" title="${esc(`выбор ${dm(t)} → следующий квартал ${f1(x.next)}, в плюсе ${Math.round(x.positive)} % выбранных, медиана ${f1(x.median)}, выбрано ${x.picked}${x.next2 != null ? `; два квартала ${f1(x.next2)}` : ""}`)}"></i>`;
+      }).join("")}</div>`;
+    };
+    return `${btn}<div class="dim st-alt">На каждой границе квартала каждое правило выбирает ${sl.picks} рецептов (не больше ${sl.per_coin} на монету), глядя только на кварталы до неё;
+        считается, сколько выбранные заработали в следующем квартале (без плеча, весь кошелёк на рецепт). Границы ${dm(dates[0])} — ${dm(dates.at(-1))}.</div>
+      <div class="scroll st-wrap"><table><thead><tr><th>Правило</th><th class="r">Следующий квартал в среднем</th><th class="r">На общих границах</th><th class="r">Выбранных в плюсе</th>
+        <th class="r">Лучше, чем «все подряд»</th><th class="r">Если каждый квартал выбирать заново</th><th>По границам (старые → новые)</th></tr></thead><tbody>
+      ${RULES.filter(([k]) => sl.summary[k]).map(([k, t, how]) => { const s = sl.summary[k]; return `<tr><td><b>${esc(t)}</b><br><span class="dim">${esc(how)}</span></td>
+        <td class="r num"><b class="${sg(s.avg_next)}">${f1(s.avg_next)}</b><br><span class="dim">границ ${s.boundaries}</span></td>
+        <td class="r num ${sg(s.common_avg_next)}">${f1(s.common_avg_next)}<br><span class="dim">${s.common_boundaries} общих</span></td>
+        <td class="r num">${Math.round(s.avg_positive)} %</td><td class="r num">${k === "all" ? "—" : `${s.beats_all} из ${s.boundaries}`}</td>
+        <td class="r num ${sg(s.rotating)}">${f1(s.rotating)}</td><td>${cells(k)}</td></tr>`; }).join("")}</tbody></table></div>
+      <div class="dim st-alt">Оговорка, записанная до прогона: рецепты архива найдены поисками, которые видели большую часть этой истории, поэтому уровни завышены у всех правил;
+        смысл — в сравнении правил между собой. Подтвердить может только запись вперёд («Тень»), допуск — только словом владельца.</div>`;
+  }
   function body(d) {
     const p = d.portfolio?.live, act = d.strategies.filter((s) => s.role === "active"), ret = d.strategies.filter((s) => s.role !== "active");
     const box = (t, w, extra) => `<div><span>${t}</span><b class="${sg(w?.ret)}">${f1(w?.ret)}</b><span class="num">${extra || ""}просадка ${p1(w?.dd)}</span></div>`;
     const alt = (k, t) => { const v = d.portfolio?.[k]?.fresh; return v ? `<span>${t}: год ${f1(v.year.ret)} (просадка ${p1(v.year.dd)}), 3 мес. ${f1(v.q.ret)}, кварталов в плюсе ${v.positiveBlocks} из ${v.wholeBlocks}, ликвидаций ${v.liqs}</span>` : ""; };
     const cnt = (lv) => act.filter((s) => s.verdict.level === lv).length;
-    return `<div class="dim st-note">Точные рецепты, свечи и фандинг Bybit по ${dm(d.end)}, исполнение по часу, все издержки. Стратегия — одна на своей монете, весь кошелёк, без плеча;
+    // Стратегии, которые этот прогон не посчитал (история не скачалась): заметно, а не только мелко внизу. Роль в ошибке
+    // пишет scorecard.js; в старых данных её нет — тогда показываются все.
+    const lost = [...new Set((d.errors || []).filter((e) => e.id && (!e.role || e.role === "active")).map((e) => e.pair.split("/")[0]))];
+    return `${lost.length ? `<div class="st-warn">${pill("не посчитаны", "crit")} В этом прогоне нет ${esc(lost.join(", "))}: история с биржи не скачалась
+        (подробности — внизу карточки). Их нет ни в портфеле, ни в таблице до следующего пересчёта (раз в неделю и при смене состава).</div>` : ""}
+      <div class="dim st-note">Точные рецепты, свечи и фандинг Bybit по ${dm(d.end)}, исполнение по часу, все издержки. Стратегия — одна на своей монете, весь кошелёк, без плеча;
         портфель — как на демо (общий кошелёк, 1/${p?.shares ?? 10} на вход, ${p?.leverage ?? 7}x, ликвидация всегда дальше стопа). Кварталы — по 3 месяца от последнего полного дня; рынок квартала — движение BTC
         (больше +10 % — рост, меньше −10 % — падение, иначе боковик). Наведите на клетку квартала, нажмите на строку — подробности.</div>
       ${p && p.fresh ? `<h3 class="st-h">Портфель демо: ${esc(p.strategies.join(", "))}</h3>
@@ -100,7 +144,7 @@
         <tbody>${rows(act)}</tbody></table></div>
       ${ret.length ? `<button type="button" class="btn" id="stRetired">${X.retired ? "Скрыть" : "Показать"} снятые с новых входов (${ret.length})</button>
         ${X.retired ? `<div class="scroll st-wrap" id="stTableR"><table><thead><tr><th>Стратегия</th><th class="r">Вся история</th><th>Кварталы</th><th class="r">Последний год</th><th class="r">3 месяца</th><th class="nosort"></th></tr></thead><tbody>${rows(ret)}</tbody></table></div>` : ""}` : ""}
-      ${reserve(X.pool)}
+      ${reserve(X.pool)} ${selection(X.sel)}
       <div class="dim st-alt">Правило: 🟢 стабильная — за всю историю прибыль ≥ ${n2(d.rule.fullPF)} убытков, в плюсе ≥ ${d.rule.positiveShare} % кварталов, просадка ≤ ${d.rule.maxDD ?? 35} %, худший квартал не хуже ${d.rule.worstBlock ?? -15} %, последний год в плюсе, последние 3 месяца не в минусе, история ≥ 1,5 лет;
         🔴 слабая — вся история или последний год в минусе, либо в плюсе меньше половины кварталов; иначе 🟡. Прогон ${esc(d.run_id || "—")}.
         ${d.errors?.length ? "Не посчитано: " + d.errors.map((e) => esc(e.pair.replace("/USDT:USDT", "") + " — " + e.error)).join("; ") : ""}</div>`;
@@ -108,7 +152,7 @@
   function render() {
     const el = $("#stab");
     if (!el) return;
-    const sig = JSON.stringify([X.d && X.d.run_id, X.d && X.d.generated, X.pool && X.pool.recipes, X.err, [...X.open], X.retired, X.reserve]);
+    const sig = JSON.stringify([X.d && X.d.run_id, X.d && X.d.generated, X.pool && X.pool.recipes, X.sel && X.sel.summary, X.err, [...X.open], X.retired, X.reserve, X.select]);
     if (sig === X.sig) return;
     X.sig = sig;
     el.innerHTML = X.d && X.d.strategies ? body(X.d) : `<div class="empty">${X.err ? "Карта стабильности ещё не опубликована" : "Загрузка…"}</div>`;
@@ -127,11 +171,12 @@
       line-height:22px;text-align:center;color:var(--text);font-variant-numeric:tabular-nums;cursor:default}.st-strip.sm i{height:10px;min-width:8px}
       .st-wrap{max-height:none}.st-wrap td{vertical-align:top}.st-row{cursor:pointer}.st-spark{width:120px;height:28px;display:block;margin-top:2px}
       .st-det td{background:var(--surface-2);font-size:12.5px;line-height:1.5}.st-q{margin-top:6px}.st-h{margin:14px 0 4px;font-size:14px}
-      .st-note,.st-alt{font-size:12px;line-height:1.5;margin:6px 0}.st-alt span{display:block}`;
+      .st-note,.st-alt{font-size:12px;line-height:1.5;margin:6px 0}.st-alt span{display:block}.st-warn{font-size:12.5px;line-height:1.5;margin:4px 0 8px}`;
     document.head.appendChild(css);
     document.addEventListener("click", (e) => {
       if (e.target.closest("#stRetired")) { X.retired = !X.retired; X.sig = ""; render(); return; }
       if (e.target.closest("#stReserve")) { X.reserve = !X.reserve; X.sig = ""; render(); return; }
+      if (e.target.closest("#stSelect")) { X.select = !X.select; X.sig = ""; render(); return; }
       const tr = e.target.closest(".st-row");
       if (!tr || !tr.closest("#stab")) return;
       const k = tr.dataset.k; X.open.has(k) ? X.open.delete(k) : X.open.add(k); X.sig = ""; render();
