@@ -3,14 +3,17 @@
 // считает у меня на сервере…»). Сервер Atlas — отдельная служба Railway (atlas/server.go); здесь его состояние
 // (/api/atlas), находки с проверкой на всей истории и экзамен двух стратегий со скриншота (research/atlas/exam.json).
 // Полный интерфейс программы — /atlas/ (под паролем пульта). Ничего здесь не торгует.
+// Машина времени (research/atlas/TIMEMACHINE.json, atlas-timemachine.yml) и минутный пилот (MINUTE.json, atlas-minute.yml):
+// Atlas на прошлых датах по году до каждой, его находки торгуются вперёд и сравниваются со случайными конфигурациями.
 (() => {
   const RAW = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/main/research/atlas/";
-  const X = {s: null, exam: null, parity: null, at: 0, examAt: 0, sig: "", open: new Set()};
+  const X = {s: null, exam: null, parity: null, tm: null, mn: null, at: 0, examAt: 0, sig: "", open: new Set(), dates: new Set()};
+  const sg = (v) => v > 0 ? "pos" : v < 0 ? "neg" : "";
   const f1 = (v) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("ru-RU", {maximumFractionDigits: 1, minimumFractionDigits: 1}) + " %";
   const n2 = (v, d = 2) => v == null || isNaN(v) ? "—" : (+v).toLocaleString("ru-RU", {maximumFractionDigits: d});
   const big = (v) => v == null ? "—" : v >= 1e9 ? n2(v / 1e9, 1) + " млрд" : v >= 1e6 ? n2(v / 1e6, 1) + " млн" : Math.round(v).toLocaleString("ru-RU");
   const date = (s) => s ? s.split("-").reverse().join(".") : "—";
-  const VERD = {green: ["зелёный", "good"], yellow: ["жёлтый", "blue"], red: ["красный", "bad"]};
+  const VERD = {green: ["зелёный", "good"], yellow: ["жёлтый", "warn"], red: ["красный", "crit"]};
   const PHASE = {search: "идёт поиск", audit: "экзамен Q4", data: "загрузка истории", paused: "пауза", pausing: "пауза…",
     exhausted: "все варианты снимка рассмотрены", unavailable: "нет данных"};
 
@@ -23,7 +26,7 @@
       X.examAt = Date.now();
       const t = "?t=" + Math.floor(Date.now() / 600000);
       const get = (f) => fetch(RAW + f + t, {cache: "no-store"}).then((r) => r.ok ? r.json() : null).catch(() => null);
-      [X.exam, X.parity] = await Promise.all([get("exam.json"), get("parity.json")]);
+      [X.exam, X.parity, X.tm, X.mn] = await Promise.all([get("exam.json"), get("parity.json"), get("TIMEMACHINE.json"), get("MINUTE.json")]);
     }
     X.sig = "";
     render();
@@ -91,13 +94,48 @@
         ${p ? `<div class="dim">Бот против движка: ${p.exact_equal ? "все " + p.go + " сигналов совпали" : "есть расхождения"}; без точного оборота изменилось бы ${p.approx_changed} (${n2(p.approx_changed_pct, 1)} %) — бот берёт оборот у Bybit.</div>` : ""}</div>`;
     }).join("");
   }
+  // Машина времени: одна таблица на прогон (15-минутные свечи — основной; 1-минутные — пилот).
+  const TM_ROWS = [["atlas", "Выбор Atlas (все находки)"], ["passed", "Только «прошедшие» экзамен Atlas"], ["random", "Случайные конфигурации того же каталога (без выбора)"]];
+  const tmCell = (c) => !c ? `<td class="num dim">—</td>` :
+    `<td class="num"><b class="${sg(c.avg)}">${f1(c.avg)}</b><br><span class="dim">медиана ${f1(c.median)} · в плюсе ${n2(c.positive, 0)} % · ${big(c.n)}</span></td>`;
+  function tmVerdict(s) {
+    const a = s.atlas && s.atlas.m3, r = s.random && s.random.m3;
+    if (!a || !r) return "";
+    const better = a.avg > r.avg, plus = a.avg > 0;
+    return `${pill(plus && better ? "выбор работает" : better ? "лучше случайного, но в минусе" : "выбор хуже случайного", plus && better ? "good" : better ? "warn" : "crit")}
+      За 3 месяца после выбора находки Atlas в среднем ${f1(a.avg)}, случайные конфигурации ${f1(r.avg)}.`;
+  }
+  function machine(d, key, title, about) {
+    if (!d || !d.summary) return "";
+    const s = d.summary, dates = Object.keys(d.by_date || {}).sort(), open = X.dates.has(key);
+    const yr = s.atlas_year, q4 = s.atlas_q4;
+    let html = `<div class="at-tm"><h3 class="at-h3">${esc(title)} <span class="sub">${esc(about)} · дат ${dates.length}, расчётов «монета × дата» ${s.rows}</span></h3>
+      <div class="at-note">${tmVerdict(s)}</div>
+      <div class="scroll at-tmw"><table><thead><tr><th></th><th class="r">Следующие 3 мес.</th><th class="r">6 мес.</th><th class="r">До сегодня</th></tr></thead><tbody>
+      ${TM_ROWS.map(([k, t]) => `<tr><td>${esc(t)}</td>${tmCell(s[k] && s[k].m3)}${tmCell(s[k] && s[k].m6)}${tmCell(s[k] && s[k].now)}</tr>`).join("")}</tbody></table></div>
+      ${yr ? `<div class="dim at-note">Для сравнения — то, что Atlas видел при выборе: за год до даты его находки в среднем ${f1(yr.avg)} (в плюсе ${n2(yr.positive, 0)} %),
+        в последнем квартале этого года ${f1(q4 && q4.avg)} (в плюсе ${n2(q4 && q4.positive, 0)} %).</div>` : ""}
+      <button type="button" class="btn at-tm-btn" data-k="${key}">${open ? "Скрыть" : "Показать"} по датам</button>`;
+    if (open) html += `<div class="scroll at-tmw"><table><thead><tr><th>Дата выбора</th><th class="r">Выбор Atlas: следующие 3 мес.</th><th class="r">Случайные</th><th class="r">Цена монет за эти 3 мес.</th></tr></thead><tbody>
+      ${dates.map((t) => { const x = d.by_date[t]; return `<tr><td>${date(t)}</td>${tmCell(x.atlas)}${tmCell(x.random)}<td class="num ${sg(x.coin)}">${f1(x.coin)}</td></tr>`; }).join("")}</tbody></table></div>`;
+    if ((s.errors || []).length) html += `<div class="dim at-note">Не посчитано: ${s.errors.map(esc).join("; ")}</div>`;
+    return html + `</div>`;
+  }
+  function machines() {
+    if (!X.tm && !X.mn) return "";
+    return `<h3 class="at-h3">Машина времени: что выбрал бы Atlas раньше и что было потом</h3>
+      <div class="dim at-note">Atlas запускается на прошлую дату и видит только год до неё (свой поиск, проверка по отрезкам и экзамен последнего квартала — без изменений).
+      Всё, что он отдал бы, торгуется вперёд с этой даты на настоящих свечах; рядом — случайные конфигурации того же каталога. Без плеча, весь кошелёк на конфигурацию,
+      комиссии, проскальзывание и фандинг как в Atlas. Заглядывания в будущее нет. Ничего отсюда не торгует.</div>
+      ${machine(X.tm, "tm", "Основной прогон", "15-минутные свечи")}${machine(X.mn, "mn", "Минутный пилот", "1-минутные свечи")}`;
+  }
   function render() {
     const el = $("#atLab");
     if (!el) return;
-    const sig = JSON.stringify([X.s, X.exam && X.exam.end, !!X.parity, [...X.open]]);
+    const sig = JSON.stringify([X.s, X.exam && X.exam.end, !!X.parity, X.tm && X.tm.summary, X.mn && X.mn.summary, [...X.open], [...X.dates]]);
     if (sig === X.sig) return;
     X.sig = sig;
-    el.innerHTML = server() + exam();
+    el.innerHTML = server() + machines() + exam();
   }
   function mount() {
     if ($("#atLab")) return;
@@ -111,9 +149,12 @@
       .at-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:4px}.at-head .btn{margin-left:auto}
       .at-note{font-size:12px;line-height:1.5;margin:4px 0 8px}.at-wrap td{vertical-align:top}.at-row{cursor:pointer}
       .at-rule{font-size:12px;line-height:1.45;max-width:420px}.at-det td{background:var(--surface-2);font-size:12px}
-      .at-h3{font-size:14px;margin:14px 0 6px}.at-exam{font-size:12.5px;line-height:1.55;margin:0 0 10px}`;
+      .at-h3{font-size:14px;margin:14px 0 6px}.at-exam{font-size:12.5px;line-height:1.55;margin:0 0 10px}
+      .at-tm{margin:0 0 12px}.at-tm td{vertical-align:top;font-size:12.5px}.at-tm .btn{margin:2px 0 6px}.at-tmw{max-height:none}`;
     document.head.appendChild(css);
     document.addEventListener("click", (e) => {
+      const b = e.target.closest(".at-tm-btn");
+      if (b && b.closest("#atLab")) { const k = b.dataset.k; X.dates.has(k) ? X.dates.delete(k) : X.dates.add(k); X.sig = ""; render(); return; }
       const tr = e.target.closest(".at-row");
       if (!tr || !tr.closest("#atLab")) return;
       const k = tr.dataset.k; X.open.has(k) ? X.open.delete(k) : X.open.add(k); X.sig = ""; render();
