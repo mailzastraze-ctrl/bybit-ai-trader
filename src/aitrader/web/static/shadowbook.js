@@ -2,6 +2,7 @@
 // «Тень: виртуальная торговля» на вкладке «Демо» (владелец, 13.12.2026: «хотя бы лучшие 50 конфигураций стратегий … должны
 // постоянно делаться виртуально»). Каждая стратегия книги research/shadow-book/book.json торгует виртуально с часа своей
 // заморозки; запись — research/shadow-book/state.json (shadow-book.yml, раз в сутки). Только просмотр, ничего не торгует.
+// 14.12.2026: в плитке группы — BTC за те же часы (для сравнения); PF и доля выигрышей — только по закрытым сделкам.
 (() => {
   const RAW = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/main/research/shadow-book/";
   const X = {book: null, st: null, at: 0, sig: "", group: "", open: new Set()};
@@ -36,7 +37,8 @@
     const count = {};
     for (const e of entries) count[e.group] = (count[e.group] || 0) + 1;
     let html = `<div class="dim sb-note">Каждая стратегия торгует виртуально с часа своей заморозки — без отбора задним числом; 1x, весь кошелёк,
-      свечи и фандинг Bybit, исполнение как в «Стабильности». Группа — один кошелёк с равными долями. Обновление раз в сутки после 00:00 UTC.</div>`;
+      свечи и фандинг Bybit, исполнение как в «Стабильности». Группа — один кошелёк с равными долями. Обновление раз в сутки после 00:00 UTC.
+      PF — только по закрытым сделкам; «BTC» — как изменилась цена BTC за те же часы.</div>`;
     if (!st) {
       html += `<div class="empty">Книга заморожена ${when(book && book.created)} UTC: ${entries.length} стратегий
         (${Object.entries(count).map(([g, n]) => `${GROUP[g] ? GROUP[g][0] : g}: ${n}`).join(", ")}). Первая запись — после ближайшей полуночи UTC.</div>`;
@@ -45,7 +47,8 @@
     html += `<div class="sb-groups">${Object.entries(st.groups).sort().map(([g, x]) => {
       const t = GROUP[g] || [g, "off"];
       return `<div class="sb-g ${X.group === g ? "on" : ""}" data-g="${esc(g)}">${pill(t[0], t[1])}<b class="${sg(x.ret)}">${f1(x.ret)}</b>
-        <span class="dim">просадка ${n2(x.dd)} % · сделок ${x.n || 0}${x.open ? ` (+${x.open} откр.)` : ""} · PF ${n2(x.pf)} · с ${when(x.from)}</span>${spark(x.daily)}</div>`;
+        <span class="dim">просадка ${n2(x.dd)} % · сделок ${x.n || 0}${x.open ? ` (+${x.open} откр.)` : ""} · PF ${n2(x.pf)} · с ${when(x.from)}</span>
+        ${x.btc != null ? `<span class="dim">BTC за то же время: <span class="${sg(x.btc)}">${f1(x.btc)}</span></span>` : ""}${spark(x.daily)}</div>`;
     }).join("")}</div>`;
     const rows = st.strategies.filter((r) => r.fwd && (!X.group || r.group === X.group)).sort((a, b) => b.fwd.ret - a.fwd.ret);
     html += `<div class="scroll sb-wrap"><table><thead><tr><th>#</th><th>Группа</th><th>Монета</th><th>Стратегия</th><th>Вперёд</th><th>Сделок</th><th>PF</th>
@@ -61,6 +64,8 @@
     }).join("")}</tbody></table></div>`;
     const bad = st.strategies.filter((r) => r.error);
     if (bad.length) html += `<div class="dim sb-note">Без данных: ${bad.map((r) => esc(r.coin)).join(", ")}</div>`;
+    const other = (st.errors || []).filter((e) => !e.id);
+    if (other.length) html += `<div class="dim sb-note">Ошибки данных: ${other.map((e) => esc(`${e.pair || "?"}: ${e.error || ""}`)).join("; ")}</div>`;
     return html;
   }
   function render() {

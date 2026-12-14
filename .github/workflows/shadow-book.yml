@@ -41,7 +41,7 @@ jobs:
             git commit -q -m "shadow-book: group B frozen [skip ci]"
             for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
           fi
-      - name: The frozen book as the downloader's inventory
+      - name: The frozen book and the BTC benchmark as the downloader's inventory
         run: |
           mkdir -p work
           python3 - <<'PY'
@@ -50,6 +50,9 @@ jobs:
           pairs = {}
           for e in b["entries"]:
               pairs.setdefault(e["pair"], []).append(e)
+          # BTC's price over the same hours for every group (as stability-scorecard.yml); only its 1h candles are used
+          pairs.setdefault("BTC/USDT:USDT", []).append({"id": "benchmark", "strategy": "benchmark", "timeframe": "1h", "params": {},
+                                                        "exits": {}, "role": "benchmark"})
           inv = {"pairs": dict(sorted(pairs.items())), "benchmark": "BTC/USDT:USDT", "created": b["created"]}
           pathlib.Path("work/inventory.json").write_text(json.dumps(inv, ensure_ascii=False))
           print("BOOK", len(b["entries"]), "recipes on", len(pairs), "assets")
@@ -103,6 +106,8 @@ jobs:
           mine = sorted(inv)[${{ matrix.shard }}::6]
           def ok(p):
               pre = "work/native/" + p.replace("/", "_").replace(":", "_") + "__"
+              if all(c.get("role") == "benchmark" for c in inv[p]):  # BTC: only its 1h candles are used
+                  return pathlib.Path(pre + "1h.json").exists()
               tfs = {c["timeframe"] for c in inv[p]} | {"1h", "meta", "funding"}
               return all(pathlib.Path(pre + tf + ".json").exists() for tf in tfs)
           miss = [p for p in mine if not ok(p)]
