@@ -17,6 +17,7 @@
 работы удаляет её. Строка старше 3 часов считается брошенной.
 
 - Codex, 2026-12-14 07:31 Oslo — аудит Bybit Demo и проверка новых лабораторных прогонов; исследование 15m/30m без торговых изменений.
+- Claude-цикл, 16:10 Oslo, план: карта стабильности — SOL (Atlas) в таблице по экзамену Atlas, а не молча пропущен; файлы: `.github/workflows/stability-scorecard.yml`, `research/stability/scorecard.js`, `research/stability/report.py`, `src/aitrader/web/static/stability.js`, `tests/`, `CHANGELOG.md`.
 ## Правила, чтобы не мешать друг другу
 1. **Чужие ветки и PR не трогать.** Claude не пушит в `codex/*` и не мёржит / не закрывает PR ChatGPT; ChatGPT не
    пушит в `claude/*` и не мёржит / не закрывает PR Claude. Замечания к чужой работе — в журнал.
