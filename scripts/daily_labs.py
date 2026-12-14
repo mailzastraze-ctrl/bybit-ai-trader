@@ -7,7 +7,11 @@ days. research-lab itself runs every ~3 h, started by the labs' clock (lab-clock
 `workflow_dispatch`, which is reliable; scripts/lab_clock.py).
 This script dispatches each daily lab once per day: when the latest slot (today's, or yesterday's
 before today's slot) has passed and no run of that lab started since, and the labs it reads from
-have finished their own latest slot. Idempotent: running it twice dispatches nothing new.
+have finished their own latest slot. A weekly lab has a slot with its weekday ("Mon 04:41").
+Idempotent: running it twice dispatches nothing new.
+
+14.12.2026: the shadow book (00:23), the pattern lab (02:17) and the weekly stability scorecard
+(Mon 04:41) had only their own cron – that night none of the three started. They are here now.
 
     GH_TOKEN=… GITHUB_REPOSITORY=owner/repo python scripts/daily_labs.py [--dry-run]
 """
@@ -31,13 +35,22 @@ LABS: dict[str, tuple[str, tuple[str, ...]]] = {
     "shadow.yml": ("05:41", ("universe-screen.yml",)),   # MACD 12h shadow (owner, 06.12.2026), reads the screen's candles
     "shadow-stocks.yml": ("06:11", ("universe-screen.yml",)),   # stock shadow (owner, 06.12.2026), after the day's screen
     "autolab.yml": ("01:41", ()),   # Autolab (owner, 07.12.2026): lab-clock.yml starts it every 2 h; this is the daily safety net
+    "shadow-book.yml": ("00:23", ()),   # Тень (owner, 13.12.2026): the best configurations trade virtually, recorded daily
+    "pattern-lab.yml": ("02:17", ()),   # the owner's Pattern Engine 6.0 (13.12.2026), resumes its search daily
+    "stability-scorecard.yml": ("Mon 04:41", ()),   # stability by the owner's criteria (13.12.2026), weekly
 }
+WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 API = "https://api.github.com"
 
 
-def latest_slot(hhmm: str, now: datetime) -> datetime:
+def latest_slot(slot: str, now: datetime) -> datetime:
+    """The latest slot that has passed: "HH:MM" every day, "Mon HH:MM" once a week (UTC)."""
+    day, _, hhmm = slot.rpartition(" ")
     h, m = (int(x) for x in hhmm.split(":"))
     s = now.replace(hour=h, minute=m, second=0, microsecond=0)
+    if day:
+        s -= timedelta(days=(now.weekday() - WEEKDAYS.index(day)) % 7)
+        return s if s <= now else s - timedelta(days=7)
     return s if s <= now else s - timedelta(days=1)
 
 

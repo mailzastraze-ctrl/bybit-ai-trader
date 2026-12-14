@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-14 — The shadow book, the pattern lab and the weekly stability scorecard no longer wait for GitHub's cron (research only)
+
+GitHub's cron for this repository skips whole nights, so every daily lab is started by `scripts/daily_labs.py` from
+research-lab's reliable chain (lab-clock). Three labs added on 13.12 had only their own cron, and on the night of 14.12
+none of them started: «Тень» (00:23 UTC – the owner asked for the best configurations to trade virtually *every day*),
+the Pattern lab (02:17 UTC, last run 13.12 10:19 by push) and the weekly stability scorecard (Mondays 04:41 UTC).
+They are now in `daily_labs.LABS`; a slot may carry a weekday (`"Mon 04:41"`) for a weekly lab. A test makes sure every
+workflow with a cron of its own is either clocked or listed (the demo14 export of the revoked experiment is not a lab).
+Nothing trades from it, no redeploy (`scripts/`, `tests/`).
+
 ## 2026-12-14 — Stability scorecard: retry what the relay dropped (research only)
 
 The scorecard run of 13.12 13:42 UTC started together with the bot's restart (#169): the lab relay answered 502 and
