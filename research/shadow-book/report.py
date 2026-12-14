@@ -15,13 +15,15 @@ def main(src, dst):
     s = json.loads(Path(src).read_text())
     out = [f"# Тень: виртуальная торговля — данные по {s['end'][:16].replace('T', ' ')} UTC", "",
            "Каждая стратегия торгует виртуально с часа своей заморозки (без отбора задним числом): 1x, весь кошелёк; "
-           "группа — один кошелёк, равные доли. Открытые позиции оценены по последнему закрытому часу.", ""]
+           "группа — один кошелёк, равные доли. Открытые позиции оценены по последнему закрытому часу. "
+           "PF и доля выигрышей — только по закрытым сделкам; «BTC» — изменение цены BTC за те же часы, для сравнения.", ""]
     w = out.append
-    w("| Группа | С | Стратегий | Доходность | Просадка | Сделок (откр.) | PF |")
-    w("|---|---|---|---|---|---|---|")
+    w("| Группа | С | Стратегий | Доходность | BTC за то же время | Просадка | Сделок (откр.) | PF |")
+    w("|---|---|---|---|---|---|---|---|")
     for g, x in sorted(s["groups"].items()):
         w(f"| {GROUP.get(g, g)} | {x['from'][:16].replace('T', ' ')} | {x['usable']}/{x['members']} | {pct(x.get('ret'))} | "
-          f"{pct(x.get('dd'), False)} | {x.get('n', 0)} ({x.get('open', 0)}) | {x.get('pf') if x.get('pf') is not None else '—'} |")
+          f"{pct(x.get('btc'))} | {pct(x.get('dd'), False)} | {x.get('n', 0)} ({x.get('open', 0)}) | "
+          f"{x.get('pf') if x.get('pf') is not None else '—'} |")
     w("")
     rows = sorted((r for r in s["strategies"] if r.get("fwd")), key=lambda r: -(r["fwd"]["ret"]))
     w("| # | Группа | Монета | ТФ | Стратегия | Вперёд | Сделок | PF | История: в год / год |")
@@ -34,6 +36,10 @@ def main(src, dst):
     if bad:
         w("")
         w("Не посчитано: " + "; ".join(f"{r['coin']} {r['id']}: {r['error']}" for r in bad[:12]))
+    other = [e for e in s.get("errors") or [] if not e.get("id")]
+    if other:
+        w("")
+        w("Ошибки данных: " + "; ".join(f"{e.get('pair', '?')}: {e.get('error', '')}" for e in other[:6]))
     Path(dst).write_text("\n".join(out) + "\n")
 
 

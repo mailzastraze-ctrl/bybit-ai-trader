@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-14 — «Тень»: BTC over the same hours in every group; PF from closed trades only (control room, research)
+
+The shadow book (`research/shadow-book/shadow.js`, a copy of the stability scorecard's execution) read a BTC benchmark
+that its workflow never downloaded, so every record carried the error «benchmark: ENOENT … BTC_USDT_USDT__1h.json» and
+no comparison. `shadow-book.yml` now adds BTC to the downloader's inventory exactly as `stability-scorecard.yml` does
+(only its 1h candles are checked and retried), and every group records `btc` – BTC's price change over the same hours.
+PF and the share of winners now count closed trades only: one open winning position showed «PF 99, 100 % winners» for
+group A with no trade closed (the open position stays in the return, as before). `REPORT.md` gets a «BTC за то же время»
+column and names data errors; the control room «Демо» → «Тень» shows «BTC за то же время» in each group's tile and
+data errors under the table. Test `tests/test_shadow_book.py` runs the book on synthetic candles. Research and display
+only: nothing trades, the book's entries and freeze hours are unchanged.
+
 ## 2026-12-14 — The shadow book, the pattern lab and the weekly stability scorecard no longer wait for GitHub's cron (research only)
 
 GitHub's cron for this repository skips whole nights, so every daily lab is started by `scripts/daily_labs.py` from

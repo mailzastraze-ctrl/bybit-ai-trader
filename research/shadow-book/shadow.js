@@ -5,6 +5,9 @@
 // below: the same fills, fees 0.055 % taker / 0.02 % maker, 0.02 % slippage, stops, targets, trails, funding):
 // alone at 1x with its whole wallet, and each group as one wallet with equal shares at 1x. Open positions are valued at
 // the last closed hour. Record now, judge later: nothing is selected or admitted here.
+// 14.12.2026: every group carries BTC's price change over the same hours (`btc`, as the stability scorecard's blocks), and
+// PF and the share of winners count closed trades only (an open position is in the return, not in PF: one open winner
+// showed «PF 99» with no closed trade).
 const fs = require('fs'), path = require('path');
 const E = require('../../screener/engine.js'), X = require('../../screener/external-models.js');
 const H = 3600000, D = 24 * H;
@@ -137,12 +140,19 @@ const hourOf = (iso) => Math.ceil(Date.parse(iso) / H) * H;
 function stats(sim) {
   let peak = sim.eq[0], dd = 0;
   for (let i = 0; i < sim.eq.length; i++) { dd = Math.max(dd, peak > 0 ? 1 - sim.worst[i] / peak : 1); peak = Math.max(peak, sim.eq[i]); }
-  let gp = 0, gl = 0, win = 0;
-  for (const x of sim.trades) { if (x.pnl > 0) { gp += x.pnl; win++; } else gl -= x.pnl; }
   const closed = sim.trades.filter((x) => x.reason !== 'end');
+  let gp = 0, gl = 0, win = 0;
+  for (const x of closed) { if (x.pnl > 0) { gp += x.pnl; win++; } else gl -= x.pnl; }
   return {ret: r2(100 * (sim.eq.at(-1) / sim.eq[0] - 1)), dd: r2(100 * dd), n: closed.length, open: sim.trades.length - closed.length,
-    pf: gl > 0 ? r2(gp / gl) : (gp > 0 ? 99 : null), win: sim.trades.length ? r2(100 * win / sim.trades.length) : null,
+    pf: gl > 0 ? r2(gp / gl) : (gp > 0 ? 99 : null), win: closed.length ? r2(100 * win / closed.length) : null,
     hours: sim.eq.length - 1};
+}
+// BTC's price change from the open of hour `a` to the close of the hour before `b` (research/stability/scorecard.js).
+function priceRet(series, a, b) {
+  if (!series) return null;
+  const i = Math.round((a - series.t[0]) / H), j = Math.round((b - series.t[0]) / H) - 1;
+  if (i < 0 || j >= series.t.length || j <= i) return null;
+  return r2(100 * (series.c[j] / series.o[i] - 1));
 }
 function daily(sim) {
   const out = [];
@@ -170,11 +180,11 @@ for (const g of [...new Set(strategies.map((s) => s.group))].sort()) {
   const out = {members: members.length, usable: list.length, from: new Date(start).toISOString()};
   if (list.length && END > start + H) {
     const sim = simulate(list.map((x) => ({...x, first: Math.max(x.first, start)})), {start, end: END, shares: list.length, capital: 10000});
-    Object.assign(out, stats(sim), {daily: daily(sim)});
+    Object.assign(out, stats(sim), {daily: daily(sim), btc: priceRet(bench, start, END)});
   }
   groups[g] = out;
 }
-const out = {generated: new Date().toISOString(), end: new Date(END).toISOString(), created: inv.created,
+const out = {generated: new Date().toISOString(), end: new Date(END).toISOString(), created: inv.created, benchmark: BENCH,
   method: 'Frozen recipes, native Bybit candles and funding, hourly execution of research/stability/scorecard.js; each alone at 1x from its freeze hour; each group one wallet, equal shares, 1x; open positions valued at the last closed hour.',
   groups, strategies, errors};
 fs.mkdirSync(OUT, {recursive: true});
