@@ -49,12 +49,21 @@
     const up = curve.at(-1)[1] >= curve[0][1];
     return `<svg class="st-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" stroke="var(--${up ? "pos" : "neg"})" stroke-width="1.5"/></svg>`;
   }
+  // Рецепт Atlas (45-минутные свечи): почасовой прогон карты его не считает, строка — экзамен Atlas на всей истории
+  // (research/atlas/exam.json), вердикт — по тому же правилу, что у остальных.
+  function atlasNote(s) {
+    const passed = s.atlas_verdict && s.atlas_verdict.level === "green";
+    return `<div class="dim">Считал движок Atlas ${esc(s.engine || "")} на всей истории Bybit (экзамен по ${dm(s.exam_end)}): 45-минутные свечи, комиссии, проскальзывание и фандинг;
+      каждый квартал — отдельный прогон. История с ${dm(s.first)} (${n2(s.full.years)} г.) · прибыль/убыток ${n2(s.full.pf)} · сделок ${s.full.n} ·
+      издержки ×2: вся история ${f1(s.stress2?.full?.ret)}. Экзамен Atlas (те же пороги, только «прошёл / не прошёл»): ${passed ? "прошёл" : "не прошёл"}.
+      В портфель выше не входит.</div>`;
+  }
   function details(s) {
     const reg = Object.entries(s.regimes || {}).map(([k, v]) => `${esc(k)}: ${v.n} сделок, в среднем ${f1(v.avg)}, прибыль/убыток ${n2(v.pf)}`).join(" · ");
     return `<tr class="st-det"><td colspan="6">
       ${s.verdict.why.length ? `<div><b>Почему ${esc(s.verdict.text)}:</b> ${s.verdict.why.map(esc).join("; ")}.</div>` : ""}
-      <div class="dim">История с ${dm(s.first)} (${n2(s.full.years)} г.) · прибыль/убыток ${n2(s.full.pf)} · сделок ${s.full.n} · ровность роста ${n2(s.full.r2)} · стоп в среднем в ${n2(s.medianStop)} % от входа, при 7x дальше ликвидации у ${n2(s.stopBeyondLiq7)} % входов ·
-        издержки ×2: вся история ${f1(s.stress2.full?.ret)}, год ${f1(s.stress2.year?.ret)} · параметры ${esc(JSON.stringify(s.params))} · выходы ${esc(JSON.stringify(s.exits))}</div>
+      ${s.source === "atlas" ? atlasNote(s) : `<div class="dim">История с ${dm(s.first)} (${n2(s.full.years)} г.) · прибыль/убыток ${n2(s.full.pf)} · сделок ${s.full.n} · ровность роста ${n2(s.full.r2)} · стоп в среднем в ${n2(s.medianStop)} % от входа, при 7x дальше ликвидации у ${n2(s.stopBeyondLiq7)} % входов ·
+        издержки ×2: вся история ${f1(s.stress2.full?.ret)}, год ${f1(s.stress2.year?.ret)} · параметры ${esc(JSON.stringify(s.params))} · выходы ${esc(JSON.stringify(s.exits))}</div>`}
       ${reg ? `<div class="dim">Рынок за 30 дней до входа (BTC) — ${reg}</div>` : ""}
       <table class="st-q"><thead><tr><th>Квартал</th><th class="r">Стратегия</th><th class="r">Просадка</th><th class="r">Сделок</th><th class="r">Монета</th><th class="r">BTC</th><th>Рынок</th></tr></thead><tbody>
       ${s.blocks.slice().reverse().map((b) => `<tr><td>${dm(b.from)}–${dm(b.to)}${b.partial ? " <span class='dim'>(неполный)</span>" : ""}</td><td class="r num ${sg(b.ret)}">${f1(b.ret)}</td>
@@ -65,7 +74,7 @@
     return list.map((s) => {
       const k = s.coin + s.id, open = X.open.has(k), f = s.full, y = s.year, q = s.q;
       return `<tr class="st-row" data-k="${esc(k)}"><td><span class="pill ${DOT[s.verdict.level]}">${esc(s.verdict.text)}</span>
-          <b>${esc(s.coin)}</b> <span class="dim">${esc(s.timeframe)} · ${esc(s.name)}</span></td>
+          <b>${esc(s.coin)}</b> ${s.source === "atlas" ? pill("Atlas", "blue") + " " : ""}<span class="dim">${esc(s.timeframe)} · ${esc(s.name)}</span></td>
         <td class="r num" data-v="${f.cagr}"><b class="${sg(f.cagr)}">${f1(f.cagr)}</b><br><span class="dim">в год · просадка ${p1(f.dd)}</span></td>
         <td data-v="${f.positiveShare ?? ""}">${strip(s.blocks)}<span class="dim">в плюсе ${f.positiveBlocks} из ${f.blocks}</span> ${spark(s.curve)}</td>
         <td class="r num" data-v="${y?.ret ?? ""}"><b class="${sg(y?.ret)}">${f1(y?.ret)}</b><br><span class="dim">просадка ${p1(y?.dd)} · ${y?.n ?? 0} сд.</span></td>
@@ -121,7 +130,9 @@
         смысл — в сравнении правил между собой. Подтвердить может только запись вперёд («Тень»), допуск — только словом владельца.</div>`;
   }
   function body(d) {
-    const p = d.portfolio?.live, act = d.strategies.filter((s) => s.role === "active"), ret = d.strategies.filter((s) => s.role !== "active");
+    const atl = d.atlas || [], all = d.strategies.concat(atl);
+    const p = d.portfolio?.live, act = all.filter((s) => s.role === "active"), ret = all.filter((s) => s.role !== "active");
+    const off = atl.filter((s) => s.role === "active").map((s) => s.coin);
     const box = (t, w, extra) => `<div><span>${t}</span><b class="${sg(w?.ret)}">${f1(w?.ret)}</b><span class="num">${extra || ""}просадка ${p1(w?.dd)}</span></div>`;
     const alt = (k, t) => { const v = d.portfolio?.[k]?.fresh; return v ? `<span>${t}: год ${f1(v.year.ret)} (просадка ${p1(v.year.dd)}), 3 мес. ${f1(v.q.ret)}, кварталов в плюсе ${v.positiveBlocks} из ${v.wholeBlocks}, ликвидаций ${v.liqs}</span>` : ""; };
     const cnt = (lv) => act.filter((s) => s.verdict.level === lv).length;
@@ -134,11 +145,12 @@
         портфель — как на демо (общий кошелёк, 1/${p?.shares ?? 10} на вход, ${p?.leverage ?? 7}x, ликвидация всегда дальше стопа). Кварталы — по 3 месяца от последнего полного дня; рынок квартала — движение BTC
         (больше +10 % — рост, меньше −10 % — падение, иначе боковик). Наведите на клетку квартала, нажмите на строку — подробности.</div>
       ${p && p.fresh ? `<h3 class="st-h">Портфель демо: ${esc(p.strategies.join(", "))}</h3>
-      <div class="dim st-note">Год, 3 месяца и каждый квартал — отдельный прогон с депозита ${Math.round(p.fresh.capital).toLocaleString("ru-RU")} USDT, как если бы компания стартовала в начале периода.</div>
+      <div class="dim st-note">Год, 3 месяца и каждый квартал — отдельный прогон с депозита ${Math.round(p.fresh.capital).toLocaleString("ru-RU")} USDT, как если бы компания стартовала в начале периода.
+        ${off.length ? `Без ${esc(off.join(", "))}: рецепт Atlas на 45-минутных свечах этот прогон по часам не считает (его история — в таблице ниже, по экзамену Atlas), его доля 1/${p.shares} здесь не используется.` : ""}</div>
       <div class="kv2">${box("Последний год", p.fresh.year, `ликвидаций ${p.fresh.year.liqs} · `)}${box("Последние 3 месяца", p.fresh.q, `ликвидаций ${p.fresh.q.liqs} · `)}
         <div><span>Кварталов в плюсе</span><b>${p.fresh.positiveBlocks} из ${p.fresh.wholeBlocks}</b><span class="num">худший ${f1(p.fresh.worstBlock)} · ликвидаций ${p.fresh.liqs}</span></div>
         <div><span>Вся история подряд с ${dm(p.full.from)}</span><b class="${sg(p.full.cagr)}">${f1(p.full.cagr)} в год</b><span class="num">просадка ${p1(p.full.dd)} · ликвидаций ${p.liqs}</span></div></div>
-      ${strip(p.fresh.blocks, false, true)}<div class="dim st-alt">${alt("live_stress2", "Издержки ×2")}${alt("even_shares", `Доля 1/${act.length} вместо 1/${p.shares}`)}${alt("live_1x", "Без плеча")}${alt("plain7x", "Как было до 13.12 (7x без защиты от ликвидации)")}</div>` : ""}
+      ${strip(p.fresh.blocks, false, true)}<div class="dim st-alt">${alt("live_stress2", "Издержки ×2")}${alt("even_shares", `Доля 1/${p.strategies.length} вместо 1/${p.shares}`)}${alt("live_1x", "Без плеча")}${alt("plain7x", "Как было до 13.12 (7x без защиты от ликвидации)")}</div>` : ""}
       <h3 class="st-h">Стратегии в торговле <span class="sub">🟢 ${cnt("green")} · 🟡 ${cnt("yellow")} · 🔴 ${cnt("red")}</span></h3>
       <div class="scroll st-wrap" id="stTable"><table><thead><tr><th>Стратегия</th><th class="r">Вся история</th><th>Кварталы (старые → новые)</th><th class="r">Последний год</th><th class="r">3 месяца</th><th class="nosort"></th></tr></thead>
         <tbody>${rows(act)}</tbody></table></div>

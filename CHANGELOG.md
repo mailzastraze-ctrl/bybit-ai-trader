@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 2026-12-14 — Stability by quarters: SOL (Atlas) is shown from Atlas' whole-history exam instead of being left out (control room, research)
+
+The owner's card «Демо» → «Стабильность по кварталам» and `research/stability/REPORT.md` showed 10 of the 11 strategies
+that take new entries: the inventory of `stability-scorecard.yml` skipped the 45-minute Atlas recipe (`atlas-sol-eff8-v1`)
+with a line in the workflow log only, because the hourly replay cannot run it – and the portfolio header said «1/11 на вход»
+over ten legs. Now the inventory records the Atlas recipes of the roster, and `scorecard.js` puts each one next to the
+others from its whole-history exam (`research/atlas/exam.json`, `atlas-exam.yml`: Atlas fills, costs and funding, every
+3-month block replayed on its own) in the same shape – whole history, last year, last 3 months, every quarter with BTC and
+the market regime – judged by the card's own verdict rule (SOL: «под наблюдением» – profit only 1.25 × the losses, 12 of
+20 quarters in profit, drawdown 72 %, worst quarter −39 %; Atlas' pass/fail exam: not passed, shown too). The card marks
+the row «Atlas» and the portfolio says that SOL is not in its replay and its 1/11 share stays unused there; an Atlas recipe
+without an exam result is named as not counted. The report's intro now uses the real share (1/11, was a fixed «1/10»).
+The scorecard re-runs when `research/atlas/exam.json` changes. Test `tests/test_stability_atlas.py` (CI mounts
+`research/stability`). Display and research only: nothing trades from it, the roster, sizing and leverage are unchanged.
+
 ## 2026-12-14 — «Тень»: BTC over the same hours in every group; PF from closed trades only (control room, research)
 
 The shadow book (`research/shadow-book/shadow.js`, a copy of the stability scorecard's execution) read a BTC benchmark

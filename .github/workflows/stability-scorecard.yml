@@ -12,6 +12,7 @@ on:
       - 'research/stability/scorecard.js'
       - 'research/stability/report.py'
       - 'config/demo-approvals.json'
+      - 'research/atlas/exam.json'
   schedule:
     - cron: "41 4 * * 1"
   workflow_dispatch:
@@ -40,17 +41,19 @@ jobs:
           ids = {p: ("active", i) for p, i in j["approved"].items()}
           for p, i in (j.get("removals", {}).get("retired_from_entries") or {}).items():
               ids.setdefault(p, ("retired", i))
-          pairs = {}
+          pairs, atlas = {}, []
           for p, (role, i) in ids.items():
               c = next((c for c in j["coins"].get(p, []) if c["id"] == i), None)
               if not c or str(c.get("strategy", "")).startswith("demo14"):
                   print("SKIP", p, i, "no replayable recipe"); continue
-              if c.get("family") == "atlas_frozen":  # 45m Atlas recipe: research/atlas (atlas-exam.yml) measures it
-                  print("SKIP", p, i, "Atlas recipe, see research/atlas/EXAM.md"); continue
+              if c.get("family") == "atlas_frozen":  # 45m Atlas recipe: its whole-history exam (research/atlas/exam.json) is shown instead
+                  atlas.append({"pair": p, "id": i, "atlas_id": c.get("atlas_id"), "role": role, "frame": c.get("frame"),
+                                "strategy": c.get("strategy"), "name": c.get("name")})
+                  print("ATLAS", p, i, "45m Atlas recipe: research/atlas/exam.json"); continue
               pairs[p] = [{**c, "role": role}]
           pairs.setdefault("BTC/USDT:USDT", [{"id": "benchmark", "strategy": "benchmark", "timeframe": "1h", "params": {}, "exits": {}, "role": "benchmark"}])
           rev = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
-          inv = {"pairs": pairs, "benchmark": "BTC/USDT:USDT", "portfolio": {"shares": len(j["approved"]), "leverage": 7, "capital": 60000}, "source_revision": rev}
+          inv = {"pairs": pairs, "atlas": atlas, "benchmark": "BTC/USDT:USDT", "portfolio": {"shares": len(j["approved"]), "leverage": 7, "capital": 60000}, "source_revision": rev}
           pathlib.Path("work/inventory.json").write_text(json.dumps(inv, ensure_ascii=False))
           print("FROZEN", [(k, v[0]["id"], v[0]["timeframe"], v[0]["role"]) for k, v in pairs.items()])
           PY
