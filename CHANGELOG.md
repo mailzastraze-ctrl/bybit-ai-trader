@@ -12,7 +12,10 @@ share in profit, count), what Atlas saw in the year before the date for comparis
 own move. «Демо» → «Стабильность по кварталам»: a button «Показать проверку правил отбора» with
 `research/selection/result.json` – each selection rule's next-quarter average, on the common boundaries, share of picks in
 profit, how often it beat picking blindly, the result of re-choosing every quarter and a strip of every boundary, with the
-caveat written before the run. Also the Atlas card's red/yellow verdict pills now use the theme's red/yellow (they were grey).
+caveat written before the run. Also the Atlas card's red/yellow verdict pills now use the theme's red/yellow (they were grey),
+and the stability card says at the top, with a red pill, which strategies its run could not count (the run of 13.12 13:42
+UTC coincided with the bot's restart: MNT and CORE of the current roster are missing from its table and portfolio – until
+now this was only in small print at the bottom).
 `atlas.js`, `stability.js` only; checked in a browser at 1440 and 420 px with the real files, no console errors.
 
 ## 2026-12-13 — Atlas whole-history loader: Bybit's real first day, malformed old candles, rate limits (research only)

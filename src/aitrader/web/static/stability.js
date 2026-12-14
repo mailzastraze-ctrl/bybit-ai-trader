@@ -125,7 +125,12 @@
     const box = (t, w, extra) => `<div><span>${t}</span><b class="${sg(w?.ret)}">${f1(w?.ret)}</b><span class="num">${extra || ""}просадка ${p1(w?.dd)}</span></div>`;
     const alt = (k, t) => { const v = d.portfolio?.[k]?.fresh; return v ? `<span>${t}: год ${f1(v.year.ret)} (просадка ${p1(v.year.dd)}), 3 мес. ${f1(v.q.ret)}, кварталов в плюсе ${v.positiveBlocks} из ${v.wholeBlocks}, ликвидаций ${v.liqs}</span>` : ""; };
     const cnt = (lv) => act.filter((s) => s.verdict.level === lv).length;
-    return `<div class="dim st-note">Точные рецепты, свечи и фандинг Bybit по ${dm(d.end)}, исполнение по часу, все издержки. Стратегия — одна на своей монете, весь кошелёк, без плеча;
+    // Стратегии, которые этот прогон не посчитал (история не скачалась): заметно, а не только мелко внизу. Роль в ошибке
+    // пишет scorecard.js; в старых данных её нет — тогда показываются все.
+    const lost = [...new Set((d.errors || []).filter((e) => e.id && (!e.role || e.role === "active")).map((e) => e.pair.split("/")[0]))];
+    return `${lost.length ? `<div class="st-warn">${pill("не посчитаны", "crit")} В этом прогоне нет ${esc(lost.join(", "))}: история с биржи не скачалась
+        (подробности — внизу карточки). Их нет ни в портфеле, ни в таблице до следующего пересчёта (раз в неделю и при смене состава).</div>` : ""}
+      <div class="dim st-note">Точные рецепты, свечи и фандинг Bybit по ${dm(d.end)}, исполнение по часу, все издержки. Стратегия — одна на своей монете, весь кошелёк, без плеча;
         портфель — как на демо (общий кошелёк, 1/${p?.shares ?? 10} на вход, ${p?.leverage ?? 7}x, ликвидация всегда дальше стопа). Кварталы — по 3 месяца от последнего полного дня; рынок квартала — движение BTC
         (больше +10 % — рост, меньше −10 % — падение, иначе боковик). Наведите на клетку квартала, нажмите на строку — подробности.</div>
       ${p && p.fresh ? `<h3 class="st-h">Портфель демо: ${esc(p.strategies.join(", "))}</h3>
@@ -166,7 +171,7 @@
       line-height:22px;text-align:center;color:var(--text);font-variant-numeric:tabular-nums;cursor:default}.st-strip.sm i{height:10px;min-width:8px}
       .st-wrap{max-height:none}.st-wrap td{vertical-align:top}.st-row{cursor:pointer}.st-spark{width:120px;height:28px;display:block;margin-top:2px}
       .st-det td{background:var(--surface-2);font-size:12.5px;line-height:1.5}.st-q{margin-top:6px}.st-h{margin:14px 0 4px;font-size:14px}
-      .st-note,.st-alt{font-size:12px;line-height:1.5;margin:6px 0}.st-alt span{display:block}`;
+      .st-note,.st-alt{font-size:12px;line-height:1.5;margin:6px 0}.st-alt span{display:block}.st-warn{font-size:12.5px;line-height:1.5;margin:4px 0 8px}`;
     document.head.appendChild(css);
     document.addEventListener("click", (e) => {
       if (e.target.closest("#stRetired")) { X.retired = !X.retired; X.sig = ""; render(); return; }
