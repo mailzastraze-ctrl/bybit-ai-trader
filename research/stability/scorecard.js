@@ -40,7 +40,7 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
     const q = meta.qty || {};
     data.push({pair, c, meta, d, h, iv, sg, atr, f, first, levMax: Math.max(...meta.tiers.map((t) => t[2])),
       qtyStep: +q.qtyStep || 0, minQty: +q.minOrderQty || 0, minNotional: +q.minNotionalValue || 0});
-  } catch (e) { errors.push({pair, id: c.id, error: String(e.message || e)}); }
+  } catch (e) { errors.push({pair, id: c.id, role: c.role || 'active', error: String(e.message || e)}); }
 }
 if (!data.length) throw Error('no usable strategy ' + JSON.stringify(errors));
 const END = Math.min(...data.map((x) => x.meta.end));
