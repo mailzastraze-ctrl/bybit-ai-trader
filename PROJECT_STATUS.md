@@ -24,7 +24,7 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
   their own exits. Monthly parameter review only for MNT, ARPA, BNB, 1000000MOG (`research/adaptive/PROTOCOL.md`).
 - **Stability by the owner's criteria** (13.12): control room «Демо» → «Стабильность по кварталам»; whole history, last
   year, last 3 months and every 3-month block with the market regime (`research/stability/REPORT.md`, refreshed weekly and
-  on roster changes); archive reserve by the same criteria (`research/stability/POOL.md`).
+  on roster changes; SOL from Atlas' whole-history exam, outside the card's portfolio replay); archive reserve by the same criteria (`research/stability/POOL.md`).
 - **Size and leverage** (owner 07.12 02:38; 12.12; 13.12 liquidation-safe): each admitted strategy 1/11 of the realised wallet × 7x
   as position size; an entry whose stop would lie beyond the 7x liquidation price gets less leverage and more margin (equal margin, one
   wallet: every result is shared and reinvested); open trades keep

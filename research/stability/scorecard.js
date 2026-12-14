@@ -295,16 +295,50 @@ if (active.length) {
         return [x.pair.split('/')[0], {n: tr.length, pnl: r2(tr.reduce((a, t) => a + t.pnl, 0)), liqs: tr.filter((t) => t.reason === 'liq').length}]; }))};
   }
 }
+// Atlas recipes of the roster (45m bars and Atlas' own engine – the hourly replay above cannot run them). They used to be
+// left out silently, so the owner's card showed 10 of the 11 strategies that trade. Their whole-history exam
+// (research/atlas/exam.json, atlas-exam.yml: Atlas fills, costs and funding, every 3-month block replayed on its own) is put
+// next to the others in the same shape and judged by the same verdict; BTC and the regime are added to its blocks here.
+// They are not in the portfolio replay above (its share stays unused there) – the card and the report say so.
+function atlasRow(a, r, exam) {
+  const day = (s) => Date.parse(s + 'T00:00:00Z');
+  const bl = (r.blocks || []).map((b) => {
+    const btc = priceRet(bench, day(b.from), day(b.to));
+    return {from: b.from, to: b.to, ret: b.ret, dd: b.dd, n: b.n, pf: b.pf ?? null, win: b.win ?? null, partial: !!b.partial, btc,
+      coin: b.coin ?? null, regime: regimeOf(btc)};
+  });
+  const whole = bl.filter((b) => !b.partial);
+  const full = {...r.full, cagr: r.cagr, years: r2(r.years), blocks: whole.length, positiveBlocks: whole.filter((b) => b.ret > 0).length};
+  full.positiveShare = whole.length ? r2(100 * full.positiveBlocks / whole.length) : null;
+  full.worstBlock = whole.length ? Math.min(...whole.map((b) => b.ret)) : null;
+  const s = {full, year: r.year || null, q: r.q || null, blocks: bl};
+  return {pair: a.pair, coin: a.pair.split('/')[0], id: a.id, role: a.role || 'active', source: 'atlas', name: a.name || r.name,
+    strategy: a.strategy || null, timeframe: a.frame || '45m', atlas_id: r.id, first: r.from, launch: r.from, ...s,
+    stress2: {full: r.stress || null, year: null}, verdict: verdict(s), atlas_verdict: {level: r.verdict, why: r.reasons || []},
+    exam_end: exam.end || null, engine: exam.engine || null, params: r.config || null};
+}
+const atlas = [];
+if (!POOL && inv.atlas?.length) {
+  let exam = null;
+  try { exam = JSON.parse(fs.readFileSync(process.env.ATLAS_EXAM || path.join(__dirname, '..', 'atlas', 'exam.json'))); }
+  catch (e) { for (const a of inv.atlas) errors.push({pair: a.pair, id: a.id, role: a.role || 'active', error: 'Atlas exam: ' + (e.message || e)}); }
+  for (const a of exam ? inv.atlas : []) {
+    const r = (exam.results || []).find((z) => z.id === a.atlas_id);
+    if (!r) { errors.push({pair: a.pair, id: a.id, role: a.role || 'active', error: 'no Atlas exam result for ' + a.atlas_id}); continue; }
+    atlas.push(atlasRow(a, r, exam));
+  }
+}
 const order = {green: 0, yellow: 1, red: 2};
 strategies.sort((a, b) => (a.role === b.role ? 0 : a.role === 'active' ? -1 : 1) || order[a.verdict.level] - order[b.verdict.level] || b.full.cagr - a.full.cagr);
 const out = {generated: new Date().toISOString(), end: new Date(END).toISOString().slice(0, 10), rule: RULE,
   method: 'Exact frozen recipes, native Bybit candles and funding, hourly execution, fees 0.055 % taker / 0.02 % maker and 0.02 % slippage per side; every strategy alone at 1x with its whole wallet; the portfolio in one wallet with the live sizing. 3-month blocks counted back from the last complete UTC day; regime = BTC move in the block (> +10 % рост, < −10 % падение, otherwise боковик); trade context = BTC move over the 30 days before the entry.',
   source_revision: inv.source_revision || null, run_id: process.env.GITHUB_RUN_ID || null,
   btc: bench ? (() => { const out = []; for (let k = 0; k < 16; k++) { const b = addMonths(END, -3 * k), a = addMonths(END, -3 * (k + 1)); const r = priceRet(bench, a, b); if (r === null) break; out.push({from: new Date(a).toISOString().slice(0, 10), to: new Date(b).toISOString().slice(0, 10), ret: r, regime: regimeOf(r)}); } return out.reverse(); })() : [],
-  strategies, portfolio: port, errors};
+  strategies, atlas, portfolio: port, errors};
 fs.mkdirSync(OUT, {recursive: true});
 fs.writeFileSync(path.join(OUT, 'scorecard.json'), JSON.stringify(out));
 for (const s of strategies) console.log('STRATEGY', s.coin, s.role, s.timeframe, s.verdict.text, JSON.stringify({full: {cagr: s.full.cagr, dd: s.full.dd, pf: s.full.pf, pos: s.full.positiveBlocks + '/' + s.full.blocks}, year: s.year && {ret: s.year.ret, dd: s.year.dd, n: s.year.n}, q: s.q && {ret: s.q.ret, n: s.q.n}}));
+for (const s of atlas) console.log('ATLAS', s.coin, s.role, s.timeframe, s.verdict.text, JSON.stringify({full: {cagr: s.full.cagr, dd: s.full.dd, pf: s.full.pf, pos: s.full.positiveBlocks + '/' + s.full.blocks}}));
 for (const [k, p] of Object.entries(port)) console.log('PORTFOLIO', k, JSON.stringify({full: {ret: p.full.ret, cagr: p.full.cagr, dd: p.full.dd, liqs: p.liqs},
   fresh: {year: {ret: p.fresh.year.ret, dd: p.fresh.year.dd, liqs: p.fresh.year.liqs}, q: {ret: p.fresh.q.ret, dd: p.fresh.q.dd}, pos: p.fresh.positiveBlocks + '/' + p.fresh.wholeBlocks, worst: p.fresh.worstBlock, liqs: p.fresh.liqs}}));
 if (errors.length) console.log('ERRORS', JSON.stringify(errors));

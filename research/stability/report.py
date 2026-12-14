@@ -29,7 +29,8 @@ def render(sc):
     w("Критерии владельца (13.12.2026): общая доходность и стабильность за всю историю, доходность и стабильность за "
       "последний год и за последние 3 месяца, вся история по кварталам (по 3 месяца, отсчёт от последнего полного дня). "
       "Точные рецепты, свечи и фандинг Bybit, исполнение по часу, комиссии и проскальзывание. Каждая стратегия — одна на "
-      "своей монете, весь кошелёк, без плеча. Портфель — как на демо: общий кошелёк, 1/10 на вход, 7x, ликвидация всегда дальше стопа (с 13.12).")
+      "своей монете, весь кошелёк, без плеча. Портфель — как на демо: общий кошелёк, "
+      f"1/{(sc.get('portfolio', {}).get('live') or {}).get('shares', 10)} на вход, 7x, ликвидация всегда дальше стопа (с 13.12).")
     w("")
     w(f"Правило вердикта (зафиксировано до прогона): 🟢 стабильная — за всю историю прибыль ≥ {num(sc['rule']['fullPF'])} убытков, "
       f"в плюсе ≥ {sc['rule']['positiveShare']} % кварталов, просадка ≤ {sc['rule'].get('maxDD', 35)} %, худший квартал не хуже {sc['rule'].get('worstBlock', -15)} %, последний год в плюсе, последние 3 месяца не в минусе, история ≥ 1,5 лет; "
@@ -44,6 +45,11 @@ def render(sc):
         w("")
         w(f"Год, 3 месяца и каждый квартал — отдельный прогон с депозита {cap} USDT (как если бы компания стартовала в начале периода).")
         w("")
+        off = [s["coin"] for s in sc.get("atlas") or [] if s["role"] == "active"]
+        if off:
+            w(f"Без {', '.join(off)} (рецепт Atlas на 45-минутных свечах: этот прогон по часам его не считает, его история — в таблице "
+              f"ниже по экзамену Atlas): в этом портфеле его доля 1/{p['shares']} не используется.")
+            w("")
         w("| | Доходность | Худшая просадка | Сделок | Прибыль/убыток | Ликвидаций |")
         w("|---|---|---|---|---|---|")
         w(f"| Последний год | {pct(y['ret'])} | {pct(y['dd'], False)} | {y['n']} | {num(y['pf'])} | {y['liqs']} |")
@@ -64,7 +70,7 @@ def render(sc):
             w(f"| {block_label(b)}{' (неполный)' if b['partial'] else ''} | {pct(b['ret'])} | {pct(b['dd'], False)} | {b['liqs']} | {b.get('live', '—')} | {pct(b['btc'])} | {b['regime']} |")
         w("")
     for role, title in (("active", "Стратегии в торговле"), ("retired", "Снятые с новых входов (для сравнения)")):
-        rows = [s for s in sc["strategies"] if s["role"] == role]
+        rows = [s for s in sc["strategies"] + (sc.get("atlas") or []) if s["role"] == role]
         if not rows:
             continue
         w(f"## {title}")
@@ -73,7 +79,7 @@ def render(sc):
         w("|---|---|---|---|---|---|")
         for s in rows:
             f, y, q = s["full"], s["year"], s["q"]
-            w(f"| {ICON[s['verdict']['level']]} | {s['coin']} {s['timeframe']} | {pct(f['cagr'])} / {pct(f['dd'], False)} / {f['positiveBlocks']} из {f['blocks']} "
+            w(f"| {ICON[s['verdict']['level']]} | {s['coin']} {s['timeframe']}{' (Atlas)' if s.get('source') == 'atlas' else ''} | {pct(f['cagr'])} / {pct(f['dd'], False)} / {f['positiveBlocks']} из {f['blocks']} "
               f"| {pct(y['ret'])} / {pct(y['dd'], False)} / {y['n']} | {pct(q['ret']) if q else '—'} / {q['n'] if q else 0} "
               f"| {pct(s['stress2']['year']['ret']) if s['stress2'].get('year') else '—'} |")
         w("")
@@ -81,8 +87,16 @@ def render(sc):
             w(f"### {ICON[s['verdict']['level']]} {s['coin']} — {s['name']}, {s['timeframe']} ({s['verdict']['text']})")
             if s["verdict"]["why"]:
                 w("Почему: " + "; ".join(s["verdict"]["why"]) + ".")
-            w(f"История с {s['first']} ({num(s['full']['years'])} г.), прибыль/убыток {num(s['full']['pf'])}, ровность роста {num(s['full'].get('r2'))}; "
-              f"стоп в среднем в {num(s.get('medianStop'))} % от входа, при 7x стоп дальше ликвидации у {num(s.get('stopBeyondLiq7'))} % входов.")
+            if s.get("source") == "atlas":
+                passed = "прошёл" if s["atlas_verdict"]["level"] == "green" else "не прошёл"
+                w(f"Считал движок Atlas {s.get('engine') or ''} на всей истории Bybit (экзамен по {s.get('exam_end') or '—'}): 45-минутные свечи, "
+                  f"комиссии, проскальзывание и фандинг; каждый квартал — отдельный прогон. История с {s['first']} ({num(s['full']['years'])} г.), "
+                  f"прибыль/убыток {num(s['full']['pf'])}, сделок {s['full']['n']}; издержки ×2 за всю историю "
+                  f"{pct((s['stress2'].get('full') or {}).get('ret'))}. Экзамен Atlas (те же пороги, только «прошёл / не прошёл»): {passed}. "
+                  "В портфель выше не входит.")
+            else:
+                w(f"История с {s['first']} ({num(s['full']['years'])} г.), прибыль/убыток {num(s['full']['pf'])}, ровность роста {num(s['full'].get('r2'))}; "
+                  f"стоп в среднем в {num(s.get('medianStop'))} % от входа, при 7x стоп дальше ликвидации у {num(s.get('stopBeyondLiq7'))} % входов.")
             w("")
             w("| Квартал | Стратегия | Просадка | Сделок | Монета | BTC | Рынок |")
             w("|---|---|---|---|---|---|---|")
