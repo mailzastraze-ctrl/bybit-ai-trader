@@ -71,6 +71,8 @@ def test_group_carries_btc_over_the_same_hours_and_pf_counts_closed_trades_only(
     assert g["btc"] > 0
     row = st["strategies"][0]["fwd"]
     assert row["n"] > 0, "the synthetic wave must close trades"
+    # the nomination rule fixed 15.12.2026 before the first record of group D (docs/PIPELINE.md)
+    assert st["pipeline"]["rule"] == {"minTrades": 10, "minPf": 1.2, "pfShare": 0.5, "ddMult": 1.5, "minT": 1.5, "afterDays": 30}
     for x in [g, row]:
         if x["n"] == 0:
             assert x["pf"] is None and x["win"] is None
@@ -102,3 +104,67 @@ console.log(JSON.stringify(stats(sim)));
     res = subprocess.run(["node", "-e", prelude + script], check=True, capture_output=True, text=True)
     s = json.loads(res.stdout)
     assert s["n"] == 0 and s["open"] == 1 and s["pf"] is None and s["win"] is None and s["ret"] == 1.0
+
+
+def test_pool_group_d_is_summed_and_the_pipeline_nominates_only_rules_from_history(tmp_path):
+    """«Конвейер» (owner, 15.12.2026): group D (the whole pool) is summed per recipe, not one wallet; a recipe with a
+    history rule is nominated by its forward record, the same record without a rule stays control (docs/PIPELINE.md)."""
+    _work(tmp_path)
+    inv = json.loads((tmp_path / "inventory.json").read_text())
+    a = inv["pairs"]["AAA/USDT:USDT"][0]
+    inv["pairs"]["AAA/USDT:USDT"] += [
+        {**a, "id": "d-cand", "group": "D", "evidence": {"candidate": True, "blend": False, "pf": 1.0, "dd": 90.0}},
+        {**a, "id": "d-ctrl", "group": "D", "evidence": {"candidate": False, "blend": False, "pf": 1.0, "dd": 90.0}}]
+    inv["rule"] = {"minTrades": 2, "afterDays": 2, "minT": 0}
+    (tmp_path / "inventory.json").write_text(json.dumps(inv))
+    out = tmp_path / "final2"
+    subprocess.run(["node", str(ROOT / "research/shadow-book/shadow.js"), str(tmp_path), str(out)], check=True,
+                   capture_output=True, text=True, cwd=ROOT)
+    st = json.loads((out / "state.json").read_text())
+    by = {r["id"]: r for r in st["strategies"]}
+    assert by["t-ema"]["fwd"]["n"] >= 2 and by["t-ema"]["fwd"]["ret"] > 0, "the synthetic wave must earn"
+    # the same recipe: identical forward record in A and in D, A's wallet unchanged by D
+    assert by["d-cand"]["fwd"] == by["t-ema"]["fwd"] == by["d-ctrl"]["fwd"]
+    assert by["d-cand"]["rule"] == "критерии владельца" and by["d-cand"]["status"] == "выдвинут" and by["d-cand"]["nominated"]
+    assert by["d-ctrl"]["rule"] is None and by["d-ctrl"]["status"] == "контроль: прошёл бы по тени"
+    assert "nominated" not in by["d-ctrl"] and by["d-ctrl"]["forward_only"] == by["d-cand"]["nominated"]
+    g = st["groups"]["D"]
+    assert g["kind"] == "pool" and g["candidates"]["members"] == 1 and g["control"]["members"] == 1
+    assert g["mean"] == by["d-cand"]["fwd"]["ret"] and "ret" not in g
+    assert st["groups"]["A"]["usable"] == 1, "group D never joins the A wallet"
+    p = st["pipeline"]
+    assert p["counts"]["выдвинут"] == 2 and p["nominated"] == ["t-ema|AAA/USDT:USDT", "d-cand|AAA/USDT:USDT"]
+    assert p["after"]["n"] == 2 and p["after"]["control"] is not None and p["forward_only"]["n"] == 1
+    assert p["monthly"] and {"A", "D+", "D−"} <= set().union(*(m["classes"] for m in p["monthly"]))
+    subprocess.run([sys.executable, str(ROOT / "research/shadow-book/report.py"), str(out / "state.json"), str(out / "R.md")],
+                   check=True)
+    md = (out / "R.md").read_text()
+    assert "## Конвейер кандидатов" in md and "выдвинуто 2" in md and "Самопроверка" in md and "весь пул — контроль" in md
+
+
+def test_freeze_d_queues_only_new_pool_recipes_with_both_history_flags(tmp_path, monkeypatch):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("freeze", ROOT / "research/shadow-book/freeze.py")
+    fz = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fz)
+    q = lambda d, r: [d, r, 5.0, 3, 0]  # noqa: E731  [date, return, drawdown, trades, partial]
+    rows = [
+        {"id": "x1", "pair": "AAA/USDT:USDT", "strategy": "macd", "timeframe": "4h", "params": {}, "exits": {"sl": 2},
+         "candidate": True, "full": {"pf": 2.0, "n": 40, "dd": 20}, "year": {}, "q": {},
+         "blocks": [q("2024-01", 1), q("2024-04", 1), q("2024-07", 2), q("2024-10", 3), q("2025-01", 1), q("2025-04", 1)]},
+        {"id": "x2", "pair": "AAA/USDT:USDT", "strategy": "macd", "timeframe": "4h", "params": {}, "exits": {"sl": 2},
+         "candidate": False, "full": {"pf": 1.1}, "year": {}, "q": {},
+         "blocks": [q("2024-01", 1), q("2024-04", -1), q("2024-07", 2), q("2024-10", 3), q("2025-01", 1), q("2025-04", 1)]},
+        {"id": "x3", "pair": "AAA/USDT:USDT", "strategy": "macd", "timeframe": "15m", "params": {}, "exits": {}, "full": {},
+         "year": {}, "q": {}, "blocks": []},
+    ]
+    (tmp_path / "research/stability").mkdir(parents=True)
+    (tmp_path / "research/stability/pool-all.json").write_text(json.dumps({"rows": rows}))
+    monkeypatch.chdir(tmp_path)
+    taken = {"old|AAA/USDT:USDT"}
+    d = fz.group_d("2026-12-15T01:00:00Z", taken, 0)
+    assert [e["id"] for e in d] == ["x1", "x2"], "15m is not replayable"
+    assert d[0]["evidence"]["candidate"] and d[0]["evidence"]["blend"] and d[0]["evidence"]["pf"] == 2.0
+    assert not d[1]["evidence"]["candidate"] and not d[1]["evidence"]["blend"], "older quarters 50 % < 60 %"
+    assert fz.group_d("2026-12-22T01:00:00Z", taken, 2) == [], "the queue never freezes a recipe twice"

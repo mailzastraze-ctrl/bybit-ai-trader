@@ -35,8 +35,10 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
 - **Limits:** exchange stops, 25 % kill-switch, no daily loss limit on demo (owner), up to 80 open trades / 40 per side.
 
 ## Research (nothing of it trades without the owner)
-- **Тень** (13.12, `research/shadow-book/`): the 50 best archived configurations (several per coin), the 25 best by the last
-  year and the demo roster trade virtually from their freeze hour, recorded daily; control room «Демо» → «Тень».
+- **Тень и конвейер кандидатов** (13.12 / 15.12, `research/shadow-book/`, `docs/PIPELINE.md`): A (50 best by the whole history),
+  B (25 best of the last year), C (demo roster) and D – the whole pool (3 323 more, a weekly queue from `stability-pool.yml`)
+  trade virtually from their freeze hour, recorded daily; a fixed rule nominates history candidates by their forward record,
+  the rest is the control group, a monthly self-check compares them; control room «Демо» → «Тень и конвейер кандидатов».
 - **Atlas 2.2 — the main engine** (13.12, `docs/ATLAS.md`): Railway service «atlas» (2 vCPU, own volume) searches 24 contracts
   without stopping, keeps its cursor and never recomputes; every finding that reaches its Q4 exam is replayed on its whole
   history in 3-month blocks. Control room «Автолаб» → «Atlas»; the program's own interface at `/atlas/`.

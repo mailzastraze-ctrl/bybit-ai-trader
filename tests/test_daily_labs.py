@@ -42,12 +42,13 @@ def test_plan_dispatches_missing_labs_once_and_respects_their_inputs():
     now = datetime(2026, 12, 1, 10, 0, tzinfo=UTC)
     due, why = dl.plan({}, now)
     assert set(due) == {"search3.yml", "universe-screen.yml", "flow-lab.yml", "classic-lab.yml", "autolab.yml",
-                        "shadow-book.yml", "pattern-lab.yml", "stability-scorecard.yml"}
+                        "shadow-book.yml", "pattern-lab.yml", "stability-scorecard.yml", "stability-pool.yml"}
     assert "universe-screen.yml" in why["portfolio-lab.yml"]
     running = {"universe-screen.yml": [{"status": "in_progress"}], "search3.yml": [{"status": "completed"}],
                "flow-lab.yml": [{"status": "queued"}], "classic-lab.yml": [{"status": "completed"}],
                "autolab.yml": [{"status": "completed"}], "shadow-book.yml": [{"status": "completed"}],
-               "pattern-lab.yml": [{"status": "in_progress"}], "stability-scorecard.yml": [{"status": "completed"}]}
+               "pattern-lab.yml": [{"status": "in_progress"}], "stability-scorecard.yml": [{"status": "completed"}],
+               "stability-pool.yml": [{"status": "completed"}]}
     due, why = dl.plan(running, now)
     assert due == [] and why["search3.yml"] == "ran since its slot"
     done = {**running, "universe-screen.yml": [{"status": "completed", "conclusion": "failure"}]}
