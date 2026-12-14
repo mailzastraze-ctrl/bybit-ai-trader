@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 2026-12-15 — «Конвейер кандидатов»: the whole pool in the shadow, a weekly queue, nomination by a fixed rule, a self-check (research, control room)
+
+Owner, 15.12.2026, after «если мы проверяем на демо наш основной состав + проверяем и все другие стратегии одновременно,
+включая разные конфигурации стратегий на одной и той же монете, то … по истечения месяца … получим более качественное
+прошлое» and the proposed pipeline: «Сделай все эти доработки». `freeze.py D` freezes every replayable recipe of
+`research/stability/pool-all.json` not yet in the shadow book (3 323, 231 coins) with the two history rules as flags –
+`candidate` (the owner's criteria, 715) and `blend` (the best rule of `research/selection`, 530); `shadow-book.yml` calls it on
+every run (the queue) and `stability-pool.yml` now runs weekly (Sun 21:11 UTC, `scripts/daily_labs.py` slot) so new lab
+recipes reach it. Coins only group D trades are downloaded from 01.01.2025 (a fixed start; A–C keep their whole history –
+their results are byte-identical, checked against the previous `shadow.js`), 8 shards. `shadow.js` replays coin by coin,
+sums D per recipe (one wallet would put thousands of shares under Bybit's minimum order) and gives every recipe a status by a
+rule fixed before D's first record (`docs/PIPELINE.md`): ≥ 10 closed forward trades, forward return > 0, PF ≥ max(1.2, half
+its history PF), forward drawdown ≤ 1.5 × history, the mean trade ≥ 1.5 of its standard error – on 1 650 random-walk recipes
+23 % of the judged passed without that last condition, 2 % with it. Recipes without a history rule are the control group
+and are never nominated. Self-check: the month's mean forward return per class (A, B, C, D candidates, D control) and the
+nominees' next 30 days against the control over the same days. Control room «Тень и конвейер кандидатов»: D tiles,
+«Выдвинуты», the self-check, all strategies with a status filter, a coin search and paging (the 2 MB book is fetched only
+until the first record). Nothing trades; admission to the demo stays the owner's word. Tests: `tests/test_shadow_book.py`,
+`tests/test_daily_labs.py`.
+
 ## 2026-12-14 — Stability by quarters: SOL (Atlas) is shown from Atlas' whole-history exam instead of being left out (control room, research)
 
 The owner's card «Демо» → «Стабильность по кварталам» and `research/stability/REPORT.md` showed 10 of the 11 strategies

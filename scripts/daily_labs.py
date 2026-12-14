@@ -38,6 +38,7 @@ LABS: dict[str, tuple[str, tuple[str, ...]]] = {
     "shadow-book.yml": ("00:23", ()),   # Тень (owner, 13.12.2026): the best configurations trade virtually, recorded daily
     "pattern-lab.yml": ("02:17", ()),   # the owner's Pattern Engine 6.0 (13.12.2026), resumes its search daily
     "stability-scorecard.yml": ("Mon 04:41", ()),   # stability by the owner's criteria (13.12.2026), weekly
+    "stability-pool.yml": ("Sun 21:11", ()),   # the pool → the shadow book's queue (owner, 15.12.2026 «Конвейер»), weekly
 }
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 API = "https://api.github.com"

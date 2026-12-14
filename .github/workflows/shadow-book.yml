@@ -4,6 +4,10 @@ name: shadow-book
 # trades virtually from its own freeze hour (research/shadow-book/shadow.js: the hourly execution of the stability
 # scorecard, native Bybit candles and funding through the lab relay). Daily after the UTC day closes; writes
 # research/shadow-book/{state.json,REPORT.md}; the control room reads them from the repository. Nothing here trades.
+# 15.12.2026 «Конвейер» (owner: «Сделай все эти доработки»; docs/PIPELINE.md): every run first freezes the pool's recipes not
+# yet in the book into group D (the queue: the weekly stability-pool brings new ones); coins that only group D trades are
+# downloaded from 01.01.2025 (≥ 500 candles of warm-up for every 1h–12h recipe, a fixed start so the record never shifts),
+# coins of A–C keep their whole history exactly as before.
 on:
   schedule:
     - cron: "23 0 * * *"
@@ -14,6 +18,7 @@ on:
       - 'research/shadow-book/book.json'
       - 'research/shadow-book/shadow.js'
       - 'research/shadow-book/report.py'
+      - 'research/shadow-book/freeze.py'
   workflow_dispatch:
 concurrency:
   group: shadow-book
@@ -41,6 +46,16 @@ jobs:
             git commit -q -m "shadow-book: group B frozen [skip ci]"
             for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
           fi
+      - name: The queue – the pool's recipes not yet in the book into group D, each batch with its own freeze hour
+        run: |
+          python3 research/shadow-book/freeze.py D
+          if ! git diff --quiet research/shadow-book/book.json; then
+            git config user.name "shadow-book"
+            git config user.email "actions@users.noreply.github.com"
+            git add research/shadow-book/book.json
+            git commit -q -m "shadow-book: queue – new pool recipes frozen into group D [skip ci]"
+            for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
+          fi
       - name: The frozen book and the BTC benchmark as the downloader's inventory
         run: |
           mkdir -p work
@@ -53,9 +68,11 @@ jobs:
           # BTC's price over the same hours for every group (as stability-scorecard.yml); only its 1h candles are used
           pairs.setdefault("BTC/USDT:USDT", []).append({"id": "benchmark", "strategy": "benchmark", "timeframe": "1h", "params": {},
                                                         "exits": {}, "role": "benchmark"})
-          inv = {"pairs": dict(sorted(pairs.items())), "benchmark": "BTC/USDT:USDT", "created": b["created"]}
+          # coins of groups A–C keep their whole history (their record unchanged); the rest from the fixed window start
+          full = sorted({e["pair"] for e in b["entries"] if e["group"] in ("A", "B", "C")})
+          inv = {"pairs": dict(sorted(pairs.items())), "benchmark": "BTC/USDT:USDT", "created": b["created"], "full": full}
           pathlib.Path("work/inventory.json").write_text(json.dumps(inv, ensure_ascii=False))
-          print("BOOK", len(b["entries"]), "recipes on", len(pairs), "assets")
+          print("BOOK", len(b["entries"]), "recipes on", len(pairs), "assets;", len(full), "with the whole history")
           PY
       - uses: actions/upload-artifact@v4
         with:
@@ -67,9 +84,9 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 4
       matrix:
-        shard: [0, 1, 2, 3, 4, 5]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -93,17 +110,22 @@ jobs:
           rep('END-launch<PRO["gates"]["minHistoryDays"]*D', 'END-launch<120*D')
           rep('tfset=sorted({c["timeframe"] for c in pairs[p]})', 'tfset=sorted({c["timeframe"] for c in pairs[p]}|{"1h"})')
           rep('"tiers":tiers,"coverage":coverage', '"tiers":tiers,"coverage":coverage,"qty":row.get("lotSizeFilter") or {}')
+          # 15.12.2026: coins only group D trades are downloaded from 01.01.2025 – a fixed start (the replay never shifts)
+          rep('    pairs=json.loads(P("work/inventory.json").read_text())["pairs"]',
+              '    INV=json.loads(P("work/inventory.json").read_text());pairs=INV["pairs"];FULL=set(INV.get("full") or []);ANCHOR=1735689600000')
+          rep('            launch=int(row.get("launchTime") or 0)',
+              '            launch=int(row.get("launchTime") or 0)\n            if launch and p not in FULL:launch=max(launch,ANCHOR)')
           rep('rc=subprocess.run(["node","research/top25-exam/exam.js",p,str(C),"work/inventory.json","work/results"]).returncode', 'rc=0')
           rep('for f in P("work/native").glob(p.split("/")[0]+"_USDT_USDT__*.json"):f.unlink()', 'pass')
           p.with_name("shadow_data.py").write_text(s)
           PY
-          python research/top25-exam/shadow_data.py ${{ matrix.shard }} 6
+          python research/top25-exam/shadow_data.py ${{ matrix.shard }} 8
           # the relay is shared with the trading bot and drops a page now and then: retry what is missing, three times
           for pass in 1 2 3; do
             python3 - <<'PY'
           import json, pathlib
           inv = json.loads(pathlib.Path("work/inventory.json").read_text())["pairs"]
-          mine = sorted(inv)[${{ matrix.shard }}::6]
+          mine = sorted(inv)[${{ matrix.shard }}::8]
           def ok(p):
               pre = "work/native/" + p.replace("/", "_").replace(":", "_") + "__"
               if all(c.get("role") == "benchmark" for c in inv[p]):  # BTC: only its 1h candles are used
@@ -130,7 +152,7 @@ jobs:
     needs: [inventory, data]
     if: always() && needs.inventory.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v4
@@ -144,7 +166,7 @@ jobs:
           pattern: shadow-native-*
           merge-multiple: true
           path: work/native
-      - run: node --max-old-space-size=6000 research/shadow-book/shadow.js work work/final
+      - run: node --max-old-space-size=12000 research/shadow-book/shadow.js work work/final
       - run: python3 research/shadow-book/report.py work/final/state.json work/final/REPORT.md
       - name: Commit the forward record
         run: |

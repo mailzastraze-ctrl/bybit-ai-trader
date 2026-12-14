@@ -7,8 +7,15 @@ Groups (each entry keeps its own freeze hour; a strategy trades virtually only a
   B – the 25 best by the last year alone (return per drawdown, ≥ 8 trades, drawdown ≤ 25 %, doubled costs still
       positive), from every recipe (research/stability/pool-all.json), not already in A – the owner's «стратегии которые
       работают последний год тоже интересны»;
-  C – the demo roster (config/demo-approvals.json), the same rules replayed virtually, as the yardstick.
-Usage: python research/shadow-book/freeze.py [A|B|C ...]  – adds only groups not yet in the book; never edits entries.
+  C – the demo roster (config/demo-approvals.json), the same rules replayed virtually, as the yardstick;
+  D – «Конвейер» (owner, 15.12.2026: «Сделай все эти доработки»): every other replayable recipe of the pool
+      (research/stability/pool-all.json). Each carries the two history rules as flags – `candidate` (the owner's criteria,
+      research/stability/pool.py) and `blend` (the best rule of research/selection: the last 4 quarters all positive and
+      ≥ 60 % of the earlier ones) – a recipe with either flag may be nominated by its forward record, the rest are the
+      control group. D is the queue: every call adds the pool's recipes not yet in the book with a new freeze hour
+      (shadow-book.yml calls it on every run, the weekly pool brings new recipes); nothing already frozen changes.
+Usage: python research/shadow-book/freeze.py [A|B|C|D ...]  – adds only groups not yet in the book (D: only recipes not
+yet in it); never edits entries.
 """
 import json
 import sys
@@ -67,6 +74,29 @@ def group_b(frozen, taken):
     return out
 
 
+def blend(r: dict) -> bool:
+    """research/selection/test.py «смесь»: the last 4 complete quarters all positive, ≥ 60 % of the ≥ 2 earlier ones."""
+    full = [b for b in r.get("blocks") or [] if not b[4]]
+    last, older = full[-4:], full[:-4]
+    return (len(last) == 4 and len(older) >= 2 and all(b[1] > 0 for b in last)
+            and sum(b[1] > 0 for b in older) / len(older) >= 0.6)
+
+
+def group_d(frozen, taken, start_rank):
+    rows = json.loads(Path("research/stability/pool-all.json").read_text())["rows"]
+    out = []
+    for r in rows:
+        k = r["id"] + "|" + r["pair"]
+        if k in taken or r["timeframe"] not in REPLAYABLE:
+            continue
+        taken.add(k)
+        f = r.get("full") or {}
+        e = {**ev(r), "pf": f.get("pf"), "n": f.get("n"), "candidate": bool(r.get("candidate")), "blend": blend(r),
+             "level": r.get("level")}
+        out.append(recipe(r, "D", start_rank + len(out) + 1, frozen, e))
+    return out
+
+
 def group_c(frozen):
     doc = json.loads(Path("config/demo-approvals.json").read_text())
     out = []
@@ -86,6 +116,12 @@ if __name__ == "__main__":
     have = {e["group"] for e in book["entries"]}
     frozen = hour_ahead()
     for g in want:
+        if g == "D":
+            add = group_d(frozen, {e["id"] + "|" + e["pair"] for e in book["entries"]},
+                          sum(e["group"] == "D" for e in book["entries"]))
+            book["entries"] += add
+            print("group D (queue):", len(add), "new entries frozen at", frozen)
+            continue
         if g in have:
             print("group", g, "already frozen – skipped")
             continue
