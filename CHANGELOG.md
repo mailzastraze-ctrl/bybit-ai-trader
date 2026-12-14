@@ -9,6 +9,7 @@ checks, per pair, that the recipe's timeframe, 1h, funding and meta are there an
 pairs three times a minute apart (the way `shadow-book.yml` does since #174; the BTC benchmark needs only its 1h).
 `scorecard.js` writes each error's role, so the control room names the current-roster strategies a run could not count.
 Merging re-runs the scorecard (its own path), nothing trades from it.
+
 ## 2026-12-14 — The time machines in the control room: Atlas (15-minute and 1-minute) and the selection rules (control room only; deploy, trading unchanged)
 
 The three time machines of 13.12 were committed only as markdown in the repository. Now they are in the control room,
