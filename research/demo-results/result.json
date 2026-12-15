@@ -1,33 +1,33 @@
 {
  "since": "2026-12-04T18:00:00Z",
- "until": "2026-12-15T03:07:26Z",
- "days": 10.4,
+ "until": "2026-12-15T09:58:11Z",
+ "days": 10.7,
  "base": 53950.48,
- "closed": 13,
- "wins": 5,
- "win_rate": 0.385,
- "pnl": 4552.01,
- "pct": 8.44,
- "pf": 1.65,
- "avg_win": 2304.2,
- "avg_loss": -871.12,
+ "closed": 15,
+ "wins": 6,
+ "win_rate": 0.4,
+ "pnl": 3800.5,
+ "pct": 7.04,
+ "pf": 1.48,
+ "avg_win": 1941.42,
+ "avg_loss": -872.0,
  "max_dd": 3766.11,
  "max_dd_pct_of_base": 6.98,
- "trades_per_week": 8.8,
+ "trades_per_week": 9.8,
  "by_side": {
   "long": {
-   "n": 4,
-   "pnl": 3527.64
+   "n": 5,
+   "pnl": 2648.62
   },
   "short": {
-   "n": 9,
-   "pnl": 1024.37
+   "n": 10,
+   "pnl": 1151.88
   }
  },
  "by_reason": {
   "take_profit": {
-   "n": 2,
-   "pnl": 4661.4
+   "n": 3,
+   "pnl": 4788.91
   },
   "managed_stop": {
    "n": 1,
@@ -38,8 +38,8 @@
    "pnl": 2738.83
   },
   "stoploss_on_exchange": {
-   "n": 3,
-   "pnl": -1536.58
+   "n": 4,
+   "pnl": -2415.6
   }
  },
  "curve": [
@@ -98,6 +98,14 @@
   [
    "2026-12-14T22:47:15Z",
    4552.01
+  ],
+  [
+   "2026-12-15T06:41:26Z",
+   4679.52
+  ],
+  [
+   "2026-12-15T08:05:14Z",
+   3800.5
   ]
  ],
  "strategies": [
@@ -181,34 +189,34 @@
    "exam": {}
   },
   {
-   "id": "demo-year-sign-v1",
-   "coin": "SIGN",
-   "name": "RSI",
-   "timeframe": "1h",
+   "id": "demo-year-dexe-v1",
+   "coin": "DEXE",
+   "name": "MACD",
+   "timeframe": "4h",
    "group": "эксперимент 12.12",
    "active": true,
    "trades": 1,
    "wins": 1,
    "win_rate": 1.0,
-   "pnl": 248.61,
+   "pnl": 127.51,
    "pf": null,
-   "best": 248.61,
-   "worst": 248.61,
-   "avg_on_margin_pct": 5.12,
-   "long": 1,
-   "short": 0,
+   "best": 127.51,
+   "worst": 127.51,
+   "avg_on_margin_pct": 44.09,
+   "long": 0,
+   "short": 1,
    "reasons": {
-    "exit_signal": 1
+    "take_profit": 1
    },
-   "first_open": "2026-12-13 10:00:04",
-   "last_close": "2026-12-13 13:00:08",
+   "first_open": "2026-12-14 16:00:11",
+   "last_close": "2026-12-15 06:41:26",
    "exam": {
-    "pf": 2.4437627098745383,
-    "win": 77.86259541984732,
-    "tpm": 11.659766081871346,
-    "dd": 9.971907130316765,
-    "trades": 131,
-    "years": 0.9363449691991786
+    "pf": 2.225236480568789,
+    "win": 42.10526315789473,
+    "tpm": 6.338191780821918,
+    "dd": 18.233578520296692,
+    "trades": 76,
+    "years": 0.999315537303217
    }
   },
   {
@@ -240,6 +248,38 @@
     "dd": 14.783294253800602,
     "trades": 149,
     "years": 0.999315537303217
+   }
+  },
+  {
+   "id": "demo-year-sign-v1",
+   "coin": "SIGN",
+   "name": "RSI",
+   "timeframe": "1h",
+   "group": "эксперимент 12.12",
+   "active": true,
+   "trades": 2,
+   "wins": 1,
+   "win_rate": 0.5,
+   "pnl": -630.41,
+   "pf": 0.28,
+   "best": 248.61,
+   "worst": -879.02,
+   "avg_on_margin_pct": -6.49,
+   "long": 2,
+   "short": 0,
+   "reasons": {
+    "exit_signal": 1,
+    "stoploss_on_exchange": 1
+   },
+   "first_open": "2026-12-13 10:00:04",
+   "last_close": "2026-12-15 08:05:14",
+   "exam": {
+    "pf": 2.4437627098745383,
+    "win": 77.86259541984732,
+    "tpm": 11.659766081871346,
+    "dd": 9.971907130316765,
+    "trades": 131,
+    "years": 0.9363449691991786
    }
   },
   {
@@ -350,10 +390,10 @@
   },
   {
    "group": "эксперимент 12.12",
-   "strategies": 2,
-   "trades": 2,
-   "pnl": 52.15,
-   "pf": 1.27,
+   "strategies": 3,
+   "trades": 4,
+   "pnl": -699.36,
+   "pf": 0.35,
    "win_rate": 0.5
   }
  ],
@@ -375,19 +415,19 @@
   {
    "week": "2026-W51",
    "from": "14.12",
-   "trades": 2,
-   "pnl": 1159.29,
-   "wins": 1
+   "trades": 4,
+   "pnl": 407.78,
+   "wins": 2
   }
  ],
  "manual": {
   "n": 0,
   "pnl": 0
  },
- "registry_trades_total": 91,
+ "registry_trades_total": 93,
  "account_equity_last": {
-  "ts": "2026-12-15T03:00",
-  "equity": 68840.402881476
+  "ts": "2026-12-15T09:50",
+  "equity": 66687.37153203599
  },
  "split_exits": [
   {
@@ -560,7 +600,64 @@
      "order_filled_timestamp": 1797088423095
     }
    ]
+  },
+  {
+   "trade_id": 103,
+   "pair": "SIGN/USDT:USDT",
+   "sleeve_id": "demo-year-sign-v1",
+   "stored": -879.01939333,
+   "raw": {
+    "profit_abs": -879.01939333,
+    "realized_profit": -879.01939333,
+    "profit_ratio": -0.18101868835230603,
+    "close_profit": -0.18101868835230603,
+    "close_profit_abs": -879.01939333,
+    "stake_amount": 1238.0,
+    "amount": 1000000.0,
+    "leverage": 7.0,
+    "open_rate": 0.008666,
+    "close_rate": 0.008434,
+    "exit_reason": "sold_on_exchange"
+   },
+   "fills": [
+    {
+     "ft_order_side": "stoploss",
+     "ft_order_tag": null,
+     "filled": 1000000.0,
+     "average": 0.008469,
+     "safe_price": 0.008469,
+     "price": 0.007638,
+     "order_filled_timestamp": 1797321905863
+    },
+    {
+     "ft_order_side": "sell",
+     "ft_order_tag": "emergency_exit",
+     "filled": 1000000.0,
+     "average": 0.008434,
+     "safe_price": 0.008434,
+     "price": 0.007578,
+     "order_filled_timestamp": 1797321914113
+    },
+    {
+     "ft_order_side": "sell",
+     "ft_order_tag": null,
+     "filled": 1000000.0,
+     "average": 0.008447,
+     "safe_price": 0.008447,
+     "price": 0.007578,
+     "order_filled_timestamp": 1797321914220
+    },
+    {
+     "ft_order_side": "sell",
+     "ft_order_tag": null,
+     "filled": 921560.0,
+     "average": 0.008447,
+     "safe_price": 0.008447,
+     "price": 0.007578,
+     "order_filled_timestamp": 1797321914341
+    }
+   ]
   }
  ],
- "run_id": "49452405710"
+ "run_id": "49513326373"
 }
