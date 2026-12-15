@@ -53,3 +53,53 @@ def test_counts_only_the_systems_trades_since_the_setup_start(tmp_path):
     assert sum(w["trades"] for w in r["weeks"]) == 3
     text = mod.report(r, "test")
     assert "Закрытых сделок: **3**" in text and "MACD / ADX" in text
+
+
+def _fill(side, filled, avg, ts, tag=None):
+    return {"ft_order_side": side, "ft_is_entry": False, "ft_order_tag": tag, "filled": filled, "average": avg,
+            "safe_price": avg, "order_filled_timestamp": ts}
+
+
+def test_exit_execution_against_the_stop_price(tmp_path):
+    """Owner, 15.12.2026: «Контроль сделок должен быть постоянным … если убыль то только чётко по правилам стратегии».
+    Every exit's pieces, seconds and – for a stop – the average exit price of all pieces against the stop's price."""
+    from aitrader.registry import Registry
+
+    mod = _load()
+    reg = Registry(tmp_path / "r.sqlite")
+    entry = {"ft_order_side": "buy", "ft_is_entry": True, "filled": 3_921_560, "average": 0.008666,
+             "order_filled_timestamp": 1797300000000}
+    sign = {"is_short": False, "stop_loss_abs": 0.00847, "exit_reason": "sold_on_exchange", "orders": [
+        entry, _fill("stoploss", 1_000_000, 0.008469, 1797321905863),
+        _fill("sell", 1_000_000, 0.008434, 1797321914113, "emergency_exit"),
+        _fill("sell", 1_000_000, 0.008447, 1797321914220), _fill("sell", 921_560, 0.008447, 1797321914341)]}
+    core = {"is_short": True, "stop_loss_abs": 0.00549, "exit_reason": "sold_on_exchange", "orders": [
+        {"ft_order_side": "sell", "ft_is_entry": True, "filled": 4_500_000, "average": 0.00563,
+         "order_filled_timestamp": 1797250000000},
+        _fill("stoploss", 810_000, 0.00549, 1797355866654), _fill("buy", 810_000, 0.00549, 1797355873689, "emergency_exit"),
+        *[_fill("buy", q, 0.00549, 1797355879000 + i) for i, q in enumerate((810_000, 810_000, 810_000, 450_000))]]}
+    mnt = {"is_short": True, "stop_loss_abs": 0.25, "exit_reason": "exit_signal",
+           "orders": [_fill("buy", 100_000, 0.2394, 1797088423095, "exit_signal")]}
+    rows = [(103, "demo-year-sign-v1", "SIGN/USDT:USDT", 0, "2026-12-15T08:05:14Z", -879.02, "stoploss_on_exchange", sign),
+            (100, "demo-year-core-v1", "CORE/USDT:USDT", 1, "2026-12-15T17:31:12Z", 610.8, "stoploss_on_exchange", core),
+            (99, "uni-eb93b51347", "MNT/USDT:USDT", 1, "2026-12-15T10:00:00Z", 1283.43, "exit_signal", mnt),
+            (98, "manual-uni-eb93b51347", "MNT/USDT:USDT", 1, "2026-12-15T11:00:00Z", -5.0, "sold_on_exchange", mnt)]
+    for tid, sid, pair, short, cd, pnl, why, raw in rows:
+        reg.upsert("live_trades", {"trade_id": tid, "sleeve_id": sid, "pair": pair, "is_short": short,
+                                   "open_date": "2026-12-14T12:00:00Z", "close_date": cd, "profit_abs": pnl,
+                                   "exit_reason": why, "raw": raw}, key="trade_id")
+    trades = [{"trade_id": t} for t in (103, 100, 99)]  # the system's trades: the manual one is not among them
+    e = mod.exit_execution(reg, trades)
+    by = {x["trade_id"]: x for x in e["trades"]}
+    assert set(by) == {103, 100, 99}
+    s = by[103]
+    assert s["pieces"] == 4 and s["bybit_pieces"] == 2 and s["seconds"] == 8.5 and s["amount"] == 3_921_560
+    assert s["beyond_stop_usd"] == pytest.approx(81.2, abs=0.1) and s["beyond_stop_pct"] == pytest.approx(0.244, abs=0.001)
+    c = by[100]
+    assert c["pieces"] == 6 and c["bybit_pieces"] == 4 and c["beyond_stop_usd"] == 0.0 and c["amount"] == 4_500_000
+    assert by[99]["stop"] is None and by[99]["beyond_stop_usd"] is None and by[99]["pieces"] == 1
+    assert e["stop_exits"] == 2 and e["split"] == 2 and e["max_pieces"] == 6 and e["worst"]["trade_id"] == 103
+    assert e["beyond_stop_usd"] == pytest.approx(81.2, abs=0.1)
+    text = mod.execution_report(e)
+    assert "## Исполнение выходов" in text and "хуже на 81,2" in text and "ровно по цене стопа" in text
+    assert "стоп на бирже" in text and "сигнал выхода" in text

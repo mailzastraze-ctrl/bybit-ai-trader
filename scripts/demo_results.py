@@ -177,8 +177,10 @@ def report(r: dict, run_id: str) -> str:
     ls += ["", "## Причины выхода", "| Причина | Сделок | Результат |", "|---|---|---|"]
     for k, v in sorted(r["by_reason"].items(), key=lambda kv: -kv[1]["n"]):
         ls.append(f"| {k} | {v['n']} | {_usd(v['pnl'])} |")
-    ls += ["", "Мало сделок — это направление, а не доказательство: у большинства стратегий их пока единицы."]
-    return "\n".join(ls) + "\n"
+    text = "\n".join(ls) + "\n"
+    if r.get("execution"):
+        text += execution_report(r["execution"])
+    return text + "\nМало сделок — это направление, а не доказательство: у большинства стратегий их пока единицы.\n"
 
 
 def split_exits(reg: Registry) -> list[dict]:
@@ -199,11 +201,98 @@ def split_exits(reg: Registry) -> list[dict]:
     return out
 
 
+# exits at a stop price the strategy set: the bot's own stop, the exchange stop, a trailing stop
+STOP_EXITS = ("stoploss_on_exchange", "stop_loss", "stoploss", "trailing_stop_loss", "managed_stop")
+REASON_WORDS = {"stoploss_on_exchange": "стоп на бирже", "stop_loss": "стоп", "stoploss": "стоп",
+                "trailing_stop_loss": "трейлинг-стоп", "managed_stop": "защитный стоп", "exit_signal": "сигнал выхода",
+                "roi": "тейк-профит", "take_profit": "тейк-профит", "custom_exit": "фиксация прибыли",
+                "time_exit": "по времени", "emergency_exit": "аварийный выход", "liquidation": "ликвидация"}
+
+
+def exit_execution(reg: Registry, trades: list[dict]) -> dict:
+    """Owner, 15.12.2026: «Контроль сделок должен быть постоянным, такого явления как ошибка ведущая к убыли быть не может,
+    если убыль то только чётко по правилам стратегии». How every closed trade of the system was filled on the way out:
+    in how many pieces (Bybit fills one market order only up to the coin's largest – MNT 50 000, SIGN 1 000 000), over how
+    many seconds, and for a stop exit the average exit price of all pieces against the stop price the strategy set
+    (`stop_loss_abs`): what the exit cost beyond the stop. Positive = worse than the stop; fees are not part of it."""
+    from aitrader.reconcile import _bots_own, _exit_fills
+    ids = {str(t.get("trade_id")) for t in trades}
+    rows = []
+    for r in reg.q("SELECT trade_id, pair, is_short, close_date, profit_abs, exit_reason, raw FROM live_trades "
+                   "ORDER BY close_date"):
+        raw = r.get("raw")
+        if str(r.get("trade_id")) not in ids or not isinstance(raw, dict):
+            continue
+        fills = _exit_fills(raw)
+        qty = sum(float(o.get("filled") or 0) for o in fills)
+        if not fills or qty <= 0:
+            continue
+        avg = sum(float(o.get("filled") or 0) * float(o.get("average") or o.get("safe_price") or 0) for o in fills) / qty
+        span = (float(fills[-1]["order_filled_timestamp"]) - float(fills[0]["order_filled_timestamp"])) / 1000
+        reason = str(r.get("exit_reason") or raw.get("exit_reason") or "?")
+        stop = float(raw.get("stop_loss_abs") or 0) if reason in STOP_EXITS else 0.0
+        short = bool(r.get("is_short") if r.get("is_short") is not None else raw.get("is_short"))
+        worse = ((avg - stop) if short else (stop - avg)) if stop > 0 else None
+        rows.append({"trade_id": r["trade_id"], "coin": _coin(r["pair"]), "side": "шорт" if short else "лонг",
+                     "closed": r.get("close_date"), "reason": reason, "pnl": round(float(r.get("profit_abs") or 0), 2),
+                     "pieces": len(fills), "bybit_pieces": sum(not _bots_own(o) for o in fills), "seconds": round(span, 1),
+                     "amount": qty, "avg_exit": round(avg, 10), "stop": stop or None,
+                     "beyond_stop_pct": round(100 * worse / stop, 3) if worse is not None else None,
+                     "beyond_stop_usd": round(worse * qty, 2) if worse is not None else None})
+    stops = [x for x in rows if x["beyond_stop_usd"] is not None]
+    split = [x for x in rows if x["pieces"] > 1]
+    return {"trades": rows, "stop_exits": len(stops),
+            "beyond_stop_usd": round(sum(x["beyond_stop_usd"] for x in stops), 2),
+            "worst": max(stops, key=lambda x: x["beyond_stop_usd"]) if stops else None,
+            "split": len(split), "max_pieces": max((x["pieces"] for x in rows), default=0),
+            "max_seconds": max((x["seconds"] for x in split), default=0.0)}
+
+
+def _price(v) -> str:
+    return "—" if not v else f"{v:.10g}".replace(".", ",")
+
+
+def _vs_stop(usd, pct=None) -> str:
+    """An exit against its stop price in plain words: worse (it cost more than the stop) or better."""
+    if usd is None:
+        return "—"
+    tail = f" ({_n(abs(pct), 2)} % цены)" if pct is not None else ""
+    if abs(usd) < 0.005:
+        return "ровно по цене стопа"
+    return (f"хуже на {_n(usd)} $" if usd > 0 else f"лучше на {_n(-usd)} $") + tail
+
+
+def execution_report(e: dict) -> str:
+    ls = ["", "## Исполнение выходов",
+          "Как закрылась каждая сделка: сколькими кусками (Bybit исполняет один рыночный ордер только до своего предела по "
+          "монете), за сколько секунд и — у выхода по стопу — средняя цена всех кусков против цены стопа, которую поставила "
+          "стратегия: «хуже» — сколько исполнение стоило сверх цены стопа (без комиссий), «лучше» — исполнено выгоднее стопа.",
+          "",
+          f"- Выходов по стопу: {e['stop_exits']}; все вместе против цены стопа: **{_vs_stop(e['beyond_stop_usd'])}**"
+          + (f"; больше всего — сделка {e['worst']['trade_id']} {e['worst']['coin']}: "
+             f"{_vs_stop(e['worst']['beyond_stop_usd'], e['worst']['beyond_stop_pct'])}."
+             if e["worst"] and e["worst"]["beyond_stop_usd"] > 0 else "."),
+          f"- Сделок, закрытых кусками: {e['split']}"
+          + (f", до {e['max_pieces']} кусков, все куски одной сделки — за {_n(e['max_seconds'], 1)} с или быстрее." if e["split"] else "."),
+          "",
+          "| Сделка | Монета | Закрыта (UTC) | Причина | Кусков (из них Bybit) | Секунд | Цена стопа | Средняя цена выхода | "
+          "Против цены стопа | Результат |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    for x in reversed(e["trades"]):
+        beyond = _vs_stop(x["beyond_stop_usd"], x["beyond_stop_pct"])
+        ls.append(f"| {x['trade_id']} | {x['coin']} {x['side']} | {str(x['closed'] or '')[:16].replace('T', ' ')} | "
+                  f"{REASON_WORDS.get(x['reason'], x['reason'])} | {x['pieces']} ({x['bybit_pieces']}) | {_n(x['seconds'], 1)} | "
+                  f"{_price(x['stop'])} | {_price(x['avg_exit'])} | {beyond} | {_usd(x['pnl'])} |")
+    return "\n".join(ls) + "\n"
+
+
 def main() -> None:
     reg_path, out_dir, run_id = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
     approvals = json.loads(APPROVALS.read_text()) if APPROVALS.exists() else {}
     reg = Registry(reg_path)
     r = build(reg, approvals)
+    start = parse_dt(r["since"])
+    r["execution"] = exit_execution(reg, perf.system_trades(reg, start))
     r["split_exits"] = split_exits(reg)
     r["run_id"] = run_id
     out_dir.mkdir(parents=True, exist_ok=True)
