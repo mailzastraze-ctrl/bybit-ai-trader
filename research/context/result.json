@@ -1,42 +1,42 @@
 {
- "generated": "2026-12-15 04:44 UTC",
+ "generated": "2026-12-15 05:01 UTC",
  "protocol": "research/context/PROTOCOL.md",
- "verdict": "нет сделок (research/stability/trades.json ещё не записан)",
+ "verdict": "мета-фильтр по контексту пользы не доказал — сделки чемпионов не фильтруем",
  "passed": false,
  "data": {
-  "coins": 12,
-  "trades": 0,
-  "strategies": 0,
+  "coins": 18,
+  "trades": 2110,
+  "strategies": 16,
   "coverage": {
-   "funding": 0,
-   "funding_z": 0,
-   "oi_1d": 0,
-   "oi_7d": 0,
-   "crowd": 0,
-   "vol_ratio": 0,
-   "mom_7d": 0,
-   "btc_7d": 0,
-   "fng": 0,
-   "dvol_z": 0
+   "funding": 100.0,
+   "funding_z": 100.0,
+   "oi_1d": 100.0,
+   "oi_7d": 100.0,
+   "crowd": 100.0,
+   "vol_ratio": 100.0,
+   "mom_7d": 100.0,
+   "btc_7d": 47.0,
+   "fng": 100.0,
+   "dvol_z": 100.0
   },
   "points": {
    "1000000MOG/USDT:USDT": {
-    "kline": 2761,
-    "funding": 2760,
-    "oi": 2760,
-    "ls": 2760
+    "kline": 5173,
+    "funding": 4683,
+    "oi": 5172,
+    "ls": 5172
    },
    "ARPA/USDT:USDT": {
-    "kline": 2761,
-    "funding": 1380,
-    "oi": 2760,
-    "ls": 2760
+    "kline": 10199,
+    "funding": 5099,
+    "oi": 10198,
+    "ls": 10198
    },
    "BNB/USDT:USDT": {
-    "kline": 2761,
-    "funding": 1380,
-    "oi": 2760,
-    "ls": 2760
+    "kline": 10803,
+    "funding": 5401,
+    "oi": 10802,
+    "ls": 10802
    },
    "BTC/USDT:USDT": {
     "kline": 2761,
@@ -44,35 +44,53 @@
     "oi": 2760,
     "ls": 2760
    },
+   "CHZ/USDT:USDT": {
+    "kline": 11159,
+    "funding": 5579,
+    "oi": 11158,
+    "ls": 11158
+   },
    "CORE/USDT:USDT": {
-    "kline": 2761,
-    "funding": 1380,
-    "oi": 2760,
-    "ls": 2760
+    "kline": 8264,
+    "funding": 4131,
+    "oi": 8263,
+    "ls": 8263
    },
    "DEXE/USDT:USDT": {
-    "kline": 2761,
-    "funding": 2908,
-    "oi": 2760,
-    "ls": 2760
+    "kline": 5083,
+    "funding": 4786,
+    "oi": 5082,
+    "ls": 5082
    },
    "MNT/USDT:USDT": {
-    "kline": 2761,
-    "funding": 1380,
-    "oi": 2760,
-    "ls": 2760
+    "kline": 7021,
+    "funding": 3511,
+    "oi": 7020,
+    "ls": 7020
+   },
+   "OG/USDT:USDT": {
+    "kline": 7229,
+    "funding": 3615,
+    "oi": 7228,
+    "ls": 7228
    },
    "RAYDIUM/USDT:USDT": {
-    "kline": 2761,
-    "funding": 2760,
-    "oi": 2760,
-    "ls": 2760
+    "kline": 5145,
+    "funding": 4411,
+    "oi": 5144,
+    "ls": 5144
    },
    "SIGN/USDT:USDT": {
-    "kline": 2761,
-    "funding": 5999,
-    "oi": 2760,
-    "ls": 2760
+    "kline": 3576,
+    "funding": 9242,
+    "oi": 3575,
+    "ls": 3575
+   },
+   "SKL/USDT:USDT": {
+    "kline": 10368,
+    "funding": 5210,
+    "oi": 10367,
+    "ls": 10367
    },
    "SOL/USDT:USDT": {
     "kline": 2761,
@@ -80,17 +98,35 @@
     "oi": 2760,
     "ls": 2760
    },
+   "SUI/USDT:USDT": {
+    "kline": 6717,
+    "funding": 3358,
+    "oi": 6716,
+    "ls": 6716
+   },
    "UMA/USDT:USDT": {
-    "kline": 2761,
-    "funding": 2760,
-    "oi": 2760,
-    "ls": 2760
+    "kline": 7295,
+    "funding": 6497,
+    "oi": 7294,
+    "ls": 7294
+   },
+   "VET/USDT:USDT": {
+    "kline": 11263,
+    "funding": 5631,
+    "oi": 11262,
+    "ls": 11261
    },
    "WAL/USDT:USDT": {
-    "kline": 2761,
-    "funding": 5855,
-    "oi": 2760,
-    "ls": 2760
+    "kline": 3592,
+    "funding": 9176,
+    "oi": 3591,
+    "ls": 3591
+   },
+   "ZEC/USDT:USDT": {
+    "kline": 10519,
+    "funding": 5259,
+    "oi": 10518,
+    "ls": 10518
    }
   },
   "fng": 3236,
@@ -98,9 +134,325 @@
   "errors": []
  },
  "test": {
-  "status": "нет сделок (research/stability/trades.json ещё не записан)"
+  "status": "есть",
+  "judged": 1950,
+  "kept": 1324,
+  "skipped": 626,
+  "mean_all": 1.357,
+  "mean_kept": 1.265,
+  "mean_skipped": 1.552,
+  "pf_all": 2.209,
+  "pf_kept": 2.08,
+  "pf_skipped": 2.521,
+  "sum_all": 2646.6,
+  "sum_kept": 1674.9,
+  "diff_ci": [
+   -0.846,
+   0.265
+  ],
+  "quarters": 15,
+  "better_quarters": 10,
+  "halves": {
+   "active": -0.244,
+   "retired": -0.317
+  },
+  "criteria": {
+   "a": false,
+   "b": false,
+   "c": true,
+   "d": false
+  },
+  "passed": false,
+  "per_quarter": [
+   {
+    "quarter": "2023-Q2",
+    "train": 160,
+    "n": 51,
+    "kept": 48,
+    "mean_all": 1.379,
+    "mean_kept": 1.554,
+    "mean_skipped": -1.427
+   },
+   {
+    "quarter": "2023-Q3",
+    "train": 211,
+    "n": 57,
+    "kept": 44,
+    "mean_all": 0.554,
+    "mean_kept": 0.692,
+    "mean_skipped": 0.086
+   },
+   {
+    "quarter": "2023-Q4",
+    "train": 267,
+    "n": 59,
+    "kept": 5,
+    "mean_all": 0.868,
+    "mean_kept": -0.732,
+    "mean_skipped": 1.016
+   },
+   {
+    "quarter": "2024-Q1",
+    "train": 326,
+    "n": 82,
+    "kept": 62,
+    "mean_all": 2.234,
+    "mean_kept": 1.353,
+    "mean_skipped": 4.964
+   },
+   {
+    "quarter": "2024-Q2",
+    "train": 407,
+    "n": 76,
+    "kept": 68,
+    "mean_all": 1.623,
+    "mean_kept": 1.901,
+    "mean_skipped": -0.741
+   },
+   {
+    "quarter": "2024-Q3",
+    "train": 485,
+    "n": 63,
+    "kept": 39,
+    "mean_all": 2.382,
+    "mean_kept": 3.853,
+    "mean_skipped": -0.009
+   },
+   {
+    "quarter": "2024-Q4",
+    "train": 547,
+    "n": 124,
+    "kept": 80,
+    "mean_all": 2.461,
+    "mean_kept": 2.079,
+    "mean_skipped": 3.156
+   },
+   {
+    "quarter": "2025-Q1",
+    "train": 670,
+    "n": 108,
+    "kept": 67,
+    "mean_all": 2.106,
+    "mean_kept": 2.536,
+    "mean_skipped": 1.404
+   },
+   {
+    "quarter": "2025-Q2",
+    "train": 780,
+    "n": 146,
+    "kept": 132,
+    "mean_all": 0.473,
+    "mean_kept": 0.485,
+    "mean_skipped": 0.361
+   },
+   {
+    "quarter": "2025-Q3",
+    "train": 924,
+    "n": 209,
+    "kept": 187,
+    "mean_all": 0.606,
+    "mean_kept": 0.702,
+    "mean_skipped": -0.21
+   },
+   {
+    "quarter": "2025-Q4",
+    "train": 1134,
+    "n": 204,
+    "kept": 76,
+    "mean_all": 2.286,
+    "mean_kept": 2.321,
+    "mean_skipped": 2.265
+   },
+   {
+    "quarter": "2026-Q1",
+    "train": 1337,
+    "n": 200,
+    "kept": 105,
+    "mean_all": 1.375,
+    "mean_kept": 0.959,
+    "mean_skipped": 1.835
+   },
+   {
+    "quarter": "2026-Q2",
+    "train": 1536,
+    "n": 191,
+    "kept": 132,
+    "mean_all": 1.257,
+    "mean_kept": 0.942,
+    "mean_skipped": 1.961
+   },
+   {
+    "quarter": "2026-Q3",
+    "train": 1727,
+    "n": 210,
+    "kept": 157,
+    "mean_all": 0.752,
+    "mean_kept": 0.779,
+    "mean_skipped": 0.672
+   },
+   {
+    "quarter": "2026-Q4",
+    "train": 1940,
+    "n": 170,
+    "kept": 122,
+    "mean_all": 0.996,
+    "mean_kept": 1.27,
+    "mean_skipped": 0.3
+   }
+  ]
  },
- "features": [],
+ "features": [
+  {
+   "feature": "funding",
+   "label": "фандинг по сделке",
+   "n": 2110,
+   "fifths": [
+    2.441,
+    1.447,
+    0.943,
+    0.925,
+    1.786
+   ],
+   "spread": -0.655,
+   "quarters_pos": 8,
+   "quarters_neg": 12
+  },
+  {
+   "feature": "funding_z",
+   "label": "фандинг к своим 30 дням",
+   "n": 2110,
+   "fifths": [
+    1.391,
+    1.328,
+    1.092,
+    1.557,
+    1.517
+   ],
+   "spread": 0.126,
+   "quarters_pos": 9,
+   "quarters_neg": 11
+  },
+  {
+   "feature": "oi_1d",
+   "label": "открытый интерес за сутки",
+   "n": 2110,
+   "fifths": [
+    1.401,
+    1.33,
+    0.955,
+    1.651,
+    1.547
+   ],
+   "spread": 0.146,
+   "quarters_pos": 13,
+   "quarters_neg": 7
+  },
+  {
+   "feature": "oi_7d",
+   "label": "открытый интерес за неделю",
+   "n": 2110,
+   "fifths": [
+    1.304,
+    1.761,
+    1.288,
+    0.979,
+    1.552
+   ],
+   "spread": 0.248,
+   "quarters_pos": 6,
+   "quarters_neg": 14
+  },
+  {
+   "feature": "crowd",
+   "label": "толпа на стороне сделки",
+   "n": 2110,
+   "fifths": [
+    1.485,
+    1.332,
+    1.08,
+    1.324,
+    1.663
+   ],
+   "spread": 0.178,
+   "quarters_pos": 11,
+   "quarters_neg": 9
+  },
+  {
+   "feature": "vol_ratio",
+   "label": "волатильность: сутки к 30 дням",
+   "n": 2110,
+   "fifths": [
+    0.983,
+    1.032,
+    1.247,
+    1.233,
+    2.389
+   ],
+   "spread": 1.406,
+   "quarters_pos": 14,
+   "quarters_neg": 6
+  },
+  {
+   "feature": "mom_7d",
+   "label": "монета за неделю по сделке",
+   "n": 2110,
+   "fifths": [
+    1.329,
+    1.082,
+    1.014,
+    1.57,
+    1.889
+   ],
+   "spread": 0.56,
+   "quarters_pos": 8,
+   "quarters_neg": 12
+  },
+  {
+   "feature": "btc_7d",
+   "label": "BTC за неделю по сделке",
+   "n": 996,
+   "fifths": [
+    1.647,
+    0.64,
+    1.106,
+    1.503,
+    1.81
+   ],
+   "spread": 0.163,
+   "quarters_pos": 4,
+   "quarters_neg": 2
+  },
+  {
+   "feature": "fng",
+   "label": "индекс страха по сделке",
+   "n": 2110,
+   "fifths": [
+    1.558,
+    1.28,
+    1.108,
+    1.348,
+    1.579
+   ],
+   "spread": 0.021,
+   "quarters_pos": 8,
+   "quarters_neg": 12
+  },
+  {
+   "feature": "dvol_z",
+   "label": "ожидаемая волатильность BTC (DVOL)",
+   "n": 2110,
+   "fifths": [
+    1.675,
+    1.091,
+    0.87,
+    1.184,
+    2.062
+   ],
+   "spread": 0.387,
+   "quarters_pos": 3,
+   "quarters_neg": 17
+  }
+ ],
  "now": {
   "coins": [
    {
