@@ -1,27 +1,27 @@
 {
  "since": "2026-12-04T18:00:00Z",
- "until": "2026-12-15T00:31:02Z",
- "days": 10.3,
+ "until": "2026-12-15T02:45:36Z",
+ "days": 10.4,
  "base": 53950.48,
- "closed": 11,
+ "closed": 13,
  "wins": 5,
- "win_rate": 0.455,
- "pnl": 7444.34,
- "pct": 13.8,
- "pf": 2.83,
+ "win_rate": 0.385,
+ "pnl": 6359.44,
+ "pct": 11.79,
+ "pf": 2.23,
  "avg_win": 2304.2,
- "avg_loss": -679.44,
- "max_dd": 1694.78,
- "max_dd_pct_of_base": 3.14,
- "trades_per_week": 7.5,
+ "avg_loss": -645.19,
+ "max_dd": 1958.68,
+ "max_dd_pct_of_base": 3.63,
+ "trades_per_week": 8.8,
  "by_side": {
   "long": {
    "n": 4,
    "pnl": 3527.64
   },
   "short": {
-   "n": 7,
-   "pnl": 3916.7
+   "n": 9,
+   "pnl": 2831.8
   }
  },
  "by_reason": {
@@ -38,8 +38,8 @@
    "pnl": 2738.83
   },
   "stoploss_on_exchange": {
-   "n": 1,
-   "pnl": 1355.75
+   "n": 3,
+   "pnl": 270.85
   }
  },
  "curve": [
@@ -76,20 +76,28 @@
    6449.11
   ],
   [
+   "2026-12-11T17:11:43Z",
+   5736.77
+  ],
+  [
    "2026-12-12T00:00:03Z",
-   6036.44
+   5324.1
+  ],
+  [
+   "2026-12-12T15:13:43Z",
+   4951.54
   ],
   [
    "2026-12-13T13:00:08Z",
-   6285.05
+   5200.15
   ],
   [
    "2026-12-14T16:00:15Z",
-   6088.6
+   5003.69
   ],
   [
    "2026-12-14T22:47:15Z",
-   7444.34
+   6359.44
   ]
  ],
  "strategies": [
@@ -235,35 +243,34 @@
    }
   },
   {
-   "id": "uni-eb93b51347",
-   "coin": "MNT",
-   "name": "MACD + ADX (MNT, архив uni-eb93b51347)",
-   "timeframe": "2h",
+   "id": "uni-70ec7b4d36",
+   "coin": "OG",
+   "name": "RSI: возврат к среднему",
+   "timeframe": "1h",
    "group": "архивный чемпион",
-   "active": true,
-   "trades": 5,
-   "wins": 1,
-   "win_rate": 0.2,
-   "pnl": -1142.07,
-   "pf": 0.56,
-   "best": 1426.48,
-   "worst": -916.35,
-   "avg_on_margin_pct": -6.3,
+   "active": false,
+   "trades": 1,
+   "wins": 0,
+   "win_rate": 0.0,
+   "pnl": -712.34,
+   "pf": 0.0,
+   "best": -712.34,
+   "worst": -712.34,
+   "avg_on_margin_pct": -14.11,
    "long": 0,
-   "short": 5,
+   "short": 1,
    "reasons": {
-    "take_profit": 1,
-    "exit_signal": 4
+    "stoploss_on_exchange": 1
    },
-   "first_open": "2026-12-04 18:00:02",
-   "last_close": "2026-12-12 00:00:03",
+   "first_open": "2026-12-11 12:00:04",
+   "last_close": "2026-12-11 17:11:43",
    "exam": {
-    "pf": 2.66124700771819,
-    "win": 47.74193548387097,
-    "tpm": 4.507116701162236,
-    "dd": 12.396544609376111,
-    "trades": 155,
-    "years": 2.868036529680365
+    "pf": 1.951,
+    "win": 67.86,
+    "tpm": 1.46,
+    "dd": 13.13,
+    "trades": 56,
+    "years": 3.19
    }
   },
   {
@@ -289,17 +296,42 @@
    "first_open": "2026-12-05 00:00:02",
    "last_close": "2026-12-05 12:55:57",
    "exam": {}
+  },
+  {
+   "id": "uni-eb93b51347",
+   "coin": "MNT",
+   "name": "MACD + ADX (MNT, архив uni-eb93b51347)",
+   "timeframe": "2h",
+   "group": "архивный чемпион",
+   "active": true,
+   "trades": 6,
+   "wins": 1,
+   "win_rate": 0.167,
+   "pnl": -1514.63,
+   "pf": 0.49,
+   "best": 1426.48,
+   "worst": -916.35,
+   "avg_on_margin_pct": -11.4,
+   "long": 0,
+   "short": 6,
+   "reasons": {
+    "take_profit": 1,
+    "exit_signal": 4,
+    "stoploss_on_exchange": 1
+   },
+   "first_open": "2026-12-04 18:00:02",
+   "last_close": "2026-12-12 15:13:43",
+   "exam": {
+    "pf": 2.66124700771819,
+    "win": 47.74193548387097,
+    "tpm": 4.507116701162236,
+    "dd": 12.396544609376111,
+    "trades": 155,
+    "years": 2.868036529680365
+   }
   }
  ],
  "groups": [
-  {
-   "group": "архивный чемпион",
-   "strategies": 2,
-   "trades": 6,
-   "pnl": 4113.17,
-   "pf": 2.6,
-   "win_rate": 0.333
-  },
   {
    "group": "снятая / вне файла допуска",
    "strategies": 3,
@@ -307,6 +339,14 @@
    "pnl": 3279.03,
    "pf": 3.5,
    "win_rate": 0.667
+  },
+  {
+   "group": "архивный чемпион",
+   "strategies": 3,
+   "trades": 8,
+   "pnl": 3028.27,
+   "pf": 1.83,
+   "win_rate": 0.25
   },
   {
    "group": "эксперимент 12.12",
@@ -328,8 +368,8 @@
   {
    "week": "2026-W50",
    "from": "07.12",
-   "trades": 7,
-   "pnl": 6170.21,
+   "trades": 9,
+   "pnl": 5085.31,
    "wins": 3
   },
   {
@@ -341,13 +381,13 @@
   }
  ],
  "manual": {
-  "n": 2,
-  "pnl": -1084.9
+  "n": 0,
+  "pnl": 0
  },
  "registry_trades_total": 91,
  "account_equity_last": {
-  "ts": "2026-12-15T00:20",
-  "equity": 69145.822121476
+  "ts": "2026-12-15T02:40",
+  "equity": 68331.63052147598
  },
- "run_id": "49429740776"
+ "run_id": "49448792410"
 }
