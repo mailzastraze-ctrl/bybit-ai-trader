@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-15 — `demo14-history.yml`: the weekly export of the archived SOL/ETHFI/XRP cards no longer fails on SOL (research)
+
+The weekly run of 14.12 19:58 UTC (49379029460) stopped at `assert doc["approved"].get(pair) in (None, sid)`: the export
+required the pair to be free or traded by the demo14 strategy itself, but SOL has traded Atlas' `atlas-sol-eff8-v1` since 13.12
+(owner), so none of the three cards' backtest histories were refreshed. The check now asks what it is meant to: the exact
+demo14 record is still in `config/demo-approvals.json` `coins`, unchanged, with `beats_luck` false (the histories are stored
+by strategy id, `eh:<id>`, so they cannot clash with Atlas' SOL). Flagged by the Claude cycle of 15.12 00:55. Workflow only:
+nothing trades, no redeploy; the roster, entries, exits, stops and gates are unchanged.
+
 ## 2026-12-15 — «Контекст рынка и мета-фильтр»: free market-context data, a pre-registered filter test, context on the control room (research)
 
 Owner, 15.12.2026: «давай запаримся и реально дадим системе все возможные данные которые могут быть полезны» … «Сделай патч и

@@ -44,8 +44,10 @@ jobs:
           configs=[]
           for cfg in candidate_rows():
               pair,tf,sid=cfg["pair"],cfg["timeframe"],cfg["id"]
-              # Archived experimental strategies still get their historical charts after removal.
-              assert doc["approved"].get(pair) in (None,sid)
+              # Archived experimental strategies still get their historical charts after removal. What the pair trades now
+              # does not matter (SOL has traded Atlas' atlas-sol-eff8-v1 since 13.12; the history is keyed by this id): the
+              # exact record must still be in the roster file's coins, unchanged, and not passed by the research gates.
+              assert sid in {r["id"] for r in doc["coins"].get(pair,[])}
               record=next(r for r in doc["coins"][pair] if r["id"]==sid)
               assert all(record[k]==v for k,v in cfg.items()) and record["beats_luck"] is False
               sym=pair.split("/")[0]+"USDT"
