@@ -209,6 +209,22 @@ REASON_WORDS = {"stoploss_on_exchange": "стоп на бирже", "stop_loss":
                 "time_exit": "по времени", "emergency_exit": "аварийный выход", "liquidation": "ликвидация"}
 
 
+def _stop_reference(raw: dict, fills: list[dict]) -> tuple[float, str | None]:
+    """The price the stop fired at. The exchange stop order's own `stop_price` when Freqtrade reports it; else, for an exit
+    filled in pieces, the first stop piece's price: after a partial exit Freqtrade recalculates the trade and moves its
+    `stop_loss_abs` next to the entry (registry 15.12.2026: SIGN #103 0.008657 at an entry of 0.008666, its stop piece
+    0.008469; MNT #96 0.2286 at 0.2279, piece 0.239; OG #94 1.449 at 1.443, piece 1.471), so that figure is no stop
+    price. With one fill nothing was recalculated and `stop_loss_abs` is the stop."""
+    stops = [o for o in fills if o.get("ft_order_side") == "stoploss"]
+    for o in stops:
+        if float(o.get("stop_price") or 0) > 0:
+            return float(o["stop_price"]), "stop_price"
+    if len(fills) > 1 and stops:
+        return float(stops[0].get("average") or stops[0].get("safe_price") or 0), "first_piece"
+    sl = float(raw.get("stop_loss_abs") or 0)
+    return (sl, "stop_loss_abs") if sl > 0 else (0.0, None)
+
+
 def exit_execution(reg: Registry, trades: list[dict]) -> dict:
     """Owner, 15.12.2026: «Контроль сделок должен быть постоянным, такого явления как ошибка ведущая к убыли быть не может,
     если убыль то только чётко по правилам стратегии». How every closed trade of the system was filled on the way out:
@@ -230,13 +246,13 @@ def exit_execution(reg: Registry, trades: list[dict]) -> dict:
         avg = sum(float(o.get("filled") or 0) * float(o.get("average") or o.get("safe_price") or 0) for o in fills) / qty
         span = (float(fills[-1]["order_filled_timestamp"]) - float(fills[0]["order_filled_timestamp"])) / 1000
         reason = str(r.get("exit_reason") or raw.get("exit_reason") or "?")
-        stop = float(raw.get("stop_loss_abs") or 0) if reason in STOP_EXITS else 0.0
+        stop, source = (_stop_reference(raw, fills) if reason in STOP_EXITS else (0.0, None))
         short = bool(r.get("is_short") if r.get("is_short") is not None else raw.get("is_short"))
         worse = ((avg - stop) if short else (stop - avg)) if stop > 0 else None
         rows.append({"trade_id": r["trade_id"], "coin": _coin(r["pair"]), "side": "шорт" if short else "лонг",
                      "closed": r.get("close_date"), "reason": reason, "pnl": round(float(r.get("profit_abs") or 0), 2),
                      "pieces": len(fills), "bybit_pieces": sum(not _bots_own(o) for o in fills), "seconds": round(span, 1),
-                     "amount": qty, "avg_exit": round(avg, 10), "stop": stop or None,
+                     "amount": qty, "avg_exit": round(avg, 10), "stop": stop or None, "stop_source": source,
                      "beyond_stop_pct": round(100 * worse / stop, 3) if worse is not None else None,
                      "beyond_stop_usd": round(worse * qty, 2) if worse is not None else None})
     stops = [x for x in rows if x["beyond_stop_usd"] is not None]
@@ -266,7 +282,10 @@ def execution_report(e: dict) -> str:
     ls = ["", "## Исполнение выходов",
           "Как закрылась каждая сделка: сколькими кусками (Bybit исполняет один рыночный ордер только до своего предела по "
           "монете), за сколько секунд и — у выхода по стопу — средняя цена всех кусков против цены стопа, которую поставила "
-          "стратегия: «хуже» — сколько исполнение стоило сверх цены стопа (без комиссий), «лучше» — исполнено выгоднее стопа.",
+          "стратегия: «хуже» — сколько исполнение стоило сверх цены стопа (без комиссий), «лучше» — исполнено выгоднее стопа. "
+          "У выхода кусками цена стопа — цена первого куска стопа на бирже (*): после первого куска Freqtrade пересчитывает "
+          "сделку и переносит свою цену стопа к цене входа, поэтому записанная в сделке цена стопа здесь не годится; "
+          "проскальзывание самого первого куска в такой сделке не видно.",
           "",
           f"- Выходов по стопу: {e['stop_exits']}; все вместе против цены стопа: **{_vs_stop(e['beyond_stop_usd'])}**"
           + (f"; больше всего — сделка {e['worst']['trade_id']} {e['worst']['coin']}: "
@@ -282,7 +301,8 @@ def execution_report(e: dict) -> str:
         beyond = _vs_stop(x["beyond_stop_usd"], x["beyond_stop_pct"])
         ls.append(f"| {x['trade_id']} | {x['coin']} {x['side']} | {str(x['closed'] or '')[:16].replace('T', ' ')} | "
                   f"{REASON_WORDS.get(x['reason'], x['reason'])} | {x['pieces']} ({x['bybit_pieces']}) | {_n(x['seconds'], 1)} | "
-                  f"{_price(x['stop'])} | {_price(x['avg_exit'])} | {beyond} | {_usd(x['pnl'])} |")
+                  f"{_price(x['stop'])}{' *' if x.get('stop_source') == 'first_piece' else ''} | {_price(x['avg_exit'])} | "
+                  f"{beyond} | {_usd(x['pnl'])} |")
     return "\n".join(ls) + "\n"
 
 

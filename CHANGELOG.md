@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-15 — «Исполнение выходов»: the stop price of an exit filled in pieces is its first stop piece (report fix)
+
+The first run of #192 (demo-results 49636066747) put the stops of the trades stopped in pieces next to their entries
+(SIGN #103 0.008657 at an entry of 0.008666, MNT #96 0.2286 at 0.2279, OG #94 1.449 at 1.443) and so reported 3 335 $
+«worse than the stop» – wrong: after a partial exit Freqtrade recalculates the trade and moves its `stop_loss_abs` next to
+the entry, so the stored figure is not the price the stop fired at (their stop pieces filled at 0.008469, 0.239, 1.471).
+The reference is now the stop order's own `stop_price` when Freqtrade reports it, else – for an exit in pieces – the first
+stop piece's price (marked * in the report; that piece's own slippage stays unseen), and `stop_loss_abs` only for a single
+fill. SIGN #103: ≈ 77 $ worse than its stop piece, as the journal's hand count (≈ 80 $). Report only, no redeploy.
+
 ## 2026-12-15 — «Исполнение выходов» in the demo results: every exit against its stop price (report, no redeploy)
 
 Owner, 15.12.2026: «Контроль сделок должен быть постоянным, такого явления как ошибка ведущая к убыли быть не может, если

@@ -69,7 +69,8 @@ def test_exit_execution_against_the_stop_price(tmp_path):
     reg = Registry(tmp_path / "r.sqlite")
     entry = {"ft_order_side": "buy", "ft_is_entry": True, "filled": 3_921_560, "average": 0.008666,
              "order_filled_timestamp": 1797300000000}
-    sign = {"is_short": False, "stop_loss_abs": 0.00847, "exit_reason": "sold_on_exchange", "orders": [
+    # the stored stop_loss_abs of a trade stopped in pieces is next to the entry (Freqtrade's recalculation), not the stop
+    sign = {"is_short": False, "stop_loss_abs": 0.008657, "exit_reason": "sold_on_exchange", "orders": [
         entry, _fill("stoploss", 1_000_000, 0.008469, 1797321905863),
         _fill("sell", 1_000_000, 0.008434, 1797321914113, "emergency_exit"),
         _fill("sell", 1_000_000, 0.008447, 1797321914220), _fill("sell", 921_560, 0.008447, 1797321914341)]}
@@ -94,12 +95,23 @@ def test_exit_execution_against_the_stop_price(tmp_path):
     assert set(by) == {103, 100, 99}
     s = by[103]
     assert s["pieces"] == 4 and s["bybit_pieces"] == 2 and s["seconds"] == 8.5 and s["amount"] == 3_921_560
-    assert s["beyond_stop_usd"] == pytest.approx(81.2, abs=0.1) and s["beyond_stop_pct"] == pytest.approx(0.244, abs=0.001)
+    assert s["stop"] == 0.008469 and s["stop_source"] == "first_piece"
+    assert s["beyond_stop_usd"] == pytest.approx(77.3, abs=0.1) and s["beyond_stop_pct"] == pytest.approx(0.233, abs=0.001)
     c = by[100]
     assert c["pieces"] == 6 and c["bybit_pieces"] == 4 and c["beyond_stop_usd"] == 0.0 and c["amount"] == 4_500_000
     assert by[99]["stop"] is None and by[99]["beyond_stop_usd"] is None and by[99]["pieces"] == 1
     assert e["stop_exits"] == 2 and e["split"] == 2 and e["max_pieces"] == 6 and e["worst"]["trade_id"] == 103
-    assert e["beyond_stop_usd"] == pytest.approx(81.2, abs=0.1)
+    assert e["beyond_stop_usd"] == pytest.approx(77.3, abs=0.1)
     text = mod.execution_report(e)
-    assert "## Исполнение выходов" in text and "хуже на 81,2" in text and "ровно по цене стопа" in text
+    assert "## Исполнение выходов" in text and "хуже на 77,27 $" in text and "ровно по цене стопа" in text
+    assert "0,008469 *" in text
     assert "стоп на бирже" in text and "сигнал выхода" in text
+
+
+def test_stop_reference_one_fill_and_the_orders_own_stop_price():
+    mod = _load()
+    one = [_fill("stoploss", 100.0, 1.3347, 1)]
+    assert mod._stop_reference({"stop_loss_abs": 1.3347}, one) == (1.3347, "stop_loss_abs")
+    two = [{**_fill("stoploss", 50.0, 0.239, 1), "stop_price": 0.2385}, _fill("buy", 50.0, 0.2406, 2)]
+    assert mod._stop_reference({"stop_loss_abs": 0.2286}, two) == (0.2385, "stop_price")
+    assert mod._stop_reference({}, [_fill("sell", 1.0, 2.0, 1, "exit_signal")]) == (0.0, None)
