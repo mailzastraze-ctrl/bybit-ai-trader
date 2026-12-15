@@ -114974,6 +114974,9736 @@
     "blend": false,
     "level": "red"
    }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-4h-116@W",
+   "pair": "W/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 3,
+    "slow": 104,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3324,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 153.17,
+    "dd": 36.58,
+    "blocks": "9/9",
+    "year": 126.73,
+    "year_dd": 32.03,
+    "year_n": 41,
+    "q": 24.66,
+    "pf": 1.71,
+    "n": 108,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-ema_cross-1h-1926@W",
+   "pair": "W/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "1h",
+   "params": {
+    "fast": 30,
+    "slow": 132,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3325,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 126.87,
+    "dd": 34.42,
+    "blocks": "10/10",
+    "year": 52.99,
+    "year_dd": 28.68,
+    "year_n": 52,
+    "q": 35.98,
+    "pf": 1.57,
+    "n": 118,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-66e4c85008",
+   "pair": "KAS/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 24,
+    "lower": 35,
+    "upper": 65,
+    "exitL": 40,
+    "exitS": 60,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3326,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 74.16,
+    "dd": 23.1,
+    "blocks": "10/10",
+    "year": 25.15,
+    "year_dd": 23.1,
+    "year_n": 12,
+    "q": 3.35,
+    "pf": 4.6,
+    "n": 42,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-481c81de1f",
+   "pair": "1000FLOKI/USDT:USDT",
+   "strategy": "external_frozen",
+   "timeframe": "6h",
+   "params": {
+    "model": "macd_adaptive_adx",
+    "fast": 24,
+    "slow": 72,
+    "signal": 6,
+    "zero": 1,
+    "adx": 40,
+    "n": 60,
+    "hold": 8
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 2,
+    "hold": 8
+   },
+   "group": "D",
+   "rank": 3327,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 52.02,
+    "dd": 14.99,
+    "blocks": "12/13",
+    "year": 43.28,
+    "year_dd": 7.71,
+    "year_n": 12,
+    "q": 2.44,
+    "pf": 4.51,
+    "n": 43,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-2h-2@KAS",
+   "pair": "KAS/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 54,
+    "slow": 148,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3328,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 62.44,
+    "dd": 21.54,
+    "blocks": "11/12",
+    "year": 41.55,
+    "year_dd": 10.72,
+    "year_n": 26,
+    "q": 0.17,
+    "pf": 2.5,
+    "n": 82,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-dae5bde1a3",
+   "pair": "T/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 10,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 40,
+    "exitS": 60,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3329,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 35.19,
+    "dd": 12.34,
+    "blocks": "11/12",
+    "year": 60.08,
+    "year_dd": 8.56,
+    "year_n": 24,
+    "q": 31.61,
+    "pf": 3.64,
+    "n": 82,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-abd25b2756",
+   "pair": "T/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 4,
+    "lower": 10,
+    "upper": 90,
+    "exitL": 40,
+    "exitS": 60,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3330,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 34.91,
+    "dd": 19.21,
+    "blocks": "11/12",
+    "year": 66.66,
+    "year_dd": 11.92,
+    "year_n": 25,
+    "q": 4.58,
+    "pf": 2.56,
+    "n": 62,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-f3e7254918",
+   "pair": "KAS/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 29,
+    "lower": 35,
+    "upper": 65,
+    "exitL": 40,
+    "exitS": 60,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3331,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 36.9,
+    "dd": 18.97,
+    "blocks": "9/10",
+    "year": 21.82,
+    "year_dd": 13.9,
+    "year_n": 9,
+    "q": 14.16,
+    "pf": 4.34,
+    "n": 27,
+    "candidate": false,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-ac9e3b9717",
+   "pair": "DYM/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 11,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 40,
+    "exitS": 60,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 0,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3332,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 29.31,
+    "dd": 15.79,
+    "blocks": "9/10",
+    "year": 22.58,
+    "year_dd": 12.11,
+    "year_n": 14,
+    "q": 2.79,
+    "pf": 10.34,
+    "n": 32,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-a7c89476a9",
+   "pair": "W/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 22,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 70,
+    "exitS": 30,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3333,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 20.99,
+    "dd": 20.92,
+    "blocks": "9/10",
+    "year": 22.44,
+    "year_dd": 20.92,
+    "year_n": 16,
+    "q": 4.72,
+    "pf": 1.73,
+    "n": 38,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-ema_cross-1h-1404@ILV",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "1h",
+   "params": {
+    "fast": 29,
+    "slow": 82,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3334,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 111.28,
+    "dd": 35.03,
+    "blocks": "17/19",
+    "year": 85.71,
+    "year_dd": 31.8,
+    "year_n": 65,
+    "q": 44.5,
+    "pf": 1.63,
+    "n": 282,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-2h-891@LPT",
+   "pair": "LPT/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 24,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3335,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 46.73,
+    "dd": 28.41,
+    "blocks": "17/19",
+    "year": 45.1,
+    "year_dd": 19.03,
+    "year_n": 33,
+    "q": 7.91,
+    "pf": 1.82,
+    "n": 154,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-2f7338ee3f",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 31,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3336,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 59.76,
+    "dd": 15.08,
+    "blocks": "8/9",
+    "year": 11.83,
+    "year_dd": 7.74,
+    "year_n": 38,
+    "q": -1.05,
+    "pf": 3.99,
+    "n": 95,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-b33b4543de",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 42,
+    "slow": 60,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3337,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 53.32,
+    "dd": 22.83,
+    "blocks": "8/9",
+    "year": 30.59,
+    "year_dd": 10.15,
+    "year_n": 14,
+    "q": 1.63,
+    "pf": 2.31,
+    "n": 32,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-6dd0afe11f",
+   "pair": "IO/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 17,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3338,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 26.9,
+    "dd": 21.7,
+    "blocks": "8/9",
+    "year": 34.12,
+    "year_dd": 9.48,
+    "year_n": 50,
+    "q": 5.94,
+    "pf": 1.67,
+    "n": 127,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-3b3e88ea4e",
+   "pair": "IO/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 29,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3339,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 8.97,
+    "dd": 11.8,
+    "blocks": "8/9",
+    "year": 15.36,
+    "year_dd": 3.34,
+    "year_n": 10,
+    "q": 1.37,
+    "pf": 1.76,
+    "n": 34,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-1c2825f3e3",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "hma_trend",
+   "timeframe": "12h",
+   "params": {
+    "len": 170
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3340,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 58.9,
+    "dd": 25.13,
+    "blocks": "15/17",
+    "year": 35,
+    "year_dd": 13.08,
+    "year_n": 12,
+    "q": 1.03,
+    "pf": 2.64,
+    "n": 54,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-8004948fbc",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 21,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 70,
+    "exitS": 30,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3341,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 164.83,
+    "dd": 24.91,
+    "blocks": "7/8",
+    "year": 36.82,
+    "year_dd": 18.65,
+    "year_n": 18,
+    "q": 3.74,
+    "pf": 3.32,
+    "n": 40,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-33b6589007",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 6,
+    "slow": 56,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3342,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 123.23,
+    "dd": 24.68,
+    "blocks": "7/8",
+    "year": 22.24,
+    "year_dd": 17.3,
+    "year_n": 23,
+    "q": 11.72,
+    "pf": 2.47,
+    "n": 53,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-a6cbaefa6d",
+   "pair": "AKT/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 10,
+    "slow": 38,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3343,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 86.13,
+    "dd": 25.36,
+    "blocks": "7/8",
+    "year": 67.67,
+    "year_dd": 20.1,
+    "year_n": 18,
+    "q": 17.79,
+    "pf": 2.56,
+    "n": 37,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-rsi_revert-1h-1189@COW",
+   "pair": "COW/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "1h",
+   "params": {
+    "len": 33,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 55,
+    "exitS": 45,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3344,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 64.67,
+    "dd": 20.66,
+    "blocks": "7/8",
+    "year": 40.88,
+    "year_dd": 12.89,
+    "year_n": 28,
+    "q": 14.22,
+    "pf": 1.81,
+    "n": 69,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-09531f09ab",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 17,
+    "slow": 72,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 3,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3345,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 60.01,
+    "dd": 19.85,
+    "blocks": "7/8",
+    "year": 12.55,
+    "year_dd": 16.17,
+    "year_n": 11,
+    "q": 12.74,
+    "pf": 3.42,
+    "n": 25,
+    "candidate": false,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-7d6296a5e0",
+   "pair": "TRB/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 16,
+    "lower": 35,
+    "upper": 65,
+    "exitL": 40,
+    "exitS": 60,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3346,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 19.8,
+    "dd": 13.09,
+    "blocks": "14/16",
+    "year": 17.52,
+    "year_dd": 5.46,
+    "year_n": 9,
+    "q": 3.81,
+    "pf": 5.18,
+    "n": 45,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-e06a104cdc",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 11,
+    "slow": 68,
+    "signal": 16,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3347,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 41.12,
+    "dd": 31.36,
+    "blocks": "14/16",
+    "year": 39.61,
+    "year_dd": 12.99,
+    "year_n": 12,
+    "q": 2.69,
+    "pf": 2.52,
+    "n": 55,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-12h-868@XCN",
+   "pair": "XCN/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 2,
+    "lower": 10,
+    "upper": 90,
+    "exitL": 55,
+    "exitS": 45,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3348,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 34.82,
+    "dd": 34.32,
+    "blocks": "13/15",
+    "year": 35.14,
+    "year_dd": 24.76,
+    "year_n": 26,
+    "q": 3.45,
+    "pf": 1.81,
+    "n": 117,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-2h-165@COW",
+   "pair": "COW/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 11,
+    "slow": 168,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3349,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 63.98,
+    "dd": 33.14,
+    "blocks": "6/7",
+    "year": 110.34,
+    "year_dd": 13.06,
+    "year_n": 23,
+    "q": 51.89,
+    "pf": 2.09,
+    "n": 55,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-8af038beeb",
+   "pair": "ARKM/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 8,
+    "lower": 20,
+    "upper": 80,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3350,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 22.29,
+    "dd": 20.19,
+    "blocks": "11/13",
+    "year": 2.77,
+    "year_dd": 11.3,
+    "year_n": 13,
+    "q": 2.13,
+    "pf": 1.99,
+    "n": 51,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-2h-907@ILV",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 22,
+    "slow": 48,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3351,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 118.29,
+    "dd": 32.62,
+    "blocks": "16/19",
+    "year": 146.43,
+    "year_dd": 23.61,
+    "year_n": 53,
+    "q": 28.6,
+    "pf": 1.9,
+    "n": 206,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-ema_cross-1h-2387@ASTR",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "1h",
+   "params": {
+    "fast": 27,
+    "slow": 78,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3352,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 121.25,
+    "dd": 37.62,
+    "blocks": "15/18",
+    "year": 69.68,
+    "year_dd": 32.1,
+    "year_n": 68,
+    "q": 34.89,
+    "pf": 1.56,
+    "n": 289,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-23deccecc8",
+   "pair": "KAS/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 28,
+    "slow": 40,
+    "signal": 8,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3353,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 67.07,
+    "dd": 24.94,
+    "blocks": "10/12",
+    "year": 56.89,
+    "year_dd": 24.94,
+    "year_n": 29,
+    "q": 50.42,
+    "pf": 2.22,
+    "n": 88,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-55343a2678",
+   "pair": "KAS/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "6h",
+   "params": {
+    "len": 21,
+    "mult": 6
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3354,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 30.48,
+    "dd": 20.24,
+    "blocks": "10/12",
+    "year": 21.88,
+    "year_dd": 12.14,
+    "year_n": 10,
+    "q": 0.06,
+    "pf": 2.25,
+    "n": 30,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "mw-zscore-6h-310",
+   "pair": "KAS/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "6h",
+   "params": {
+    "len": 200,
+    "entry": 2,
+    "exit": 1.5
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3355,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 50.85,
+    "dd": 34.09,
+    "blocks": "10/12",
+    "year": -10.02,
+    "year_dd": 34.09,
+    "year_n": 19,
+    "q": -12.56,
+    "pf": 1.6,
+    "n": 61,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-6h-342@JASMY",
+   "pair": "JASMY/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 28,
+    "slow": 68,
+    "signal": 5,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3356,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 49.54,
+    "dd": 34.73,
+    "blocks": "15/18",
+    "year": 49.85,
+    "year_dd": 15.65,
+    "year_n": 38,
+    "q": 10.66,
+    "pf": 1.57,
+    "n": 162,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-075985a859",
+   "pair": "ARKM/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 11,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 80,
+    "exitS": 20,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3357,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 31.63,
+    "dd": 24.41,
+    "blocks": "10/12",
+    "year": 34.12,
+    "year_dd": 9.41,
+    "year_n": 13,
+    "q": 12.15,
+    "pf": 2.44,
+    "n": 41,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "single-y1-forward-mw-ema_cross-4h-2953@JASMY",
+   "pair": "JASMY/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 15,
+    "slow": 90,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3358,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 55.86,
+    "dd": 60.56,
+    "blocks": "15/18",
+    "year": 81.95,
+    "year_dd": 22.19,
+    "year_n": 24,
+    "q": 21.2,
+    "pf": 1.42,
+    "n": 132,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-y1-forward-mw-rsi_revert-12h-2170@T",
+   "pair": "T/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 2,
+    "lower": 10,
+    "upper": 90,
+    "exitL": 55,
+    "exitS": 45,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3359,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 33.47,
+    "dd": 41.21,
+    "blocks": "10/12",
+    "year": 13.06,
+    "year_dd": 22.11,
+    "year_n": 26,
+    "q": 11.27,
+    "pf": 2.05,
+    "n": 90,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "gpt-sol-macd-12h",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 12,
+    "slow": 48,
+    "signal": 15,
+    "zero": 0
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3360,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 94.78,
+    "dd": 53.22,
+    "blocks": "14/17",
+    "year": 37.04,
+    "year_dd": 27.23,
+    "year_n": 35,
+    "q": -13.45,
+    "pf": 1.43,
+    "n": 158,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-cv-reverse-mw-macd-12h-42@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 8,
+    "slow": 20,
+    "signal": 8,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3361,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 27.46,
+    "dd": 48.99,
+    "blocks": "14/17",
+    "year": 125.66,
+    "year_dd": 24.87,
+    "year_n": 33,
+    "q": 39.42,
+    "pf": 1.73,
+    "n": 128,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-1b9f96d7f5",
+   "pair": "POWR/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 14,
+    "slow": 168,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3362,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 35.4,
+    "dd": 19.13,
+    "blocks": "9/11",
+    "year": 53.12,
+    "year_dd": 16.35,
+    "year_n": 12,
+    "q": 12.38,
+    "pf": 2.44,
+    "n": 39,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-292dbb6f8b",
+   "pair": "GAS/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 30,
+    "slow": 154,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3363,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 30.72,
+    "dd": 25.19,
+    "blocks": "9/11",
+    "year": 13.96,
+    "year_dd": 6.71,
+    "year_n": 8,
+    "q": 1.28,
+    "pf": 2.55,
+    "n": 30,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-78fbfd3137",
+   "pair": "ETH/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "4h",
+   "params": {
+    "len": 15,
+    "mult": 6
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3364,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 22.37,
+    "dd": 24.66,
+    "blocks": "18/22",
+    "year": 16.74,
+    "year_dd": 12.08,
+    "year_n": 13,
+    "q": 10.72,
+    "pf": 1.85,
+    "n": 82,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-c01ebbbfcd",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 12,
+    "slow": 78,
+    "signal": 10,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3365,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 66.39,
+    "dd": 35.9,
+    "blocks": "13/16",
+    "year": 129.99,
+    "year_dd": 20.06,
+    "year_n": 14,
+    "q": 32.47,
+    "pf": 2.83,
+    "n": 67,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-580ef5c4b4",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 12,
+    "slow": 78,
+    "signal": 9,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3366,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 63.12,
+    "dd": 38.27,
+    "blocks": "13/16",
+    "year": 84.87,
+    "year_dd": 19.86,
+    "year_n": 14,
+    "q": 46.56,
+    "pf": 2.77,
+    "n": 73,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-49274310b1",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 26,
+    "slow": 28,
+    "signal": 10,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3367,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 37.89,
+    "dd": 25.42,
+    "blocks": "13/16",
+    "year": 69.53,
+    "year_dd": 8.75,
+    "year_n": 12,
+    "q": 10.64,
+    "pf": 2.28,
+    "n": 56,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-13c4ab1099",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 15,
+    "slow": 62,
+    "signal": 8,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3368,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 63,
+    "dd": 43.26,
+    "blocks": "13/16",
+    "year": 146.35,
+    "year_dd": 20.06,
+    "year_n": 13,
+    "q": 37.82,
+    "pf": 2.72,
+    "n": 72,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-supertrend-2h-625@W",
+   "pair": "W/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "2h",
+   "params": {
+    "len": 34,
+    "mult": 5
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3369,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 125.72,
+    "dd": 35.46,
+    "blocks": "8/10",
+    "year": 36.41,
+    "year_dd": 34.64,
+    "year_n": 47,
+    "q": 22.06,
+    "pf": 1.38,
+    "n": 108,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-bb_revert-1h-87@W",
+   "pair": "W/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "1h",
+   "params": {
+    "len": 24,
+    "mult": 3.5
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3370,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 31.49,
+    "dd": 20.46,
+    "blocks": "8/10",
+    "year": 9.89,
+    "year_dd": 14.21,
+    "year_n": 21,
+    "q": -0.01,
+    "pf": 1.81,
+    "n": 56,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-02d5060523",
+   "pair": "W/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 6,
+    "lower": 15,
+    "upper": 85,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 3,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3371,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 18.22,
+    "dd": 12.27,
+    "blocks": "8/10",
+    "year": 0.59,
+    "year_dd": 12.27,
+    "year_n": 20,
+    "q": 0.1,
+    "pf": 2.03,
+    "n": 54,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-51fdfb526f",
+   "pair": "AUCTION/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 4,
+    "lower": 20,
+    "upper": 80,
+    "exitL": 70,
+    "exitS": 30,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3372,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 38.61,
+    "dd": 27.05,
+    "blocks": "8/10",
+    "year": 19.76,
+    "year_dd": 10.67,
+    "year_n": 13,
+    "q": 12.13,
+    "pf": 2.72,
+    "n": 37,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-ce8d16ad1d",
+   "pair": "XAI/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 50,
+    "slow": 78,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3373,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 25.82,
+    "dd": 21.81,
+    "blocks": "8/10",
+    "year": 21.62,
+    "year_dd": 21.81,
+    "year_n": 12,
+    "q": 3.89,
+    "pf": 1.97,
+    "n": 28,
+    "candidate": false,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-2f8e728a25",
+   "pair": "AUCTION/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 7,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 40,
+    "exitS": 60,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3374,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 24.36,
+    "dd": 26.55,
+    "blocks": "8/10",
+    "year": 9.64,
+    "year_dd": 10.81,
+    "year_n": 57,
+    "q": 1.59,
+    "pf": 1.54,
+    "n": 140,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "single-cv-tf-reverse-mw-macd-6h-2584@SOL",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 28,
+    "slow": 38,
+    "signal": 20,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3375,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 57.23,
+    "dd": 35.37,
+    "blocks": "15/19",
+    "year": 60.92,
+    "year_dd": 14.68,
+    "year_n": 18,
+    "q": 38.67,
+    "pf": 2.26,
+    "n": 90,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-53c3fca575",
+   "pair": "JASMY/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 9,
+    "lower": 35,
+    "upper": 65,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3376,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 15.68,
+    "dd": 29.34,
+    "blocks": "15/19",
+    "year": 7.24,
+    "year_dd": 8.46,
+    "year_n": 22,
+    "q": -1.55,
+    "pf": 1.56,
+    "n": 131,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-118d7664bd",
+   "pair": "T/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 17,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3377,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 27.95,
+    "dd": 10.59,
+    "blocks": "11/14",
+    "year": 13.71,
+    "year_dd": 7.23,
+    "year_n": 8,
+    "q": 6.96,
+    "pf": 3.26,
+    "n": 31,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-4h-124@1000000MOG",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 27,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3378,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 248.84,
+    "dd": 31.83,
+    "blocks": "7/9",
+    "year": 52.22,
+    "year_dd": 17.57,
+    "year_n": 29,
+    "q": 8.5,
+    "pf": 2.48,
+    "n": 66,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-0d068b4a52",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 37,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3379,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 148.97,
+    "dd": 22.3,
+    "blocks": "7/9",
+    "year": 10.51,
+    "year_dd": 21.19,
+    "year_n": 13,
+    "q": 13.9,
+    "pf": 3.02,
+    "n": 29,
+    "candidate": false,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-ae745456b6",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 18,
+    "mult": 3.25
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3380,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 84.72,
+    "dd": 26.21,
+    "blocks": "7/9",
+    "year": 18.5,
+    "year_dd": 19.89,
+    "year_n": 22,
+    "q": -11.91,
+    "pf": 2.74,
+    "n": 45,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-bb_revert-2h-53@1000000MOG",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 18,
+    "mult": 3.25
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3381,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 83.98,
+    "dd": 26.21,
+    "blocks": "7/9",
+    "year": 18.5,
+    "year_dd": 19.89,
+    "year_n": 22,
+    "q": -11.91,
+    "pf": 2.73,
+    "n": 45,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-b397bf29fd",
+   "pair": "POWR/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "12h",
+   "params": {
+    "len": 17,
+    "mult": 4
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3382,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 51.77,
+    "dd": 20.38,
+    "blocks": "7/9",
+    "year": 55.79,
+    "year_dd": 20.38,
+    "year_n": 12,
+    "q": 11.51,
+    "pf": 3.44,
+    "n": 24,
+    "candidate": false,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-b5b4e8be87",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 16,
+    "mult": 3.25
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3383,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 52.95,
+    "dd": 21.79,
+    "blocks": "7/9",
+    "year": 15.46,
+    "year_dd": 8.79,
+    "year_n": 16,
+    "q": 4.22,
+    "pf": 2.9,
+    "n": 34,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-468b661164",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 16,
+    "mult": 3.25
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3384,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 40.23,
+    "dd": 18.49,
+    "blocks": "7/9",
+    "year": 9.17,
+    "year_dd": 11.81,
+    "year_n": 16,
+    "q": 1.44,
+    "pf": 2.24,
+    "n": 34,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-b7b41399ec",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 20,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 75,
+    "exitS": 25,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3385,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 41.02,
+    "dd": 19.62,
+    "blocks": "7/9",
+    "year": 21.43,
+    "year_dd": 13.1,
+    "year_n": 18,
+    "q": 17.94,
+    "pf": 2.08,
+    "n": 32,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "mw-rsi_revert-6h-358",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 34,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 80,
+    "exitS": 20,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3386,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 49.91,
+    "dd": 25.94,
+    "blocks": "14/18",
+    "year": 12.47,
+    "year_dd": 21.08,
+    "year_n": 13,
+    "q": -7.37,
+    "pf": 2.08,
+    "n": 62,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-ema_cross-2h-972",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 16,
+    "slow": 30,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3387,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 72.3,
+    "dd": 38.31,
+    "blocks": "14/18",
+    "year": -8.24,
+    "year_dd": 36.93,
+    "year_n": 66,
+    "q": 18.48,
+    "pf": 1.41,
+    "n": 271,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-5299224270",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 22,
+    "slow": 154,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3388,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 31.44,
+    "dd": 17.52,
+    "blocks": "7/9",
+    "year": 11.67,
+    "year_dd": 11.76,
+    "year_n": 12,
+    "q": 4.93,
+    "pf": 2.33,
+    "n": 28,
+    "candidate": false,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-978d2a52eb",
+   "pair": "POWR/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "12h",
+   "params": {
+    "len": 21,
+    "mult": 4
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 0,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3389,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 32.65,
+    "dd": 22.16,
+    "blocks": "7/9",
+    "year": 33.15,
+    "year_dd": 20.77,
+    "year_n": 12,
+    "q": 13.45,
+    "pf": 2.5,
+    "n": 24,
+    "candidate": false,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-8e3edc8fa0",
+   "pair": "POWR/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "12h",
+   "params": {
+    "len": 12,
+    "mult": 3.75
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3390,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 33.9,
+    "dd": 23.46,
+    "blocks": "7/9",
+    "year": 24.02,
+    "year_dd": 23.46,
+    "year_n": 14,
+    "q": 13.45,
+    "pf": 2.31,
+    "n": 28,
+    "candidate": false,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "singlerev-mw-zscore-6h-187@JASMY",
+   "pair": "JASMY/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "6h",
+   "params": {
+    "len": 150,
+    "entry": 1.75,
+    "exit": 1.5
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 3,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3391,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 28.63,
+    "dd": 65.01,
+    "blocks": "14/18",
+    "year": 18.6,
+    "year_dd": 30.64,
+    "year_n": 38,
+    "q": -5.94,
+    "pf": 1.33,
+    "n": 164,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-zscore-6h-398",
+   "pair": "T/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "6h",
+   "params": {
+    "len": 30,
+    "entry": 3,
+    "exit": 0.5
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3392,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 35.73,
+    "dd": 38.08,
+    "blocks": "10/13",
+    "year": -33.83,
+    "year_dd": 37.05,
+    "year_n": 20,
+    "q": -16.07,
+    "pf": 1.33,
+    "n": 65,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-7e88b8590f",
+   "pair": "RUNE/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 3,
+    "lower": 15,
+    "upper": 85,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3393,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 32.58,
+    "dd": 14.66,
+    "blocks": "13/17",
+    "year": 14.37,
+    "year_dd": 10.99,
+    "year_n": 13,
+    "q": 8.87,
+    "pf": 3.91,
+    "n": 63,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-6e3ea6f5e2",
+   "pair": "XCN/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 18,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3394,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 33.47,
+    "dd": 18.4,
+    "blocks": "13/17",
+    "year": 15.36,
+    "year_dd": 14.24,
+    "year_n": 11,
+    "q": 11.75,
+    "pf": 4.15,
+    "n": 50,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "mw-supertrend-4h-137",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "4h",
+   "params": {
+    "len": 11,
+    "mult": 3.75
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3395,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 72.41,
+    "dd": 55.37,
+    "blocks": "13/17",
+    "year": -31.43,
+    "year_dd": 55.37,
+    "year_n": 31,
+    "q": 23.06,
+    "pf": 1.34,
+    "n": 133,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "mw-rsi_revert-12h-535",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 5,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 80,
+    "exitS": 20,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3396,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 40.43,
+    "dd": 43.31,
+    "blocks": "13/17",
+    "year": -25.12,
+    "year_dd": 43.31,
+    "year_n": 19,
+    "q": -12.55,
+    "pf": 1.46,
+    "n": 80,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-76faef610f",
+   "pair": "BOBA/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 12,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3397,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 18.49,
+    "dd": 20.93,
+    "blocks": "13/17",
+    "year": 34.32,
+    "year_dd": 9.83,
+    "year_n": 9,
+    "q": 7.6,
+    "pf": 3.18,
+    "n": 38,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-91bf2afa93",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 6,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 40,
+    "exitS": 60,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3398,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 13.8,
+    "dd": 27.13,
+    "blocks": "13/17",
+    "year": 18.13,
+    "year_dd": 8,
+    "year_n": 9,
+    "q": 1.57,
+    "pf": 2.12,
+    "n": 50,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-89352ed793",
+   "pair": "ENS/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 10,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3399,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 8.27,
+    "dd": 49.42,
+    "blocks": "13/17",
+    "year": 32.06,
+    "year_dd": 9.04,
+    "year_n": 32,
+    "q": 4.98,
+    "pf": 1.3,
+    "n": 171,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-supertrend-1h-733@COW",
+   "pair": "COW/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "1h",
+   "params": {
+    "len": 39,
+    "mult": 5.75
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3400,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 129.82,
+    "dd": 27.17,
+    "blocks": "6/8",
+    "year": 75.7,
+    "year_dd": 23.58,
+    "year_n": 78,
+    "q": 36.75,
+    "pf": 1.63,
+    "n": 153,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-ema_cross-1h-846@COW",
+   "pair": "COW/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "1h",
+   "params": {
+    "fast": 47,
+    "slow": 102,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3401,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 112.31,
+    "dd": 25.21,
+    "blocks": "6/8",
+    "year": 29.67,
+    "year_dd": 15.83,
+    "year_n": 69,
+    "q": 10.71,
+    "pf": 1.59,
+    "n": 144,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-6h-813@KAS",
+   "pair": "KAS/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 25,
+    "slow": 62,
+    "signal": 8,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3402,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 94.1,
+    "dd": 32.3,
+    "blocks": "9/12",
+    "year": 78.68,
+    "year_dd": 26.44,
+    "year_n": 28,
+    "q": 82.02,
+    "pf": 2.33,
+    "n": 91,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-485f00ad1f",
+   "pair": "AKT/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 14,
+    "slow": 26,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3403,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 73.75,
+    "dd": 26.79,
+    "blocks": "6/8",
+    "year": 69.15,
+    "year_dd": 18.65,
+    "year_n": 19,
+    "q": 29.69,
+    "pf": 2.62,
+    "n": 39,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-ema_cross-1h-1570@KAIA",
+   "pair": "KAIA/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "1h",
+   "params": {
+    "fast": 42,
+    "slow": 44,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3404,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 83.99,
+    "dd": 33.25,
+    "blocks": "6/8",
+    "year": 94.42,
+    "year_dd": 26.04,
+    "year_n": 76,
+    "q": 58.89,
+    "pf": 1.46,
+    "n": 163,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "mw-macd-6h-263",
+   "pair": "KAS/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 16,
+    "slow": 78,
+    "signal": 9,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3405,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 81,
+    "dd": 33.44,
+    "blocks": "9/12",
+    "year": 53.43,
+    "year_dd": 24.8,
+    "year_n": 32,
+    "q": 54.64,
+    "pf": 1.91,
+    "n": 100,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-1c460464d3",
+   "pair": "KAS/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 56,
+    "slow": 148,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3406,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 44.76,
+    "dd": 19.76,
+    "blocks": "9/12",
+    "year": 19.28,
+    "year_dd": 13.28,
+    "year_n": 20,
+    "q": -3.58,
+    "pf": 2.37,
+    "n": 61,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-a099843b8d",
+   "pair": "KAS/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 36,
+    "slow": 64,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3407,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 46.9,
+    "dd": 20.93,
+    "blocks": "9/12",
+    "year": 10.92,
+    "year_dd": 20.45,
+    "year_n": 20,
+    "q": -4.34,
+    "pf": 2.05,
+    "n": 61,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-12h-86@T",
+   "pair": "T/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 3,
+    "lower": 15,
+    "upper": 85,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3408,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 68.67,
+    "dd": 31.73,
+    "blocks": "9/12",
+    "year": 47.56,
+    "year_dd": 22.82,
+    "year_n": 61,
+    "q": 2.37,
+    "pf": 1.74,
+    "n": 192,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-2h-798@KAIA",
+   "pair": "KAIA/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "2h",
+   "params": {
+    "fast": 17,
+    "slow": 30,
+    "signal": 18,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3409,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 47.41,
+    "dd": 22.54,
+    "blocks": "6/8",
+    "year": 41.66,
+    "year_dd": 22.54,
+    "year_n": 72,
+    "q": 36.72,
+    "pf": 1.44,
+    "n": 140,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-9248789e66",
+   "pair": "KAS/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 27,
+    "slow": 44,
+    "signal": 13,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3410,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 41.28,
+    "dd": 19.81,
+    "blocks": "9/12",
+    "year": 10.45,
+    "year_dd": 17.86,
+    "year_n": 21,
+    "q": 8.82,
+    "pf": 1.96,
+    "n": 65,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-a3aedf9eb8",
+   "pair": "KAS/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 51,
+    "slow": 190,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3411,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 37.73,
+    "dd": 20.41,
+    "blocks": "9/12",
+    "year": 37.74,
+    "year_dd": 7.52,
+    "year_n": 16,
+    "q": 5.83,
+    "pf": 2.26,
+    "n": 60,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-macd-1h-2134@KAIA",
+   "pair": "KAIA/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "1h",
+   "params": {
+    "fast": 17,
+    "slow": 44,
+    "signal": 20,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3412,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 41.54,
+    "dd": 23.61,
+    "blocks": "6/8",
+    "year": 23.48,
+    "year_dd": 21.16,
+    "year_n": 150,
+    "q": 20.79,
+    "pf": 1.24,
+    "n": 290,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-stoch-12h-753@T",
+   "pair": "T/USDT:USDT",
+   "strategy": "stoch",
+   "timeframe": "12h",
+   "params": {
+    "k": 9,
+    "smooth": 3,
+    "dl": 5,
+    "lo": 15,
+    "hi": 85
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3413,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 81.97,
+    "dd": 47.59,
+    "blocks": "9/12",
+    "year": 144.59,
+    "year_dd": 27.88,
+    "year_n": 37,
+    "q": 12.65,
+    "pf": 2.17,
+    "n": 99,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-91dd700941",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 12,
+    "slow": 60,
+    "signal": 7,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3414,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 59.96,
+    "dd": 53.25,
+    "blocks": "12/16",
+    "year": 120.95,
+    "year_dd": 19.97,
+    "year_n": 17,
+    "q": 50.79,
+    "pf": 2.64,
+    "n": 77,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-2h-118@APT",
+   "pair": "APT/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 34,
+    "slow": 42,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3415,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 38.98,
+    "dd": 34.87,
+    "blocks": "12/16",
+    "year": 10.71,
+    "year_dd": 34.87,
+    "year_n": 69,
+    "q": 23.9,
+    "pf": 1.32,
+    "n": 247,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-f013551367",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 23,
+    "slow": 62,
+    "signal": 7,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3416,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 40.05,
+    "dd": 35.94,
+    "blocks": "12/16",
+    "year": 56.94,
+    "year_dd": 13.1,
+    "year_n": 13,
+    "q": 0.89,
+    "pf": 2.43,
+    "n": 58,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-cv-tf-reverse-mw-ema_cross-2h-2425@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 49,
+    "slow": 58,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3417,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 33.5,
+    "dd": 32.39,
+    "blocks": "15/20",
+    "year": 74.7,
+    "year_dd": 23.19,
+    "year_n": 25,
+    "q": 8.68,
+    "pf": 1.59,
+    "n": 141,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-cv-tf-forward-mw-ema_cross-2h-119@SOL",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 24,
+    "slow": 136,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3418,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 32.29,
+    "dd": 31.86,
+    "blocks": "15/20",
+    "year": 15.48,
+    "year_dd": 9.73,
+    "year_n": 37,
+    "q": 10.79,
+    "pf": 1.38,
+    "n": 206,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-646f2e8edb",
+   "pair": "KAS/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 24,
+    "slow": 174,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3419,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 24.97,
+    "dd": 25.09,
+    "blocks": "9/12",
+    "year": 29.74,
+    "year_dd": 10.26,
+    "year_n": 15,
+    "q": 5.3,
+    "pf": 1.81,
+    "n": 53,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-ema_cross-1h-273@APT",
+   "pair": "APT/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "1h",
+   "params": {
+    "fast": 33,
+    "slow": 138,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3420,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 29.73,
+    "dd": 30.63,
+    "blocks": "12/16",
+    "year": -0.11,
+    "year_dd": 29.38,
+    "year_n": 51,
+    "q": 17.71,
+    "pf": 1.29,
+    "n": 195,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-af9f9f343b",
+   "pair": "JASMY/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "12h",
+   "params": {
+    "len": 110,
+    "entry": 2.25,
+    "exit": 1.25
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 0,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3421,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 33.4,
+    "dd": 35.79,
+    "blocks": "12/16",
+    "year": 59.61,
+    "year_dd": 15.01,
+    "year_n": 9,
+    "q": 16.63,
+    "pf": 3,
+    "n": 34,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-2h-815@SOL",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 54,
+    "slow": 104,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3422,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 22.48,
+    "dd": 59.7,
+    "blocks": "15/20",
+    "year": 19.77,
+    "year_dd": 16.84,
+    "year_n": 27,
+    "q": 2.43,
+    "pf": 1.35,
+    "n": 165,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-y1-forward-mw-ema_cross-1h-1765@ILV",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "1h",
+   "params": {
+    "fast": 50,
+    "slow": 62,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3423,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 115.11,
+    "dd": 54,
+    "blocks": "14/19",
+    "year": -23.73,
+    "year_dd": 54,
+    "year_n": 60,
+    "q": 28.59,
+    "pf": 1.36,
+    "n": 246,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "single-y1-forward-mw-ema_cross-2h-1396@JASMY",
+   "pair": "JASMY/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 25,
+    "slow": 180,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3424,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 97.01,
+    "dd": 46.74,
+    "blocks": "14/19",
+    "year": 14.36,
+    "year_dd": 29.16,
+    "year_n": 27,
+    "q": 20.79,
+    "pf": 1.58,
+    "n": 133,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-d7d4b0d14d",
+   "pair": "ALGO/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 24,
+    "slow": 188,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3425,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 37.86,
+    "dd": 21.62,
+    "blocks": "14/19",
+    "year": 59.27,
+    "year_dd": 12.59,
+    "year_n": 10,
+    "q": 24.26,
+    "pf": 3.61,
+    "n": 44,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-b7340bb7cd",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 38,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 80,
+    "exitS": 20,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 3,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3426,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 32.34,
+    "dd": 21.67,
+    "blocks": "14/19",
+    "year": 12.3,
+    "year_dd": 14.29,
+    "year_n": 11,
+    "q": 5.36,
+    "pf": 2.34,
+    "n": 70,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "single-mw-macd-6h-139@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 20,
+    "slow": 34,
+    "signal": 9,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3427,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 31.55,
+    "dd": 34.94,
+    "blocks": "14/19",
+    "year": 69.17,
+    "year_dd": 20.25,
+    "year_n": 42,
+    "q": 23.7,
+    "pf": 1.45,
+    "n": 164,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-7bd65a402b",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 7,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 70,
+    "exitS": 30,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3428,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 28.51,
+    "dd": 32.24,
+    "blocks": "14/19",
+    "year": 52.2,
+    "year_dd": 9.83,
+    "year_n": 23,
+    "q": 17.85,
+    "pf": 1.72,
+    "n": 148,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-cv-tf-forward-mw-rsi_revert-6h-174@SOL",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 3,
+    "lower": 15,
+    "upper": 85,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3429,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 14.74,
+    "dd": 17.32,
+    "blocks": "14/19",
+    "year": 11.19,
+    "year_dd": 5.76,
+    "year_n": 23,
+    "q": 8.98,
+    "pf": 1.95,
+    "n": 122,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "single-cv-tf-reverse-mw-rsi_revert-2h-2429@LPT",
+   "pair": "LPT/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 29,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3430,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 30.39,
+    "dd": 38.46,
+    "blocks": "14/19",
+    "year": 8.06,
+    "year_dd": 14.39,
+    "year_n": 16,
+    "q": 3.36,
+    "pf": 1.71,
+    "n": 99,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-2f99271f5c",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 18,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 40,
+    "exitS": 60,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 0,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3431,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 14.16,
+    "dd": 24.21,
+    "blocks": "14/19",
+    "year": 40.38,
+    "year_dd": 20.13,
+    "year_n": 13,
+    "q": 18.12,
+    "pf": 1.81,
+    "n": 59,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-4h-722@ENS",
+   "pair": "ENS/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 16,
+    "lower": 35,
+    "upper": 65,
+    "exitL": 75,
+    "exitS": 25,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3432,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 26.79,
+    "dd": 47.76,
+    "blocks": "14/19",
+    "year": 21.01,
+    "year_dd": 20.19,
+    "year_n": 18,
+    "q": 19.06,
+    "pf": 1.75,
+    "n": 87,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-f28513fff4",
+   "pair": "ENS/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 8,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3433,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 16.8,
+    "dd": 30.87,
+    "blocks": "14/19",
+    "year": 16.52,
+    "year_dd": 7.29,
+    "year_n": 30,
+    "q": 3.16,
+    "pf": 1.64,
+    "n": 188,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-a7f631917f",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 7,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3434,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 16.98,
+    "dd": 54.82,
+    "blocks": "14/19",
+    "year": 18.82,
+    "year_dd": 22.91,
+    "year_n": 27,
+    "q": 12.26,
+    "pf": 1.41,
+    "n": 120,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-0bc6ef4a69",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 11,
+    "lower": 35,
+    "upper": 65,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3435,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 7.52,
+    "dd": 42.1,
+    "blocks": "14/19",
+    "year": 26.41,
+    "year_dd": 12.25,
+    "year_n": 18,
+    "q": 3.25,
+    "pf": 1.25,
+    "n": 94,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-a2a7892a6b",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 3,
+    "lower": 10,
+    "upper": 90,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3436,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 6.04,
+    "dd": 40.92,
+    "blocks": "14/19",
+    "year": 18.72,
+    "year_dd": 9.42,
+    "year_n": 31,
+    "q": 6.01,
+    "pf": 1.26,
+    "n": 129,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-edc6652508",
+   "pair": "APT/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 57,
+    "slow": 110,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3437,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 25.6,
+    "dd": 14.8,
+    "blocks": "11/15",
+    "year": 43.76,
+    "year_dd": 7.64,
+    "year_n": 6,
+    "q": 8.44,
+    "pf": 2.83,
+    "n": 31,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-3b9075119c",
+   "pair": "APT/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 4,
+    "slow": 136,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3438,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 29.98,
+    "dd": 23.62,
+    "blocks": "11/15",
+    "year": 38.93,
+    "year_dd": 12.78,
+    "year_n": 9,
+    "q": 5.56,
+    "pf": 2.25,
+    "n": 64,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-8dcfda9aeb",
+   "pair": "POWR/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 16,
+    "slow": 148,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3439,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 33.37,
+    "dd": 20.62,
+    "blocks": "8/11",
+    "year": 46.75,
+    "year_dd": 16.35,
+    "year_n": 16,
+    "q": 11.94,
+    "pf": 2.09,
+    "n": 47,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-8a1283e4bc",
+   "pair": "SUPER/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 16,
+    "lower": 35,
+    "upper": 65,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 0,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3440,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 29.4,
+    "dd": 22.92,
+    "blocks": "8/11",
+    "year": 49.68,
+    "year_dd": 13.29,
+    "year_n": 16,
+    "q": 22.9,
+    "pf": 2.13,
+    "n": 40,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-2h-250@ASTR",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 11,
+    "slow": 54,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3441,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 62.63,
+    "dd": 43.51,
+    "blocks": "13/18",
+    "year": 35.86,
+    "year_dd": 31.04,
+    "year_n": 65,
+    "q": 46.74,
+    "pf": 1.45,
+    "n": 253,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-c83d6cab67",
+   "pair": "JASMY/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 12,
+    "slow": 98,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3442,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 22.92,
+    "dd": 25.92,
+    "blocks": "13/18",
+    "year": 20.14,
+    "year_dd": 9.5,
+    "year_n": 16,
+    "q": 2.74,
+    "pf": 1.64,
+    "n": 100,
+    "candidate": true,
+    "blend": true,
+    "level": "green"
+   }
+  },
+  {
+   "id": "singlerev-mw-supertrend-2h-241@COW",
+   "pair": "COW/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "2h",
+   "params": {
+    "len": 16,
+    "mult": 3.5
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3443,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 141.22,
+    "dd": 30.26,
+    "blocks": "5/7",
+    "year": 37.23,
+    "year_dd": 30.26,
+    "year_n": 89,
+    "q": 4.83,
+    "pf": 1.39,
+    "n": 163,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-2f5b5b0675",
+   "pair": "T/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 39,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3444,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 22.14,
+    "dd": 14.2,
+    "blocks": "10/14",
+    "year": 11.17,
+    "year_dd": 10.94,
+    "year_n": 12,
+    "q": 4.67,
+    "pf": 3.17,
+    "n": 34,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "mw-macd-6h-754",
+   "pair": "XCN/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 13,
+    "slow": 42,
+    "signal": 11,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 0,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3445,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 110.9,
+    "dd": 59.58,
+    "blocks": "12/17",
+    "year": -36.49,
+    "year_dd": 50.42,
+    "year_n": 39,
+    "q": -30.21,
+    "pf": 1.33,
+    "n": 149,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "single-cv-reverse-mw-macd-12h-2076@SOL",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 15,
+    "slow": 24,
+    "signal": 13,
+    "zero": 0
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3446,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 87.44,
+    "dd": 54.79,
+    "blocks": "12/17",
+    "year": 31.92,
+    "year_dd": 27.34,
+    "year_n": 42,
+    "q": -8.68,
+    "pf": 1.52,
+    "n": 188,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-cv-tf-forward-mw-macd-12h-1402@SOL",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 19,
+    "slow": 20,
+    "signal": 6,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3447,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 48.3,
+    "dd": 32.09,
+    "blocks": "12/17",
+    "year": 71.58,
+    "year_dd": 16.88,
+    "year_n": 20,
+    "q": 24.59,
+    "pf": 1.79,
+    "n": 94,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-zscore-4h-101@ASTR",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "4h",
+   "params": {
+    "len": 50,
+    "entry": 3.25,
+    "exit": 1.25
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3448,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 38.08,
+    "dd": 28.11,
+    "blocks": "12/17",
+    "year": 27.36,
+    "year_dd": 8.93,
+    "year_n": 11,
+    "q": 13.1,
+    "pf": 2.97,
+    "n": 56,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-12h-143@SOL",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 15,
+    "slow": 18,
+    "signal": 18,
+    "zero": 0
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3449,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 71.2,
+    "dd": 54.52,
+    "blocks": "12/17",
+    "year": 58.67,
+    "year_dd": 23.33,
+    "year_n": 36,
+    "q": -5.98,
+    "pf": 1.56,
+    "n": 176,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-macd-4h-499",
+   "pair": "XCN/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 24,
+    "slow": 42,
+    "signal": 11,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3450,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 51.39,
+    "dd": 47.37,
+    "blocks": "12/17",
+    "year": -30.79,
+    "year_dd": 47.37,
+    "year_n": 46,
+    "q": -34.43,
+    "pf": 1.28,
+    "n": 184,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-9de8cd1006",
+   "pair": "BOBA/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 14,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 75,
+    "exitS": 25,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3451,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 22.11,
+    "dd": 21.38,
+    "blocks": "12/17",
+    "year": 28.43,
+    "year_dd": 12.08,
+    "year_n": 10,
+    "q": 4.08,
+    "pf": 2.25,
+    "n": 48,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-02098a97a8",
+   "pair": "XCN/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 9,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3452,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 20.93,
+    "dd": 21.16,
+    "blocks": "12/17",
+    "year": 27.08,
+    "year_dd": 12.93,
+    "year_n": 11,
+    "q": 4.48,
+    "pf": 3.36,
+    "n": 44,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "single-cv-tf-reverse-mw-ema_cross-12h-570@SOL",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "12h",
+   "params": {
+    "fast": 5,
+    "slow": 70,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3453,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 39.86,
+    "dd": 49.57,
+    "blocks": "12/17",
+    "year": 0.59,
+    "year_dd": 33.65,
+    "year_n": 22,
+    "q": 11.45,
+    "pf": 1.34,
+    "n": 106,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-90756a5d32",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 56,
+    "mult": 3.25
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3454,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 26.72,
+    "dd": 34.13,
+    "blocks": "12/17",
+    "year": 13.29,
+    "year_dd": 14.58,
+    "year_n": 11,
+    "q": 1.23,
+    "pf": 2.19,
+    "n": 45,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-cv-tf-forward-mw-rsi_revert-12h-225@SOL",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 6,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3455,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 13.42,
+    "dd": 23.52,
+    "blocks": "12/17",
+    "year": 5.4,
+    "year_dd": 19.53,
+    "year_n": 28,
+    "q": 2.5,
+    "pf": 1.48,
+    "n": 128,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-12h-250@AUCTION",
+   "pair": "AUCTION/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 38,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 3,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3456,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 71.12,
+    "dd": 25.11,
+    "blocks": "7/10",
+    "year": 0.08,
+    "year_dd": 25.11,
+    "year_n": 17,
+    "q": 5.36,
+    "pf": 2.56,
+    "n": 36,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-0e6a63d70a",
+   "pair": "ZETA/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 5,
+    "slow": 174,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3457,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 47.92,
+    "dd": 22.17,
+    "blocks": "7/10",
+    "year": 82.12,
+    "year_dd": 13.68,
+    "year_n": 7,
+    "q": 37.27,
+    "pf": 3.2,
+    "n": 32,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "mw-ema_cross-2h-705",
+   "pair": "W/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 20,
+    "slow": 66,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 3,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3458,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 99.27,
+    "dd": 46.72,
+    "blocks": "7/10",
+    "year": -0.44,
+    "year_dd": 29.02,
+    "year_n": 64,
+    "q": 23.92,
+    "pf": 1.43,
+    "n": 160,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-a7624e0035",
+   "pair": "ZETA/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 16,
+    "slow": 46,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3459,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 52.99,
+    "dd": 27.44,
+    "blocks": "7/10",
+    "year": 48.71,
+    "year_dd": 11.05,
+    "year_n": 14,
+    "q": 8.51,
+    "pf": 2.46,
+    "n": 40,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-d445b6c217",
+   "pair": "DYM/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 11,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3460,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 33.92,
+    "dd": 21.85,
+    "blocks": "7/10",
+    "year": 46.53,
+    "year_dd": 13.33,
+    "year_n": 13,
+    "q": 4.68,
+    "pf": 4.3,
+    "n": 31,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "single-cv-tf-reverse-mw-macd-2h-2995@SOL",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "2h",
+   "params": {
+    "fast": 22,
+    "slow": 46,
+    "signal": 11,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3461,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 44.55,
+    "dd": 31.24,
+    "blocks": "14/20",
+    "year": 28.18,
+    "year_dd": 20.34,
+    "year_n": 80,
+    "q": 18.53,
+    "pf": 1.32,
+    "n": 380,
+    "candidate": true,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "uni-455000c0ed",
+   "pair": "HBAR/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 16,
+    "lower": 20,
+    "upper": 80,
+    "exitL": 55,
+    "exitS": 45,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 3,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3462,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 19.9,
+    "dd": 20.79,
+    "blocks": "14/20",
+    "year": 14.29,
+    "year_dd": 5.75,
+    "year_n": 5,
+    "q": 13.03,
+    "pf": 2.52,
+    "n": 46,
+    "candidate": false,
+    "blend": false,
+    "level": "green"
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-2h-622@AUCTION",
+   "pair": "AUCTION/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "2h",
+   "params": {
+    "fast": 17,
+    "slow": 44,
+    "signal": 11,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3463,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 83.36,
+    "dd": 27.82,
+    "blocks": "9/13",
+    "year": 32.44,
+    "year_dd": 22.6,
+    "year_n": 97,
+    "q": -5.19,
+    "pf": 1.48,
+    "n": 276,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-macd-2h-728",
+   "pair": "AUCTION/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "2h",
+   "params": {
+    "fast": 18,
+    "slow": 24,
+    "signal": 19,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3464,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 95.71,
+    "dd": 37.5,
+    "blocks": "9/13",
+    "year": -15.49,
+    "year_dd": 37.5,
+    "year_n": 87,
+    "q": -4.52,
+    "pf": 1.47,
+    "n": 252,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "mw-stoch-6h-547",
+   "pair": "T/USDT:USDT",
+   "strategy": "stoch",
+   "timeframe": "6h",
+   "params": {
+    "k": 21,
+    "smooth": 5,
+    "dl": 4,
+    "lo": 20,
+    "hi": 80
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3465,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 92.86,
+    "dd": 36.69,
+    "blocks": "9/13",
+    "year": 6.64,
+    "year_dd": 35.62,
+    "year_n": 98,
+    "q": 3.2,
+    "pf": 1.34,
+    "n": 330,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-45a76bbc3e",
+   "pair": "AUCTION/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 18,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 40,
+    "exitS": 60,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3466,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 11.25,
+    "dd": 8.36,
+    "blocks": "9/13",
+    "year": -1.31,
+    "year_dd": 6.24,
+    "year_n": 9,
+    "q": -2.17,
+    "pf": 2.61,
+    "n": 29,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-9d55f76602",
+   "pair": "APT/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 30,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 80,
+    "exitS": 20,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3467,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 25.84,
+    "dd": 25.35,
+    "blocks": "9/13",
+    "year": 22.16,
+    "year_dd": 24.69,
+    "year_n": 9,
+    "q": -4.65,
+    "pf": 2.15,
+    "n": 26,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-2092750add",
+   "pair": "JASMY/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "12h",
+   "params": {
+    "len": 120,
+    "entry": 2.25,
+    "exit": 1.5
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 3,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3468,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 29.76,
+    "dd": 25.6,
+    "blocks": "11/16",
+    "year": 27.03,
+    "year_dd": 15.01,
+    "year_n": 7,
+    "q": 12.91,
+    "pf": 2.58,
+    "n": 33,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-12h-168@ASTR",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 16,
+    "slow": 46,
+    "signal": 8,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3469,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 48.04,
+    "dd": 48.85,
+    "blocks": "11/16",
+    "year": 79.7,
+    "year_dd": 12.41,
+    "year_n": 16,
+    "q": 16.64,
+    "pf": 2.16,
+    "n": 71,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-181e0ec3ae",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 26,
+    "slow": 42,
+    "signal": 17,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3470,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 22.77,
+    "dd": 27.42,
+    "blocks": "11/16",
+    "year": 21.13,
+    "year_dd": 14.16,
+    "year_n": 8,
+    "q": -6.95,
+    "pf": 1.87,
+    "n": 36,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single1h-split-mw-zscore-1h-1305@APT",
+   "pair": "APT/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "1h",
+   "params": {
+    "len": 170,
+    "entry": 3.5,
+    "exit": 0.75
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3471,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 25.76,
+    "dd": 34.64,
+    "blocks": "11/16",
+    "year": 35.21,
+    "year_dd": 13.41,
+    "year_n": 23,
+    "q": 33.51,
+    "pf": 1.7,
+    "n": 100,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-9e95d34081",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 7,
+    "slow": 74,
+    "signal": 11,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3472,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 34.76,
+    "dd": 47.68,
+    "blocks": "11/16",
+    "year": 62.67,
+    "year_dd": 11.14,
+    "year_n": 19,
+    "q": 9.62,
+    "pf": 1.84,
+    "n": 85,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-4357c69adb",
+   "pair": "ALGO/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 29,
+    "slow": 176,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3473,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 31.8,
+    "dd": 16.05,
+    "blocks": "13/19",
+    "year": 69.73,
+    "year_dd": 10.9,
+    "year_n": 8,
+    "q": 22.1,
+    "pf": 4.89,
+    "n": 30,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-rsi_revert-4h-358",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 18,
+    "lower": 35,
+    "upper": 65,
+    "exitL": 75,
+    "exitS": 25,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3474,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 46.45,
+    "dd": 33.75,
+    "blocks": "13/19",
+    "year": -18.13,
+    "year_dd": 30.62,
+    "year_n": 13,
+    "q": -7.78,
+    "pf": 1.82,
+    "n": 76,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-2h-698@JASMY",
+   "pair": "JASMY/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 7,
+    "slow": 98,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3475,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 55.33,
+    "dd": 44.1,
+    "blocks": "13/19",
+    "year": 91.49,
+    "year_dd": 21.04,
+    "year_n": 52,
+    "q": 37.26,
+    "pf": 1.76,
+    "n": 216,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-4h-519@ILV",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 24,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3476,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 31.74,
+    "dd": 31.72,
+    "blocks": "13/19",
+    "year": 35.76,
+    "year_dd": 7.23,
+    "year_n": 15,
+    "q": 8.63,
+    "pf": 2.26,
+    "n": 85,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single1h-split-mw-zscore-1h-1218@ILV",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "1h",
+   "params": {
+    "len": 160,
+    "entry": 3.25,
+    "exit": 0
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3477,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 50.5,
+    "dd": 57.29,
+    "blocks": "13/19",
+    "year": 70.14,
+    "year_dd": 14.08,
+    "year_n": 39,
+    "q": 16.47,
+    "pf": 1.9,
+    "n": 186,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-a83a9ada65",
+   "pair": "ENS/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 18,
+    "lower": 35,
+    "upper": 65,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3478,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 24.39,
+    "dd": 31.91,
+    "blocks": "13/19",
+    "year": -1.35,
+    "year_dd": 18.89,
+    "year_n": 11,
+    "q": 2.54,
+    "pf": 1.82,
+    "n": 55,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "mw-zscore-4h-969",
+   "pair": "LPT/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "4h",
+   "params": {
+    "len": 130,
+    "entry": 2.25,
+    "exit": 1.25
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3479,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 33.17,
+    "dd": 43.66,
+    "blocks": "13/19",
+    "year": 11.55,
+    "year_dd": 43.66,
+    "year_n": 34,
+    "q": 7.73,
+    "pf": 1.32,
+    "n": 144,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-c1e1da7c23",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 17,
+    "lower": 35,
+    "upper": 65,
+    "exitL": 80,
+    "exitS": 20,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3480,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 26.08,
+    "dd": 35.18,
+    "blocks": "13/19",
+    "year": -1.78,
+    "year_dd": 21.69,
+    "year_n": 14,
+    "q": 0.15,
+    "pf": 1.96,
+    "n": 85,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-a20ec414c3",
+   "pair": "ENS/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 9,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 40,
+    "exitS": 60,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3481,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 11.22,
+    "dd": 15.99,
+    "blocks": "13/19",
+    "year": 6.76,
+    "year_dd": 4.59,
+    "year_n": 18,
+    "q": 1.85,
+    "pf": 1.98,
+    "n": 129,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-3cbe2ac0a7",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 7,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 75,
+    "exitS": 25,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3482,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 18.55,
+    "dd": 28.81,
+    "blocks": "13/19",
+    "year": 22.86,
+    "year_dd": 8.07,
+    "year_n": 24,
+    "q": 2.05,
+    "pf": 1.5,
+    "n": 148,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-2h-622@ILV",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 9,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3483,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 18.6,
+    "dd": 30.51,
+    "blocks": "13/19",
+    "year": 30.84,
+    "year_dd": 6.89,
+    "year_n": 21,
+    "q": 0.93,
+    "pf": 1.62,
+    "n": 146,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-c4ea2fdc8e",
+   "pair": "YGG/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "4h",
+   "params": {
+    "len": 120,
+    "entry": 3.25,
+    "exit": 1.25
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3484,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 19.38,
+    "dd": 34.99,
+    "blocks": "13/19",
+    "year": 11.91,
+    "year_dd": 18.49,
+    "year_n": 12,
+    "q": 12.22,
+    "pf": 1.94,
+    "n": 52,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-0ce0573b99",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 36,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 55,
+    "exitS": 45,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3485,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 10.62,
+    "dd": 25.58,
+    "blocks": "13/19",
+    "year": -6.59,
+    "year_dd": 17.16,
+    "year_n": 10,
+    "q": 5.53,
+    "pf": 1.37,
+    "n": 76,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "single-cv-tf-reverse-mw-rsi_revert-4h-1473@SOL",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 31,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3486,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 16.22,
+    "dd": 43.24,
+    "blocks": "13/19",
+    "year": 37.72,
+    "year_dd": 13.84,
+    "year_n": 24,
+    "q": 0.01,
+    "pf": 1.61,
+    "n": 101,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-223ef4adb7",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 19,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 40,
+    "exitS": 60,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3487,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 10.82,
+    "dd": 31.78,
+    "blocks": "13/19",
+    "year": 40.54,
+    "year_dd": 20.13,
+    "year_n": 13,
+    "q": 18.12,
+    "pf": 1.74,
+    "n": 49,
+    "candidate": false,
+    "blend": true,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-4h-324@AUCTION",
+   "pair": "AUCTION/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 32,
+    "slow": 40,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3488,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 82.03,
+    "dd": 24.63,
+    "blocks": "8/12",
+    "year": 2.05,
+    "year_dd": 18.03,
+    "year_n": 34,
+    "q": -1.13,
+    "pf": 1.66,
+    "n": 99,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-7417d71acf",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 20,
+    "mult": 3.5
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3489,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 54.35,
+    "dd": 18.2,
+    "blocks": "6/9",
+    "year": -9.5,
+    "year_dd": 16.83,
+    "year_n": 12,
+    "q": -9.74,
+    "pf": 2.74,
+    "n": 28,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "singlerev-mw-macd-4h-827@KAS",
+   "pair": "KAS/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 26,
+    "slow": 66,
+    "signal": 20,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3490,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 67.25,
+    "dd": 24.04,
+    "blocks": "8/12",
+    "year": 28.11,
+    "year_dd": 18.81,
+    "year_n": 27,
+    "q": 27.14,
+    "pf": 2.18,
+    "n": 80,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-85450c742f",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 20,
+    "mult": 3.5
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3491,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 39.36,
+    "dd": 18.2,
+    "blocks": "6/9",
+    "year": -1,
+    "year_dd": 8.31,
+    "year_n": 12,
+    "q": -4.33,
+    "pf": 2.48,
+    "n": 28,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-2h-790@XCN",
+   "pair": "XCN/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 28,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 70,
+    "exitS": 30,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3492,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 63.29,
+    "dd": 34.88,
+    "blocks": "12/18",
+    "year": 114.6,
+    "year_dd": 14.17,
+    "year_n": 9,
+    "q": 67.32,
+    "pf": 2.56,
+    "n": 51,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-ade4f53b4f",
+   "pair": "APT/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 4,
+    "slow": 164,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3493,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 26.11,
+    "dd": 18.32,
+    "blocks": "10/15",
+    "year": 37.73,
+    "year_dd": 7.84,
+    "year_n": 9,
+    "q": 20.39,
+    "pf": 2.59,
+    "n": 50,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-6dd0d19dfb",
+   "pair": "APT/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 41,
+    "slow": 164,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3494,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 20.11,
+    "dd": 17.27,
+    "blocks": "10/15",
+    "year": 5.67,
+    "year_dd": 12.12,
+    "year_n": 4,
+    "q": 10.55,
+    "pf": 2.3,
+    "n": 29,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-2368f05fcf",
+   "pair": "WLD/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 29,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 0,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3495,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 14.95,
+    "dd": 16.18,
+    "blocks": "8/12",
+    "year": -0.48,
+    "year_dd": 16.18,
+    "year_n": 31,
+    "q": -0.95,
+    "pf": 1.5,
+    "n": 97,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "mw-supertrend-2h-458",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "2h",
+   "params": {
+    "len": 26,
+    "mult": 5.25
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3496,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 40.12,
+    "dd": 58.21,
+    "blocks": "12/18",
+    "year": -45.05,
+    "year_dd": 58.21,
+    "year_n": 39,
+    "q": -11.87,
+    "pf": 1.21,
+    "n": 170,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-ae9707f9a3",
+   "pair": "LPT/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 4,
+    "lower": 10,
+    "upper": 90,
+    "exitL": 55,
+    "exitS": 45,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3497,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 11.64,
+    "dd": 17.39,
+    "blocks": "12/18",
+    "year": 15.1,
+    "year_dd": 11.26,
+    "year_n": 14,
+    "q": 5.64,
+    "pf": 2.27,
+    "n": 42,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-4f8e219f4b",
+   "pair": "APT/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 57,
+    "slow": 170,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3498,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 14.59,
+    "dd": 27.31,
+    "blocks": "10/15",
+    "year": 9.95,
+    "year_dd": 11.51,
+    "year_n": 14,
+    "q": 0.58,
+    "pf": 1.52,
+    "n": 58,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-0e7057a370",
+   "pair": "APT/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 60,
+    "slow": 176,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3499,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 10.37,
+    "dd": 31.51,
+    "blocks": "10/15",
+    "year": 5.35,
+    "year_dd": 11.22,
+    "year_n": 14,
+    "q": 1.26,
+    "pf": 1.37,
+    "n": 55,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "gpt-apt-bb_revert-4h",
+   "pair": "APT/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 72,
+    "mult": 2.5
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3500,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 14.06,
+    "dd": 69.51,
+    "blocks": "10/15",
+    "year": 82.91,
+    "year_dd": 26.02,
+    "year_n": 23,
+    "q": 61.51,
+    "pf": 1.24,
+    "n": 115,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-83051165f0",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 4,
+    "lower": 10,
+    "upper": 90,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 3,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3501,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 3.61,
+    "dd": 22.49,
+    "blocks": "12/18",
+    "year": 10.97,
+    "year_dd": 8.32,
+    "year_n": 8,
+    "q": 1.04,
+    "pf": 1.28,
+    "n": 65,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-donchian-12h-897@LPT",
+   "pair": "LPT/USDT:USDT",
+   "strategy": "donchian",
+   "timeframe": "12h",
+   "params": {
+    "entry": 80,
+    "exit": 19
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3502,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 55.07,
+    "dd": 39.13,
+    "blocks": "11/17",
+    "year": 96.96,
+    "year_dd": 21.49,
+    "year_n": 17,
+    "q": 27.18,
+    "pf": 1.92,
+    "n": 67,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-d58a066b08",
+   "pair": "MINA/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "4h",
+   "params": {
+    "len": 40,
+    "entry": 3.5,
+    "exit": 1.5
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3503,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 20.98,
+    "dd": 19.69,
+    "blocks": "11/17",
+    "year": 19.89,
+    "year_dd": 13.53,
+    "year_n": 8,
+    "q": 9.71,
+    "pf": 2.61,
+    "n": 36,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-b47f57ef94",
+   "pair": "XCN/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 19,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3504,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 19.94,
+    "dd": 18.95,
+    "blocks": "11/17",
+    "year": 10.74,
+    "year_dd": 14.24,
+    "year_n": 10,
+    "q": 7.28,
+    "pf": 2.64,
+    "n": 42,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-bd6f82b152",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 29,
+    "slow": 50,
+    "signal": 13,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3505,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 23.4,
+    "dd": 25.12,
+    "blocks": "11/17",
+    "year": -6.95,
+    "year_dd": 14.29,
+    "year_n": 5,
+    "q": -7.88,
+    "pf": 2.22,
+    "n": 39,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-8c451d80ff",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 58,
+    "mult": 3.25
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3506,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 20.63,
+    "dd": 26.06,
+    "blocks": "11/17",
+    "year": -6.34,
+    "year_dd": 21.16,
+    "year_n": 11,
+    "q": 1.23,
+    "pf": 1.81,
+    "n": 45,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-ad0df7c6f9",
+   "pair": "RUNE/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 8,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3507,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 13.9,
+    "dd": 19.5,
+    "blocks": "11/17",
+    "year": 23.11,
+    "year_dd": 14.73,
+    "year_n": 15,
+    "q": 15.05,
+    "pf": 1.82,
+    "n": 55,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-8bd7fbeb28",
+   "pair": "DASH/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 8,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 40,
+    "exitS": 60,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3508,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 14.71,
+    "dd": 32.32,
+    "blocks": "11/17",
+    "year": 21.85,
+    "year_dd": 13.43,
+    "year_n": 29,
+    "q": 1.13,
+    "pf": 1.49,
+    "n": 148,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-cv-tf-forward-mw-macd-12h-2883@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 4,
+    "slow": 26,
+    "signal": 15,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3509,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 15.13,
+    "dd": 40.08,
+    "blocks": "11/17",
+    "year": 10.66,
+    "year_dd": 25.74,
+    "year_n": 36,
+    "q": 18.67,
+    "pf": 1.21,
+    "n": 148,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-cv-tf-reverse-mw-macd-12h-647@LPT",
+   "pair": "LPT/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 23,
+    "slow": 28,
+    "signal": 15,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3510,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 21.44,
+    "dd": 58.55,
+    "blocks": "11/17",
+    "year": 77.61,
+    "year_dd": 17.26,
+    "year_n": 13,
+    "q": 9.81,
+    "pf": 1.58,
+    "n": 53,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-a919e7c3e2",
+   "pair": "XCN/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 13,
+    "lower": 35,
+    "upper": 65,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3511,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 6.93,
+    "dd": 30.56,
+    "blocks": "11/17",
+    "year": 12.62,
+    "year_dd": 9.85,
+    "year_n": 10,
+    "q": 3.16,
+    "pf": 1.56,
+    "n": 51,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-1ea1236ee5",
+   "pair": "T/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 36,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3512,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 19.51,
+    "dd": 9.67,
+    "blocks": "9/14",
+    "year": 1.63,
+    "year_dd": 8.58,
+    "year_n": 6,
+    "q": 0.18,
+    "pf": 3.22,
+    "n": 30,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-2h-978@T",
+   "pair": "T/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 22,
+    "lower": 35,
+    "upper": 65,
+    "exitL": 70,
+    "exitS": 30,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3513,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 27.72,
+    "dd": 14.57,
+    "blocks": "9/14",
+    "year": 9.04,
+    "year_dd": 6.89,
+    "year_n": 9,
+    "q": 0.79,
+    "pf": 2.53,
+    "n": 47,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-abb2632dfd",
+   "pair": "NMR/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 51,
+    "slow": 70,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 0,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3514,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 35.33,
+    "dd": 28.58,
+    "blocks": "7/11",
+    "year": 5.04,
+    "year_dd": 14.13,
+    "year_n": 8,
+    "q": 10.77,
+    "pf": 2.96,
+    "n": 29,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-cv-tf-reverse-mw-macd-4h-2617@SOL",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 12,
+    "slow": 74,
+    "signal": 15,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3515,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 52.3,
+    "dd": 36.65,
+    "blocks": "12/19",
+    "year": 2.36,
+    "year_dd": 29.36,
+    "year_n": 42,
+    "q": 1.29,
+    "pf": 1.35,
+    "n": 205,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-cv-reverse-mw-ema_cross-4h-1346@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 5,
+    "slow": 38,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3516,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 46.71,
+    "dd": 45.95,
+    "blocks": "12/19",
+    "year": 91.23,
+    "year_dd": 30.33,
+    "year_n": 44,
+    "q": 49,
+    "pf": 1.57,
+    "n": 255,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-2fd0eb3fc1",
+   "pair": "LPT/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 8,
+    "lower": 20,
+    "upper": 80,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3517,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 17.44,
+    "dd": 18.61,
+    "blocks": "12/19",
+    "year": 15.74,
+    "year_dd": 10.26,
+    "year_n": 14,
+    "q": 5.28,
+    "pf": 1.77,
+    "n": 77,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-eaccf95e8b",
+   "pair": "ALGO/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 20,
+    "slow": 82,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 0,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3518,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 28.88,
+    "dd": 36.54,
+    "blocks": "12/19",
+    "year": 32.58,
+    "year_dd": 19.4,
+    "year_n": 30,
+    "q": 21.08,
+    "pf": 1.81,
+    "n": 130,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-a362f5acc1",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 36,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3519,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 17.49,
+    "dd": 26.32,
+    "blocks": "12/19",
+    "year": 4.12,
+    "year_dd": 20.18,
+    "year_n": 36,
+    "q": 7.87,
+    "pf": 1.46,
+    "n": 140,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-f6e3eb62de",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 19,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 70,
+    "exitS": 30,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3520,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 16.73,
+    "dd": 26.02,
+    "blocks": "12/19",
+    "year": 39.57,
+    "year_dd": 24.64,
+    "year_n": 13,
+    "q": 14.58,
+    "pf": 1.98,
+    "n": 49,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-5369970c55",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 14,
+    "lower": 30,
+    "upper": 70,
+    "exitL": 75,
+    "exitS": 25,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3521,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 19.48,
+    "dd": 41.37,
+    "blocks": "12/19",
+    "year": 15.01,
+    "year_dd": 16.4,
+    "year_n": 16,
+    "q": 10.97,
+    "pf": 1.66,
+    "n": 108,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-c3303292c6",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 19,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 0,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3522,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 12.09,
+    "dd": 26.02,
+    "blocks": "12/19",
+    "year": 31.63,
+    "year_dd": 24.64,
+    "year_n": 13,
+    "q": 14.58,
+    "pf": 1.73,
+    "n": 49,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-50f81a2c7b",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 4,
+    "lower": 10,
+    "upper": 90,
+    "exitL": 65,
+    "exitS": 35,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3523,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 5.13,
+    "dd": 42.78,
+    "blocks": "12/19",
+    "year": 20.43,
+    "year_dd": 13.36,
+    "year_n": 23,
+    "q": 12.25,
+    "pf": 1.29,
+    "n": 106,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-dafd53a437",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 22,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3524,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 4.5,
+    "dd": 46.08,
+    "blocks": "12/19",
+    "year": 17.18,
+    "year_dd": 7.72,
+    "year_n": 14,
+    "q": 0,
+    "pf": 1.25,
+    "n": 71,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-1d395c0ec2",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 10,
+    "lower": 35,
+    "upper": 65,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3525,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 3.78,
+    "dd": 56.07,
+    "blocks": "12/19",
+    "year": 42.48,
+    "year_dd": 11.65,
+    "year_n": 23,
+    "q": 8.5,
+    "pf": 1.13,
+    "n": 107,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-6h-448@1000000MOG",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 13,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 70,
+    "exitS": 30,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3526,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 312.47,
+    "dd": 26.72,
+    "blocks": "5/8",
+    "year": 16.94,
+    "year_dd": 18.84,
+    "year_n": 29,
+    "q": 16.45,
+    "pf": 2.32,
+    "n": 67,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-zscore-2h-568@KAIA",
+   "pair": "KAIA/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "2h",
+   "params": {
+    "len": 120,
+    "entry": 3.25,
+    "exit": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3527,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 56.36,
+    "dd": 15.55,
+    "blocks": "5/8",
+    "year": 28.71,
+    "year_dd": 15.55,
+    "year_n": 24,
+    "q": 9.44,
+    "pf": 1.91,
+    "n": 48,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-2h-546@KAIA",
+   "pair": "KAIA/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 18,
+    "slow": 130,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3528,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 56.67,
+    "dd": 17.67,
+    "blocks": "5/8",
+    "year": 39.38,
+    "year_dd": 12.62,
+    "year_n": 39,
+    "q": -1.38,
+    "pf": 1.79,
+    "n": 90,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single1h-split-mw-supertrend-1h-881@COW",
+   "pair": "COW/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "1h",
+   "params": {
+    "len": 46,
+    "mult": 6
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 0,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3529,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 95.91,
+    "dd": 31.93,
+    "blocks": "5/8",
+    "year": 36.83,
+    "year_dd": 21.57,
+    "year_n": 70,
+    "q": 25.07,
+    "pf": 1.84,
+    "n": 139,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-648f198d67",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 21,
+    "slow": 56,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 0,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3530,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 52.73,
+    "dd": 19.48,
+    "blocks": "5/8",
+    "year": 8.13,
+    "year_dd": 15.9,
+    "year_n": 14,
+    "q": 7.63,
+    "pf": 3.18,
+    "n": 27,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-zscore-1h-1529@KAIA",
+   "pair": "KAIA/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "1h",
+   "params": {
+    "len": 200,
+    "entry": 3.25,
+    "exit": 0.75
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3531,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 22.93,
+    "dd": 22.38,
+    "blocks": "5/8",
+    "year": 11.95,
+    "year_dd": 20.17,
+    "year_n": 37,
+    "q": 7.8,
+    "pf": 1.24,
+    "n": 71,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-zscore-2h-276",
+   "pair": "KAIA/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "2h",
+   "params": {
+    "len": 190,
+    "entry": 2,
+    "exit": 0.25
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 3,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3532,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 26.74,
+    "dd": 39.89,
+    "blocks": "5/8",
+    "year": -32.07,
+    "year_dd": 39.89,
+    "year_n": 64,
+    "q": 1.43,
+    "pf": 1.19,
+    "n": 131,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "single-cv-tf-reverse-mw-zscore-6h-375@TRB",
+   "pair": "TRB/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "6h",
+   "params": {
+    "len": 50,
+    "entry": 3.25,
+    "exit": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3533,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 23,
+    "dd": 57.53,
+    "blocks": "10/16",
+    "year": -6.05,
+    "year_dd": 19.56,
+    "year_n": 15,
+    "q": -2.32,
+    "pf": 1.47,
+    "n": 54,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-adx_di-1h-136@APT",
+   "pair": "APT/USDT:USDT",
+   "strategy": "adx_di",
+   "timeframe": "1h",
+   "params": {
+    "len": 26,
+    "thr": 25
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 0,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3534,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": -2.81,
+    "dd": 50.92,
+    "blocks": "10/16",
+    "year": 29.75,
+    "year_dd": 9.57,
+    "year_n": 18,
+    "q": 23.22,
+    "pf": 0.88,
+    "n": 121,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "mw-zscore-6h-154",
+   "pair": "TRB/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "6h",
+   "params": {
+    "len": 70,
+    "entry": 3,
+    "exit": 1.5
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3535,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": -12.27,
+    "dd": 81.49,
+    "blocks": "10/16",
+    "year": 6.28,
+    "year_dd": 35.34,
+    "year_n": 16,
+    "q": 39.85,
+    "pf": 0.79,
+    "n": 66,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "mw-stoch-12h-811",
+   "pair": "APT/USDT:USDT",
+   "strategy": "stoch",
+   "timeframe": "12h",
+   "params": {
+    "k": 16,
+    "smooth": 5,
+    "dl": 6,
+    "lo": 10,
+    "hi": 90
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3536,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 83.2,
+    "dd": 50.78,
+    "blocks": "8/13",
+    "year": 10.03,
+    "year_dd": 39.03,
+    "year_n": 22,
+    "q": -0.59,
+    "pf": 1.72,
+    "n": 75,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-rsi_revert-1h-1475@AUCTION",
+   "pair": "AUCTION/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "1h",
+   "params": {
+    "len": 7,
+    "lower": 15,
+    "upper": 85,
+    "exitL": 70,
+    "exitS": 30,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3537,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 34.46,
+    "dd": 26.73,
+    "blocks": "8/13",
+    "year": -10.07,
+    "year_dd": 20.13,
+    "year_n": 16,
+    "q": -2.8,
+    "pf": 1.77,
+    "n": 67,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-cdafc9cbc6",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "2h",
+   "params": {
+    "len": 17,
+    "mult": 5.75
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 3,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3538,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 19.83,
+    "dd": 41.19,
+    "blocks": "11/18",
+    "year": 11.91,
+    "year_dd": 12.99,
+    "year_n": 30,
+    "q": 2.8,
+    "pf": 1.53,
+    "n": 146,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-117559e209",
+   "pair": "BEAM/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 28,
+    "slow": 52,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3539,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 35.02,
+    "dd": 23.44,
+    "blocks": "6/10",
+    "year": 3.82,
+    "year_dd": 17.1,
+    "year_n": 12,
+    "q": 1.75,
+    "pf": 2.07,
+    "n": 32,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-c6c8de3dbf",
+   "pair": "APT/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 3,
+    "slow": 174,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3540,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 24.2,
+    "dd": 26.33,
+    "blocks": "9/15",
+    "year": 19.94,
+    "year_dd": 16.19,
+    "year_n": 14,
+    "q": 11.83,
+    "pf": 1.95,
+    "n": 61,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-macd-2h-290",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "2h",
+   "params": {
+    "fast": 15,
+    "slow": 40,
+    "signal": 13,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3541,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 36.76,
+    "dd": 45.45,
+    "blocks": "12/20",
+    "year": -11.04,
+    "year_dd": 30.6,
+    "year_n": 91,
+    "q": 8.77,
+    "pf": 1.19,
+    "n": 428,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "singlerev-mw-adx_di-6h-121@APT",
+   "pair": "APT/USDT:USDT",
+   "strategy": "adx_di",
+   "timeframe": "6h",
+   "params": {
+    "len": 24,
+    "thr": 20
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3542,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 23.1,
+    "dd": 29.06,
+    "blocks": "9/15",
+    "year": 40.07,
+    "year_dd": 9.65,
+    "year_n": 10,
+    "q": 0,
+    "pf": 1.94,
+    "n": 55,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-rsi_revert-1h-1184@W",
+   "pair": "W/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "1h",
+   "params": {
+    "len": 6,
+    "lower": 15,
+    "upper": 85,
+    "exitL": 75,
+    "exitS": 25,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 0,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3543,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 13.33,
+    "dd": 18.43,
+    "blocks": "6/10",
+    "year": 32.44,
+    "year_dd": 13.46,
+    "year_n": 24,
+    "q": 0.69,
+    "pf": 1.5,
+    "n": 55,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-40436dd40d",
+   "pair": "APT/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 41,
+    "slow": 118,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3544,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 17.46,
+    "dd": 24.53,
+    "blocks": "9/15",
+    "year": 28.84,
+    "year_dd": 7.38,
+    "year_n": 8,
+    "q": 11.81,
+    "pf": 1.87,
+    "n": 35,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-rsi_revert-6h-119",
+   "pair": "APT/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 16,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3545,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 28.39,
+    "dd": 45.35,
+    "blocks": "9/15",
+    "year": -33.92,
+    "year_dd": 37.52,
+    "year_n": 35,
+    "q": -11.28,
+    "pf": 1.18,
+    "n": 130,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-667660988b",
+   "pair": "HBAR/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 11,
+    "lower": 15,
+    "upper": 85,
+    "exitL": 70,
+    "exitS": 30,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3546,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 14.84,
+    "dd": 24.22,
+    "blocks": "12/20",
+    "year": 6.11,
+    "year_dd": 8.94,
+    "year_n": 8,
+    "q": 9.09,
+    "pf": 2.25,
+    "n": 50,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-bb_revert-4h-141",
+   "pair": "APT/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 34,
+    "mult": 3.25
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3547,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 27.28,
+    "dd": 48.24,
+    "blocks": "9/15",
+    "year": -3.81,
+    "year_dd": 48.24,
+    "year_n": 16,
+    "q": -13.52,
+    "pf": 1.51,
+    "n": 59,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "single-cv-tf-forward-mw-ema_cross-1h-764@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "1h",
+   "params": {
+    "fast": 60,
+    "slow": 134,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3548,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 9.97,
+    "dd": 19.54,
+    "blocks": "12/20",
+    "year": -0.39,
+    "year_dd": 19.54,
+    "year_n": 51,
+    "q": -2.19,
+    "pf": 1.17,
+    "n": 269,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-b2b9d21f18",
+   "pair": "APT/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "4h",
+   "params": {
+    "len": 140,
+    "entry": 3.25,
+    "exit": 0.25
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3549,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 12.58,
+    "dd": 49.62,
+    "blocks": "9/15",
+    "year": 32.74,
+    "year_dd": 17.67,
+    "year_n": 8,
+    "q": 6.91,
+    "pf": 1.55,
+    "n": 36,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-y1-forward-mw-rsi_revert-12h-137@AUCTION",
+   "pair": "AUCTION/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 4,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 0,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3550,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 7.44,
+    "dd": 31.98,
+    "blocks": "6/10",
+    "year": 2.78,
+    "year_dd": 13.1,
+    "year_n": 22,
+    "q": 0.45,
+    "pf": 1.25,
+    "n": 63,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-f7143f229c",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 60,
+    "mult": 3.25
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3551,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 27.52,
+    "dd": 33.39,
+    "blocks": "10/17",
+    "year": 12.5,
+    "year_dd": 14.58,
+    "year_n": 11,
+    "q": 1.23,
+    "pf": 2.23,
+    "n": 44,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-12h-386@ENS",
+   "pair": "ENS/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 13,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 55,
+    "exitS": 45,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3552,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 20.38,
+    "dd": 66.21,
+    "blocks": "10/17",
+    "year": 7.81,
+    "year_dd": 25.43,
+    "year_n": 12,
+    "q": 4.77,
+    "pf": 1.62,
+    "n": 72,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-ema_cross-4h-172",
+   "pair": "AUCTION/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 4,
+    "slow": 14,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3553,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 168.39,
+    "dd": 69.58,
+    "blocks": "7/12",
+    "year": -47.1,
+    "year_dd": 62.57,
+    "year_n": 128,
+    "q": -9.97,
+    "pf": 1.15,
+    "n": 349,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "mw-macd-6h-490",
+   "pair": "AUCTION/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 7,
+    "slow": 40,
+    "signal": 17,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3554,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 74.3,
+    "dd": 45.22,
+    "blocks": "7/12",
+    "year": -7.05,
+    "year_dd": 37.11,
+    "year_n": 40,
+    "q": 23.84,
+    "pf": 1.38,
+    "n": 121,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-8c93d3993f",
+   "pair": "KAS/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 27,
+    "slow": 74,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 0,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3555,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 16.58,
+    "dd": 22.99,
+    "blocks": "7/12",
+    "year": 3.79,
+    "year_dd": 22.99,
+    "year_n": 18,
+    "q": -4.6,
+    "pf": 1.52,
+    "n": 55,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-8e6c1ddd69",
+   "pair": "ALGO/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 24,
+    "slow": 178,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3556,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 33.68,
+    "dd": 15.16,
+    "blocks": "11/19",
+    "year": 50.89,
+    "year_dd": 11.73,
+    "year_n": 15,
+    "q": 17.76,
+    "pf": 3.15,
+    "n": 52,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-ema_cross-2h-149",
+   "pair": "JASMY/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 6,
+    "slow": 50,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3557,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 80.04,
+    "dd": 49.69,
+    "blocks": "11/19",
+    "year": -28.16,
+    "year_dd": 49.69,
+    "year_n": 87,
+    "q": -1.38,
+    "pf": 1.27,
+    "n": 328,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-e10a31b184",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 30,
+    "slow": 70,
+    "signal": 17,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3558,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 48.12,
+    "dd": 37.78,
+    "blocks": "11/19",
+    "year": 45.6,
+    "year_dd": 17.93,
+    "year_n": 17,
+    "q": 37.62,
+    "pf": 2.8,
+    "n": 79,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-a0caa85bf9",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 33,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 75,
+    "exitS": 25,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3559,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 33.22,
+    "dd": 31.34,
+    "blocks": "11/19",
+    "year": 42.9,
+    "year_dd": 10.34,
+    "year_n": 12,
+    "q": 10.97,
+    "pf": 2.5,
+    "n": 85,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-supertrend-6h-132@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "6h",
+   "params": {
+    "len": 11,
+    "mult": 2.5
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3560,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 41.95,
+    "dd": 50.48,
+    "blocks": "11/19",
+    "year": 49.42,
+    "year_dd": 26.64,
+    "year_n": 37,
+    "q": 26.33,
+    "pf": 1.43,
+    "n": 203,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-cc06022304",
+   "pair": "HBAR/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 17,
+    "slow": 26,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3561,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 20.32,
+    "dd": 35.73,
+    "blocks": "11/19",
+    "year": 14.14,
+    "year_dd": 12.54,
+    "year_n": 20,
+    "q": 6.54,
+    "pf": 1.64,
+    "n": 105,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-60a7d9d050",
+   "pair": "HBAR/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 8,
+    "slow": 58,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3562,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 21.01,
+    "dd": 40.69,
+    "blocks": "11/19",
+    "year": 9.56,
+    "year_dd": 15.78,
+    "year_n": 21,
+    "q": 4.21,
+    "pf": 1.82,
+    "n": 94,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-cv-tf-forward-mw-zscore-6h-144@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "6h",
+   "params": {
+    "len": 20,
+    "entry": 3.25,
+    "exit": 1
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3563,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 14.86,
+    "dd": 30.11,
+    "blocks": "11/19",
+    "year": 26.95,
+    "year_dd": 30.11,
+    "year_n": 9,
+    "q": -7.68,
+    "pf": 1.95,
+    "n": 28,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-cv-tf-forward-mw-ema_cross-6h-410@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 6,
+    "slow": 30,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3564,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 21.14,
+    "dd": 45.07,
+    "blocks": "11/19",
+    "year": 73.31,
+    "year_dd": 25.87,
+    "year_n": 31,
+    "q": 32.19,
+    "pf": 1.41,
+    "n": 148,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-macd-4h-317",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 4,
+    "slow": 26,
+    "signal": 13,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3565,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 16.19,
+    "dd": 50.07,
+    "blocks": "11/19",
+    "year": 2.31,
+    "year_dd": 27.26,
+    "year_n": 102,
+    "q": 13.22,
+    "pf": 1.09,
+    "n": 464,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-ema_cross-2h-641",
+   "pair": "LPT/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 25,
+    "slow": 148,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3566,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 5.55,
+    "dd": 55.02,
+    "blocks": "11/19",
+    "year": -16.62,
+    "year_dd": 32.17,
+    "year_n": 38,
+    "q": -6.74,
+    "pf": 1.05,
+    "n": 204,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "single-cv-reverse-mw-hma_trend-4h-22@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "hma_trend",
+   "timeframe": "4h",
+   "params": {
+    "len": 120
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3567,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 4.61,
+    "dd": 70.72,
+    "blocks": "11/19",
+    "year": 30.92,
+    "year_dd": 26.98,
+    "year_n": 47,
+    "q": 7.61,
+    "pf": 1.05,
+    "n": 275,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-rsi_revert-2h-546",
+   "pair": "LPT/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 17,
+    "lower": 35,
+    "upper": 65,
+    "exitL": 75,
+    "exitS": 25,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3568,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 2.99,
+    "dd": 69.4,
+    "blocks": "11/19",
+    "year": 14.54,
+    "year_dd": 19.52,
+    "year_n": 6,
+    "q": 8.52,
+    "pf": 1.06,
+    "n": 55,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-2h-933@COW",
+   "pair": "COW/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 30,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3569,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 34.92,
+    "dd": 20.57,
+    "blocks": "4/7",
+    "year": 46.45,
+    "year_dd": 15.04,
+    "year_n": 13,
+    "q": 38.82,
+    "pf": 2.17,
+    "n": 33,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-afddc870b6",
+   "pair": "ASTR/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 26,
+    "slow": 76,
+    "signal": 19,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3570,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 27.85,
+    "dd": 33.91,
+    "blocks": "9/16",
+    "year": 4.69,
+    "year_dd": 15.14,
+    "year_n": 9,
+    "q": -9.88,
+    "pf": 2.1,
+    "n": 36,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-bb_revert-1h-31@APT",
+   "pair": "APT/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "1h",
+   "params": {
+    "len": 14,
+    "mult": 3.25
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3571,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 3.85,
+    "dd": 27.08,
+    "blocks": "9/16",
+    "year": 8.4,
+    "year_dd": 7.44,
+    "year_n": 12,
+    "q": 1.46,
+    "pf": 1.21,
+    "n": 65,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-ema_cross-2h-218",
+   "pair": "1000000MOG/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "2h",
+   "params": {
+    "fast": 3,
+    "slow": 122,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 0,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3572,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 210.51,
+    "dd": 43.04,
+    "blocks": "5/9",
+    "year": -17.86,
+    "year_dd": 30.61,
+    "year_n": 72,
+    "q": -6.12,
+    "pf": 1.43,
+    "n": 169,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "mw-supertrend-6h-89",
+   "pair": "W/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "6h",
+   "params": {
+    "len": 9,
+    "mult": 2.25
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3573,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 108.45,
+    "dd": 48.83,
+    "blocks": "5/9",
+    "year": -24.62,
+    "year_dd": 48.83,
+    "year_n": 55,
+    "q": -15.17,
+    "pf": 1.21,
+    "n": 110,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "mw-zscore-4h-989",
+   "pair": "W/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "4h",
+   "params": {
+    "len": 70,
+    "entry": 3,
+    "exit": 1.25
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3574,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 42.29,
+    "dd": 59.29,
+    "blocks": "5/9",
+    "year": -49.63,
+    "year_dd": 59.29,
+    "year_n": 17,
+    "q": -27.42,
+    "pf": 1.32,
+    "n": 40,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-1df956ecb4",
+   "pair": "ENS/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 15,
+    "lower": 35,
+    "upper": 65,
+    "exitL": 55,
+    "exitS": 45,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3575,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 7.84,
+    "dd": 30.56,
+    "blocks": "10/18",
+    "year": 1.63,
+    "year_dd": 16.18,
+    "year_n": 9,
+    "q": 4.49,
+    "pf": 1.39,
+    "n": 40,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-6h-74@ENS",
+   "pair": "ENS/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 17,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 65,
+    "exitS": 35,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 4,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3576,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 8.86,
+    "dd": 70.99,
+    "blocks": "10/18",
+    "year": 5.16,
+    "year_dd": 20.39,
+    "year_n": 9,
+    "q": 2.39,
+    "pf": 1.25,
+    "n": 63,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-3d4b9081bf",
+   "pair": "ENS/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 19,
+    "lower": 40,
+    "upper": 60,
+    "exitL": 55,
+    "exitS": 45,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 0,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3577,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 3.58,
+    "dd": 47,
+    "blocks": "10/18",
+    "year": -8.15,
+    "year_dd": 17.18,
+    "year_n": 10,
+    "q": 2.59,
+    "pf": 1.13,
+    "n": 52,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "singlerev-mw-supertrend-2h-812@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "2h",
+   "params": {
+    "len": 43,
+    "mult": 4.5
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3578,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 32.18,
+    "dd": 48.98,
+    "blocks": "11/20",
+    "year": 172.86,
+    "year_dd": 28.68,
+    "year_n": 51,
+    "q": 33.73,
+    "pf": 1.86,
+    "n": 283,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single1h-reverse-mw-ema_cross-1h-595@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "1h",
+   "params": {
+    "fast": 43,
+    "slow": 196,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3579,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 29.51,
+    "dd": 51.06,
+    "blocks": "11/20",
+    "year": 40.59,
+    "year_dd": 26.03,
+    "year_n": 43,
+    "q": -6.89,
+    "pf": 1.31,
+    "n": 220,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-23f9937a83",
+   "pair": "BNB/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 14,
+    "slow": 26,
+    "signal": 3,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 3,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3580,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 30.71,
+    "dd": 32.5,
+    "blocks": "10/19",
+    "year": 51.07,
+    "year_dd": 16.26,
+    "year_n": 34,
+    "q": 39.4,
+    "pf": 1.78,
+    "n": 150,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-2689304e12",
+   "pair": "ENS/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 22,
+    "mult": 3.25
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 0,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3581,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 13.94,
+    "dd": 32.35,
+    "blocks": "10/19",
+    "year": 14.09,
+    "year_dd": 6.04,
+    "year_n": 10,
+    "q": 11.35,
+    "pf": 1.59,
+    "n": 61,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-ed7e4f68e8",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "4h",
+   "params": {
+    "len": 160,
+    "entry": 3.5,
+    "exit": 0.25
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 4,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3582,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 15.12,
+    "dd": 46.69,
+    "blocks": "10/19",
+    "year": 44.46,
+    "year_dd": 14.42,
+    "year_n": 8,
+    "q": 3.73,
+    "pf": 2.07,
+    "n": 34,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-macd-6h-227",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "6h",
+   "params": {
+    "fast": 11,
+    "slow": 30,
+    "signal": 6,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3583,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 10.26,
+    "dd": 51.21,
+    "blocks": "10/19",
+    "year": 2.11,
+    "year_dd": 27.12,
+    "year_n": 49,
+    "q": -2.84,
+    "pf": 1.07,
+    "n": 236,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "singlerev-mw-supertrend-4h-120@SOL",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "4h",
+   "params": {
+    "len": 10,
+    "mult": 4.75
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3584,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 7.99,
+    "dd": 52.8,
+    "blocks": "10/19",
+    "year": -3.57,
+    "year_dd": 14.38,
+    "year_n": 19,
+    "q": -1.07,
+    "pf": 1.28,
+    "n": 104,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-d6a52106e3",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "supertrend",
+   "timeframe": "4h",
+   "params": {
+    "len": 10,
+    "mult": 5
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3585,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 5.58,
+    "dd": 56.03,
+    "blocks": "10/19",
+    "year": -5.89,
+    "year_dd": 16.27,
+    "year_n": 19,
+    "q": 0.08,
+    "pf": 1.21,
+    "n": 100,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "singlerev-mw-rsi_revert-6h-867@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 11,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 65,
+    "exitS": 35,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3586,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 7.2,
+    "dd": 78.42,
+    "blocks": "10/19",
+    "year": 71.83,
+    "year_dd": 18.21,
+    "year_n": 26,
+    "q": 27.79,
+    "pf": 1.16,
+    "n": 156,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "single-cv-tf-forward-mw-macd-2h-2096@SOL",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "2h",
+   "params": {
+    "fast": 11,
+    "slow": 74,
+    "signal": 14,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 2,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3587,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 44.88,
+    "dd": 44.54,
+    "blocks": "10/20",
+    "year": -17.31,
+    "year_dd": 39.4,
+    "year_n": 111,
+    "q": 6.61,
+    "pf": 1.17,
+    "n": 479,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-ae1179433a",
+   "pair": "T/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "4h",
+   "params": {
+    "len": 30,
+    "entry": 3.5,
+    "exit": 0.25
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3588,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 14.09,
+    "dd": 17.33,
+    "blocks": "7/14",
+    "year": 6.78,
+    "year_dd": 14.24,
+    "year_n": 9,
+    "q": -9.76,
+    "pf": 1.69,
+    "n": 34,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "mw-macd-2h-963",
+   "pair": "KAIA/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "2h",
+   "params": {
+    "fast": 26,
+    "slow": 50,
+    "signal": 9,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 0,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3589,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 24.2,
+    "dd": 38.29,
+    "blocks": "4/8",
+    "year": -12.34,
+    "year_dd": 38.29,
+    "year_n": 81,
+    "q": 14.18,
+    "pf": 1.18,
+    "n": 161,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "mw-rsi_revert-12h-16",
+   "pair": "JASMY/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 4,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 65,
+    "exitS": 35,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3590,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 22.46,
+    "dd": 55.55,
+    "blocks": "8/16",
+    "year": -53.82,
+    "year_dd": 55.52,
+    "year_n": 21,
+    "q": -33.07,
+    "pf": 1.19,
+    "n": 86,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "single-cv-tf-forward-mw-zscore-2h-765@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "2h",
+   "params": {
+    "len": 100,
+    "entry": 3.5,
+    "exit": 0.5
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 1.5,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3591,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 14.86,
+    "dd": 46.61,
+    "blocks": "10/20",
+    "year": -20.82,
+    "year_dd": 44.28,
+    "year_n": 20,
+    "q": 17.29,
+    "pf": 1.33,
+    "n": 72,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-5ab762d51e",
+   "pair": "JASMY/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 52,
+    "slow": 164,
+    "trend": 400
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 0,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3592,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 8.12,
+    "dd": 36.04,
+    "blocks": "9/18",
+    "year": 43.2,
+    "year_dd": 8.98,
+    "year_n": 9,
+    "q": 15,
+    "pf": 1.8,
+    "n": 36,
+    "candidate": false,
+    "blend": false,
+    "level": "yellow"
+   }
+  },
+  {
+   "id": "uni-558dac995e",
+   "pair": "ENS/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 20,
+    "mult": 3.5
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 0,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3593,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 8.88,
+    "dd": 24.95,
+    "blocks": "9/19",
+    "year": -6.56,
+    "year_dd": 16.47,
+    "year_n": 9,
+    "q": 4.02,
+    "pf": 1.44,
+    "n": 49,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-6h-908@XCN",
+   "pair": "XCN/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 18,
+    "slow": 30,
+    "trend": 350
+   },
+   "exits": {
+    "sl": 2.5,
+    "tp": 0,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3594,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 31.2,
+    "dd": 46.82,
+    "blocks": "8/17",
+    "year": -5.52,
+    "year_dd": 35.83,
+    "year_n": 16,
+    "q": 11.83,
+    "pf": 1.82,
+    "n": 62,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-8f83446ebb",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 23,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 45,
+    "exitS": 55,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 3,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3595,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 6.8,
+    "dd": 19.57,
+    "blocks": "8/17",
+    "year": -1.57,
+    "year_dd": 6.09,
+    "year_n": 4,
+    "q": 1.12,
+    "pf": 2.3,
+    "n": 34,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "singlerev-mw-ema_cross-6h-867@APT",
+   "pair": "APT/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "6h",
+   "params": {
+    "fast": 17,
+    "slow": 200,
+    "trend": 0
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3596,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 22.3,
+    "dd": 21,
+    "blocks": "7/15",
+    "year": 19.05,
+    "year_dd": 11.76,
+    "year_n": 8,
+    "q": 8.18,
+    "pf": 2.26,
+    "n": 43,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "mw-macd-12h-731",
+   "pair": "XCN/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "12h",
+   "params": {
+    "fast": 26,
+    "slow": 80,
+    "signal": 4,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3597,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 28.8,
+    "dd": 55.83,
+    "blocks": "7/15",
+    "year": -23.08,
+    "year_dd": 55.83,
+    "year_n": 25,
+    "q": 37.82,
+    "pf": 1.38,
+    "n": 76,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-e0b519928d",
+   "pair": "APT/USDT:USDT",
+   "strategy": "ema_cross",
+   "timeframe": "4h",
+   "params": {
+    "fast": 58,
+    "slow": 190,
+    "trend": 300
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 2,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3598,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 8.77,
+    "dd": 31.84,
+    "blocks": "7/15",
+    "year": 9.75,
+    "year_dd": 14.45,
+    "year_n": 10,
+    "q": 2.2,
+    "pf": 1.34,
+    "n": 47,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "singlerev-mw-bb_revert-4h-197@LPT",
+   "pair": "LPT/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 44,
+    "mult": 3.5
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3599,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 15.36,
+    "dd": 21.46,
+    "blocks": "8/19",
+    "year": 16.41,
+    "year_dd": 9.24,
+    "year_n": 9,
+    "q": -7.31,
+    "pf": 1.71,
+    "n": 52,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "single-cv-reverse-mw-bb_revert-4h-230@LPT",
+   "pair": "LPT/USDT:USDT",
+   "strategy": "bb_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 50,
+    "mult": 3.5
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 1.5,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3600,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 16.74,
+    "dd": 24.08,
+    "blocks": "8/19",
+    "year": 12.09,
+    "year_dd": 9.84,
+    "year_n": 9,
+    "q": -7.31,
+    "pf": 1.63,
+    "n": 55,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-fcc6eff680",
+   "pair": "ENS/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "4h",
+   "params": {
+    "len": 6,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 40,
+    "exitS": 60,
+    "trend": 50
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 3,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3601,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 5.88,
+    "dd": 14.21,
+    "blocks": "8/19",
+    "year": 11.31,
+    "year_dd": 2.79,
+    "year_n": 7,
+    "q": 1.41,
+    "pf": 1.65,
+    "n": 53,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-4a0c447edf",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 11,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 70,
+    "exitS": 30,
+    "trend": 250
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 0,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3602,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 1.39,
+    "dd": 47.73,
+    "blocks": "8/19",
+    "year": 37.86,
+    "year_dd": 5.02,
+    "year_n": 8,
+    "q": 9.38,
+    "pf": 1.09,
+    "n": 54,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "single-cv-tf-forward-mw-zscore-4h-218@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "zscore",
+   "timeframe": "4h",
+   "params": {
+    "len": 30,
+    "entry": 3.25,
+    "exit": 0.25
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3603,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 0.99,
+    "dd": 38.86,
+    "blocks": "8/19",
+    "year": -31.57,
+    "year_dd": 36.1,
+    "year_n": 13,
+    "q": -5.21,
+    "pf": 1.02,
+    "n": 59,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "single-cv-tf-forward-mw-rsi_revert-12h-122@IOST",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "12h",
+   "params": {
+    "len": 20,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 50,
+    "exitS": 50,
+    "trend": 100
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3604,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 3.24,
+    "dd": 22.52,
+    "blocks": "7/17",
+    "year": -12.06,
+    "year_dd": 15.32,
+    "year_n": 7,
+    "q": -5,
+    "pf": 1.11,
+    "n": 46,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-699098abf5",
+   "pair": "ILV/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 10,
+    "lower": 25,
+    "upper": 75,
+    "exitL": 60,
+    "exitS": 40,
+    "trend": 200
+   },
+   "exits": {
+    "sl": 1.5,
+    "tp": 0,
+    "tr": 0
+   },
+   "group": "D",
+   "rank": 3605,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 9.17,
+    "dd": 20.19,
+    "blocks": "7/19",
+    "year": 34.6,
+    "year_dd": 7.86,
+    "year_n": 11,
+    "q": 23.85,
+    "pf": 1.62,
+    "n": 62,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-3a2ece7f30",
+   "pair": "CRO/USDT:USDT",
+   "strategy": "macd",
+   "timeframe": "4h",
+   "params": {
+    "fast": 26,
+    "slow": 42,
+    "signal": 20,
+    "zero": 1
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 2,
+    "tr": 2
+   },
+   "group": "D",
+   "rank": 3606,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 9.15,
+    "dd": 34.27,
+    "blocks": "7/19",
+    "year": -8.65,
+    "year_dd": 23.35,
+    "year_n": 38,
+    "q": -0.51,
+    "pf": 1.29,
+    "n": 137,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "uni-3255683ff7",
+   "pair": "KSM/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "2h",
+   "params": {
+    "len": 37,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 75,
+    "exitS": 25,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 2,
+    "tp": 4,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3607,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": 5.63,
+    "dd": 30.47,
+    "blocks": "7/20",
+    "year": 1.44,
+    "year_dd": 17.92,
+    "year_n": 14,
+    "q": 1.51,
+    "pf": 1.27,
+    "n": 70,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
+  },
+  {
+   "id": "mw-rsi_revert-6h-158",
+   "pair": "IOST/USDT:USDT",
+   "strategy": "rsi_revert",
+   "timeframe": "6h",
+   "params": {
+    "len": 30,
+    "lower": 45,
+    "upper": 55,
+    "exitL": 70,
+    "exitS": 30,
+    "trend": 150
+   },
+   "exits": {
+    "sl": 4,
+    "tp": 3,
+    "tr": 3
+   },
+   "group": "D",
+   "rank": 3608,
+   "frozen": "2026-12-15T02:00:00Z",
+   "evidence": {
+    "cagr": -4.56,
+    "dd": 46.69,
+    "blocks": "6/19",
+    "year": -9.35,
+    "year_dd": 15.83,
+    "year_n": 6,
+    "q": 0,
+    "pf": 0.89,
+    "n": 50,
+    "candidate": false,
+    "blend": false,
+    "level": "red"
+   }
   }
  ]
 }
