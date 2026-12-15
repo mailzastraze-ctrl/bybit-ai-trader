@@ -6,6 +6,7 @@ from aitrader.lifecycle import OWNER_DEMO
 from aitrader.manifest import Manifest
 from aitrader.perf import entry_filled
 from aitrader.settings import EQUAL_DEMO_LEVERAGE, equal_demo_margin
+from aitrader.web.cards import TITLE
 from aitrader.web.names import names
 
 
@@ -23,6 +24,10 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
     labels = names(reg)
     frozen_names = {(r.get("id"), pair): r.get("name") for pair, rows in (approvals or {}).get("coins", {}).items()
                     for r in rows if r.get("strategy") == "external_frozen" or r.get("family") == "atlas_frozen"}
+    # the 12.12 experiments by what they do (owner, 14.12: «Исправь отображение статистики»), not just the coin
+    year_names = {(r.get("id"), pair): TITLE.get(r.get("strategy")) or r.get("name")
+                  for pair, rows in (approvals or {}).get("coins", {}).items()
+                  for r in rows if r.get("family") == demo_year.NAME}
     rows = []
 
     def assignment(sid: str | None, pair: str, sleeve, admits_entry: bool, position: dict | None) -> dict:
@@ -34,6 +39,8 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
         experimental = sleeve is not None and sleeve.family in {"demo14_frozen", demo_year.NAME, "atlas_frozen"}
         if experimental and sleeve.family == "atlas_frozen":
             method = frozen_names.get((sid, pair)) or "Atlas: " + coin_name(pair)
+        elif experimental and year_names.get((sid, pair)):
+            method = year_names[(sid, pair)] + " — эксперимент (экзамен не пройден)"
         elif experimental:
             method = "Эксперимент (экзамен не пройден): " + coin_name(pair)
         return {

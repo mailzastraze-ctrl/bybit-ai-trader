@@ -214,6 +214,15 @@ def test_owner_backtests_show_up_under_the_active_demo_rules(client, monkeypatch
         else:
             assert picks[sid]["passed_at"] == approvals["created"]
         assert not picks[sid]["manual"] and not picks[sid]["luck"]
+        if exam.get("family") in ("demo_year_frozen", "atlas_frozen"):
+            # owner, 14.12: «Исправь отображение статистики» – the experiments show their exam figures, not dashes
+            a = exam["A"]
+            assert picks[sid]["pf"] == a["pf"] and picks[sid]["per_month"] == a["tpm"]
+            assert abs(picks[sid]["max_dd"] - a["dd"] / 100) < 1e-9 and picks[sid]["years"] == a["years"]
+            assert picks[sid]["backtest_trades"] == a["trades"]
+        if exam.get("family") == "demo_year_frozen":
+            assert picks[sid]["method"].endswith("— эксперимент (экзамен не пройден)")
+            assert not picks[sid]["method"].startswith("Эксперимент")
     for sid, data in expected.items():
         assert sid not in company and not (picks.get(sid) or {}).get("demo_active")
         result = client.get("/api/backtest", params={"sid": sid, "pair": data["pair"]}, auth=auth).json()

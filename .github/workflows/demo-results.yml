@@ -1,0 +1,42 @@
+name: demo-results
+# Owner, 14.12.2026: «проведи анализ и краткий вывод общих результатов». The system's closed demo trades since the
+# current setup's first trade, per strategy, roster group and week, from the live registry backup (the same rules as
+# the control room: no manual trades, execution tests or other projects). Read-only on the server; the backup is served
+# to runs on main only. Research only: nothing trades, no redeploy.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: demo-results
+  cancel-in-progress: false
+
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src
+
+jobs:
+  results:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - name: Registry backup and the results
+        run: |
+          TOK=$(curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=aitrader-lab" | python3 -c 'import sys,json;print(json.load(sys.stdin)["value"])')
+          mkdir -p backup && curl -sf -H "Authorization: Bearer $TOK" -o backup/registry.sqlite.gz "$LAB_SERVER/api/lab/backup" && gunzip -f backup/registry.sqlite.gz
+          python scripts/demo_results.py backup/registry.sqlite research/demo-results "${{ github.run_id }}"
+          cat research/demo-results/REPORT.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name "aitrader-research-lab"
+          git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/demo-results
+          git commit -q -m "demo-results: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done

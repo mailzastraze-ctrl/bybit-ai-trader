@@ -14,6 +14,10 @@ from aitrader.web import names as N
 
 _cache: dict = {}
 CACHE_S = 600
+# Owner-approved Demo experiments with a failed research exam: their figures come from the approval itself
+# (`config/demo-approvals.json` → A). The 12.12 five (SIGN, RAYDIUM, CORE, DEXE, WAL) were missing here, so the
+# «Стратегии» table showed dashes for them (owner, 14.12.2026: «Исправь отображение статистики»).
+EXPERIMENT_FAMILIES = ("demo14_frozen", "demo_year_frozen", "atlas_frozen")
 
 
 def _pf(xs: list[float]) -> float | None:
@@ -106,7 +110,7 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
     experiments = {}
     for pair, results in (approved_snapshot or {}).get("coins", {}).items():
         for result in results:
-            if (result.get("family") not in ("demo14_frozen", "atlas_frozen") or result.get("research_status") != "failed"
+            if (result.get("family") not in EXPERIMENT_FAMILIES or result.get("research_status") != "failed"
                     or result.get("beats_luck") is not False or result.get("pair") != pair):
                 continue
             sid = result["id"]
@@ -128,7 +132,8 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
             dd = a.get("dd")
             return {"pf": a.get("pf"), "ret_year": a.get("cagr"), "win": a.get("win"),
                     "per_month": a.get("tpm"), "max_dd": dd / 100 if dd is not None else None,
-                    "backtest_trades": a.get("trades"), "tf_name": history.get("name") or row.get("name"),
+                    "backtest_trades": a.get("trades"), "years": (row.get("A") or {}).get("years"), "net": a.get("net"),
+                    "tf_name": history.get("name") or row.get("name"),
                     "luck": False, "passed_at": None, "luck_x": None, "source": "experiment",
                     "experimental": True, "research_status": "failed"}
         current = uni.get(sid) or {}
@@ -137,6 +142,7 @@ def overview(reg: Registry, open_trades: list[dict], sleeve_pairs: dict[str, lis
         if c and c.get("pair") == pair:
             a = c.get("A") or {}
             return {"pf": a.get("pf"), "ret_year": c.get("cagr"), "win": a.get("win"),
+                    "backtest_trades": a.get("trades"), "years": a.get("years"),
                     "luck": current.get("beats_luck") is True, "passed_at": earlier.get("at"),
                     "luck_x": c.get("luck"), "source": "screen", "tf_name": c.get("name")}
         history = histories.get(sid) or {}
