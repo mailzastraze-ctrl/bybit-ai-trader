@@ -1,0 +1,353 @@
+{
+ "since": "2026-12-04T18:00:00Z",
+ "until": "2026-12-15T00:31:02Z",
+ "days": 10.3,
+ "base": 53950.48,
+ "closed": 11,
+ "wins": 5,
+ "win_rate": 0.455,
+ "pnl": 7444.34,
+ "pct": 13.8,
+ "pf": 2.83,
+ "avg_win": 2304.2,
+ "avg_loss": -679.44,
+ "max_dd": 1694.78,
+ "max_dd_pct_of_base": 3.14,
+ "trades_per_week": 7.5,
+ "by_side": {
+  "long": {
+   "n": 4,
+   "pnl": 3527.64
+  },
+  "short": {
+   "n": 7,
+   "pnl": 3916.7
+  }
+ },
+ "by_reason": {
+  "take_profit": {
+   "n": 2,
+   "pnl": 4661.4
+  },
+  "managed_stop": {
+   "n": 1,
+   "pnl": -1311.64
+  },
+  "exit_signal": {
+   "n": 7,
+   "pnl": 2738.83
+  },
+  "stoploss_on_exchange": {
+   "n": 1,
+   "pnl": 1355.75
+  }
+ },
+ "curve": [
+  [
+   "2026-12-04T18:00:00Z",
+   0.0
+  ],
+  [
+   "2026-12-04T22:47:01Z",
+   1426.48
+  ],
+  [
+   "2026-12-05T12:55:57Z",
+   114.85
+  ],
+  [
+   "2026-12-07T08:55:57Z",
+   3349.76
+  ],
+  [
+   "2026-12-08T20:00:03Z",
+   2433.41
+  ],
+  [
+   "2026-12-09T08:00:10Z",
+   1654.99
+  ],
+  [
+   "2026-12-10T16:00:03Z",
+   6910.22
+  ],
+  [
+   "2026-12-11T10:00:22Z",
+   6449.11
+  ],
+  [
+   "2026-12-12T00:00:03Z",
+   6036.44
+  ],
+  [
+   "2026-12-13T13:00:08Z",
+   6285.05
+  ],
+  [
+   "2026-12-14T16:00:15Z",
+   6088.6
+  ],
+  [
+   "2026-12-14T22:47:15Z",
+   7444.34
+  ]
+ ],
+ "strategies": [
+  {
+   "id": "uni-5f012907f0",
+   "coin": "UMA",
+   "name": "Z-score: возврат к среднему",
+   "timeframe": "4h",
+   "group": "архивный чемпион",
+   "active": true,
+   "trades": 1,
+   "wins": 1,
+   "win_rate": 1.0,
+   "pnl": 5255.24,
+   "pf": null,
+   "best": 5255.24,
+   "worst": 5255.24,
+   "avg_on_margin_pct": 94.75,
+   "long": 0,
+   "short": 1,
+   "reasons": {
+    "exit_signal": 1
+   },
+   "first_open": "2026-12-10 12:00:04",
+   "last_close": "2026-12-10 16:00:03",
+   "exam": {
+    "pf": 3.755,
+    "win": 83.33,
+    "tpm": 0.79,
+    "dd": 10.21,
+    "trades": 30,
+    "years": 3.15
+   }
+  },
+  {
+   "id": "uni-d41eea121d",
+   "coin": "ATH",
+   "name": null,
+   "timeframe": null,
+   "group": "снятая / вне файла допуска",
+   "active": false,
+   "trades": 1,
+   "wins": 1,
+   "win_rate": 1.0,
+   "pnl": 3234.92,
+   "pf": null,
+   "best": 3234.92,
+   "worst": 3234.92,
+   "avg_on_margin_pct": 35.11,
+   "long": 1,
+   "short": 0,
+   "reasons": {
+    "take_profit": 1
+   },
+   "first_open": "2026-12-05 00:00:05",
+   "last_close": "2026-12-07 08:55:57",
+   "exam": {}
+  },
+  {
+   "id": "uni-24e16294f2",
+   "coin": "CAKE",
+   "name": null,
+   "timeframe": null,
+   "group": "снятая / вне файла допуска",
+   "active": false,
+   "trades": 1,
+   "wins": 1,
+   "win_rate": 1.0,
+   "pnl": 1355.75,
+   "pf": null,
+   "best": 1355.75,
+   "worst": 1355.75,
+   "avg_on_margin_pct": 14.72,
+   "long": 1,
+   "short": 0,
+   "reasons": {
+    "stoploss_on_exchange": 1
+   },
+   "first_open": "2026-12-05 00:00:04",
+   "last_close": "2026-12-14 22:47:15",
+   "exam": {}
+  },
+  {
+   "id": "demo-year-sign-v1",
+   "coin": "SIGN",
+   "name": "RSI",
+   "timeframe": "1h",
+   "group": "эксперимент 12.12",
+   "active": true,
+   "trades": 1,
+   "wins": 1,
+   "win_rate": 1.0,
+   "pnl": 248.61,
+   "pf": null,
+   "best": 248.61,
+   "worst": 248.61,
+   "avg_on_margin_pct": 5.12,
+   "long": 1,
+   "short": 0,
+   "reasons": {
+    "exit_signal": 1
+   },
+   "first_open": "2026-12-13 10:00:04",
+   "last_close": "2026-12-13 13:00:08",
+   "exam": {
+    "pf": 2.4437627098745383,
+    "win": 77.86259541984732,
+    "tpm": 11.659766081871346,
+    "dd": 9.971907130316765,
+    "trades": 131,
+    "years": 0.9363449691991786
+   }
+  },
+  {
+   "id": "demo-year-wal-v1",
+   "coin": "WAL",
+   "name": "RSI",
+   "timeframe": "4h",
+   "group": "эксперимент 12.12",
+   "active": true,
+   "trades": 1,
+   "wins": 0,
+   "win_rate": 0.0,
+   "pnl": -196.46,
+   "pf": 0.0,
+   "best": -196.46,
+   "worst": -196.46,
+   "avg_on_margin_pct": -6.96,
+   "long": 0,
+   "short": 1,
+   "reasons": {
+    "exit_signal": 1
+   },
+   "first_open": "2026-12-13 00:00:03",
+   "last_close": "2026-12-14 16:00:15",
+   "exam": {
+    "pf": 1.920916929723642,
+    "win": 67.78523489932886,
+    "tpm": 12.426191780821918,
+    "dd": 14.783294253800602,
+    "trades": 149,
+    "years": 0.999315537303217
+   }
+  },
+  {
+   "id": "uni-eb93b51347",
+   "coin": "MNT",
+   "name": "MACD + ADX (MNT, архив uni-eb93b51347)",
+   "timeframe": "2h",
+   "group": "архивный чемпион",
+   "active": true,
+   "trades": 5,
+   "wins": 1,
+   "win_rate": 0.2,
+   "pnl": -1142.07,
+   "pf": 0.56,
+   "best": 1426.48,
+   "worst": -916.35,
+   "avg_on_margin_pct": -6.3,
+   "long": 0,
+   "short": 5,
+   "reasons": {
+    "take_profit": 1,
+    "exit_signal": 4
+   },
+   "first_open": "2026-12-04 18:00:02",
+   "last_close": "2026-12-12 00:00:03",
+   "exam": {
+    "pf": 2.66124700771819,
+    "win": 47.74193548387097,
+    "tpm": 4.507116701162236,
+    "dd": 12.396544609376111,
+    "trades": 155,
+    "years": 2.868036529680365
+   }
+  },
+  {
+   "id": "owner-uma-2h-bb20-275",
+   "coin": "UMA",
+   "name": null,
+   "timeframe": null,
+   "group": "снятая / вне файла допуска",
+   "active": false,
+   "trades": 1,
+   "wins": 0,
+   "win_rate": 0.0,
+   "pnl": -1311.64,
+   "pf": 0.0,
+   "best": -1311.64,
+   "worst": -1311.64,
+   "avg_on_margin_pct": -14.23,
+   "long": 1,
+   "short": 0,
+   "reasons": {
+    "managed_stop": 1
+   },
+   "first_open": "2026-12-05 00:00:02",
+   "last_close": "2026-12-05 12:55:57",
+   "exam": {}
+  }
+ ],
+ "groups": [
+  {
+   "group": "архивный чемпион",
+   "strategies": 2,
+   "trades": 6,
+   "pnl": 4113.17,
+   "pf": 2.6,
+   "win_rate": 0.333
+  },
+  {
+   "group": "снятая / вне файла допуска",
+   "strategies": 3,
+   "trades": 3,
+   "pnl": 3279.03,
+   "pf": 3.5,
+   "win_rate": 0.667
+  },
+  {
+   "group": "эксперимент 12.12",
+   "strategies": 2,
+   "trades": 2,
+   "pnl": 52.15,
+   "pf": 1.27,
+   "win_rate": 0.5
+  }
+ ],
+ "weeks": [
+  {
+   "week": "2026-W49",
+   "from": "30.11",
+   "trades": 2,
+   "pnl": 114.84,
+   "wins": 1
+  },
+  {
+   "week": "2026-W50",
+   "from": "07.12",
+   "trades": 7,
+   "pnl": 6170.21,
+   "wins": 3
+  },
+  {
+   "week": "2026-W51",
+   "from": "14.12",
+   "trades": 2,
+   "pnl": 1159.29,
+   "wins": 1
+  }
+ ],
+ "manual": {
+  "n": 2,
+  "pnl": -1084.9
+ },
+ "registry_trades_total": 91,
+ "account_equity_last": {
+  "ts": "2026-12-15T00:20",
+  "equity": 69145.822121476
+ },
+ "run_id": "49429740776"
+}
