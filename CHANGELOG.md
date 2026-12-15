@@ -12,7 +12,7 @@ Not taken, with reasons in the protocol: Binance's archive (a file per day and s
 and CoinGlass (paid, short history on cheap plans) – back to them if the filter helps. `stability-scorecard` now also writes
 every strategy's own trades (`research/stability/trades.json`); `context.yml` daily 05:37 UTC and after each scorecard run
 (slot in `daily_labs.py`). Control room: «Торговля» → «Контекст рынка сейчас», «Эксперименты» → «Мета-фильтр по контексту
-рынка», a finding on «Обзор». `tests/test_context.py` (no look-ahead, walk-forward only from the past, a real effect found,
+рынка», a finding on «Обзор». `tests/test_market_context.py` (no look-ahead, walk-forward only from the past, a real effect found,
 noise not). Nothing trades; the roster, entries, exits, stops and gates are unchanged.
 
 ## 2026-12-15 — #181 follow-up: the whole result of trade 96 from `realized_profit` (statistics)
