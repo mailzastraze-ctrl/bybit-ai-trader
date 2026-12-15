@@ -1,6 +1,6 @@
 {
  "since": "2026-12-04T18:00:00Z",
- "until": "2026-12-15T02:45:36Z",
+ "until": "2026-12-15T02:58:13Z",
  "days": 10.4,
  "base": 53950.48,
  "closed": 13,
@@ -386,8 +386,181 @@
  },
  "registry_trades_total": 91,
  "account_equity_last": {
-  "ts": "2026-12-15T02:40",
-  "equity": 68331.63052147598
+  "ts": "2026-12-15T02:50",
+  "equity": 68361.63792147598
  },
- "run_id": "49448792410"
+ "split_exits": [
+  {
+   "trade_id": 84,
+   "pair": "UMA/USDT:USDT",
+   "sleeve_id": "owner-uma-2h-bb20-275",
+   "stored": -924.1909994800001,
+   "raw": {
+    "profit_abs": -924.1909994800001,
+    "realized_profit": -924.1909994800001,
+    "profit_ratio": -0.10121408368666027,
+    "close_profit": -0.10121408368666027,
+    "close_profit_abs": -924.1909994800001,
+    "stake_amount": 2089.043,
+    "amount": 18991.3,
+    "leverage": 2.0,
+    "open_rate": 0.22,
+    "close_rate": 0.2088,
+    "exit_reason": "sold_on_exchange"
+   },
+   "fills": [
+    {
+     "ft_order_side": "stoploss",
+     "ft_order_tag": null,
+     "filled": 32000.0,
+     "average": 0.2094,
+     "safe_price": 0.2094,
+     "price": 0.1789,
+     "order_filled_timestamp": 1796299802442
+    },
+    {
+     "ft_order_side": "sell",
+     "ft_order_tag": "emergency_exit",
+     "filled": 32000.0,
+     "average": 0.2088,
+     "safe_price": 0.2088,
+     "price": 0.1779,
+     "order_filled_timestamp": 1796299812077
+    },
+    {
+     "ft_order_side": "sell",
+     "ft_order_tag": null,
+     "filled": 18991.3,
+     "average": 0.2088,
+     "safe_price": 0.2088,
+     "price": 0.1779,
+     "order_filled_timestamp": 1796299812181
+    }
+   ]
+  },
+  {
+   "trade_id": 94,
+   "pair": "OG/USDT:USDT",
+   "sleeve_id": "uni-70ec7b4d36",
+   "stored": -712.34218315,
+   "raw": {
+    "profit_abs": -712.34218315,
+    "realized_profit": -712.34218315,
+    "profit_ratio": -0.14107492979214759,
+    "close_profit": -0.14107492979214759,
+    "close_profit_abs": -712.34218315,
+    "stake_amount": 1010.1,
+    "amount": 4900.0,
+    "leverage": 7.0,
+    "open_rate": 1.443,
+    "close_rate": 1.471,
+    "exit_reason": "sold_on_exchange"
+   },
+   "fills": [
+    {
+     "ft_order_side": "stoploss",
+     "ft_order_tag": null,
+     "filled": 4900.0,
+     "average": 1.471,
+     "safe_price": 1.471,
+     "price": 1.649,
+     "order_filled_timestamp": 1797009085961
+    },
+    {
+     "ft_order_side": "stoploss",
+     "ft_order_tag": null,
+     "filled": 4900.0,
+     "average": 1.471,
+     "safe_price": 1.471,
+     "price": 1.649,
+     "order_filled_timestamp": 1797009095471
+    },
+    {
+     "ft_order_side": "buy",
+     "ft_order_tag": "emergency_exit",
+     "filled": 4900.0,
+     "average": 1.471,
+     "safe_price": 1.471,
+     "price": 1.649,
+     "order_filled_timestamp": 1797009102923
+    },
+    {
+     "ft_order_side": "buy",
+     "ft_order_tag": null,
+     "filled": 4900.0,
+     "average": 1.471,
+     "safe_price": 1.471,
+     "price": 1.649,
+     "order_filled_timestamp": 1797009103134
+    },
+    {
+     "ft_order_side": "buy",
+     "ft_order_tag": null,
+     "filled": 4900.0,
+     "average": 1.471,
+     "safe_price": 1.471,
+     "price": 1.649,
+     "order_filled_timestamp": 1797009103134
+    }
+   ]
+  },
+  {
+   "trade_id": 96,
+   "pair": "MNT/USDT:USDT",
+   "sleeve_id": "uni-eb93b51347",
+   "stored": -372.56124783,
+   "raw": {
+    "profit_abs": -372.56124783,
+    "realized_profit": -2179.9929228299998,
+    "profit_ratio": -0.3689008269219885,
+    "close_profit": -0.3689008269219885,
+    "close_profit_abs": -372.56124783,
+    "stake_amount": 1029.43406714,
+    "amount": 31619.3,
+    "leverage": 7.0,
+    "open_rate": 0.2279,
+    "close_rate": 0.2394,
+    "exit_reason": "sold_on_exchange"
+   },
+   "fills": [
+    {
+     "ft_order_side": "stoploss",
+     "ft_order_tag": null,
+     "filled": 50000.0,
+     "average": 0.239,
+     "safe_price": 0.239,
+     "price": 0.2492,
+     "order_filled_timestamp": 1797088403872
+    },
+    {
+     "ft_order_side": "stoploss",
+     "ft_order_tag": null,
+     "filled": 50000.0,
+     "average": 0.2406,
+     "safe_price": 0.2406,
+     "price": 0.2521,
+     "order_filled_timestamp": 1797088415952
+    },
+    {
+     "ft_order_side": "buy",
+     "ft_order_tag": "emergency_exit",
+     "filled": 50000.0,
+     "average": 0.2394,
+     "safe_price": 0.2394,
+     "price": 0.251,
+     "order_filled_timestamp": 1797088422977
+    },
+    {
+     "ft_order_side": "buy",
+     "ft_order_tag": null,
+     "filled": 31619.3,
+     "average": 0.2394,
+     "safe_price": 0.2394,
+     "price": 0.251,
+     "order_filled_timestamp": 1797088423095
+    }
+   ]
+  }
+ ],
+ "run_id": "49451021279"
 }
