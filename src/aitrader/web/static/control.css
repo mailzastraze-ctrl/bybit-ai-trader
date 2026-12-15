@@ -423,3 +423,7 @@ body:not(.t-home) .home { display: none !important; }
 .feed-row .res { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; min-width: 70px; }
 .feed-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
 .hm-card h2 .sub { margin-left: 8px; font-size: 12px; font-weight: 450; color: var(--muted); }
+.od-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin: 4px 0 10px; }
+.od-t { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 3px; font-size: 12px; background: var(--surface-2); }
+.od-t b { font-size: 16px; }
+.od-wrap { overflow-x: auto; } .od-note { font-size: 12px; line-height: 1.5; margin: 6px 0 8px; } .od-h { font-size: 14px; margin: 14px 0 6px; }

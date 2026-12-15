@@ -1,0 +1,54 @@
+name: context
+# Research only (owner, 15.12.2026: «давай запаримся и реально дадим системе все возможные данные которые могут быть полезны»).
+# «Контекст рынка и мета-фильтр» (research/context/PROTOCOL.md, written before the run): Bybit 4h candles, funding, open
+# interest and the share of accounts long through the bot's EU relay, the Fear & Greed index and Deribit DVOL – cached between
+# runs, fetched incrementally – then the walk-forward meta-filter test on the stability scorecard's trades
+# (research/stability/trades.json) and «context now» for the roster. Writes research/context/{result.json,REPORT.md}; the
+# control room reads them from the repository. Nothing here trades.
+on:
+  schedule:
+    - cron: "37 5 * * *"
+  workflow_run:
+    workflows: [stability-scorecard]
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/context.yml', 'research/context/context.py']
+  workflow_dispatch:
+concurrency:
+  group: context
+  cancel-in-progress: false
+permissions:
+  contents: write
+  id-token: write
+env:
+  LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+  PYTHONPATH: src:.
+jobs:
+  context:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/context-cache
+          key: context-${{ github.run_id }}
+          restore-keys: context-
+      - run: python research/context/context.py --cache work/context-cache --out research/context
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: work/context-cache
+          key: context-${{ github.run_id }}
+      - name: Commit the result
+        run: |
+          git config user.name "context"
+          git config user.email "actions@users.noreply.github.com"
+          git add research/context/result.json research/context/REPORT.md
+          git commit -q -m "context: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done

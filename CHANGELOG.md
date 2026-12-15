@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 2026-12-15 — «Контекст рынка и мета-фильтр»: free market-context data, a pre-registered filter test, context on the control room (research)
+
+Owner, 15.12.2026: «давай запаримся и реально дадим системе все возможные данные которые могут быть полезны» … «Сделай патч и
+сразу всё заливай на сервер». `research/context/` (protocol pushed before the run, 6b033ad): Bybit 4h candles, funding, open
+interest and the share of accounts long through the bot's EU relay, the Fear & Greed index (alternative.me) and Deribit DVOL –
+cached between runs (actions/cache), fetched incrementally; ten features at every entry of the stability scorecard's exact
+recipes, each known strictly before the entry (4h values only after their period ends); the walk-forward meta-filter (logit by
+calendar quarter, skip the 30 % lowest scores) judged by four pre-registered conditions; «context now» for the roster.
+Not taken, with reasons in the protocol: Binance's archive (a file per day and symbol; its futures API is closed to US runners)
+and CoinGlass (paid, short history on cheap plans) – back to them if the filter helps. `stability-scorecard` now also writes
+every strategy's own trades (`research/stability/trades.json`); `context.yml` daily 05:37 UTC and after each scorecard run
+(slot in `daily_labs.py`). Control room: «Торговля» → «Контекст рынка сейчас», «Эксперименты» → «Мета-фильтр по контексту
+рынка», a finding on «Обзор». `tests/test_market_context.py` (no look-ahead, walk-forward only from the past, a real effect found,
+noise not). Nothing trades; the roster, entries, exits, stops and gates are unchanged.
+
 ## 2026-12-15 — #181 follow-up: the whole result of trade 96 from `realized_profit` (statistics)
 
 After #181 the registry still held −372.56 for trade 96: `reconcile.full_profit_abs` compared both figures with

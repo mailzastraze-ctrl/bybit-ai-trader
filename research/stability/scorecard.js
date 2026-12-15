@@ -235,8 +235,13 @@ function verdict(s) {
 
 // ---------- run ----------
 const role = (x) => x.c.role || 'active';
+// 15.12.2026 «Контекст рынка» (research/context/PROTOCOL.md): every strategy's own trades alone at 1x – [entry ms, exit ms,
+// direction, return %, reason] – for the context meta-filter test.
+const TRADES = {};
 const strategies = data.map((x) => {
   const sim = simulate([x], {lev: 1, shares: 1, start: x.first});
+  TRADES[x.c.id] = {pair: x.pair, timeframe: x.c.timeframe, role: role(x), strategy: x.c.strategy,
+    trades: sim.trades.map((t) => [t.entry, t.exit, t.dir, r2(t.ret), t.reason])};
   const s = summary(sim, x.h);
   const st = simulate([x], {lev: 1, shares: 1, cm: 2, start: x.first});
   return {pair: x.pair, coin: x.pair.split('/')[0], id: x.c.id, role: role(x), name: x.c.name || x.c.strategy, strategy: x.c.strategy,
@@ -337,6 +342,7 @@ const out = {generated: new Date().toISOString(), end: new Date(END).toISOString
   strategies, atlas, portfolio: port, errors};
 fs.mkdirSync(OUT, {recursive: true});
 fs.writeFileSync(path.join(OUT, 'scorecard.json'), JSON.stringify(out));
+fs.writeFileSync(path.join(OUT, 'trades.json'), JSON.stringify({end: out.end, generated: out.generated, strategies: TRADES}));
 for (const s of strategies) console.log('STRATEGY', s.coin, s.role, s.timeframe, s.verdict.text, JSON.stringify({full: {cagr: s.full.cagr, dd: s.full.dd, pf: s.full.pf, pos: s.full.positiveBlocks + '/' + s.full.blocks}, year: s.year && {ret: s.year.ret, dd: s.year.dd, n: s.year.n}, q: s.q && {ret: s.q.ret, n: s.q.n}}));
 for (const s of atlas) console.log('ATLAS', s.coin, s.role, s.timeframe, s.verdict.text, JSON.stringify({full: {cagr: s.full.cagr, dd: s.full.dd, pf: s.full.pf, pos: s.full.positiveBlocks + '/' + s.full.blocks}}));
 for (const [k, p] of Object.entries(port)) console.log('PORTFOLIO', k, JSON.stringify({full: {ret: p.full.ret, cagr: p.full.cagr, dd: p.full.dd, liqs: p.liqs},
