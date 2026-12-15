@@ -49,7 +49,8 @@ def test_plan_dispatches_missing_labs_once_and_respects_their_inputs():
                "flow-lab.yml": [{"status": "queued"}], "classic-lab.yml": [{"status": "completed"}],
                "autolab.yml": [{"status": "completed"}], "shadow-book.yml": [{"status": "completed"}],
                "pattern-lab.yml": [{"status": "in_progress"}], "stability-scorecard.yml": [{"status": "completed"}],
-               "stability-pool.yml": [{"status": "completed"}], "orders.yml": [{"status": "completed"}]}
+               "stability-pool.yml": [{"status": "completed"}], "orders.yml": [{"status": "completed"}],
+               "context.yml": [{"status": "completed"}]}
     due, why = dl.plan(running, now)
     assert due == [] and why["search3.yml"] == "ran since its slot"
     done = {**running, "universe-screen.yml": [{"status": "completed", "conclusion": "failure"}]}

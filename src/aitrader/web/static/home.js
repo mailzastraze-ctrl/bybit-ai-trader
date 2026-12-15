@@ -4,7 +4,8 @@
 // сводка research/orders/result.json (порядки преимущества + счётчики пула и тени). Только просмотр, ничего не торгует.
 (() => {
   const RAW = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/main/research/orders/result.json";
-  const H = {r: null, at: 0, sig: ""};
+  const CTX = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/main/research/context/result.json";
+  const H = {r: null, c: null, at: 0, sig: ""};
   const nfx = (v, d = 0) => v == null || isNaN(v) ? "—" : (+v).toLocaleString("ru-RU", {maximumFractionDigits: d, minimumFractionDigits: d});
   const usd = (v) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + nfx(Math.abs(v), 0) + " $";
   const sg = (v) => v > 0 ? "pos" : v < 0 ? "neg" : "";
@@ -14,7 +15,8 @@
     if (!force && !onTab("home")) return;
     if (!force && Date.now() - H.at < 10 * 60e3 && H.r) return render();
     H.at = Date.now();
-    H.r = await fetch(RAW + "?t=" + Math.floor(Date.now() / 600000), {cache: "no-store"}).then((r) => r.ok ? r.json() : null).catch(() => null);
+    const t = "?t=" + Math.floor(Date.now() / 600000), get = (u) => fetch(u + t, {cache: "no-store"}).then((r) => r.ok ? r.json() : null).catch(() => null);
+    [H.r, H.c] = await Promise.all([get(RAW), get(CTX)]);
     H.sig = "";
     render();
   }
@@ -80,6 +82,9 @@
       return `<div><div class="ic ${k}">${g}</div><div><b>${esc(s.part)}: ${esc(s.verdict)}</b><p>${esc(s.text)}</p>
         <div class="src">Порядки преимущества · ${esc(r.generated || "")}</div></div></div>`;
     });
+    if (H.c?.verdict) items.unshift(`<div><div class="ic ${H.c.passed ? "good" : "info"}">${H.c.passed ? "✓" : "≈"}</div><div><b>Контекст рынка: ${esc(H.c.verdict)}</b>
+      <p>${H.c.test?.status === "есть" ? `Вне выборки: оставленные сделки ${H.c.test.mean_kept} % в среднем, пропущенные ${H.c.test.mean_skipped} %, все ${H.c.test.mean_all} %.` : "Данные собираются; проверка — по протоколу, записанному до прогона."}
+      Индекс страха сейчас ${H.c.now?.fng ?? "—"} (${esc(H.c.now?.fng_note || "—")}).</p><div class="src">Контекст рынка · ${esc(H.c.generated || "")}</div></div></div>`);
     items.unshift(`<div><div class="ic warn">→</div><div><b>Узкое место — доказательства, а не поиск</b><p>Автолаб провёл более миллиона
       проверок и не нашёл ни одной «сильной» стратегии; Atlas по одному году выбирает хуже случайного. Растить нужно число честных
       сделок вперёд: тень, демо без изменений, точный учёт.</p><div class="src">План к реальным деньгам · 14.12</div></div></div>`);
@@ -122,7 +127,7 @@
   function render() {
     const el = $("#homeRoot");
     if (!el || !onTab("home")) return;
-    const sig = JSON.stringify([S.ov?.company?.demo, S.ov?.demo_book?.strategies, S.ov?.events?.[0]?.id, H.r?.generated, window.Autolab?.badge?.()]);
+    const sig = JSON.stringify([S.ov?.company?.demo, S.ov?.demo_book?.strategies, S.ov?.events?.[0]?.id, H.r?.generated, H.c?.generated, window.Autolab?.badge?.()]);
     if (sig === H.sig) return;
     H.sig = sig;
     el.innerHTML = hero() + stages() + `<div class="hm-two">${findings()}<div style="display:grid;gap:14px;align-content:start">${gates()}${now()}</div></div>`;

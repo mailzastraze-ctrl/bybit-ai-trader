@@ -39,6 +39,9 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
   B (25 best of the last year), C (demo roster) and D – the whole pool (3 323 more, a weekly queue from `stability-pool.yml`)
   trade virtually from their freeze hour, recorded daily; a fixed rule nominates history candidates by their forward record,
   the rest is the control group, a monthly self-check compares them; control room «Демо» → «Тень и конвейер кандидатов».
+- **Контекст рынка и мета-фильтр** (15.12, `research/context/`, protocol before the run): Bybit funding, OI, long share,
+  Fear & Greed, DVOL; can context skip a champion's worst signals (walk-forward, pre-registered). Control room «Торговля» /
+  «Эксперименты». Nothing adopted without proof and the owner.
 - **Порядки преимущества** (15.12, `research/orders/`, protocol before the run): fate of an edge by quarters, neighbours, the
   pipeline rule under repeated looks (+ a parallel strict list), the roster as a portfolio; a frozen forecast judged by the
   shadow after 30 / 90 days. Control room «Демо» → «Порядки преимущества». Nothing adopted without proof and the owner.

@@ -1,34 +1,109 @@
-"""Market context: live snapshot sources and the delisting safety rule."""
+"""«Контекст рынка и мета-фильтр» (research/context, 15.12.2026): features use only what was known before the entry; the
+walk-forward model learns only from trades closed before its quarter; a real context effect is found, noise is not."""
+import gzip
+import importlib.util
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / "research" / "context" / "context.py"
+pytestmark = pytest.mark.skipif(not SRC.exists(), reason="research/context is not mounted")
+H4 = 4 * 3600 * 1000
+T0 = 1_640_995_200_000   # 2022-01-01
 
 
-def test_market_context_snapshot_and_delisting_guard(tmp_path):
-    from datetime import datetime, timezone
+@pytest.fixture(scope="module")
+def cx():
+    spec = importlib.util.spec_from_file_location("context", SRC)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
-    from aitrader import context
-    from aitrader.registry import Registry
 
-    reg = Registry(tmp_path / "r.sqlite")
-    now_ms = int(datetime.now(timezone.utc).timestamp() * 1000)
-    answers = {
-        "alternative.me": {"data": [{"value": "23", "value_classification": "Extreme Fear"}, {"value": "40"}]},
-        "deribit": {"result": {"data": [[1, 0, 0, 0, 50.0], [2, 0, 0, 0, 60.0], [3, 0, 0, 0, 55.0]]}},
-        "account-ratio": {"result": {"list": [{"buyRatio": "0.62", "sellRatio": "0.38"}]}},
-        "announcements": {"result": {"list": [
-            {"title": "Delisting of FOOUSDT Perpetual Contract", "dateTimestamp": now_ms},
-            {"title": "Bybit will delist BARUSDT spot trading pair", "dateTimestamp": now_ms},
-            {"title": "New listing: BAZUSDT Perpetual Contract", "dateTimestamp": now_ms}]}},
-    }
+def _coin(n=6000, seed=1, crowd=None):
+    rng = np.random.default_rng(seed)
+    t = [T0 + i * H4 for i in range(n)]
+    px = 100 * np.exp(np.cumsum(rng.normal(0, 0.01, n)))
+    ls = crowd if crowd is not None else 0.5 + 0.1 * np.sin(np.arange(n) / 37)
+    return {"kline": [[t[i], px[i], px[i], px[i], px[i], 1.0] for i in range(n)],
+            "funding": [[t[i], 0.0001 * math.sin(i / 11)] for i in range(0, n, 2)],
+            "oi": [[t[i], 1e6 * (1 + 0.1 * math.sin(i / 29))] for i in range(n)],
+            "ls": [[t[i], float(ls[i])] for i in range(n)]}
 
-    def fake_get(url):
-        return next(v for k, v in answers.items() if k in url)
 
-    snap = context.refresh(reg, get=fake_get)
-    assert snap["fear_greed"] == {"value": 23, "label": "Extreme Fear", "week_ago": 40}
-    assert snap["dvol"]["value"] == 55.0 and snap["long_short"]["BTC"] == 62.0
-    assert context.delisted_pairs(reg) == {"FOO/USDT:USDT"}  # perpetual delisting only
-    # a failing source keeps the previous value; nothing raises
-    snap2 = context.refresh(reg, get=lambda url: (_ for _ in ()).throw(OSError("offline")))
-    assert snap2["fear_greed"]["value"] == 23 and len(reg.kv_get("context_hist")) == 1
-    view = context.snapshot(reg)
-    assert len(view["markets"]) == 5 and all("next" in m for m in view["markets"])
-    assert all(e["kind"] in ("CPI", "NFP", "FOMC") for e in view["events"])
+def test_values_are_used_only_after_they_are_known(cx):
+    s = cx.Series([[T0, 1.0], [T0 + H4, 2.0]], ts_offset=H4)
+    assert math.isnan(s.last(T0 + H4))             # the first value is known exactly at T0 + 4h: not before
+    assert s.last(T0 + H4 + 1) == 1.0
+    assert s.last(T0 + 2 * H4 + 1) == 2.0
+
+
+def test_features_never_see_the_entry_candle(cx):
+    c = _coin(800)
+    cs = cx.coin_series(c)
+    glob = {"fng": cx.Series([[T0, 50.0]], cx.DAY), "dvol": cx.Series([])}
+    at = T0 + 600 * H4
+    f1 = cx.features_at(cs, cs, glob, at, 1)
+    for k in ("kline", "oi", "ls"):            # a wild value in the 4h period that ends at the entry and later
+        for r in c[k]:
+            if r[0] >= at - H4:
+                r[1:] = [1e9] * (len(r) - 1)
+    f2 = cx.features_at(cx.coin_series(c), cx.coin_series(c), glob, at, 1)
+    assert all((math.isnan(f1[n]) and math.isnan(f2[n])) or abs(f1[n] - f2[n]) < 1e-12 for n in cx.NAMES)
+    assert f1["crowd"] == pytest.approx(-cx.features_at(cs, cs, glob, at, -1)["crowd"])   # by the trade's direction
+
+
+def _trades(rng, n, effect):
+    """Trades whose result depends on the crowd (effect) or on nothing."""
+    rows = []
+    for i in range(n):
+        e = T0 + 200 * H4 + int(i * 4.5 * H4)
+        d = 1 if rng.random() < 0.5 else -1
+        crowd = rng.uniform(-0.2, 0.2)
+        ret = rng.normal(0.3 - effect * 30 * crowd, 2.0)
+        f = {k: rng.normal() for k in ("funding", "funding_z", "oi_1d", "oi_7d", "vol_ratio", "mom_7d", "btc_7d", "fng", "dvol_z")}
+        f["crowd"] = crowd
+        rows.append({"id": "s", "pair": "X/USDT:USDT", "role": "active" if i % 2 else "retired", "entry": e, "exit": e + 3 * H4,
+                     "dir": d, "ret": float(ret), "f": f})
+    return rows
+
+
+def test_the_walk_forward_learns_only_from_the_past(cx):
+    rng = np.random.default_rng(3)
+    rows = _trades(rng, 1500, 1.0)
+    wf = cx.walk_forward(rows)
+    first_q = wf["per_q"][0]
+    assert first_q["train"] >= cx.MIN_TRAIN
+    a = cx.quarter_start(first_q["quarter"])
+    assert sum(1 for r in rows if r["exit"] < a) == first_q["train"]
+
+
+def test_a_real_context_effect_is_found_and_noise_is_not(cx):
+    good_rows = _trades(np.random.default_rng(5), 1600, 1.0)
+    good = cx.judge(sorted(good_rows, key=lambda r: r["entry"]), cx.walk_forward(good_rows))
+    assert good["status"] == "есть" and good["criteria"]["a"] and good["mean_kept"] > good["mean_skipped"]
+    noise_rows = _trades(np.random.default_rng(9), 1600, 0.0)
+    noise = cx.judge(sorted(noise_rows, key=lambda r: r["entry"]), cx.walk_forward(noise_rows))
+    assert not noise["passed"]
+
+
+def test_offline_run_writes_the_result(cx, tmp_path):
+    cache = tmp_path / "cache"
+    cache.mkdir()
+    for sym, seed in (("XUSDT", 1), ("BTCUSDT", 2)):
+        (cache / f"{sym}.json.gz").write_bytes(gzip.compress(json.dumps(_coin(3000, seed)).encode()))
+    (cache / "global.json.gz").write_bytes(gzip.compress(json.dumps({"fng": [[T0, 40.0]], "dvol": [[T0, 60.0]]}).encode()))
+    rng = np.random.default_rng(1)
+    tr = [[T0 + 300 * H4 + i * 6 * H4, T0 + 300 * H4 + i * 6 * H4 + 3 * H4, 1 if i % 2 else -1, float(rng.normal()), "stop"]
+          for i in range(400)]
+    (tmp_path / "trades.json").write_text(json.dumps({"strategies": {"s": {"pair": "X/USDT:USDT", "role": "active", "trades": tr}}}))
+    (tmp_path / "appr.json").write_text(json.dumps({"approved": {"X/USDT:USDT": "s"}}))
+    cx.main(["--cache", str(cache), "--out", str(tmp_path / "out"), "--trades", str(tmp_path / "trades.json"),
+             "--approvals", str(tmp_path / "appr.json"), "--offline"])
+    res = json.loads((tmp_path / "out" / "result.json").read_text())
+    assert res["data"]["trades"] == 400 and res["test"]["status"] == "есть" and res["now"]["coins"][0]["coin"] == "X"
+    assert (tmp_path / "out" / "REPORT.md").read_text().startswith("# Контекст рынка")

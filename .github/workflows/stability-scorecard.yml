@@ -154,9 +154,9 @@ jobs:
       - name: Commit the scorecard
         run: |
           mkdir -p research/stability
-          cp work/final/scorecard.json work/final/REPORT.md research/stability/
+          cp work/final/scorecard.json work/final/REPORT.md work/final/trades.json research/stability/
           git config user.name "stability-scorecard"
           git config user.email "actions@users.noreply.github.com"
-          git add research/stability/scorecard.json research/stability/REPORT.md
+          git add research/stability/scorecard.json research/stability/REPORT.md research/stability/trades.json
           git commit -q -m "stability-scorecard: run ${{ github.run_id }} [skip ci]" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
