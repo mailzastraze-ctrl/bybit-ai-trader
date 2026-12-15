@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 2026-12-15 — A stop Bybit filled only in part closes the rest at once (execution fix, owner's OK)
+
+Owner, 15.12.2026: «Делай все необходимые изменения я даю все разрешения хватит тормозить процесс работы постоянным
+переспрашиванием того что и так очевидно надо делать, так как это не изменит сбор статистики» (the open question 3 of
+`docs/COLLAB.md`). Bybit fills a triggered stop only up to its largest market order (`maxMktOrderQty`: UMA 32 000, OG 4 900,
+MNT 50 000, SIGN 1 000 000); trades 84, 94, 96 and 103 were stopped in pieces. Freqtrade 2026.10 (source read in the real
+image) then places a new stop on the rest: rejected when the price is already through it – its market emergency exit
+closes the rest, as before – but accepted after a bounce, and the trade whose stop had fired lived on with the rest.
+Now `AIBase.custom_exit` closes a live trade at once when any part of its exchange stop has filled, under the stop's own
+reason (`stoploss_on_exchange`, counted with the strategy as before) with an order 1 % into the book (a protected
+market order; Freqtrade clamps custom prices within 2 %); one log line per trade. An entry larger than one market
+order is noted in the log («market limit: … fills in pieces»). The stop level, its placement, signals, roster, sizing
+and leverage are unchanged; backtests are untouched (live only). `tests/test_stop_remainder.py`. Not solved here: the
+few seconds between Bybit's first piece and the bot's next loop (Freqtrade checks every 5 s) – only a position below
+the market limit or Bybit's own position-level stop would remove them.
+
 ## 2026-12-15 — `demo14-history.yml`: the weekly export of the archived SOL/ETHFI/XRP cards no longer fails on SOL (research)
 
 The weekly run of 14.12 19:58 UTC (49379029460) stopped at `assert doc["approved"].get(pair) in (None, sid)`: the export

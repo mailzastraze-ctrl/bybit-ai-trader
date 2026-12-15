@@ -785,8 +785,48 @@ class AIBase(IStrategy):
         return stoploss_from_absolute(stop, current_rate, is_short=trade.is_short,
                                       leverage=trade.leverage or 1.0)
 
+    # Bybit fills a triggered stop only up to its per-order market limit (maxMktOrderQty: UMA 32 000, OG 4 900,
+    # MNT 50 000, SIGN 1 000 000) – trades 84, 94, 96 and 103 were stopped in pieces. Freqtrade then places a new stop
+    # on the rest (FreqtradeBot.handle_stoploss_on_exchange, 2026.10): rejected when the price is already through it
+    # (then its market emergency exit closes the rest), but accepted after a bounce – and the stopped trade lived on
+    # with the rest. The strategy's stop is a whole exit (as in every backtest), so once any part of the exchange stop
+    # has filled the rest is closed at once, booked under the stop's own reason. Owner, 15.12.2026: «Делай все
+    # необходимые изменения я даю все разрешения».
+    STOP_REMAINDER_REASON = "stoploss_on_exchange"
+    STOP_REMAINDER_SLACK = 0.01  # the rest's exit order crosses 1 % into the book: a protected market order
+
+    @staticmethod
+    def _stop_filled(trade) -> float:
+        """How much of the trade its exchange stop has already filled (0 while the stop has not fired)."""
+        total = 0.0
+        for o in getattr(trade, "orders", None) or []:
+            if getattr(o, "ft_order_side", None) != "stoploss":
+                continue
+            try:
+                total += max(0.0, float(getattr(o, "filled", 0) or 0))
+            except (TypeError, ValueError):
+                continue
+        return total
+
+    def _stop_remainder(self, pair: str, trade) -> bool:
+        """A live trade whose exchange stop filled only in part: the rest must go now."""
+        if not self._live() or not getattr(trade, "is_open", True):
+            return False
+        filled = self._stop_filled(trade)
+        if filled <= 0:
+            return False
+        logged = self.__dict__.setdefault("_stop_remainder_logged", set())
+        if trade.id not in logged:
+            logged.add(trade.id)
+            logger.warning("stop on exchange filled only in part: %s trade %s – %s filled, %s left – closing the rest "
+                           "now (Bybit's limit per market order)", pair, trade.id, f"{filled:g}",
+                           f"{float(getattr(trade, 'amount', 0) or 0):g}")
+        return True
+
     def custom_exit(self, pair: str, trade: Trade, current_time: datetime,
                     current_rate: float, current_profit: float, **kwargs) -> str | None:
+        if self._stop_remainder(pair, trade):
+            return self.STOP_REMAINDER_REASON
         ctx = self._ctx(pair, trade)
         if ctx is None:
             return None
@@ -843,7 +883,7 @@ class AIBase(IStrategy):
     MAKER_EXIT_WAIT_S = 90   # exits rest passively this long, then cross
     URGENT_EXITS = ("managed_stop", "stop_loss", "stoploss", "emergency_exit", "liquidation", "force_exit")
 
-    def _cross_price(self, pair: str, closing_long: bool) -> float | None:
+    def _cross_price(self, pair: str, closing_long: bool, slack: float = 0.0005) -> float | None:
         """A price that crosses the spread: just below the bid (selling) / above the ask
         (buying). The ticker's best bid/ask is used (the order-book websocket on Bybit demo
         can fail with 'already subscribed'); the order book is only a fallback."""
@@ -853,7 +893,7 @@ class AIBase(IStrategy):
                 bid = q.get("bid") if "bid" in q else q["bids"][0][0]
                 ask = q.get("ask") if "ask" in q else q["asks"][0][0]
                 if bid and ask:
-                    return float(bid) * 0.9995 if closing_long else float(ask) * 1.0005
+                    return float(bid) * (1 - slack) if closing_long else float(ask) * (1 + slack)
             except Exception:  # noqa: BLE001
                 continue
         return None
@@ -864,6 +904,11 @@ class AIBase(IStrategy):
         as maker orders (0.02% vs 0.055% taker); a stop-type exit crosses immediately."""
         if self.config.get("runmode") not in (RunMode.LIVE, RunMode.DRY_RUN):
             return proposed_rate
+        if (exit_tag or "") == self.STOP_REMAINDER_REASON:
+            px = self._cross_price(pair, not trade.is_short, slack=self.STOP_REMAINDER_SLACK)
+            if px is None:
+                px = proposed_rate * (1 - self.STOP_REMAINDER_SLACK if not trade.is_short else 1 + self.STOP_REMAINDER_SLACK)
+            return px
         if (exit_tag or "") in self.URGENT_EXITS or self._take_cross(pair, "exit", current_time):
             return self._cross_price(pair, not trade.is_short) or proposed_rate
         return self._not_below_tp(pair, trade, proposed_rate, exit_tag)
@@ -941,6 +986,24 @@ class AIBase(IStrategy):
         px = self._cross_price(pair, closing_long=not long)  # opening a long buys like closing a short
         return px if px is not None else proposed_rate * (1.002 if long else 0.998)
 
+    def _market_limit(self, pair: str) -> float | None:
+        """Bybit's largest market order on the coin (`lotSizeFilter.maxMktOrderQty`), when the market data has it."""
+        try:
+            m = self.dp.market(pair) if self.dp else None
+            info = (m or {}).get("info") or {}
+            q = float((info.get("lotSizeFilter") or {}).get("maxMktOrderQty") or 0)
+        except Exception:  # noqa: BLE001 – a note only, never blocks an entry
+            return None
+        return q if q > 0 else None
+
+    def _note_market_limit(self, pair: str, amount: float) -> None:
+        """A position larger than one market order: its exchange stop will fill in pieces (`_stop_remainder`)."""
+        cap = self._market_limit(pair)
+        if cap and amount and float(amount) > cap:
+            logger.info("market limit: %s entry %s is %.1f× Bybit's largest market order (%s) – its exchange stop "
+                        "fills in pieces, the rest is closed right after", pair, f"{float(amount):g}",
+                        float(amount) / cap, f"{cap:g}")
+
     # ------------------------------------------------------------------ portfolio limits
     def confirm_trade_entry(self, pair: str, order_type: str, amount: float, rate: float,
                             time_in_force: str, current_time: datetime, entry_tag: str | None,
@@ -951,6 +1014,7 @@ class AIBase(IStrategy):
             return True
         if self.config.get("runmode") not in (RunMode.LIVE, RunMode.DRY_RUN):
             return True
+        self._note_market_limit(pair, amount)
         count = self._equal_margin_pair_count()
         if count is not None:
             # This Demo experiment allocates one share of wallet collateral to each admitted

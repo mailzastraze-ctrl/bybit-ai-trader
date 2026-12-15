@@ -31,7 +31,8 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
   their leverage; real money stays 1x. Research behind it: `research/portfolio-pooled/RECHECK.md`.
 - **Strictly by strategy:** every entry is a strategy's signal, every exit its own stop, target, trail, time or exit
   signal; one trade per coin; a restart never repeats a signal. Higher-timeframe candles are rebuilt from the bot's 15m
-  candles when the exchange's are missing or not final (#138, 07.12).
+  candles when the exchange's are missing or not final (#138, 07.12). A stop Bybit fills only in part (its per-order
+  market limit, e.g. SIGN 1 000 000) closes the rest at once (#191, 15.12, owner's OK).
 - **Limits:** exchange stops, 25 % kill-switch, no daily loss limit on demo (owner), up to 80 open trades / 40 per side.
 
 ## Research (nothing of it trades without the owner)
