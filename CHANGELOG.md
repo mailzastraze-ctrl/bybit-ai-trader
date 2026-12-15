@@ -8,9 +8,9 @@ a section «Исполнение выходов»: for every closed trade of the
 of them were Bybit's own pieces of a market order above its per-order limit), over how many seconds, and for a stop exit
 (`stoploss_on_exchange`, `stop_loss`, trailing, protective stop) the average price of all pieces against the stop price the
 strategy set (`stop_loss_abs`): «хуже на X $» = what the fill cost beyond the stop, fees aside. The first trade stopped in
-pieces after #191 – CORE #100 short, 15.12 17:31 UTC, profit-locking stop 0.00549, 4 500 000 CORE in six pieces within
-≈ 16 s, +610.80 $ – is booked as the strategy's stop, not as a manual close. Test `tests/test_demo_results.py` (SIGN #103's
-real fills: 4 pieces, 8.5 s, ≈ 81 $ worse than the stop). Only `scripts/`, `tests/`, `research/` – the bot is not redeployed.
+pieces after #191 – CORE #100 short, 15.12 17:31 UTC, profit-locking stop 0.00549, 4 500 000 CORE, +610.80 $ by the bot's
+log – is in the first run's report. Test `tests/test_demo_results.py` (SIGN #103's real fills: 4 pieces, 8.5 s, ≈ 81 $
+worse than the stop). Only `scripts/`, `tests/`, `research/` – the bot is not redeployed.
 
 ## 2026-12-15 — A stop Bybit filled only in part closes the rest at once (execution fix, owner's OK)
 
