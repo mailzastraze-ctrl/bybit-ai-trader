@@ -20,6 +20,21 @@ nominees' next 30 days against the control over the same days. Control room «Т
 until the first record). Nothing trades; admission to the demo stays the owner's word. Tests: `tests/test_shadow_book.py`,
 `tests/test_daily_labs.py`.
 
+## 2026-12-14 — «Стратегии»: the 12.12 experiments show their exam figures; demo results from the registry backup (control room, research)
+
+Owner, 14.12.2026, on a screenshot of «Стратегии» with dashes for CORE, RAYDIUM, DEXE, SIGN and WAL: «Исправь отображение
+статистики, проведи анализ и краткий вывод общих результатов». The table's figures for owner-approved experiments come from
+the approval itself (`config/demo-approvals.json` → `A`), but `desks_api` only looked there for the 09.12 experiments and
+Atlas – the five recipes of 12.12 (`demo_year_frozen`) fell through to an empty record. Now they show PF, drawdown and trades
+a month of their one-year replay; each number's tooltip (and the chart drawer) says how much history stands behind it
+(«131 сделка за 0,9 г. истории» for SIGN, ~3 years for the archived champions, 5.2 for Atlas' SOL), and the drawer shows the
+period's return where no yearly figure exists. Their method reads what they do («RSI: возврат к среднему — эксперимент
+(экзамен не пройден)», «MACD / ADX — …») instead of «Эксперимент (экзамен не пройден): CORE»; a timeframe already in the
+method is no longer repeated («MACD · 12h 12h»). `scripts/demo_results.py` + `demo-results.yml` (manual run, main only):
+the system's closed trades since the current setup's first trade from the live registry backup – overall, per strategy
+next to its exam, per roster group and per week – in `research/demo-results/`. Tests: `tests/test_web.py`,
+`tests/test_demo_results.py`. Display and research only: what trades, sizing and leverage are unchanged.
+
 ## 2026-12-14 — Stability by quarters: SOL (Atlas) is shown from Atlas' whole-history exam instead of being left out (control room, research)
 
 The owner's card «Демо» → «Стабильность по кварталам» and `research/stability/REPORT.md` showed 10 of the 11 strategies

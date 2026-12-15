@@ -621,6 +621,11 @@ function renderLearn() {
 const BUCKET = {active: ["активная", "good"], medium: ["средняя", ""], rare: ["редкая, точная", "warn"]};
 const bucketPill = (b) => pill(...(BUCKET[b] || [b || "—", ""]));
 const pfTxt = (v) => v == null ? "—" : v >= 99 ? "∞" : nf(v, 2);
+// how much history stands behind PF / drawdown / trades a month: the 12.12 experiments – one year, the rest ~3 years
+const histSpan = (p) => {
+  const n = p?.backtest_trades ?? p?.oos_trades, y = p?.years;
+  return n != null && y ? `${n} ${plural(n, "сделка", "сделки", "сделок")} за ${nf(y, 1)} г. истории` : "";
+};
 function renderDesks() {
   if (S.tab !== "strategies" || !$("#desks")) return;
   const d = S.desks;
@@ -656,11 +661,14 @@ function renderDesks() {
       const method = p?.id ? `<a href="/explorer#${encodeURIComponent(p.id)}">${esc(p.method)}</a>` : esc(k.position?.method || "—");
       const chart = p?.id ? ` data-sid="${esc(p.id)}"` : "";
       const choose = !d.passed_only ? ` <button type="button" class="btn" data-pick="${esc(k.pair)}">Выбрать</button>` : "";
+      // the timeframe once: «MACD · 12h», not «MACD · 12h 12h»
+      const tf = p?.timeframe && !/\b\d+[mhd]\b/.test(p?.method || "") ? p.timeframe : "";
+      const span = histSpan(p), tip = span ? ` title="${esc(span)}"` : "";
       return `<tr class="click" data-chart="${esc(k.pair)}" data-tf="${esc(p?.timeframe || "1h")}"${chart}>
-        <td><b>${esc(k.coin)}</b></td><td>${method} <span class="dim">${esc(p?.timeframe || "")}</span>${choose}</td>
-        <td class="r num" data-v="${p?.pf ?? -1}">${pfTxt(p?.pf)}</td>
-        <td class="r num" data-v="${p?.max_dd ?? 9}">${p?.max_dd != null ? nf(p.max_dd * 100, 1) + "%" : "—"}</td>
-        <td class="r num" data-v="${p?.per_month ?? -1}">${p?.per_month != null ? nf(p.per_month, 1) : "—"}</td>
+        <td><b>${esc(k.coin)}</b></td><td>${method} <span class="dim">${esc(tf)}</span>${choose}</td>
+        <td class="r num" data-v="${p?.pf ?? -1}"${tip}>${pfTxt(p?.pf)}</td>
+        <td class="r num" data-v="${p?.max_dd ?? 9}"${tip}>${p?.max_dd != null ? nf(p.max_dd * 100, 1) + "%" : "—"}</td>
+        <td class="r num" data-v="${p?.per_month ?? -1}"${tip}>${p?.per_month != null ? nf(p.per_month, 1) : "—"}</td>
         <td>${state}${pos ? ` ${demoPosition(pos)}` : ""}</td></tr>`;
     }).join("")}</tbody></table>`;
   document.querySelectorAll("#desks [data-pick]").forEach((b) => b.onclick = (e) => { e.stopPropagation(); openDeskChooser(b.dataset.pick); });
@@ -668,7 +676,7 @@ function renderDesks() {
   document.querySelectorAll("#desks tr[data-chart]").forEach((tr) => tr.onclick = () => {
     const k = all.find((x) => x.pair === tr.dataset.chart), p = (k?.picks || []).find((x) => x.id === tr.dataset.sid);
     openChart(tr.dataset.chart, {tf: tr.dataset.tf, sid: tr.dataset.sid || null, title: p ? `${p.code != null ? "#" + p.code + " " : ""}${p.method}` : "",
-      sub: p ? `На этой монете по истории: PF ${p.pf != null ? nf(p.pf, 2) : "—"}, ${p.ret_year != null ? nf(p.ret_year, 1) + "% в год" : "—"}, ${p.per_month != null ? nf(p.per_month, 1) : "—"} сделок в месяц, просадка ${p.max_dd != null ? nf(p.max_dd * 100, 1) + "%" : "—"}.` : ""});
+      sub: p ? `На этой монете по истории: PF ${p.pf != null ? nf(p.pf, 2) : "—"}, ${p.ret_year != null ? nf(p.ret_year, 1) + "% в год" : p.net != null && p.years ? (p.net > 0 ? "+" : "") + nf(p.net, 1) + "% за " + nf(p.years, 1) + " г." : "—"}, ${p.per_month != null ? nf(p.per_month, 1) : "—"} сделок в месяц, просадка ${p.max_dd != null ? nf(p.max_dd * 100, 1) + "%" : "—"}${histSpan(p) ? " (" + histSpan(p) + ")" : ""}.` : ""});
   });
 }
 // the TradFi lane: one row per instrument, its strategy's backtest year and demo record there
