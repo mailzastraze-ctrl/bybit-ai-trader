@@ -134,8 +134,14 @@ class Scanner:
                 "not_tradfi": dict(tradfi.NOT_TRADFI), "ts": st.get("ts")}
 
     def excluded_pairs(self) -> list[str]:
+        """Coins the learner closed to new entries – never a coin of the demo roster (owner, 15.12.2026 on #181: the
+        roster changes only by his word; delisting stays a separate safety exclusion in the manager)."""
+        from aitrader.demo_approvals import roster_pairs
+
         rows = self.reg.q("SELECT adjustment, expires FROM learnings WHERE active=1 AND scope='pair'")
         now = iso()
+        roster = roster_pairs(self.s.config_dir)
         return [r["adjustment"].get("exclude_pair") for r in rows
                 if isinstance(r.get("adjustment"), dict) and r["adjustment"].get("exclude_pair")
+                and r["adjustment"]["exclude_pair"] not in roster
                 and (not r.get("expires") or r["expires"] > now)]

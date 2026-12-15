@@ -71,6 +71,30 @@ without an exam result is named as not counted. The report's intro now uses the 
 The scorecard re-runs when `research/atlas/exam.json` changes. Test `tests/test_stability_atlas.py` (CI mounts
 `research/stability`). Display and research only: nothing trades from it, the roster, sizing and leverage are unchanged.
 
+## 2026-12-15 — Stops Bybit filled in pieces count as the strategy's exit, with the whole trade's result; roster coins are never closed by the learner (owner's OK)
+
+Bybit fills one market order only up to the coin's largest market order (MNT 50 000, OG 4 900). The exchange stops of
+trade 94 (OG short, 11.12, −712 $) and trade 96 (MNT short, 12.12, −2 180 $) were bigger: each stop filled one piece, the
+bot re-placed its stop for the rest, the next stop was refused (Bybit 110092: stop price below the market), the bot's
+emergency market exit closed the rest, and Bybit's last piece reached Freqtrade as an order it had not placed – booked
+`sold_on_exchange`, which `reconcile.MANUAL_EXITS` treats as a close by hand. Both stop losses were therefore stored as
+`manual-<strategy>` and left out of the system's result, the strategy tables, readiness and the learner. The fills were
+at the stop or better (MNT: stop 0.2405, pieces 0.2394–0.2405); the −37 % of margin is the strategy's own stop at 7x
+(5.5 % from the entry), not slippage. Now `reconcile.exchange_split_exit` recognises such an exit – two or more exit fills
+within 120 s, at least one of them the bot's own order (its exchange stop or a tagged exit), the manager never saw the
+position change outside the bot – and `learner` books it under its strategy with the bot's own reason
+(`stoploss_on_exchange`), re-booking trades already stored as manual (an event names each). A real close by hand – one
+order, or pieces none of which the bot placed, or seen by the manager – stays out of the statistics as before. Tests in
+`tests/test_reconcile.py`. Two additions before the merge (owner, 15.12.2026 03:17 Oslo, to the question «Доделать #181
+так: правило обучения не блокирует монеты состава …, сумма сделки 96 записывается полностью — и после этого слить?»: «Ты
+сам ответил как правильно залить pr181»): (1) Freqtrade books `profit_abs` of a trade closed in several exit fills as the
+last fill's profit only (trade 96 stored −372.56 of −2 179.99; `profit_ratio` −0.3689 was already whole) –
+`reconcile.full_profit_abs` takes `realized_profit` (the whole trade), checked against ratio × stake, and `learner`
+corrects stored trades once (an event each); (2) the learner's losing-coin rule (≥ 15 trades, PF < 0.7, t ≤ −2 → no new
+entries for 21 days) no longer closes a coin of `config/demo-approvals.json` `approved` – it records a flag for the owner
+instead, and `Scanner.excluded_pairs` drops any older exclusion of a roster coin (delisting stays a safety exclusion).
+Orders, stops, sizing, leverage and the roster are unchanged.
+
 ## 2026-12-14 — «Тень»: BTC over the same hours in every group; PF from closed trades only (control room, research)
 
 The shadow book (`research/shadow-book/shadow.js`, a copy of the stability scorecard's execution) read a BTC benchmark

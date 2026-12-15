@@ -308,10 +308,10 @@ def test_learner_ignores_a_short_losing_streak_but_acts_on_a_real_pattern(env):
     Learner(s, reg).analyze_live()
     assert not reg.q("SELECT * FROM learnings WHERE scope='pair'")
     _sync(s, reg, "b", [-20, -18, -22, 4, -19, -21, -20, 3, -18, -22, -20, -19, 2, -21, -20, -18],
-          pair="SOL/USDT:USDT", start_id=100)
+          pair="XLM/USDT:USDT", start_id=100)   # not a roster coin (those are never excluded, owner 15.12)
     Learner(s, reg).analyze_live()
     pairs = [r["adjustment"]["exclude_pair"] for r in reg.q("SELECT * FROM learnings WHERE scope='pair'")]
-    assert pairs == ["SOL/USDT:USDT"]
+    assert pairs == ["XLM/USDT:USDT"]
 
 
 # ------------------------------------------------------------------ 6. BTC daily candles for the market factor

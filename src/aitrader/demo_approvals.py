@@ -10,6 +10,13 @@ def snapshot(config_dir: Path) -> dict:
     return doc if isinstance(doc, dict) else {}
 
 
+def roster_pairs(config_dir: Path) -> set[str]:
+    """The coins of the demo roster (`approved`): only the owner's word changes them (owner, 15.12.2026 on #181:
+    the learner's losing-coin rule must not close new entries on them by itself)."""
+    approved = snapshot(config_dir).get("approved")
+    return {str(p) for p in approved} if isinstance(approved, dict) else set()
+
+
 def pass_history(screen: dict, seed: dict | None = None) -> dict:
     """Last actual green result by immutable configuration ID, including earlier exams."""
     previous = screen.get("pass_history") or {}
