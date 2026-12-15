@@ -18,7 +18,15 @@ and be counted as that strategy's result.
   system, readiness or learning figure counts it. The control room lists them apart (`perf.manual`).
   So does a trade closed through the bot by hand (`force_exit`: Freqtrade UI, Telegram, API).
 * A position bigger than the bot's trade (another project on the same key, or an add by hand) is
-  only reported – nothing is closed or changed for it."""
+  only reported – nothing is closed or changed for it.
+* `sold_on_exchange` is also how Freqtrade books Bybit's own pieces of the bot's exit: Bybit fills one
+  market order only up to the coin's largest market order (MNT 50 000, OG 4 900), so a bigger stop or
+  market exit is filled in pieces and the last pieces reach Freqtrade as orders it did not place
+  (trades 94 OG of 11.12 and 96 MNT of 12.12 – their strategies' exchange stops, −712 $ and −2 180 $,
+  were booked as closed by hand and left out of every figure). `exchange_split_exit` tells them apart:
+  two or more exit fills within `SPLIT_WINDOW_S`, at least one of them the bot's own order (its exchange
+  stop or a tagged exit), and the manager never saw the position change outside the bot. Such a trade is
+  its strategy's, booked with the bot's own exit reason; `learner` re-books one stored as manual."""
 
 from __future__ import annotations
 
@@ -41,6 +49,7 @@ CONFIRM = 2                   # snapshots in a row that must show the same chang
 GONE, SMALLER, BIGGER = 0.02, 0.98, 1.02  # held / trade amount
 MAX_RELOADS = 3
 RELOAD_GAP_S = 600
+SPLIT_WINDOW_S = 120          # Bybit's pieces of one exit fill within seconds of each other
 
 
 def strategy_of(sleeve_id: str | None) -> str:
@@ -49,9 +58,52 @@ def strategy_of(sleeve_id: str | None) -> str:
     return s[len(MANUAL_PREFIX):] if s.startswith(MANUAL_PREFIX) else s
 
 
+def _exit_fills(trade: dict) -> list[dict]:
+    """The trade's filled exit orders (its exchange stops included), oldest fill first."""
+    entry_side = "sell" if trade.get("is_short") else "buy"
+    out = []
+    for o in trade.get("orders") or []:
+        if not isinstance(o, dict):
+            continue
+        is_entry = o.get("ft_is_entry")
+        if is_entry is None:
+            is_entry = o.get("ft_order_side") == entry_side
+        if is_entry or float(o.get("filled") or 0) <= 0 or not o.get("order_filled_timestamp"):
+            continue
+        out.append(o)
+    return sorted(out, key=lambda o: float(o["order_filled_timestamp"]))
+
+
+def _bots_own(order: dict) -> bool:
+    """An order the bot placed itself: its exchange stop, or an exit it tagged with its reason.
+    An order Freqtrade found on the exchange (`sold_on_exchange`) has neither."""
+    return order.get("ft_order_side") == "stoploss" or bool(order.get("ft_order_tag"))
+
+
+def exchange_split_exit(trade: dict, manual_closes: dict | None = None) -> bool:
+    """A `sold_on_exchange` close made of Bybit's pieces of the bot's own exit, not a close by hand."""
+    if str(trade.get("exit_reason") or "") != "sold_on_exchange":
+        return False
+    if str(trade.get("trade_id")) in (manual_closes or {}):
+        return False  # the manager saw the position change outside the bot: a person's close
+    fills = _exit_fills(trade)
+    if len(fills) < 2 or not any(_bots_own(o) for o in fills):
+        return False
+    span_ms = float(fills[-1]["order_filled_timestamp"]) - float(fills[0]["order_filled_timestamp"])
+    return span_ms <= SPLIT_WINDOW_S * 1000
+
+
+def split_exit_reason(trade: dict) -> str:
+    """The bot's own reason for an exit Bybit filled in pieces: its exchange stop, or the exit's tag."""
+    own = [o for o in _exit_fills(trade) if _bots_own(o)]
+    if not own or own[0].get("ft_order_side") == "stoploss":
+        return "stoploss_on_exchange"
+    return str(own[0].get("ft_order_tag"))
+
+
 def is_manual(trade: dict, manual_closes: dict | None = None) -> bool:
     """A closed trade that a person (not its strategy) ended or changed."""
-    if str(trade.get("exit_reason") or "") in MANUAL_EXITS:
+    if str(trade.get("exit_reason") or "") in MANUAL_EXITS and not exchange_split_exit(trade, manual_closes):
         return True
     rec = (manual_closes or {}).get(str(trade.get("trade_id")))
     return bool(rec and rec.get("partial"))

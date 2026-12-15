@@ -32,7 +32,13 @@ from datetime import timedelta
 import numpy as np
 
 from aitrader.realism import real_pnl, real_ratio
-from aitrader.reconcile import MANUAL_PREFIX, is_manual
+from aitrader.reconcile import (
+    MANUAL_PREFIX,
+    exchange_split_exit,
+    is_manual,
+    split_exit_reason,
+    strategy_of,
+)
 from aitrader.registry import Registry
 from aitrader.research.metrics import max_drawdown_from_pnl, profit_factor
 from aitrader.settings import Settings
@@ -103,9 +109,29 @@ class Learner:
         self.reg = registry
 
     # ------------------------------------------------------------------ live trades
+    def rebook_split_exits(self, manual: dict) -> int:
+        """Stored trades booked as closed by hand that were Bybit's pieces of the bot's own exit
+        (`reconcile.exchange_split_exit`): back to their strategy, with the bot's own exit reason."""
+        n = 0
+        for r in self.reg.q("SELECT trade_id, sleeve_id, pair, profit_abs, raw FROM live_trades "
+                            "WHERE sleeve_id LIKE 'manual-%' AND exit_reason='sold_on_exchange'"):
+            raw = r.get("raw")
+            if not isinstance(raw, dict) or not exchange_split_exit(raw, manual):
+                continue
+            strategy, reason = strategy_of(r["sleeve_id"]), split_exit_reason(raw)
+            self.reg.update("live_trades", r["trade_id"], {"sleeve_id": strategy, "exit_reason": reason},
+                            key="trade_id")
+            self.reg.event("learner", f"trade {r['trade_id']} {r.get('pair')}: Bybit filled the bot's {reason} in "
+                           f"pieces – booked as {strategy}'s own exit ({float(r.get('profit_abs') or 0):+.2f}), "
+                           "no longer as closed by hand", "warning",
+                           data={"trade_id": r["trade_id"], "strategy": strategy, "exit_reason": reason})
+            n += 1
+        return n
+
     def sync_trades(self, trades: list[dict]) -> int:
-        known = {r["trade_id"] for r in self.reg.q("SELECT trade_id FROM live_trades")}
         manual = self.reg.kv_get("manual_closes") or {}
+        self.rebook_split_exits(manual)
+        known = {r["trade_id"] for r in self.reg.q("SELECT trade_id FROM live_trades")}
         n = 0
         for t in trades:
             tid = t.get("trade_id")
@@ -115,12 +141,14 @@ class Learner:
                 continue  # execution self-test trades are not strategy evidence
             # closed or changed by hand (on Bybit or through the bot): no strategy's result (owner, 30.11)
             tag = (MANUAL_PREFIX if is_manual(t, manual) else "") + (t.get("enter_tag") or "")
+            # Bybit filled the bot's own stop / exit in pieces: the strategy's exit, under its own reason
+            reason = split_exit_reason(t) if exchange_split_exit(t, manual) else t.get("exit_reason")
             self.reg.upsert("live_trades", {
                 "trade_id": tid, "sleeve_id": tag, "pair": t.get("pair"),
                 "is_short": int(bool(t.get("is_short"))), "open_date": t.get("open_date"),
                 "close_date": t.get("close_date"), "open_rate": t.get("open_rate"),
                 "close_rate": t.get("close_rate"), "profit_ratio": t.get("profit_ratio"),
-                "profit_abs": t.get("profit_abs"), "exit_reason": t.get("exit_reason"),
+                "profit_abs": t.get("profit_abs"), "exit_reason": reason,
                 "max_rate": t.get("max_rate"), "min_rate": t.get("min_rate"),
                 "leverage": t.get("leverage"), "stake_amount": t.get("stake_amount"), "raw": t,
             }, key="trade_id")

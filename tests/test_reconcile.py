@@ -169,3 +169,76 @@ def test_the_bot_writes_the_positions_it_sees():
                "SOL/USDT:USDT": SimpleNamespace(position=0.0, side="long")}
     d = reconcile.make_snapshot(wallets, T0)
     assert d == {"ts": "2026-11-30T16:00:00Z", "positions": {"CRWV/USDT:USDT": {"side": "short", "size": 12.0}}}
+
+
+def _trade96(**over):
+    """Trade 96 of 12.12 (MNT short 181 619.3 at 0.2279, 7x): the exchange stop at 0.2405 filled 50 000 – Bybit's
+    largest MNT market order – twice, the third stop was refused, the bot's emergency market exit filled 50 000 and
+    Bybit's last piece (31 619.3) reached Freqtrade as an order it did not place: booked `sold_on_exchange`."""
+    t = parse_dt("2026-12-12T15:13:27Z")
+    sec = lambda s: ms(t + timedelta(seconds=s))  # noqa: E731
+    out = {"trade_id": 96, "pair": "MNT/USDT:USDT", "enter_tag": "uni-eb93b51347", "is_short": True, "is_open": False,
+           "open_date": "2026-12-12 14:00:03", "close_date": "2026-12-12 15:13:43", "open_rate": 0.2279,
+           "close_rate": 0.2399, "profit_ratio": -0.3689, "profit_abs": -2179.99, "exit_reason": "sold_on_exchange",
+           "orders": [
+               {"ft_order_side": "sell", "ft_is_entry": True, "filled": 181619.3, "status": "closed",
+                "order_filled_timestamp": ms(parse_dt("2026-12-12T14:00:06Z"))},
+               {"ft_order_side": "stoploss", "ft_is_entry": False, "filled": 50000.0, "status": "closed",
+                "order_filled_timestamp": sec(0)},
+               {"ft_order_side": "stoploss", "ft_is_entry": False, "filled": 50000.0, "status": "closed",
+                "order_filled_timestamp": sec(10)},
+               {"ft_order_side": "buy", "ft_is_entry": False, "filled": 50000.0, "status": "closed",
+                "ft_order_tag": "emergency_exit", "order_filled_timestamp": sec(16)},
+               {"ft_order_side": "buy", "ft_is_entry": False, "filled": 31619.3, "status": "closed",
+                "order_filled_timestamp": sec(16)}]}
+    out.update(over)
+    return out
+
+
+def test_bybits_pieces_of_the_bots_own_stop_are_the_strategys_exit_not_a_close_by_hand(tmp_path, monkeypatch):
+    monkeypatch.setenv("SYSTEM_SINCE", "2026-12-04T18:00:00Z")
+    s, reg = setup(tmp_path)
+    t = _trade96()
+    assert reconcile.exchange_split_exit(t) and not reconcile.is_manual(t)
+    assert reconcile.split_exit_reason(t) == "stoploss_on_exchange"
+    Learner(s, reg).sync_trades([t])
+    row = reg.one("SELECT sleeve_id, exit_reason, profit_abs FROM live_trades WHERE trade_id=96")
+    assert row == {"sleeve_id": "uni-eb93b51347", "exit_reason": "stoploss_on_exchange", "profit_abs": -2179.99}
+    assert [r["trade_id"] for r in perf.system_trades(reg)] == [96]
+    assert perf.manual(reg)["n"] == 0
+
+
+def test_a_close_by_hand_stays_manual_even_in_pieces():
+    one = _trade96(orders=[{"ft_order_side": "sell", "ft_is_entry": True, "filled": 10.0, "order_filled_timestamp": 1},
+                           {"ft_order_side": "buy", "ft_is_entry": False, "filled": 10.0, "order_filled_timestamp": 2}])
+    assert reconcile.is_manual(one)                       # one order the bot did not place
+    two_clicks = _trade96(orders=[o for o in _trade96()["orders"] if o["ft_order_side"] != "stoploss"
+                                  and not o.get("ft_order_tag")])
+    two_clicks["orders"].append({"ft_order_side": "buy", "ft_is_entry": False, "filled": 50000.0,
+                                 "order_filled_timestamp": two_clicks["orders"][-1]["order_filled_timestamp"] + 5000})
+    assert reconcile.is_manual(two_clicks)                # pieces, but none of them the bot's own order
+    late = _trade96()
+    late["orders"][-1] = {**late["orders"][-1], "order_filled_timestamp": late["orders"][1]["order_filled_timestamp"]
+                          + (reconcile.SPLIT_WINDOW_S + 60) * 1000}
+    assert reconcile.is_manual(late)                      # a last piece minutes after the stop: a person's close
+    seen = {"96": {"kind": "smaller", "closed": True, "exit_reason": "sold_on_exchange"}}
+    assert reconcile.is_manual(_trade96(), seen)          # the manager saw the position change outside the bot
+    assert reconcile.is_manual({**_trade96(), "exit_reason": "force_exit"})
+
+
+def test_a_split_exit_stored_as_manual_is_rebooked_to_its_strategy(tmp_path, monkeypatch):
+    monkeypatch.setenv("SYSTEM_SINCE", "2026-12-04T18:00:00Z")
+    s, reg = setup(tmp_path)
+    t = _trade96()
+    reg.upsert("live_trades", {"trade_id": 96, "sleeve_id": "manual-uni-eb93b51347", "pair": t["pair"], "is_short": 1,
+                               "open_date": t["open_date"], "close_date": t["close_date"], "open_rate": t["open_rate"],
+                               "close_rate": t["close_rate"], "profit_ratio": t["profit_ratio"],
+                               "profit_abs": t["profit_abs"], "exit_reason": "sold_on_exchange", "raw": t}, key="trade_id")
+    assert perf.manual(reg)["n"] == 1 and perf.system_trades(reg) == []
+    Learner(s, reg).sync_trades([t])                      # already known: only re-booked, never stored twice
+    assert reg.q("SELECT trade_id, sleeve_id, exit_reason FROM live_trades") == [
+        {"trade_id": 96, "sleeve_id": "uni-eb93b51347", "exit_reason": "stoploss_on_exchange"}]
+    assert perf.manual(reg)["n"] == 0 and [r["trade_id"] for r in perf.system_trades(reg)] == [96]
+    assert any("trade 96 MNT/USDT:USDT" in e["message"] for e in reg.q("SELECT message FROM events WHERE source='learner'"))
+    Learner(s, reg).sync_trades([])                       # once only
+    assert len(reg.q("SELECT id FROM events WHERE source='learner' AND message LIKE 'trade 96%'")) == 1
