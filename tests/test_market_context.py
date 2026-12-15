@@ -107,3 +107,32 @@ def test_offline_run_writes_the_result(cx, tmp_path):
     res = json.loads((tmp_path / "out" / "result.json").read_text())
     assert res["data"]["trades"] == 400 and res["test"]["status"] == "есть" and res["now"]["coins"][0]["coin"] == "X"
     assert (tmp_path / "out" / "REPORT.md").read_text().startswith("# Контекст рынка")
+
+
+class _FakeRelay:
+    """Bybit answers from one in-memory 4h history (newest first), counting calls."""
+    def __init__(self, t0, n):
+        self.t = [t0 + i * H4 for i in range(n)]
+        self.calls = 0
+
+    def get(self, path, p):
+        self.calls += 1
+        lo, hi = int(p.get("startTime", p.get("start", 0)) or 0), int(p.get("endTime", p.get("end", 10 ** 15)))
+        ts = [t for t in self.t if lo <= t <= hi][::-1][: int(p.get("limit", 200))]
+        if path.endswith("kline"):
+            return {"list": [[str(t), "1", "1", "1", "1", "1"] for t in ts]}
+        if path.endswith("funding/history"):
+            return {"list": [{"fundingRateTimestamp": str(t), "fundingRate": "0.0001"} for t in ts]}
+        if path.endswith("open-interest"):
+            return {"list": [{"timestamp": str(t), "openInterest": "5"} for t in ts], "nextPageCursor": ""}
+        return {"list": [{"timestamp": str(t), "buyRatio": "0.5"} for t in ts]}
+
+
+def test_an_earlier_start_refetches_the_history_the_cache_never_had(cx):
+    r = _FakeRelay(T0, 3000)
+    late = cx.fetch_coin(r, "X/USDT:USDT", T0 + 2000 * H4, {})
+    assert late["kline"][0][0] == T0 + 2000 * H4 and late["floor"]["kline"] == T0 + 2000 * H4
+    again = cx.fetch_coin(r, "X/USDT:USDT", T0 + 2000 * H4, late)       # same start: only the new end is asked for
+    assert again["kline"][0][0] == T0 + 2000 * H4
+    early = cx.fetch_coin(r, "X/USDT:USDT", T0, again)                   # an earlier start: the whole history
+    assert early["kline"][0][0] == T0 and len(early["kline"]) == 3000 and early["floor"]["kline"] == T0

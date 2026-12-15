@@ -56,6 +56,10 @@ def fetch_coin(relay, pair: str, since: int, cache: dict) -> dict:
     leaves that series as cached and is reported."""
     sym, now, errs = _sym(pair), int(time.time() * 1000), []
     out = {k: list(cache.get(k) or []) for k in ("kline", "funding", "oi", "ls")}
+    floor = dict(cache.get("floor") or {})
+    for k in out:   # the cache only grows forward: when an earlier start is needed, that series is fetched again in full
+        if out[k] and floor.get(k, 10 ** 15) > since:
+            out[k] = []
 
     def stop_at(k):
         return max(since, int(out[k][-1][0]) + 1) if out[k] else since
@@ -126,6 +130,10 @@ def fetch_coin(relay, pair: str, since: int, cache: dict) -> dict:
         out["ls"] = _merge(out["ls"], rows)
     except Exception as e:  # noqa: BLE001
         errs.append(f"ls {e}")
+    for k in ("kline", "funding", "oi", "ls"):
+        if not any(e.startswith(k + " ") for e in errs):
+            floor[k] = min(floor.get(k, since), since) if out[k] else floor.get(k, 10 ** 15)
+    out["floor"] = floor
     out["errors"] = errs
     return out
 
