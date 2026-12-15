@@ -1,0 +1,37 @@
+name: orders
+# Research only (owner, 15.12.2026: «Усиль математическую составляющую … не дублируя уже реализованные механизмы … внедряй
+# только при подтверждённой пользе»). «Порядки преимущества»: research/orders/orders.py on the committed archive
+# (research/stability/pool-all.json, weekly), the roster's curves (research/stability/scorecard.json) and the shadow book's
+# record (research/shadow-book/state.json, daily). Protocol written before the run: research/orders/PROTOCOL.md. The frozen
+# forecast research/orders/forecast-2026-12-15.json is never rewritten. Writes result.json and REPORT.md; the control room
+# reads them from the repository. Nothing here trades.
+on:
+  schedule:
+    - cron: "3 5 * * *"
+  push:
+    branches: [main]
+    paths: ['.github/workflows/orders.yml', 'research/orders/orders.py']
+  workflow_dispatch:
+concurrency:
+  group: orders
+  cancel-in-progress: true
+permissions:
+  contents: write
+jobs:
+  orders:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy
+      - run: python research/orders/orders.py
+      - name: Commit the result
+        run: |
+          git config user.name "orders"
+          git config user.email "actions@users.noreply.github.com"
+          git add research/orders/result.json research/orders/REPORT.md research/orders/forecast-2026-12-15.json
+          git commit -q -m "orders: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
