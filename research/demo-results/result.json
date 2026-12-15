@@ -1,27 +1,27 @@
 {
  "since": "2026-12-04T18:00:00Z",
- "until": "2026-12-15T09:58:11Z",
- "days": 10.7,
+ "until": "2026-12-15T20:09:59Z",
+ "days": 11.1,
  "base": 53950.48,
- "closed": 15,
- "wins": 6,
- "win_rate": 0.4,
- "pnl": 3800.5,
- "pct": 7.04,
- "pf": 1.48,
- "avg_win": 1941.42,
+ "closed": 17,
+ "wins": 8,
+ "win_rate": 0.471,
+ "pnl": 5694.72,
+ "pct": 10.56,
+ "pf": 1.73,
+ "avg_win": 1692.84,
  "avg_loss": -872.0,
  "max_dd": 3766.11,
  "max_dd_pct_of_base": 6.98,
- "trades_per_week": 9.8,
+ "trades_per_week": 10.7,
  "by_side": {
   "long": {
    "n": 5,
    "pnl": 2648.62
   },
   "short": {
-   "n": 10,
-   "pnl": 1151.88
+   "n": 12,
+   "pnl": 3046.11
   }
  },
  "by_reason": {
@@ -34,12 +34,12 @@
    "pnl": -1311.64
   },
   "exit_signal": {
-   "n": 7,
-   "pnl": 2738.83
+   "n": 8,
+   "pnl": 4022.26
   },
   "stoploss_on_exchange": {
-   "n": 4,
-   "pnl": -2415.6
+   "n": 5,
+   "pnl": -1804.8
   }
  },
  "curve": [
@@ -106,6 +106,14 @@
   [
    "2026-12-15T08:05:14Z",
    3800.5
+  ],
+  [
+   "2026-12-15T10:00:14Z",
+   5083.93
+  ],
+  [
+   "2026-12-15T17:31:12Z",
+   5694.72
   ]
  ],
  "strategies": [
@@ -187,6 +195,37 @@
    "first_open": "2026-12-05 00:00:04",
    "last_close": "2026-12-14 22:47:15",
    "exam": {}
+  },
+  {
+   "id": "demo-year-core-v1",
+   "coin": "CORE",
+   "name": "MACD / ADX",
+   "timeframe": "4h",
+   "group": "эксперимент 12.12",
+   "active": true,
+   "trades": 1,
+   "wins": 1,
+   "win_rate": 1.0,
+   "pnl": 610.8,
+   "pf": null,
+   "best": 610.8,
+   "worst": 610.8,
+   "avg_on_margin_pct": 9.99,
+   "long": 0,
+   "short": 1,
+   "reasons": {
+    "stoploss_on_exchange": 1
+   },
+   "first_open": "2026-12-14 12:03:10",
+   "last_close": "2026-12-15 17:31:12",
+   "exam": {
+    "pf": 3.086615422589639,
+    "win": 52.5,
+    "tpm": 3.3358904109589043,
+    "dd": 19.065716753966964,
+    "trades": 40,
+    "years": 0.999315537303217
+   }
   },
   {
    "id": "demo-year-dexe-v1",
@@ -344,23 +383,23 @@
    "timeframe": "2h",
    "group": "архивный чемпион",
    "active": true,
-   "trades": 6,
-   "wins": 1,
-   "win_rate": 0.167,
-   "pnl": -3322.06,
-   "pf": 0.3,
+   "trades": 7,
+   "wins": 2,
+   "win_rate": 0.286,
+   "pnl": -2038.64,
+   "pf": 0.57,
    "best": 1426.48,
    "worst": -2179.99,
-   "avg_on_margin_pct": -11.4,
+   "avg_on_margin_pct": -6.24,
    "long": 0,
-   "short": 6,
+   "short": 7,
    "reasons": {
     "take_profit": 1,
-    "exit_signal": 4,
+    "exit_signal": 5,
     "stoploss_on_exchange": 1
    },
    "first_open": "2026-12-04 18:00:02",
-   "last_close": "2026-12-12 15:13:43",
+   "last_close": "2026-12-15 10:00:14",
    "exam": {
     "pf": 2.66124700771819,
     "win": 47.74193548387097,
@@ -383,18 +422,18 @@
   {
    "group": "архивный чемпион",
    "strategies": 3,
-   "trades": 8,
-   "pnl": 1220.84,
-   "pf": 1.22,
-   "win_rate": 0.25
+   "trades": 9,
+   "pnl": 2504.26,
+   "pf": 1.46,
+   "win_rate": 0.333
   },
   {
    "group": "эксперимент 12.12",
-   "strategies": 3,
-   "trades": 4,
-   "pnl": -699.36,
-   "pf": 0.35,
-   "win_rate": 0.5
+   "strategies": 4,
+   "trades": 5,
+   "pnl": -88.56,
+   "pf": 0.92,
+   "win_rate": 0.6
   }
  ],
  "weeks": [
@@ -415,19 +454,316 @@
   {
    "week": "2026-W51",
    "from": "14.12",
-   "trades": 4,
-   "pnl": 407.78,
-   "wins": 2
+   "trades": 6,
+   "pnl": 2302.01,
+   "wins": 4
   }
  ],
  "manual": {
   "n": 0,
   "pnl": 0
  },
- "registry_trades_total": 93,
+ "registry_trades_total": 95,
  "account_equity_last": {
-  "ts": "2026-12-15T09:50",
-  "equity": 66687.37153203599
+  "ts": "2026-12-15T20:00",
+  "equity": 65099.18852566
+ },
+ "execution": {
+  "trades": [
+   {
+    "trade_id": 85,
+    "coin": "MNT",
+    "side": "шорт",
+    "closed": "2026-12-04 22:47:01",
+    "reason": "take_profit",
+    "pnl": 1426.48,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 52439.4,
+    "avg_exit": 0.3147,
+    "stop": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 86,
+    "coin": "UMA",
+    "side": "лонг",
+    "closed": "2026-12-05 12:55:57",
+    "reason": "managed_stop",
+    "pnl": -1311.64,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 99061.9,
+    "avg_exit": 0.1729,
+    "stop": 0.1727,
+    "beyond_stop_pct": -0.116,
+    "beyond_stop_usd": -19.81
+   },
+   {
+    "trade_id": 88,
+    "coin": "ATH",
+    "side": "лонг",
+    "closed": "2026-12-07 08:55:57",
+    "reason": "take_profit",
+    "pnl": 3234.92,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 7241200.0,
+    "avg_exit": 0.002991,
+    "stop": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 90,
+    "coin": "MNT",
+    "side": "шорт",
+    "closed": "2026-12-08 20:00:03",
+    "reason": "exit_signal",
+    "pnl": -916.35,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 145213.6,
+    "avg_exit": 0.2566,
+    "stop": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 91,
+    "coin": "MNT",
+    "side": "шорт",
+    "closed": "2026-12-09 08:00:10",
+    "reason": "exit_signal",
+    "pnl": -778.43,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 144106.2,
+    "avg_exit": 0.2535,
+    "stop": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 92,
+    "coin": "UMA",
+    "side": "шорт",
+    "closed": "2026-12-10 16:00:03",
+    "reason": "exit_signal",
+    "pnl": 5255.24,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 135405.3,
+    "avg_exit": 0.2468,
+    "stop": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 93,
+    "coin": "MNT",
+    "side": "шорт",
+    "closed": "2026-12-11 10:00:22",
+    "reason": "exit_signal",
+    "pnl": -461.11,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 176257.0,
+    "avg_exit": 0.2434,
+    "stop": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 94,
+    "coin": "OG",
+    "side": "шорт",
+    "closed": "2026-12-11 17:11:43",
+    "reason": "stoploss_on_exchange",
+    "pnl": -712.34,
+    "pieces": 5,
+    "bybit_pieces": 2,
+    "seconds": 17.2,
+    "amount": 24500.0,
+    "avg_exit": 1.471,
+    "stop": 1.449,
+    "beyond_stop_pct": 1.518,
+    "beyond_stop_usd": 539.0
+   },
+   {
+    "trade_id": 95,
+    "coin": "MNT",
+    "side": "шорт",
+    "closed": "2026-12-12 00:00:03",
+    "reason": "exit_signal",
+    "pnl": -412.67,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 176384.4,
+    "avg_exit": 0.2384,
+    "stop": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 96,
+    "coin": "MNT",
+    "side": "шорт",
+    "closed": "2026-12-12 15:13:43",
+    "reason": "stoploss_on_exchange",
+    "pnl": -2179.99,
+    "pieces": 4,
+    "bybit_pieces": 1,
+    "seconds": 19.2,
+    "amount": 181619.3,
+    "avg_exit": 0.2396202409,
+    "stop": 0.2286,
+    "beyond_stop_pct": 4.821,
+    "beyond_stop_usd": 2001.49
+   },
+   {
+    "trade_id": 98,
+    "coin": "SIGN",
+    "side": "лонг",
+    "closed": "2026-12-13 13:00:08",
+    "reason": "exit_signal",
+    "pnl": 248.61,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 3922470.0,
+    "avg_exit": 0.008729,
+    "stop": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 97,
+    "coin": "WAL",
+    "side": "шорт",
+    "closed": "2026-12-14 16:00:15",
+    "reason": "exit_signal",
+    "pnl": -196.46,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 1039999.0,
+    "avg_exit": 0.01918,
+    "stop": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 87,
+    "coin": "CAKE",
+    "side": "лонг",
+    "closed": "2026-12-14 22:47:15",
+    "reason": "stoploss_on_exchange",
+    "pnl": 1355.75,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 14847.6,
+    "avg_exit": 1.3347,
+    "stop": 1.3347,
+    "beyond_stop_pct": 0.0,
+    "beyond_stop_usd": 0.0
+   },
+   {
+    "trade_id": 101,
+    "coin": "DEXE",
+    "side": "шорт",
+    "closed": "2026-12-15 06:41:26",
+    "reason": "take_profit",
+    "pnl": 127.51,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 2399.9,
+    "avg_exit": 0.79,
+    "stop": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 103,
+    "coin": "SIGN",
+    "side": "лонг",
+    "closed": "2026-12-15 08:05:14",
+    "reason": "stoploss_on_exchange",
+    "pnl": -879.02,
+    "pieces": 4,
+    "bybit_pieces": 2,
+    "seconds": 8.5,
+    "amount": 3921560.0,
+    "avg_exit": 0.008449295,
+    "stop": 0.008657,
+    "beyond_stop_pct": 2.399,
+    "beyond_stop_usd": 814.53
+   },
+   {
+    "trade_id": 99,
+    "coin": "MNT",
+    "side": "шорт",
+    "closed": "2026-12-15 10:00:14",
+    "reason": "exit_signal",
+    "pnl": 1283.43,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 159441.6,
+    "avg_exit": 0.2201,
+    "stop": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 100,
+    "coin": "CORE",
+    "side": "шорт",
+    "closed": "2026-12-15 17:31:12",
+    "reason": "stoploss_on_exchange",
+    "pnl": 610.8,
+    "pieces": 6,
+    "bybit_pieces": 4,
+    "seconds": 8.2,
+    "amount": 4500000.0,
+    "avg_exit": 0.00549,
+    "stop": 0.00549,
+    "beyond_stop_pct": 0.0,
+    "beyond_stop_usd": 0.0
+   }
+  ],
+  "stop_exits": 6,
+  "beyond_stop_usd": 3335.21,
+  "worst": {
+   "trade_id": 96,
+   "coin": "MNT",
+   "side": "шорт",
+   "closed": "2026-12-12 15:13:43",
+   "reason": "stoploss_on_exchange",
+   "pnl": -2179.99,
+   "pieces": 4,
+   "bybit_pieces": 1,
+   "seconds": 19.2,
+   "amount": 181619.3,
+   "avg_exit": 0.2396202409,
+   "stop": 0.2286,
+   "beyond_stop_pct": 4.821,
+   "beyond_stop_usd": 2001.49
+  },
+  "split": 4,
+  "max_pieces": 6,
+  "max_seconds": 19.2
  },
  "split_exits": [
   {
@@ -602,6 +938,81 @@
    ]
   },
   {
+   "trade_id": 100,
+   "pair": "CORE/USDT:USDT",
+   "sleeve_id": "demo-year-core-v1",
+   "stored": 610.795575,
+   "raw": {
+    "profit_abs": 610.795575,
+    "realized_profit": 610.795575,
+    "profit_ratio": 0.0999460105155514,
+    "close_profit": 0.0999460105155514,
+    "close_profit_abs": 610.795575,
+    "stake_amount": 611.49547328,
+    "amount": 450000.0,
+    "leverage": 4.1431214305126,
+    "open_rate": 0.00563,
+    "close_rate": 0.00549,
+    "exit_reason": "sold_on_exchange"
+   },
+   "fills": [
+    {
+     "ft_order_side": "stoploss",
+     "ft_order_tag": null,
+     "filled": 810000.0,
+     "average": 0.00549,
+     "safe_price": 0.00549,
+     "price": 0.00602,
+     "order_filled_timestamp": 1797355864661
+    },
+    {
+     "ft_order_side": "buy",
+     "ft_order_tag": "emergency_exit",
+     "filled": 810000.0,
+     "average": 0.00549,
+     "safe_price": 0.00549,
+     "price": 0.00603,
+     "order_filled_timestamp": 1797355872503
+    },
+    {
+     "ft_order_side": "buy",
+     "ft_order_tag": null,
+     "filled": 810000.0,
+     "average": 0.00549,
+     "safe_price": 0.00549,
+     "price": 0.00603,
+     "order_filled_timestamp": 1797355872630
+    },
+    {
+     "ft_order_side": "buy",
+     "ft_order_tag": null,
+     "filled": 810000.0,
+     "average": 0.00549,
+     "safe_price": 0.00549,
+     "price": 0.00603,
+     "order_filled_timestamp": 1797355872720
+    },
+    {
+     "ft_order_side": "buy",
+     "ft_order_tag": null,
+     "filled": 810000.0,
+     "average": 0.00549,
+     "safe_price": 0.00549,
+     "price": 0.00603,
+     "order_filled_timestamp": 1797355872811
+    },
+    {
+     "ft_order_side": "buy",
+     "ft_order_tag": null,
+     "filled": 450000.0,
+     "average": 0.00549,
+     "safe_price": 0.00549,
+     "price": 0.00603,
+     "order_filled_timestamp": 1797355872902
+    }
+   ]
+  },
+  {
    "trade_id": 103,
    "pair": "SIGN/USDT:USDT",
    "sleeve_id": "demo-year-sign-v1",
@@ -659,5 +1070,5 @@
    ]
   }
  ],
- "run_id": "49513326373"
+ "run_id": "49636066747"
 }
