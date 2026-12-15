@@ -3,15 +3,31 @@
 // (код + метод). Таблицы перерисовываются каждые несколько секунд – выбранная сортировка
 // сохраняется и применяется к новой таблице сама.
 (() => {
-  const STATE = {};  // ключ таблицы → {col, dir}
+  // ключ таблицы → {col, dir}; 15.12.2026: ключ = id ближайшего блока + номер таблицы в нём (в одной карточке их бывает
+  // несколько), выбор запоминается в браузере, строки-подробности (одна ячейка на всю ширину) едут со своей строкой
+  let STATE = {};
+  try { STATE = JSON.parse(localStorage.getItem("pult.v1.sort") || "{}") || {}; } catch (e) { STATE = {}; }
+  const save = () => { try { localStorage.setItem("pult.v1.sort", JSON.stringify(STATE)); } catch (e) { /* без памяти */ } };
   const style = document.createElement("style");
   style.textContent = `
     table thead tr:last-child th:not(.nosort) { cursor: pointer; user-select: none; }
     table thead tr:last-child th:not(.nosort):hover { color: var(--text, #e8edf3); }
-    th.sort-asc::after { content: " ▲"; font-size: 9px; } th.sort-desc::after { content: " ▼"; font-size: 9px; }`;
+    th.sort-asc::after { content: " ▲"; font-size: 9px; } th.sort-desc::after { content: " ▼"; font-size: 9px; }
+    table thead tr:last-child th:not(.nosort):not(.sort-asc):not(.sort-desc):hover::after { content: " ⇅"; font-size: 9px; opacity: .6; }`;
   document.head.appendChild(style);
 
-  const keyOf = (table) => table.id || table.closest("[id]")?.id || "";
+  const keyOf = (table) => {
+    if (table.id) return table.id;
+    const box = table.parentElement?.closest("[id]");
+    if (!box) return "";
+    return box.id + ":" + [...box.querySelectorAll("table")].indexOf(table);
+  };
+  const tableOf = (key) => {
+    const [id, i] = key.split(":");
+    const el = document.getElementById(id);
+    if (!el) return null;
+    return el.tagName === "TABLE" ? el : (el.querySelectorAll("table")[+i || 0] || null);
+  };
   const value = (td) => {
     if (!td) return null;
     const raw = (td.dataset.v ?? td.textContent).trim();
@@ -30,7 +46,14 @@
     const sig = `${st.col}:${st.dir}:${body.rows.length}`;
     if (table.dataset.sorted === sig && body.dataset.sorted === sig) return;
     [...head.cells].forEach((th, i) => { th.classList.toggle("sort-asc", i === st.col && st.dir > 0); th.classList.toggle("sort-desc", i === st.col && st.dir < 0); });
-    const rows = [...body.rows].filter((r) => r.cells.length > 1);
+    // a detail row (one cell over the whole width) travels with the row above it
+    const groups = [];
+    for (const r of [...body.rows]) {
+      if (r.cells.length > 1 || !groups.length) groups.push([r]);
+      else groups[groups.length - 1].push(r);
+    }
+    const lead = new Map(groups.map((g) => [g[0], g]));
+    const rows = groups.map((g) => g[0]).filter((r) => r.cells.length > 1);
     rows.sort((a, b) => {
       const x = value(a.cells[st.col]), y = value(b.cells[st.col]);
       if (x === null && y === null) return 0;
@@ -39,7 +62,7 @@
       if (typeof x === "number" && typeof y === "number") return (x - y) * st.dir;
       return String(x).localeCompare(String(y), "ru", {numeric: true}) * st.dir;
     });
-    rows.forEach((r) => body.appendChild(r));
+    rows.forEach((r) => lead.get(r).forEach((x) => body.appendChild(x)));
     table.dataset.sorted = sig; body.dataset.sorted = sig;
   }
   document.addEventListener("click", (e) => {
@@ -49,6 +72,7 @@
     if (!head || th.parentElement !== head.rows[head.rows.length - 1]) return;
     const key = keyOf(table), col = th.cellIndex, cur = STATE[key];
     STATE[key] = {col, dir: cur && cur.col === col ? -cur.dir : (th.classList.contains("r") ? -1 : 1)};  // числа – сначала большие
+    save();
     delete table.dataset.sorted;
     apply(table);
   });
@@ -59,8 +83,7 @@
     requestAnimationFrame(() => {
       queued = false;
       for (const key of Object.keys(STATE)) {
-        const el = document.getElementById(key);
-        const table = el?.tagName === "TABLE" ? el : el?.querySelector("table");
+        const table = tableOf(key);
         if (table) apply(table);
       }
     });

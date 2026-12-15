@@ -12,7 +12,7 @@
   const pc = (v) => v == null ? "—" : nf(v, 1) + " %";
 
   async function load(force) {
-    if (!force && S.tab !== "archive") return;
+    if (!force && !onTab("archive")) return;
     if (!force && Date.now() - X.at < 5 * 60e3 && X.d) return render();
     X.at = Date.now();
     try {
@@ -107,7 +107,7 @@
       C.render = function () { Rd(); try { render(); } catch (e) { console.warn("PooledTest", e); } };
       C.__pooled = true;
     }
-    if (S.tab === "archive") load(true).catch(() => {});
+    if (onTab("archive")) load(true).catch(() => {});
   }
 
   window.PooledTest = {load, render};

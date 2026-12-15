@@ -11,7 +11,7 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
   `autolab` (the search, every 2 h, `docs/AUTOLAB.md`), daily labs
   (`universe-screen`, `search3`, `flow-lab`, `classic-lab`, `intraday-lab`, `portfolio-lab`, `shadow`, `shadow-stocks`).
 - Web: https://aitrader-production-cf456409.up.railway.app (basic auth `WEB_USER` / `WEB_PASSWORD` in Railway): `/` control
-  room, `/explorer` the strategy base, `/hq` 3D office.
+  room (15.12: views Обзор · Торговля · Стратегии · Лаборатория · Эксперименты · Архив; `home.js`, `layout.js`), `/explorer` the strategy base, `/hq` 3D office.
 - No profitability is claimed. **The system's result** = its own trades since 23.11 15:57 UTC (`aitrader.perf`,
   `SYSTEM_SINCE`), never the account balance (other projects use the same demo key); the owner's manual closes are kept out.
 

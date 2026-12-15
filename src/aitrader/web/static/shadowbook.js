@@ -20,7 +20,7 @@
   const stTone = (s) => s === "выдвинут" ? "good" : s === "отсеян" ? "bad" : s === "в составе" ? "blue" : "off";
 
   async function load(force) {
-    if (!force && S.tab !== "overview") return;
+    if (!force && !onTab("overview")) return;
     if (!force && Date.now() - X.at < 10 * 60e3 && (X.st || X.book)) return render();
     X.at = Date.now();
     const t = "?t=" + Math.floor(Date.now() / 600000);
@@ -181,5 +181,6 @@
     });
     load(true).catch(() => {});
   }
+  window.ShadowBook = {state: () => X.st};   // «Лента сделок» (layout.js) читает виртуальные сделки отсюда, без второй загрузки
   setInterval(() => { mount(); load(false).catch(() => {}); }, 3000);
 })();

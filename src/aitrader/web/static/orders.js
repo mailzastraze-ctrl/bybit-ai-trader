@@ -13,7 +13,7 @@
   const sg = (v) => v > 0 ? "pos" : v < 0 ? "neg" : "";
 
   async function load(force) {
-    if (!force && S.tab !== "overview") return;
+    if (!force && !onTab("exp")) return;
     if (!force && Date.now() - X.at < 30 * 60e3 && X.r) return render();
     X.at = Date.now();
     const t = "?t=" + Math.floor(Date.now() / 600000);
@@ -85,7 +85,7 @@
     if ($("#orders")) return;
     const after = $("#sbook")?.closest("section");
     if (!after) return;
-    after.insertAdjacentHTML("afterend", `<section class="card c12" data-tab="overview">
+    after.insertAdjacentHTML("afterend", `<section class="card c12" data-tab="exp">
       <h2>Порядки преимущества <span class="sub">судьба преимущества · семейства · повторные проверки · состав как портфель · только исследование</span></h2>
       <div id="orders"><div class="empty">Загрузка…</div></div></section>`);
     const css = document.createElement("style");

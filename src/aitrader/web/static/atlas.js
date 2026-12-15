@@ -18,7 +18,7 @@
     exhausted: "все варианты снимка рассмотрены", unavailable: "нет данных"};
 
   async function load(force) {
-    if (!force && S.tab !== "lab") return;
+    if (!force && !onTab("lab")) return;
     if (!force && Date.now() - X.at < 30e3) return render();
     X.at = Date.now();
     X.s = await fetch("/api/atlas", {cache: "no-store"}).then((r) => r.ok ? r.json() : null).catch(() => null);

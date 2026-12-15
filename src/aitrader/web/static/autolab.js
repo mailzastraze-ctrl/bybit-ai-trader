@@ -18,7 +18,7 @@
     return r.json();
   }
   async function load() {
-    if (!["lab", "overview"].includes(S.tab)) return;
+    if (!(onTab("lab") || onTab("overview") || onTab("home"))) return;
     if (Date.now() - X.at < (X.err ? 30 * 1000 : 5 * 60e3)) return;
     X.at = Date.now();
     const [s, b, r] = await Promise.allSettled([
