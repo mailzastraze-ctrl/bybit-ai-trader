@@ -1,6 +1,6 @@
 {
  "since": "2026-12-04T18:00:00Z",
- "until": "2026-12-15T20:09:59Z",
+ "until": "2026-12-15T20:18:53Z",
  "days": 11.1,
  "base": 53950.48,
  "closed": 17,
@@ -465,8 +465,8 @@
  },
  "registry_trades_total": 95,
  "account_equity_last": {
-  "ts": "2026-12-15T20:00",
-  "equity": 65099.18852566
+  "ts": "2026-12-15T20:10",
+  "equity": 65274.94962566
  },
  "execution": {
   "trades": [
@@ -483,6 +483,7 @@
     "amount": 52439.4,
     "avg_exit": 0.3147,
     "stop": null,
+    "stop_source": null,
     "beyond_stop_pct": null,
     "beyond_stop_usd": null
    },
@@ -499,6 +500,7 @@
     "amount": 99061.9,
     "avg_exit": 0.1729,
     "stop": 0.1727,
+    "stop_source": "stop_loss_abs",
     "beyond_stop_pct": -0.116,
     "beyond_stop_usd": -19.81
    },
@@ -515,6 +517,7 @@
     "amount": 7241200.0,
     "avg_exit": 0.002991,
     "stop": null,
+    "stop_source": null,
     "beyond_stop_pct": null,
     "beyond_stop_usd": null
    },
@@ -531,6 +534,7 @@
     "amount": 145213.6,
     "avg_exit": 0.2566,
     "stop": null,
+    "stop_source": null,
     "beyond_stop_pct": null,
     "beyond_stop_usd": null
    },
@@ -547,6 +551,7 @@
     "amount": 144106.2,
     "avg_exit": 0.2535,
     "stop": null,
+    "stop_source": null,
     "beyond_stop_pct": null,
     "beyond_stop_usd": null
    },
@@ -563,6 +568,7 @@
     "amount": 135405.3,
     "avg_exit": 0.2468,
     "stop": null,
+    "stop_source": null,
     "beyond_stop_pct": null,
     "beyond_stop_usd": null
    },
@@ -579,6 +585,7 @@
     "amount": 176257.0,
     "avg_exit": 0.2434,
     "stop": null,
+    "stop_source": null,
     "beyond_stop_pct": null,
     "beyond_stop_usd": null
    },
@@ -594,9 +601,10 @@
     "seconds": 17.2,
     "amount": 24500.0,
     "avg_exit": 1.471,
-    "stop": 1.449,
-    "beyond_stop_pct": 1.518,
-    "beyond_stop_usd": 539.0
+    "stop": 1.471,
+    "stop_source": "first_piece",
+    "beyond_stop_pct": 0.0,
+    "beyond_stop_usd": 0.0
    },
    {
     "trade_id": 95,
@@ -611,6 +619,7 @@
     "amount": 176384.4,
     "avg_exit": 0.2384,
     "stop": null,
+    "stop_source": null,
     "beyond_stop_pct": null,
     "beyond_stop_usd": null
    },
@@ -626,9 +635,10 @@
     "seconds": 19.2,
     "amount": 181619.3,
     "avg_exit": 0.2396202409,
-    "stop": 0.2286,
-    "beyond_stop_pct": 4.821,
-    "beyond_stop_usd": 2001.49
+    "stop": 0.239,
+    "stop_source": "first_piece",
+    "beyond_stop_pct": 0.26,
+    "beyond_stop_usd": 112.65
    },
    {
     "trade_id": 98,
@@ -643,6 +653,7 @@
     "amount": 3922470.0,
     "avg_exit": 0.008729,
     "stop": null,
+    "stop_source": null,
     "beyond_stop_pct": null,
     "beyond_stop_usd": null
    },
@@ -659,6 +670,7 @@
     "amount": 1039999.0,
     "avg_exit": 0.01918,
     "stop": null,
+    "stop_source": null,
     "beyond_stop_pct": null,
     "beyond_stop_usd": null
    },
@@ -675,6 +687,7 @@
     "amount": 14847.6,
     "avg_exit": 1.3347,
     "stop": 1.3347,
+    "stop_source": "stop_loss_abs",
     "beyond_stop_pct": 0.0,
     "beyond_stop_usd": 0.0
    },
@@ -691,6 +704,7 @@
     "amount": 2399.9,
     "avg_exit": 0.79,
     "stop": null,
+    "stop_source": null,
     "beyond_stop_pct": null,
     "beyond_stop_usd": null
    },
@@ -706,9 +720,10 @@
     "seconds": 8.5,
     "amount": 3921560.0,
     "avg_exit": 0.008449295,
-    "stop": 0.008657,
-    "beyond_stop_pct": 2.399,
-    "beyond_stop_usd": 814.53
+    "stop": 0.008469,
+    "stop_source": "first_piece",
+    "beyond_stop_pct": 0.233,
+    "beyond_stop_usd": 77.27
    },
    {
     "trade_id": 99,
@@ -723,6 +738,7 @@
     "amount": 159441.6,
     "avg_exit": 0.2201,
     "stop": null,
+    "stop_source": null,
     "beyond_stop_pct": null,
     "beyond_stop_usd": null
    },
@@ -739,12 +755,13 @@
     "amount": 4500000.0,
     "avg_exit": 0.00549,
     "stop": 0.00549,
+    "stop_source": "first_piece",
     "beyond_stop_pct": 0.0,
     "beyond_stop_usd": 0.0
    }
   ],
   "stop_exits": 6,
-  "beyond_stop_usd": 3335.21,
+  "beyond_stop_usd": 170.11,
   "worst": {
    "trade_id": 96,
    "coin": "MNT",
@@ -757,9 +774,10 @@
    "seconds": 19.2,
    "amount": 181619.3,
    "avg_exit": 0.2396202409,
-   "stop": 0.2286,
-   "beyond_stop_pct": 4.821,
-   "beyond_stop_usd": 2001.49
+   "stop": 0.239,
+   "stop_source": "first_piece",
+   "beyond_stop_pct": 0.26,
+   "beyond_stop_usd": 112.65
   },
   "split": 4,
   "max_pieces": 6,
@@ -1070,5 +1088,5 @@
    ]
   }
  ],
- "run_id": "49636066747"
+ "run_id": "49637886596"
 }
