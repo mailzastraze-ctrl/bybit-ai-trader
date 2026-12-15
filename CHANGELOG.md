@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 2026-12-15 — Control room: «Обзор», «Торговля», «Лаборатория», «Эксперименты»; descriptions, folding, charts on demand (control room only)
+
+Owner, 15.12.2026: «сделай патч интерфейса, сортировки, все графики чтобы открывались по желанию … очень кратко математическими
+терминами + простыми выводами … Всё должно быть логически упорядочено, красиво нарисован веб дизайн, этапы работы, смысл
+работы, подытоживание результатов … Отдельно пусть будет раздел экспериментов, отдельно вычислительная лаборатория, отдельно
+торговая панель с демо сделками и всеми остальными как-бы виртуальными сделками в реальном времени». Views (`control.js`
+`VIEWS`, `onTab`): a view shows its card groups and runs the renderers of its data groups, the old card keys unchanged –
+**Обзор** (new start page, `home.js`: mission, live figures, the seven stages from search to real money with a one-line method
+and a plain conclusion each, the main findings, the pilot gates as progress bars, a calendar of the pre-registered checks,
+latest events), **Торговля** (demo result, capital, roster, positions, a new «Лента сделок» – demo trades and the shadow's
+virtual trades in one list with filters, the shadow book, all trades), **Стратегии**, **Лаборатория** (Autolab, Atlas, pattern
+lab, the conveyor and GitHub computers, screener stages, families), **Эксперименты** («Порядки преимущества», roster
+stability, Classic, Flow, Search v3, events, the 07.12 audits and mass search), **Архив**. `layout.js`: an intro per view,
+a «метод · вывод» line under every card, folding by the card title (remembered per browser), «Свернуть всё / Развернуть
+всё», big charts behind a «Показать график» button (remembered), grid order per view. `ui.js` sorting: one state per table
+(several tables in a card no longer share it), remembered, detail rows travel with their row. `research/orders` adds small
+pool and shadow counters for «Обзор» (so it never downloads the 2 MB shadow record). Old links `#trades` open «Торговля».
+Nothing in trading, the bot or research changed. `scripts/demo_results.py` also lists every trade closed in two or more
+exit fills (stored result, Freqtrade's fields, fill by fill) – the evidence for #181's whole-trade result.
+
 ## 2026-12-15 — «Порядки преимущества»: fate of an edge, neighbours, repeated looks, the roster as a portfolio (research, control room)
 
 Owner, 15.12.2026 (ChatGPT's ideas): «Усиль математическую составляющую действующей торговой компании, не дублируя уже

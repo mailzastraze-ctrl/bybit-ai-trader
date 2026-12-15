@@ -15,7 +15,7 @@
   const REG = (r) => Object.entries(r || {}).map(([k, v]) => `${esc(k)}: ${v.positive} из ${v.blocks} кв. в плюсе, рост ${f1(100 * (Math.exp(v.log_growth) - 1))}`).join(" · ");
 
   async function load(force) {
-    if (!force && S.tab !== "lab") return;
+    if (!force && !onTab("lab")) return;
     if (!force && Date.now() - X.at < 10 * 60e3 && (X.d || X.pc)) return render();
     X.at = Date.now();
     const t = "?t=" + Math.floor(Date.now() / 600000);

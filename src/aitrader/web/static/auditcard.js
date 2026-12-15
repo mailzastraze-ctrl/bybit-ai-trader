@@ -15,7 +15,7 @@
     D3: "Walk-forward", D4: "DSR", D5: "«Пустые» истории"};
 
   async function load(force) {
-    if (!force && S.tab !== "archive") return;
+    if (!force && !onTab("archive")) return;
     if (!force && Date.now() - X.at < 5 * 60e3 && X.d) return render();
     X.at = Date.now();
     try {
@@ -75,7 +75,7 @@
       <h2>Перепроверка портфеля и аудит демо <span class="sub">старая и новая MNT, 7x и 8x, только просмотр</span></h2>
       <div id="auditLab"><div class="empty">Загрузка…</div></div></section>`);
     X.sig = "";
-    if (S.tab === "archive") load(true).catch(() => {});
+    if (onTab("archive")) load(true).catch(() => {});
   }
 
   setInterval(() => { mount(); load(false).catch(() => {}); }, 3000);

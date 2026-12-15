@@ -18,7 +18,7 @@
   const DOT = {green: "good", yellow: "warn", red: "crit"};
 
   async function load(force) {
-    if (!force && S.tab !== "overview") return;
+    if (!force && !onTab("exp")) return;
     if (!force && Date.now() - X.at < 10 * 60e3 && X.d) return render();
     X.at = Date.now();
     try {
@@ -174,7 +174,7 @@
     if ($("#stab")) return;
     const after = $("#demoNow")?.closest("section");
     if (!after) return;
-    after.insertAdjacentHTML("afterend", `<section class="card c12" data-tab="overview">
+    after.insertAdjacentHTML("afterend", `<section class="card c12" data-tab="exp">
       <h2>Стабильность по кварталам <span class="sub" id="stabSub">вся история · последний год · последние 3 месяца</span></h2>
       <div id="stab"><div class="empty">Загрузка…</div></div></section>`);
     const css = document.createElement("style");

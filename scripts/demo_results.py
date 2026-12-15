@@ -181,10 +181,30 @@ def report(r: dict, run_id: str) -> str:
     return "\n".join(ls) + "\n"
 
 
+def split_exits(reg: Registry) -> list[dict]:
+    """Trades closed in two or more exit fills (Bybit's largest market order, partial exits): what the registry stores against
+    what Freqtrade reported, fill by fill – the evidence for `reconcile.full_profit_abs` (#181, 15.12.2026)."""
+    from aitrader.reconcile import _exit_fills
+    out = []
+    for r in reg.q("SELECT trade_id, sleeve_id, pair, profit_abs, raw FROM live_trades ORDER BY trade_id"):
+        raw = r.get("raw")
+        if not isinstance(raw, dict) or len(_exit_fills(raw)) < 2:
+            continue
+        keys = ("profit_abs", "realized_profit", "profit_ratio", "close_profit", "close_profit_abs", "stake_amount", "amount",
+                "leverage", "open_rate", "close_rate", "exit_reason")
+        out.append({"trade_id": r["trade_id"], "pair": r["pair"], "sleeve_id": r["sleeve_id"], "stored": r["profit_abs"],
+                    "raw": {k: raw.get(k) for k in keys},
+                    "fills": [{k: o.get(k) for k in ("ft_order_side", "ft_order_tag", "filled", "average", "safe_price", "price",
+                                                     "order_filled_timestamp")} for o in _exit_fills(raw)]})
+    return out
+
+
 def main() -> None:
     reg_path, out_dir, run_id = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
     approvals = json.loads(APPROVALS.read_text()) if APPROVALS.exists() else {}
-    r = build(Registry(reg_path), approvals)
+    reg = Registry(reg_path)
+    r = build(reg, approvals)
+    r["split_exits"] = split_exits(reg)
     r["run_id"] = run_id
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "result.json").write_text(json.dumps(r, ensure_ascii=False, indent=1))

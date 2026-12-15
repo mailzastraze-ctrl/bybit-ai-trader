@@ -33,8 +33,24 @@ const stagePill = (st) => pill(...(STAGE[st] || [st, ""]));
 const labActive = () => { const lab = S.rs?.lab || {}; return lab.status && lab.status !== "end" && Date.now() - new Date(lab.ts || 0).getTime() < 4 * 3600e3; };
 
 // ---------------------------------------------------------------------------- вкладки
+// Владелец, 15.12.2026: «Отдельно пусть будет раздел экспериментов, отдельно вычислительная лаборатория, отдельно торговая
+// панель с демо сделками и всеми остальными как-бы виртуальными сделками». Видимый раздел (view) показывает свои группы
+// карточек (show) и запускает отрисовку своих источников данных (render); старые ключи карточек остались прежними.
+const VIEWS = {
+  home: {show: ["home"], render: ["home"]},
+  overview: {show: ["overview", "trades"], render: ["overview", "trades"]},
+  strategies: {show: ["strategies"], render: ["strategies"]},
+  lab: {show: ["lab", "compute"], render: ["lab", "compute", "archive"]},
+  exp: {show: ["exp"], render: ["exp", "archive"]},
+  archive: {show: ["archive"], render: ["archive"]},
+  office: {show: ["office"], render: ["office"]},
+};
+const OLD_VIEW = {trades: "overview"};  // старые ссылки «#trades» ведут в «Торговлю»
+function onTab(k) { return (VIEWS[S.tab]?.render || [S.tab]).includes(k); }
+window.onTab = onTab;
 function setTab(t) {
-  S.tab = t; document.body.className = "t-" + t;
+  t = OLD_VIEW[t] || (VIEWS[t] ? t : "home");
+  S.tab = t; document.body.className = VIEWS[t].show.map((k) => "t-" + k).join(" ");
   const fr = $("#officeFrame");  // the 3D office loads only when its tab is opened (GPU/CPU heavy)
   if (t === "office" && !fr.src) fr.src = "/hq";
   document.querySelectorAll("#tabs button").forEach((b) => {
@@ -63,7 +79,7 @@ function renderHeader() {
 }
 function kpi(label, value, sub, k = "") { return `<div class="kpi"><div class="l">${esc(label)}</div><div class="v num ${k}">${value}</div><div class="s">${sub}</div></div>`; }
 function renderKpis() {
-  if (!S.ov || S.tab !== "archive") return;
+  if (!S.ov || !onTab("archive")) return;
   const ov = S.ov || {}, eq = (ov.equity || []).filter((r) => r.equity > 0), G = S.goals || {};
   const now = eq.at(-1)?.equity, dayAgo = eq.find((r) => new Date(r.ts).getTime() >= Date.now() - 864e5)?.equity;
   const ch = now && dayAgo ? now / dayAgo - 1 : null;
@@ -110,7 +126,7 @@ function demoPosition(pos) {
 }
 function renderDemoNow() {
   const el = $("#demoNow");
-  if (!el || S.tab !== "overview") return;
+  if (!el || !onTab("overview")) return;
   const book = S.ov?.demo_book || S.desks?.demo_book;
   if (!book) { el.innerHTML = `<div class="empty">${S.err ? "Данные недоступны" : "Загрузка…"}</div>`; return; }
   $("#demoNowSub").textContent = `${book.strategies} ${plural(book.strategies, "стратегия", "стратегии", "стратегий")} · ` +
@@ -141,7 +157,7 @@ function renderDemoNow() {
 
 function renderCompany() {
   const panel = $("#company");
-  if (!panel || S.tab !== "overview") return;
+  if (!panel || !onTab("overview")) return;
   const report = S.ov?.company;
   if (!report) {
     panel.innerHTML = `<div class="empty">${S.ov ? "Данные недоступны" : "Загрузка…"}</div>`;
@@ -192,8 +208,8 @@ function renderCompany() {
 
 // ---------------------------------------------------------------------------- сводка + внимание
 function renderBrief() {
-  if (S.tab !== "archive" || (!S.ov && !S.err)) return;
-  if (S.tab !== "overview") return;
+  if (!onTab("archive") || (!S.ov && !S.err)) return;
+  if (!onTab("overview")) return;
   const ov = S.ov || {}, rs = S.rs || {}, fw = S.fw || {}, sc = S.scr || {}, ctx = S.ctx || {};
   const open = ov.open_trades || [], upnl = open.reduce((a, t) => a + (+t.profit_abs || 0), 0);
   const sl = (ov.manifest?.sleeves || []).filter((s) => s.stage !== "closing");
@@ -233,7 +249,7 @@ function renderBrief() {
 
 // ---------------------------------------------------------------------------- мир сейчас
 function renderWorld() {
-  if (S.tab !== "overview") return;
+  if (!onTab("overview")) return;
   const c = S.ctx;
   const now = new Date();
   $("#worldNow").textContent = now.toLocaleString("ru-RU", {weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"});
@@ -302,7 +318,7 @@ function lineChart(el, pts, fmtV, fmtT, label) {
 }
 const fmtDate = (t, span) => { const d = new Date(t); return span > 2 * 864e5 ? d.toLocaleDateString("ru-RU", {day: "numeric", month: "short"}) : d.toLocaleTimeString("ru-RU", {hour: "2-digit", minute: "2-digit"}); };
 function renderEquity() {
-  if (S.tab !== "overview") return;
+  if (!onTab("overview")) return;
   // the system's own result marked to market every hour, with its drawdown (static/equity.js, /api/system/curve)
   if (window.EquityChart) { EquityChart.mount($("#eqChart")); return; }
   const sy = S.ov?.system;
@@ -312,7 +328,7 @@ function renderEquity() {
 // ---------------------------------------------------------------------------- позиции
 function sleeveOf(tag) { return (S.ov?.manifest?.sleeves || []).find((s) => s.id === tag) || (S.strats?.strategies || []).find((s) => s.id === tag); }
 function renderPositions() {
-  if (S.tab !== "trades") return;
+  if (!onTab("trades")) return;
   if (S.err || S.ov?.demo_book?.open_positions == null) {
     $("#posSub").textContent = "";
     $("#positions").innerHTML = `<div class="empty">${S.err || S.ov ? "Данные о позициях недоступны" : "Загрузка…"}</div>`;
@@ -382,7 +398,7 @@ function renderAutopilot() {
       `Принятые идут в строгую проверку с реальными издержками, затем торгуют на демо по всем монетам, где прошли.${off}`;
 }
 function renderCards() {
-  if (S.tab !== "strategies" || !$("#cards")) return;  // the strategy base lives at /explorer
+  if (!onTab("strategies") || !$("#cards")) return;  // the strategy base lives at /explorer
   renderAutopilot();
   const cs = S.cards?.cards || [], counts = S.cards?.counts || {};
   $("#filters").innerHTML = [["all", `Все · ${cs.length}`], ...Object.entries(KIND).map(([k, l]) => [k, `${l} · ${counts[k] || 0}`])]
@@ -482,7 +498,7 @@ function stageText(p) {
   return {download: "Загрузка истории Bybit", robustness: "Стресс-тест и устойчивость", evaluated: "Готово · ждёт сводки", failed: "Ошибка"}[st] || st;
 }
 function renderLab() {
-  if (S.tab !== "archive") return;
+  if (!onTab("archive")) return;
   safe(renderAutopilot);
   const rs = S.rs || {}, lab = rs.lab || {}, exps = rs.experiments || [];
   const run = exps.filter((e) => e.status === "running" && e.progress?.remote && (!lab.run_id || e.progress.run_id == lab.run_id));
@@ -553,7 +569,7 @@ function renderReadiness() {
     + `<p class="dim" style="margin:8px 0 0;font-size:11.5px">Система никогда не переключится на реальный счёт сама — только по вашему решению.</p>`;
 }
 function renderForward() {
-  if (S.tab !== "archive") return;
+  if (!onTab("archive")) return;
   const f = S.fw || {}, t = f.top || {}, rest = f.rest || {}, p = f.persistence || {};
   const v = {works: ["Работает", "good"], not_working: ["Не работает", "crit"], inconclusive: ["Неясно", "warn"], early_positive: ["Ранний сигнал: скорее плюс", "blue"], early_negative: ["Ранний сигнал: скорее минус", "warn"], too_early: ["Копим данные", ""]}[f.verdict] || ["Копим данные", ""];
   const n = t.trades || 0, need = f.rules?.final_trades ?? 200;
@@ -568,7 +584,7 @@ function renderForward() {
     <p class="dim" style="margin:10px 0 0;font-size:12px">${f.book_size ?? 0} замороженных стратегий каждый прогон проверяются на свечах Bybit только после момента заморозки, с комиссиями и проскальзыванием. Правило решения записано заранее: «работает» = у лучшей четверти ≥ ${need} сделок за ≥ ${f.rules?.final_days ?? 90} дней, PF ≥ ${f.rules?.pf_works ?? 1.15} и t по дням ≥ ${f.t_needed ?? f.rules?.t_works ?? 2} (порог учитывает, что результат проверяется после каждого прогона: без этого «работает» выпадало бы случайно). ${pers}</p>`;
 }
 function renderGoals() {
-  if (S.tab !== "overview") return;
+  if (!onTab("overview")) return;
   const RU = {forward: "Форвард-тест: лучшие стратегии в плюсе на новых данных", readiness: "Готовность к реальному счёту (все проверки)", validated: "Найти стратегию, прошедшую все строгие проверки",
     evidence: "Набрать сделки на демо", research: "Исследования: строгих проверок за 7 дней", pf: "Profit factor на демо ≥ 1,3 (≥ 30 сделок)", production: "Стратегий в основной торговле", return: "Капитал демо +10% (просадка < 15%)"};
   const U = (u) => u === "%" ? "%" : u === "trades" ? " сделок" : "";
@@ -606,7 +622,7 @@ const ruEvent = (msg) => { for (const [re, f] of RU_EVENTS) { const m = re.exec(
 // long internal ids in messages → the strategy's code ("#1047")
 const withCodes = (msg) => String(msg).replace(/\b(?:b\d{8}-\d+-[a-z_]+-\d+|fw-[\w-]+|x[0-9a-f]{10}x?\d?)\b/g, (id) => UI.code(id) ? "#" + UI.code(id) : id);
 function renderLog() {
-  if (S.tab !== "archive") return;
+  if (!onTab("archive")) return;
   const ev = S.ev?.events || S.ov?.events || [];
   const SRC = {research: "исследования", lifecycle: "отбор", strategy: "стратегия", manager: "менеджер", supervisor: "система", scanner: "рынок", risk: "риск", web: "пульт", learner: "обучение"};
   $("#log").innerHTML = ev.slice(0, 60).map((e) => `<div class="${esc(e.level)}"><time class="num">${esc((e.ts || "").slice(11, 16))}</time><span class="src">${esc(SRC[e.source] || e.source)}</span><span class="msg">${esc(withCodes(ruEvent(e.message)))}</span></div>`).join("") || `<div class="empty">тихо</div>`;
@@ -627,7 +643,7 @@ const histSpan = (p) => {
   return n != null && y ? `${n} ${plural(n, "сделка", "сделки", "сделок")} за ${nf(y, 1)} г. истории` : "";
 };
 function renderDesks() {
-  if (S.tab !== "strategies" || !$("#desks")) return;
+  if (!onTab("strategies") || !$("#desks")) return;
   const d = S.desks;
   if (!d) { $("#desks").innerHTML = `<div class="empty">Загрузка…</div>`; return; }
   const all = d.desks || [];
@@ -760,7 +776,7 @@ if ($("#addCoin")) $("#addCoin").onclick = openAddCoin;
 
 // ---------------------------------------------------------------------------- сделки
 function renderTrades() {
-  if (S.tab !== "trades") return;
+  if (!onTab("trades")) return;
   const sl = (S.ov?.manifest?.sleeves || []).filter((s) => s.stage !== "closing");
   const byId = Object.fromEntries((S.strats?.strategies || []).map((x) => [x.id, x]));
   $("#slvSub").textContent = `${sl.length} стратегий в торговом манифесте`;
@@ -802,8 +818,8 @@ function renderFlow() { if (window.Flow) Flow.render(); }
 function renderClassic() { if (window.Classic) Classic.render(); }
 function renderAll() { [renderHeader, renderKpis, renderDemoNow, renderCompany, renderBrief, renderPipeline, renderEquity, renderPositions, renderForward, renderLog, renderCards, renderDesks, renderLab, renderEventLab, renderSearch3, renderFlow, renderClassic, renderTrades].forEach(safe); }
 async function fast() {
-  const [overview, research, desks] = await Promise.allSettled([api("/api/overview"), S.tab === "archive" ? api("/api/research") : null,
-    S.tab === "strategies" ? api("/api/desks") : null]);
+  const [overview, research, desks] = await Promise.allSettled([api("/api/overview"), onTab("archive") ? api("/api/research") : null,
+    onTab("strategies") ? api("/api/desks") : null]);
   if (overview.status === "fulfilled") {
     Object.assign(S, {ov: overview.value, err: null, updated: new Date()});
   } else S.err = overview.reason.message;
@@ -818,19 +834,19 @@ async function slow() {
   if (Date.now() - (lastSlow[tab] || 0) < 50000) return;
   lastSlow[tab] = Date.now();
   const get = (p) => api(p).catch(() => null);
-  if (tab === "trades") {
+  if (onTab("trades")) {
     const [strats, trades] = await Promise.all([get("/api/strategies"), get("/api/trades?limit=200"), UI.loadNames()]);
     if (strats) S.strats = strats;
     if (trades) S.trades = trades;
     safe(renderTrades);
     return;
   }
-  if (tab !== "archive") return;
+  if (!onTab("archive")) return;
   await UI.loadNames();
   const [goals, ready, strats, trades, ln, fw, ev, scr, cards, ctx] = await Promise.all([get("/api/goals"), get("/api/readiness"), get("/api/strategies"), get("/api/trades?limit=200"),
     get("/api/learnings"), get("/api/forward"), get("/api/events?limit=60"), get("/api/screen"), get("/api/cards"), get("/api/context")]);
   Object.assign(S, Object.fromEntries(Object.entries({goals, ready, strats, trades, ln, fw, ev, scr, cards, ctx}).filter(([, v]) => v)));
-  if (S.tab === "archive") await Promise.all([window.EventLab?.load(), window.Search3?.load(), window.Flow?.load(), window.Classic?.load()]);
+  if (onTab("archive")) await Promise.all([window.EventLab?.load(), window.Search3?.load(), window.Flow?.load(), window.Classic?.load()]);
   renderAll();
 }
 // a hidden tab (another tab in front, minimised window, phone screen off) does not poll:
@@ -838,6 +854,6 @@ async function slow() {
 async function tick() { if (document.hidden && window.__ready) return; await fast(); await slow(); window.__ready = true; }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
 const startTab = (location.hash || "").slice(1);
-if (["overview", "strategies", "lab", "trades", "archive", "office"].includes(startTab)) setTab(startTab);
+setTab(startTab || "home");
 tick(); setInterval(tick, 10000);
 addEventListener("resize", () => safe(renderEquity));

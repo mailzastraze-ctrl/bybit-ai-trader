@@ -35,7 +35,7 @@
   }
 
   async function load(force) {
-    if (!force && S.tab !== "archive") return;
+    if (!force && !onTab("archive")) return;
     if (!force && Date.now() - X.at < 5 * 60e3 && X.early) return render();
     X.at = Date.now();
     const [e, r, d, sh, pk, me, mr, rp, rr, re, bk, na, ss, sg, sgr, sgs, h1, h1s, h1r, y1, m15, pl, cv, cvf, cvr, cv1, cvf1, cvr1, cv15] = await Promise.allSettled([get("research/prehistory/report.json"),
@@ -448,7 +448,7 @@
       C.render = function () { R(); try { render(); } catch (e) { console.warn("MassSearch", e); } };
       C.__mass = true;
     }
-    if (S.tab === "archive") load(true).catch(() => {});
+    if (onTab("archive")) load(true).catch(() => {});
   }
 
   window.MassSearch = {load, render};

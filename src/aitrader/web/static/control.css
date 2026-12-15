@@ -45,15 +45,17 @@ main {
 .group-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .group-title span { text-transform: none; letter-spacing: 0; font-weight: 450; color: var(--faint); }
 
-/* вкладки: показываются только карточки своей вкладки */
+/* вкладки: раздел (view) показывает свои группы карточек – body получает класс t-<группа> на каждую (control.js VIEWS) */
 [data-tab] { display: none; }
-body.t-overview [data-tab~="overview"], body.t-strategies [data-tab~="strategies"], body.t-lab [data-tab~="lab"],
-body.t-trades [data-tab~="trades"], body.t-archive [data-tab~="archive"] { display: block; }
-body.t-overview .kpis[data-tab~="overview"], body.t-overview .group-title[data-tab~="overview"],
-body.t-lab .group-title[data-tab~="lab"], body.t-strategies .group-title[data-tab~="strategies"],
-body.t-trades .group-title[data-tab~="trades"] { display: flex; }
+body.t-home [data-tab~="home"], body.t-overview [data-tab~="overview"], body.t-trades [data-tab~="trades"],
+body.t-strategies [data-tab~="strategies"], body.t-lab [data-tab~="lab"], body.t-compute [data-tab~="compute"],
+body.t-exp [data-tab~="exp"], body.t-archive [data-tab~="archive"] { display: block; }
+body.t-home .group-title[data-tab~="home"], body.t-overview .group-title[data-tab~="overview"],
+body.t-lab .group-title[data-tab~="lab"], body.t-compute .group-title[data-tab~="compute"], body.t-exp .group-title[data-tab~="exp"],
+body.t-strategies .group-title[data-tab~="strategies"], body.t-trades .group-title[data-tab~="trades"],
+body.t-archive .group-title[data-tab~="archive"], body.t-overview .kpis[data-tab~="overview"] { display: flex; }
 body.t-archive .kpis[data-tab~="archive"] { display: grid; }
-body.t-archive .group-title[data-tab~="archive"] { display: flex; }
+main > * { order: 500; }
 body.t-office [data-tab~="office"] { display: block; }
 body.t-office main { display: none; }
 .office iframe { display: block; width: 100%; height: calc(100vh - 58px); border: 0; background: #0b0d12; }
@@ -315,3 +317,109 @@ svg text { fill: var(--chart-text); font-size: 11px; }
   .result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .result-stat { padding: 9px; } .result-stat dd { font-size: 16px; }
   .drawer { padding: 16px 14px 30px; }
 }
+
+/* ================================================================== 15.12.2026: разделы, описания, сворачивание, обзор */
+/* вступление раздела: смысл, метод, вывод */
+.view-intro { border-radius: var(--r-lg); padding: 18px 22px; border: 1px solid var(--line);
+  background: radial-gradient(1200px 160px at 0% 0%, var(--accent-soft), transparent 70%), var(--surface); }
+.view-intro h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: -.3px; }
+.view-intro .lead { color: var(--text-2); font-size: 13.5px; line-height: 1.55; max-width: 1050px; margin: 0; }
+.view-intro .steps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.view-intro .steps span { font-size: 12px; color: var(--text-2); border: 1px solid var(--line-2); border-radius: 99px; padding: 3px 10px;
+  background: var(--surface-2); }
+.view-intro .steps b { color: var(--accent-text); font-weight: 600; margin-right: 4px; }
+/* описание под заголовком карточки: метод (математика) и вывод (просто) */
+.card-about { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: -4px 0 12px; font-size: 12.5px; line-height: 1.5;
+  padding: 8px 11px; border-radius: var(--r); background: var(--surface-2); border: 1px solid var(--line); }
+.card-about dt { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .6px; padding-top: 2px; white-space: nowrap; }
+.card-about dd { margin: 0; color: var(--text-2); }
+.card-about dd.math { font-family: var(--mono); font-size: 11.8px; color: var(--accent-text); }
+/* сворачивание карточек по заголовку */
+.card > h2:first-of-type { cursor: pointer; user-select: none; }
+.card > h2:first-of-type::before { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg); margin: -3px 4px 0 2px; transition: transform .15s; flex: none; }
+.card.folded > h2:first-of-type::before { transform: rotate(-45deg); margin-top: 0; }
+.card.folded > :not(h2:first-of-type):not(.card-about) { display: none !important; }
+.card.folded > h2:first-of-type { margin-bottom: 0; }
+.card.folded { padding-top: 13px; padding-bottom: 13px; }
+.card > h2 .fold-hint { font-size: 11px; color: var(--faint); font-weight: 450; }
+/* графики по желанию */
+.chart-toggle { display: flex; align-items: center; gap: 8px; width: 100%; margin: 6px 0; padding: 8px 12px; border-radius: var(--r);
+  background: var(--surface-2); border: 1px dashed var(--line-2); color: var(--text-2); font: inherit; font-size: 12.5px; cursor: pointer; text-align: left; }
+.chart-toggle:hover { border-color: var(--accent); color: var(--text); }
+.chart-toggle i { font-style: normal; color: var(--accent-text); }
+.chart-hidden { display: none !important; }
+.view-tools { display: flex; gap: 6px; justify-content: flex-end; flex-wrap: wrap; }
+.view-tools .btn { font-size: 12px; padding: 4px 10px; }
+
+/* ------------------------------------------------------------------ Обзор */
+.home { display: grid !important; gap: 14px; order: 1; }
+body:not(.t-home) .home { display: none !important; }
+.hm-hero { position: relative; overflow: hidden; border-radius: 18px; padding: 26px 28px 22px; border: 1px solid var(--line-2);
+  background: radial-gradient(900px 260px at 100% 0%, rgba(152, 135, 239, .16), transparent 65%),
+    radial-gradient(900px 300px at 0% 100%, rgba(51, 140, 237, .18), transparent 60%), linear-gradient(180deg, #15181c, #111316); }
+.hm-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 36px 36px; mask-image: linear-gradient(180deg, transparent, #000 40%, transparent); }
+.hm-hero > * { position: relative; z-index: 1; }
+.hm-kicker { font-size: 11.5px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--accent-text); font-weight: 600; }
+.hm-hero h1 { margin: 6px 0 8px; font-size: 30px; letter-spacing: -.6px; line-height: 1.15; }
+.hm-hero p { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.6; max-width: 980px; }
+.hm-formula { margin-top: 12px; font-family: var(--mono); font-size: 12.5px; color: var(--text-2); background: rgba(0, 0, 0, .25);
+  border: 1px solid var(--line); border-radius: var(--r); padding: 8px 12px; display: inline-block; }
+.hm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 18px; }
+.hm-kpi { background: rgba(20, 22, 25, .75); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 12px; }
+.hm-kpi span { display: block; font-size: 11.5px; color: var(--muted); }
+.hm-kpi b { display: block; font-size: 21px; font-weight: 650; letter-spacing: -.4px; margin-top: 3px; font-variant-numeric: tabular-nums; }
+.hm-kpi small { display: block; font-size: 11.5px; color: var(--faint); margin-top: 2px; }
+.hm-h { display: flex; align-items: baseline; gap: 10px; margin: 8px 2px 0; font-size: 16px; font-weight: 650; letter-spacing: -.2px; }
+.hm-h span { font-size: 12.5px; color: var(--muted); font-weight: 450; }
+.hm-flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; }
+.hm-stage { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 12px;
+  cursor: pointer; transition: border-color .15s, transform .15s; display: flex; flex-direction: column; gap: 6px; min-height: 190px; }
+.hm-stage:hover { border-color: var(--accent); transform: translateY(-2px); }
+.hm-stage .n { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; }
+.hm-stage .n i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-weight: 700;
+  color: #fff; background: var(--accent); font-size: 11.5px; }
+.hm-stage.done .n i { background: var(--good); } .hm-stage.wait .n i { background: var(--warn); color: #222; }
+.hm-stage.idle .n i { background: var(--surface-3); color: var(--muted); }
+.hm-stage h3 { margin: 0; font-size: 14.5px; }
+.hm-stage .big { font-size: 20px; font-weight: 650; letter-spacing: -.3px; font-variant-numeric: tabular-nums; }
+.hm-stage .big small { font-size: 12px; color: var(--muted); font-weight: 450; margin-left: 4px; }
+.hm-stage .math { font-family: var(--mono); font-size: 10.8px; color: var(--accent-text); line-height: 1.45; }
+.hm-stage .plain { font-size: 12.3px; color: var(--text-2); line-height: 1.45; margin-top: auto; }
+.hm-stage .go { font-size: 11.5px; color: var(--faint); }
+.hm-two { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px; }
+@media (max-width: 1100px) { .hm-two { grid-template-columns: 1fr; } }
+.hm-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 16px 18px; }
+.hm-card h2 { margin: 0 0 10px; font-size: 14.5px; }
+.hm-find { display: grid; gap: 8px; }
+.hm-find > div { display: grid; grid-template-columns: 26px 1fr; gap: 10px; padding: 10px 12px; border-radius: var(--r); background: var(--surface-2);
+  border: 1px solid var(--line); }
+.hm-find .ic { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+.hm-find .ic.good { background: var(--pos-soft); color: var(--pos); } .hm-find .ic.bad { background: var(--neg-soft); color: var(--neg); }
+.hm-find .ic.info { background: var(--accent-soft); color: var(--accent-text); } .hm-find .ic.warn { background: var(--warn-soft); color: var(--warn); }
+.hm-find b { display: block; font-size: 13px; margin-bottom: 2px; }
+.hm-find p { margin: 0; font-size: 12.5px; color: var(--text-2); line-height: 1.5; }
+.hm-find .src { font-size: 11px; color: var(--faint); margin-top: 3px; }
+.hm-gates { display: grid; gap: 10px; }
+.hm-gate { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: 12.5px; }
+.hm-gate .bar { grid-column: 1 / -1; height: 7px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.hm-gate .bar i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), var(--violet)); }
+.hm-gate .bar i.ok { background: var(--good); }
+.hm-gate span { color: var(--muted); }
+.hm-cal { display: grid; gap: 6px; margin-top: 12px; }
+.hm-cal div { display: grid; grid-template-columns: 92px 1fr; gap: 10px; font-size: 12.5px; color: var(--text-2); }
+.hm-cal b { color: var(--text); font-variant-numeric: tabular-nums; font-weight: 600; }
+/* лента сделок: демо и тень */
+.feed { display: grid; gap: 4px; max-height: 420px; overflow: auto; }
+.feed-row { display: grid; grid-template-columns: 112px 74px 1fr auto auto; gap: 10px; align-items: center; padding: 6px 10px;
+  border-radius: 8px; background: var(--surface-2); font-size: 12.5px; }
+.feed-row .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+.feed-row .src { font-size: 10.5px; text-transform: uppercase; letter-spacing: .6px; text-align: center; border-radius: 99px; padding: 2px 6px; }
+.feed-row .src.demo { background: var(--accent-soft); color: var(--accent-text); }
+.feed-row .src.shadow { background: rgba(152, 135, 239, .14); color: var(--violet); }
+.feed-row .what { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.feed-row .res { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; min-width: 70px; }
+.feed-tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.hm-card h2 .sub { margin-left: 8px; font-size: 12px; font-weight: 450; color: var(--muted); }

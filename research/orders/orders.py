@@ -711,9 +711,20 @@ def main(argv):
     fwd = forward(fc, shadow)
     summary, crit = verdicts(walk, split, nb, seq, port, fwd, dyn)
     nb.pop("_t", None)
+    # small summaries for the control room's «Обзор» (so it never downloads the 2 MB shadow record)
+    pool_doc = json.loads(pool.read_text())["rows"]
+    now_rows, _ = boundary(Q, meta, months, len(months))
+    pool_info = {"recipes": len(pool_doc), "coins": len({r["pair"] for r in pool_doc}),
+                 "candidate": sum(1 for r in pool_doc if r.get("candidate")), "blend": sum(1 for r in now_rows if r["blend"])}
+    shadow_info = None
+    if shadow:
+        g = shadow.get("groups") or {}
+        shadow_info = {"generated": shadow.get("generated"), "end": shadow.get("end"),
+                       "recipes": len(shadow.get("strategies") or []), "counts": (shadow.get("pipeline") or {}).get("counts"),
+                       "groups": {k: {f: v.get(f) for f in ("members", "ret", "n", "open", "pf", "btc")} for k, v in g.items()}}
     res = {"generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "end": end, "protocol": "research/orders/PROTOCOL.md",
            "summary": summary, "criteria": crit, "dynamics": dyn, "walk": walk, "split": split, "neighbours": nb,
-           "sequential": seq, "portfolio": port, "forward": fwd}
+           "sequential": seq, "portfolio": port, "forward": fwd, "pool": pool_info, "shadow": shadow_info}
     (out / "result.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     (out / "REPORT.md").write_text(report_md(res))
     for s in summary:
