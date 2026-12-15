@@ -1,5 +1,26 @@
 # CHANGELOG
 
+## 2026-12-15 — «Порядки преимущества»: fate of an edge, neighbours, repeated looks, the roster as a portfolio (research, control room)
+
+Owner, 15.12.2026 (ChatGPT's ideas): «Усиль математическую составляющую действующей торговой компании, не дублируя уже
+реализованные механизмы … Недостающие улучшения испытывай параллельно с действующей системой на независимых данных и внедряй
+только при подтверждённой пользе. Не ослабляй Экзаменатора, не меняй действующие торговые настройки». Already present and not
+repeated: the anytime-valid forward verdict, BTC beta and empirical-Bayes shrinkage (`evidence.py`), Holm/BH/DSR in the labs,
+Autolab's Beta posteriors with a blind control, the pooled-portfolio stresses. New, `research/orders/` (protocol written and
+pushed before the run): (1) out of sample in time on the archive's 3-month blocks – one bad quarter after a good year does not
+predict a fade (+1,5 pp vs the boundary's base rate), one good quarter after a bad year is not a recovery (−7,9 pp), three
+negative quarters in a row are a fade (−8,3 pp); a walk-forward logistic forecast ranks (rank link +0,084) but its picks do
+not beat the pipeline's «смесь» (+14,8 % vs +15,7 %, 4 of 10) – not adopted; (2) coin and family neighbours add nothing out of
+time (+0,003) – not adopted; (3) Monte Carlo of the pipeline's nomination rule checked after every trade: with no edge 3,6 %
+pass at one look but 14,9 % pass at least once by 40 trades (≈ 151 of the 1 011 history candidates) – the rule is unchanged
+(owner's), a parallel strict list (Robbins mixture, α 20 %, ρ 10 trades: ≈ 5 % by chance, finds ≈ 62 % of PF-2 strategies)
+is shown beside it; (4) the 10 active strategies: ≈ 9,1 independent bets on daily returns, but in the market only ≈ 27 % of
+days – on days both hold a position the link is +0,19 (CORE–BNB +0,64, CORE–MNT +0,60, CORE–DEXE +0,60); weeks with half
+the roster losing 11,5 % vs 5,7 % expected (7 % chance). A forecast for 3 256 shadow recipes is frozen
+(`forecast-2026-12-15.json`, never rewritten) – the blind test after 30 / 90 days of the shadow's record. `orders.yml` daily
+05:03 UTC (slot in `daily_labs.py`, after the shadow book), control room «Демо» → «Порядки преимущества» (`static/orders.js`),
+`tests/test_orders.py`. Nothing trades; demo roster, leverage, sizing, exits, gates and the pipeline rule are untouched.
+
 ## 2026-12-15 — «Конвейер кандидатов»: the whole pool in the shadow, a weekly queue, nomination by a fixed rule, a self-check (research, control room)
 
 Owner, 15.12.2026, after «если мы проверяем на демо наш основной состав + проверяем и все другие стратегии одновременно,

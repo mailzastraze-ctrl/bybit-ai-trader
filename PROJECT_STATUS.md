@@ -39,6 +39,9 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
   B (25 best of the last year), C (demo roster) and D – the whole pool (3 323 more, a weekly queue from `stability-pool.yml`)
   trade virtually from their freeze hour, recorded daily; a fixed rule nominates history candidates by their forward record,
   the rest is the control group, a monthly self-check compares them; control room «Демо» → «Тень и конвейер кандидатов».
+- **Порядки преимущества** (15.12, `research/orders/`, protocol before the run): fate of an edge by quarters, neighbours, the
+  pipeline rule under repeated looks (+ a parallel strict list), the roster as a portfolio; a frozen forecast judged by the
+  shadow after 30 / 90 days. Control room «Демо» → «Порядки преимущества». Nothing adopted without proof and the owner.
 - **Atlas 2.2 — the main engine** (13.12, `docs/ATLAS.md`): Railway service «atlas» (2 vCPU, own volume) searches 24 contracts
   without stopping, keeps its cursor and never recomputes; every finding that reaches its Q4 exam is replayed on its whole
   history in 3-month blocks. Control room «Автолаб» → «Atlas»; the program's own interface at `/atlas/`.
