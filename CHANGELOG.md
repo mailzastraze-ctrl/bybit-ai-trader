@@ -17,7 +17,8 @@ a «метод · вывод» line under every card, folding by the card title 
 всё», big charts behind a «Показать график» button (remembered), grid order per view. `ui.js` sorting: one state per table
 (several tables in a card no longer share it), remembered, detail rows travel with their row. `research/orders` adds small
 pool and shadow counters for «Обзор» (so it never downloads the 2 MB shadow record). Old links `#trades` open «Торговля».
-Nothing in trading, the bot or research changed.
+Nothing in trading, the bot or research changed. `scripts/demo_results.py` also lists every trade closed in two or more
+exit fills (stored result, Freqtrade's fields, fill by fill) – the evidence for #181's whole-trade result.
 
 ## 2026-12-15 — «Порядки преимущества»: fate of an edge, neighbours, repeated looks, the roster as a portfolio (research, control room)
 
