@@ -1,6 +1,6 @@
-# Архив стратегий по критериям владельца — данные по 2026-12-13
+# Архив стратегий по критериям владельца — данные по 2026-12-14
 
-Проверено 3404 точных рецептов на 229 активах (каждый — один на своей монете, 1x, весь кошелёк, свечи и фандинг Bybit). 🟢 905, 🟡 1717, 🔴 782. Кандидатов по критериям владельца: 781 (🟢 + плюс при издержках ×2 за всю историю и за год, ≥ 30 сделок, ≥ 6 сделок за год).
+Проверено 3613 точных рецептов на 241 активах (каждый — один на своей монете, 1x, весь кошелёк, свечи и фандинг Bybit). 🟢 961, 🟡 1833, 🔴 819. Кандидатов по критериям владельца: 825 (🟢 + плюс при издержках ×2 за всю историю и за год, ≥ 30 сделок, ≥ 6 сделок за год).
 
 Важно: рецепты выбраны из истории, на которой здесь же и измерены, — это сортировка, а не доказательство. Подтвердить кандидата может только запись вперёд; допуск на демо — только словом владельца.
 
@@ -8,65 +8,65 @@
 
 | Монета | ТФ | Стратегия | Кварталов в плюсе | Вся история: в год / просадка | Год: доходность / сделок | 3 мес. | Издержки ×2, год | В составе |
 |---|---|---|---|---|---|---|---|---|
-| ORDER | 2h | ema_cross {"fast": 7, "slow": 184, "trend": 400} | 8 из 8 | +331,2 % / 34,5 % | +175,4 % / 35 | +66,8 % | +163,3 % |  |
-| ZK | 12h | supertrend {"len": 10, "mult": 2.5} | 7 из 7 | +257,0 % / 28,5 % | +223,3 % / 18 | +36,4 % | +217,7 % |  |
-| FIDA | 4h | ema_cross {"fast": 28, "slow": 78, "trend": 150} | 7 из 7 | +261,5 % / 29,3 % | +229,1 % / 20 | +13,1 % | +222,4 % |  |
-| PIXEL | 2h | ema_cross {"fast": 41, "slow": 60, "trend": 50} | 10 из 10 | +124,8 % / 15,1 % | +97,9 % / 44 | +32,1 % | +85,9 % |  |
-| MNT | 2h | macd {"fast": 16, "signal": 20, "slow": 56, "zero": 1} | 12 из 12 | +128,3 % / 16,4 % | +65,5 % / 54 | +10,9 % | +55,0 % | да |
-| POL | 6h | supertrend {"len": 33, "mult": 4} | 7 из 7 | +173,1 % / 23,8 % | +191,7 % / 18 | +35,2 % | +186,4 % |  |
-| GRASS | 2h | zscore {"len": 170, "entry": 2.75, "exit": 1.25} | 8 из 8 | +217,6 % / 30,6 % | +123,8 % / 32 | +0,1 % | +113,5 % |  |
-| CORE | 4h | macd {"fast": 10, "slow": 46, "signal": 4, "zero": 1} | 14 из 14 | +245,4 % / 34,6 % | +259,1 % / 94 | +26,6 % | +212,5 % | да |
-| TAIKO | 12h | rsi_revert {"len": 9, "lower": 45, "upper": 55, "exitL": 55, "exitS": 45, "trend": 400} | 7 из 7 | +97,3 % / 14,0 % | +65,6 % / 33 | +13,8 % | +57,8 % |  |
-| GOAT | 2h | ema_cross {"fast": 38, "slow": 80, "trend": 300} | 8 из 8 | +124,3 % / 18,8 % | +17,9 % / 31 | +2,7 % | +0,7 % |  |
-| ENA | 12h | macd {"fast": 26, "slow": 60, "signal": 4, "zero": 1} | 8 из 8 | +177,7 % / 26,9 % | +184,5 % / 18 | +45,6 % | +178,5 % |  |
-| RAYDIUM | 6h | rsi_revert {"len": 3, "lower": 30, "upper": 70, "exitL": 60, "exitS": 40, "trend": 200} | 8 из 8 | +172,4 % / 26,5 % | +115,3 % / 92 | +41,8 % | +87,8 % | да |
-| BANANA | 2h | ema_cross {"fast": 15, "slow": 34, "trend": 400} | 9 из 9 | +186,6 % / 31,0 % | +103,1 % / 57 | +9,1 % | +85,1 % |  |
-| CETUS | 4h | ema_cross {"fast": 4, "slow": 200, "trend": 150} | 10 из 10 | +156,8 % / 26,3 % | +96,3 % / 22 | +26,9 % | +91,9 % |  |
-| 1000NEIROCTO | 4h | rsi_revert {"len": 5, "lower": 20, "upper": 80, "exitL": 50, "exitS": 50, "trend": 250} | 8 из 8 | +90,5 % / 15,5 % | +49,3 % / 26 | +10,3 % | +43,6 % |  |
-| CAKE | 12h | zscore {"len": 150, "entry": 1.75, "exit": 1} | 9 из 9 | +105,0 % / 18,2 % | +35,3 % / 15 | +3,4 % | +32,3 % |  |
-| POLYX | 4h | ema_cross {"fast": 29, "slow": 60, "trend": 150} | 11 из 11 | +179,4 % / 31,4 % | +324,2 % / 15 | +26,0 % | +313,5 % |  |
-| DBR | 2h | zscore {"len": 130, "entry": 1, "exit": 0.5} | 8 из 8 | +149,6 % / 30,1 % | +61,3 % / 148 | +1,1 % | +29,5 % |  |
-| BB | 12h | macd {"fast": 26, "slow": 60, "signal": 4, "zero": 1} | 7 из 7 | +148,5 % / 30,0 % | +133,9 % / 25 | +9,5 % | +127,1 % |  |
-| BLUR | 6h | supertrend {"len": 16, "mult": 5} | 13 из 13 | +163,3 % / 34,2 % | +401,8 % / 14 | +47,7 % | +395,3 % |  |
-| WAXP | 4h | macd {"fast": 20, "slow": 40, "signal": 20, "zero": 1} | 11 из 11 | +71,0 % / 15,0 % | +59,4 % / 34 | +32,1 % | +52,6 % |  |
-| VELO | 12h | ema_cross {"fast": 6, "slow": 34, "trend": 50} | 7 из 7 | +140,8 % / 30,2 % | +173,3 % / 21 | +51,9 % | +167,6 % |  |
-| CATI | 2h | zscore {"len": 130, "entry": 3.5, "exit": 0.5} | 8 из 8 | +103,2 % / 22,4 % | +109,4 % / 16 | +29,7 % | +106,0 % |  |
-| TAO | 4h | supertrend {"len": 19, "mult": 4.25} | 10 из 10 | +142,8 % / 31,1 % | +148,1 % / 21 | +10,6 % | +143,2 % |  |
-| ORCA | 2h | ema_cross {"fast": 57, "slow": 182, "trend": 200} | 10 из 10 | +64,5 % / 14,1 % | +16,9 % / 22 | +0,9 % | +13,2 % |  |
-| PHA | 2h | macd {"fast": 13, "slow": 30, "signal": 12, "zero": 1} | 9 из 9 | +118,0 % / 25,9 % | +241,4 % / 109 | +67,3 % | +174,9 % |  |
-| SAFE | 2h | rsi_revert {"len": 28, "lower": 30, "upper": 70, "exitL": 65, "exitS": 35, "trend": 0} | 10 из 10 | +96,0 % / 21,4 % | +82,4 % / 27 | +11,4 % | +76,1 % |  |
-| ETHFI | 2h | rsi_revert {"len": 10, "lower": 25, "upper": 75, "exitL": 65, "exitS": 35, "trend": 200} | 10 из 10 | +70,0 % / 15,9 % | +49,5 % / 14 | +0,1 % | +46,5 % |  |
-| BEAM | 6h | ema_cross {"fast": 14, "slow": 46, "trend": 200} | 10 из 10 | +125,3 % / 30,1 % | +93,9 % / 17 | +8,9 % | +90,6 % |  |
-| ZETA | 2h | ema_cross {"fast": 47, "slow": 106, "trend": 250} | 10 из 10 | +71,8 % / 17,4 % | +106,1 % / 24 | +48,7 % | +99,8 % |  |
-| ARB | 4h | ema_cross {"fast": 40, "slow": 88, "trend": 0} | 13 из 13 | +53,5 % / 13,0 % | +74,0 % / 12 | +10,6 % | +71,9 % |  |
-| PORTAL | 2h | ema_cross {"fast": 52, "slow": 94, "trend": 300} | 10 из 10 | +92,7 % / 23,0 % | +179,9 % / 21 | +24,8 % | +173,5 % |  |
-| ZRO | 4h | zscore {"len": 120, "entry": 2.25, "exit": 1.25} | 9 из 9 | +118,1 % / 31,2 % | +70,9 % / 26 | +49,5 % | +64,6 % |  |
-| 1000BONK | 4h | macd {"fast": 26, "slow": 74, "signal": 15, "zero": 1} | 14 из 14 | +112,7 % / 32,1 % | +92,4 % / 35 | +16,6 % | +85,3 % |  |
-| POWR | 6h | ema_cross {"fast": 33, "slow": 148, "trend": 200} | 11 из 11 | +44,2 % / 13,2 % | +46,0 % / 8 | +8,5 % | +44,8 % |  |
-| NOT | 1h | zscore {"len": 160, "entry": 3.5, "exit": 0.25} | 10 из 10 | +87,2 % / 31,3 % | +81,8 % / 30 | +7,6 % | +74,8 % |  |
-| GLM | 12h | adx_di {"len": 17, "thr": 15} | 10 из 10 | +73,3 % / 28,1 % | +33,8 % / 14 | +10,2 % | +31,6 % |  |
-| UMA | 4h | zscore {"len": 70, "entry": 3, "exit": 0} | 13 из 13 | +74,3 % / 30,6 % | +21,4 % / 22 | +4,0 % | +18,2 % | да |
-| ZBCN | 4h | rsi_revert {"len": 19, "lower": 40, "upper": 60, "exitL": 45, "exitS": 55, "trend": 150} | 9 из 9 | +41,2 % / 17,8 % | +27,4 % / 9 | +3,8 % | +25,7 % |  |
-| MERL | 6h | ema_cross {"fast": 22, "slow": 112, "trend": 150} | 9 из 9 | +75,0 % / 33,4 % | +71,8 % / 7 | +10,6 % | +70,7 % |  |
-| STRK | 2h | rsi_revert {"len": 9, "lower": 30, "upper": 70, "exitL": 45, "exitS": 55, "trend": 100} | 10 из 10 | +36,7 % / 19,0 % | +53,5 % / 35 | +23,8 % | +45,8 % |  |
-| AEVO | 4h | rsi_revert {"len": 22, "lower": 40, "upper": 60, "exitL": 50, "exitS": 50, "trend": 200} | 10 из 10 | +36,8 % / 20,3 % | +40,0 % / 12 | +8,4 % | +37,6 % |  |
-| 1000TURBO | 2h | rsi_revert {"len": 13, "lower": 30, "upper": 70, "exitL": 45, "exitS": 55, "trend": 300} | 10 из 10 | +28,6 % / 16,0 % | +18,3 % / 16 | +1,1 % | +15,7 % |  |
-| REZ | 2h | zscore {"len": 60, "entry": 3.5, "exit": 1.5} | 9 из 9 | +41,2 % / 23,0 % | +47,2 % / 25 | +16,2 % | +42,1 % |  |
-| DYM | 1h | rsi_revert {"len": 18, "lower": 35, "upper": 65, "exitL": 45, "exitS": 55, "trend": 200} | 11 из 11 | +21,8 % / 12,3 % | +23,4 % / 23 | +0,1 % | +19,4 % |  |
-| IO | 2h | rsi_revert {"len": 12, "lower": 30, "upper": 70, "exitL": 50, "exitS": 50, "trend": 250} | 9 из 9 | +37,3 % / 25,5 % | +27,4 % / 19 | +9,1 % | +24,0 % |  |
-| LUNA2 | 6h | ema_cross {"fast": 46, "slow": 70, "trend": 50} | 16 из 16 | +39,0 % / 28,0 % | +44,7 % / 7 | +9,3 % | +43,8 % |  |
+| ORDER | 2h | ema_cross {"fast": 7, "slow": 184, "trend": 400} | 8 из 8 | +332,1 % / 34,5 % | +167,2 % / 35 | +68,2 % | +155,4 % |  |
+| FIDA | 4h | ema_cross {"fast": 28, "slow": 78, "trend": 150} | 7 из 7 | +260,2 % / 29,3 % | +229,1 % / 20 | +13,1 % | +222,4 % |  |
+| ZK | 12h | supertrend {"len": 10, "mult": 2.5} | 7 из 7 | +251,6 % / 28,5 % | +206,9 % / 18 | +33,1 % | +201,5 % |  |
+| AERO | 2h | macd {"fast": 13, "slow": 66, "signal": 3, "zero": 1} | 9 из 9 | +241,1 % / 28,1 % | +92,5 % / 183 | +31,2 % | +47,9 % |  |
+| PIXEL | 2h | ema_cross {"fast": 41, "slow": 60, "trend": 50} | 10 из 10 | +124,6 % / 15,1 % | +97,9 % / 44 | +32,1 % | +85,9 % |  |
+| 1000000MOG | 6h | ema_cross {"fast": 5, "slow": 56, "trend": 150} | 8 из 8 | +173,4 % / 22,0 % | +45,8 % / 24 | +12,8 % | +41,9 % | да |
+| MNT | 2h | macd {"fast": 16, "signal": 20, "slow": 56, "zero": 1} | 12 из 12 | +128,2 % / 16,4 % | +59,8 % / 53 | +10,9 % | +49,6 % | да |
+| POL | 6h | supertrend {"len": 33, "mult": 4} | 7 из 7 | +172,3 % / 23,8 % | +191,7 % / 18 | +35,2 % | +186,4 % |  |
+| CORE | 4h | macd {"fast": 10, "slow": 46, "signal": 4, "zero": 1} | 14 из 14 | +250,2 % / 34,6 % | +293,6 % / 94 | +34,8 % | +242,6 % | да |
+| TAIKO | 12h | rsi_revert {"len": 9, "lower": 45, "upper": 55, "exitL": 55, "exitS": 45, "trend": 400} | 7 из 7 | +96,9 % / 14,0 % | +65,6 % / 33 | +11,0 % | +57,8 % |  |
+| ENA | 12h | macd {"fast": 26, "slow": 60, "signal": 4, "zero": 1} | 8 из 8 | +176,9 % / 26,9 % | +170,9 % / 18 | +45,6 % | +165,4 % |  |
+| RAYDIUM | 6h | rsi_revert {"len": 3, "lower": 30, "upper": 70, "exitL": 60, "exitS": 40, "trend": 200} | 8 из 8 | +171,7 % / 26,5 % | +115,4 % / 92 | +45,1 % | +88,0 % | да |
+| JUP | 4h | zscore {"len": 160, "entry": 2.75, "exit": 1} | 10 из 10 | +146,4 % / 23,0 % | +131,7 % / 16 | +14,8 % | +126,9 % |  |
+| BANANA | 2h | ema_cross {"fast": 15, "slow": 34, "trend": 400} | 9 из 9 | +188,1 % / 31,0 % | +100,4 % / 58 | +14,5 % | +82,4 % |  |
+| CETUS | 4h | ema_cross {"fast": 4, "slow": 200, "trend": 150} | 10 из 10 | +156,3 % / 26,3 % | +96,3 % / 22 | +24,9 % | +91,9 % |  |
+| 1000NEIROCTO | 4h | rsi_revert {"len": 5, "lower": 20, "upper": 80, "exitL": 50, "exitS": 50, "trend": 250} | 8 из 8 | +90,2 % / 15,5 % | +49,3 % / 26 | +10,3 % | +43,6 % |  |
+| POLYX | 4h | ema_cross {"fast": 29, "slow": 60, "trend": 150} | 11 из 11 | +178,9 % / 31,4 % | +324,2 % / 15 | +17,4 % | +313,5 % |  |
+| W | 2h | ema_cross {"fast": 10, "slow": 112, "trend": 250} | 10 из 10 | +174,9 % / 32,9 % | +74,0 % / 45 | +31,1 % | +61,3 % |  |
+| BB | 12h | macd {"fast": 26, "slow": 60, "signal": 4, "zero": 1} | 7 из 7 | +148,2 % / 30,0 % | +134,3 % / 25 | +9,4 % | +127,5 % |  |
+| BLUR | 6h | supertrend {"len": 16, "mult": 5} | 13 из 13 | +165,5 % / 34,2 % | +419,9 % / 14 | +53,0 % | +413,1 % |  |
+| WAXP | 4h | macd {"fast": 20, "slow": 40, "signal": 20, "zero": 1} | 11 из 11 | +70,8 % / 15,0 % | +61,2 % / 33 | +23,2 % | +54,4 % |  |
+| VELO | 12h | ema_cross {"fast": 6, "slow": 34, "trend": 50} | 7 из 7 | +140,2 % / 30,2 % | +160,8 % / 21 | +49,4 % | +155,3 % |  |
+| CATI | 2h | zscore {"len": 130, "entry": 3.5, "exit": 0.5} | 8 из 8 | +102,8 % / 22,4 % | +109,4 % / 16 | +29,7 % | +106,0 % |  |
+| ORCA | 2h | ema_cross {"fast": 57, "slow": 182, "trend": 200} | 10 из 10 | +64,3 % / 14,1 % | +16,9 % / 22 | +0,9 % | +13,2 % |  |
+| ETHFI | 2h | rsi_revert {"len": 10, "lower": 25, "upper": 75, "exitL": 65, "exitS": 35, "trend": 200} | 10 из 10 | +72,4 % / 15,9 % | +55,3 % / 15 | +4,1 % | +52,0 % |  |
+| PHA | 2h | macd {"fast": 13, "slow": 30, "signal": 12, "zero": 1} | 9 из 9 | +118,0 % / 25,9 % | +244,3 % / 109 | +67,7 % | +177,1 % |  |
+| PORTAL | 4h | ema_cross {"fast": 16, "slow": 72, "trend": 200} | 10 из 10 | +102,6 % / 22,8 % | +227,2 % / 19 | +29,6 % | +219,6 % |  |
+| SAFE | 2h | rsi_revert {"len": 28, "lower": 30, "upper": 70, "exitL": 65, "exitS": 35, "trend": 0} | 10 из 10 | +95,7 % / 21,4 % | +82,4 % / 27 | +11,4 % | +76,1 % |  |
+| FLUX | 1h | ema_cross {"fast": 9, "slow": 96, "trend": 250} | 8 из 8 | +116,0 % / 26,2 % | +158,3 % / 99 | +16,5 % | +128,8 % |  |
+| ARB | 6h | ema_cross {"fast": 25, "slow": 62, "trend": 50} | 13 из 13 | +67,2 % / 16,0 % | +118,0 % / 12 | +3,7 % | +115,1 % |  |
+| ZRO | 4h | zscore {"len": 120, "entry": 2.25, "exit": 1.25} | 9 из 9 | +117,7 % / 31,2 % | +70,9 % / 26 | +49,5 % | +64,6 % |  |
+| 1000BONK | 4h | macd {"fast": 26, "slow": 74, "signal": 15, "zero": 1} | 14 из 14 | +112,6 % / 32,1 % | +95,0 % / 35 | +16,6 % | +87,9 % |  |
+| POWR | 6h | ema_cross {"fast": 33, "slow": 148, "trend": 200} | 11 из 11 | +44,1 % / 13,2 % | +46,0 % / 8 | +8,5 % | +44,8 % |  |
+| GRASS | 1h | rsi_revert {"len": 9, "lower": 25, "upper": 75, "exitL": 55, "exitS": 45, "trend": 150} | 8 из 8 | +40,3 % / 12,5 % | +50,6 % / 32 | +7,3 % | +43,6 % |  |
+| KAS | 12h | rsi_revert {"len": 24, "lower": 35, "upper": 65, "exitL": 40, "exitS": 60, "trend": 0} | 10 из 10 | +74,2 % / 23,1 % | +25,1 % / 12 | +3,4 % | +23,0 % |  |
+| CAKE | 12h | macd {"fast": 30, "slow": 32, "signal": 7, "zero": 1} | 9 из 9 | +66,7 % / 21,3 % | +55,5 % / 15 | +3,3 % | +52,4 % |  |
+| NOT | 1h | zscore {"len": 160, "entry": 3.5, "exit": 0.25} | 10 из 10 | +86,9 % / 31,3 % | +81,8 % / 31 | +7,6 % | +74,5 % |  |
+| GLM | 12h | adx_di {"len": 17, "thr": 15} | 10 из 10 | +73,2 % / 28,1 % | +33,8 % / 14 | +9,2 % | +31,6 % |  |
+| UMA | 4h | zscore {"len": 70, "entry": 3, "exit": 0} | 13 из 13 | +74,2 % / 30,6 % | +21,4 % / 22 | +4,0 % | +18,2 % | да |
+| ZBCN | 4h | rsi_revert {"len": 19, "lower": 40, "upper": 60, "exitL": 45, "exitS": 55, "trend": 150} | 9 из 9 | +41,1 % / 17,8 % | +27,4 % / 9 | +3,8 % | +25,7 % |  |
+| MERL | 6h | ema_cross {"fast": 22, "slow": 112, "trend": 150} | 9 из 9 | +74,8 % / 33,4 % | +71,8 % / 7 | +10,6 % | +70,7 % |  |
+| SPX | 2h | rsi_revert {"len": 28, "lower": 45, "upper": 55, "exitL": 45, "exitS": 55, "trend": 50} | 8 из 8 | +23,0 % / 11,3 % | +8,2 % / 21 | +3,6 % | +4,9 % |  |
+| STRK | 2h | rsi_revert {"len": 9, "lower": 30, "upper": 70, "exitL": 45, "exitS": 55, "trend": 100} | 10 из 10 | +36,6 % / 19,0 % | +53,5 % / 35 | +23,8 % | +45,8 % |  |
+| AEVO | 4h | rsi_revert {"len": 22, "lower": 40, "upper": 60, "exitL": 50, "exitS": 50, "trend": 200} | 10 из 10 | +37,6 % / 20,3 % | +42,3 % / 12 | +6,9 % | +39,9 % |  |
+| 1000TURBO | 2h | rsi_revert {"len": 13, "lower": 30, "upper": 70, "exitL": 45, "exitS": 55, "trend": 300} | 10 из 10 | +28,6 % / 16,0 % | +15,6 % / 15 | +1,1 % | +13,2 % |  |
+| DYM | 1h | rsi_revert {"len": 18, "lower": 35, "upper": 65, "exitL": 45, "exitS": 55, "trend": 200} | 11 из 11 | +21,8 % / 12,3 % | +19,3 % / 22 | +0,1 % | +15,5 % |  |
+| IO | 2h | rsi_revert {"len": 12, "lower": 30, "upper": 70, "exitL": 50, "exitS": 50, "trend": 250} | 9 из 9 | +37,2 % / 25,5 % | +27,4 % / 19 | +9,1 % | +24,0 % |  |
 | OGN | 6h | rsi_revert {"len": 22, "lower": 40, "upper": 60, "exitL": 45, "exitS": 55, "trend": 300} | 16 из 17 | +21,6 % / 17,9 % | +40,3 % / 14 | +11,6 % | +37,4 % |  |
-| GMX | 4h | zscore {"len": 110, "entry": 3, "exit": 1.5} | 14 из 15 | +90,6 % / 19,5 % | +44,0 % / 11 | +16,1 % | +41,8 % |  |
-| RPL | 4h | macd {"fast": 28, "slow": 78, "signal": 15, "zero": 1} | 13 из 14 | +77,3 % / 25,1 % | +109,1 % / 25 | +9,8 % | +102,8 % |  |
-| SSV | 1h | bb_revert {"len": 12, "mult": 3} | 13 из 14 | +34,3 % / 18,1 % | +30,7 % / 15 | +6,2 % | +27,9 % |  |
-| 1000FLOKI | 6h | external_frozen {"model": "macd_adaptive_adx", "fast": 24, "slow": 72, "signal": 6, "zero": 1, "adx": 40, "n": 60, "hold": 8} | 12 из 13 | +52,1 % / 15,0 % | +43,3 % / 12 | +2,4 % | +41,0 % |  |
-| SUI | 4h | ema_cross {"fast": 46, "slow": 78, "trend": 250} | 12 из 13 | +106,8 % / 32,8 % | +62,8 % / 13 | +4,0 % | +60,6 % |  |
-| FLR | 6h | macd {"fast": 27, "slow": 72, "signal": 17, "zero": 1} | 12 из 13 | +39,3 % / 16,8 % | +9,4 % / 19 | +5,5 % | +6,9 % |  |
-| XVS | 4h | rsi_revert {"len": 6, "lower": 15, "upper": 85, "exitL": 40, "exitS": 60, "trend": 0} | 11 из 12 | +52,5 % / 17,4 % | +60,2 % / 43 | +11,1 % | +50,5 % |  |
-| XVG | 4h | ema_cross {"fast": 44, "slow": 56, "trend": 100} | 11 из 12 | +75,7 % / 25,0 % | +90,1 % / 20 | +27,2 % | +86,5 % |  |
-| PYTH | 1h | ema_cross {"fast": 51, "slow": 162, "trend": 400} | 11 из 12 | +95,0 % / 33,2 % | +147,4 % / 38 | +49,1 % | +137,7 % |  |
-| NMR | 2h | rsi_revert {"len": 20, "lower": 40, "upper": 60, "exitL": 45, "exitS": 55, "trend": 100} | 11 из 12 | +14,5 % / 10,9 % | +2,4 % / 7 | +0,4 % | +1,3 % |  |
-| ALT | 2h | ema_cross {"fast": 57, "slow": 74, "trend": 400} | 10 из 11 | +115,2 % / 27,1 % | +79,3 % / 30 | +29,6 % | +73,3 % |  |
-| JTO | 4h | supertrend {"len": 7, "mult": 4.75} | 10 из 11 | +97,6 % / 24,8 % | +73,4 % / 20 | +10,5 % | +69,2 % |  |
+| LUNA2 | 6h | ema_cross {"fast": 46, "slow": 70, "trend": 50} | 15 из 16 | +38,9 % / 28,0 % | +44,7 % / 7 | +9,3 % | +43,8 % |  |
+| GMX | 4h | zscore {"len": 110, "entry": 3, "exit": 1.5} | 14 из 15 | +90,5 % / 19,5 % | +44,0 % / 11 | +16,1 % | +41,8 % |  |
+| RPL | 4h | macd {"fast": 28, "slow": 78, "signal": 15, "zero": 1} | 13 из 14 | +77,3 % / 25,1 % | +109,2 % / 25 | +12,2 % | +103,0 % |  |
+| SEI | 1h | ema_cross {"fast": 33, "slow": 172, "trend": 400} | 12 из 13 | +154,1 % / 32,3 % | +65,8 % / 40 | +18,7 % | +58,7 % |  |
+| 1000FLOKI | 6h | external_frozen {"model": "macd_adaptive_adx", "fast": 24, "slow": 72, "signal": 6, "zero": 1, "adx": 40, "n": 60, "hold": 8} | 12 из 13 | +52,0 % / 15,0 % | +43,3 % / 12 | +2,4 % | +41,0 % |  |
+| SUI | 4h | ema_cross {"fast": 46, "slow": 78, "trend": 250} | 12 из 13 | +106,7 % / 32,8 % | +62,8 % / 13 | +0,8 % | +60,6 % |  |
+| FLR | 6h | macd {"fast": 27, "slow": 72, "signal": 17, "zero": 1} | 12 из 13 | +39,2 % / 16,8 % | +9,4 % / 19 | +5,5 % | +6,9 % |  |
+| EDU | 2h | rsi_revert {"len": 6, "lower": 20, "upper": 80, "exitL": 50, "exitS": 50, "trend": 200} | 12 из 13 | +28,5 % / 12,5 % | +33,2 % / 23 | +5,2 % | +28,8 % |  |
+| PENDLE | 1h | zscore {"len": 30, "entry": 3.5, "exit": 0} | 12 из 13 | +32,0 % / 16,2 % | +19,1 % / 18 | +2,0 % | +16,2 % |  |
+| CYBER | 4h | zscore {"len": 90, "entry": 3.25, "exit": 0.75} | 11 из 12 | +122,4 % / 22,6 % | +116,0 % / 12 | +45,9 % | +112,6 % |  |
+| XVS | 4h | rsi_revert {"len": 6, "lower": 15, "upper": 85, "exitL": 40, "exitS": 60, "trend": 0} | 11 из 12 | +52,4 % / 17,4 % | +60,2 % / 43 | +11,1 % | +50,5 % |  |
+| T | 12h | rsi_revert {"len": 10, "lower": 40, "upper": 60, "exitL": 40, "exitS": 60, "trend": 250} | 11 из 12 | +35,2 % / 12,3 % | +60,1 % / 24 | +31,6 % | +54,6 % |  |
 
-Не посчитано: 93 (первые: BTC/USDT:USDT: benchmark: ENOENT: no such file or directory, open 'work/native/BTC_USDT_USDT__1h.json'; 1000000MOG/USDT:USDT: engine return 1; BTC/USDT:USDT: benchmark: ENOENT: no such file or directory, open 'work/native/BTC_USDT_USDT__1h.json'; BTC/USDT:USDT: benchmark: ENOENT: no such file or directory, open 'work/native/BTC_USDT_USDT__1h.json'; AAVE/USDT:USDT: ENOENT: no such file or directory, open 'work/native/AAVE_USDT_USDT__2h.json'; AAVE/USDT:USDT: ENOENT: no such file or directory, open 'work/native/AAVE_USDT_USDT__2h.json'; AAVE/USDT:USDT: ENOENT: no such file or directory, open 'work/native/AAVE_USDT_USDT__2h.json'; AAVE/USDT:USDT: ENOENT: no such file or directory, open 'work/native/AAVE_USDT_USDT__2h.json').
+Не посчитано: 38 (первые: AAVE/USDT:USDT: engine return 1; ADA/USDT:USDT: incomplete funding; ATOM/USDT:USDT: ENOENT: no such file or directory, open 'work/native/ATOM_USDT_USDT__2h.json'; ATOM/USDT:USDT: ENOENT: no such file or directory, open 'work/native/ATOM_USDT_USDT__2h.json'; ATOM/USDT:USDT: ENOENT: no such file or directory, open 'work/native/ATOM_USDT_USDT__2h.json'; ATOM/USDT:USDT: ENOENT: no such file or directory, open 'work/native/ATOM_USDT_USDT__2h.json'; ATOM/USDT:USDT: ENOENT: no such file or directory, open 'work/native/ATOM_USDT_USDT__2h.json'; AXS/USDT:USDT: incomplete funding).
