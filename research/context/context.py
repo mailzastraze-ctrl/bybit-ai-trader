@@ -477,7 +477,9 @@ def main(argv=None) -> None:
     for p in pairs:
         c = load_cache(cache, _sym(p))
         if relay is not None:
-            since = min(first.get(p, 10 ** 15), int(time.time() * 1000) - 400 * DAY) - 60 * DAY
+            # BTC is every trade's market: its history reaches back to the earliest trade of all
+            own = min(first.values(), default=10 ** 15) if p == "BTC/USDT:USDT" else first.get(p, 10 ** 15)
+            since = min(own, int(time.time() * 1000) - 400 * DAY) - 60 * DAY
             c = fetch_coin(relay, p, since, c)
             if c.get("errors"):
                 errors.append(f"{p}: " + "; ".join(c["errors"]))

@@ -14,7 +14,7 @@ every strategy's own trades (`research/stability/trades.json`); `context.yml` da
 (slot in `daily_labs.py`). Control room: «Торговля» → «Контекст рынка сейчас», «Эксперименты» → «Мета-фильтр по контексту
 рынка», a finding on «Обзор». `tests/test_market_context.py` (no look-ahead, walk-forward only from the past, a real effect found,
 noise not). Nothing trades; the roster, entries, exits, stops and gates are unchanged. Follow-up: the cache only grew forward – a
-series is fetched again in full when an earlier start is needed (the trades reach back to 2022), with its floor remembered.
+series is fetched again in full when an earlier start is needed (the trades reach back to 2022), with its floor remembered. BTC's history reaches back to the earliest trade of all (its weekly move covered 47 % of the trades).
 
 ## 2026-12-15 — #181 follow-up: the whole result of trade 96 from `realized_profit` (statistics)
 
