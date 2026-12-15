@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15 05:01 UTC",
+ "generated": "2026-12-15 05:08 UTC",
  "protocol": "research/context/PROTOCOL.md",
  "verdict": "мета-фильтр по контексту пользы не доказал — сделки чемпионов не фильтруем",
  "passed": false,
@@ -15,7 +15,7 @@
    "crowd": 100.0,
    "vol_ratio": 100.0,
    "mom_7d": 100.0,
-   "btc_7d": 47.0,
+   "btc_7d": 100.0,
    "fng": 100.0,
    "dvol_z": 100.0
   },
@@ -39,10 +39,10 @@
     "ls": 10802
    },
    "BTC/USDT:USDT": {
-    "kline": 2761,
-    "funding": 1380,
-    "oi": 2760,
-    "ls": 2760
+    "kline": 11366,
+    "funding": 5682,
+    "oi": 11365,
+    "ls": 11362
    },
    "CHZ/USDT:USDT": {
     "kline": 11159,
@@ -136,30 +136,30 @@
  "test": {
   "status": "есть",
   "judged": 1950,
-  "kept": 1324,
-  "skipped": 626,
+  "kept": 1358,
+  "skipped": 592,
   "mean_all": 1.357,
-  "mean_kept": 1.265,
-  "mean_skipped": 1.552,
+  "mean_kept": 1.323,
+  "mean_skipped": 1.436,
   "pf_all": 2.209,
-  "pf_kept": 2.08,
-  "pf_skipped": 2.521,
+  "pf_kept": 2.144,
+  "pf_skipped": 2.373,
   "sum_all": 2646.6,
-  "sum_kept": 1674.9,
+  "sum_kept": 1796.6,
   "diff_ci": [
-   -0.846,
-   0.265
+   -0.683,
+   0.44
   ],
   "quarters": 15,
-  "better_quarters": 10,
+  "better_quarters": 8,
   "halves": {
-   "active": -0.244,
-   "retired": -0.317
+   "active": -0.139,
+   "retired": 0.088
   },
   "criteria": {
    "a": false,
    "b": false,
-   "c": true,
+   "c": false,
    "d": false
   },
   "passed": false,
@@ -177,55 +177,55 @@
     "quarter": "2023-Q3",
     "train": 211,
     "n": 57,
-    "kept": 44,
+    "kept": 51,
     "mean_all": 0.554,
-    "mean_kept": 0.692,
-    "mean_skipped": 0.086
+    "mean_kept": 0.724,
+    "mean_skipped": -0.888
    },
    {
     "quarter": "2023-Q4",
     "train": 267,
     "n": 59,
-    "kept": 5,
+    "kept": 13,
     "mean_all": 0.868,
-    "mean_kept": -0.732,
-    "mean_skipped": 1.016
+    "mean_kept": -0.438,
+    "mean_skipped": 1.238
    },
    {
     "quarter": "2024-Q1",
     "train": 326,
     "n": 82,
-    "kept": 62,
+    "kept": 60,
     "mean_all": 2.234,
-    "mean_kept": 1.353,
-    "mean_skipped": 4.964
+    "mean_kept": 1.402,
+    "mean_skipped": 4.502
    },
    {
     "quarter": "2024-Q2",
     "train": 407,
     "n": 76,
-    "kept": 68,
+    "kept": 65,
     "mean_all": 1.623,
-    "mean_kept": 1.901,
-    "mean_skipped": -0.741
+    "mean_kept": 1.577,
+    "mean_skipped": 1.898
    },
    {
     "quarter": "2024-Q3",
     "train": 485,
     "n": 63,
-    "kept": 39,
+    "kept": 34,
     "mean_all": 2.382,
-    "mean_kept": 3.853,
-    "mean_skipped": -0.009
+    "mean_kept": 3.445,
+    "mean_skipped": 1.135
    },
    {
     "quarter": "2024-Q4",
     "train": 547,
     "n": 124,
-    "kept": 80,
+    "kept": 83,
     "mean_all": 2.461,
-    "mean_kept": 2.079,
-    "mean_skipped": 3.156
+    "mean_kept": 2.258,
+    "mean_skipped": 2.873
    },
    {
     "quarter": "2025-Q1",
@@ -233,8 +233,8 @@
     "n": 108,
     "kept": 67,
     "mean_all": 2.106,
-    "mean_kept": 2.536,
-    "mean_skipped": 1.404
+    "mean_kept": 2.902,
+    "mean_skipped": 0.806
    },
    {
     "quarter": "2025-Q2",
@@ -242,8 +242,8 @@
     "n": 146,
     "kept": 132,
     "mean_all": 0.473,
-    "mean_kept": 0.485,
-    "mean_skipped": 0.361
+    "mean_kept": 0.416,
+    "mean_skipped": 1.016
    },
    {
     "quarter": "2025-Q3",
@@ -251,53 +251,53 @@
     "n": 209,
     "kept": 187,
     "mean_all": 0.606,
-    "mean_kept": 0.702,
-    "mean_skipped": -0.21
+    "mean_kept": 0.71,
+    "mean_skipped": -0.283
    },
    {
     "quarter": "2025-Q4",
     "train": 1134,
     "n": 204,
-    "kept": 76,
+    "kept": 66,
     "mean_all": 2.286,
-    "mean_kept": 2.321,
-    "mean_skipped": 2.265
+    "mean_kept": 3.332,
+    "mean_skipped": 1.785
    },
    {
     "quarter": "2026-Q1",
     "train": 1337,
     "n": 200,
-    "kept": 105,
+    "kept": 118,
     "mean_all": 1.375,
-    "mean_kept": 0.959,
-    "mean_skipped": 1.835
+    "mean_kept": 1.231,
+    "mean_skipped": 1.582
    },
    {
     "quarter": "2026-Q2",
     "train": 1536,
     "n": 191,
-    "kept": 132,
+    "kept": 148,
     "mean_all": 1.257,
-    "mean_kept": 0.942,
-    "mean_skipped": 1.961
+    "mean_kept": 1.032,
+    "mean_skipped": 2.031
    },
    {
     "quarter": "2026-Q3",
     "train": 1727,
     "n": 210,
-    "kept": 157,
+    "kept": 171,
     "mean_all": 0.752,
-    "mean_kept": 0.779,
-    "mean_skipped": 0.672
+    "mean_kept": 0.942,
+    "mean_skipped": -0.082
    },
    {
     "quarter": "2026-Q4",
     "train": 1940,
     "n": 170,
-    "kept": 122,
+    "kept": 115,
     "mean_all": 0.996,
-    "mean_kept": 1.27,
-    "mean_skipped": 0.3
+    "mean_kept": 1.205,
+    "mean_skipped": 0.559
    }
   ]
  },
@@ -410,17 +410,17 @@
   {
    "feature": "btc_7d",
    "label": "BTC за неделю по сделке",
-   "n": 996,
+   "n": 2110,
    "fifths": [
-    1.647,
-    0.64,
-    1.106,
-    1.503,
-    1.81
+    1.569,
+    1.121,
+    1.028,
+    1.455,
+    1.712
    ],
-   "spread": 0.163,
-   "quarters_pos": 4,
-   "quarters_neg": 2
+   "spread": 0.143,
+   "quarters_pos": 7,
+   "quarters_neg": 13
   },
   {
    "feature": "fng",
