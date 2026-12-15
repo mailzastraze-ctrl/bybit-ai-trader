@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-15 — #181 follow-up: the whole result of trade 96 from `realized_profit` (statistics)
+
+After #181 the registry still held −372.56 for trade 96: `reconcile.full_profit_abs` compared both figures with
+`profit_ratio × stake_amount`, but for a trade closed in several fills Freqtrade's `stake_amount` is only the last piece's
+(1 029.43), so the check picked the last fill. The registry's own record (`scripts/demo_results.py` `split_exits`, run
+49451021279): profit_abs −372.56, realized_profit −2 179.99, profit_ratio −0.3689; trades 84 and 94 have realized_profit =
+profit_abs. Now a trade with two or more exit fills takes `realized_profit` (Freqtrade's sum over the fills); the learner
+corrects the stored row once (an event). Part of the owner's OK for #181 («сумма сделки 96 записывается полностью»); orders,
+stops, sizing and the roster are unchanged.
+
 ## 2026-12-15 — Control room: «Обзор», «Торговля», «Лаборатория», «Эксперименты»; descriptions, folding, charts on demand (control room only)
 
 Owner, 15.12.2026: «сделай патч интерфейса, сортировки, все графики чтобы открывались по желанию … очень кратко математическими

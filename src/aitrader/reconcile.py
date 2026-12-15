@@ -111,20 +111,15 @@ def _num(v) -> float | None:
 
 def full_profit_abs(trade: dict) -> float | None:
     """The whole trade's profit. Freqtrade books `profit_abs` (close_profit_abs) of a trade closed in two or more exit
-    fills as the LAST fill's profit; the whole trade's is `realized_profit`, and `profit_ratio` is already the whole
-    trade's (trade 96: −372.56 stored, −2 179.99 real, ratio −0.3689 × stake 5 909). Picks the figure that agrees with
-    ratio × stake; with one exit fill nothing changes."""
+    fills as the LAST fill's profit; the whole trade's is `realized_profit` (its sum over the fills). Checked on the
+    registry 15.12.2026 (scripts/demo_results.py `split_exits`): trade 96 MNT – profit_abs −372.56, realized_profit
+    −2 179.99, profit_ratio −0.3689 (whole); `stake_amount` is only the last piece's stake (1 029.43), so ratio × stake is
+    no check. Trades 84 and 94 – realized_profit = profit_abs. With one exit fill nothing changes."""
     pa = _num(trade.get("profit_abs"))
     if len(_exit_fills(trade)) < 2:
         return pa
     rp = _num(trade.get("realized_profit"))
-    ratio, stake = _num(trade.get("profit_ratio")), _num(trade.get("stake_amount"))
-    ref = ratio * stake if ratio is not None and stake else None
-    if rp is not None and (ref is None or pa is None or abs(rp - ref) <= abs(pa - ref)):
-        return rp
-    if ref is not None and (pa is None or abs(pa - ref) > max(1.0, 0.05 * abs(ref))):
-        return round(ref, 2)  # no realized_profit in the record: the whole trade from its ratio
-    return pa
+    return rp if rp is not None else pa
 
 
 def is_manual(trade: dict, manual_closes: dict | None = None) -> bool:
