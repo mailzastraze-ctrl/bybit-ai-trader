@@ -179,7 +179,8 @@ def _trade96(**over):
     sec = lambda s: ms(t + timedelta(seconds=s))  # noqa: E731
     out = {"trade_id": 96, "pair": "MNT/USDT:USDT", "enter_tag": "uni-eb93b51347", "is_short": True, "is_open": False,
            "open_date": "2026-12-12 14:00:03", "close_date": "2026-12-12 15:13:43", "open_rate": 0.2279,
-           "close_rate": 0.2399, "profit_ratio": -0.3689, "profit_abs": -2179.99, "exit_reason": "sold_on_exchange",
+           "close_rate": 0.2399, "profit_ratio": -0.3689, "profit_abs": -372.56, "realized_profit": -2179.99,
+           "stake_amount": 5909.5, "exit_reason": "sold_on_exchange",
            "orders": [
                {"ft_order_side": "sell", "ft_is_entry": True, "filled": 181619.3, "status": "closed",
                 "order_filled_timestamp": ms(parse_dt("2026-12-12T14:00:06Z"))},
@@ -240,5 +241,47 @@ def test_a_split_exit_stored_as_manual_is_rebooked_to_its_strategy(tmp_path, mon
         {"trade_id": 96, "sleeve_id": "uni-eb93b51347", "exit_reason": "stoploss_on_exchange"}]
     assert perf.manual(reg)["n"] == 0 and [r["trade_id"] for r in perf.system_trades(reg)] == [96]
     assert any("trade 96 MNT/USDT:USDT" in e["message"] for e in reg.q("SELECT message FROM events WHERE source='learner'"))
+    assert reg.one("SELECT profit_abs FROM live_trades WHERE trade_id=96")["profit_abs"] == -2179.99  # the whole stop
     Learner(s, reg).sync_trades([])                       # once only
-    assert len(reg.q("SELECT id FROM events WHERE source='learner' AND message LIKE 'trade 96%'")) == 1
+    assert len(reg.q("SELECT id FROM events WHERE source='learner' AND message LIKE 'trade 96%pieces%'")) == 1
+    assert len(reg.q("SELECT id FROM events WHERE source='learner' AND message LIKE 'trade 96%several exit fills%'")) == 1
+
+
+def test_the_whole_trade_counts_when_it_closed_in_several_fills():
+    t = _trade96()                                        # Freqtrade: profit_abs = the last fill, realized = the whole
+    assert reconcile.full_profit_abs(t) == -2179.99
+    no_realized = {k: v for k, v in t.items() if k != "realized_profit"}
+    assert abs(reconcile.full_profit_abs(no_realized) - (-0.3689 * 5909.5)) < 0.01   # from the ratio, which is whole
+    one_fill = _trade96(orders=_trade96()["orders"][:2], profit_abs=-500.0, realized_profit=-500.0)
+    assert reconcile.full_profit_abs(one_fill) == -500.0
+    already = _trade96(profit_abs=-2179.99)               # a record that is already whole stays as it is
+    assert reconcile.full_profit_abs(already) == -2179.99
+
+
+def _roster_settings(tmp_path, pairs):
+    app = tmp_path / "app"
+    write_json_atomic(app / "config" / "demo-approvals.json", {"approved": {p: "sid" for p in pairs}})
+    s = Settings(data_dir=tmp_path / "data", app_dir=app)
+    s.ensure_dirs()
+    return s, Registry(s.registry_path)
+
+
+def test_the_losing_coin_rule_never_closes_a_roster_coin(tmp_path):
+    from aitrader.scanner import Scanner
+    s, reg = _roster_settings(tmp_path, ["MNT/USDT:USDT"])
+    losing = [-20, -18, -22, 4, -19, -21, -20, 3, -18, -22, -20, -19, 2, -21, -20, -18]
+    trades = []
+    for i, v in enumerate(losing * 2):
+        pair = "MNT/USDT:USDT" if i < len(losing) else "XLM/USDT:USDT"
+        trades.append({"trade_id": 500 + i, "pair": pair, "enter_tag": "x", "is_short": True, "is_open": False,
+                       "open_date": f"2026-12-{1 + i % 28:02d} 10:00:00", "close_date": f"2026-12-{1 + i % 28:02d} 12:00:00",
+                       "open_rate": 1.0, "close_rate": 1.0, "profit_ratio": v / 1000, "profit_abs": float(v),
+                       "stake_amount": 1000.0, "leverage": 1.0, "exit_reason": "stop_loss"})
+    Learner(s, reg).sync_trades(trades)
+    Learner(s, reg).analyze_live()
+    adj = [r["adjustment"] for r in reg.q("SELECT adjustment FROM learnings WHERE scope='pair'")]
+    assert {"exclude_pair": "XLM/USDT:USDT"} in adj and {"roster_flag": "MNT/USDT:USDT"} in adj
+    assert {"exclude_pair": "MNT/USDT:USDT"} not in adj
+    reg.upsert("learnings", {"id": "old", "ts": iso(), "scope": "pair", "key": "MNT/USDT:USDT", "insight": "older rule",
+                             "adjustment": {"exclude_pair": "MNT/USDT:USDT"}, "active": 1, "expires": "2099-01-01T00:00:00Z"})
+    assert Scanner(s, reg).excluded_pairs() == ["XLM/USDT:USDT"]   # an exclusion never reaches a roster coin

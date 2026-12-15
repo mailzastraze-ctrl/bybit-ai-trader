@@ -101,6 +101,32 @@ def split_exit_reason(trade: dict) -> str:
     return str(own[0].get("ft_order_tag"))
 
 
+def _num(v) -> float | None:
+    try:
+        x = float(v)
+    except (TypeError, ValueError):
+        return None
+    return x if x == x else None
+
+
+def full_profit_abs(trade: dict) -> float | None:
+    """The whole trade's profit. Freqtrade books `profit_abs` (close_profit_abs) of a trade closed in two or more exit
+    fills as the LAST fill's profit; the whole trade's is `realized_profit`, and `profit_ratio` is already the whole
+    trade's (trade 96: −372.56 stored, −2 179.99 real, ratio −0.3689 × stake 5 909). Picks the figure that agrees with
+    ratio × stake; with one exit fill nothing changes."""
+    pa = _num(trade.get("profit_abs"))
+    if len(_exit_fills(trade)) < 2:
+        return pa
+    rp = _num(trade.get("realized_profit"))
+    ratio, stake = _num(trade.get("profit_ratio")), _num(trade.get("stake_amount"))
+    ref = ratio * stake if ratio is not None and stake else None
+    if rp is not None and (ref is None or pa is None or abs(rp - ref) <= abs(pa - ref)):
+        return rp
+    if ref is not None and (pa is None or abs(pa - ref) > max(1.0, 0.05 * abs(ref))):
+        return round(ref, 2)  # no realized_profit in the record: the whole trade from its ratio
+    return pa
+
+
 def is_manual(trade: dict, manual_closes: dict | None = None) -> bool:
     """A closed trade that a person (not its strategy) ended or changed."""
     if str(trade.get("exit_reason") or "") in MANUAL_EXITS and not exchange_split_exit(trade, manual_closes):
