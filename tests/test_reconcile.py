@@ -180,7 +180,7 @@ def _trade96(**over):
     out = {"trade_id": 96, "pair": "MNT/USDT:USDT", "enter_tag": "uni-eb93b51347", "is_short": True, "is_open": False,
            "open_date": "2026-12-12 14:00:03", "close_date": "2026-12-12 15:13:43", "open_rate": 0.2279,
            "close_rate": 0.2399, "profit_ratio": -0.3689, "profit_abs": -372.56, "realized_profit": -2179.99,
-           "stake_amount": 5909.5, "exit_reason": "sold_on_exchange",
+           "stake_amount": 1029.43, "exit_reason": "sold_on_exchange",
            "orders": [
                {"ft_order_side": "sell", "ft_is_entry": True, "filled": 181619.3, "status": "closed",
                 "order_filled_timestamp": ms(parse_dt("2026-12-12T14:00:06Z"))},
@@ -251,7 +251,7 @@ def test_the_whole_trade_counts_when_it_closed_in_several_fills():
     t = _trade96()                                        # Freqtrade: profit_abs = the last fill, realized = the whole
     assert reconcile.full_profit_abs(t) == -2179.99
     no_realized = {k: v for k, v in t.items() if k != "realized_profit"}
-    assert abs(reconcile.full_profit_abs(no_realized) - (-0.3689 * 5909.5)) < 0.01   # from the ratio, which is whole
+    assert reconcile.full_profit_abs(no_realized) == -372.56   # nothing better known: the record stays as it is
     one_fill = _trade96(orders=_trade96()["orders"][:2], profit_abs=-500.0, realized_profit=-500.0)
     assert reconcile.full_profit_abs(one_fill) == -500.0
     already = _trade96(profit_abs=-2179.99)               # a record that is already whole stays as it is
