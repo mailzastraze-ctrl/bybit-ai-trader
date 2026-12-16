@@ -28,6 +28,7 @@ import hashlib
 import json
 import logging
 import os
+import tempfile
 import time
 import zlib
 from datetime import UTC, datetime
@@ -84,13 +85,23 @@ class Relay:
                 time.sleep(2 + 3 * attempt)
                 continue
             r.raise_for_status()
-            d = r.json()
-            if d.get("retCode") not in (0, None):
-                if d.get("retCode") in (10006, 10018):   # rate limit
+            try:
+                d = r.json()
+            except ValueError:
+                log.warning("relay %s: invalid JSON", path)
+                time.sleep(2 + 3 * attempt)
+                continue
+            if not isinstance(d, dict) or "retCode" not in d:
+                raise RuntimeError(f"bybit {path}: missing response status")
+            if d["retCode"] != 0:
+                if d["retCode"] in (10006, 10018):   # rate limit
                     time.sleep(2 + 3 * attempt)
                     continue
                 raise RuntimeError(f"bybit {path}: {d.get('retCode')} {d.get('retMsg')}")
-            return d.get("result") or {}
+            result = d.get("result")
+            if not isinstance(result, dict):
+                raise RuntimeError(f"bybit {path}: invalid result")
+            return result
         raise RuntimeError(f"bybit {path}: no answer")
 
 
@@ -192,6 +203,21 @@ def merge_rows(old: dict | None, rows: list[list], since_ms: int) -> dict:
             "c": [by[t][3] for t in ts], "v": [by[t][4] for t in ts]}
 
 
+def _write_series(path: Path, data: dict) -> None:
+    """Publish a complete cache atomically; interrupted writes retain the previous file."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "w") as fh:
+            json.dump(data, fh, separators=(",", ":"), allow_nan=False)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
 def download(relay: Relay, coin: dict, tf: str, folder: Path, now_ms: int) -> int:
     """Incremental: only candles after the cached series' last one; the forming candle is never kept."""
     iv = TIMEFRAMES[tf] * 60_000
@@ -213,8 +239,7 @@ def download(relay: Relay, coin: dict, tf: str, folder: Path, now_ms: int) -> in
     if not rows and old:
         return len(old["t"])
     d = merge_rows(old, [r for r in rows if int(r[0]) <= last_closed], since)
-    folder.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(d, separators=(",", ":")))
+    _write_series(f, d)
     return len(d["t"])
 
 
@@ -249,8 +274,7 @@ def download_funding(relay: Relay, coin: dict, folder: Path, now_ms: int) -> int
             break
         end = first - 1
     d = merge_funding(old, rows, since)
-    folder.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(d, separators=(",", ":")))
+    _write_series(f, d)
     return len(d["t"])
 
 

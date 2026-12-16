@@ -44,7 +44,7 @@ jobs:
             git config user.email "actions@users.noreply.github.com"
             git add research/shadow-book/book.json
             git commit -q -m "shadow-book: group B frozen [skip ci]"
-            for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
+            pushed=false; for i in 1 2 3 4 5; do if git pull -q --rebase origin main && git push -q origin HEAD:main; then pushed=true; break; fi; sleep 7; done; "$pushed"
           fi
       - name: The queue – the pool's recipes not yet in the book into group D, each batch with its own freeze hour
         run: |
@@ -54,7 +54,7 @@ jobs:
             git config user.email "actions@users.noreply.github.com"
             git add research/shadow-book/book.json
             git commit -q -m "shadow-book: queue – new pool recipes frozen into group D [skip ci]"
-            for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
+            pushed=false; for i in 1 2 3 4 5; do if git pull -q --rebase origin main && git push -q origin HEAD:main; then pushed=true; break; fi; sleep 7; done; "$pushed"
           fi
       - name: The frozen book and the BTC benchmark as the downloader's inventory
         run: |
@@ -184,5 +184,14 @@ jobs:
           git config user.name "shadow-book"
           git config user.email "actions@users.noreply.github.com"
           git add research/shadow-book/state.json research/shadow-book/REPORT.md
-          git commit -q -m "shadow-book: run ${{ github.run_id }} [skip ci]" || exit 0
-          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 7; done
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "shadow-book: run ${{ github.run_id }} [skip ci]"
+          pushed=false; for i in 1 2 3 4 5; do if git pull -q --rebase origin main && git push -q origin HEAD:main; then pushed=true; break; fi; sleep 7; done; "$pushed"
+  
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: shadow-unpublished-record
+          path: work/final/
+          retention-days: 7
+          if-no-files-found: ignore
