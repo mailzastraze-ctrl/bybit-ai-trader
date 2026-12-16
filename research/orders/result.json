@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15 05:27 UTC",
+ "generated": "2026-12-16 01:01 UTC",
  "end": "2026-12-14",
  "protocol": "research/orders/PROTOCOL.md",
  "summary": [
@@ -1859,7 +1859,7 @@
   "blend": 627
  },
  "shadow": {
-  "generated": "2026-12-15T01:46:02.773Z",
+  "generated": "2026-12-15T20:19:20.630Z",
   "end": "2026-12-15T00:00:00.000Z",
   "recipes": 3693,
   "counts": {
