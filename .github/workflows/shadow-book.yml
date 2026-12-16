@@ -19,7 +19,13 @@ on:
       - 'research/shadow-book/shadow.js'
       - 'research/shadow-book/report.py'
       - 'research/shadow-book/freeze.py'
+      - 'research/shadow-book/publish.py'
   workflow_dispatch:
+    inputs:
+      recover_run:
+        description: 'Optional failed shadow workflow run ID to recover before replay'
+        required: false
+        type: string
 concurrency:
   group: shadow-book
   cancel-in-progress: false
@@ -36,26 +42,45 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Freeze group B once every recipe's last year is known (research/stability/pool-all.json)
+        with:
+          ref: main
+      - name: Publication regression checks
+        run: python3 research/shadow-book/publish.py --self-test
+      - name: Recover an unpublished forward record
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RECOVER_RUN: ${{ inputs.recover_run || '' }}
+          RECOVER_INCIDENT: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, 'recover run 49865832425') }}
         run: |
-          if [ -f research/stability/pool-all.json ] && ! grep -q '"group": "B"' research/shadow-book/book.json; then
-            python3 research/shadow-book/freeze.py B
-            git config user.name "shadow-book"
-            git config user.email "actions@users.noreply.github.com"
-            git add research/shadow-book/book.json
-            git commit -q -m "shadow-book: group B frozen [skip ci]"
-            pushed=false; for i in 1 2 3 4 5; do if git pull -q --rebase origin main && git push -q origin HEAD:main; then pushed=true; break; fi; sleep 7; done; "$pushed"
+          if [ -z "$RECOVER_RUN" ] && [ "$RECOVER_INCIDENT" = true ]; then
+            if python3 -c 'import json; from datetime import datetime as D; from pathlib import Path; p=Path("research/shadow-book/state.json"); raise SystemExit(0 if not p.exists() or D.fromisoformat(json.loads(p.read_text())["end"].replace("Z","+00:00")) < D.fromisoformat("2026-12-16T18:00:00+00:00") else 1)'; then
+              RECOVER_RUN=49865832425
+            fi
           fi
-      - name: The queue – the pool's recipes not yet in the book into group D, each batch with its own freeze hour
+          if [ -n "$RECOVER_RUN" ]; then
+            [[ "$RECOVER_RUN" =~ ^[0-9]+$ ]]
+            mkdir -p work/recovery
+            gh run download "$RECOVER_RUN" --repo "$GITHUB_REPOSITORY" --name shadow-unpublished-record --dir work/recovery
+            python3 research/shadow-book/publish.py work/recovery --message "shadow-book: recover run $RECOVER_RUN [skip ci]"
+          fi
+      - name: Freeze B and append D against the latest main
         run: |
-          python3 research/shadow-book/freeze.py D
-          if ! git diff --quiet research/shadow-book/book.json; then
-            git config user.name "shadow-book"
-            git config user.email "actions@users.noreply.github.com"
+          git config user.name "shadow-book"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch --no-tags origin main
+            git reset --hard FETCH_HEAD
+            if [ -f research/stability/pool-all.json ] && ! grep -q '"group": "B"' research/shadow-book/book.json; then
+              python3 research/shadow-book/freeze.py B
+            fi
+            python3 research/shadow-book/freeze.py D
             git add research/shadow-book/book.json
-            git commit -q -m "shadow-book: queue – new pool recipes frozen into group D [skip ci]"
-            pushed=false; for i in 1 2 3 4 5; do if git pull -q --rebase origin main && git push -q origin HEAD:main; then pushed=true; break; fi; sleep 7; done; "$pushed"
-          fi
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -q -m "shadow-book: append frozen recipes [skip ci]"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 3))
+          done
+          exit 1
       - name: The frozen book and the BTC benchmark as the downloader's inventory
         run: |
           mkdir -p work
@@ -176,22 +201,22 @@ jobs:
           pattern: shadow-native-*
           merge-multiple: true
           path: work/native
+      - name: Load the latest published state before replay
+        run: |
+          git fetch --no-tags origin main
+          if git cat-file -e FETCH_HEAD:research/shadow-book/state.json; then
+            git show FETCH_HEAD:research/shadow-book/state.json > research/shadow-book/state.json
+          fi
       - run: node --max-old-space-size=12000 research/shadow-book/shadow.js work work/final
       - run: python3 research/shadow-book/report.py work/final/state.json work/final/REPORT.md
       - name: Commit the forward record
         run: |
-          cp work/final/state.json work/final/REPORT.md research/shadow-book/
-          git config user.name "shadow-book"
-          git config user.email "actions@users.noreply.github.com"
-          git add research/shadow-book/state.json research/shadow-book/REPORT.md
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -q -m "shadow-book: run ${{ github.run_id }} [skip ci]"
-          pushed=false; for i in 1 2 3 4 5; do if git pull -q --rebase origin main && git push -q origin HEAD:main; then pushed=true; break; fi; sleep 7; done; "$pushed"
-  
+          python3 research/shadow-book/publish.py work/final --message "shadow-book: run ${{ github.run_id }} [skip ci]"
+
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: shadow-unpublished-record
           path: work/final/
-          retention-days: 7
+          retention-days: 30
           if-no-files-found: ignore
