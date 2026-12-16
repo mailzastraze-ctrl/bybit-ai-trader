@@ -62,16 +62,7 @@ function htf(d, hrs, len) {
 }
 
 /* rolling percentile rank of x[i] among the last w values (0–100) */
-function pctRank(x, w) {
-  const n = x.length, out = new Float64Array(n).fill(NaN);
-  for (let i = w - 1; i < n; i++) {
-    if (!ok(x[i])) continue;
-    let below = 0, cnt = 0;
-    for (let k = i - w + 1; k <= i; k++) if (ok(x[k])) { cnt++; if (x[k] < x[i]) below++; }
-    if (cnt >= w * 0.8) out[i] = 100 * below / cnt;
-  }
-  return out;
-}
+const { pctRank } = require('./rank.js');
 
 // Project observations onto decision closes. A value published exactly at the next open is conservatively deferred.
 function asOf(d, times, values, maxAge) {
