@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from urllib.parse import urlsplit
 
-DEMO_PREFIX = "api-demo."
+DEMO_HOST = "api-demo.bybit.com"
 
 
 try:  # an exchange error to Freqtrade: the order is refused and logged, the bot keeps running
@@ -28,9 +28,17 @@ def is_private(api) -> bool:
 
 
 def check(url: str, api) -> None:
-    host = urlsplit(url or "").netloc.lower()
-    if is_private(api) and not host.startswith(DEMO_PREFIX):
-        raise RealMoneyBlocked(f"signed Bybit request to {host or url!r} refused: only the demo host is allowed")
+    if not is_private(api):
+        return
+    try:
+        target = urlsplit(url or "")
+        allowed = (target.scheme == "https" and target.hostname == DEMO_HOST
+                   and target.port in (None, 443) and target.username is None
+                   and target.password is None)
+    except (ValueError, TypeError, AttributeError):
+        allowed = False
+    if not allowed:
+        raise RealMoneyBlocked("signed Bybit request refused: only HTTPS api-demo.bybit.com is allowed")
 
 
 def guard(client) -> bool:
