@@ -99,7 +99,7 @@ def main() -> None:
 
     web_pw = persistent_secret(sd / "web_password", "WEB_PASSWORD")
     if not os.environ.get("WEB_PASSWORD"):
-        log.warning("WEB_PASSWORD not set – generated one, stored in %s: %s", sd / "web_password", web_pw)
+        log.warning("WEB_PASSWORD not set – using persistent password at %s (not logged)", sd / "web_password")
     api_pw = persistent_secret(sd / "ft_api_password", "FT_API_PASSWORD")
     jwt = persistent_secret(sd / "ft_jwt_secret", "FT_JWT_SECRET")
     ws = persistent_secret(sd / "ft_ws_token", "FT_WS_TOKEN")
