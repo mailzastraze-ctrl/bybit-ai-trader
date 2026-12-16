@@ -2,7 +2,7 @@ name: shadow-book
 # Research only (owner, 13.12.2026: «хотя бы лучшие 50 конфигураций стратегий (не по одной на монету а включая разные лучшие
 # на одной и той же монете) … должны постоянно делаться виртуально»). Every frozen recipe of research/shadow-book/book.json
 # trades virtually from its own freeze hour (research/shadow-book/shadow.js: the hourly execution of the stability
-# scorecard, native Bybit candles and funding through the lab relay). Daily after the UTC day closes; writes
+# scorecard, native Bybit candles and funding through the lab relay). Every four hours; writes
 # research/shadow-book/{state.json,REPORT.md}; the control room reads them from the repository. Nothing here trades.
 # 15.12.2026 «Конвейер» (owner: «Сделай все эти доработки»; docs/PIPELINE.md): every run first freezes the pool's recipes not
 # yet in the book into group D (the queue: the weekly stability-pool brings new ones); coins that only group D trades are
@@ -10,7 +10,7 @@ name: shadow-book
 # coins of A–C keep their whole history exactly as before.
 on:
   schedule:
-    - cron: "23 0 * * *"
+    - cron: "23 */4 * * *"
   push:
     branches: [main]
     paths:
@@ -22,7 +22,7 @@ on:
   workflow_dispatch:
 concurrency:
   group: shadow-book
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: write
   id-token: write
@@ -61,6 +61,7 @@ jobs:
           mkdir -p work
           python3 - <<'PY'
           import json, pathlib
+          from datetime import datetime, timezone
           b = json.loads(pathlib.Path("research/shadow-book/book.json").read_text())
           pairs = {}
           for e in b["entries"]:
@@ -70,7 +71,7 @@ jobs:
                                                         "exits": {}, "role": "benchmark"})
           # coins of groups A–C keep their whole history (their record unchanged); the rest from the fixed window start
           full = sorted({e["pair"] for e in b["entries"] if e["group"] in ("A", "B", "C")})
-          inv = {"pairs": dict(sorted(pairs.items())), "benchmark": "BTC/USDT:USDT", "created": b["created"], "full": full}
+          inv = {"pairs": dict(sorted(pairs.items())), "benchmark": "BTC/USDT:USDT", "created": b["created"], "full": full, "end": int(datetime.now(timezone.utc).replace(minute=0,second=0,microsecond=0).timestamp()*1000)}
           pathlib.Path("work/inventory.json").write_text(json.dumps(inv, ensure_ascii=False))
           print("BOOK", len(b["entries"]), "recipes on", len(pairs), "assets;", len(full), "with the whole history")
           PY
@@ -96,7 +97,7 @@ jobs:
         with:
           name: shadow-inventory
           path: work
-      - name: Native candles, hourly execution candles, funding and risk tiers (to the last complete UTC day)
+      - name: Native candles, hourly execution candles, funding and risk tiers (to the common last complete UTC hour)
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -106,7 +107,8 @@ jobs:
               global s
               assert s.count(a) == 1, a
               s = s.replace(a, b)
-          rep("datetime(2026,12,9,tzinfo=timezone.utc)", "datetime.now(timezone.utc).replace(hour=0,minute=0,second=0,microsecond=0)")
+          rep("int(datetime(2026,12,9,tzinfo=timezone.utc).timestamp()*1000)", 'json.loads(P("work/inventory.json").read_text())["end"]')
+          rep("t[-1]>=END-step", "t[-1]==END//step*step-step")
           rep('END-launch<PRO["gates"]["minHistoryDays"]*D', 'END-launch<120*D')
           rep('tfset=sorted({c["timeframe"] for c in pairs[p]})', 'tfset=sorted({c["timeframe"] for c in pairs[p]}|{"1h"})')
           rep('"tiers":tiers,"coverage":coverage', '"tiers":tiers,"coverage":coverage,"qty":row.get("lotSizeFilter") or {}')
@@ -124,17 +126,25 @@ jobs:
           for pass in 1 2 3; do
             python3 - <<'PY'
           import json, pathlib
-          inv = json.loads(pathlib.Path("work/inventory.json").read_text())["pairs"]
+          doc = json.loads(pathlib.Path("work/inventory.json").read_text())
+          inv = doc["pairs"]
           mine = sorted(inv)[${{ matrix.shard }}::8]
           def ok(p):
               pre = "work/native/" + p.replace("/", "_").replace(":", "_") + "__"
-              if all(c.get("role") == "benchmark" for c in inv[p]):  # BTC: only its 1h candles are used
-                  return pathlib.Path(pre + "1h.json").exists()
-              tfs = {c["timeframe"] for c in inv[p]} | {"1h", "meta", "funding"}
-              return all(pathlib.Path(pre + tf + ".json").exists() for tf in tfs)
+              tfs = {c["timeframe"] for c in inv[p]} | {"1h"}
+              try:
+                  meta = json.loads(pathlib.Path(pre + "meta.json").read_text())
+                  return (meta["end"] == doc["end"] and pathlib.Path(pre + "funding.json").exists()
+                          and all(meta["coverage"].get(tf, {}).get("usable") and pathlib.Path(pre + tf + ".json").exists() for tf in tfs))
+              except (OSError, ValueError, KeyError, TypeError):
+                  return False
           miss = [p for p in mine if not ok(p)]
           pathlib.Path("work/retry-pairs.json").write_text(json.dumps(miss))
           print("MISSING after pass", miss)
+          for p in miss:
+              pre = p.replace("/", "_").replace(":", "_") + "__"
+              for f in pathlib.Path("work/native").glob(pre + "*.json"):
+                  f.unlink()
           PY
             [ "$(cat work/retry-pairs.json)" = "[]" ] && break
             sleep 30

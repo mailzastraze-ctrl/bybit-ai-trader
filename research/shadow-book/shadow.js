@@ -16,12 +16,26 @@
 const fs = require('fs'), path = require('path');
 const E = require('../../screener/engine.js'), X = require('../../screener/external-models.js');
 const H = 3600000, D = 24 * H;
+const interval = tf => /^\d+h$/.test(tf) ? parseInt(tf)*H : /^\d+d$/.test(tf) ? parseInt(tf)*D : NaN;
 const argv = process.argv.slice(2);
 const W = argv[0] || 'work', OUT = argv[1] || path.join(W, 'final');
 const inv = JSON.parse(fs.readFileSync(path.join(W, 'inventory.json')));
 const file = (p, k) => path.join(W, 'native', p.replace(/[/:]/g, '_') + '__' + k + '.json');
 const read = (p, k) => JSON.parse(fs.readFileSync(file(p, k)));
 const BENCH = inv.benchmark || 'BTC/USDT:USDT';
+// Keep the last valid record when a data shard fails; never treat it as a current nomination.
+const previous = new Map();
+const priorPath = path.join(__dirname, 'state.json');
+if (fs.existsSync(priorPath)) {
+  const prior = JSON.parse(fs.readFileSync(priorPath));
+  for (const r of prior.strategies || []) previous.set(r.id + '|' + r.pair, {row:r, end:prior.end});
+}
+function retain(row, key) {
+  const old = previous.get(key); if (!old) return;
+  const r = old.row;
+  if (r.last_good) row.last_good = r.last_good;
+  else if (r.fwd) row.last_good = {end:r.through || old.end, fwd:r.fwd, trades:r.trades || [], trade_history:r.trade_history || [], status:r.status, nominated:r.nominated};
+}
 const WALLET = new Set(['A', 'B', 'C']);   // groups that also trade as one wallet with equal shares
 // The nomination rule, fixed 15.12.2026 before any record of group D (docs/PIPELINE.md). A recipe with a history rule is
 // nominated once it has ≥ minTrades closed forward trades, a positive forward return, PF ≥ max(minPf, pfShare × its
@@ -37,32 +51,36 @@ function checked(p, k) {
   const key = p + '|' + k;
   if (!VALID.has(key)) {
     const a = cached(p, k);
-    VALID.set(key, !a.t.some((_, i) => ![a.o[i], a.h[i], a.l[i], a.c[i], a.v[i]].every(Number.isFinite) || a.l[i] <= 0 ||
+    const step = interval(k);
+    VALID.set(key, Number.isFinite(step) && a.t.length > 0 && a.t[0] % step === 0 && ['o','h','l','c','v'].every(f => a[f]?.length === a.t.length) && !a.t.some((t, i) => !Number.isSafeInteger(t) || (i > 0 && t-a.t[i-1] !== step) || ![a.o[i], a.h[i], a.l[i], a.c[i], a.v[i]].every(Number.isFinite) || a.l[i] <= 0 ||
       a.h[i] < Math.max(a.o[i], a.c[i]) || a.l[i] > Math.min(a.o[i], a.c[i])));
   }
   if (!VALID.get(key)) throw Error('invalid price');
   return cached(p, k);
 }
 function prep(pair, c) {
-  const meta = cached(pair, 'meta'), fund = cached(pair, 'funding'), iv = parseInt(c.timeframe) * H;
+  const meta = cached(pair, 'meta'), fund = cached(pair, 'funding'), iv = interval(c.timeframe);
+  if (!Number.isFinite(iv) || !Number.isSafeInteger(meta.end) || meta.end % H !== 0) throw Error('invalid timeframe/end');
   if (!meta.coverage[c.timeframe]?.usable || !meta.coverage['1h']?.usable) throw Error('missing timeframe');
   if (!fund.t.length || fund.t[0] > meta.launch + 2 * D || fund.t.at(-1) < meta.end - D) throw Error('funding coverage');
   const d = checked(pair, c.timeframe), h = checked(pair, '1h');
+  if (h.t.at(-1) + H !== meta.end || d.t.at(-1) + iv !== Math.floor(meta.end / iv)*iv) throw Error('incomplete candle endpoint');
+  if (fund.r.length !== fund.t.length || fund.t.some((t,i) => !Number.isSafeInteger(t) || !Number.isFinite(fund.r[i]) || (i && (t <= fund.t[i-1] || t-fund.t[i-1] > D)))) throw Error('invalid funding series');
   const base = c.strategy === 'external_frozen' ? X.native : E.getBuiltin(c.strategy);
   if (!base) throw Error('unknown strategy ' + c.strategy);
   const p = E.paramsWithDefaults(base, c.params), sg = E.normalizeSignals(base.signals(d, p, E.ta), d.c.length);
   const atr = E.ta.atr(d.h, d.l, d.c, 14), f = E.prepare(h, fund.t, fund.r, '60').fundBar;
-  const first = Math.ceil(Math.max(d.t[500] + iv, h.t[0], fund.t[0]) / D) * D;
+  const first = Math.ceil(Math.max(d.t[500] + iv, h.t[0], fund.t[0]) / H) * H;
   if (!Number.isFinite(first) || first >= meta.end) throw Error('warmup');
   const q = meta.qty || {};
   return {pair, c, meta, d, h, iv, sg, atr, f, first, levMax: Math.max(...meta.tiers.map((t) => t[2])),
     qtyStep: +q.qtyStep || 0, minQty: +q.minOrderQty || 0, minNotional: +q.minNotionalValue || 0};
 }
-// the record's end: the last complete hour every coin's data reaches (all shards download to the same UTC midnight)
-let END = Infinity;
+// the latest available hour for summaries only; each recipe uses its own verified endpoint
+let END = -Infinity;
 for (const [pair, cs] of Object.entries(inv.pairs)) {
   if (cs.every((c) => c.strategy === 'benchmark')) continue;
-  try { END = Math.min(END, read(pair, 'meta').end); } catch (e) { /* named per recipe below */ }
+  try { const end = read(pair, 'meta').end; if (Number.isSafeInteger(end) && end % H === 0) END = Math.max(END, end); } catch (e) { /* named per recipe below */ }
 }
 let bench = null;
 try { bench = read(BENCH, '1h'); } catch (e) { errors.push({pair: BENCH, error: 'benchmark: ' + e.message}); }
@@ -82,7 +100,8 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
     wallet += gross - fx;
     const pnl = gross - fx - p.entryFee + p.fund;
     if (why === 'liq') liqs++;
-    trades.push({coin: x.pair, entry: p.et, exit: ts, dir: p.dir, pnl, ret: 100 * pnl / p.base, reason: why, lev: p.lev, dist: p.dist});
+    trades.push({coin: x.pair, entry: p.et, exit: ts, dir: p.dir, pnl, ret: 100 * pnl / p.base, reason: why, lev: p.lev, dist: p.dist,
+      entryPrice:p.ep, exitPrice:px, qty:p.qty, gross, entryFee:p.entryFee, exitFee:fx, funding:p.fund});
     pos.delete(x);
   };
   for (let t = start, j = 0; t < end; t += H, j++) {
@@ -172,7 +191,7 @@ function stats(sim) {
 function priceRet(series, a, b) {
   if (!series) return null;
   const i = Math.round((a - series.t[0]) / H), j = Math.round((b - series.t[0]) / H) - 1;
-  if (i < 0 || j >= series.t.length || j <= i) return null;
+  if (i < 0 || j >= series.t.length || j < i) return null;
   return r2(100 * (series.c[j] / series.o[i] - 1));
 }
 function daily(sim) {
@@ -236,19 +255,35 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
     const start = hourOf(c.frozen), key = c.id + '|' + pair;
     const row = {id: c.id, pair, coin: pair.split('/')[0], group: c.group, rank: c.rank, strategy: c.strategy, timeframe: c.timeframe,
       params: c.params, exits: c.exits, frozen: c.frozen, evidence: c.evidence || {}};
-    let x;
-    try { x = prep(pair, c); } catch (e) {
-      errors.push({pair, id: c.id, error: String(e.message || e)});
-      row.error = String(e.message || e) || 'no data'; strategies.push(row); continue;
+    try {
+      const x = prep(pair, c), end = x.meta.end;
+      if (!Number.isFinite(start)) throw Error('invalid freeze');
+      const old = previous.get(key);
+      const oldEnd = Date.parse(old?.row.last_good?.end || old?.row.through || old?.end || '');
+      if (Number.isFinite(oldEnd) && end < oldEnd) throw Error('data behind last valid record');
+      if (end > start && x.first > start) throw Error('missing warmup at freeze');
+      row.through = new Date(end).toISOString();
+      if (end <= start) {
+        row.fwd = {...ZERO}; row.rule = ruleOf(row); row.status = row.group === 'C' ? 'в составе' : row.rule ? 'в тени' : 'контроль';
+        row.trades = []; row.trade_history = [];
+      } else {
+        const sim = simulate([{...x, first: Math.max(x.first, start)}], {start, end, capital: 1000});
+        row.fwd = stats(sim);
+        row.trades = sim.trades.map((t) => [t.entry, t.exit, t.dir, r2(t.ret), t.reason]);
+        row.trade_history = sim.trades.filter(t => t.reason !== 'end');
+        row.open_position = sim.trades.find(t => t.reason === 'end') || null;
+        row.execution = {skipped:sim.skipped, notionalCaps:sim.notionalCaps, liquidations:sim.liqs};
+        pooled.set(key, judge(row, sim));
+        series.set(key, days(sim));
+      }
+      usable++;
+      if (WALLET.has(c.group)) wallet.set(key, x);
+    } catch (e) {
+      row.error = String(e.message || e) || 'no data';
+      errors.push({pair, id: c.id, error:row.error});
+      delete row.fwd; delete row.status; delete row.nominated;
+      retain(row, key);
     }
-    usable++;
-    if (WALLET.has(c.group)) wallet.set(key, x);
-    if (END <= start + H) { row.fwd = {...ZERO}; row.rule = ruleOf(row); row.status = row.group === 'C' ? 'в составе' : row.rule ? 'в тени' : 'контроль'; strategies.push(row); continue; }
-    const sim = simulate([{...x, first: Math.max(x.first, start)}], {start, end: END, capital: 1000});
-    row.fwd = stats(sim);
-    row.trades = sim.trades.slice(c.group === 'D' ? -6 : -12).map((t) => [t.entry, t.exit, t.dir, r2(t.ret), t.reason]);
-    pooled.set(key, judge(row, sim));
-    series.set(key, days(sim));
     strategies.push(row);
   }
   // free this coin's candles: only the wallet groups' recipes keep references to theirs
@@ -288,15 +323,18 @@ for (const g of [...new Set(strategies.map((s) => s.group))].sort()) {
     const list = members.map((s) => wallet.get(s.id + '|' + s.pair)).filter(Boolean);
     const start = Math.max(...members.map((s) => hourOf(s.frozen)));
     const out = {members: members.length, usable: list.length, from: new Date(start).toISOString()};
-    if (list.length && END > start + H) {
-      const sim = simulate(list.map((x) => ({...x, first: Math.max(x.first, start)})), {start, end: END, shares: list.length, capital: 10000});
-      Object.assign(out, stats(sim), {daily: daily(sim), btc: priceRet(bench, start, END)});
+    const end = Math.min(...list.map(x => x.meta.end));
+    if (list.length && end > start) {
+      try {
+        const sim = simulate(list.map((x) => ({...x, first: Math.max(x.first, start)})), {start, end, shares: list.length, capital: 10000});
+        Object.assign(out, stats(sim), {daily: daily(sim), btc: priceRet(bench, start, end), through:new Date(end).toISOString()});
+      } catch (e) { errors.push({group:g,error:'group comparison: '+String(e.message || e)}); }
     }
     groups[g] = out;
     continue;
   }
   const from = Math.min(...members.map((s) => hourOf(s.frozen)));
-  const cand = members.filter((s) => s.rule), ctrl = members.filter((s) => !s.rule);
+  const cand = members.filter((s) => ruleOf(s)), ctrl = members.filter((s) => !ruleOf(s));
   groups[g] = {kind: 'pool', from: new Date(from).toISOString(), batches: new Set(members.map((s) => s.frozen)).size,
     ...sum(members), daily: meanDaily(members), btc: priceRet(bench, from, END),
     candidates: {...sum(cand), daily: meanDaily(cand)}, control: {...sum(ctrl), daily: meanDaily(ctrl)}};
