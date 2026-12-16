@@ -63,6 +63,7 @@ function htf(d, hrs, len) {
 
 /* rolling percentile rank of x[i] among the last w values (0–100) */
 const { pctRank } = require('./rank.js');
+const { bandMasks } = require('./bands.js');
 
 // Project observations onto decision closes. A value published exactly at the next open is conservatively deferred.
 function asOf(d, times, values, maxAge) {
@@ -147,8 +148,8 @@ const PRIMS = {
     make(d, p) { const x = cache(d, 'z' + p.len, () => ta.zscore(d.c, p.len)), n = d.c.length, L = u8(n), S = u8(n);
       for (let i = 0; i < n; i++) if (ok(x[i])) { L[i] = x[i] < -p.thr; S[i] = x[i] > p.thr; } return { L, S }; } },
   bb: { cat: 'reversion', params: [P('len', 10, 60, 2), P('mult', 1.5, 3.5, 0.25)], label: (p) => `за полосой Боллинджера ${p.len}/${p.mult}`,
-    make(d, p) { const b = cache(d, `bb${p.len}|${p.mult}`, () => ta.bb(d.c, p.len, p.mult)), n = d.c.length, L = u8(n), S = u8(n);
-      for (let i = 0; i < n; i++) if (ok(b.lower[i])) { L[i] = d.c[i] < b.lower[i]; S[i] = d.c[i] > b.upper[i]; } return { L, S }; } },
+    make(d, p) { const b = cache(d, 'bbbase|' + p.len, () => ({ mid: ta.sma(d.c, p.len), sd: ta.stdev(d.c, p.len) }));
+      return bandMasks(d.c, b, p.mult); } },
   brk: { cat: 'breakout', params: [P('n', 10, 200, 10)], label: (p) => `пробой максимума/минимума ${p.n} свечей`,
     make(d, p) { const hi = cache(d, 'hh' + p.n, () => ta.highest(d.h, p.n)), lo = cache(d, 'll' + p.n, () => ta.lowest(d.l, p.n));
       const n = d.c.length, L = u8(n), S = u8(n);

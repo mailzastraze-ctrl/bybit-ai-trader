@@ -24,3 +24,22 @@ test('exact rank parity: ties, missing values, signed zero, infinities, and pref
     for (const k of [1, 10, 111, 999]) assert.deepEqual(pctRank(a.slice(0, k), w), actual.slice(0, k));
   }
 });
+
+test('Bollinger shared base gives identical long and short masks to engine bands', () => {
+  const { ta } = require('../engine.js');
+  const { bandMasks } = require('./bands.js');
+  const PR = require('./prims.js');
+  const c = Array.from({length: 2000}, (_, i) => i % 127 === 0 ? NaN : 100 + 3 * Math.sin(i / 11) + i / 100);
+  const d = { c };
+  for (let len = 10; len <= 60; len += 2) {
+    const base = { mid: ta.sma(c, len), sd: ta.stdev(c, len) };
+    for (let mult = 1.5; mult <= 3.5; mult += 0.25) {
+      const b = ta.bb(c, len, mult), L = new Uint8Array(c.length), S = new Uint8Array(c.length);
+      for (let i = 0; i < c.length; i++) if (Number.isFinite(b.lower[i])) {
+        L[i] = c[i] < b.lower[i]; S[i] = c[i] > b.upper[i];
+      }
+      assert.deepEqual(bandMasks(c, base, mult), { L, S });
+      assert.deepEqual(PR.masks(d, { p: 'bb', len, mult }), { L, S });
+    }
+  }
+});

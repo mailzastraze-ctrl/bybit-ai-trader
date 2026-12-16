@@ -1,0 +1,9 @@
+# Stage 2: first measured changes (2026-12-16)
+
+Baseline: `f86b1d2a59b57a206d3c572f3dbc8d6fae261a64`. Source data: GitHub Actions shadow-book run 49887057160, artifact 17046230282 (shadow-native-6). All 30 hourly OHLCV histories, 567,104 candles. Node v22.16.0. Isolated operations, not full lab throughput. No changes to exam, protocol, approved strategies or trading.
+
+* Rank: exact rolling strict percentile of Bollinger bandwidth, 6 lengths (10,20,30,40,50,60), window 250. 3,402,624 outputs compared exactly, no differences. Old median 2584.824 ms, new 597.106 ms, 4.329x. Includes parity for ties, invalid observations and prefixes.
+* Bollinger reversion: reuse rolling mean and standard deviation for each length. 6 lengths, all 9 multipliers from 1.5 to 3.5, 30,623,616 pairs of masks; no differences. Old median 597.138 ms, new 163.084 ms, 3.662x in isolated kernel. Regression test compares directly against engine.js.
+* Exploratory hierarchical interaction study, not an examiner result: 29 complete markets, 10,150 training and 5,423 validation examples. Training Jan–Mar 2025, validation Apr 8–May 24 2025; no sealed holdout. Signs of disjoint 12h and 24h past returns and volume relative to trailing 48h median; nested ridge regressions, 6h nonoverlapping next-open returns; fixed 15 bp round-trip cost and funding events inside the position interval. Order 1 MSE 0.0007460442, order 2 0.0007464682, order 3 0.0007469207; PF 0.675531 for all three, 3011 trades, mean -38.4355 bp. This particular hypothesis was rejected and not integrated. Funding at exact entry/exit timestamps was excluded in this exploratory proxy; no claims about profitability or examiner eligibility.
+
+Remaining: full paired lab benchmarks, other engines (Atlas, Patternlab and independent labs), discovery-only higher-order hypotheses, operational verification. No claim that Stage 2 is complete.
