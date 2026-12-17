@@ -60,7 +60,7 @@ def test_incremental_funding_exactly_matches_full_history_and_saves_pages():
     all_rows = sd.funding_rows(cold, "AAAUSDT", start, end, {})
     incremental = sd.funding_rows(warm, "AAAUSDT", start, end, seed)
     expected = {int(x["fundingRateTimestamp"]): float(x["fundingRate"]) for x in all_rows}
-    merged = dict(zip(seed["t"], seed["r"]))
+    merged = dict(zip(seed["t"], seed["r"], strict=True))
     merged.update({int(x["fundingRateTimestamp"]): float(x["fundingRate"]) for x in incremental})
     assert merged == expected == dict(full)
     assert warm.calls == 1 < cold.calls
