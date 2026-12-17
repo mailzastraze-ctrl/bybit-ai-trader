@@ -154,7 +154,9 @@ func (f *frameData) trix(n int) []float64 {
 	return out
 }
 
-func (f *frameData) dmi(n int, adx bool) []float64 {
+// dmiPair shares directional movement and true-range smoothing for both outputs.
+// The first half is DMI and the second half ADX; callers treat both as immutable.
+func (f *frameData) dmiPair(n int) []float64 {
 	size := len(f.close)
 	up, dn, ranges := emptySeries(size), emptySeries(size), make([]float64, size)
 	for i := range size {
@@ -173,26 +175,31 @@ func (f *frameData) dmi(n int, adx bool) []float64 {
 		ranges[i] = max(ranges[i], math.Abs(f.high[i]-f.close[i-1]), math.Abs(f.low[i]-f.close[i-1]))
 	}
 	a, b, tr := rma(up, n), rma(dn, n), rma(ranges, n)
+	packed := make([]float64, 2*size)
+	line, dx := packed[:size], packed[size:]
 	for i := range a {
-		if adx {
-			sum := a[i] + b[i]
-			if sum == 0 {
-				a[i] = 0
-			} else {
-				a[i] = 100 * math.Abs(a[i]-b[i]) / sum
-			}
+		if tr[i] == 0 {
+			line[i] = 0
 		} else {
-			if tr[i] == 0 {
-				a[i] = 0
-			} else {
-				a[i] = 100 * (a[i] - b[i]) / tr[i]
-			}
+			line[i] = 100 * (a[i] - b[i]) / tr[i]
+		}
+		sum := a[i] + b[i]
+		if sum == 0 {
+			dx[i] = 0
+		} else {
+			dx[i] = 100 * math.Abs(a[i]-b[i]) / sum
 		}
 	}
+	copy(dx, rma(dx, n))
+	return packed
+}
+
+func (f *frameData) dmi(n int, adx bool) []float64 {
+	p := f.dmiPair(n)
 	if adx {
-		return rma(a, n)
+		return p[len(f.close):]
 	}
-	return a
+	return p[:len(f.close)]
 }
 
 func (f *frameData) extraSignal(key string, n int, cut float64, side int) func(int) bool {
@@ -247,8 +254,8 @@ func (f *frameData) extraSignal(key string, n int, cut float64, side int) func(i
 				f.high[i]-f.open[i] > cut*(f.high[i]-f.low[i])
 		}
 	case "dmi":
-		line := f.memo("dmi", n, func() []float64 { return f.dmi(n, false) })
-		strength := f.memo("adx", n, func() []float64 { return f.dmi(n, true) })
+		p := f.memo("dmi-pair", n, func() []float64 { return f.dmiPair(n) })
+		line, strength := p[:len(f.close)], p[len(f.close):]
 		return func(i int) bool { return strength[i] >= cut && crossAbove(d*line[i-1], d*line[i], 0) }
 	}
 	panic("unknown signal family")

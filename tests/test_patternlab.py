@@ -85,3 +85,25 @@ assert steady["score"] > burst["score"] and steady["positive_share"] == 1.0
 print("ok")
 """
     assert run(code, tmp_path).strip().endswith("ok")
+
+
+def test_stage2_features_exact_with_auxiliary_series(tmp_path):
+    code = """
+import numpy as np
+from engine import features
+from stage2_feature_reference import features as reference
+rng = np.random.default_rng(20261217)
+n = 1400
+c = 100 * np.exp(np.cumsum(rng.normal(0, .01, n)))
+o = np.r_[c[0], c[:-1]]
+a = np.column_stack((o, np.maximum(o,c)*1.002, np.minimum(o,c)*.998, c, rng.lognormal(8,1,n)))
+aux = {'btc': c * np.exp(rng.normal(0,.02,n)), 'oi': rng.lognormal(8,.1,n), 'funding': rng.normal(0,.0001,n)}
+for v in aux.values(): v[::71] = np.nan
+for data in (None, aux):
+    for train in (700, 1000):
+        old, new = reference(a, train, data), features(a, train, data)
+        assert old[0] == new[0]
+        for x, y in zip(old[1:], new[1:]): np.testing.assert_array_equal(x,y)
+print('ok')
+"""
+    assert run(code, tmp_path).strip().endswith("ok")
