@@ -2,7 +2,7 @@ name: shadow-book
 # Research only (owner, 13.12.2026: «хотя бы лучшие 50 конфигураций стратегий (не по одной на монету а включая разные лучшие
 # на одной и той же монете) … должны постоянно делаться виртуально»). Every frozen recipe of research/shadow-book/book.json
 # trades virtually from its own freeze hour (research/shadow-book/shadow.js: the hourly execution of the stability
-# scorecard, native Bybit candles and funding through the lab relay). Every four hours; writes
+# scorecard, native Bybit candles and funding through the lab relay). Hourly target via lab-clock, four-hour cron as fallback; writes
 # research/shadow-book/{state.json,REPORT.md}; the control room reads them from the repository. Nothing here trades.
 # 15.12.2026 «Конвейер» (owner: «Сделай все эти доработки»; docs/PIPELINE.md): every run first freezes the pool's recipes not
 # yet in the book into group D (the queue: the weekly stability-pool brings new ones); coins that only group D trades are
@@ -19,6 +19,7 @@ on:
       - 'research/shadow-book/shadow.js'
       - 'research/shadow-book/report.py'
       - 'research/shadow-book/freeze.py'
+      - 'research/shadow-book/data.py'
       - 'research/shadow-book/publish.py'
   workflow_dispatch:
     inputs:
@@ -122,31 +123,21 @@ jobs:
         with:
           name: shadow-inventory
           path: work
-      - name: Native candles, hourly execution candles, funding and risk tiers (to the common last complete UTC hour)
+      - name: Restore last successful native shard as an incremental seed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          python - <<'PY'
-          from pathlib import Path
-          p = Path("research/top25-exam/data.py")
-          s = p.read_text()
-          def rep(a, b):
-              global s
-              assert s.count(a) == 1, a
-              s = s.replace(a, b)
-          rep("int(datetime(2026,12,9,tzinfo=timezone.utc).timestamp()*1000)", 'json.loads(P("work/inventory.json").read_text())["end"]')
-          rep("t[-1]>=END-step", "t[-1]==END//step*step-step")
-          rep('END-launch<PRO["gates"]["minHistoryDays"]*D', 'END-launch<120*D')
-          rep('tfset=sorted({c["timeframe"] for c in pairs[p]})', 'tfset=sorted({c["timeframe"] for c in pairs[p]}|{"1h"})')
-          rep('"tiers":tiers,"coverage":coverage', '"tiers":tiers,"coverage":coverage,"qty":row.get("lotSizeFilter") or {}')
-          # 15.12.2026: coins only group D trades are downloaded from 01.01.2025 – a fixed start (the replay never shifts)
-          rep('    pairs=json.loads(P("work/inventory.json").read_text())["pairs"]',
-              '    INV=json.loads(P("work/inventory.json").read_text());pairs=INV["pairs"];FULL=set(INV.get("full") or []);ANCHOR=1735689600000')
-          rep('            launch=int(row.get("launchTime") or 0)',
-              '            launch=int(row.get("launchTime") or 0)\n            if launch and p not in FULL:launch=max(launch,ANCHOR)')
-          rep('rc=subprocess.run(["node","research/top25-exam/exam.js",p,str(C),"work/inventory.json","work/results"]).returncode', 'rc=0')
-          rep('for f in P("work/native").glob(p.split("/")[0]+"_USDT_USDT__*.json"):f.unlink()', 'pass')
-          p.with_name("shadow_data.py").write_text(s)
-          PY
-          python research/top25-exam/shadow_data.py ${{ matrix.shard }} 8
+          mkdir -p work/native
+          prior=$(gh run list --workflow shadow-book.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId' || true)
+          if [[ "$prior" =~ ^[0-9]+$ ]]; then
+            if ! gh run download "$prior" -R "$GITHUB_REPOSITORY" -n shadow-native-${{ matrix.shard }} -D work/native; then
+              rm -rf work/native
+              mkdir -p work/native
+            fi
+          fi
+      - name: Incrementally refresh closed native candles, funding and risk tiers
+        run: |
+          python research/shadow-book/data.py ${{ matrix.shard }} 8
           # the relay is shared with the trading bot and drops a page now and then: retry what is missing, three times
           for pass in 1 2 3; do
             python3 - <<'PY'
@@ -173,7 +164,7 @@ jobs:
           PY
             [ "$(cat work/retry-pairs.json)" = "[]" ] && break
             sleep 30
-            python research/top25-exam/shadow_data.py 0 1
+            python research/shadow-book/data.py 0 1
           done
           rm -f work/retry-pairs.json
           if find work/results -name '*.error.json' | grep -q .; then cat work/results/*.error.json; fi
