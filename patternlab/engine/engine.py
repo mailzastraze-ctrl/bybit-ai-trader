@@ -25,37 +25,53 @@ def download(symbol, iv, stop, log):
 def features(a,train_end,aux=None):
     o,h,l,c,v=(pd.Series(a[:,i]) for i in range(5)); prev=c.shift(); tr=pd.concat([h-l,(h-prev).abs(),(l-prev).abs()],axis=1).max(axis=1); atr=tr.ewm(alpha=1/14,adjust=False,min_periods=14).mean()
     feats={}; eps=1e-15
+    # Reuse identical causal inputs and only rolling results used again by another feature.
+    ret1=c.pct_change(); delta=c.diff(); gains=delta.clip(lower=0); losses=-delta.clip(upper=0)
+    body=(c-o)/atr; abs_delta=delta.abs(); prev_h=h.shift(); prev_l=l.shift()
+    positive=(ret1>0).astype(float); ret_lag=ret1.shift(); positive_lag=positive.shift()
+    volume_ret=v.pct_change(fill_method=None)
+    means={}; stds={}; volatilities={}; volume_means={}; returns={}
+    def cached(store, p, make, shared):
+        if p not in shared:return make(p)
+        if p not in store:store[p]=make(p)
+        return store[p]
+    def cmean(p):return cached(means,p,lambda n:c.rolling(n).mean(),(12,24,48))
+    def cstd(p):return cached(stds,p,lambda n:c.rolling(n).std(),(12,24,48))
+    def volatility(p):return cached(volatilities,p,lambda n:ret1.rolling(n).std(),(6,24,96))
+    def vmean(p):return cached(volume_means,p,lambda n:v.rolling(n).mean(),(6,24,96))
+    def ret(p):return ret1 if p==1 else cached(returns,p,lambda n:c.pct_change(n),(6,24,96))
     def add(n,x): feats[n]=x.replace([np.inf,-np.inf],np.nan).to_numpy(float)
     add('body / ATR',(c-o)/atr); add('upper wick / ATR',(h-pd.concat([o,c],axis=1).max(axis=1))/atr); add('lower wick / ATR',(pd.concat([o,c],axis=1).min(axis=1)-l)/atr); add('close location',(c-l)/(h-l+eps)); add('range / ATR',(h-l)/atr); add('ATR / price',atr/c)
     for p in [3,6,12,24,48,96,200]:
-        r=c.pct_change(p); ma=c.rolling(p).mean(); sd=c.rolling(p).std(); hi=h.shift().rolling(p).max(); lo=l.shift().rolling(p).min(); delta=c.diff(); up=delta.clip(lower=0).ewm(alpha=1/p,adjust=False,min_periods=p).mean(); dn=(-delta.clip(upper=0)).ewm(alpha=1/p,adjust=False,min_periods=p).mean()
-        add(f'return {p}',r); add(f'zscore {p}',(c-ma)/(sd+eps)); add(f'RSI {p}',100*up/(up+dn+eps)); add(f'volume ratio {p}',v/(v.rolling(p).mean()+eps)); add(f'breakout high {p}',(c-hi)/atr); add(f'breakout low {p}',(c-lo)/atr); add(f'EMA distance {p}',(c-c.ewm(span=p,adjust=False,min_periods=p).mean())/atr); add(f'volatility {p}',c.pct_change().rolling(p).std()); add(f'path efficiency {p}',(c-c.shift(p)).abs()/(c.diff().abs().rolling(p).sum()+eps))
+        r=ret(p); ma=cmean(p); sd=cstd(p); hi=prev_h.rolling(p).max(); lo=prev_l.rolling(p).min(); up=gains.ewm(alpha=1/p,adjust=False,min_periods=p).mean(); dn=losses.ewm(alpha=1/p,adjust=False,min_periods=p).mean()
+        add(f'return {p}',r); add(f'zscore {p}',(c-ma)/(sd+eps)); add(f'RSI {p}',100*up/(up+dn+eps)); add(f'volume ratio {p}',v/(vmean(p)+eps)); add(f'breakout high {p}',(c-hi)/atr); add(f'breakout low {p}',(c-lo)/atr); add(f'EMA distance {p}',(c-c.ewm(span=p,adjust=False,min_periods=p).mean())/atr); add(f'volatility {p}',volatility(p)); add(f'path efficiency {p}',(c-c.shift(p)).abs()/(abs_delta.rolling(p).sum()+eps))
     for lag in [1,2,3,5,8]:
-        add(f'body lag {lag}',((c-o)/atr).shift(lag)); add(f'return lag {lag}',c.pct_change().shift(lag))
-    add('MACD 12/26',(c.ewm(span=12,adjust=False).mean()-c.ewm(span=26,adjust=False).mean())/atr)
-    add('MACD histogram 12/26/9',((m:=c.ewm(span=12,adjust=False).mean()-c.ewm(span=26,adjust=False).mean())-m.ewm(span=9,adjust=False).mean())/atr)
+        add(f'body lag {lag}',body.shift(lag)); add(f'return lag {lag}',ret1.shift(lag))
+    m=c.ewm(span=12,adjust=False).mean()-c.ewm(span=26,adjust=False).mean()
+    add('MACD 12/26',m/atr)
+    add('MACD histogram 12/26/9',(m-m.ewm(span=9,adjust=False).mean())/atr)
     for p in [6,24,96]:
-        add(f'volatility regime {p}',c.pct_change().rolling(p).std()/(c.pct_change().rolling(p*4).std()+eps))
-        add(f'volume shock {p}',(v-v.rolling(p).mean())/(v.rolling(p).std()+eps))
-        add(f'return acceleration {p}',c.pct_change(p)-c.pct_change(p).shift(p))
+        add(f'volatility regime {p}',volatility(p)/(volatility(p*4)+eps))
+        add(f'volume shock {p}',(v-vmean(p))/(v.rolling(p).std()+eps))
+        add(f'return acceleration {p}',ret(p)-ret(p).shift(p))
     for p in [4,8,16,32,64]:
-        r=c.pct_change(); body=(c-o)/atr
-        add(f'positive return fraction {p}',(r>0).astype(float).rolling(p,min_periods=p).mean())
-        add(f'lag1 autocorrelation {p}',r.rolling(p).corr(r.shift()))
+        r=ret1
+        add(f'positive return fraction {p}',positive.rolling(p,min_periods=p).mean())
+        add(f'lag1 autocorrelation {p}',r.rolling(p).corr(ret_lag))
         add(f'return skew {p}',r.rolling(p).skew())
         add(f'body imbalance {p}',body.rolling(p).sum()/(body.abs().rolling(p).sum()+eps))
         add(f'compression {p}',(h.rolling(p).max()-l.rolling(p).min())/(atr*p))
-        add(f'volume-price correlation {p}',r.rolling(p).corr(v.pct_change(fill_method=None)))
+        add(f'volume-price correlation {p}',r.rolling(p).corr(volume_ret))
     for kind,values in sorted((aux or {}).items()):
         z=pd.Series(values)
         if z.iloc[200:train_end].notna().sum()<100:continue
         if kind=='funding':add('last settled funding',z);add('funding change',z.diff(6))
         elif kind=='oi':
             for p in [1,6,24,96]:
-                r=z.pct_change(p,fill_method=None);add(f'OI change {p}',r);add(f'OI price divergence {p}',r-c.pct_change(p))
+                r=z.pct_change(p,fill_method=None);add(f'OI change {p}',r);add(f'OI price divergence {p}',r-ret(p))
         elif kind=='btc':
             for p in [6,24,96]:
-                r=z.pct_change(p,fill_method=None);add(f'BTC return {p}',r);add(f'relative BTC return {p}',c.pct_change(p)-r);add(f'BTC correlation {p}',c.pct_change().rolling(p).corr(z.pct_change(fill_method=None)))
+                r=z.pct_change(p,fill_method=None);add(f'BTC return {p}',r);add(f'relative BTC return {p}',ret(p)-r);add(f'BTC correlation {p}',ret1.rolling(p).corr(z.pct_change(fill_method=None)))
     def valid(v):
         z=v[200:train_end]; return np.isfinite(z).sum()>=100 and np.nanmax(z)>np.nanmin(z)
     feats={k:v for k,v in feats.items() if valid(v)}
@@ -70,12 +86,12 @@ def features(a,train_end,aux=None):
         if x in old and y in old:
             denom=pd.Series(old[y]);add(x+' divided by '+y,pd.Series(old[x])/denom.where(denom.abs()>eps))
     for n in (12,24,48):
-        mid=c.rolling(n).mean();sd=c.rolling(n).std();add(f'bollinger width {n}',4*sd/(mid+eps));add(f'bollinger position {n}',(c-mid)/(2*sd+eps))
+        mid=cmean(n);sd=cstd(n);add(f'bollinger width {n}',4*sd/(mid+eps));add(f'bollinger position {n}',(c-mid)/(2*sd+eps))
     for n in (12,24,48):
-        r=(c.pct_change()>0).astype(float);prob=r.rolling(n).mean().clip(eps,1-eps)
+        r=positive;prob=r.rolling(n).mean().clip(eps,1-eps)
         add(f'direction entropy {n}',-(prob*np.log2(prob)+(1-prob)*np.log2(1-prob)))
         # Mutual information of current return sign vs previous return sign, trailing window only.
-        x=r;y=r.shift();mi=pd.Series(0.,index=r.index);px=x.rolling(n).mean();py=y.rolling(n).mean()
+        x=r;y=positive_lag;mi=pd.Series(0.,index=r.index);px=x.rolling(n).mean();py=y.rolling(n).mean()
         for u in (0,1):
             for w in (0,1):
                 joint=((x==u)&(y==w)).astype(float).rolling(n).mean();prod=(px if u else 1-px)*(py if w else 1-py)
