@@ -4,8 +4,19 @@ on:
     branches: [main]
     paths:
       - 'research/shadow-book/audit.js'
+      - 'research/shadow-book/data.py'
+      - 'research/shadow-book/bench_cache.py'
       - '.github/workflows/shadow-immutable-audit.yml'
   workflow_dispatch:
+    inputs:
+      source_run:
+        description: 'Shadow run with native artifacts and inventory'
+        required: true
+        type: string
+      snapshot_commit:
+        description: 'Commit containing state.json published by this run'
+        required: true
+        type: string
 permissions:
   contents: read
   actions: read
@@ -22,23 +33,36 @@ jobs:
       - name: Retrieve immutable published replay inputs (no exchange requests)
         env:
           GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ inputs.source_run || '49950631946' }}
+          SNAPSHOT_COMMIT: ${{ inputs.snapshot_commit || '9ea573e4a34556af6e8e5cc4ecbec82d7008baa4' }}
         run: |
+          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+          [[ "$SNAPSHOT_COMMIT" =~ ^[0-9a-f]{40}$ ]]
           mkdir -p work/native
-          gh run download 49950631946 -R "$GITHUB_REPOSITORY" -n shadow-inventory -D work
+          gh run download "$SOURCE_RUN" -R "$GITHUB_REPOSITORY" -n shadow-inventory -D work
           for shard in {0..7}; do
-            gh run download 49950631946 -R "$GITHUB_REPOSITORY" -n "shadow-native-$shard" -D work/native
+            gh run download "$SOURCE_RUN" -R "$GITHUB_REPOSITORY" -n "shadow-native-$shard" -D work/native
           done
-          git fetch --no-tags --depth=1 origin 9ea573e4a34556af6e8e5cc4ecbec82d7008baa4
+          git fetch --no-tags --depth=1 origin "$SNAPSHOT_COMMIT"
           git show FETCH_HEAD:research/shadow-book/state.json > work/published.json
           rm -f research/shadow-book/state.json
       - name: Replay every frozen configuration from scratch, then independently replay each wallet
         run: |
           node --max-old-space-size=12000 research/shadow-book/shadow.js work work/replay
           node --max-old-space-size=12000 research/shadow-book/audit.js work work/published.json work/replay/state.json work/audit.json
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.12'}
+      - run: pip install -q requests pandas numpy psutil pyjwt cryptography
+      - name: Verify cold and incremental cache parity on the same real archive
+        env:
+          PYTHONPATH: src:.
+        run: python research/shadow-book/bench_cache.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: immutable-shadow-audit
-          path: work/audit.json
+          path: |
+            work/audit.json
+            work/cache-benchmark.json
           retention-days: 30
           if-no-files-found: ignore
