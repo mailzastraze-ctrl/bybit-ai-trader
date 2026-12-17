@@ -62,16 +62,9 @@ function htf(d, hrs, len) {
 }
 
 /* rolling percentile rank of x[i] among the last w values (0–100) */
-function pctRank(x, w) {
-  const n = x.length, out = new Float64Array(n).fill(NaN);
-  for (let i = w - 1; i < n; i++) {
-    if (!ok(x[i])) continue;
-    let below = 0, cnt = 0;
-    for (let k = i - w + 1; k <= i; k++) if (ok(x[k])) { cnt++; if (x[k] < x[i]) below++; }
-    if (cnt >= w * 0.8) out[i] = 100 * below / cnt;
-  }
-  return out;
-}
+const { pctRank } = require('./rank.js');
+const { bandMasks } = require('./bands.js');
+const { accelBase, accelMasks } = require('./accel.js');
 
 // Project observations onto decision closes. A value published exactly at the next open is conservatively deferred.
 function asOf(d, times, values, maxAge) {
@@ -156,8 +149,8 @@ const PRIMS = {
     make(d, p) { const x = cache(d, 'z' + p.len, () => ta.zscore(d.c, p.len)), n = d.c.length, L = u8(n), S = u8(n);
       for (let i = 0; i < n; i++) if (ok(x[i])) { L[i] = x[i] < -p.thr; S[i] = x[i] > p.thr; } return { L, S }; } },
   bb: { cat: 'reversion', params: [P('len', 10, 60, 2), P('mult', 1.5, 3.5, 0.25)], label: (p) => `за полосой Боллинджера ${p.len}/${p.mult}`,
-    make(d, p) { const b = cache(d, `bb${p.len}|${p.mult}`, () => ta.bb(d.c, p.len, p.mult)), n = d.c.length, L = u8(n), S = u8(n);
-      for (let i = 0; i < n; i++) if (ok(b.lower[i])) { L[i] = d.c[i] < b.lower[i]; S[i] = d.c[i] > b.upper[i]; } return { L, S }; } },
+    make(d, p) { const b = cache(d, 'bbbase|' + p.len, () => ({ mid: ta.sma(d.c, p.len), sd: ta.stdev(d.c, p.len) }));
+      return bandMasks(d.c, b, p.mult); } },
   brk: { cat: 'breakout', params: [P('n', 10, 200, 10)], label: (p) => `пробой максимума/минимума ${p.n} свечей`,
     make(d, p) { const hi = cache(d, 'hh' + p.n, () => ta.highest(d.h, p.n)), lo = cache(d, 'll' + p.n, () => ta.lowest(d.l, p.n));
       const n = d.c.length, L = u8(n), S = u8(n);
@@ -221,13 +214,8 @@ const PRIMS = {
       return { L, S: L }; } },
   accel: { cat: 'momentum', params: [P('mode', 1, 2, 1), P('k', 2, 16, 2), P('bps', 5, 40, 5)],
     label: p => `${p.mode === 1 ? 'ускорение' : 'замедление'} импульса за два окна по ${p.k} свечей, порог ${p.bps} б.п.`,
-    make(d, p) { const L = u8(d.c.length), S = u8(d.c.length);
-      for (let i = 2 * p.k; i < L.length; i++) {
-        const now = Math.log(d.c[i] / d.c[i - p.k]), prev = Math.log(d.c[i - p.k] / d.c[i - 2 * p.k]);
-        const delta = (now - prev) * (p.mode === 1 ? 10000 : -10000);
-        L[i] = now > 0 && prev > 0 && delta >= p.bps; S[i] = now < 0 && prev < 0 && -delta >= p.bps;
-      }
-      return { L, S }; } },
+    make(d, p) { const base = cache(d, 'accelbase|' + p.k, () => accelBase(d.c, p.k));
+      return accelMasks(base, p.mode, p.bps); } },
   mtreg: { cat: 'regime', regime: true, params: [P('hrs', 4, 48, 4), P('mode', 1, 3, 1)],
     valid: (p, tf) => p.hrs > tf && p.hrs % tf === 0 && (24 % p.hrs === 0 || p.hrs === 48),
     label: p => `${REGIMES[p.mode - 1]} на закрытом ТФ ${p.hrs} ч`, make: multiRegime },
