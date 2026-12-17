@@ -64,6 +64,7 @@ function htf(d, hrs, len) {
 /* rolling percentile rank of x[i] among the last w values (0–100) */
 const { pctRank } = require('./rank.js');
 const { bandMasks } = require('./bands.js');
+const { accelBase, accelMasks } = require('./accel.js');
 
 // Project observations onto decision closes. A value published exactly at the next open is conservatively deferred.
 function asOf(d, times, values, maxAge) {
@@ -213,13 +214,8 @@ const PRIMS = {
       return { L, S: L }; } },
   accel: { cat: 'momentum', params: [P('mode', 1, 2, 1), P('k', 2, 16, 2), P('bps', 5, 40, 5)],
     label: p => `${p.mode === 1 ? 'ускорение' : 'замедление'} импульса за два окна по ${p.k} свечей, порог ${p.bps} б.п.`,
-    make(d, p) { const L = u8(d.c.length), S = u8(d.c.length);
-      for (let i = 2 * p.k; i < L.length; i++) {
-        const now = Math.log(d.c[i] / d.c[i - p.k]), prev = Math.log(d.c[i - p.k] / d.c[i - 2 * p.k]);
-        const delta = (now - prev) * (p.mode === 1 ? 10000 : -10000);
-        L[i] = now > 0 && prev > 0 && delta >= p.bps; S[i] = now < 0 && prev < 0 && -delta >= p.bps;
-      }
-      return { L, S }; } },
+    make(d, p) { const base = cache(d, 'accelbase|' + p.k, () => accelBase(d.c, p.k));
+      return accelMasks(base, p.mode, p.bps); } },
   mtreg: { cat: 'regime', regime: true, params: [P('hrs', 4, 48, 4), P('mode', 1, 3, 1)],
     valid: (p, tf) => p.hrs > tf && p.hrs % tf === 0 && (24 % p.hrs === 0 || p.hrs === 48),
     label: p => `${REGIMES[p.mode - 1]} на закрытом ТФ ${p.hrs} ч`, make: multiRegime },

@@ -43,3 +43,27 @@ test('Bollinger shared base gives identical long and short masks to engine bands
     }
   }
 });
+
+
+test('acceleration masks preserve every threshold and causal prefix', () => {
+  const PR = require('./prims.js');
+  function reference(c, p) {
+  const L = new Uint8Array(c.length), S = new Uint8Array(c.length);
+  for (let i = 2 * p.k; i < L.length; i++) {
+    const now = Math.log(c[i] / c[i - p.k]), prev = Math.log(c[i - p.k] / c[i - 2 * p.k]);
+    const delta = (now - prev) * (p.mode === 1 ? 10000 : -10000);
+    L[i] = now > 0 && prev > 0 && delta >= p.bps; S[i] = now < 0 && prev < 0 && -delta >= p.bps;
+  }
+  return { L, S };
+}
+  const cases = [[], [NaN, 0, 1, 2, 4, 8, 0, Infinity, NaN, 2, 1, .5, -1, -2, -4],
+    Array.from({length: 800}, (_, i) => 100 + 3 * Math.sin(i / 9) + i / 100)];
+  for (const c of cases) {
+    const d = { c }, prefix = { c: c.slice(0, 177) };
+    for (let k = 2; k <= 16; k += 2) for (let mode = 1; mode <= 2; mode++) for (let bps = 5; bps <= 40; bps += 5) {
+      const p = { p: 'accel', k, mode, bps }, expected = reference(c, p);
+      assert.deepEqual(PR.masks(d, p), expected);
+      assert.deepEqual(PR.masks(prefix, p), { L: expected.L.slice(0, 177), S: expected.S.slice(0, 177) });
+    }
+  }
+});
