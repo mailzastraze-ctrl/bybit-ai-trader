@@ -5,51 +5,51 @@
    "symbol": "MNTUSDT",
    "id": "atlas-mnt-sqz23-v1",
    "atlas_id": "f31fe013050a83",
-   "go": 799,
-   "exact": 799,
+   "go": 804,
+   "exact": 804,
    "exact_only_go": [],
    "exact_only_bot": [],
    "exact_equal": true,
-   "approx": 799,
+   "approx": 804,
    "approx_changed": 0,
    "approx_changed_pct": 0.0,
    "approx_examples": [],
    "live720": {
-    "checked": 3244,
+    "checked": 3247,
     "differ": 0,
     "examples": []
    },
    "live1000": {
-    "checked": 3244,
+    "checked": 3247,
     "differ": 0,
     "examples": []
    },
-   "seconds": 52.8
+   "seconds": 58.5
   },
   {
    "symbol": "SOLUSDT",
    "id": "atlas-sol-eff8-v1",
    "atlas_id": "173183c8917dcd",
-   "go": 955,
-   "exact": 955,
+   "go": 958,
+   "exact": 958,
    "exact_only_go": [],
    "exact_only_bot": [],
    "exact_equal": true,
-   "approx": 955,
+   "approx": 958,
    "approx_changed": 0,
    "approx_changed_pct": 0.0,
    "approx_examples": [],
    "live720": {
-    "checked": 3191,
+    "checked": 3186,
     "differ": 0,
     "examples": []
    },
    "live1000": {
-    "checked": 3191,
+    "checked": 3186,
     "differ": 0,
     "examples": []
    },
-   "seconds": 51.7
+   "seconds": 54.9
   }
  ]
 }
