@@ -21,13 +21,13 @@ def run(created, status="completed", conclusion="success"):
 
 def test_a_lab_without_runs_is_due():
     due, why = lc.plan({}, NOW)
-    assert due == ["research.yml", "autolab.yml"] and why == {}
+    assert due == ["research.yml", "autolab.yml", "shadow-book.yml"] and why == {}
 
 
 def test_each_lab_waits_for_its_own_cadence():
     runs = {"research.yml": [run("2026-12-07T13:04:26Z")], "autolab.yml": [run("2026-12-07T11:55:47Z")]}
     due, why = lc.plan(runs, NOW)
-    assert due == ["autolab.yml"]                     # 3 h 4 min since Autolab's last run, cadence 2 h
+    assert due == ["autolab.yml", "shadow-book.yml"]  # 3 h 4 min since Autolab's last run, cadence 2 h
     assert "16:04" in why["research.yml"]             # research-lab: 1 h 56 min since, cadence 3 h
 
 
@@ -35,7 +35,7 @@ def test_a_queued_or_running_lab_is_never_dispatched_again():
     runs = {"research.yml": [run("2026-12-07T09:00:00Z", status="in_progress", conclusion=None)],
             "autolab.yml": [run("2026-12-07T14:59:00Z", status="queued", conclusion=None)]}
     due, why = lc.plan(runs, NOW)
-    assert due == [] and why["research.yml"] == why["autolab.yml"] == "a run is queued or running"
+    assert due == ["shadow-book.yml"] and why["research.yml"] == why["autolab.yml"] == "a run is queued or running"
 
 
 def test_cancelled_runs_did_no_work_and_do_not_count():
@@ -43,13 +43,13 @@ def test_cancelled_runs_did_no_work_and_do_not_count():
             "autolab.yml": [run("2026-12-07T14:41:00Z", conclusion="cancelled"),
                             run("2026-12-07T14:30:00Z", status="pending", conclusion="cancelled")]}
     due, _ = lc.plan(runs, NOW)
-    assert due == ["research.yml", "autolab.yml"]
+    assert due == ["research.yml", "autolab.yml", "shadow-book.yml"]
 
 
 def test_failed_runs_count_as_runs():  # a failing lab is not hammered every tick: the next try waits its cadence
     due, _ = lc.plan({"autolab.yml": [run("2026-12-07T14:00:00Z", conclusion="failure")],
                       "research.yml": [run("2026-12-07T13:00:00Z", conclusion="failure")]}, NOW)
-    assert due == []
+    assert due == ["shadow-book.yml"]
 
 
 def test_a_lab_run_github_never_started_does_not_block_the_lab():
@@ -58,7 +58,7 @@ def test_a_lab_run_github_never_started_does_not_block_the_lab():
                             run("2026-12-07T11:00:00Z")],
             "research.yml": [run("2026-12-07T14:20:00Z", status="queued", conclusion=None)]}
     due, why = lc.plan(runs, NOW)
-    assert due == ["autolab.yml"]                                  # queued 70 min, nothing running → stuck
+    assert due == ["autolab.yml", "shadow-book.yml"]                # queued 70 min, nothing running → stuck
     assert why["research.yml"] == "a run is queued or running"     # queued 40 min → still on its way
 
 
@@ -85,3 +85,12 @@ def test_a_tick_that_never_started_means_the_chain_stopped():
             tick(7, "2026-12-07T14:07:00Z", "in_progress", event="schedule")]
     assert lc.chain_alive(runs, NOW, me=7) is None
     assert lc.chain_alive(runs, NOW, me=None) is None              # revive runs never count as ticks
+
+
+def test_shadow_hourly_target_without_overlapping_active_replay():
+    recent = {"shadow-book.yml": [run("2026-12-07T14:15:00Z")]}
+    assert "shadow-book.yml" not in lc.plan(recent, NOW)[0]
+    old = {"shadow-book.yml": [run("2026-12-07T13:59:00Z")]}
+    assert "shadow-book.yml" in lc.plan(old, NOW)[0]
+    active = {"shadow-book.yml": [run("2026-12-07T13:00:00Z", status="in_progress", conclusion=None)]}
+    assert "shadow-book.yml" not in lc.plan(active, NOW)[0]
