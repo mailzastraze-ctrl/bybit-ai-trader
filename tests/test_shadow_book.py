@@ -204,3 +204,22 @@ def test_inventory_endpoint_rejects_stale_shards(tmp_path):
                           capture_output=True, text=True, cwd=ROOT)
     assert proc.returncode != 0 and "endpoint differs from inventory" in proc.stderr
     assert not (out / "state.json").exists()
+
+
+def test_confirmed_delisting_is_archived_at_its_own_endpoint(tmp_path):
+    old, _, _, _, end = _work(tmp_path)
+    inv = json.loads((tmp_path / "inventory.json").read_text())
+    pair = "AAA/USDT:USDT"
+    inv["end"] = end + H
+    inv["retired"] = {pair: {"end": end, "source": "verified test notice"}}
+    (tmp_path / "inventory.json").write_text(json.dumps(inv))
+    out = tmp_path / "archived"
+    subprocess.run(["node", str(ROOT / "research/shadow-book/shadow.js"), str(tmp_path), str(out)],
+                   check=True, capture_output=True, text=True, cwd=ROOT)
+    row = json.loads((out / "state.json").read_text())["strategies"][0]
+    assert row["status"] == "архив: делистинг" and not row.get("error")
+    assert row["through"] == row["retired_at"]
+    assert row["trade_history"] == old["strategies"][0]["trade_history"]
+    assert row["fwd"] == old["strategies"][0]["fwd"]
+    assert "nominated" not in row
+    assert row["settlement_pending"] == bool(row.get("open_position"))

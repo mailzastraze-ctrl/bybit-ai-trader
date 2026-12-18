@@ -74,3 +74,15 @@ def test_funding_revisions_and_missing_overlap_are_rejected():
         sd.funding_rows(Relay([(start, .001), (start + H, .003)]), "AAAUSDT", start, start + 2 * H, seed)
     with pytest.raises(ValueError, match="overlap"):
         sd.funding_rows(Relay([(start + 2 * H, .004)]), "AAAUSDT", start, start + 3 * H, seed)
+
+
+def test_verified_retirement_caps_only_its_own_endpoint():
+    inv = {"end": 100 * H, "retired": {"X": {"end": 99 * H, "source": "exchange notice"}}}
+    assert sd.target_end(inv, "X") == (99 * H, inv["retired"]["X"])
+    assert sd.target_end(inv, "Y") == (100 * H, None)
+    inv["end"] = 98 * H
+    assert sd.target_end(inv, "X") == (98 * H, None)
+    inv["end"] = 100 * H
+    inv["retired"]["X"]["source"] = ""
+    with pytest.raises(ValueError, match="invalid retirement"):
+        sd.target_end(inv, "X")

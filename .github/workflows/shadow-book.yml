@@ -20,6 +20,7 @@ on:
       - 'research/shadow-book/report.py'
       - 'research/shadow-book/freeze.py'
       - 'research/shadow-book/data.py'
+      - 'research/shadow-book/retired.json'
       - 'research/shadow-book/publish.py'
   workflow_dispatch:
     inputs:
@@ -98,6 +99,8 @@ jobs:
           # coins of groups A–C keep their whole history (their record unchanged); the rest from the fixed window start
           full = sorted({e["pair"] for e in b["entries"] if e["group"] in ("A", "B", "C")})
           inv = {"pairs": dict(sorted(pairs.items())), "benchmark": "BTC/USDT:USDT", "created": b["created"], "full": full, "end": int(datetime.now(timezone.utc).replace(minute=0,second=0,microsecond=0).timestamp()*1000)}
+          registry = json.loads(pathlib.Path("research/shadow-book/retired.json").read_text())
+          inv["retired"] = {p: x for p, x in registry.items() if p in pairs}
           pathlib.Path("work/inventory.json").write_text(json.dumps(inv, ensure_ascii=False))
           print("BOOK", len(b["entries"]), "recipes on", len(pairs), "assets;", len(full), "with the whole history")
           PY
@@ -150,7 +153,8 @@ jobs:
               tfs = {c["timeframe"] for c in inv[p]} | {"1h"}
               try:
                   meta = json.loads(pathlib.Path(pre + "meta.json").read_text())
-                  return (meta["end"] == doc["end"] and pathlib.Path(pre + "funding.json").exists()
+                  target = min(doc["end"], (doc.get("retired", {}).get(p) or {}).get("end", doc["end"]))
+                  return (meta["end"] == target and pathlib.Path(pre + "funding.json").exists()
                           and all(meta["coverage"].get(tf, {}).get("usable") and pathlib.Path(pre + tf + ".json").exists() for tf in tfs))
               except (OSError, ValueError, KeyError, TypeError):
                   return False

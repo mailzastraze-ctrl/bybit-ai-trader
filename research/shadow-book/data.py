@@ -119,13 +119,24 @@ def funding_rows(relay, symbol, launch, end, old):
     return rates
 
 
+def target_end(inv, pair):
+    """Only an explicitly evidenced retirement may shorten the native endpoint."""
+    item = (inv.get("retired") or {}).get(pair)
+    if item is None:
+        return inv["end"], None
+    cutoff = item["end"]
+    if not isinstance(cutoff, int) or cutoff % H or not item.get("source"):
+        raise ValueError("invalid retirement cutoff")
+    return min(inv["end"], cutoff), item if cutoff <= inv["end"] else None
+
+
 def fetch(shard, n):
     from aitrader.research import universe as U
 
     relay = U.Relay(os.environ["LAB_SERVER"], os.environ["GITHUB_RUN_ID"])
     U.TIMEFRAMES.update({"15m": 15, "1h": 60, "1d": 1440})
     inv = json.loads(Path("work/inventory.json").read_text())
-    pairs, full, end = inv["pairs"], set(inv.get("full") or []), inv["end"]
+    pairs, full = inv["pairs"], set(inv.get("full") or [])
     folder, results = Path("work/native"), Path("work/results")
     folder.mkdir(parents=True, exist_ok=True)
     results.mkdir(parents=True, exist_ok=True)
@@ -137,13 +148,21 @@ def fetch(shard, n):
     for pair in mine:
         err = results / (pair.split("/")[0] + ".error.json")
         try:
+            end, retired = target_end(inv, pair)
             symbol = pair.split("/")[0] + "USDT"
-            rows = relay.get("/v5/market/instruments-info", {"category": "linear", "symbol": symbol}).get("list", [])
-            row = next(x for x in rows if x.get("symbol") == symbol and x.get("contractType") == "LinearPerpetual"
-                       and x.get("quoteCoin") == "USDT")
-            launch = int(row.get("launchTime") or 0)
-            if launch and pair not in full:
-                launch = max(launch, ANCHOR)
+            if retired:
+                historical = retired["metadata"]
+                if historical["symbol"] != symbol:
+                    raise ValueError("retirement metadata identity mismatch")
+                launch = historical["launch"]
+                row = {"lotSizeFilter": historical["qty"]}
+            else:
+                rows = relay.get("/v5/market/instruments-info", {"category": "linear", "symbol": symbol}).get("list", [])
+                row = next(x for x in rows if x.get("symbol") == symbol and x.get("contractType") == "LinearPerpetual"
+                           and x.get("quoteCoin") == "USDT")
+                launch = int(row.get("launchTime") or 0)
+                if launch and pair not in full:
+                    launch = max(launch, ANCHOR)
             if not launch or end - launch < 120 * D:
                 raise ValueError("launch missing or history too short")
             U.HISTORY_DAYS = math.ceil((end - launch) / D) + 2
@@ -172,13 +191,17 @@ def fetch(shard, n):
             if not valid_funding(funding, launch, end):
                 raise ValueError("incomplete funding")
             U._write_series(file(folder, pair, "funding"), funding)
-            tiers = relay.get("/v5/market/risk-limit", {"category": "linear", "symbol": symbol}).get("list", [])
-            tiers = sorted([[float(x["riskLimitValue"]), float(x["maintenanceMargin"]) * 100, float(x["maxLeverage"])]
-                            for x in tiers if x.get("symbol") == symbol])
+            if retired:
+                tiers = retired["metadata"]["tiers"]
+            else:
+                tiers = relay.get("/v5/market/risk-limit", {"category": "linear", "symbol": symbol}).get("list", [])
+                tiers = sorted([[float(x["riskLimitValue"]), float(x["maintenanceMargin"]) * 100, float(x["maxLeverage"])]
+                                for x in tiers if x.get("symbol") == symbol])
             if not tiers:
                 raise ValueError("missing risk tiers")
             U._write_series(file(folder, pair, "meta"), {"launch": launch, "end": end, "symbol": symbol,
-                            "tiers": tiers, "coverage": coverage, "qty": row.get("lotSizeFilter") or {}})
+                            "tiers": tiers, "coverage": coverage, "qty": row.get("lotSizeFilter") or {},
+                            **({"retired_source": retired["source"], "metadata_source": retired["metadata_source"]} if retired else {})})
             err.unlink(missing_ok=True)
             print("DATA OK", pair, tfset, "funding appended", len(rates), flush=True)
         except Exception as exc:
