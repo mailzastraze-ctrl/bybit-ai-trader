@@ -24,11 +24,13 @@ const file = (p, k) => path.join(W, 'native', p.replace(/[/:]/g, '_') + '__' + k
 const read = (p, k) => JSON.parse(fs.readFileSync(file(p, k)));
 const BENCH = inv.benchmark || 'BTC/USDT:USDT';
 // Keep the last valid record when a data shard fails; never treat it as a current nomination.
+// Frozen-entry identity must match publish.py (IDs may be shared across A/C).
+const entryKey = (r, pair = r.pair) => JSON.stringify([r.id, pair, r.group, r.rank]);
 const previous = new Map();
 const priorPath = path.join(__dirname, 'state.json');
 if (fs.existsSync(priorPath)) {
   const prior = JSON.parse(fs.readFileSync(priorPath));
-  for (const r of prior.strategies || []) previous.set(r.id + '|' + r.pair, {row:r, end:prior.end});
+  for (const r of prior.strategies || []) previous.set(entryKey(r), {row:r, end:prior.end});
 }
 function retain(row, key) {
   const old = previous.get(key); if (!old) return;
@@ -61,6 +63,7 @@ function checked(p, k) {
 function prep(pair, c) {
   const meta = cached(pair, 'meta'), fund = cached(pair, 'funding'), iv = interval(c.timeframe);
   if (!Number.isFinite(iv) || !Number.isSafeInteger(meta.end) || meta.end % H !== 0) throw Error('invalid timeframe/end');
+  if (inv.end !== undefined && meta.end !== inv.end) throw Error('stale data: endpoint differs from inventory');
   if (!meta.coverage[c.timeframe]?.usable || !meta.coverage['1h']?.usable) throw Error('missing timeframe');
   if (!fund.t.length || fund.t[0] > meta.launch + 2 * D || fund.t.at(-1) < meta.end - D) throw Error('funding coverage');
   const d = checked(pair, c.timeframe), h = checked(pair, '1h');
@@ -91,6 +94,7 @@ try { bench = read(BENCH, '1h'); } catch (e) { errors.push({pair: BENCH, error: 
 function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = false, capital = 1000}) {
   const fee = .00055 * cm, maker = .0002 * cm, slip = .0002 * cm;
   let wallet = capital, liqs = 0, cap = 0, skip = 0;
+  const audit = {signalBars:0, ambiguous:0, blockedPosition:0, insufficientWallet:0, invalidAtr:0, sizeRejected:0, entries:0};
   const pos = new Map(), trades = [], hours = Math.round((end - start) / H);
   const eq = new Float64Array(hours + 1), worst = new Float64Array(hours + 1);
   eq[0] = worst[0] = wallet;
@@ -114,11 +118,16 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
     }
     const baseWallet = Math.max(0, wallet);
     for (const x of list) {
-      if (t < x.first || pos.has(x) || wallet <= 0) continue;
+      if (t < x.first) continue;
       const k = (t - x.d.t[0]) / x.iv - 1, i = (t - x.h.t[0]) / H;
       if (!Number.isInteger(k) || k < 500 || k >= x.d.t.length || !Number.isInteger(i) || i < 0 || i >= x.h.t.length) continue;
-      const l = x.sg.longEntry[k], s = x.sg.shortEntry[k]; if (!l === !s) continue;
-      const dir = l ? 1 : -1, a = x.atr[k]; if (!(a > 0)) continue;
+      const l = x.sg.longEntry[k], s = x.sg.shortEntry[k];
+      if (!l && !s) continue;
+      audit.signalBars++;
+      if (pos.has(x)) { audit.blockedPosition++; continue; }
+      if (wallet <= 0) { audit.insufficientWallet++; continue; }
+      if (l && s) { audit.ambiguous++; continue; }
+      const dir = l ? 1 : -1, a = x.atr[k]; if (!(a > 0)) { audit.invalidAtr++; continue; }
       const locked = [...pos.values()].reduce((z, p) => z + p.margin, 0);
       let lv = Math.min(lev, x.levMax);
       const avail = Math.max(0, wallet - locked), target = baseWallet / shares, want = target * lv;
@@ -133,9 +142,9 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
       const raw = x.h.o[i], ep = raw * (1 + dir * slip);
       let qty = m * lv / ep; if (x.qtyStep > 0) qty = Math.floor(qty / x.qtyStep + 1e-9) * x.qtyStep;
       const notional = qty * ep;
-      if (!(qty > 0) || qty < x.minQty || notional < x.minNotional) { skip++; continue; }
+      if (!(qty > 0) || qty < x.minQty || notional < x.minNotional) { skip++; audit.sizeRejected++; continue; }
       m = notional / lv; const tier = tiers.find((z) => z[0] >= notional) || tiers.at(-1), mmr = tier[1] / 100, ef = notional * fee;
-      wallet -= ef;
+      wallet -= ef; audit.entries++;
       const sl = ep - dir * x.c.exits.sl * a, tp = x.c.exits.tp > 0 ? ep + dir * x.c.exits.tp * x.c.exits.sl * a : null;
       pos.set(x, {dir, ep, qty, margin: m, base: baseWallet, lev: lv, mmr, entryFee: ef, fund: 0, et: t, sl, tp, dist: x.c.exits.sl * a / ep,
         trail: x.c.exits.tr > 0 ? ep - dir * x.c.exits.tr * a : null, hi: ep, lo: ep});
@@ -171,7 +180,7 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
   }
   for (const [x, p] of [...pos]) { const i = (end - H - x.h.t[0]) / H; close(x, p, x.h.c[i], 'end', end, false); }
   eq[hours] = wallet;
-  return {start, end, eq, worst, trades, liqs, notionalCaps: cap, skipped: skip};
+  return {start, end, eq, worst, trades, liqs, notionalCaps: cap, skipped: skip, audit};
 }
 
 // ---------- forward record: helpers ----------
@@ -252,7 +261,7 @@ let usable = 0;
 for (const [pair, cs] of Object.entries(inv.pairs)) {
   for (const c of cs) {
     if (c.strategy === 'benchmark') continue;
-    const start = hourOf(c.frozen), key = c.id + '|' + pair;
+    const start = hourOf(c.frozen), key = entryKey(c, pair);
     const row = {id: c.id, pair, coin: pair.split('/')[0], group: c.group, rank: c.rank, strategy: c.strategy, timeframe: c.timeframe,
       params: c.params, exits: c.exits, frozen: c.frozen, evidence: c.evidence || {}};
     try {
@@ -272,7 +281,9 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
         row.trades = sim.trades.map((t) => [t.entry, t.exit, t.dir, r2(t.ret), t.reason]);
         row.trade_history = sim.trades.filter(t => t.reason !== 'end');
         row.open_position = sim.trades.find(t => t.reason === 'end') || null;
-        row.execution = {skipped:sim.skipped, notionalCaps:sim.notionalCaps, liquidations:sim.liqs};
+        row.execution = {skipped:sim.skipped, notionalCaps:sim.notionalCaps, liquidations:sim.liqs, ...sim.audit};
+        const {signalBars, ...outcomes} = sim.audit;
+        if (signalBars !== Object.values(outcomes).reduce((a,b) => a+b, 0) || sim.audit.entries !== row.fwd.n + row.fwd.open) throw Error('signal accounting mismatch');
         pooled.set(key, judge(row, sim));
         series.set(key, days(sim));
       }
@@ -297,7 +308,7 @@ function sum(rows) {
   const rets = live.map((r) => r.fwd.ret).sort((a, b) => a - b);
   let gp = 0, gl = 0, wins = 0, n = 0, open = 0;
   for (const r of live) {
-    const p = pooled.get(r.id + '|' + r.pair) || {gp: 0, gl: 0, wins: 0};
+    const p = pooled.get(entryKey(r)) || {gp: 0, gl: 0, wins: 0};
     gp += p.gp; gl += p.gl; wins += p.wins; n += r.fwd.n; open += r.fwd.open;
   }
   return {members: rows.length, usable: rows.filter((r) => !r.error).length, live: live.length, traded: traded.length,
@@ -307,7 +318,7 @@ function sum(rows) {
 }
 // the equal-weight average of every member's return from its own freeze hour, at each midnight (the D tile's line)
 function meanDaily(rows) {
-  const ss = rows.map((r) => series.get(r.id + '|' + r.pair)).filter(Boolean);
+  const ss = rows.map((r) => series.get(entryKey(r))).filter(Boolean);
   if (!ss.length) return [];
   const out = [];
   for (let t = Math.min(...ss.map((s) => s.d0)); t <= END; t += D) {
@@ -320,7 +331,7 @@ const groups = {};
 for (const g of [...new Set(strategies.map((s) => s.group))].sort()) {
   const members = strategies.filter((s) => s.group === g);
   if (WALLET.has(g)) {
-    const list = members.map((s) => wallet.get(s.id + '|' + s.pair)).filter(Boolean);
+    const list = members.map((s) => wallet.get(entryKey(s))).filter(Boolean);
     const start = Math.max(...members.map((s) => hourOf(s.frozen)));
     const out = {members: members.length, usable: list.length, from: new Date(start).toISOString()};
     const end = Math.min(...list.map(x => x.meta.end));
@@ -348,7 +359,7 @@ const firstDay = Math.min(...[...series.values()].map((s) => s.d0));
 if (Number.isFinite(firstDay)) for (let m = monthStart(firstDay); m < END; m = nextMonth(m)) {
   const a0 = m, b0 = Math.min(nextMonth(m), Math.floor(END / D) * D), cls = {};
   for (const r of strategies) {
-    const s = series.get(r.id + '|' + r.pair);
+    const s = series.get(entryKey(r));
     if (!s) continue;
     const a = Math.max(a0, s.d0), b = b0;
     if (b - a < 7 * D) continue;   // at least a week inside the month
@@ -364,11 +375,11 @@ if (Number.isFinite(firstDay)) for (let m = monthStart(firstDay); m < END; m = n
 }
 // after nomination: each nominee's next `afterDays` days against the control group over the very same days
 function after(field) {
-  const ctrl = strategies.filter((r) => r.group === 'D' && !r.rule).map((r) => series.get(r.id + '|' + r.pair)).filter(Boolean);
+  const ctrl = strategies.filter((r) => r.group === 'D' && !r.rule).map((r) => series.get(entryKey(r))).filter(Boolean);
   const res = [];
   for (const r of strategies) {
     if (!r[field]) continue;
-    const s = series.get(r.id + '|' + r.pair), a = Math.ceil(Date.parse(r[field]) / D) * D, b = a + RULE.afterDays * D;
+    const s = series.get(entryKey(r)), a = Math.ceil(Date.parse(r[field]) / D) * D, b = a + RULE.afterDays * D;
     if (!s || b > END) continue;
     const ea = eqAt(s, a), eb = eqAt(s, b);
     if (ea === null || eb === null) continue;

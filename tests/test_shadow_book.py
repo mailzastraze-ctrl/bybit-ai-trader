@@ -168,3 +168,39 @@ def test_freeze_d_queues_only_new_pool_recipes_with_both_history_flags(tmp_path,
     assert d[0]["evidence"]["candidate"] and d[0]["evidence"]["blend"] and d[0]["evidence"]["pf"] == 2.0
     assert not d[1]["evidence"]["candidate"] and not d[1]["evidence"]["blend"], "older quarters 50 % < 60 %"
     assert fz.group_d("2026-12-22T01:00:00Z", taken, 2) == [], "the queue never freezes a recipe twice"
+
+
+def test_signal_accounting_and_distinct_group_identity(tmp_path):
+    original, _, _, frozen, _ = _work(tmp_path)
+    inv = json.loads((tmp_path / "inventory.json").read_text())
+    a = inv["pairs"]["AAA/USDT:USDT"][0]
+    # Same strategy ID and pair in A and C, but a later freeze for C.
+    later = datetime.fromtimestamp((frozen + 96 * H) / 1000, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    inv["pairs"]["AAA/USDT:USDT"].append({**a, "group": "C", "frozen": later})
+    (tmp_path / "inventory.json").write_text(json.dumps(inv))
+    out = tmp_path / "distinct"
+    subprocess.run(["node", str(ROOT / "research/shadow-book/shadow.js"), str(tmp_path), str(out)],
+                   check=True, capture_output=True, text=True, cwd=ROOT)
+    st = json.loads((out / "state.json").read_text())
+    assert st["groups"]["A"] == original["groups"]["A"]
+    by = {r["group"]: r for r in st["strategies"]}
+    assert by["A"]["trade_history"] == original["strategies"][0]["trade_history"]
+    assert by["A"]["fwd"]["hours"] - by["C"]["fwd"]["hours"] == 96
+    for row in by.values():
+        x = row["execution"]
+        assert x["signalBars"] == sum(x[k] for k in ("ambiguous", "blockedPosition", "insufficientWallet",
+                                                    "invalidAtr", "sizeRejected", "entries"))
+        assert x["entries"] == row["fwd"]["n"] + row["fwd"]["open"]
+        assert x["signalBars"] > 0
+
+
+def test_inventory_endpoint_rejects_stale_shards(tmp_path):
+    _, _, _, _, end = _work(tmp_path)
+    inv = json.loads((tmp_path / "inventory.json").read_text())
+    inv["end"] = end + H
+    (tmp_path / "inventory.json").write_text(json.dumps(inv))
+    out = tmp_path / "stale"
+    proc = subprocess.run(["node", str(ROOT / "research/shadow-book/shadow.js"), str(tmp_path), str(out)],
+                          capture_output=True, text=True, cwd=ROOT)
+    assert proc.returncode != 0 and "endpoint differs from inventory" in proc.stderr
+    assert not (out / "state.json").exists()

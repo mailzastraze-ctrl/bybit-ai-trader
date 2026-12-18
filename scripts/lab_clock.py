@@ -30,6 +30,7 @@ from datetime import UTC, datetime, timedelta
 CLOCK: dict[str, tuple[int, dict]] = {
     "research.yml": (180, {}),   # 8 runs a day (PROJECT_STATUS.md); search stays off: started only by hand
     "autolab.yml": (120, {}),    # every 2 h (docs/AUTOLAB.md)
+    "shadow-book.yml": (60, {}),  # hourly target; never overlap an active full replay
 }
 ACTIVE = {"queued", "in_progress", "waiting", "pending", "requested"}
 WAITING = ACTIVE - {"in_progress"}
