@@ -23,6 +23,13 @@ const inv = JSON.parse(fs.readFileSync(path.join(W, 'inventory.json')));
 const file = (p, k) => path.join(W, 'native', p.replace(/[/:]/g, '_') + '__' + k + '.json');
 const read = (p, k) => JSON.parse(fs.readFileSync(file(p, k)));
 const BENCH = inv.benchmark || 'BTC/USDT:USDT';
+function retirement(pair) {
+  const x = inv.retired?.[pair];
+  if (!x) return null;
+  if (!Number.isSafeInteger(x.end) || x.end % H || !x.source) throw Error('invalid retirement evidence');
+  return x.end <= inv.end ? x : null;
+}
+const targetEnd = pair => retirement(pair)?.end ?? inv.end;
 // Keep the last valid record when a data shard fails; never treat it as a current nomination.
 // Frozen-entry identity must match publish.py (IDs may be shared across A/C).
 const entryKey = (r, pair = r.pair) => JSON.stringify([r.id, pair, r.group, r.rank]);
@@ -63,7 +70,7 @@ function checked(p, k) {
 function prep(pair, c) {
   const meta = cached(pair, 'meta'), fund = cached(pair, 'funding'), iv = interval(c.timeframe);
   if (!Number.isFinite(iv) || !Number.isSafeInteger(meta.end) || meta.end % H !== 0) throw Error('invalid timeframe/end');
-  if (inv.end !== undefined && meta.end !== inv.end) throw Error('stale data: endpoint differs from inventory');
+  if (inv.end !== undefined && meta.end !== targetEnd(pair)) throw Error('stale data: endpoint differs from inventory');
   if (!meta.coverage[c.timeframe]?.usable || !meta.coverage['1h']?.usable) throw Error('missing timeframe');
   if (!fund.t.length || fund.t[0] > meta.launch + 2 * D || fund.t.at(-1) < meta.end - D) throw Error('funding coverage');
   const d = checked(pair, c.timeframe), h = checked(pair, '1h');
@@ -264,6 +271,8 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
     const start = hourOf(c.frozen), key = entryKey(c, pair);
     const row = {id: c.id, pair, coin: pair.split('/')[0], group: c.group, rank: c.rank, strategy: c.strategy, timeframe: c.timeframe,
       params: c.params, exits: c.exits, frozen: c.frozen, evidence: c.evidence || {}};
+    const retired = retirement(pair);
+    if (retired) { row.retired_at = new Date(retired.end).toISOString(); row.retired_source = retired.source; }
     try {
       const x = prep(pair, c), end = x.meta.end;
       if (!Number.isFinite(start)) throw Error('invalid freeze');
@@ -287,6 +296,12 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
         pooled.set(key, judge(row, sim));
         series.set(key, days(sim));
       }
+      if (retired) {
+        row.status = 'архив: делистинг';
+        row.settlement_pending = Boolean(row.open_position);
+        // The last mark is not the exchange settlement price. Do not invent a close.
+        delete row.nominated; delete row.forward_only;
+      }
       usable++;
       if (WALLET.has(c.group)) wallet.set(key, x);
     } catch (e) {
@@ -294,6 +309,7 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
       errors.push({pair, id: c.id, error:row.error});
       delete row.fwd; delete row.status; delete row.nominated;
       retain(row, key);
+      if (retired) row.status = 'архив: история неполная';
     }
     strategies.push(row);
   }

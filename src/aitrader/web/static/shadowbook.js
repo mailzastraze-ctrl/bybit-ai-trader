@@ -27,7 +27,7 @@
   const WHY = {end: "открыта", tp: "цель", stop: "стоп", "signal/time": "сигнал или время", liq: "ликвидация"};
   const GROUP = {A: ["50 лучших по всей истории", "good"], B: ["25 лучших по последнему году", "blue"], C: ["состав демо, виртуально", "off"],
     "D+": ["весь пул: кандидаты по истории", "good"], "D−": ["весь пул: контроль", "off"]};
-  const STATUS = [["", "все"], ["выдвинут", "выдвинуты"], ["в тени", "в тени"], ["отсеян", "отсеяны"], ["контроль", "контроль"], ["в составе", "в составе"]];
+  const STATUS = [["", "все"], ["выдвинут", "выдвинуты"], ["в тени", "в тени"], ["отсеян", "отсеяны"], ["контроль", "контроль"], ["в составе", "в составе"], ["архив", "архив"], ["нет данных", "нет данных"]];
   const f1 = (v) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("ru-RU", {maximumFractionDigits: 1, minimumFractionDigits: 1}) + " %";
   const n2 = (v) => v == null || isNaN(v) ? "—" : (+v).toLocaleString("ru-RU", {maximumFractionDigits: 2});
   const sg = (v) => v > 0 ? "pos" : v < 0 ? "neg" : "";
@@ -82,8 +82,8 @@
     const e = r.evidence || {}, f = r.fwd, k = keyOf(r), open = X.open.has(k);
     let tr = `<tr class="sb-row" data-k="${esc(k)}"><td>${i + 1}</td><td>${esc(r.group)}</td><td><b>${esc(r.coin)}</b> <span class="dim">${esc(r.timeframe)}</span></td>
       <td class="sb-rule">${esc(r.strategy)} ${esc(JSON.stringify(r.params))}</td>
-      <td>${r.status ? pill(r.status, stTone(r.status)) : "—"}${r.rule ? `<div class="dim sb-small">${esc(r.rule)}</div>` : ""}</td>
-      <td class="num ${sg(f.ret)}">${f1(f.ret)}</td><td class="num">${f.n}${f.open ? ` +${f.open}` : ""}</td><td class="num">${n2(f.pf)}</td>
+      <td>${r.status ? pill(r.status, stTone(r.status)) : "—"}${r.rule ? `<div class="dim sb-small">${esc(r.rule)}</div>` : ""}${r.retired_at ? `<div class="dim sb-small">Делистинг ${when(r.retired_at)} UTC${r.settlement_pending ? " · расчёт позиции не подтверждён" : ""}</div>` : ""}${r.error ? `<div class="dim sb-small">Данные по ${when(r.through)} UTC</div>` : ""}</td>
+      <td class="num ${sg(f.ret)}">${f1(f.ret)}</td><td class="num">${n2(f.n)}${f.open ? ` +${f.open}` : ""}</td><td class="num">${n2(f.pf)}</td>
       <td class="dim">${f1(e.cagr)} · ${esc(e.blocks || "—")} · ${f1(e.year)}${e.pf != null ? ` · PF ${n2(e.pf)}` : ""}</td></tr>`;
     if (open) {
       const need = r.need ? `Порог выдвижения: PF ≥ ${n2(r.need.pf)}${r.need.dd != null ? `, просадка в тени ≤ ${n2(r.need.dd)} %` : ""}. ` : "";
@@ -152,15 +152,18 @@
         (${Object.entries(count).map(([g, n]) => `${g}: ${n}`).join(", ")}). Первая запись — после ближайшей полуночи UTC.</div>`;
       return html;
     }
-    const total = st.strategies.length, ready = st.strategies.filter(r => r.fwd && !r.error).length;
+    const total = st.strategies.length, ready = st.strategies.filter(r => r.fwd && !r.error && !r.retired_at).length;
+    const archived = st.strategies.filter(r => r.retired_at).length, badCount = st.strategies.filter(r => r.error).length;
     const latest = st.end;
     html += '<div class="dim sb-note">Данные по '+esc(when(latest))+' UTC · актуальных: <b>'+ready+' / '+total+'</b>'
-      +(ready<total ? ' · без новых данных: '+(total-ready) : '')+(X.fetchFailed ? ' · ошибка обновления, показан последний снимок' : '')+'</div>';
+      +(archived ? ' · архив: '+archived : '')+(badCount ? ' · неполные данные: '+badCount : '')+(X.fetchFailed ? ' · ошибка обновления, показан последний снимок' : '')+'</div>';
     html += tiles(st) + pipeline(st);
     const q = X.q.trim().toUpperCase();
     const inGroup = (r) => !X.group || (X.group === "D+" ? r.group === "D" && r.rule : X.group === "D−" ? r.group === "D" && !r.rule : r.group === X.group);
     const inStatus = (r) => !X.status || (r.status || "").startsWith(X.status);
-    const rows = sortRows(st.strategies.filter((r) => r.fwd && inGroup(r) && inStatus(r) && (!q || r.coin.toUpperCase().includes(q))), X.sort);
+    const display = st.strategies.map(r => r.fwd ? r : {...r, fwd:r.last_good?.fwd || {n:null,open:0,ret:null,pf:null},
+      through:r.last_good?.end, trades:r.last_good?.trades || [], rule:r.rule || null, status:r.status || "нет данных"});
+    const rows = sortRows(display.filter((r) => inGroup(r) && inStatus(r) && (!q || r.coin.toUpperCase().includes(q))), X.sort);
     html += `<h3 class="sb-h">Все стратегии в тени <span class="dim">${rows.length}</span></h3>
       <div class="sb-tools"><input class="sb-q" type="search" placeholder="Монета…" value="${esc(X.q)}">
       ${STATUS.map(([k, t]) => `<button type="button" class="btn sb-st ${X.status === k ? "on" : ""}" data-st="${esc(k)}">${esc(t)}</button>`).join("")}</div>
