@@ -7,7 +7,23 @@
 // истории и контроль), список «Выдвинуты», самопроверка по месяцам, фильтры по статусу и поиск по монете.
 (() => {
   const RAW = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/main/research/shadow-book/";
-  const X = {book: null, st: null, at: 0, sig: "", group: "", status: "", q: "", limit: 100, open: new Set()};
+  const X = {book: null, st: null, at: 0, sig: "", group: "", status: "", q: "", limit: 100, open: new Set(), sort: {col: 6, dir: -1}, fetchFailed: false, loading: false};
+  const SORT_KEY = "pult.shadow.global-sort.v1";
+  try {
+    const s = JSON.parse(localStorage.getItem(SORT_KEY));
+    if (Number.isInteger(s?.col) && s.col >= 0 && s.col < 9 && [-1,1].includes(s.dir)) X.sort = s;
+  } catch (e) { /* default: most closed trades */ }
+  function sortRows(rows, sort) {
+    const field = (r, col) => [r.rank, r.group, r.coin, r.strategy, r.status, r.fwd.ret, r.fwd.n, r.fwd.pf, r.evidence?.cagr][col];
+    return [...rows].sort((a,b) => {
+      const x = field(a,sort.col), y = field(b,sort.col);
+      const missing = z => z == null || (typeof z === "number" && Number.isNaN(z));
+      if (missing(x) !== missing(y)) return missing(x) ? 1 : -1;
+      let cmp = missing(x) ? 0 : typeof x === "number" && typeof y === "number" ? x-y : String(x).localeCompare(String(y),"ru",{numeric:true});
+      if (!cmp && sort.col === 6) cmp = (a.fwd.open || 0) - (b.fwd.open || 0);
+      return cmp * sort.dir || keyOf(a).localeCompare(keyOf(b));
+    });
+  }
   const WHY = {end: "открыта", tp: "цель", stop: "стоп", "signal/time": "сигнал или время", liq: "ликвидация"};
   const GROUP = {A: ["50 лучших по всей истории", "good"], B: ["25 лучших по последнему году", "blue"], C: ["состав демо, виртуально", "off"],
     "D+": ["весь пул: кандидаты по истории", "good"], "D−": ["весь пул: контроль", "off"]};
@@ -16,20 +32,26 @@
   const n2 = (v) => v == null || isNaN(v) ? "—" : (+v).toLocaleString("ru-RU", {maximumFractionDigits: 2});
   const sg = (v) => v > 0 ? "pos" : v < 0 ? "neg" : "";
   const when = (s) => s ? s.slice(0, 16).replace("T", " ").split(" ").map((x, i) => i ? x : x.split("-").reverse().join(".")).join(" ") : "—";
-  const keyOf = (r) => r.id + "|" + r.pair;
+  const keyOf = (r) => JSON.stringify([r.id,r.pair,r.group,r.rank]);
   const stTone = (s) => s === "выдвинут" ? "good" : s === "отсеян" ? "bad" : s === "в составе" ? "blue" : "off";
 
   async function load(force) {
     if (!force && !onTab("overview")) return;
     if (!force && Date.now() - X.at < 10 * 60e3 && (X.st || X.book)) return render();
+    if (X.loading) return;
+    X.loading = true;
     X.at = Date.now();
     const t = "?t=" + Math.floor(Date.now() / 600000);
     const get = (f) => fetch(RAW + f + t, {cache: "no-store"}).then((r) => r.ok ? r.json() : null).catch(() => null);
-    X.st = await get("state.json");
-    // the book itself (2 MB with the whole pool) only until the first record exists
-    if (!X.st) X.book = await get("book.json");
-    X.sig = "";
-    render();
+    try {
+      const next = await get("state.json");
+      X.fetchFailed = !next;
+      if (next && (!X.st || Date.parse(next.end) >= Date.parse(X.st.end))) X.st = next;
+      // Keep the previous valid snapshot if the network fails.
+      if (!X.st) X.book = await get("book.json") || X.book;
+      X.sig = "";
+      render();
+    } finally { X.loading = false; }
   }
   function spark(daily) {
     if (!daily || daily.length < 2) return "";
@@ -73,6 +95,15 @@
   }
   const HEAD = `<thead><tr><th>#</th><th>Группа</th><th>Монета</th><th>Стратегия</th><th>Статус</th><th>В тени</th><th>Сделок</th><th>PF</th>
     <th>История: в год · кварталы · последний год</th></tr></thead>`;
+  const SORT_LABELS = ["Ранг","Группа","Монета","Стратегия","Статус","В тени","Сделок","PF","История: в год · кварталы · последний год"];
+  function globalHead() {
+    return '<thead><tr>'+SORT_LABELS.map((label,i) => {
+      const active = X.sort.col === i;
+      const aria = active ? (X.sort.dir < 0 ? "descending" : "ascending") : "none";
+      const title = i === 6 ? "Закрытые сделки; открытые — при равенстве" : i === 8 ? "Годовая доходность всей истории" : label;
+      return '<th class="nosort" aria-sort="'+aria+'"><button type="button" class="sb-sort" data-sort="'+i+'" title="'+title+'">'+label+(active ? (X.sort.dir < 0 ? " ▼" : " ▲") : "")+'</button></th>';
+    }).join("")+'</tr></thead>';
+  }
   function pipeline(st) {
     const p = st.pipeline;
     if (!p) return "";
@@ -113,7 +144,7 @@
     const st = X.st, book = X.book;
     let html = `<div class="dim sb-note">Каждая стратегия торгует виртуально с часа своей заморозки — без отбора задним числом; 1x, весь кошелёк,
       свечи и фандинг Bybit, исполнение как в «Стабильности». Группы A–C — один кошелёк с равными долями; весь пул (D) — средняя по рецептам.
-      Обновление раз в сутки после 00:00 UTC. PF — только по закрытым сделкам; «BTC» — как изменилась цена BTC за те же часы.</div>`;
+      Целевое обновление — ежечасно; фактическое время записи указано ниже. PF — только по закрытым сделкам; «BTC» — как изменилась цена BTC за те же часы.</div>`;
     if (!st) {
       const entries = book ? book.entries : [], count = {};
       for (const e of entries) count[e.group] = (count[e.group] || 0) + 1;
@@ -121,16 +152,19 @@
         (${Object.entries(count).map(([g, n]) => `${g}: ${n}`).join(", ")}). Первая запись — после ближайшей полуночи UTC.</div>`;
       return html;
     }
+    const total = st.strategies.length, ready = st.strategies.filter(r => r.fwd && !r.error).length;
+    const latest = st.end;
+    html += '<div class="dim sb-note">Данные по '+esc(when(latest))+' UTC · актуальных: <b>'+ready+' / '+total+'</b>'
+      +(ready<total ? ' · без новых данных: '+(total-ready) : '')+(X.fetchFailed ? ' · ошибка обновления, показан последний снимок' : '')+'</div>';
     html += tiles(st) + pipeline(st);
     const q = X.q.trim().toUpperCase();
     const inGroup = (r) => !X.group || (X.group === "D+" ? r.group === "D" && r.rule : X.group === "D−" ? r.group === "D" && !r.rule : r.group === X.group);
     const inStatus = (r) => !X.status || (r.status || "").startsWith(X.status);
-    const rows = st.strategies.filter((r) => r.fwd && inGroup(r) && inStatus(r) && (!q || r.coin.toUpperCase().includes(q)))
-      .sort((a, b) => b.fwd.ret - a.fwd.ret);
+    const rows = sortRows(st.strategies.filter((r) => r.fwd && inGroup(r) && inStatus(r) && (!q || r.coin.toUpperCase().includes(q))), X.sort);
     html += `<h3 class="sb-h">Все стратегии в тени <span class="dim">${rows.length}</span></h3>
       <div class="sb-tools"><input class="sb-q" type="search" placeholder="Монета…" value="${esc(X.q)}">
       ${STATUS.map(([k, t]) => `<button type="button" class="btn sb-st ${X.status === k ? "on" : ""}" data-st="${esc(k)}">${esc(t)}</button>`).join("")}</div>
-      <div class="scroll sb-wrap"><table>${HEAD}<tbody>${rows.slice(0, X.limit).map(row).join("")}</tbody></table></div>
+      <div class="scroll sb-wrap"><table id="shadowGlobalTable">${globalHead()}<tbody>${rows.slice(0, X.limit).map(row).join("")}</tbody></table></div>
       ${rows.length > X.limit ? `<button type="button" class="btn sb-more">Показать ещё ${Math.min(100, rows.length - X.limit)} из ${rows.length - X.limit}</button>` : ""}`;
     const bad = st.strategies.filter((r) => r.error);
     if (bad.length) html += `<div class="dim sb-note">Без данных (${bad.length}): ${[...new Set(bad.map((r) => r.coin))].slice(0, 40).map(esc).join(", ")}</div>`;
@@ -141,7 +175,7 @@
   function render() {
     const el = $("#sbook");
     if (!el) return;
-    const sig = JSON.stringify([X.st && X.st.generated, X.book && X.book.entries.length, X.group, X.status, X.q, X.limit, [...X.open]]);
+    const sig = JSON.stringify([X.st && X.st.generated, X.book && X.book.entries.length, X.group, X.status, X.q, X.limit, X.sort, X.fetchFailed, [...X.open]]);
     if (sig === X.sig) return;
     X.sig = sig;
     const focus = document.activeElement && document.activeElement.classList.contains("sb-q");
@@ -162,10 +196,18 @@
       .sb-h{font-size:14px;margin:14px 0 6px}.sb-counts{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.sb-small{font-size:11px}
       .sb-tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 8px}.sb-q{width:140px}.sb-st.on{outline:2px solid var(--accent,#3b82f6)}
       .sb-wrap td{vertical-align:top}.sb-row{cursor:pointer}.sb-rule{font-size:12px;max-width:380px}.sb-det td{background:var(--surface-2);font-size:12px;line-height:1.5}
-      .sb-more{margin-top:6px}`;
+      .sb-more{margin-top:6px}.sb-sort{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;white-space:nowrap;text-align:left}`;
     document.head.appendChild(css);
     document.addEventListener("click", (e) => {
       if (!e.target.closest("#sbook")) return;
+      const sort = e.target.closest(".sb-sort");
+      if (sort) {
+        const col = Number(sort.dataset.sort);
+        if (!Number.isInteger(col) || col < 0 || col > 8) return;
+        X.sort = {col, dir: X.sort.col === col ? -X.sort.dir : ([0,5,6,7,8].includes(col) ? -1 : 1)};
+        try { localStorage.setItem(SORT_KEY,JSON.stringify(X.sort)); } catch(e) { /* no storage */ }
+        X.limit = 100; X.sig = ""; render(); return;
+      }
       const g = e.target.closest(".sb-g");
       if (g) { X.group = X.group === g.dataset.g ? "" : g.dataset.g; X.limit = 100; X.sig = ""; render(); return; }
       const st = e.target.closest(".sb-st");
@@ -181,6 +223,6 @@
     });
     load(true).catch(() => {});
   }
-  window.ShadowBook = {state: () => X.st};   // «Лента сделок» (layout.js) читает виртуальные сделки отсюда, без второй загрузки
+  window.ShadowBook = {state: () => X.st, sortRows};   // «Лента сделок» (layout.js) читает виртуальные сделки отсюда, без второй загрузки
   setInterval(() => { mount(); load(false).catch(() => {}); }, 3000);
 })();
