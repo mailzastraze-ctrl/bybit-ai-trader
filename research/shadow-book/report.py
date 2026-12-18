@@ -110,6 +110,12 @@ def main(src, dst):
         f, e = r["fwd"], r.get("evidence") or {}
         w(f"| {i} | {r['group']} | {r['coin']} | {r['timeframe']} | {r['strategy']} {json.dumps(r['params'], ensure_ascii=False)} | "
           f"{r.get('status') or '—'} | {pct(f['ret'])} | {f['n']} ({f['open']}) | {num(f['pf'])} | {pct(e.get('cagr'))} / {pct(e.get('year'))} |")
+    archived = [r for r in s["strategies"] if r.get("retired_at")]
+    if archived:
+        w("")
+        w(f"Архив делистинга: {len(archived)}; полная история до отсечки {sum(bool(r.get('fwd')) for r in archived)}; "
+          f"ожидают подтверждения цены расчёта {sum(bool(r.get('settlement_pending')) for r in archived)}. "
+          "Закрытые сделки сохранены; непроверенная цена закрытия не подставляется.")
     bad = [r for r in s["strategies"] if r.get("error")]
     if bad:
         w("")
