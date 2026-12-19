@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18 11:35 UTC",
+ "generated": "2026-12-19 05:50 UTC",
  "protocol": "research/context/PROTOCOL.md",
  "verdict": "мета-фильтр по контексту пользы не доказал — сделки чемпионов не фильтруем",
  "passed": false,
@@ -21,116 +21,116 @@
   },
   "points": {
    "1000000MOG/USDT:USDT": {
-    "kline": 5192,
-    "funding": 4702,
-    "oi": 5191,
-    "ls": 5191
+    "kline": 5197,
+    "funding": 4707,
+    "oi": 5196,
+    "ls": 5196
    },
    "ARPA/USDT:USDT": {
-    "kline": 10218,
-    "funding": 5109,
-    "oi": 10217,
-    "ls": 10217
+    "kline": 10223,
+    "funding": 5111,
+    "oi": 10222,
+    "ls": 10222
    },
    "BNB/USDT:USDT": {
-    "kline": 10822,
-    "funding": 5411,
-    "oi": 10821,
-    "ls": 10821
+    "kline": 10827,
+    "funding": 5413,
+    "oi": 10826,
+    "ls": 10826
    },
    "BTC/USDT:USDT": {
-    "kline": 11385,
-    "funding": 5692,
-    "oi": 11384,
-    "ls": 11381
+    "kline": 11390,
+    "funding": 5694,
+    "oi": 11389,
+    "ls": 11386
    },
    "CHZ/USDT:USDT": {
-    "kline": 11178,
-    "funding": 5589,
-    "oi": 11177,
-    "ls": 11177
+    "kline": 11183,
+    "funding": 5591,
+    "oi": 11182,
+    "ls": 11182
    },
    "CORE/USDT:USDT": {
-    "kline": 8283,
-    "funding": 4141,
-    "oi": 8282,
-    "ls": 8282
+    "kline": 8288,
+    "funding": 4143,
+    "oi": 8287,
+    "ls": 8287
    },
    "DEXE/USDT:USDT": {
-    "kline": 5102,
-    "funding": 4805,
-    "oi": 5101,
-    "ls": 5101
+    "kline": 5107,
+    "funding": 4810,
+    "oi": 5106,
+    "ls": 5106
    },
    "MNT/USDT:USDT": {
-    "kline": 7040,
-    "funding": 3521,
-    "oi": 7039,
-    "ls": 7039
+    "kline": 7045,
+    "funding": 3523,
+    "oi": 7044,
+    "ls": 7044
    },
    "OG/USDT:USDT": {
-    "kline": 7248,
-    "funding": 3625,
-    "oi": 7247,
-    "ls": 7247
+    "kline": 7253,
+    "funding": 3627,
+    "oi": 7252,
+    "ls": 7252
    },
    "RAYDIUM/USDT:USDT": {
-    "kline": 5164,
-    "funding": 4430,
-    "oi": 5163,
-    "ls": 5163
+    "kline": 5169,
+    "funding": 4435,
+    "oi": 5168,
+    "ls": 5168
    },
    "SIGN/USDT:USDT": {
-    "kline": 3595,
-    "funding": 9261,
-    "oi": 3594,
-    "ls": 3594
+    "kline": 3600,
+    "funding": 9266,
+    "oi": 3599,
+    "ls": 3599
    },
    "SKL/USDT:USDT": {
-    "kline": 10387,
-    "funding": 5220,
-    "oi": 10386,
-    "ls": 10386
+    "kline": 10392,
+    "funding": 5222,
+    "oi": 10391,
+    "ls": 10391
    },
    "SOL/USDT:USDT": {
-    "kline": 2780,
-    "funding": 1390,
-    "oi": 2779,
-    "ls": 2779
+    "kline": 2785,
+    "funding": 1392,
+    "oi": 2784,
+    "ls": 2784
    },
    "SUI/USDT:USDT": {
-    "kline": 6736,
-    "funding": 3368,
-    "oi": 6735,
-    "ls": 6735
+    "kline": 6741,
+    "funding": 3370,
+    "oi": 6740,
+    "ls": 6740
    },
    "UMA/USDT:USDT": {
-    "kline": 7314,
-    "funding": 6516,
-    "oi": 7313,
-    "ls": 7313
+    "kline": 7319,
+    "funding": 6521,
+    "oi": 7318,
+    "ls": 7318
    },
    "VET/USDT:USDT": {
-    "kline": 11282,
-    "funding": 5641,
-    "oi": 11281,
-    "ls": 11280
+    "kline": 11287,
+    "funding": 5643,
+    "oi": 11286,
+    "ls": 11285
    },
    "WAL/USDT:USDT": {
-    "kline": 3611,
-    "funding": 9195,
-    "oi": 3610,
-    "ls": 3610
+    "kline": 3616,
+    "funding": 9200,
+    "oi": 3615,
+    "ls": 3615
    },
    "ZEC/USDT:USDT": {
-    "kline": 10538,
-    "funding": 5269,
-    "oi": 10537,
-    "ls": 10537
+    "kline": 10543,
+    "funding": 5271,
+    "oi": 10542,
+    "ls": 10542
    }
   },
-  "fng": 3239,
-  "dvol": 4175,
+  "fng": 3240,
+  "dvol": 4177,
   "errors": []
  },
  "test": {
@@ -460,137 +460,137 @@
     "coin": "MNT",
     "funding": 0.01,
     "funding_note": "лонги платят шортам",
-    "long_share": 74.5,
+    "long_share": 74.8,
     "crowd": "толпа в лонгах",
-    "oi_1d": 0.6,
-    "oi_7d": -11.7,
-    "mom_7d": -19.3,
-    "vol_ratio": 1.29
+    "oi_1d": -2.8,
+    "oi_7d": -13.6,
+    "mom_7d": -16.5,
+    "vol_ratio": 0.56
    },
    {
     "pair": "ARPA/USDT:USDT",
     "coin": "ARPA",
     "funding": 0.01,
     "funding_note": "лонги платят шортам",
-    "long_share": 62.9,
+    "long_share": 60.1,
     "crowd": "толпа в лонгах",
     "oi_1d": 3.3,
-    "oi_7d": 1.3,
-    "mom_7d": -3.1,
-    "vol_ratio": 0.76
+    "oi_7d": 2.6,
+    "mom_7d": 0.1,
+    "vol_ratio": 1.04
    },
    {
     "pair": "BNB/USDT:USDT",
     "coin": "BNB",
     "funding": 0.01,
     "funding_note": "лонги платят шортам",
-    "long_share": 70.2,
+    "long_share": 69.5,
     "crowd": "толпа в лонгах",
-    "oi_1d": 3.7,
-    "oi_7d": 10.0,
-    "mom_7d": -1.1,
-    "vol_ratio": 0.62
+    "oi_1d": 5.7,
+    "oi_7d": 17.7,
+    "mom_7d": 0.9,
+    "vol_ratio": 0.56
    },
    {
     "pair": "1000000MOG/USDT:USDT",
     "coin": "1000000MOG",
     "funding": 0.005,
     "funding_note": "лонги платят шортам",
-    "long_share": 57.7,
+    "long_share": 58.0,
     "crowd": "ровно",
-    "oi_1d": 3.3,
-    "oi_7d": 79.8,
-    "mom_7d": -12.5,
-    "vol_ratio": 0.45
+    "oi_1d": 9.2,
+    "oi_7d": 38.5,
+    "mom_7d": 29.7,
+    "vol_ratio": 0.31
    },
    {
     "pair": "SIGN/USDT:USDT",
     "coin": "SIGN",
     "funding": 0.005,
     "funding_note": "лонги платят шортам",
-    "long_share": 56.4,
+    "long_share": 54.9,
     "crowd": "ровно",
-    "oi_1d": -2.5,
-    "oi_7d": -11.3,
-    "mom_7d": -10.0,
-    "vol_ratio": 0.86
+    "oi_1d": 0.9,
+    "oi_7d": -11.4,
+    "mom_7d": -10.4,
+    "vol_ratio": 0.46
    },
    {
     "pair": "RAYDIUM/USDT:USDT",
     "coin": "RAYDIUM",
     "funding": 0.005,
     "funding_note": "лонги платят шортам",
-    "long_share": 59.5,
+    "long_share": 59.7,
     "crowd": "ровно",
-    "oi_1d": -4.3,
-    "oi_7d": -4.6,
-    "mom_7d": 6.5,
-    "vol_ratio": 0.85
+    "oi_1d": -3.5,
+    "oi_7d": -6.2,
+    "mom_7d": 14.2,
+    "vol_ratio": 0.66
    },
    {
     "pair": "CORE/USDT:USDT",
     "coin": "CORE",
     "funding": 0.01,
     "funding_note": "лонги платят шортам",
-    "long_share": 68.8,
+    "long_share": 65.8,
     "crowd": "толпа в лонгах",
-    "oi_1d": 2.5,
-    "oi_7d": -0.1,
-    "mom_7d": -3.3,
-    "vol_ratio": 0.78
+    "oi_1d": 8.3,
+    "oi_7d": -5.6,
+    "mom_7d": -1.8,
+    "vol_ratio": 0.38
    },
    {
     "pair": "DEXE/USDT:USDT",
     "coin": "DEXE",
     "funding": 0.005,
     "funding_note": "лонги платят шортам",
-    "long_share": 65.6,
+    "long_share": 66.4,
     "crowd": "толпа в лонгах",
-    "oi_1d": 10.8,
-    "oi_7d": 26.4,
-    "mom_7d": 3.0,
-    "vol_ratio": 0.62
+    "oi_1d": -4.0,
+    "oi_7d": 26.0,
+    "mom_7d": 5.1,
+    "vol_ratio": 0.71
    },
    {
     "pair": "WAL/USDT:USDT",
     "coin": "WAL",
     "funding": 0.005,
     "funding_note": "лонги платят шортам",
-    "long_share": 52.7,
+    "long_share": 52.6,
     "crowd": "ровно",
-    "oi_1d": -0.9,
-    "oi_7d": -0.9,
-    "mom_7d": 5.3,
-    "vol_ratio": 0.52
+    "oi_1d": -1.4,
+    "oi_7d": 0.4,
+    "mom_7d": 9.1,
+    "vol_ratio": 0.63
    },
    {
     "pair": "UMA/USDT:USDT",
     "coin": "UMA",
     "funding": 0.005,
     "funding_note": "лонги платят шортам",
-    "long_share": 64.1,
+    "long_share": 61.8,
     "crowd": "толпа в лонгах",
-    "oi_1d": 1.1,
-    "oi_7d": -62.5,
-    "mom_7d": -4.3,
-    "vol_ratio": 0.49
+    "oi_1d": -3.9,
+    "oi_7d": -44.4,
+    "mom_7d": 2.4,
+    "vol_ratio": 0.39
    },
    {
     "pair": "SOL/USDT:USDT",
     "coin": "SOL",
-    "funding": 0.0019,
+    "funding": 0.0067,
     "funding_note": "лонги платят шортам",
-    "long_share": 77.5,
+    "long_share": 77.2,
     "crowd": "толпа в лонгах",
-    "oi_1d": -2.0,
-    "oi_7d": -10.2,
-    "mom_7d": -1.8,
-    "vol_ratio": 0.81
+    "oi_1d": -0.7,
+    "oi_7d": 1.7,
+    "mom_7d": 3.8,
+    "vol_ratio": 0.8
    }
   ],
-  "fng": 8,
+  "fng": 10,
   "fng_note": "крайний страх",
-  "dvol": 68.1,
-  "dvol_z": 1.34
+  "dvol": 65.6,
+  "dvol_z": 1.16
  }
 }
