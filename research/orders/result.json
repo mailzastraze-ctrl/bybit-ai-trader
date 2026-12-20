@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20 05:36 UTC",
+ "generated": "2026-12-20 10:43 UTC",
  "end": "2026-12-14",
  "protocol": "research/orders/PROTOCOL.md",
  "summary": [
@@ -1845,7 +1845,7 @@
   ]
  },
  "forward": {
-  "days": 5.2,
+  "days": 5.4,
   "recipes": 3245,
   "frozen": "2026-12-15T00:00:00Z",
   "decide_days": 90,
@@ -1859,8 +1859,8 @@
   "blend": 627
  },
  "shadow": {
-  "generated": "2026-12-20T05:19:09.000Z",
-  "end": "2026-12-20T05:00:00.000Z",
+  "generated": "2026-12-20T09:45:04.149Z",
+  "end": "2026-12-20T09:00:00.000Z",
   "recipes": 3693,
   "counts": {
    "в тени": 1099,
@@ -1870,35 +1870,35 @@
   "groups": {
    "A": {
     "members": 50,
-    "ret": 0.21,
+    "ret": 0.17,
     "n": 38,
-    "open": 5,
+    "open": 8,
     "pf": 1.15,
-    "btc": -3.04
+    "btc": -2.65
    },
    "B": {
     "members": 25,
-    "ret": -0.1,
+    "ret": -0.21,
     "n": 12,
-    "open": 2,
+    "open": 3,
     "pf": 0.68,
-    "btc": -3.33
+    "btc": -2.95
    },
    "C": {
     "members": 10,
-    "ret": 0.31,
+    "ret": 0.34,
     "n": 10,
     "open": 1,
     "pf": 1.4,
-    "btc": -3.04
+    "btc": -2.65
    },
    "D": {
     "members": 3608,
     "ret": null,
-    "n": 1016,
-    "open": 343,
+    "n": 1051,
+    "open": 350,
     "pf": 0.44,
-    "btc": 1.45
+    "btc": 1.85
    }
   }
  }
