@@ -49,6 +49,43 @@ for (let g = 0; g <= NH; g++) alt[g + 1] = alt[g] + (cntR[g] ? sumR[g] / cntR[g]
 const btc = HR.get(BENCH);
 
 // ---------- one recipe ----------
+// one trade from a fixed entry; e = {sl, tp, tr, hold} (tp in stops of the recipe, tpDist – its price distance), stale: close after
+// 24 hours when the trade is not in profit
+function walk(x, y, f, k, i0, dir, t0, to, e) {
+  const {d, sg, atr, iv} = x, h = y.h;
+  const ep = h.o[i0] * (1 + dir * SLIP), dist = e.sl * atr[k], sl = ep - dir * dist;
+  const tp = e.tpDist > 0 ? ep + dir * e.tpDist * atr[k] : null;
+  let trail = e.tr > 0 ? ep - dir * e.tr * atr[k] : null, hi = ep, lo = ep, fund = 0, done = null;
+  const adverse = (px, lv) => dir > 0 ? px <= lv : px >= lv, fav = (px, lv) => dir > 0 ? px >= lv : px <= lv;
+  let i = i0, t = t0;
+  for (; t < to; t += H, i++) {
+    if (t > t0) {
+      fund += -dir * h.o[i] * f[i];
+      const q = (t - d.t[0]) / iv - 1;
+      if (Number.isInteger(q) && ((dir > 0 ? sg.longExit[q] : sg.shortExit[q]) || (e.hold > 0 && t - t0 >= e.hold * iv))) {
+        done = [h.o[i] * (1 - dir * SLIP), 'signal', t, FEE, t]; break; }
+      if (e.stale && t - t0 === D && dir * (h.o[i] - ep) <= 0) { done = [h.o[i] * (1 - dir * SLIP), 'signal', t, FEE, t]; break; }
+    }
+    const stop = trail === null ? sl : (dir > 0 ? Math.max(sl, trail) : Math.min(sl, trail)), o = h.o[i];
+    const bad = dir > 0 ? h.l[i] : h.h[i], good = dir > 0 ? h.h[i] : h.l[i], why = stop === sl ? 'stop' : 'trail';
+    if (adverse(o, stop)) { done = [o * (1 - dir * SLIP), why, t, FEE, t + H]; break; }
+    if (tp !== null && fav(o, tp)) { done = [o, 'tp', t, MAKER, t + H]; break; }
+    if (adverse(bad, stop)) { done = [stop * (1 - dir * SLIP), why, t + H, FEE, t + H]; hi = Math.max(hi, o); lo = Math.min(lo, o); break; }
+    if (tp !== null && fav(good, tp)) { done = [tp, 'tp', t + H, MAKER, t + H]; hi = Math.max(hi, tp); lo = Math.min(lo, tp); break; }
+    hi = Math.max(hi, h.h[i]); lo = Math.min(lo, h.l[i]);
+    const q = (t + H - d.t[0]) / iv - 1;
+    if (trail !== null && Number.isInteger(q) && Number.isFinite(atr[q])) {
+      const nx = dir > 0 ? hi - e.tr * atr[q] : lo + e.tr * atr[q]; trail = dir > 0 ? Math.max(trail, nx) : Math.min(trail, nx); }
+  }
+  if (!done) done = [h.c[i - 1] * (1 - dir * SLIP), 'open', to, FEE, to];
+  const [px, why, tx, fee, nextFree] = done, gross = dir * (px - ep) / ep;
+  return {t: t0, tx, dir, ep, px, dist: dist / ep, why, gross: 100 * gross, ret: 100 * (gross - FEE - fee * px / ep + fund / ep) / (1 + FEE),
+    mfe: dir * ((dir > 0 ? hi : lo) - ep) / dist, mae: dir * ((dir > 0 ? lo : hi) - ep) / dist, atr: 100 * atr[k] / ep, nextFree};
+}
+const plan = (e) => ({sl: e.sl, tr: e.tr > 0 ? e.tr : 0, hold: e.hold > 0 ? e.hold : 0, tpDist: e.tp > 0 ? e.tp * e.sl : 0});
+const VARIANTS = {noTrail: (p) => p.tr > 0 ? {...p, tr: 0} : null, halfStop: (p) => ({...p, sl: p.sl / 2}), wideStop: (p) => ({...p, sl: p.sl * 1.5}),
+  noTarget: (p) => p.tpDist > 0 ? {...p, tpDist: 0} : null, stale: (p) => ({...p, stale: true})};
+
 function trades(x, y, f, from, to) {
   const {d, sg, atr, iv, exits, first} = x, h = y.h, out = [];
   let free = Math.max(from, first);
@@ -59,36 +96,12 @@ function trades(x, y, f, from, to) {
     const l = sg.longEntry[k], s = sg.shortEntry[k];
     if ((!l && !s) || (l && s) || !(atr[k] > 0)) continue;
     const dir = l ? 1 : -1, i0 = (t0 - h.t[0]) / H; if (!Number.isInteger(i0) || i0 < 0 || i0 >= h.t.length) continue;
-    const ep = h.o[i0] * (1 + dir * SLIP), dist = exits.sl * atr[k], sl = ep - dir * dist;
-    const tp = exits.tp > 0 ? ep + dir * exits.tp * exits.sl * atr[k] : null;
-    let trail = exits.tr > 0 ? ep - dir * exits.tr * atr[k] : null, hi = ep, lo = ep, fund = 0, done = null;
-    const adverse = (px, lv) => dir > 0 ? px <= lv : px >= lv, fav = (px, lv) => dir > 0 ? px >= lv : px <= lv;
-    let i = i0, t = t0;
-    for (; t < to; t += H, i++) {
-      if (t > t0) {
-        fund += -dir * h.o[i] * f[i];
-        const q = (t - d.t[0]) / iv - 1;
-        if (Number.isInteger(q) && ((dir > 0 ? sg.longExit[q] : sg.shortExit[q]) || (exits.hold > 0 && t - t0 >= exits.hold * iv))) {
-          done = [h.o[i] * (1 - dir * SLIP), 'signal', t, FEE, t]; break; }
-      }
-      const stop = trail === null ? sl : (dir > 0 ? Math.max(sl, trail) : Math.min(sl, trail)), o = h.o[i];
-      const bad = dir > 0 ? h.l[i] : h.h[i], good = dir > 0 ? h.h[i] : h.l[i];
-      const why = stop === sl ? 'stop' : 'trail';
-      if (adverse(o, stop)) { done = [o * (1 - dir * SLIP), why, t, FEE, t + H]; break; }
-      if (tp !== null && fav(o, tp)) { done = [o, 'tp', t, MAKER, t + H]; break; }
-      if (adverse(bad, stop)) { done = [stop * (1 - dir * SLIP), why, t + H, FEE, t + H]; hi = Math.max(hi, h.o[i]); lo = Math.min(lo, h.o[i]); break; }
-      if (tp !== null && fav(good, tp)) { done = [tp, 'tp', t + H, MAKER, t + H]; hi = Math.max(hi, tp); lo = Math.min(lo, tp); break; }
-      hi = Math.max(hi, h.h[i]); lo = Math.min(lo, h.l[i]);
-      const q = (t + H - d.t[0]) / iv - 1;
-      if (trail !== null && Number.isInteger(q) && Number.isFinite(atr[q])) {
-        const nx = dir > 0 ? hi - exits.tr * atr[q] : lo + exits.tr * atr[q]; trail = dir > 0 ? Math.max(trail, nx) : Math.min(trail, nx); }
-    }
-    if (!done) { if (to < END) break; done = [h.c[i - 1] * (1 - dir * SLIP), 'open', to, FEE, to]; }
-    const [px, why, tx, fee, nextFree] = done, gross = dir * (px - ep) / ep;
-    out.push({t: t0, tx, dir, ep, px, dist: dist / ep, why, gross: 100 * gross,
-      ret: 100 * (gross - FEE - fee * px / ep + fund / ep) / (1 + FEE),
-      mfe: dir * ((dir > 0 ? hi : lo) - ep) / dist, mae: dir * ((dir > 0 ? lo : hi) - ep) / dist, atr: 100 * atr[k] / ep});
-    free = nextFree;
+    const p = plan(exits), z = walk(x, y, f, k, i0, dir, t0, to, p);
+    if (z.why === 'open' && to < END) break;
+    // the paired variants look past the freeze hour up to the last candle: same entry, other exits (history only: complete trades)
+    for (const [n, mod] of Object.entries(VARIANTS)) { const e = mod(p), v = e && walk(x, y, f, k, i0, dir, t0, END, e); z[n] = v && v.why !== 'open' ? v.ret : NaN; }
+    out.push(z);
+    free = z.nextFree;
   }
   return out;
 }
@@ -96,7 +109,7 @@ function trades(x, y, f, from, to) {
 // ---------- features ----------
 const COLS = ['rec', 'coin', 'phase', 't', 'tx', 'dir', 'ret', 'gross', 'why', 'dist', 'mfe', 'mae', 'mkt', 'btcIn', 'after24',
   'volRatio', 'btcVolRatio', 'atr', 'btc1', 'btc7', 'btc30', 'coin1', 'coin7', 'coin30', 'breadth1', 'breadth7', 'volume', 'funding',
-  'liq', 'range30', 'eff7', 'btcEff7', 'crowd'];
+  'liq', 'range30', 'eff7', 'btcEff7', 'crowd', 'noTrail', 'halfStop', 'wideStop', 'noTarget', 'stale'];
 const WHY = ['stop', 'trail', 'tp', 'signal', 'open'];
 function features(pair, y, fund, z) {
   const i = (z.t - y.h.t[0]) / H, g = y.off + i, b = g - btc.off, d = z.dir, j = (z.tx - y.h.t[0]) / H, gx = Math.round((z.tx - T0) / H);

@@ -49,6 +49,129 @@ def stats(ret):
             "avgLoss": r(ret[ret <= 0].mean()) if (ret <= 0).any() else None}
 
 
+def mean_t(v, g):
+    """Mean and its t with errors clustered by g."""
+    ok = np.isfinite(v)
+    v, g = v[ok], g[ok]
+    if len(v) < 20:
+        return {"n": int(len(v)), "mean": r(v.mean()) if len(v) else None, "t": None}
+    _, i = np.unique(g, return_inverse=True)
+    s = np.bincount(i, v - v.mean())
+    se = np.sqrt((s ** 2).sum() * len(s) / max(len(s) - 1, 1)) / len(v)
+    return {"n": int(len(v)), "mean": r(v.mean()), "t": r(v.mean() / se, 2) if len(s) > 2 and se > 0 else None}
+
+
+def second(out, c, ev, ep, week, edir, uk, inv, closed, period, recs, rec, names, meta):
+    """The second step of the protocol."""
+    R = c["ret"] / (100 * c["dist"])
+    n_ev = len(uk)
+    evR = np.bincount(inv, R[closed], minlength=n_ev) / np.bincount(inv, minlength=n_ev)
+    s0 = ep == 0
+    # 1. size or edge: R and PF in the same fifths
+    out["bins2"] = {}
+    for k in ("volume", "volRatio", "atr", "eff7", "crowd"):
+        cuts = np.nanquantile(ev[k][s0], [.2, .4, .6, .8])
+        b = np.where(np.isfinite(ev[k]), np.searchsorted(cuts, ev[k], side="right"), -1)
+        row = {}
+        for i, n in enumerate(names):
+            m = ep == i
+            q = m & ((b == 0) | (b == 4))
+            d, t, _ = cluster(np.clip(evR[q], -3, 6), (b[q] == 4).astype(float), week[q])
+            row[n] = {"R": [r(evR[m & (b == j)].mean()) if (m & (b == j)).any() else None for j in range(5)],
+                      "pf": [stats(ev["ret"][m & (b == j)]).get("pf") for j in range(5)], "diffR": r(d), "t": r(t, 2)}
+        out["bins2"][k] = row
+    # 2. volume × volatility, thirds
+    cv, cs = np.nanquantile(ev["volume"][s0], [1 / 3, 2 / 3]), np.nanquantile(ev["volRatio"][s0], [1 / 3, 2 / 3])
+    bv, bs = np.searchsorted(cv, ev["volume"], side="right"), np.searchsorted(cs, ev["volRatio"], side="right")
+    ok = np.isfinite(ev["volume"]) & np.isfinite(ev["volRatio"])
+    out["double"] = {n: [[[int((ok & (ep == i) & (bv == a) & (bs == b)).sum()), *(
+        lambda x: (r(x.mean()), r(100 * (x > 0).mean(), 1)) if len(x) else (None, None))(ev["ret"][ok & (ep == i) & (bv == a) & (bs == b)])]
+        for b in range(3)] for a in range(3)] for i, n in enumerate(names)}
+    # 3. the quiet market: both below their medians of the search period
+    mv, ms = float(np.nanmedian(ev["volume"][s0])), float(np.nanmedian(ev["volRatio"][s0]))
+    out["quiet"] = {"volume": r(mv, 4), "volRatio": r(ms, 4)}
+
+    def split(y, q, g, label):
+        a, b = y[q], y[~q]
+        d, t, w = cluster(y, (~q).astype(float), g)
+        return {"quiet": stats(a), "rest": stats(b), "diff": r(d), "t": r(t, 2), "weeks": w, "label": label}
+    qe = (ev["volume"] < mv) & (ev["volRatio"] < ms)
+    for i, n in enumerate(names):
+        m = (ep == i) & ok
+        out["quiet"][n] = split(ev["ret"][m], qe[m], week[m], "все рецепты")
+        for s_, nm in ((1, "long"), (-1, "short")):
+            q = m & (edir == s_)
+            out["quiet"][n][nm] = {k: v for k, v in split(ev["ret"][q], qe[q], week[q], nm).items() if k in ("diff", "t")}
+    roster = np.array([x["group"] == "C" for x in recs])[rec]
+    cand = np.array([bool(x["rule"]) for x in recs])[rec]
+    qt = (c["volume"] < mv) & (c["volRatio"] < ms)
+    okt = np.isfinite(c["volume"]) & np.isfinite(c["volRatio"])
+    wt = np.floor((np.floor(c["t"] / D) + 3) / 7)
+    out["quiet"]["roster"], out["quiet"]["roster_each"], out["quiet"]["roster_quarters"] = {}, {}, []
+    for i, n in enumerate(names):
+        m = closed & roster & okt & (period == i)
+        out["quiet"]["roster"][n] = split(c["ret"][m], qt[m], wt[m], "состав демо")
+    mh = closed & roster & okt & (period < 2)
+    out["quiet"]["roster"]["history"] = split(c["ret"][mh], qt[mh], wt[mh], "состав демо, вся история")
+    for j in np.unique(rec[mh]):
+        m = mh & (rec == j)
+        z = split(c["ret"][m], qt[m], wt[m], recs[j]["pair"].split("/")[0])
+        out["quiet"]["roster_each"][z["label"]] = z
+    quarter = np.array([int(np.datetime64(int(t), "ms").astype("datetime64[M]").astype(int)) // 3 for t in c["t"]])
+    for q in np.unique(quarter[mh]):
+        m = mh & (quarter == q)
+        if qt[m].sum() >= 5 and (~qt[m]).sum() >= 5:
+            out["quiet"]["roster_quarters"].append([f"{1970 + q // 4}-Q{q % 4 + 1}", int(qt[m].sum()), r(c["ret"][m & qt].mean()), int((~qt[m]).sum()), r(c["ret"][m & ~qt].mean())])
+    mq = np.array([int(np.datetime64(int(d), "D").astype("datetime64[M]").astype(int)) for d in uk[:, 2]])
+    out["quiet"]["months"] = [[str(np.datetime64(int(x), "M")), int((ok & qe & (mq == x) & (ep < 2)).sum()), r(ev["ret"][ok & qe & (mq == x) & (ep < 2)].mean()),
+                              int((ok & ~qe & (mq == x) & (ep < 2)).sum()), r(ev["ret"][ok & ~qe & (mq == x) & (ep < 2)].mean())]
+                             for x in np.unique(mq[ep < 2]) if (ok & qe & (mq == x) & (ep < 2)).sum() >= 30 and (ok & ~qe & (mq == x) & (ep < 2)).sum() >= 30]
+    # share of quiet entries by week: was the last week unusually quiet?
+    out["quiet"]["share"] = {n: r(100 * qe[ok & (ep == i)].mean(), 1) for i, n in enumerate(names)}
+    dm = [(z["pnl"], z.get("volume"), z.get("volRatio"), z["id"]) for z in meta["demo"]]
+    out["quiet"]["demo"] = {"quiet": [x[3] for x in dm if x[1] < mv and x[2] < ms], "rest": [x[3] for x in dm if not (x[1] < mv and x[2] < ms)],
+                            "pnl_quiet": r(sum(x[0] for x in dm if x[1] < mv and x[2] < ms), 2), "pnl_rest": r(sum(x[0] for x in dm if not (x[1] < mv and x[2] < ms)), 2)}
+    # 4. market or strategy
+    out["alpha"] = {}
+    for i, n in enumerate(names):
+        for label, m in (("все", ep == i), ("лонги", (ep == i) & (edir == 1)), ("шорты", (ep == i) & (edir == -1))):
+            m = m & np.isfinite(ev["mkt"])
+            if m.sum() < 50:
+                continue
+            y, x = ev["ret"][m], ev["mkt"][m]
+            b, _, _ = cluster(y, x, week[m])
+            z = mean_t(y - b * x, week[m])
+            out["alpha"].setdefault(label, {})[n] = {"beta": r(b), "alpha": z["mean"], "t": z["t"], "raw": r(y.mean()), "mkt": r(x.mean()),
+                                                     "r2": r(np.corrcoef(x, y)[0, 1] ** 2)}
+    for label, sel in (("состав демо", roster), ("кандидаты по истории", cand)):
+        for i, n in enumerate(names):
+            m = closed & sel & (period == i) & np.isfinite(c["mkt"])
+            if m.sum() < 8:
+                continue
+            y, x = c["ret"][m], c["mkt"][m]
+            b = np.polyfit(x, y, 1)[0]
+            z = mean_t(y - b * x, wt[m])
+            out["alpha"].setdefault(label, {})[n] = {"beta": r(b), "alpha": z["mean"], "t": z["t"], "raw": r(y.mean()), "mkt": r(x.mean()), "n": int(m.sum())}
+    # 5. other exits from the same entries (paired)
+    out["exits"] = {}
+    for k in ("noTrail", "halfStop", "wideStop", "noTarget", "stale"):
+        row = {}
+        for label, sel in (("все", np.ones(len(rec), bool)), ("состав", roster)):
+            for i, n in enumerate(names):
+                m = closed & sel & (period == i) & np.isfinite(c[k])
+                if not m.any():
+                    continue
+                kk = np.stack([c["coin"][m], c["dir"][m], np.floor(c["t"][m] / D)], 1)
+                u, iv = np.unique(kk, axis=0, return_inverse=True)
+                iv = iv.ravel()
+                nn = np.bincount(iv)
+                base, var = np.bincount(iv, c["ret"][m]) / nn, np.bincount(iv, c[k][m]) / nn
+                z = mean_t(var - base, np.floor((u[:, 2] + 3) / 7))
+                row.setdefault(label, {})[n] = {"n": z["n"], "base": r(base.mean()), "variant": r(var.mean()), "diff": z["mean"], "t": z["t"],
+                                                "basePf": stats(base)["pf"], "variantPf": stats(var)["pf"]}
+        out["exits"][k] = row
+
+
 def main(src, dst, fwd_dst):
     meta = json.loads((src / "meta.json").read_text())
     cols = meta["cols"]
@@ -170,7 +293,7 @@ def main(src, dst, fwd_dst):
                 _, gi = np.unique(wk, return_inverse=True)
                 sm = np.bincount(gi, e - e.mean())
                 se = np.sqrt((sm ** 2).sum()) / len(e)
-                z["after24"][x] = {"n": len(e), "R": r(e.mean()), "t": r(e.mean() / se, 2) if se > 0 else None, "back": r(100 * (e > 0).mean(), 1)}
+                z["after24"][x] = {"n": len(e), "R": r(e.mean()), "t": r(e.mean() / se, 2) if se > 0 and len(sm) > 2 else None, "back": r(100 * (e > 0).mean(), 1)}
         mm = ep == i
         for q in ("mkt", "btcIn"):
             s = mm & np.isfinite(ev[q])
@@ -194,6 +317,7 @@ def main(src, dst, fwd_dst):
         out["model"][n] = {"bins": [r(ev["ret"][m & (b == q)].mean()) if (m & (b == q)).any() else None for q in range(5)],
                            "n": [int((m & (b == q)).sum()) for q in range(5)], "diff": r(d), "t": r(t, 2)}
 
+    second(out, c, ev, ep, week, edir, uk, inv, closed, period, recs, rec, names, meta)
     out["demo"] = meta["demo"]
     out["missingDemo"] = [z["id"] for z in meta["missingDemo"]]
     dst.write_text(json.dumps(out, ensure_ascii=False))
