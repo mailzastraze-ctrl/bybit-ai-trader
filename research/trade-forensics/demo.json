@@ -1,0 +1,264 @@
+[
+{
+"id": 85,
+"sid": "uni-eb93b51347",
+"pair": "MNT/USDT:USDT",
+"dir": -1,
+"close": "2026-12-04T22:47:01Z",
+"pnl": 1426.48,
+"margin": null,
+"reason": "take_profit"
+},
+{
+"id": 86,
+"sid": "owner-uma-2h-bb20-275",
+"pair": "UMA/USDT:USDT",
+"dir": 1,
+"close": "2026-12-05T12:55:00Z",
+"pnl": -1311.64,
+"margin": null,
+"reason": "managed_stop"
+},
+{
+"id": 87,
+"sid": "uni-24e16294f2",
+"pair": "CAKE/USDT:USDT",
+"dir": 1,
+"close": "2026-12-14T22:47:15Z",
+"pnl": 1355.75,
+"margin": 14.72,
+"reason": "stoploss_on_exchange"
+},
+{
+"id": 88,
+"sid": "uni-d41eea121d",
+"pair": "ATH/USDT:USDT",
+"dir": 1,
+"close": "2026-12-07T08:55:57Z",
+"pnl": 3234.92,
+"margin": 35.11,
+"reason": "take_profit"
+},
+{
+"id": 89,
+"sid": "uni-2aa1811082",
+"pair": "ZEC/USDT:USDT",
+"dir": -1,
+"close": "2026-12-17T19:18:38Z",
+"pnl": 2882.8,
+"margin": 55.46,
+"reason": "stoploss_on_exchange"
+},
+{
+"id": 90,
+"sid": "uni-eb93b51347",
+"pair": "MNT/USDT:USDT",
+"dir": -1,
+"close": "2026-12-08T20:00:00Z",
+"pnl": -916.35,
+"margin": -17.6,
+"reason": "exit_signal"
+},
+{
+"id": 91,
+"sid": "uni-eb93b51347",
+"pair": "MNT/USDT:USDT",
+"dir": -1,
+"close": "2026-12-09T08:00:00Z",
+"pnl": -778.43,
+"margin": -15.2,
+"reason": "exit_signal"
+},
+{
+"id": 92,
+"sid": "uni-5f012907f0",
+"pair": "UMA/USDT:USDT",
+"dir": -1,
+"close": "2026-12-10T16:00:03Z",
+"pnl": 5255.24,
+"margin": 94.75,
+"reason": "exit_signal"
+},
+{
+"id": 93,
+"sid": "uni-eb93b51347",
+"pair": "MNT/USDT:USDT",
+"dir": -1,
+"close": "2026-12-11T10:00:00Z",
+"pnl": -461.11,
+"margin": -7.6,
+"reason": "exit_signal"
+},
+{
+"id": 94,
+"sid": "uni-70ec7b4d36",
+"pair": "OG/USDT:USDT",
+"dir": -1,
+"close": "2026-12-11T17:11:00Z",
+"pnl": -712.34,
+"margin": -14.1,
+"reason": "stoploss_on_exchange"
+},
+{
+"id": 95,
+"sid": "uni-eb93b51347",
+"pair": "MNT/USDT:USDT",
+"dir": -1,
+"close": "2026-12-12T00:00:00Z",
+"pnl": -412.67,
+"margin": -6.9,
+"reason": "exit_signal"
+},
+{
+"id": 96,
+"sid": "uni-eb93b51347",
+"pair": "MNT/USDT:USDT",
+"dir": -1,
+"close": "2026-12-12T15:13:00Z",
+"pnl": -2179.99,
+"margin": -36.89,
+"reason": "stoploss_on_exchange"
+},
+{
+"id": 97,
+"sid": "demo-year-wal-v1",
+"pair": "WAL/USDT:USDT",
+"dir": -1,
+"close": "2026-12-14T16:00:15Z",
+"pnl": -196.46,
+"margin": -6.96,
+"reason": "exit_signal"
+},
+{
+"id": 98,
+"sid": "demo-year-sign-v1",
+"pair": "SIGN/USDT:USDT",
+"dir": 1,
+"close": "2026-12-13T13:00:08Z",
+"pnl": 248.61,
+"margin": 5.12,
+"reason": "exit_signal"
+},
+{
+"id": 99,
+"sid": "uni-eb93b51347",
+"pair": "MNT/USDT:USDT",
+"dir": -1,
+"close": "2026-12-15T10:00:14Z",
+"pnl": 1283.43,
+"margin": 24.69,
+"reason": "exit_signal"
+},
+{
+"id": 100,
+"sid": "demo-year-core-v1",
+"pair": "CORE/USDT:USDT",
+"dir": -1,
+"close": "2026-12-15T17:31:12Z",
+"pnl": 610.8,
+"margin": 9.99,
+"reason": "stoploss_on_exchange"
+},
+{
+"id": 101,
+"sid": "demo-year-dexe-v1",
+"pair": "DEXE/USDT:USDT",
+"dir": -1,
+"close": "2026-12-15T06:41:26Z",
+"pnl": 127.51,
+"margin": 44.09,
+"reason": "take_profit"
+},
+{
+"id": 103,
+"sid": "demo-year-sign-v1",
+"pair": "SIGN/USDT:USDT",
+"dir": 1,
+"close": "2026-12-15T08:05:14Z",
+"pnl": -879.02,
+"margin": -18.1,
+"reason": "stoploss_on_exchange"
+},
+{
+"id": 104,
+"sid": "uni-eb93b51347",
+"pair": "MNT/USDT:USDT",
+"dir": -1,
+"close": "2026-12-16T12:00:07Z",
+"pnl": -210.76,
+"margin": -3.9,
+"reason": "exit_signal"
+},
+{
+"id": 106,
+"sid": "demo-year-wal-v1",
+"pair": "WAL/USDT:USDT",
+"dir": -1,
+"close": "2026-12-16T12:00:07Z",
+"pnl": 253.48,
+"margin": 9.47,
+"reason": "exit_signal"
+},
+{
+"id": 107,
+"sid": "uni-eb93b51347",
+"pair": "MNT/USDT:USDT",
+"dir": -1,
+"close": "2026-12-17T10:00:04Z",
+"pnl": -1372.2,
+"margin": -25.52,
+"reason": "exit_signal"
+},
+{
+"id": 108,
+"sid": "demo-year-sign-v1",
+"pair": "SIGN/USDT:USDT",
+"dir": -1,
+"close": "2026-12-18T00:01:37Z",
+"pnl": 540.51,
+"margin": 11.13,
+"reason": "exit_signal"
+},
+{
+"id": 109,
+"sid": "uni-eb93b51347",
+"pair": "MNT/USDT:USDT",
+"dir": -1,
+"close": "2026-12-18T18:00:02Z",
+"pnl": -1390.09,
+"margin": -23.03,
+"reason": "exit_signal"
+},
+{
+"id": 102,
+"sid": "atlas-sol-eff8-v1",
+"pair": "SOL/USDT:USDT",
+"dir": -1,
+"open": "2026-12-15T03:45:05Z",
+"close": "2026-12-15T22:30:15Z",
+"ep": 55.24,
+"px": 55.76,
+"pnl": -377.38,
+"margin": -7.12,
+"reason": "time_exit",
+"why": "signal",
+"direct": true,
+"sl": 5.7
+},
+{
+"id": 105,
+"sid": "atlas-sol-eff8-v1",
+"pair": "SOL/USDT:USDT",
+"dir": -1,
+"open": "2026-12-16T01:30:04Z",
+"close": "2026-12-16T20:15:07Z",
+"ep": 55.09,
+"px": 53.89,
+"pnl": 780.47,
+"margin": 14.52,
+"reason": "time_exit",
+"why": "signal",
+"direct": true,
+"sl": 5.7
+}
+]

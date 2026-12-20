@@ -1,0 +1,45 @@
+name: trade-forensics
+# Owner, 20.12.2026: «все сделки, что выигрышные, проанализируй, почему они выигрышные … Все, что проигрышные, проанализируй, почему
+# они проигрышные» (research/trade-forensics/PROTOCOL.md). Every trade of the shadow book and of the demo with the candles around
+# it: reads the native candles the latest shadow-book run already downloaded (no exchange requests). Research only.
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/trade-forensics-*']
+    paths: ['research/trade-forensics/**', '.github/workflows/trade-forensics.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: trade-forensics-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy scikit-learn
+      - name: Candles and record of the latest shadow run
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p work/native
+          RUN=$(gh run list -R "$GITHUB_REPOSITORY" --workflow shadow-book.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          echo "shadow run $RUN"
+          gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n shadow-inventory -D work
+          for s in 0 1 2 3 4 5 6 7; do gh run download "$RUN" -R "$GITHUB_REPOSITORY" -n shadow-native-$s -D work/native; done
+          git fetch -q --no-tags --depth=200 origin main
+          SHA=$(git log FETCH_HEAD --format=%H --grep "shadow-book: run $RUN" -1)
+          git show "$SHA:research/shadow-book/state.json" > work/state.json
+      - run: node --max-old-space-size=12000 research/trade-forensics/forensics.js work work/state.json work/out
+      - run: python research/trade-forensics/analyze.py work/out research/trade-forensics/result.json research/trade-forensics/forward.json
+      - name: Commit the result to this branch
+        run: |
+          git config user.name "aitrader-research-lab"; git config user.email "aitrader-research-lab@users.noreply.github.com"
+          git add research/trade-forensics/result.json research/trade-forensics/forward.json
+          git commit -q -m "trade-forensics: run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3; do git pull -q --rebase origin "${{ github.ref_name }}" && git push -q origin "HEAD:${{ github.ref_name }}" && break; sleep 4; done
