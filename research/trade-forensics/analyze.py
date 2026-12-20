@@ -172,6 +172,61 @@ def second(out, c, ev, ep, week, edir, uk, inv, closed, period, recs, rec, names
         out["exits"][k] = row
 
 
+def third(out, c, closed, period, recs, rec, names, fam):
+    """The third step: what a strategy earns itself, without the market."""
+    own, hedged = c["ret"] - c["mkt"], c["ret"] - c["btcIn"] - .11
+    day, wk = np.floor(c["t"] / D), np.floor((np.floor(c["t"] / D) + 3) / 7)
+    ok = closed & np.isfinite(own) & np.isfinite(hedged)
+
+    def grp(sel):
+        row = {}
+        for i, n in enumerate(names):
+            m = ok & sel & (period == i)
+            if m.sum() < 5:
+                continue
+            kk = np.stack([c["coin"][m], c["dir"][m], day[m]], 1)
+            u, iv = np.unique(kk, axis=0, return_inverse=True)
+            iv = iv.ravel()
+            nn, g = np.bincount(iv), np.floor((u[:, 2] + 3) / 7)
+            row[n] = {}
+            for nm, v in (("ret", c["ret"]), ("own", own), ("hedged", hedged)):
+                e = np.bincount(iv, v[m]) / nn
+                z = mean_t(e, g)
+                row[n][nm] = {**z, "pf": stats(e)["pf"], "win": stats(e)["win"], "sd": r(e.std(), 2)}
+        return row
+    side, roster = c["dir"], np.array([x["group"] == "C" for x in recs])[rec]
+    out["own"] = {"все": grp(np.ones(len(rec), bool)), "лонги": grp(side == 1), "шорты": grp(side == -1), "состав": grp(roster),
+                  "состав, лонги": grp(roster & (side == 1)), "состав, шорты": grp(roster & (side == -1))}
+    for f in sorted(set(fam)):
+        out["own"][f], out["own"][f + ", лонги"], out["own"][f + ", шорты"] = grp(fam == f), grp((fam == f) & (side == 1)), grp((fam == f) & (side == -1))
+    # every recipe
+    order = np.argsort(rec, kind="stable")
+    cut = np.searchsorted(rec[order], np.arange(len(recs) + 1))
+    rows, acc = [], {"🟢": [], "🟡": [], "🔴": []}
+    for j, x in enumerate(recs):
+        q = order[cut[j]:cut[j + 1]]
+        q = q[ok[q]]
+        a, b, f = (q[period[q] == i] for i in range(3))
+        z = mean_t(own[b], wk[b])
+        sa, sb = stats(c["ret"][a]), stats(c["ret"][b])
+        good = len(a) and len(b) >= 20 and sa["mean"] > 0 and sb["mean"] > 0 and (z["t"] or 0) >= 2
+        bad = len(b) and (sb["mean"] <= 0 or z["mean"] <= 0)
+        v = "🟢" if good else "🔴" if bad else "🟡"
+        if len(f):
+            acc[v].append((float(c["ret"][f].mean()), float(own[f].mean()), int(c["coin"][f][0])))
+        rows.append({"id": x["id"], "pair": x["pair"], "group": x["group"], "strategy": x["strategy"], "timeframe": x["timeframe"], "params": x["params"],
+                     "v": v, "rule": x["rule"], "search": [sa["n"], sa.get("mean"), sa.get("pf")], "check": [sb["n"], sb.get("mean"), sb.get("pf"), sb.get("win")],
+                     "own": [z["mean"], z["t"]], "short": r((c["dir"][b] == -1).mean(), 2) if len(b) else None, "forward": [int(len(f)), r(c["ret"][f].sum()) if len(f) else 0, r(own[f].sum()) if len(f) else 0]})
+    out["recipes"] = rows
+    out["verdicts"] = {}
+    for v, lst in acc.items():
+        t = np.array(lst) if lst else np.zeros((0, 3))
+        n = sum(x["v"] == v for x in rows)
+        out["verdicts"][v] = {"recipes": n, "traded": len(t), "ret": r(t[:, 0].mean()) if len(t) else None, "own": r(t[:, 1].mean()) if len(t) else None,
+                              "coin_t": mean_t(t[:, 0], t[:, 2])["t"] if len(t) else None, "own_t": mean_t(t[:, 1], t[:, 2])["t"] if len(t) else None,
+                              "positive": r(100 * (t[:, 0] > 0).mean(), 1) if len(t) else None}
+
+
 def main(src, dst, fwd_dst):
     meta = json.loads((src / "meta.json").read_text())
     cols = meta["cols"]
@@ -318,6 +373,7 @@ def main(src, dst, fwd_dst):
                            "n": [int((m & (b == q)).sum()) for q in range(5)], "diff": r(d), "t": r(t, 2)}
 
     second(out, c, ev, ep, week, edir, uk, inv, closed, period, recs, rec, names, meta)
+    third(out, c, closed, period, recs, rec, names, fam)
     out["demo"] = meta["demo"]
     out["missingDemo"] = [z["id"] for z in meta["missingDemo"]]
     dst.write_text(json.dumps(out, ensure_ascii=False))
