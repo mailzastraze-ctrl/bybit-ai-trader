@@ -7,7 +7,7 @@
 // истории и контроль), список «Выдвинуты», самопроверка по месяцам, фильтры по статусу и поиск по монете.
 (() => {
   const RAW = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/main/research/shadow-book/";
-  const pageSize = () => matchMedia("(max-width:680px)").matches ? 20 : 100;
+  const pageSize = () => typeof matchMedia === "function" && matchMedia("(max-width:680px)").matches ? 20 : 100;
   const X = {book: null, st: null, at: 0, sig: "", group: "", status: "", q: "", limit: pageSize(), open: new Set(), sort: {col: 6, dir: -1}, fetchFailed: false, loading: false};
   const SORT_KEY = "pult.shadow.global-sort.v1";
   try {
