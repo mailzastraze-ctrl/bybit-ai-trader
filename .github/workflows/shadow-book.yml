@@ -74,7 +74,7 @@ jobs:
             if [ -f research/stability/pool-all.json ] && ! grep -q '"group": "B"' research/shadow-book/book.json; then
               python3 research/shadow-book/freeze.py B
             fi
-            python3 research/shadow-book/freeze.py D
+            python3 research/shadow-book/freeze.py C D
             git add research/shadow-book/book.json
             if git diff --cached --quiet; then exit 0; fi
             git commit -q -m "shadow-book: append frozen recipes [skip ci]"
@@ -157,10 +157,6 @@ jobs:
           miss = [p for p in mine if not ok(p)]
           pathlib.Path("work/retry-pairs.json").write_text(json.dumps(miss))
           print("MISSING after pass", miss)
-          for p in miss:
-              pre = p.replace("/", "_").replace(":", "_") + "__"
-              for f in pathlib.Path("work/native").glob(pre + "*.json"):
-                  f.unlink()
           PY
             [ "$(cat work/retry-pairs.json)" = "[]" ] && break
             sleep 30

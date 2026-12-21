@@ -29,7 +29,7 @@ from freqtrade.strategy import (
 
 from aitrader import indicators as ta
 from aitrader import oi as oimod
-from aitrader import reconcile, tradfi
+from aitrader import demo_risk, reconcile, tradfi
 from aitrader.families import (
     EXIT_PARAMS,
     MARKET_PAIR,
@@ -118,9 +118,11 @@ class AIBase(IStrategy):
         t = self._open_trade(pair)
         if t is None or not t.enter_tag or t.enter_tag.startswith(EXEC_TEST_TAG):
             return None
-        if t.enter_tag in {s.id for s in sleeves}:
+        own = self.sleeve_for_trade(t)
+        current = next((s for s in sleeves if s.id == t.enter_tag), None)
+        if current and own and (current.family, current.params, current.timeframe) == (own.family, own.params, own.timeframe):
             return None
-        return self.sleeve_for_trade(t)
+        return own
 
     def entries_paused(self) -> bool:
         return False
@@ -161,7 +163,7 @@ class AIBase(IStrategy):
         if sleeve is not None and not old.get("sleeve"):  # written once: the plan at entry
             new["sleeve"] = {"id": sleeve.id, "family": sleeve.family, "params": sleeve.params,
                              "timeframe": sleeve.timeframe, "sides": list(sleeve.sides),
-                             "leverage": sleeve.leverage, "pairs": [], "stage": "closing", "risk": 0.0}
+                             "leverage": sleeve.leverage, "pairs": [], "stage": sleeve.stage, "risk": sleeve.risk}
         if atr is not None and not old.get("atr"):
             new["atr"] = float(atr)
         if new == old:
@@ -357,11 +359,15 @@ class AIBase(IStrategy):
                 return inf
             k = tfm // bm
             b = base[["date", "open", "high", "low", "close", "volume"]].tail(k * 3).copy()
+            b = b.sort_values("date")
+            b = b[~b["date"].duplicated(keep=False)]
+            b = b[b["date"] == b["date"].dt.floor(f"{bm}min")]
             b["p"] = b["date"].dt.floor(f"{tfm}min")
             agg = b.groupby("p").agg(open=("open", "first"), high=("high", "max"), low=("low", "min"),
                                      close=("close", "last"), volume=("volume", "sum"), n=("date", "count"),
-                                     last=("date", "max"))
-            agg = agg[(agg["n"] == k) & (agg["last"] == agg.index + pd.Timedelta(minutes=tfm - bm))]
+                                     last=("date", "max"), first=("date", "min"))
+            agg = agg[(agg["n"] == k) & (agg["first"] == agg.index)
+                      & (agg["last"] == agg.index + pd.Timedelta(minutes=tfm - bm))]
             if agg.empty:
                 return inf
             out = inf.reset_index(drop=True)
@@ -370,8 +376,8 @@ class AIBase(IStrategy):
                 hit = out.index[out["date"] == when]
                 if len(hit):
                     i = hit[-1]
-                    old = [float(out.at[i, c]) for c in ("open", "high", "low", "close")]
-                    new = [float(r[c]) for c in ("open", "high", "low", "close")]
+                    old = [float(out.at[i, c]) for c in ("open", "high", "low", "close", "volume")]
+                    new = [float(r[c]) for c in ("open", "high", "low", "close", "volume")]
                     if all(abs(a - b) <= 1e-9 * max(1.0, abs(b)) for a, b in zip(old, new, strict=True)):
                         continue
                     for c in ("open", "high", "low", "close", "volume"):
@@ -510,6 +516,8 @@ class AIBase(IStrategy):
         held = self._open_tag(metadata["pair"]) if self._live() else None
         free = pd.Series(True, index=dataframe.index)  # rows not yet claimed by a higher-priority sleeve
         for i, sleeve in enumerate(sleeves):
+            if exit_only is not None and exit_only.id == sleeve.id:
+                continue  # frozen plan owns this open trade; do not overwrite its exit columns
             res = self._sleeve_signals(dataframe, metadata["pair"], sleeve, cols)
             if res is None:
                 continue
@@ -677,8 +685,15 @@ class AIBase(IStrategy):
                 # stop as it is until the strategy's candles are there
                 return None
             row = signal_row(df, trade.open_date_utc, self._tf_min)
+            if row is not None and self._live() and not exec_test:
+                expected = pd.Timestamp(trade.open_date_utc).floor(f"{self._tf_min}min") - pd.Timedelta(minutes=self._tf_min)
+                if pd.Timestamp(row["date"]) != expected:
+                    return None
             if row is None or pd.isna(row.get(col)) or row[col] <= 0:
-                if df is None or df.empty or pd.isna(df[col].iloc[-1]):
+                if self._live() and not exec_test:
+                    # Never replace a missing historical entry ATR by today's ATR.
+                    return None
+                if df is None or df.empty or col not in df or pd.isna(df[col].iloc[-1]):
                     return None
                 atr = float(df[col].iloc[-1])
             else:
@@ -1017,11 +1032,16 @@ class AIBase(IStrategy):
         self._note_market_limit(pair, amount)
         count = self._equal_margin_pair_count()
         if count is not None:
-            # This Demo experiment allocates one share of wallet collateral to each admitted
-            # asset. A stop-risk or direction cap would veto that sizing for simultaneous signals.
             sleeve = self.sleeve_by_tag(pair, entry_tag) if entry_tag else None
             if not count or sleeve is None or side not in sleeve.sides:
                 return self._decline(entry_tag, pair, side, "inactive_pair")
+            cap = self._demo_order_cap(pair)
+            if cap is None or not demo_risk.positive(amount) or amount > cap:
+                return self._decline(entry_tag, pair, side, "market_qty_cap")
+            dist = self._demo_unit_risk(pair, sleeve, rate)
+            budget = self._demo_budget(pair, side, count, current_time)
+            if dist is None or budget <= 0 or amount * dist > budget * (1 + 1e-8):
+                return self._decline(entry_tag, pair, side, "demo_risk_budget")
             self._journal("cfm", entry_tag, pair, side, "accepted")
             return True
         cfg = self.config.get("aitrader", {})
@@ -1126,6 +1146,12 @@ class AIBase(IStrategy):
     def order_filled(self, pair: str, trade: Trade, order, current_time: datetime, **kwargs) -> None:
         if tradfi.is_tradfi(pair):
             self.__dict__.setdefault("_tradfi_attempts", {}).pop(pair, None)
+        if self._live() and getattr(order, "ft_order_side", None) == getattr(trade, "entry_side", None):
+            try:
+                self.sleeve_for_trade(trade)
+                self._ctx(pair, trade)
+            except Exception as e:  # noqa: BLE001
+                logger.warning("entry plan capture: %s", e)
 
     GUARD_STOP_FRAC = 0.25  # a stop this far away is Freqtrade's −30 % guard, not the strategy's stop
 
@@ -1181,12 +1207,71 @@ class AIBase(IStrategy):
     def _trade_stage(self, trade) -> str | None:
         """Lifecycle stage of the sleeve that owns an open trade (None if unknown/closing)."""
         try:
-            sl = self.sleeve_for_trade(trade)
+            sl = self.sleeve_by_tag(trade.pair, getattr(trade, "enter_tag", None)) or self.sleeve_for_trade(trade)
         except Exception:  # noqa: BLE001 – a lookup problem must never block or break entries
             return None
         return getattr(sl, "stage", None)
 
     # ------------------------------------------------------------------ sizing
+    def _demo_order_cap(self, pair: str) -> float | None:
+        try:
+            return demo_risk.order_cap(self.dp.market(pair))
+        except Exception:  # noqa: BLE001 – fail closed before submitting the order
+            return None
+
+    def _demo_unit_risk(self, pair: str, sleeve: Sleeve, rate: float) -> float | None:
+        try:
+            p = get_family(sleeve.family).normalize(sleeve.params)
+            df, _ = self.dp.get_analyzed_dataframe(pair, self.timeframe)
+            last = df.iloc[-1]
+            atr = demo_risk.positive(last.get(f"at:{sleeve.id}"))
+            return float(p["sl_atr"]) * atr + demo_risk.COST_BUFFER * rate if atr and rate > 0 else None
+        except Exception:  # noqa: BLE001
+            return None
+
+    def _demo_open_risk(self, t) -> float:
+        # Pending orders reserve exposure; an unknown stop never counts as zero risk.
+        rate = demo_risk.positive(getattr(t, "open_rate", None))
+        stake = demo_risk.positive(getattr(t, "stake_amount", None))
+        lev = demo_risk.positive(getattr(t, "leverage", None)) or 1.0
+        qty = demo_risk.positive(getattr(t, "amount", None))
+        if rate and stake:
+            qty = max(qty or 0.0, stake * lev / rate)
+        if not rate or not qty:
+            return float("inf")
+        stop = demo_risk.positive(getattr(t, "stop_loss", None))
+        if stop is None:
+            return qty * rate
+        dist = max(0.0, stop - rate if t.is_short else rate - stop)
+        return qty * (dist + demo_risk.COST_BUFFER * rate)
+
+    def _demo_returns(self, pair: str, now) -> pd.Series:
+        try:
+            return demo_risk.aligned_hourly_returns(self.dp.get_pair_dataframe(pair, "15m"), now)
+        except Exception:  # noqa: BLE001
+            return pd.Series(dtype=float)
+
+    def _demo_budget(self, pair: str, side: str, slots: int, now) -> float:
+        try:
+            equity = float(self.wallets.get_total_stake_amount())
+            cfg = self.config.get("aitrader", {})
+            positions = [(t, self._demo_open_risk(t)) for t in Trade.get_open_trades()]
+            same = [(t, r) for t, r in positions if bool(t.is_short) == (side == "short")]
+            if len(same) >= int(cfg.get("max_same_side", 40)):
+                return 0.0
+            cap = float(cfg.get("max_open_risk", .08))
+            side_cap = float(cfg.get("max_side_risk", .04))
+            remaining = demo_risk.max_entry_risk(equity, slots, sum(r for _, r in positions),
+                                                 sum(r for _, r in same), 1.0, cap, side_cap)
+            if not remaining:
+                return 0.0
+            penalty = demo_risk.correlation_penalty(self._demo_returns(pair, now),
+                       [(self._demo_returns(t.pair, now), r) for t, r in same], equity * side_cap)
+            return demo_risk.max_entry_risk(equity, slots, sum(r for _, r in positions),
+                                            sum(r for _, r in same), penalty, cap, side_cap)
+        except Exception:  # noqa: BLE001 – unknown account risk is not permission to enter
+            return 0.0
+
     def _equal_margin_pair_count(self) -> int | None:
         return None
 
@@ -1216,7 +1301,20 @@ class AIBase(IStrategy):
             # when leverage() lowered the leverage so the liquidation price lies beyond the stop, the margin grows.
             nominal = self.__dict__.get("_lev_plan", {}).get(pair, (None, None))
             scale = nominal[0] / leverage if nominal[1] == leverage and nominal[0] and leverage > 0 else 1.0
-            return stake_for_equal_margin(equity * scale, count, min_stake, max_stake)
+            cap = self._demo_order_cap(pair)
+            dist = self._demo_unit_risk(pair, sleeve, current_rate)
+            budget = self._demo_budget(pair, side, count, current_time)
+            if cap is None:
+                self._decline(entry_tag, pair, side, "market_qty_cap")
+                return 0.0
+            if dist is None or not demo_risk.positive(leverage) or budget <= 0:
+                self._decline(entry_tag, pair, side, "demo_risk_budget")
+                return 0.0
+            limit = min(max_stake, cap * current_rate / leverage, 0.998 * budget / dist * current_rate / leverage)
+            stake = stake_for_equal_margin(equity * scale, count, min_stake, limit)
+            if not stake:
+                self._decline(entry_tag, pair, side, "demo_risk_budget")
+            return stake
         return stake_for_risk(
             equity=equity,
             risk=sleeve.risk,
@@ -1422,9 +1520,10 @@ class PortfolioBase(AIBase):
         tag = getattr(trade, "enter_tag", None)
         if not tag:
             return m.owner_of(trade.pair)  # untagged (manual) trade: as before
+        snap = (self._plan(trade) or {}).get("sleeve")
+        if isinstance(snap, dict) and snap.get("id") == tag:
+            return Sleeve.from_dict(snap)
         s = m.by_id(tag)
         if s is not None:
             self._remember_plan(trade, sleeve=s)
-            return s
-        snap = (self._plan(trade) or {}).get("sleeve")
-        return Sleeve.from_dict(snap) if isinstance(snap, dict) and snap.get("id") == tag else None
+        return s

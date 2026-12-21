@@ -167,6 +167,7 @@ def overview() -> dict:
         "signals_since": (reg().kv_get("signals") or {}).get("since"),
         "exposure": reg().kv_get("exposure"),
         "postmortem": (reg().kv_get("postmortem") or {}).get("summary"),
+        "trade_audit": (reg().kv_get("trade_audit") or {}).get("summary", {}).get("all"),
     }
 
 
@@ -202,6 +203,12 @@ def trades(limit: int = 300, all: int = 0) -> dict:  # noqa: A002 – query para
 @app.get("/explorer", dependencies=[Depends(auth)])
 def explorer_page() -> FileResponse:
     return FileResponse(STATIC / "explorer.html", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/api/trade-audit", dependencies=[Depends(auth)])
+def trade_audit_view():
+    """All closed Demo trades, including manual trades (excluded from strategy aggregates)."""
+    return reg().kv_get("trade_audit") or {"status": "pending"}
 
 
 @app.get("/api/explorer", dependencies=[Depends(auth)])

@@ -35,9 +35,11 @@ MISSED_RU = {
     "side_risk": "лимит риска на сторону",
     "explore_risk": "лимит риска разведки",
     "inactive_pair": "стратегия больше не допущена к входу",
+    "market_qty_cap": "лимит одной рыночной заявки Bybit",
+    "demo_risk_budget": "лимит рисков демо и корреляции",
     "not_entered": "не вошёл (лимит бота, размер, заявка)",
 }
-REJECTS = {"side_count", "explore_count", "open_risk", "side_risk", "explore_risk", "inactive_pair"}
+REJECTS = {"side_count", "explore_count", "open_risk", "side_risk", "explore_risk", "inactive_pair", "market_qty_cap", "demo_risk_budget"}
 
 
 # ---------------------------------------------------------------------- signal journal
