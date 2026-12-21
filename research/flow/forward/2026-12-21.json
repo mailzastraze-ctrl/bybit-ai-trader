@@ -1,0 +1,14465 @@
+{
+"date": "2026-12-21",
+"frozen": "2026-12-21",
+"picks": {
+"asset-30-G0": [
+{
+"cfg": "f337",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f365",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f422",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f316",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f407",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f316",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f316",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f288",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f316",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f345",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f407",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f387",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f316",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f316",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f337",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f344",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f288",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f316",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f288",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f365",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f401",
+"asset": "JCTUSDT"
+}
+],
+"asset-30-G1": [
+{
+"cfg": "f318",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f360",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f365",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f422",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f304",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f423",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f407",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f316",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f316",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f318",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f318",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f288",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f316",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f345",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f407",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f332",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f402",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f387",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f316",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f316",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f423",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f337",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f104",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f344",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f318",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f332",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f288",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f170",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f318",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f346",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f288",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f346",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f346",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f401",
+"asset": "JCTUSDT"
+}
+],
+"asset-30-G2": [
+{
+"cfg": "f318",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f360",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f365",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f050",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f320",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f306",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f423",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f054",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f407",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f316",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f158",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f334",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f320",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f156",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f184",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f292",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f318",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f318",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f059",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f291",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f316",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f345",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f407",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f332",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f348",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f402",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f362",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f319",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f320",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f054",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f133",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f132",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f423",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f319",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f182",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f131",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f152",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f104",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f181",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f424",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f306",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f306",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f306",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f320",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f421",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f318",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f184",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f332",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f288",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f121",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f170",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f318",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f346",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f288",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f136",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f346",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f067",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f346",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f401",
+"asset": "JCTUSDT"
+}
+],
+"asset-30-G3": [
+{
+"cfg": "f318",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f360",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f365",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f193",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f426",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f320",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f306",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f423",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f054",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f407",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f316",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f426",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f158",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f334",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f320",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f156",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f321",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f321",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f292",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f318",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f318",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f059",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f342",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f291",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f316",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f221",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f407",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f332",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f349",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f402",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f362",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f319",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f320",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f054",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f133",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f132",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f423",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f319",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f426",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f182",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f131",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f152",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f104",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f181",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f426",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f212",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f306",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f306",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f320",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f421",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f335",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f184",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f391",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f332",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f288",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f228",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f170",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f321",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f201",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f288",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f136",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f346",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f067",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f346",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f401",
+"asset": "JCTUSDT"
+}
+],
+"asset-30-G4": [
+{
+"cfg": "f254",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f318",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f360",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f365",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f193",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f426",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f320",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f306",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f423",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f054",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f322",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f260",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f316",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f426",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f158",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f334",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f320",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f156",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f321",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f350",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f321",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f292",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f318",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f318",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f371",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f342",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f291",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f316",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f221",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f407",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f332",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f349",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f402",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f364",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f319",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f320",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f054",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f133",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f322",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f253",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f423",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f319",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f426",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f262",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f182",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f131",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f260",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f104",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f181",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f426",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f212",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f306",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f306",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f320",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f421",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f260",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f335",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f283",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f406",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f332",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f288",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f228",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f170",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f254",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f321",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f201",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f427",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f288",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f406",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f346",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f067",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f346",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f401",
+"asset": "JCTUSDT"
+}
+],
+"asset-90-G0": [
+{
+"cfg": "f337",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f422",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f337",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f337",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f316",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f407",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f337",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f407",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f289",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f422",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f337",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f316",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f289",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f302",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f323",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f331",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f337",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f345",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f401",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f288",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f316",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f337",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f358",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f331",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f289",
+"asset": "JCTUSDT"
+}
+],
+"asset-90-G1": [
+{
+"cfg": "f339",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f422",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f175",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f318",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f304",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f318",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f337",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f346",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f318",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f337",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f316",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f407",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f339",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f339",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f374",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f407",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f289",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f318",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f337",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f304",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f289",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f172",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f402",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f302",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f360",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f318",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f318",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f323",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f423",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f331",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f339",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f337",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f345",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f318",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f374",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f318",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f401",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f423",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f288",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f402",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f318",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f337",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f358",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f104",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f331",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f289",
+"asset": "JCTUSDT"
+}
+],
+"asset-90-G2": [
+{
+"cfg": "f184",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f018",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f424",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f403",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f320",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f306",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f319",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f341",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f151",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f337",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f334",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f407",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f059",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f339",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f339",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f156",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f185",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f340",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f407",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f289",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f318",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f337",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f320",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f010",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f289",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f172",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f161",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f302",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f054",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f132",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f318",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f318",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f348",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f423",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f164",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f008",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f186",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f000",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f339",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f159",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f337",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f012",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f161",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f348",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f318",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f320",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f404",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f019",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f318",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f189",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f188",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f417",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f390",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f402",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f318",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f358",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f104",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f403",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f331",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f133",
+"asset": "JCTUSDT"
+}
+],
+"asset-90-G3": [
+{
+"cfg": "f184",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f018",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f405",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f424",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f403",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f320",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f306",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f319",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f341",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f151",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f377",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f334",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f426",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f059",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f339",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f339",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f156",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f185",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f229",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f407",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f200",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f318",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f337",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f320",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f321",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f289",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f172",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f161",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f302",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f196",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f054",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f132",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f318",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f318",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f348",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f423",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f164",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f204",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f008",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f186",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f000",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f342",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f159",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f208",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f337",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f012",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f161",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f348",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f318",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f320",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f404",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f019",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f318",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f189",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f188",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f193",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f201",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f402",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f318",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f363",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f426",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f104",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f403",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f331",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f133",
+"asset": "JCTUSDT"
+}
+],
+"asset-90-G4": [
+{
+"cfg": "f343",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f018",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f343",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f254",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f405",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f294",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f403",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f320",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f306",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f319",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f341",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f151",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f322",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f377",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f334",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f426",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f059",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f339",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f339",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f156",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f185",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f229",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f407",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f200",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f318",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f337",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f320",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f321",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f289",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f172",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f161",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f302",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f196",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f054",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f132",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f318",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f318",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f348",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f423",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f164",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f204",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f008",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f186",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f000",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f270",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f343",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f159",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f208",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f337",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f012",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f161",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f343",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f318",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f320",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f404",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f019",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f318",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f189",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f188",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f193",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f201",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f406",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f318",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f406",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f363",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f426",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f104",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f403",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f331",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f133",
+"asset": "JCTUSDT"
+}
+],
+"asset-365-G0": [
+{
+"cfg": "f295",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f302",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f365",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f422",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f289",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f331",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f366",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f366",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f345",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f289",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f372",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f359",
+"asset": "POWERUSDT"
+}
+],
+"asset-365-G1": [
+{
+"cfg": "f295",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f304",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f423",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f365",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f104",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f099",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f102",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f289",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f402",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f290",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f331",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f366",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f101",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f345",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f318",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f289",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f374",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f109",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f290",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f359",
+"asset": "POWERUSDT"
+}
+],
+"asset-365-G2": [
+{
+"cfg": "f184",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f320",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f424",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f304",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f319",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f369",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f355",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f340",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f423",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f425",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f369",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f104",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f025",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f007",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f102",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f289",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f403",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f402",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f184",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f161",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f334",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f290",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f403",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f187",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f331",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f184",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f366",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f101",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f155",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f348",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f424",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f012",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f136",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f318",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f289",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f018",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f160",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f425",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f189",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f359",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f188",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f188",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f129",
+"asset": "JCTUSDT"
+}
+],
+"asset-365-G3": [
+{
+"cfg": "f184",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f320",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f424",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f304",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f319",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f369",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f355",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f293",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f340",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f423",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f425",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f231",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f104",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f377",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f025",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f007",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f342",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f102",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f289",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f403",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f402",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f184",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f161",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f195",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f290",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f403",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f187",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f331",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f184",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f366",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f412",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f101",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f155",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f348",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f424",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f012",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f136",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f318",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f289",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f215",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f018",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f160",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f342",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f201",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f412",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f189",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f359",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f188",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f188",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f129",
+"asset": "JCTUSDT"
+}
+],
+"asset-365-G4": [
+{
+"cfg": "f184",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f329",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f254",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f294",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f304",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f319",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f369",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f355",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f293",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f340",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f329",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f423",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f425",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f231",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f104",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f377",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f025",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f007",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f284",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f284",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f102",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f289",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f403",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f402",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f184",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f161",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f268",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f195",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f290",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f403",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f187",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f331",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f184",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f366",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f343",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f101",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f155",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f348",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f424",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f012",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f136",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f318",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f289",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f215",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f018",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f160",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f342",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f201",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f412",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f189",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f359",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f188",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f322",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f188",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f129",
+"asset": "JCTUSDT"
+}
+],
+"market-30-G0": [
+{
+"cfg": "f421",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f421",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f421",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f421",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f421",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f421",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f421",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f421",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f421",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f421",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f421",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f422",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f422",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f422",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f422",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f422",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f422",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f422",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f422",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f422",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f422",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f422",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f422",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f422",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f422",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f422",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f422",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f422",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f422",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f422",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f422",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f422",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f422",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f422",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f422",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f422",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f422",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f422",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f422",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f422",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f422",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f422",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f422",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f422",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f422",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f422",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f422",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f422",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f422",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f422",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f422",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f422",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f422",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f422",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f422",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f422",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f422",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f422",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f422",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f422",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f422",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f422",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f422",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f422",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f422",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f422",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f422",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f422",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f422",
+"asset": "JCTUSDT"
+}
+],
+"market-30-G1": [
+{
+"cfg": "f421",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f421",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f421",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f421",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f421",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f421",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f421",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f421",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f421",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f421",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f421",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f422",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f422",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f422",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f422",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f422",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f422",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f422",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f422",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f422",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f422",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f422",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f422",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f422",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f422",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f422",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f422",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f422",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f422",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f422",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f422",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f422",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f422",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f422",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f422",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f422",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f422",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f422",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f422",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f422",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f422",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f422",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f422",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f422",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f422",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f422",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f422",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f422",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f422",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f422",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f422",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f422",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f422",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f422",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f422",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f422",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f422",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f422",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f422",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f422",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f422",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f422",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f422",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f422",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f422",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f422",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f422",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f422",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f422",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f422",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f422",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f422",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f422",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f422",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f422",
+"asset": "JCTUSDT"
+}
+],
+"market-30-G2": [
+{
+"cfg": "f421",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f421",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f421",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f421",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f421",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f421",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f421",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f421",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f421",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f421",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f421",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f425",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f425",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f425",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f425",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f425",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f425",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f425",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f425",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f425",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f425",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f425",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f425",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f425",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f425",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f425",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f425",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f425",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f425",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f425",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f425",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f425",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f425",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f425",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f425",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f425",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f425",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f425",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f425",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f425",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f425",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f425",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f425",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f425",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f425",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f425",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f425",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f425",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f425",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f425",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f425",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f424",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f424",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f424",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f424",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f424",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f424",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f424",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f424",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f424",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f424",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f424",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f424",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f424",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f424",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f424",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f424",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f424",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f424",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f424",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f424",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f424",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f424",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f424",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f424",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f424",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f424",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f424",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f424",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f424",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f424",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f424",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f424",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f424",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f424",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f424",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f424",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f424",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f424",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f424",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f424",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f424",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f424",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f424",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f424",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f424",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f424",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f424",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f424",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f424",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f424",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f424",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f424",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f424",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f424",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f424",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f424",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f424",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f424",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f424",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f424",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f424",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f424",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f424",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f424",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f424",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f424",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f424",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f424",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f424",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f424",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f424",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f424",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f424",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f424",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f424",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f424",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f424",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f424",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f424",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f424",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f424",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f424",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f424",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f424",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f424",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f424",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f424",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f424",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f424",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f424",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f424",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f424",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f424",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f424",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f424",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f424",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f424",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f424",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f424",
+"asset": "JCTUSDT"
+}
+],
+"market-30-G3": [
+{
+"cfg": "f421",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f421",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f421",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f421",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f421",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f421",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f421",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f421",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f421",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f421",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f421",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f328",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f328",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f328",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f328",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f328",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f328",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f328",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f328",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f328",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f328",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f328",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f328",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f328",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f328",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f328",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f328",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f328",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f328",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f328",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f328",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f328",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f328",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f328",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f328",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f328",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f328",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f328",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f328",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f328",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f328",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f328",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f328",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f328",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f328",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f328",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f328",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f328",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f328",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f328",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f328",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f328",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f328",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f328",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f328",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f328",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f328",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f328",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f328",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f328",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f328",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f328",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f328",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f328",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f328",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f328",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f328",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f328",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f328",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f328",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f328",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f328",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f328",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f328",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f328",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f328",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f328",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f328",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f328",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f328",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f328",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f425",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f425",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f425",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f425",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f425",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f425",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f425",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f425",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f425",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f425",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f425",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f425",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f425",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f425",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f425",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f425",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f425",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f425",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f425",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f425",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f425",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f425",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f425",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f425",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f425",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f425",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f425",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f425",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f425",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f425",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f425",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f425",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f425",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f425",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f425",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f425",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f425",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f425",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f425",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f425",
+"asset": "JCTUSDT"
+}
+],
+"market-30-G4": [
+{
+"cfg": "f421",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f421",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f421",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f421",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f421",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f421",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f421",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f421",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f421",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f421",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f421",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f421",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f421",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f421",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f421",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f421",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f421",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f421",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f421",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f421",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f421",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f421",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f421",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f421",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f328",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f328",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f328",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f328",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f328",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f328",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f328",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f328",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f328",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f328",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f328",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f328",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f328",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f328",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f328",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f328",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f328",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f328",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f328",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f328",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f328",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f328",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f328",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f328",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f328",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f328",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f328",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f328",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f328",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f328",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f328",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f328",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f328",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f328",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f328",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f328",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f328",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f328",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f328",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f328",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f328",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f328",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f328",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f328",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f328",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f328",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f328",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f328",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f328",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f328",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f328",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f328",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f328",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f328",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f328",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f328",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f328",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f328",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f328",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f328",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f328",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f328",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f328",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f328",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f328",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f328",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f328",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f328",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f328",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f328",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f328",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f328",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f328",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f425",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f425",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f425",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f425",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f425",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f425",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f425",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f425",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f425",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f425",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f425",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f425",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f425",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f425",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f425",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f425",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f425",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f425",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f425",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f425",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f425",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f425",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f425",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f425",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f425",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f425",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f425",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f425",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f425",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f425",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f425",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f425",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f425",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f425",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f425",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f425",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f425",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f425",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f425",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f425",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f425",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f425",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f425",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f425",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f425",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f425",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f425",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f425",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f425",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f425",
+"asset": "JCTUSDT"
+}
+],
+"market-90-G0": [
+{
+"cfg": "f338",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f338",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f338",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f338",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f338",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f338",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f338",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f338",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f338",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f338",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f338",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f338",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f338",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f338",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f338",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f338",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f338",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f338",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f303",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f303",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f303",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f303",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f303",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ANTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f303",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f303",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f303",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f303",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f303",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f303",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f303",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f303",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f303",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f303",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f303",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f303",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f337",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f337",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f337",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f337",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f337",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f337",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f337",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f337",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f337",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f337",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f337",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f337",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f337",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f337",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f337",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f337",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f337",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f337",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f337",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f337",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f337",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f337",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f337",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f337",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f337",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f337",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f337",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f337",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f337",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f337",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f337",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f337",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f337",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f337",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f337",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f337",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f337",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f337",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f337",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f337",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f337",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f337",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f337",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f337",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f337",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f337",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f337",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f337",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f337",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f337",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f337",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f337",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f337",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f337",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f337",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f337",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f337",
+"asset": "JCTUSDT"
+}
+],
+"market-90-G1": [
+{
+"cfg": "f338",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f338",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f338",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f338",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f338",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f338",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f338",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f338",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f338",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f338",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f338",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f338",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f338",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f338",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f338",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f338",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f338",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f338",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f303",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f303",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f303",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f303",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f303",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ANTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f303",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f303",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f303",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f303",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f303",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f303",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f303",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f303",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f303",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f303",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f303",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f303",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f337",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f337",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f337",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f337",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f337",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f337",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f337",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f337",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f337",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f337",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f337",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f337",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f337",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f337",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f337",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f337",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f337",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f337",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f337",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f337",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f337",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f337",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f337",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f337",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f337",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f337",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f337",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f337",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f337",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f337",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f337",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f337",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f337",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f337",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f337",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f337",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f337",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f337",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f337",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f337",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f337",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f337",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f337",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f337",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f337",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f337",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f337",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f337",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f337",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f337",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f337",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f337",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f337",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f337",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f337",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f337",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f337",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f337",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f337",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f337",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f337",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f337",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f337",
+"asset": "JCTUSDT"
+}
+],
+"market-90-G2": [
+{
+"cfg": "f338",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f338",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f338",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f338",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f338",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f338",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f338",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f338",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f338",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f338",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f338",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f338",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f338",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f338",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f338",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f338",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f338",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f338",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f341",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f341",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f341",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f341",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f341",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f341",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f341",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f341",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f341",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f341",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f341",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f341",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f341",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f341",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f341",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f341",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f341",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f341",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f341",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f341",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f341",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f341",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f341",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f341",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f341",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f341",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f341",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f341",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f341",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f341",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f341",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f341",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f341",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f341",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f341",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f341",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f341",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f341",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f341",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f341",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f303",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f303",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f303",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f303",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f303",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ANTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f303",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f303",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f303",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f303",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f303",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f303",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f303",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f303",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f303",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f303",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f303",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f303",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "JCTUSDT"
+}
+],
+"market-90-G3": [
+{
+"cfg": "f338",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f338",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f338",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f338",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f338",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f338",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f338",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f338",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f338",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f338",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f338",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f338",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f338",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f338",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f338",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f338",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f338",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f338",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f341",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f341",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f341",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f341",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f341",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f341",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f341",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f341",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f341",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f341",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f341",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f341",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f341",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f341",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f341",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f341",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f341",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f341",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f341",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f341",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f341",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f341",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f341",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f341",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f341",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f341",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f341",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f341",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f341",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f341",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f341",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f341",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f341",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f341",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f341",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f341",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f341",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f341",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f341",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f341",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f303",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f303",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f303",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f303",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f303",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ANTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f303",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f303",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f303",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f303",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f303",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f303",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f303",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f303",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f303",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f303",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f303",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f303",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "JCTUSDT"
+}
+],
+"market-90-G4": [
+{
+"cfg": "f338",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f338",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f338",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f338",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f338",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f338",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f338",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f338",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f338",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f338",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f338",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f338",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f338",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f338",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f338",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f338",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f338",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f338",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f338",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f338",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f338",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f338",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f338",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f338",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f338",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f338",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f338",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f338",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f338",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f338",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f341",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f341",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f341",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f341",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f341",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f341",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f341",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f341",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f341",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f341",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f341",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f341",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f341",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f341",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f341",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f341",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f341",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f341",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f341",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f341",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f341",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f341",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f341",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f341",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f341",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f341",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f341",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f341",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f341",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f341",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f341",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f341",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f341",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f341",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f341",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f341",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f341",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f341",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f341",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f341",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f341",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f341",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f341",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f341",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f341",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f341",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f341",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f341",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f341",
+"asset": "JCTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BTCUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ZECUSDT"
+},
+{
+"cfg": "f303",
+"asset": "NVDAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XAGUSDT"
+},
+{
+"cfg": "f303",
+"asset": "1000PEPEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ADAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SNXXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "LINKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TQQQUSDT"
+},
+{
+"cfg": "f303",
+"asset": "NBISUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ARBUSDT"
+},
+{
+"cfg": "f303",
+"asset": "INITUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BCHUSDT"
+},
+{
+"cfg": "f303",
+"asset": "FARTCOINUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DOTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "OPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "WIFUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TIAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "GRAMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ATOMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "1000BONKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ETHUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XRPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ANTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SNDKUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ENAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SPCXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SUIUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AAVEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XAUTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "UNIUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PIEVERSEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "VVVUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PUMPFUNUSDT"
+},
+{
+"cfg": "f303",
+"asset": "INJUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ALGOUSDT"
+},
+{
+"cfg": "f303",
+"asset": "WLFIUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PONSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BLESSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "APTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MONUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ICNTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PENGUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "CRVUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DASHUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SOXLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "HYPEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "NEARUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MSTRUSDT"
+},
+{
+"cfg": "f303",
+"asset": "CLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BTWUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SKHYUSDT"
+},
+{
+"cfg": "f303",
+"asset": "LTCUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AKEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "GOOGLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ONDOUSDT"
+},
+{
+"cfg": "f303",
+"asset": "RIVERUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XLMUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MNTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ZROUSDT"
+},
+{
+"cfg": "f303",
+"asset": "BZUSDT"
+},
+{
+"cfg": "f303",
+"asset": "USELESSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ICPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AEROUSDT"
+},
+{
+"cfg": "f303",
+"asset": "FILUSDT"
+},
+{
+"cfg": "f303",
+"asset": "JUPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PORTALUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SOLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XAUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "SKHYNIXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "DOGEUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "KORUUSDT"
+},
+{
+"cfg": "f303",
+"asset": "EVAAUSDT"
+},
+{
+"cfg": "f303",
+"asset": "WLDUSDT"
+},
+{
+"cfg": "f303",
+"asset": "FIGHTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XMRUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TRUMPUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f303",
+"asset": "AVAXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "LITUSDT"
+},
+{
+"cfg": "f303",
+"asset": "XPLUSDT"
+},
+{
+"cfg": "f303",
+"asset": "HBARUSDT"
+},
+{
+"cfg": "f303",
+"asset": "POWERUSDT"
+},
+{
+"cfg": "f303",
+"asset": "MMTUSDT"
+},
+{
+"cfg": "f303",
+"asset": "TRXUSDT"
+},
+{
+"cfg": "f303",
+"asset": "VIRTUALUSDT"
+},
+{
+"cfg": "f303",
+"asset": "PAXGUSDT"
+},
+{
+"cfg": "f303",
+"asset": "ASTERUSDT"
+},
+{
+"cfg": "f303",
+"asset": "CASHCATUSDT"
+},
+{
+"cfg": "f303",
+"asset": "GRASSUSDT"
+},
+{
+"cfg": "f303",
+"asset": "JCTUSDT"
+}
+],
+"market-365-G0": [],
+"market-365-G1": [],
+"market-365-G2": [],
+"market-365-G3": [],
+"market-365-G4": []
+}
+}

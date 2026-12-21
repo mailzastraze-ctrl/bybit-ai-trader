@@ -1,11 +1,11 @@
 {
-"created": "2026-12-20",
-"run_id": "50617003510",
+"created": "2026-12-21",
+"run_id": "50801307831",
 "exam": {
 "from": "2026-01-05",
-"to": "2026-12-19",
-"weeks": 49,
-"days": 349
+"to": "2026-12-20",
+"weeks": 50,
+"days": 350
 },
 "universe": {
 "assets": 100,
@@ -17,1102 +17,1102 @@
 {
 "symbol": "BTCUSDT",
 "first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
 "oi_points": 9600,
 "fund_points": 3600,
-"liquid_days": 760,
-"seconds": 5.44
+"liquid_days": 761,
+"seconds": 6.125
 },
 {
 "symbol": "ZECUSDT",
 "first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
 "oi_points": 9600,
 "fund_points": 3600,
-"liquid_days": 655,
-"seconds": 4.582
+"liquid_days": 656,
+"seconds": 3.734
 },
 {
 "symbol": "NVDAUSDT",
 "first": 1778058000000,
-"last": 1797723900000,
-"trade_days": 228,
-"book_days": 228,
-"oi_points": 5474,
-"fund_points": 685,
-"liquid_days": 204,
-"seconds": 1.017
-},
-{
-"symbol": "SNDKUSDT",
-"first": 1777365000000,
-"last": 1797723900000,
-"trade_days": 236,
-"book_days": 236,
-"oi_points": 5667,
-"fund_points": 709,
-"liquid_days": 216,
-"seconds": 1.086
-},
-{
-"symbol": "1000PEPEUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 2.995
-},
-{
-"symbol": "SPCXUSDT",
-"first": 1781515800000,
-"last": 1797723900000,
-"trade_days": 188,
-"book_days": 188,
-"oi_points": 4514,
-"fund_points": 625,
-"liquid_days": 168,
-"seconds": 0.746
-},
-{
-"symbol": "STRKUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 5215,
-"liquid_days": 760,
-"seconds": 2.956
-},
-{
-"symbol": "SNXXUSDT",
-"first": 1784016900000,
-"last": 1797723900000,
-"trade_days": 159,
-"book_days": 159,
-"oi_points": 3819,
-"fund_points": 478,
-"liquid_days": 139,
-"seconds": 0.586
-},
-{
-"symbol": "LINKUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.096
-},
-{
-"symbol": "FIGHTUSDT",
-"first": 1769169600000,
-"last": 1797723900000,
-"trade_days": 331,
-"book_days": 331,
-"oi_points": 7943,
-"fund_points": 1987,
-"liquid_days": 35,
-"seconds": 0.656
-},
-{
-"symbol": "DRAMUSDT",
-"first": 1779183000000,
-"last": 1797723900000,
-"trade_days": 215,
-"book_days": 215,
-"oi_points": 5162,
-"fund_points": 646,
-"liquid_days": 182,
-"seconds": 0.755
-},
-{
-"symbol": "AKEUSDT",
-"first": 1758893400000,
-"last": 1797723900000,
-"trade_days": 450,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 2743,
-"liquid_days": 169,
-"seconds": 1.098
-},
-{
-"symbol": "PUMPFUNUSDT",
-"first": 1752126300000,
-"last": 1797723900000,
-"trade_days": 528,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3170,
-"liquid_days": 508,
-"seconds": 2.093
-},
-{
-"symbol": "ARBUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.126
-},
-{
-"symbol": "ALGOUSDT",
-"first": 1731369600000,
-"last": 1797723900000,
-"trade_days": 768,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 748,
-"seconds": 2.943
-},
-{
-"symbol": "RIVERUSDT",
-"first": 1761137100000,
-"last": 1797723900000,
-"trade_days": 424,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 4593,
-"liquid_days": 294,
-"seconds": 1.345
-},
-{
-"symbol": "ZROUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 4852,
-"liquid_days": 760,
-"seconds": 3.015
-},
-{
-"symbol": "BLESSUSDT",
-"first": 1758708900000,
-"last": 1797723900000,
-"trade_days": 452,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 2713,
-"liquid_days": 149,
-"seconds": 1.038
-},
-{
-"symbol": "USELESSUSDT",
-"first": 1752146100000,
-"last": 1797723900000,
-"trade_days": 528,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3169,
-"liquid_days": 508,
-"seconds": 1.997
-},
-{
-"symbol": "QNTUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 275,
-"seconds": 1.991
-},
-{
-"symbol": "TIAUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 5550,
-"liquid_days": 760,
-"seconds": 2.955
-},
-{
-"symbol": "AEROUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 4777,
-"liquid_days": 760,
-"seconds": 3.1
-},
-{
-"symbol": "ARIAUSDT",
-"first": 1756904400000,
-"last": 1797723900000,
-"trade_days": 473,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3000,
-"liquid_days": 128,
-"seconds": 1.042
-},
-{
-"symbol": "JUPUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 5274,
-"liquid_days": 760,
-"seconds": 2.986
-},
-{
-"symbol": "GRASSUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 4495,
-"liquid_days": 725,
-"seconds": 2.608
-},
-{
-"symbol": "ETHUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 4.867
-},
-{
-"symbol": "XRPUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 5.26
-},
-{
-"symbol": "ANTUSDT",
-"first": 1794812400000,
-"last": 1797723900000,
-"trade_days": 34,
-"book_days": 34,
-"oi_points": 3841,
-"fund_points": 481,
-"liquid_days": 14,
-"seconds": 0.121
-},
-{
-"symbol": "SOXSUSDT",
-"first": 1784196000000,
-"last": 1797723900000,
-"trade_days": 157,
-"book_days": 157,
-"oi_points": 3769,
-"fund_points": 472,
-"liquid_days": 137,
-"seconds": 0.653
-},
-{
-"symbol": "ENAUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 5089,
-"liquid_days": 760,
-"seconds": 3.202
-},
-{
-"symbol": "MSTRUSDT",
-"first": 1777451400000,
-"last": 1797723900000,
-"trade_days": 235,
-"book_days": 235,
-"oi_points": 5643,
-"fund_points": 706,
-"liquid_days": 175,
-"seconds": 0.914
-},
-{
-"symbol": "SUIUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.066
-},
-{
-"symbol": "AAVEUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.065
-},
-{
-"symbol": "BTWUSDT",
-"first": 1780647300000,
-"last": 1797723900000,
-"trade_days": 198,
-"book_days": 198,
-"oi_points": 4755,
-"fund_points": 1336,
-"liquid_days": 161,
-"seconds": 0.694
-},
-{
-"symbol": "LTCUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.104
-},
-{
-"symbol": "PIEVERSEUSDT",
-"first": 1763127900000,
-"last": 1797723900000,
-"trade_days": 401,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3269,
-"liquid_days": 230,
-"seconds": 1.305
-},
-{
-"symbol": "TAOUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 5278,
-"liquid_days": 760,
-"seconds": 3.047
-},
-{
-"symbol": "NBISUSDT",
-"first": 1779785100000,
-"last": 1797723900000,
-"trade_days": 208,
-"book_days": 208,
-"oi_points": 4995,
-"fund_points": 625,
-"liquid_days": 166,
-"seconds": 0.712
-},
-{
-"symbol": "INJUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3749,
-"liquid_days": 760,
-"seconds": 3.016
-},
-{
-"symbol": "INITUSDT",
-"first": 1744631100000,
-"last": 1797723900000,
-"trade_days": 615,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 4266,
-"liquid_days": 300,
-"seconds": 1.716
-},
-{
-"symbol": "WLFIUSDT",
-"first": 1755945000000,
-"last": 1797723900000,
-"trade_days": 484,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 2905,
-"liquid_days": 464,
-"seconds": 1.982
-},
-{
-"symbol": "FARTCOINUSDT",
-"first": 1734686100000,
-"last": 1797723900000,
-"trade_days": 730,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 4303,
-"liquid_days": 710,
-"seconds": 2.889
-},
-{
-"symbol": "MMTUSDT",
-"first": 1761563700000,
-"last": 1797723900000,
-"trade_days": 419,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 4565,
-"liquid_days": 136,
-"seconds": 0.995
-},
-{
-"symbol": "VIRTUALUSDT",
-"first": 1730453400000,
-"last": 1797723900000,
-"trade_days": 779,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 4450,
-"liquid_days": 759,
-"seconds": 3.016
-},
-{
-"symbol": "ICNTUSDT",
-"first": 1751547600000,
-"last": 1797723900000,
-"trade_days": 535,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3211,
-"liquid_days": 211,
-"seconds": 1.314
-},
-{
-"symbol": "GRAMUSDT",
-"first": 1782123300000,
-"last": 1797723900000,
-"trade_days": 181,
-"book_days": 181,
-"oi_points": 4345,
-"fund_points": 1087,
-"liquid_days": 161,
-"seconds": 0.662
-},
-{
-"symbol": "ATOMUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.148
-},
-{
-"symbol": "FILUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.002
-},
-{
-"symbol": "DASHUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 496,
-"seconds": 2.352
-},
-{
-"symbol": "JCTUSDT",
-"first": 1763375400000,
-"last": 1797723900000,
-"trade_days": 398,
-"book_days": 384,
-"oi_points": 9553,
-"fund_points": 2389,
-"liquid_days": 102,
-"seconds": 0.847
-},
-{
-"symbol": "SOXLUSDT",
-"first": 1779183000000,
-"last": 1797723900000,
-"trade_days": 215,
-"book_days": 215,
-"oi_points": 5162,
-"fund_points": 646,
-"liquid_days": 195,
-"seconds": 1.642
-},
-{
-"symbol": "HYPEUSDT",
-"first": 1733402700000,
-"last": 1797723900000,
-"trade_days": 745,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 2236,
-"liquid_days": 725,
-"seconds": 4.598
-},
-{
-"symbol": "NEARUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 4.152
+"last": 1797810300000,
+"trade_days": 229,
+"book_days": 229,
+"oi_points": 5499,
+"fund_points": 688,
+"liquid_days": 205,
+"seconds": 0.891
 },
 {
 "symbol": "XAGUSDT",
 "first": 1773026100000,
-"last": 1797723900000,
-"trade_days": 286,
-"book_days": 286,
-"oi_points": 6872,
-"fund_points": 1719,
-"liquid_days": 266,
-"seconds": 1.217
+"last": 1797810300000,
+"trade_days": 287,
+"book_days": 287,
+"oi_points": 6897,
+"fund_points": 1726,
+"liquid_days": 267,
+"seconds": 1.094
 },
 {
-"symbol": "QQQUSDT",
-"first": 1778144400000,
-"last": 1797723900000,
-"trade_days": 227,
-"book_days": 227,
-"oi_points": 5450,
-"fund_points": 682,
-"liquid_days": 146,
-"seconds": 0.867
+"symbol": "1000PEPEUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.905
 },
 {
-"symbol": "KORUUSDT",
-"first": 1784113200000,
-"last": 1797723900000,
-"trade_days": 158,
-"book_days": 158,
-"oi_points": 3792,
-"fund_points": 534,
-"liquid_days": 138,
+"symbol": "STRKUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 5222,
+"liquid_days": 761,
+"seconds": 2.847
+},
+{
+"symbol": "ADAUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.662
+},
+{
+"symbol": "SNXXUSDT",
+"first": 1784016900000,
+"last": 1797810300000,
+"trade_days": 160,
+"book_days": 160,
+"oi_points": 3844,
+"fund_points": 481,
+"liquid_days": 140,
+"seconds": 0.572
+},
+{
+"symbol": "LINKUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.702
+},
+{
+"symbol": "BNBUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 3.027
+},
+{
+"symbol": "DRAMUSDT",
+"first": 1779183000000,
+"last": 1797810300000,
+"trade_days": 216,
+"book_days": 216,
+"oi_points": 5187,
+"fund_points": 649,
+"liquid_days": 183,
+"seconds": 0.988
+},
+{
+"symbol": "TQQQUSDT",
+"first": 1782288000000,
+"last": 1797810300000,
+"trade_days": 180,
+"book_days": 180,
+"oi_points": 4324,
+"fund_points": 542,
+"liquid_days": 73,
+"seconds": 0.777
+},
+{
+"symbol": "NBISUSDT",
+"first": 1779785100000,
+"last": 1797810300000,
+"trade_days": 209,
+"book_days": 209,
+"oi_points": 5020,
+"fund_points": 628,
+"liquid_days": 167,
+"seconds": 0.706
+},
+{
+"symbol": "ARBUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.778
+},
+{
+"symbol": "INITUSDT",
+"first": 1744631100000,
+"last": 1797810300000,
+"trade_days": 616,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 4273,
+"liquid_days": 301,
+"seconds": 1.568
+},
+{
+"symbol": "BCHUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.807
+},
+{
+"symbol": "FARTCOINUSDT",
+"first": 1734686100000,
+"last": 1797810300000,
+"trade_days": 731,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 4310,
+"liquid_days": 711,
+"seconds": 2.541
+},
+{
+"symbol": "DOTUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.852
+},
+{
+"symbol": "OPUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.836
+},
+{
+"symbol": "WIFUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 5342,
+"liquid_days": 761,
+"seconds": 2.746
+},
+{
+"symbol": "TIAUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 5557,
+"liquid_days": 761,
+"seconds": 2.32
+},
+{
+"symbol": "GRAMUSDT",
+"first": 1782123300000,
+"last": 1797810300000,
+"trade_days": 182,
+"book_days": 182,
+"oi_points": 4370,
+"fund_points": 1094,
+"liquid_days": 162,
 "seconds": 0.597
 },
 {
-"symbol": "EVAAUSDT",
-"first": 1760702400000,
-"last": 1797723900000,
-"trade_days": 429,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 2574,
-"liquid_days": 131,
-"seconds": 1.005
-},
-{
-"symbol": "WLDUSDT",
+"symbol": "ATOMUSDT",
 "first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
 "oi_points": 9600,
 "fund_points": 3600,
-"liquid_days": 760,
-"seconds": 2.886
+"liquid_days": 761,
+"seconds": 1.767
 },
 {
-"symbol": "SKHYUSDT",
-"first": 1783737900000,
-"last": 1797723900000,
-"trade_days": 162,
-"book_days": 162,
-"oi_points": 3897,
-"fund_points": 488,
-"liquid_days": 142,
-"seconds": 0.561
+"symbol": "1000BONKUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 5716,
+"liquid_days": 761,
+"seconds": 1.424
+},
+{
+"symbol": "BERAUSDT",
+"first": 1738848600000,
+"last": 1797810300000,
+"trade_days": 683,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 6430,
+"liquid_days": 522,
+"seconds": 1.111
+},
+{
+"symbol": "ETHUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 6.195
+},
+{
+"symbol": "XRPUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 3.328
+},
+{
+"symbol": "ANTUSDT",
+"first": 1794812400000,
+"last": 1797810300000,
+"trade_days": 35,
+"book_days": 35,
+"oi_points": 3866,
+"fund_points": 484,
+"liquid_days": 15,
+"seconds": 0.089
+},
+{
+"symbol": "SNDKUSDT",
+"first": 1777365000000,
+"last": 1797810300000,
+"trade_days": 237,
+"book_days": 237,
+"oi_points": 5692,
+"fund_points": 712,
+"liquid_days": 217,
+"seconds": 0.938
+},
+{
+"symbol": "ENAUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 5096,
+"liquid_days": 761,
+"seconds": 2.877
+},
+{
+"symbol": "SPCXUSDT",
+"first": 1781515800000,
+"last": 1797810300000,
+"trade_days": 189,
+"book_days": 189,
+"oi_points": 4539,
+"fund_points": 628,
+"liquid_days": 169,
+"seconds": 0.641
+},
+{
+"symbol": "SUIUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.68
+},
+{
+"symbol": "AAVEUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.879
+},
+{
+"symbol": "XAUTUSDT",
+"first": 1743679800000,
+"last": 1797810300000,
+"trade_days": 627,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3764,
+"liquid_days": 607,
+"seconds": 2.413
 },
 {
 "symbol": "UNIUSDT",
 "first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
 "oi_points": 9600,
 "fund_points": 3600,
-"liquid_days": 760,
+"liquid_days": 761,
+"seconds": 2.75
+},
+{
+"symbol": "PIEVERSEUSDT",
+"first": 1763127900000,
+"last": 1797810300000,
+"trade_days": 402,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3276,
+"liquid_days": 231,
+"seconds": 1.128
+},
+{
+"symbol": "VVVUSDT",
+"first": 1738039500000,
+"last": 1797810300000,
+"trade_days": 692,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 4155,
+"liquid_days": 512,
+"seconds": 2.11
+},
+{
+"symbol": "PUMPFUNUSDT",
+"first": 1752126300000,
+"last": 1797810300000,
+"trade_days": 529,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3177,
+"liquid_days": 509,
+"seconds": 1.929
+},
+{
+"symbol": "INJUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3749,
+"liquid_days": 761,
+"seconds": 2.828
+},
+{
+"symbol": "ALGOUSDT",
+"first": 1731369600000,
+"last": 1797810300000,
+"trade_days": 769,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 749,
+"seconds": 2.737
+},
+{
+"symbol": "WLFIUSDT",
+"first": 1755945000000,
+"last": 1797810300000,
+"trade_days": 485,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 2912,
+"liquid_days": 465,
+"seconds": 1.761
+},
+{
+"symbol": "PONSUSDT",
+"first": 1788168600000,
+"last": 1797810300000,
+"trade_days": 112,
+"book_days": 112,
+"oi_points": 2691,
+"fund_points": 674,
+"liquid_days": 92,
+"seconds": 0.356
+},
+{
+"symbol": "BLESSUSDT",
+"first": 1758708900000,
+"last": 1797810300000,
+"trade_days": 453,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 2720,
+"liquid_days": 150,
+"seconds": 1.008
+},
+{
+"symbol": "APTUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.882
+},
+{
+"symbol": "MONUSDT",
+"first": 1764056700000,
+"last": 1797810300000,
+"trade_days": 391,
+"book_days": 385,
+"oi_points": 9389,
+"fund_points": 1177,
+"liquid_days": 357,
+"seconds": 1.425
+},
+{
+"symbol": "ICNTUSDT",
+"first": 1751547600000,
+"last": 1797810300000,
+"trade_days": 536,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3218,
+"liquid_days": 212,
+"seconds": 1.335
+},
+{
+"symbol": "PENGUUSDT",
+"first": 1734445800000,
+"last": 1797810300000,
+"trade_days": 734,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 4405,
+"liquid_days": 714,
+"seconds": 2.582
+},
+{
+"symbol": "CRVUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.54
+},
+{
+"symbol": "DASHUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 497,
+"seconds": 1.251
+},
+{
+"symbol": "ARIAUSDT",
+"first": 1756904400000,
+"last": 1797810300000,
+"trade_days": 474,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3007,
+"liquid_days": 129,
+"seconds": 0.551
+},
+{
+"symbol": "SOXLUSDT",
+"first": 1779183000000,
+"last": 1797810300000,
+"trade_days": 216,
+"book_days": 216,
+"oi_points": 5187,
+"fund_points": 649,
+"liquid_days": 196,
+"seconds": 1.87
+},
+{
+"symbol": "HYPEUSDT",
+"first": 1733402700000,
+"last": 1797810300000,
+"trade_days": 746,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 2239,
+"liquid_days": 726,
+"seconds": 4.187
+},
+{
+"symbol": "NEARUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 3.338
+},
+{
+"symbol": "SOXSUSDT",
+"first": 1784196000000,
+"last": 1797810300000,
+"trade_days": 158,
+"book_days": 158,
+"oi_points": 3794,
+"fund_points": 475,
+"liquid_days": 138,
+"seconds": 0.555
+},
+{
+"symbol": "QQQUSDT",
+"first": 1778144400000,
+"last": 1797810300000,
+"trade_days": 228,
+"book_days": 228,
+"oi_points": 5475,
+"fund_points": 685,
+"liquid_days": 147,
+"seconds": 0.805
+},
+{
+"symbol": "MSTRUSDT",
+"first": 1777451400000,
+"last": 1797810300000,
+"trade_days": 236,
+"book_days": 236,
+"oi_points": 5668,
+"fund_points": 709,
+"liquid_days": 176,
+"seconds": 0.869
+},
+{
+"symbol": "CLUSDT",
+"first": 1774339200000,
+"last": 1797810300000,
+"trade_days": 272,
+"book_days": 272,
+"oi_points": 6532,
+"fund_points": 1262,
+"liquid_days": 252,
+"seconds": 0.975
+},
+{
+"symbol": "BTWUSDT",
+"first": 1780647300000,
+"last": 1797810300000,
+"trade_days": 199,
+"book_days": 199,
+"oi_points": 4780,
+"fund_points": 1361,
+"liquid_days": 162,
+"seconds": 0.689
+},
+{
+"symbol": "SKHYUSDT",
+"first": 1783737900000,
+"last": 1797810300000,
+"trade_days": 163,
+"book_days": 163,
+"oi_points": 3922,
+"fund_points": 491,
+"liquid_days": 143,
+"seconds": 0.524
+},
+{
+"symbol": "LTCUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.841
+},
+{
+"symbol": "AKEUSDT",
+"first": 1758893400000,
+"last": 1797810300000,
+"trade_days": 451,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 2750,
+"liquid_days": 170,
+"seconds": 1.196
+},
+{
+"symbol": "GOOGLUSDT",
+"first": 1777277700000,
+"last": 1797810300000,
+"trade_days": 238,
+"book_days": 238,
+"oi_points": 5716,
+"fund_points": 715,
+"liquid_days": 137,
+"seconds": 0.661
+},
+{
+"symbol": "ONDOUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 5306,
+"liquid_days": 761,
+"seconds": 2.775
+},
+{
+"symbol": "RIVERUSDT",
+"first": 1761137100000,
+"last": 1797810300000,
+"trade_days": 425,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 4600,
+"liquid_days": 295,
+"seconds": 1.266
+},
+{
+"symbol": "XLMUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.714
+},
+{
+"symbol": "MNTUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3530,
+"liquid_days": 761,
+"seconds": 3.282
+},
+{
+"symbol": "ZROUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 4859,
+"liquid_days": 761,
+"seconds": 2.819
+},
+{
+"symbol": "BZUSDT",
+"first": 1778661900000,
+"last": 1797810300000,
+"trade_days": 222,
+"book_days": 222,
+"oi_points": 5332,
+"fund_points": 667,
+"liquid_days": 146,
+"seconds": 0.688
+},
+{
+"symbol": "USELESSUSDT",
+"first": 1752146100000,
+"last": 1797810300000,
+"trade_days": 529,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3176,
+"liquid_days": 509,
+"seconds": 1.861
+},
+{
+"symbol": "QNTUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 276,
+"seconds": 1.853
+},
+{
+"symbol": "ICPUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.806
+},
+{
+"symbol": "AEROUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 4784,
+"liquid_days": 761,
+"seconds": 2.856
+},
+{
+"symbol": "FILUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.824
+},
+{
+"symbol": "JUPUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 5281,
+"liquid_days": 761,
+"seconds": 2.788
+},
+{
+"symbol": "PORTALUSDT",
+"first": 1731628800000,
+"last": 1797810300000,
+"trade_days": 766,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 5193,
+"liquid_days": 200,
+"seconds": 1.641
+},
+{
+"symbol": "SOLUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 4.754
+},
+{
+"symbol": "XAUUSDT",
+"first": 1773026100000,
+"last": 1797810300000,
+"trade_days": 287,
+"book_days": 287,
+"oi_points": 6897,
+"fund_points": 1726,
+"liquid_days": 267,
+"seconds": 2.549
+},
+{
+"symbol": "SKHYNIXUSDT",
+"first": 1780542900000,
+"last": 1797810300000,
+"trade_days": 200,
+"book_days": 200,
+"oi_points": 4809,
+"fund_points": 602,
+"liquid_days": 180,
+"seconds": 0.831
+},
+{
+"symbol": "DOGEUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 3.028
+},
+{
+"symbol": "MUUSDT",
+"first": 1778143500000,
+"last": 1797810300000,
+"trade_days": 228,
+"book_days": 228,
+"oi_points": 5476,
+"fund_points": 685,
+"liquid_days": 208,
+"seconds": 0.889
+},
+{
+"symbol": "KORUUSDT",
+"first": 1784113200000,
+"last": 1797810300000,
+"trade_days": 159,
+"book_days": 159,
+"oi_points": 3817,
+"fund_points": 537,
+"liquid_days": 139,
+"seconds": 0.571
+},
+{
+"symbol": "EVAAUSDT",
+"first": 1760702400000,
+"last": 1797810300000,
+"trade_days": 430,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 2581,
+"liquid_days": 132,
+"seconds": 1.119
+},
+{
+"symbol": "WLDUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
+"seconds": 2.803
+},
+{
+"symbol": "FIGHTUSDT",
+"first": 1769169600000,
+"last": 1797810300000,
+"trade_days": 332,
+"book_days": 332,
+"oi_points": 7968,
+"fund_points": 1994,
+"liquid_days": 36,
+"seconds": 0.562
+},
+{
+"symbol": "XMRUSDT",
+"first": 1730332800000,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 3600,
+"liquid_days": 761,
 "seconds": 2.878
 },
 {
 "symbol": "TRUMPUSDT",
 "first": 1737196200000,
-"last": 1797723900000,
-"trade_days": 701,
-"book_days": 384,
+"last": 1797810300000,
+"trade_days": 702,
+"book_days": 385,
 "oi_points": 9600,
-"fund_points": 4207,
-"liquid_days": 681,
-"seconds": 2.645
+"fund_points": 4214,
+"liquid_days": 682,
+"seconds": 2.622
 },
 {
-"symbol": "GOOGLUSDT",
-"first": 1777277700000,
-"last": 1797723900000,
-"trade_days": 237,
-"book_days": 237,
-"oi_points": 5691,
-"fund_points": 712,
-"liquid_days": 136,
-"seconds": 0.681
-},
-{
-"symbol": "ONDOUSDT",
+"symbol": "TAOUSDT",
 "first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
 "oi_points": 9600,
-"fund_points": 5299,
-"liquid_days": 760,
-"seconds": 2.957
-},
-{
-"symbol": "LITUSDT",
-"first": 1767103200000,
-"last": 1797723900000,
-"trade_days": 355,
-"book_days": 355,
-"oi_points": 8517,
-"fund_points": 2131,
-"liquid_days": 335,
-"seconds": 1.414
-},
-{
-"symbol": "BCHUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.188
-},
-{
-"symbol": "MNTUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3527,
-"liquid_days": 760,
-"seconds": 3.14
-},
-{
-"symbol": "PONSUSDT",
-"first": 1788168600000,
-"last": 1797723900000,
-"trade_days": 111,
-"book_days": 111,
-"oi_points": 2666,
-"fund_points": 667,
-"liquid_days": 91,
-"seconds": 0.351
-},
-{
-"symbol": "OPUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.036
-},
-{
-"symbol": "TRXUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.18
-},
-{
-"symbol": "MONUSDT",
-"first": 1764056700000,
-"last": 1797723900000,
-"trade_days": 390,
-"book_days": 384,
-"oi_points": 9364,
-"fund_points": 1174,
-"liquid_days": 356,
-"seconds": 1.521
-},
-{
-"symbol": "PAXGUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 5454,
-"liquid_days": 676,
-"seconds": 3.092
-},
-{
-"symbol": "ASTERUSDT",
-"first": 1758273300000,
-"last": 1797723900000,
-"trade_days": 457,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 2743,
-"liquid_days": 437,
-"seconds": 1.747
-},
-{
-"symbol": "CASHCATUSDT",
-"first": 1785924000000,
-"last": 1797723900000,
-"trade_days": 137,
-"book_days": 137,
-"oi_points": 3289,
-"fund_points": 823,
-"liquid_days": 117,
-"seconds": 0.461
-},
-{
-"symbol": "PORTALUSDT",
-"first": 1731628800000,
-"last": 1797723900000,
-"trade_days": 765,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 5186,
-"liquid_days": 199,
-"seconds": 1.731
-},
-{
-"symbol": "BERAUSDT",
-"first": 1738848600000,
-"last": 1797723900000,
-"trade_days": 682,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 6423,
-"liquid_days": 521,
-"seconds": 2.331
-},
-{
-"symbol": "SOLUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 4.685
-},
-{
-"symbol": "XAUUSDT",
-"first": 1773026100000,
-"last": 1797723900000,
-"trade_days": 286,
-"book_days": 286,
-"oi_points": 6872,
-"fund_points": 1719,
-"liquid_days": 266,
-"seconds": 2.201
-},
-{
-"symbol": "SKHYNIXUSDT",
-"first": 1780542900000,
-"last": 1797723900000,
-"trade_days": 199,
-"book_days": 199,
-"oi_points": 4784,
-"fund_points": 599,
-"liquid_days": 179,
-"seconds": 1.15
-},
-{
-"symbol": "DOGEUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.263
-},
-{
-"symbol": "MUUSDT",
-"first": 1778143500000,
-"last": 1797723900000,
-"trade_days": 227,
-"book_days": 227,
-"oi_points": 5451,
-"fund_points": 682,
-"liquid_days": 207,
-"seconds": 0.844
-},
-{
-"symbol": "ADAUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.07
-},
-{
-"symbol": "CLUSDT",
-"first": 1774339200000,
-"last": 1797723900000,
-"trade_days": 271,
-"book_days": 271,
-"oi_points": 6507,
-"fund_points": 1259,
-"liquid_days": 251,
-"seconds": 1.175
-},
-{
-"symbol": "XAUTUSDT",
-"first": 1743679800000,
-"last": 1797723900000,
-"trade_days": 626,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3757,
-"liquid_days": 606,
-"seconds": 2.549
-},
-{
-"symbol": "BNBUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.17
-},
-{
-"symbol": "XMRUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.196
-},
-{
-"symbol": "TQQQUSDT",
-"first": 1782288000000,
-"last": 1797723900000,
-"trade_days": 179,
-"book_days": 179,
-"oi_points": 4299,
-"fund_points": 539,
-"liquid_days": 72,
-"seconds": 0.445
-},
-{
-"symbol": "VVVUSDT",
-"first": 1738039500000,
-"last": 1797723900000,
-"trade_days": 691,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 4148,
-"liquid_days": 511,
-"seconds": 2.437
+"fund_points": 5285,
+"liquid_days": 761,
+"seconds": 2.828
 },
 {
 "symbol": "AVAXUSDT",
 "first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
 "oi_points": 9600,
 "fund_points": 3600,
-"liquid_days": 760,
-"seconds": 2.906
+"liquid_days": 761,
+"seconds": 3.552
 },
 {
-"symbol": "XLMUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.027
+"symbol": "LITUSDT",
+"first": 1767103200000,
+"last": 1797810300000,
+"trade_days": 356,
+"book_days": 356,
+"oi_points": 8542,
+"fund_points": 2138,
+"liquid_days": 336,
+"seconds": 1.327
 },
 {
 "symbol": "XPLUSDT",
 "first": 1755860400000,
-"last": 1797723900000,
-"trade_days": 485,
-"book_days": 384,
+"last": 1797810300000,
+"trade_days": 486,
+"book_days": 385,
 "oi_points": 9600,
-"fund_points": 2911,
-"liquid_days": 465,
-"seconds": 1.857
+"fund_points": 2918,
+"liquid_days": 466,
+"seconds": 1.745
 },
 {
 "symbol": "HBARUSDT",
 "first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
 "oi_points": 9600,
 "fund_points": 3600,
-"liquid_days": 760,
-"seconds": 2.923
+"liquid_days": 761,
+"seconds": 2.783
 },
 {
-"symbol": "DOTUSDT",
+"symbol": "POWERUSDT",
+"first": 1767005100000,
+"last": 1797810300000,
+"trade_days": 357,
+"book_days": 357,
+"oi_points": 8570,
+"fund_points": 2303,
+"liquid_days": 110,
+"seconds": 0.788
+},
+{
+"symbol": "MMTUSDT",
+"first": 1761563700000,
+"last": 1797810300000,
+"trade_days": 420,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 4572,
+"liquid_days": 137,
+"seconds": 0.956
+},
+{
+"symbol": "TRXUSDT",
 "first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
 "oi_points": 9600,
 "fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.04
+"liquid_days": 761,
+"seconds": 2.876
 },
 {
-"symbol": "APTUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
+"symbol": "VIRTUALUSDT",
+"first": 1730453400000,
+"last": 1797810300000,
 "trade_days": 780,
-"book_days": 384,
+"book_days": 385,
 "oi_points": 9600,
-"fund_points": 3600,
+"fund_points": 4457,
 "liquid_days": 760,
-"seconds": 3.031
+"seconds": 2.789
 },
 {
-"symbol": "WIFUSDT",
+"symbol": "PAXGUSDT",
 "first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
 "oi_points": 9600,
-"fund_points": 5335,
-"liquid_days": 760,
-"seconds": 2.978
+"fund_points": 5458,
+"liquid_days": 677,
+"seconds": 2.815
 },
 {
-"symbol": "ICPUSDT",
+"symbol": "ASTERUSDT",
+"first": 1758273300000,
+"last": 1797810300000,
+"trade_days": 458,
+"book_days": 385,
+"oi_points": 9600,
+"fund_points": 2750,
+"liquid_days": 438,
+"seconds": 1.687
+},
+{
+"symbol": "CASHCATUSDT",
+"first": 1785924000000,
+"last": 1797810300000,
+"trade_days": 138,
+"book_days": 138,
+"oi_points": 3314,
+"fund_points": 830,
+"liquid_days": 118,
+"seconds": 0.466
+},
+{
+"symbol": "GRASSUSDT",
 "first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
+"last": 1797810300000,
+"trade_days": 781,
+"book_days": 385,
 "oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 3.116
+"fund_points": 4502,
+"liquid_days": 726,
+"seconds": 2.676
 },
 {
-"symbol": "PENGUUSDT",
-"first": 1734445800000,
-"last": 1797723900000,
-"trade_days": 733,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 4398,
-"liquid_days": 713,
-"seconds": 1.943
-},
-{
-"symbol": "CRVUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 760,
-"seconds": 1.528
-},
-{
-"symbol": "1000BONKUSDT",
-"first": 1730332800000,
-"last": 1797723900000,
-"trade_days": 780,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 5712,
-"liquid_days": 760,
-"seconds": 1.559
-},
-{
-"symbol": "IDOLUSDT",
-"first": 1794563100000,
-"last": 1797723900000,
-"trade_days": 37,
-"book_days": 37,
-"oi_points": 890,
-"fund_points": 223,
-"liquid_days": 17,
-"seconds": 0.035
-},
-{
-"symbol": "ETCUSDT",
-"first": 1732060800000,
-"last": 1797723900000,
-"trade_days": 760,
-"book_days": 384,
-"oi_points": 9600,
-"fund_points": 3600,
-"liquid_days": 740,
-"seconds": 1.438
+"symbol": "JCTUSDT",
+"first": 1763375400000,
+"last": 1797810300000,
+"trade_days": 399,
+"book_days": 385,
+"oi_points": 9578,
+"fund_points": 2396,
+"liquid_days": 103,
+"seconds": 0.801
 }
 ],
 "variants": [
@@ -1122,27 +1122,27 @@
 "lookback": 30,
 "pool": 0,
 "primary": false,
-"total_pct": -1.33,
-"base_pct": -13.05,
-"t_cash": -0.27,
-"t_vs_base": 2.05,
+"total_pct": -2.14,
+"base_pct": -13.78,
+"t_cash": -0.43,
+"t_vs_base": 2.11,
 "seeds_better": "0/20",
-"dd_pct": 4.94,
-"trades": 3492,
-"per_day": 10.01,
-"bp_per_trade": -3.0,
-"win": 43.8,
-"picks": 1066,
-"p": 0.6054,
+"dd_pct": 4.87,
+"trades": 3593,
+"per_day": 10.27,
+"bp_per_trade": -4.8,
+"win": 43.6,
+"picks": 1098,
+"p": 0.6658,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -1.33,
+"to": "2026-12-20",
+"new_pct": -2.14,
 "old_pct": -7.14,
-"t_new_minus_old": 0.93
+"t_new_minus_old": 0.79
 }
 },
 {
@@ -1151,27 +1151,27 @@
 "lookback": 30,
 "pool": 1,
 "primary": false,
-"total_pct": -5.91,
-"base_pct": -27.56,
-"t_cash": -1.26,
-"t_vs_base": 4.34,
+"total_pct": -7.75,
+"base_pct": -28.43,
+"t_cash": -1.56,
+"t_vs_base": 4.01,
 "seeds_better": "0/20",
-"dd_pct": 7.56,
-"trades": 4731,
-"per_day": 13.56,
-"bp_per_trade": -10.0,
-"win": 42.5,
-"picks": 1608,
-"p": 0.8966,
+"dd_pct": 9.2,
+"trades": 4873,
+"per_day": 13.92,
+"bp_per_trade": -12.7,
+"win": 42.0,
+"picks": 1652,
+"p": 0.9406,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -5.91,
+"to": "2026-12-20",
+"new_pct": -7.75,
 "old_pct": -7.14,
-"t_new_minus_old": 0.21
+"t_new_minus_old": -0.1
 }
 },
 {
@@ -1180,27 +1180,27 @@
 "lookback": 30,
 "pool": 2,
 "primary": false,
-"total_pct": -13.51,
-"base_pct": -54.28,
-"t_cash": -2.58,
-"t_vs_base": 7.34,
+"total_pct": -15.62,
+"base_pct": -58.08,
+"t_cash": -2.87,
+"t_vs_base": 7.53,
 "seeds_better": "0/20",
-"dd_pct": 16.33,
-"trades": 7215,
-"per_day": 20.67,
-"bp_per_trade": -15.0,
-"win": 41.1,
-"picks": 2495,
-"p": 0.9951,
+"dd_pct": 18.17,
+"trades": 7432,
+"per_day": 21.23,
+"bp_per_trade": -16.8,
+"win": 40.9,
+"picks": 2566,
+"p": 0.998,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -13.51,
+"to": "2026-12-20",
+"new_pct": -15.62,
 "old_pct": -7.14,
-"t_new_minus_old": -0.99
+"t_new_minus_old": -1.28
 }
 },
 {
@@ -1209,27 +1209,27 @@
 "lookback": 30,
 "pool": 3,
 "primary": false,
-"total_pct": -14.6,
-"base_pct": -56.11,
-"t_cash": -2.76,
-"t_vs_base": 7.02,
+"total_pct": -16.97,
+"base_pct": -57.26,
+"t_cash": -3.07,
+"t_vs_base": 7.12,
 "seeds_better": "0/20",
-"dd_pct": 17.75,
-"trades": 7566,
-"per_day": 21.68,
-"bp_per_trade": -15.4,
-"win": 41.3,
-"picks": 2662,
-"p": 0.9971,
+"dd_pct": 19.62,
+"trades": 7782,
+"per_day": 22.23,
+"bp_per_trade": -17.4,
+"win": 41.0,
+"picks": 2732,
+"p": 0.9989,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -14.6,
+"to": "2026-12-20",
+"new_pct": -16.97,
 "old_pct": -7.14,
-"t_new_minus_old": -1.18
+"t_new_minus_old": -1.51
 }
 },
 {
@@ -1238,27 +1238,27 @@
 "lookback": 30,
 "pool": 4,
 "primary": false,
-"total_pct": -14.38,
-"base_pct": -55.23,
+"total_pct": -15.16,
+"base_pct": -57.89,
 "t_cash": -2.52,
-"t_vs_base": 7.16,
+"t_vs_base": 7.0,
 "seeds_better": "0/20",
-"dd_pct": 16.91,
-"trades": 7831,
-"per_day": 22.44,
-"bp_per_trade": -14.7,
-"win": 41.6,
-"picks": 2786,
+"dd_pct": 18.4,
+"trades": 8046,
+"per_day": 22.99,
+"bp_per_trade": -15.1,
+"win": 41.4,
+"picks": 2861,
 "p": 0.9942,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -14.38,
+"to": "2026-12-20",
+"new_pct": -15.16,
 "old_pct": -7.14,
-"t_new_minus_old": -1.08
+"t_new_minus_old": -1.14
 }
 },
 {
@@ -1267,27 +1267,27 @@
 "lookback": 90,
 "pool": 0,
 "primary": false,
-"total_pct": -3.73,
-"base_pct": -9.1,
-"t_cash": -1.08,
-"t_vs_base": 1.32,
-"seeds_better": "2/20",
-"dd_pct": 7.06,
-"trades": 2387,
-"per_day": 6.84,
-"bp_per_trade": -12.5,
-"win": 40.5,
-"picks": 905,
-"p": 0.8594,
+"total_pct": -4.28,
+"base_pct": -10.15,
+"t_cash": -1.22,
+"t_vs_base": 1.49,
+"seeds_better": "1/20",
+"dd_pct": 6.73,
+"trades": 2501,
+"per_day": 7.15,
+"bp_per_trade": -13.7,
+"win": 40.3,
+"picks": 944,
+"p": 0.889,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -3.73,
+"to": "2026-12-20",
+"new_pct": -4.28,
 "old_pct": -7.14,
-"t_new_minus_old": 0.71
+"t_new_minus_old": 0.58
 }
 },
 {
@@ -1296,27 +1296,27 @@
 "lookback": 90,
 "pool": 1,
 "primary": false,
-"total_pct": -7.16,
-"base_pct": -19.7,
-"t_cash": -1.81,
-"t_vs_base": 2.81,
-"seeds_better": "1/20",
+"total_pct": -8.46,
+"base_pct": -23.75,
+"t_cash": -1.96,
+"t_vs_base": 3.45,
+"seeds_better": "0/20",
 "dd_pct": 9.52,
-"trades": 3224,
-"per_day": 9.24,
-"bp_per_trade": -17.8,
-"win": 40.0,
-"picks": 1453,
-"p": 0.9652,
+"trades": 3392,
+"per_day": 9.69,
+"bp_per_trade": -19.9,
+"win": 39.5,
+"picks": 1505,
+"p": 0.9752,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -7.16,
+"to": "2026-12-20",
+"new_pct": -8.46,
 "old_pct": -7.14,
-"t_new_minus_old": -0.0
+"t_new_minus_old": -0.24
 }
 },
 {
@@ -1325,27 +1325,27 @@
 "lookback": 90,
 "pool": 2,
 "primary": false,
-"total_pct": -3.39,
-"base_pct": -45.5,
-"t_cash": -0.66,
-"t_vs_base": 8.54,
+"total_pct": -4.17,
+"base_pct": -45.35,
+"t_cash": -0.76,
+"t_vs_base": 8.2,
 "seeds_better": "0/20",
-"dd_pct": 10.06,
-"trades": 5252,
-"per_day": 15.05,
-"bp_per_trade": -5.2,
-"win": 40.0,
-"picks": 2302,
-"p": 0.7462,
+"dd_pct": 9.4,
+"trades": 5444,
+"per_day": 15.55,
+"bp_per_trade": -6.1,
+"win": 39.9,
+"picks": 2380,
+"p": 0.7764,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -3.39,
+"to": "2026-12-20",
+"new_pct": -4.17,
 "old_pct": -7.14,
-"t_new_minus_old": 0.64
+"t_new_minus_old": 0.48
 }
 },
 {
@@ -1354,27 +1354,27 @@
 "lookback": 90,
 "pool": 3,
 "primary": false,
-"total_pct": -6.99,
-"base_pct": -43.38,
-"t_cash": -1.34,
-"t_vs_base": 6.55,
+"total_pct": -8.16,
+"base_pct": -43.4,
+"t_cash": -1.42,
+"t_vs_base": 6.51,
 "seeds_better": "0/20",
-"dd_pct": 11.55,
-"trades": 5801,
-"per_day": 16.62,
-"bp_per_trade": -9.6,
-"win": 40.2,
-"picks": 2488,
-"p": 0.9107,
+"dd_pct": 11.11,
+"trades": 5998,
+"per_day": 17.14,
+"bp_per_trade": -10.9,
+"win": 40.0,
+"picks": 2564,
+"p": 0.9229,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -6.99,
+"to": "2026-12-20",
+"new_pct": -8.16,
 "old_pct": -7.14,
-"t_new_minus_old": 0.02
+"t_new_minus_old": -0.16
 }
 },
 {
@@ -1383,27 +1383,27 @@
 "lookback": 90,
 "pool": 4,
 "primary": true,
-"total_pct": -8.53,
-"base_pct": -45.1,
-"t_cash": -1.49,
-"t_vs_base": 6.35,
+"total_pct": -8.83,
+"base_pct": -43.45,
+"t_cash": -1.46,
+"t_vs_base": 5.72,
 "seeds_better": "0/20",
-"dd_pct": 11.55,
-"trades": 6048,
-"per_day": 17.33,
+"dd_pct": 11.77,
+"trades": 6250,
+"per_day": 17.86,
 "bp_per_trade": -11.3,
-"win": 40.2,
-"picks": 2640,
-"p": 0.932,
+"win": 40.1,
+"picks": 2711,
+"p": 0.9284,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -8.53,
+"to": "2026-12-20",
+"new_pct": -8.83,
 "old_pct": -7.14,
-"t_new_minus_old": -0.22
+"t_new_minus_old": -0.26
 }
 },
 {
@@ -1412,27 +1412,27 @@
 "lookback": 365,
 "pool": 0,
 "primary": false,
-"total_pct": -2.62,
-"base_pct": -7.36,
-"t_cash": -0.65,
-"t_vs_base": 1.33,
+"total_pct": -3.15,
+"base_pct": -9.38,
+"t_cash": -0.77,
+"t_vs_base": 1.7,
 "seeds_better": "1/20",
-"dd_pct": 6.57,
-"trades": 2066,
-"per_day": 5.92,
-"bp_per_trade": -10.1,
-"win": 35.6,
-"picks": 980,
-"p": 0.7417,
+"dd_pct": 6.53,
+"trades": 2124,
+"per_day": 6.07,
+"bp_per_trade": -11.9,
+"win": 35.4,
+"picks": 1007,
+"p": 0.7787,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -2.62,
+"to": "2026-12-20",
+"new_pct": -3.15,
 "old_pct": -7.14,
-"t_new_minus_old": 0.88
+"t_new_minus_old": 0.77
 }
 },
 {
@@ -1441,27 +1441,27 @@
 "lookback": 365,
 "pool": 1,
 "primary": false,
-"total_pct": -6.36,
-"base_pct": -20.68,
+"total_pct": -6.33,
+"base_pct": -21.21,
 "t_cash": -1.35,
-"t_vs_base": 3.12,
+"t_vs_base": 3.11,
 "seeds_better": "0/20",
-"dd_pct": 10.65,
-"trades": 2715,
-"per_day": 7.78,
-"bp_per_trade": -18.8,
+"dd_pct": 10.34,
+"trades": 2777,
+"per_day": 7.93,
+"bp_per_trade": -18.3,
 "win": 35.5,
-"picks": 1580,
-"p": 0.9111,
+"picks": 1614,
+"p": 0.9108,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -6.36,
+"to": "2026-12-20",
+"new_pct": -6.33,
 "old_pct": -7.14,
-"t_new_minus_old": 0.14
+"t_new_minus_old": 0.15
 }
 },
 {
@@ -1470,27 +1470,27 @@
 "lookback": 365,
 "pool": 2,
 "primary": false,
-"total_pct": -4.09,
-"base_pct": -37.78,
-"t_cash": -0.69,
-"t_vs_base": 6.15,
+"total_pct": -4.45,
+"base_pct": -40.61,
+"t_cash": -0.75,
+"t_vs_base": 6.43,
 "seeds_better": "0/20",
-"dd_pct": 11.22,
-"trades": 4350,
-"per_day": 12.46,
-"bp_per_trade": -7.5,
-"win": 37.7,
-"picks": 2536,
-"p": 0.7563,
+"dd_pct": 10.92,
+"trades": 4439,
+"per_day": 12.68,
+"bp_per_trade": -8.0,
+"win": 37.6,
+"picks": 2600,
+"p": 0.7733,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -4.09,
+"to": "2026-12-20",
+"new_pct": -4.45,
 "old_pct": -7.14,
-"t_new_minus_old": 0.43
+"t_new_minus_old": 0.37
 }
 },
 {
@@ -1499,27 +1499,27 @@
 "lookback": 365,
 "pool": 3,
 "primary": false,
-"total_pct": -5.67,
-"base_pct": -42.65,
-"t_cash": -1.01,
-"t_vs_base": 7.09,
+"total_pct": -5.88,
+"base_pct": -42.06,
+"t_cash": -1.05,
+"t_vs_base": 6.66,
 "seeds_better": "0/20",
-"dd_pct": 12.96,
-"trades": 4694,
-"per_day": 13.45,
-"bp_per_trade": -9.7,
+"dd_pct": 12.72,
+"trades": 4802,
+"per_day": 13.72,
+"bp_per_trade": -9.8,
 "win": 37.5,
-"picks": 2648,
-"p": 0.8445,
+"picks": 2715,
+"p": 0.8521,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -5.67,
+"to": "2026-12-20",
+"new_pct": -5.88,
 "old_pct": -7.14,
-"t_new_minus_old": 0.22
+"t_new_minus_old": 0.18
 }
 },
 {
@@ -1528,27 +1528,27 @@
 "lookback": 365,
 "pool": 4,
 "primary": false,
-"total_pct": -7.02,
-"base_pct": -42.32,
-"t_cash": -1.24,
-"t_vs_base": 6.91,
+"total_pct": -7.58,
+"base_pct": -43.67,
+"t_cash": -1.35,
+"t_vs_base": 7.06,
 "seeds_better": "0/20",
-"dd_pct": 15.12,
-"trades": 4782,
-"per_day": 13.7,
-"bp_per_trade": -11.7,
-"win": 37.9,
-"picks": 2743,
-"p": 0.8928,
+"dd_pct": 14.4,
+"trades": 4882,
+"per_day": 13.95,
+"bp_per_trade": -12.4,
+"win": 37.7,
+"picks": 2813,
+"p": 0.9108,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -7.02,
+"to": "2026-12-20",
+"new_pct": -7.58,
 "old_pct": -7.14,
-"t_new_minus_old": 0.02
+"t_new_minus_old": -0.06
 }
 },
 {
@@ -1557,27 +1557,27 @@
 "lookback": 30,
 "pool": 0,
 "primary": false,
-"total_pct": 0.71,
-"base_pct": -23.09,
-"t_cash": 0.05,
-"t_vs_base": 1.79,
-"seeds_better": "0/20",
-"dd_pct": 18.12,
-"trades": 4212,
-"per_day": 12.07,
-"bp_per_trade": 1.3,
-"win": 43.7,
-"picks": 5680,
-"p": 0.4793,
+"total_pct": -5.41,
+"base_pct": -21.04,
+"t_cash": -0.39,
+"t_vs_base": 1.2,
+"seeds_better": "3/20",
+"dd_pct": 20.84,
+"trades": 4736,
+"per_day": 13.53,
+"bp_per_trade": -9.1,
+"win": 41.7,
+"picks": 6135,
+"p": 0.6523,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": 0.71,
+"to": "2026-12-20",
+"new_pct": -5.41,
 "old_pct": -7.14,
-"t_new_minus_old": 0.56
+"t_new_minus_old": 0.12
 }
 },
 {
@@ -1586,27 +1586,27 @@
 "lookback": 30,
 "pool": 1,
 "primary": false,
-"total_pct": -6.95,
-"base_pct": -46.13,
-"t_cash": -0.52,
-"t_vs_base": 2.91,
-"seeds_better": "0/20",
-"dd_pct": 18.87,
-"trades": 4162,
-"per_day": 11.93,
-"bp_per_trade": -13.4,
-"win": 43.9,
-"picks": 7927,
-"p": 0.6969,
+"total_pct": -12.02,
+"base_pct": -45.72,
+"t_cash": -0.88,
+"t_vs_base": 2.62,
+"seeds_better": "1/20",
+"dd_pct": 21.91,
+"trades": 4552,
+"per_day": 13.01,
+"bp_per_trade": -21.1,
+"win": 42.4,
+"picks": 8197,
+"p": 0.8098,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -6.95,
+"to": "2026-12-20",
+"new_pct": -12.02,
 "old_pct": -7.14,
-"t_new_minus_old": 0.01
+"t_new_minus_old": -0.34
 }
 },
 {
@@ -1615,27 +1615,27 @@
 "lookback": 30,
 "pool": 2,
 "primary": false,
-"total_pct": -0.94,
-"base_pct": -65.56,
-"t_cash": -0.06,
-"t_vs_base": 4.35,
+"total_pct": -9.17,
+"base_pct": -69.9,
+"t_cash": -0.6,
+"t_vs_base": 4.15,
 "seeds_better": "0/20",
-"dd_pct": 18.98,
-"trades": 4638,
-"per_day": 13.29,
-"bp_per_trade": -1.6,
-"win": 43.8,
-"picks": 9013,
-"p": 0.5246,
+"dd_pct": 24.17,
+"trades": 5050,
+"per_day": 14.43,
+"bp_per_trade": -14.5,
+"win": 41.7,
+"picks": 9387,
+"p": 0.7257,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -0.94,
+"to": "2026-12-20",
+"new_pct": -9.17,
 "old_pct": -7.14,
-"t_new_minus_old": 0.41
+"t_new_minus_old": -0.13
 }
 },
 {
@@ -1644,27 +1644,27 @@
 "lookback": 30,
 "pool": 3,
 "primary": false,
-"total_pct": 0.52,
-"base_pct": -72.12,
-"t_cash": 0.03,
-"t_vs_base": 4.43,
+"total_pct": -5.41,
+"base_pct": -67.22,
+"t_cash": -0.35,
+"t_vs_base": 4.0,
 "seeds_better": "0/20",
-"dd_pct": 18.23,
-"trades": 5117,
-"per_day": 14.66,
-"bp_per_trade": 0.8,
-"win": 43.6,
-"picks": 10052,
-"p": 0.4866,
+"dd_pct": 21.2,
+"trades": 5453,
+"per_day": 15.58,
+"bp_per_trade": -7.9,
+"win": 41.7,
+"picks": 10347,
+"p": 0.6381,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": 0.52,
+"to": "2026-12-20",
+"new_pct": -5.41,
 "old_pct": -7.14,
-"t_new_minus_old": 0.5
+"t_new_minus_old": 0.11
 }
 },
 {
@@ -1673,27 +1673,27 @@
 "lookback": 30,
 "pool": 4,
 "primary": false,
-"total_pct": 0.12,
-"base_pct": -67.56,
-"t_cash": 0.01,
-"t_vs_base": 4.29,
+"total_pct": -4.9,
+"base_pct": -63.58,
+"t_cash": -0.32,
+"t_vs_base": 3.74,
 "seeds_better": "0/20",
-"dd_pct": 18.77,
-"trades": 5306,
-"per_day": 15.2,
-"bp_per_trade": 0.2,
-"win": 43.4,
-"picks": 10349,
-"p": 0.497,
+"dd_pct": 20.81,
+"trades": 5605,
+"per_day": 16.01,
+"bp_per_trade": -7.0,
+"win": 41.9,
+"picks": 10647,
+"p": 0.6241,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": 0.12,
+"to": "2026-12-20",
+"new_pct": -4.9,
 "old_pct": -7.14,
-"t_new_minus_old": 0.46
+"t_new_minus_old": 0.14
 }
 },
 {
@@ -1702,27 +1702,27 @@
 "lookback": 90,
 "pool": 0,
 "primary": false,
-"total_pct": 10.73,
-"base_pct": -16.61,
-"t_cash": 1.02,
-"t_vs_base": 2.76,
-"seeds_better": "1/20",
-"dd_pct": 8.69,
-"trades": 3133,
-"per_day": 8.98,
-"bp_per_trade": 27.4,
-"win": 43.3,
-"picks": 4299,
-"p": 0.1539,
+"total_pct": 7.39,
+"base_pct": -18.85,
+"t_cash": 0.71,
+"t_vs_base": 2.73,
+"seeds_better": "0/20",
+"dd_pct": 8.13,
+"trades": 3159,
+"per_day": 9.03,
+"bp_per_trade": 18.7,
+"win": 41.4,
+"picks": 4735,
+"p": 0.2395,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": 10.73,
+"to": "2026-12-20",
+"new_pct": 7.39,
 "old_pct": -7.14,
-"t_new_minus_old": 1.74
+"t_new_minus_old": 1.41
 }
 },
 {
@@ -1731,27 +1731,27 @@
 "lookback": 90,
 "pool": 1,
 "primary": false,
-"total_pct": 3.44,
-"base_pct": -40.86,
-"t_cash": 0.42,
-"t_vs_base": 4.58,
+"total_pct": -0.96,
+"base_pct": -42.5,
+"t_cash": -0.11,
+"t_vs_base": 4.12,
 "seeds_better": "0/20",
-"dd_pct": 9.24,
-"trades": 2089,
-"per_day": 5.99,
-"bp_per_trade": 13.2,
-"win": 40.8,
-"picks": 7111,
-"p": 0.3366,
+"dd_pct": 11.46,
+"trades": 2592,
+"per_day": 7.41,
+"bp_per_trade": -3.0,
+"win": 38.1,
+"picks": 7470,
+"p": 0.5446,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": 3.44,
+"to": "2026-12-20",
+"new_pct": -0.96,
 "old_pct": -7.14,
-"t_new_minus_old": 1.31
+"t_new_minus_old": 0.73
 }
 },
 {
@@ -1760,27 +1760,27 @@
 "lookback": 90,
 "pool": 2,
 "primary": false,
-"total_pct": 16.54,
-"base_pct": -57.29,
-"t_cash": 1.39,
-"t_vs_base": 6.27,
+"total_pct": 7.92,
+"base_pct": -64.86,
+"t_cash": 0.65,
+"t_vs_base": 5.95,
 "seeds_better": "0/20",
-"dd_pct": 10.92,
-"trades": 2258,
-"per_day": 6.47,
-"bp_per_trade": 58.6,
-"win": 42.3,
-"picks": 8092,
-"p": 0.0828,
+"dd_pct": 14.56,
+"trades": 2717,
+"per_day": 7.76,
+"bp_per_trade": 23.3,
+"win": 40.8,
+"picks": 8466,
+"p": 0.258,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": 16.54,
+"to": "2026-12-20",
+"new_pct": 7.92,
 "old_pct": -7.14,
-"t_new_minus_old": 2.08
+"t_new_minus_old": 1.29
 }
 },
 {
@@ -1789,27 +1789,27 @@
 "lookback": 90,
 "pool": 3,
 "primary": false,
-"total_pct": 9.8,
-"base_pct": -54.69,
-"t_cash": 0.77,
-"t_vs_base": 5.48,
+"total_pct": 2.67,
+"base_pct": -52.35,
+"t_cash": 0.21,
+"t_vs_base": 4.46,
 "seeds_better": "0/20",
-"dd_pct": 17.36,
-"trades": 2500,
-"per_day": 7.16,
-"bp_per_trade": 31.4,
-"win": 40.7,
-"picks": 8838,
-"p": 0.2212,
+"dd_pct": 19.52,
+"trades": 2923,
+"per_day": 8.35,
+"bp_per_trade": 7.3,
+"win": 39.5,
+"picks": 9209,
+"p": 0.4175,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": 9.8,
+"to": "2026-12-20",
+"new_pct": 2.67,
 "old_pct": -7.14,
-"t_new_minus_old": 1.39
+"t_new_minus_old": 0.8
 }
 },
 {
@@ -1818,27 +1818,27 @@
 "lookback": 90,
 "pool": 4,
 "primary": false,
-"total_pct": 9.8,
-"base_pct": -53.46,
-"t_cash": 0.77,
-"t_vs_base": 5.24,
+"total_pct": 3.32,
+"base_pct": -52.78,
+"t_cash": 0.26,
+"t_vs_base": 5.0,
 "seeds_better": "0/20",
-"dd_pct": 17.36,
-"trades": 2500,
-"per_day": 7.16,
-"bp_per_trade": 31.4,
-"win": 40.7,
-"picks": 8838,
-"p": 0.2212,
+"dd_pct": 19.52,
+"trades": 2927,
+"per_day": 8.36,
+"bp_per_trade": 9.1,
+"win": 39.5,
+"picks": 9206,
+"p": 0.3977,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": 9.8,
+"to": "2026-12-20",
+"new_pct": 3.32,
 "old_pct": -7.14,
-"t_new_minus_old": 1.39
+"t_new_minus_old": 0.85
 }
 },
 {
@@ -1847,27 +1847,27 @@
 "lookback": 365,
 "pool": 0,
 "primary": false,
-"total_pct": -12.15,
-"base_pct": -27.39,
-"t_cash": -0.9,
-"t_vs_base": 1.23,
-"seeds_better": "3/20",
-"dd_pct": 21.49,
-"trades": 2079,
-"per_day": 5.96,
-"bp_per_trade": -46.8,
-"win": 33.5,
-"picks": 5117,
-"p": 0.8167,
+"total_pct": -16.7,
+"base_pct": -26.02,
+"t_cash": -1.21,
+"t_vs_base": 0.76,
+"seeds_better": "4/20",
+"dd_pct": 26.56,
+"trades": 2207,
+"per_day": 6.31,
+"bp_per_trade": -60.6,
+"win": 32.9,
+"picks": 5180,
+"p": 0.8867,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -12.15,
+"to": "2026-12-20",
+"new_pct": -16.7,
 "old_pct": -7.14,
-"t_new_minus_old": -0.39
+"t_new_minus_old": -0.72
 }
 },
 {
@@ -1876,27 +1876,27 @@
 "lookback": 365,
 "pool": 1,
 "primary": false,
-"total_pct": -11.61,
-"base_pct": -39.73,
-"t_cash": -1.08,
-"t_vs_base": 3.06,
-"seeds_better": "1/20",
-"dd_pct": 18.38,
-"trades": 1375,
-"per_day": 3.94,
-"bp_per_trade": -67.6,
-"win": 32.0,
-"picks": 8243,
-"p": 0.8603,
+"total_pct": -16.79,
+"base_pct": -40.89,
+"t_cash": -1.48,
+"t_vs_base": 2.31,
+"seeds_better": "0/20",
+"dd_pct": 23.88,
+"trades": 1606,
+"per_day": 4.59,
+"bp_per_trade": -83.6,
+"win": 31.6,
+"picks": 8247,
+"p": 0.93,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -11.61,
+"to": "2026-12-20",
+"new_pct": -16.79,
 "old_pct": -7.14,
-"t_new_minus_old": -0.45
+"t_new_minus_old": -0.89
 }
 },
 {
@@ -1905,27 +1905,27 @@
 "lookback": 365,
 "pool": 2,
 "primary": false,
-"total_pct": -13.25,
-"base_pct": -76.62,
-"t_cash": -1.03,
-"t_vs_base": 5.36,
+"total_pct": -24.27,
+"base_pct": -76.93,
+"t_cash": -1.71,
+"t_vs_base": 3.9,
 "seeds_better": "0/20",
-"dd_pct": 25.05,
-"trades": 3171,
-"per_day": 9.09,
-"bp_per_trade": -33.4,
-"win": 35.6,
-"picks": 9927,
-"p": 0.8479,
+"dd_pct": 36.79,
+"trades": 4145,
+"per_day": 11.84,
+"bp_per_trade": -46.8,
+"win": 35.0,
+"picks": 10543,
+"p": 0.9561,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -13.25,
+"to": "2026-12-20",
+"new_pct": -24.27,
 "old_pct": -7.14,
-"t_new_minus_old": -0.5
+"t_new_minus_old": -1.25
 }
 },
 {
@@ -1934,27 +1934,27 @@
 "lookback": 365,
 "pool": 3,
 "primary": false,
-"total_pct": -13.25,
-"base_pct": -74.17,
-"t_cash": -1.03,
-"t_vs_base": 5.24,
+"total_pct": -24.27,
+"base_pct": -71.96,
+"t_cash": -1.71,
+"t_vs_base": 3.57,
 "seeds_better": "0/20",
-"dd_pct": 25.05,
-"trades": 3171,
-"per_day": 9.09,
-"bp_per_trade": -33.4,
-"win": 35.6,
-"picks": 9927,
-"p": 0.8479,
+"dd_pct": 36.79,
+"trades": 4145,
+"per_day": 11.84,
+"bp_per_trade": -46.8,
+"win": 35.0,
+"picks": 10543,
+"p": 0.9561,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -13.25,
+"to": "2026-12-20",
+"new_pct": -24.27,
 "old_pct": -7.14,
-"t_new_minus_old": -0.5
+"t_new_minus_old": -1.25
 }
 },
 {
@@ -1963,27 +1963,27 @@
 "lookback": 365,
 "pool": 4,
 "primary": false,
-"total_pct": -13.83,
-"base_pct": -70.07,
-"t_cash": -1.07,
-"t_vs_base": 4.33,
+"total_pct": -24.6,
+"base_pct": -68.74,
+"t_cash": -1.73,
+"t_vs_base": 3.17,
 "seeds_better": "0/20",
-"dd_pct": 25.63,
-"trades": 3188,
-"per_day": 9.13,
-"bp_per_trade": -34.7,
-"win": 35.5,
-"picks": 10197,
-"p": 0.8585,
+"dd_pct": 37.13,
+"trades": 4208,
+"per_day": 12.02,
+"bp_per_trade": -46.8,
+"win": 35.0,
+"picks": 11259,
+"p": 0.9585,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -13.83,
+"to": "2026-12-20",
+"new_pct": -24.6,
 "old_pct": -7.14,
-"t_new_minus_old": -0.55
+"t_new_minus_old": -1.28
 }
 }
 ],
@@ -1993,27 +1993,27 @@
 "lookback": 90,
 "pool": 4,
 "primary": true,
-"total_pct": -8.53,
-"base_pct": -45.1,
-"t_cash": -1.49,
-"t_vs_base": 6.35,
+"total_pct": -8.83,
+"base_pct": -43.45,
+"t_cash": -1.46,
+"t_vs_base": 5.72,
 "seeds_better": "0/20",
-"dd_pct": 11.55,
-"trades": 6048,
-"per_day": 17.33,
+"dd_pct": 11.77,
+"trades": 6250,
+"per_day": 17.86,
 "bp_per_trade": -11.3,
-"win": 40.2,
-"picks": 2640,
-"p": 0.932,
+"win": 40.1,
+"picks": 2711,
+"p": 0.9284,
 "p_holm": 1.0,
 "confirmed": false,
 "vs_old": {
-"days": 349,
+"days": 350,
 "from": "2026-01-05",
-"to": "2026-12-19",
-"new_pct": -8.53,
+"to": "2026-12-20",
+"new_pct": -8.83,
 "old_pct": -7.14,
-"t_new_minus_old": -0.22
+"t_new_minus_old": -0.26
 }
 },
 "confirmed": [],
@@ -2023,176 +2023,176 @@
 "lookback": 30,
 "group": 1,
 "added": "+ объём",
-"delta_pct": -4.58,
-"t": -1.86
+"delta_pct": -5.61,
+"t": -2.16
 },
 {
 "scope": "asset",
 "lookback": 30,
 "group": 2,
 "added": "+ поток сделок",
-"delta_pct": -7.6,
-"t": -1.94
+"delta_pct": -7.87,
+"t": -2.0
 },
 {
 "scope": "asset",
 "lookback": 30,
 "group": 3,
 "added": "+ стакан",
-"delta_pct": -1.09,
-"t": -0.66
-},
-{
-"scope": "asset",
-"lookback": 30,
-"group": 4,
-"added": "+ OI и фандинг",
-"delta_pct": 0.22,
-"t": 0.13
-},
-{
-"scope": "asset",
-"lookback": 90,
-"group": 1,
-"added": "+ объём",
-"delta_pct": -3.43,
-"t": -1.28
-},
-{
-"scope": "asset",
-"lookback": 90,
-"group": 2,
-"added": "+ поток сделок",
-"delta_pct": 3.77,
-"t": 1.03
-},
-{
-"scope": "asset",
-"lookback": 90,
-"group": 3,
-"added": "+ стакан",
-"delta_pct": -3.61,
-"t": -1.75
-},
-{
-"scope": "asset",
-"lookback": 90,
-"group": 4,
-"added": "+ OI и фандинг",
-"delta_pct": -1.54,
-"t": -0.96
-},
-{
-"scope": "asset",
-"lookback": 365,
-"group": 1,
-"added": "+ объём",
-"delta_pct": -3.75,
-"t": -1.52
-},
-{
-"scope": "asset",
-"lookback": 365,
-"group": 2,
-"added": "+ поток сделок",
-"delta_pct": 2.28,
-"t": 0.46
-},
-{
-"scope": "asset",
-"lookback": 365,
-"group": 3,
-"added": "+ стакан",
-"delta_pct": -1.58,
-"t": -0.67
-},
-{
-"scope": "asset",
-"lookback": 365,
-"group": 4,
-"added": "+ OI и фандинг",
 "delta_pct": -1.35,
-"t": -0.71
+"t": -0.82
+},
+{
+"scope": "asset",
+"lookback": 30,
+"group": 4,
+"added": "+ OI и фандинг",
+"delta_pct": 1.81,
+"t": 0.85
+},
+{
+"scope": "asset",
+"lookback": 90,
+"group": 1,
+"added": "+ объём",
+"delta_pct": -4.18,
+"t": -1.43
+},
+{
+"scope": "asset",
+"lookback": 90,
+"group": 2,
+"added": "+ поток сделок",
+"delta_pct": 4.28,
+"t": 1.14
+},
+{
+"scope": "asset",
+"lookback": 90,
+"group": 3,
+"added": "+ стакан",
+"delta_pct": -3.98,
+"t": -1.95
+},
+{
+"scope": "asset",
+"lookback": 90,
+"group": 4,
+"added": "+ OI и фандинг",
+"delta_pct": -0.67,
+"t": -0.31
+},
+{
+"scope": "asset",
+"lookback": 365,
+"group": 1,
+"added": "+ объём",
+"delta_pct": -3.18,
+"t": -1.29
+},
+{
+"scope": "asset",
+"lookback": 365,
+"group": 2,
+"added": "+ поток сделок",
+"delta_pct": 1.89,
+"t": 0.38
+},
+{
+"scope": "asset",
+"lookback": 365,
+"group": 3,
+"added": "+ стакан",
+"delta_pct": -1.44,
+"t": -0.61
+},
+{
+"scope": "asset",
+"lookback": 365,
+"group": 4,
+"added": "+ OI и фандинг",
+"delta_pct": -1.69,
+"t": -0.87
 },
 {
 "scope": "market",
 "lookback": 30,
 "group": 1,
 "added": "+ объём",
-"delta_pct": -7.66,
-"t": -1.11
+"delta_pct": -6.6,
+"t": -0.94
 },
 {
 "scope": "market",
 "lookback": 30,
 "group": 2,
 "added": "+ поток сделок",
-"delta_pct": 6.0,
-"t": 0.89
-},
-{
-"scope": "market",
-"lookback": 30,
-"group": 3,
-"added": "+ стакан",
-"delta_pct": 1.47,
+"delta_pct": 2.84,
 "t": 0.44
 },
 {
 "scope": "market",
 "lookback": 30,
+"group": 3,
+"added": "+ стакан",
+"delta_pct": 3.77,
+"t": 1.09
+},
+{
+"scope": "market",
+"lookback": 30,
 "group": 4,
 "added": "+ OI и фандинг",
-"delta_pct": -0.41,
-"t": -0.22
+"delta_pct": 0.51,
+"t": 0.26
 },
 {
 "scope": "market",
 "lookback": 90,
 "group": 1,
 "added": "+ объём",
-"delta_pct": -7.28,
-"t": -0.82
+"delta_pct": -8.36,
+"t": -1.01
 },
 {
 "scope": "market",
 "lookback": 90,
 "group": 2,
 "added": "+ поток сделок",
-"delta_pct": 13.1,
-"t": 1.48
+"delta_pct": 8.88,
+"t": 0.97
 },
 {
 "scope": "market",
 "lookback": 90,
 "group": 3,
 "added": "+ стакан",
-"delta_pct": -6.74,
-"t": -2.05
+"delta_pct": -5.25,
+"t": -1.92
 },
 {
 "scope": "market",
 "lookback": 90,
 "group": 4,
 "added": "+ OI и фандинг",
-"delta_pct": 0.0,
-"t": 0.0
+"delta_pct": 0.65,
+"t": 0.5
 },
 {
 "scope": "market",
 "lookback": 365,
 "group": 1,
 "added": "+ объём",
-"delta_pct": 0.54,
-"t": 0.06
+"delta_pct": -0.09,
+"t": -0.01
 },
 {
 "scope": "market",
 "lookback": 365,
 "group": 2,
 "added": "+ поток сделок",
-"delta_pct": -1.64,
-"t": -0.19
+"delta_pct": -7.47,
+"t": -0.78
 },
 {
 "scope": "market",
@@ -2207,8 +2207,8 @@
 "lookback": 365,
 "group": 4,
 "added": "+ OI и фандинг",
-"delta_pct": -0.58,
-"t": -1.18
+"delta_pct": -0.34,
+"t": -0.3
 }
 ],
 "groups": [
@@ -2216,31 +2216,31 @@
 "group": 0,
 "name": "только цена",
 "configs": 40,
-"positive": 6,
+"positive": 8,
 "t_ge_2": 2,
-"best": 2.44
+"best": 2.35
 },
 {
 "group": 1,
 "name": "+ объём",
 "configs": 56,
-"positive": 7,
+"positive": 8,
 "t_ge_2": 0,
-"best": 1.88
+"best": 1.47
 },
 {
 "group": 2,
 "name": "+ поток сделок",
-"configs": 176,
-"positive": 4,
+"configs": 180,
+"positive": 5,
 "t_ge_2": 1,
-"best": 2.39
+"best": 2.27
 },
 {
 "group": 3,
 "name": "+ стакан",
 "configs": 74,
-"positive": 5,
+"positive": 4,
 "t_ge_2": 0,
 "best": 1.09
 },
@@ -2248,9 +2248,9 @@
 "group": 4,
 "name": "+ OI и фандинг",
 "configs": 56,
-"positive": 1,
+"positive": 2,
 "t_ge_2": 0,
-"best": 0.73
+"best": 0.99
 }
 ],
 "top_configs": [
@@ -2267,10 +2267,10 @@
 "exit": "rule_target",
 "confirm": "trend",
 "group": 0,
-"n": 2206,
-"assets": 97,
-"mean": 33.3,
-"t": 2.44,
+"n": 2215,
+"assets": 99,
+"mean": 32.2,
+"t": 2.35,
 "cost": 22.8
 },
 {
@@ -2286,10 +2286,10 @@
 "exit": "rule_target",
 "confirm": "big",
 "group": 2,
-"n": 2727,
-"assets": 98,
-"mean": 32.1,
-"t": 2.39,
+"n": 2739,
+"assets": 99,
+"mean": 30.5,
+"t": 2.27,
 "cost": 23.1
 },
 {
@@ -2309,10 +2309,10 @@
 "exit": "rule_target",
 "confirm": "trend",
 "group": 0,
-"n": 403,
-"assets": 92,
-"mean": 95.5,
-"t": 2.31,
+"n": 408,
+"assets": 93,
+"mean": 89.8,
+"t": 2.18,
 "cost": 22.3
 },
 {
@@ -2329,9 +2329,9 @@
 "confirm": null,
 "group": 1,
 "n": 671,
-"assets": 96,
-"mean": 41.2,
-"t": 1.88,
+"assets": 97,
+"mean": 32.6,
+"t": 1.47,
 "cost": 23.4
 },
 {
@@ -2347,10 +2347,10 @@
 "exit": "rule_target",
 "confirm": "flow",
 "group": 2,
-"n": 2260,
-"assets": 98,
-"mean": 23.3,
-"t": 1.45,
+"n": 2276,
+"assets": 99,
+"mean": 21.6,
+"t": 1.35,
 "cost": 23.2
 },
 {
@@ -2366,29 +2366,11 @@
 "exit": "trend",
 "confirm": null,
 "group": 3,
-"n": 240,
-"assets": 57,
-"mean": 81.9,
+"n": 247,
+"assets": 59,
+"mean": 79.7,
 "t": 1.09,
-"cost": 23.6
-},
-{
-"id": "f176",
-"label": "Возврат к дневному VWAP 4h (dist 1.5) · выход quick",
-"kind": "flow",
-"family": "vwap_revert",
-"tf": "4h",
-"params": {
-"dist": 1.5
-},
-"exit": "quick",
-"confirm": null,
-"group": 1,
-"n": 893,
-"assets": 94,
-"mean": 73.7,
-"t": 1.01,
-"cost": 23.2
+"cost": 23.7
 },
 {
 "id": "f366",
@@ -2405,11 +2387,47 @@
 "exit": "rule_trend",
 "confirm": "trend",
 "group": 0,
-"n": 5725,
-"assets": 98,
-"mean": 9.4,
-"t": 0.93,
-"cost": 22.7
+"n": 5705,
+"assets": 99,
+"mean": 11,
+"t": 1.07,
+"cost": 22.6
+},
+{
+"id": "f176",
+"label": "Возврат к дневному VWAP 4h (dist 1.5) · выход quick",
+"kind": "flow",
+"family": "vwap_revert",
+"tf": "4h",
+"params": {
+"dist": 1.5
+},
+"exit": "quick",
+"confirm": null,
+"group": 1,
+"n": 896,
+"assets": 95,
+"mean": 73.1,
+"t": 1,
+"cost": 23.2
+},
+{
+"id": "f286",
+"label": "Против перегретого фандинга после разворота 4h (th 0.0007) · выход quick",
+"kind": "flow",
+"family": "funding_fade",
+"tf": "4h",
+"params": {
+"th": 0.0007
+},
+"exit": "quick",
+"confirm": null,
+"group": 4,
+"n": 594,
+"assets": 62,
+"mean": 59.8,
+"t": 0.99,
+"cost": 23
 },
 {
 "id": "f422",
@@ -2427,11 +2445,86 @@
 "exit": "rule_target",
 "confirm": "trend",
 "group": 0,
-"n": 5003,
-"assets": 98,
-"mean": 6.8,
-"t": 0.92,
+"n": 4995,
+"assets": 99,
+"mean": 6.7,
+"t": 0.9,
+"cost": 22.6
+},
+{
+"id": "f177",
+"label": "Возврат к дневному VWAP 4h (dist 1.5) · выход target",
+"kind": "flow",
+"family": "vwap_revert",
+"tf": "4h",
+"params": {
+"dist": 1.5
+},
+"exit": "target",
+"confirm": null,
+"group": 1,
+"n": 904,
+"assets": 95,
+"mean": 18.3,
+"t": 0.7,
+"cost": 23.2
+},
+{
+"id": "f303",
+"label": "SuperTrend 1h + тренд EMA 200",
+"kind": "price",
+"family": "supertrend",
+"tf": "1h",
+"params": {
+"len": 10,
+"mult": 3
+},
+"exit": "rule_trend",
+"confirm": "trend",
+"group": 0,
+"n": 5502,
+"assets": 100,
+"mean": 5.3,
+"t": 0.66,
 "cost": 22.7
+},
+{
+"id": "f213",
+"label": "Давление стакана 4h (lv 50, th 0.2) · выход trend",
+"kind": "flow",
+"family": "book_pressure",
+"tf": "4h",
+"params": {
+"lv": 50,
+"th": 0.2
+},
+"exit": "trend",
+"confirm": null,
+"group": 3,
+"n": 1506,
+"assets": 95,
+"mean": 20.4,
+"t": 0.63,
+"cost": 23.4
+},
+{
+"id": "f118",
+"label": "Кульминация объёма с отскоком 4h (rv 5, m 2.5) · выход quick",
+"kind": "flow",
+"family": "climax_fade",
+"tf": "4h",
+"params": {
+"rv": 5,
+"m": 2.5
+},
+"exit": "quick",
+"confirm": null,
+"group": 1,
+"n": 199,
+"assets": 76,
+"mean": 37.6,
+"t": 0.47,
+"cost": 24.2
 },
 {
 "id": "f106",
@@ -2446,47 +2539,11 @@
 "exit": "quick",
 "confirm": null,
 "group": 1,
-"n": 1045,
+"n": 1042,
 "assets": 98,
-"mean": 12.8,
-"t": 0.84,
-"cost": 23
-},
-{
-"id": "f286",
-"label": "Против перегретого фандинга после разворота 4h (th 0.0007) · выход quick",
-"kind": "flow",
-"family": "funding_fade",
-"tf": "4h",
-"params": {
-"th": 0.0007
-},
-"exit": "quick",
-"confirm": null,
-"group": 4,
-"n": 555,
-"assets": 61,
-"mean": 42.9,
-"t": 0.73,
-"cost": 22.8
-},
-{
-"id": "f177",
-"label": "Возврат к дневному VWAP 4h (dist 1.5) · выход target",
-"kind": "flow",
-"family": "vwap_revert",
-"tf": "4h",
-"params": {
-"dist": 1.5
-},
-"exit": "target",
-"confirm": null,
-"group": 1,
-"n": 902,
-"assets": 94,
-"mean": 18.6,
-"t": 0.71,
-"cost": 23.3
+"mean": 7.1,
+"t": 0.46,
+"cost": 22.9
 },
 {
 "id": "f243",
@@ -2500,11 +2557,48 @@
 "exit": "target",
 "confirm": null,
 "group": 3,
-"n": 57,
-"assets": 34,
-"mean": 128.4,
-"t": 0.68,
-"cost": 23.9
+"n": 61,
+"assets": 36,
+"mean": 81.6,
+"t": 0.45,
+"cost": 24.2
+},
+{
+"id": "f163",
+"label": "Крупные сделки: за ними 4h (k 4, z 0.1) · выход trend",
+"kind": "flow",
+"family": "big_follow",
+"tf": "4h",
+"params": {
+"k": 4,
+"z": 0.1
+},
+"exit": "trend",
+"confirm": null,
+"group": 2,
+"n": 1217,
+"assets": 98,
+"mean": 7.2,
+"t": 0.41,
+"cost": 24.9
+},
+{
+"id": "f287",
+"label": "Против перегретого фандинга после разворота 4h (th 0.0007) · выход target",
+"kind": "flow",
+"family": "funding_fade",
+"tf": "4h",
+"params": {
+"th": 0.0007
+},
+"exit": "target",
+"confirm": null,
+"group": 4,
+"n": 551,
+"assets": 62,
+"mean": 23.9,
+"t": 0.38,
+"cost": 23.2
 },
 {
 "id": "f108",
@@ -2520,142 +2614,10 @@
 "confirm": null,
 "group": 1,
 "n": 1508,
-"assets": 97,
-"mean": 8.9,
-"t": 0.64,
-"cost": 23.8
-},
-{
-"id": "f163",
-"label": "Крупные сделки: за ними 4h (k 4, z 0.1) · выход trend",
-"kind": "flow",
-"family": "big_follow",
-"tf": "4h",
-"params": {
-"k": 4,
-"z": 0.1
-},
-"exit": "trend",
-"confirm": null,
-"group": 2,
-"n": 1216,
-"assets": 97,
-"mean": 11,
-"t": 0.63,
-"cost": 25.1
-},
-{
-"id": "f213",
-"label": "Давление стакана 4h (lv 50, th 0.2) · выход trend",
-"kind": "flow",
-"family": "book_pressure",
-"tf": "4h",
-"params": {
-"lv": 50,
-"th": 0.2
-},
-"exit": "trend",
-"confirm": null,
-"group": 3,
-"n": 1479,
-"assets": 94,
-"mean": 18.2,
-"t": 0.55,
-"cost": 23.3
-},
-{
-"id": "f111",
-"label": "Кульминация объёма с отскоком 1h (rv 5, m 2.5) · выход target",
-"kind": "flow",
-"family": "climax_fade",
-"tf": "1h",
-"params": {
-"rv": 5,
-"m": 2.5
-},
-"exit": "target",
-"confirm": null,
-"group": 1,
-"n": 674,
-"assets": 96,
-"mean": 12.9,
-"t": 0.49,
-"cost": 23.4
-},
-{
-"id": "f242",
-"label": "Отскок от стены в стакане 15m (th 0.4) · выход quick",
-"kind": "flow",
-"family": "wall_bounce",
-"tf": "15m",
-"params": {
-"th": 0.4
-},
-"exit": "quick",
-"confirm": null,
-"group": 3,
-"n": 58,
-"assets": 34,
-"mean": 34.1,
-"t": 0.48,
-"cost": 24
-},
-{
-"id": "f303",
-"label": "SuperTrend 1h + тренд EMA 200",
-"kind": "price",
-"family": "supertrend",
-"tf": "1h",
-"params": {
-"len": 10,
-"mult": 3
-},
-"exit": "rule_trend",
-"confirm": "trend",
-"group": 0,
-"n": 5501,
-"assets": 100,
-"mean": 3.2,
-"t": 0.41,
-"cost": 22.8
-},
-{
-"id": "f165",
-"label": "Крупные сделки: за ними 4h (k 12, z 0.05) · выход trend",
-"kind": "flow",
-"family": "big_follow",
-"tf": "4h",
-"params": {
-"k": 12,
-"z": 0.05
-},
-"exit": "trend",
-"confirm": null,
-"group": 2,
-"n": 1598,
 "assets": 98,
-"mean": 3.8,
-"t": 0.24,
-"cost": 25
-},
-{
-"id": "f212",
-"label": "Давление стакана 4h (lv 50, th 0.2) · выход quick",
-"kind": "flow",
-"family": "book_pressure",
-"tf": "4h",
-"params": {
-"lv": 50,
-"th": 0.2
-},
-"exit": "quick",
-"confirm": null,
-"group": 3,
-"n": 1846,
-"assets": 94,
-"mean": 3.6,
-"t": 0.14,
-"cost": 23.4
+"mean": 4.7,
+"t": 0.33,
+"cost": 23.7
 },
 {
 "id": "f317",
@@ -2674,49 +2636,11 @@
 "exit": "rule_target",
 "confirm": "trend",
 "group": 0,
-"n": 1355,
-"assets": 97,
-"mean": 1.2,
-"t": 0.11,
+"n": 1364,
+"assets": 98,
+"mean": 3.4,
+"t": 0.3,
 "cost": 22.6
-},
-{
-"id": "f118",
-"label": "Кульминация объёма с отскоком 4h (rv 5, m 2.5) · выход quick",
-"kind": "flow",
-"family": "climax_fade",
-"tf": "4h",
-"params": {
-"rv": 5,
-"m": 2.5
-},
-"exit": "quick",
-"confirm": null,
-"group": 1,
-"n": 196,
-"assets": 75,
-"mean": 1.1,
-"t": 0.02,
-"cost": 24.2
-},
-{
-"id": "f380",
-"label": "ADX + DI (сила тренда) 4h + тренд EMA 200",
-"kind": "price",
-"family": "adx_di",
-"tf": "4h",
-"params": {
-"len": 14,
-"thr": 25
-},
-"exit": "rule_trend",
-"confirm": "trend",
-"group": 0,
-"n": 904,
-"assets": 97,
-"mean": -0.5,
-"t": -0.02,
-"cost": 22.5
 },
 {
 "id": "f190",
@@ -2730,11 +2654,30 @@
 "exit": "quick",
 "confirm": null,
 "group": 2,
-"n": 1468,
-"assets": 95,
-"mean": -1.4,
-"t": -0.05,
+"n": 1476,
+"assets": 96,
+"mean": 8,
+"t": 0.26,
 "cost": 23.9
+},
+{
+"id": "f111",
+"label": "Кульминация объёма с отскоком 1h (rv 5, m 2.5) · выход target",
+"kind": "flow",
+"family": "climax_fade",
+"tf": "1h",
+"params": {
+"rv": 5,
+"m": 2.5
+},
+"exit": "target",
+"confirm": null,
+"group": 1,
+"n": 675,
+"assets": 97,
+"mean": 5.9,
+"t": 0.22,
+"cost": 23.4
 },
 {
 "id": "f296",
@@ -2750,48 +2693,68 @@
 "exit": "rule_trend",
 "confirm": "trend",
 "group": 0,
-"n": 2242,
-"assets": 97,
-"mean": -1,
-"t": -0.05,
-"cost": 22.7
+"n": 2220,
+"assets": 98,
+"mean": 2.9,
+"t": 0.16,
+"cost": 22.6
 },
 {
-"id": "f287",
-"label": "Против перегретого фандинга после разворота 4h (th 0.0007) · выход target",
-"kind": "flow",
-"family": "funding_fade",
-"tf": "4h",
-"params": {
-"th": 0.0007
-},
-"exit": "target",
-"confirm": null,
-"group": 4,
-"n": 513,
-"assets": 61,
-"mean": -3.7,
-"t": -0.06,
-"cost": 23
-},
-{
-"id": "f203",
-"label": "Давление стакана 1h (lv 10, th 0.4) · выход trend",
+"id": "f212",
+"label": "Давление стакана 4h (lv 50, th 0.2) · выход quick",
 "kind": "flow",
 "family": "book_pressure",
-"tf": "1h",
+"tf": "4h",
 "params": {
-"lv": 10,
-"th": 0.4
+"lv": 50,
+"th": 0.2
+},
+"exit": "quick",
+"confirm": null,
+"group": 3,
+"n": 1879,
+"assets": 95,
+"mean": 3.6,
+"t": 0.15,
+"cost": 23.5
+},
+{
+"id": "f165",
+"label": "Крупные сделки: за ними 4h (k 12, z 0.05) · выход trend",
+"kind": "flow",
+"family": "big_follow",
+"tf": "4h",
+"params": {
+"k": 12,
+"z": 0.05
 },
 "exit": "trend",
 "confirm": null,
-"group": 3,
-"n": 3817,
-"assets": 95,
-"mean": -2.8,
-"t": -0.15,
-"cost": 23.4
+"group": 2,
+"n": 1596,
+"assets": 99,
+"mean": 1.8,
+"t": 0.11,
+"cost": 24.9
+},
+{
+"id": "f380",
+"label": "ADX + DI (сила тренда) 4h + тренд EMA 200",
+"kind": "price",
+"family": "adx_di",
+"tf": "4h",
+"params": {
+"len": 14,
+"thr": 25
+},
+"exit": "rule_trend",
+"confirm": "trend",
+"group": 0,
+"n": 908,
+"assets": 98,
+"mean": 2.9,
+"t": 0.11,
+"cost": 22.5
 },
 {
 "id": "f297",
@@ -2807,111 +2770,163 @@
 "exit": "rule_trend",
 "confirm": "vol",
 "group": 1,
-"n": 1235,
-"assets": 96,
-"mean": -5.7,
-"t": -0.18,
-"cost": 22.8
+"n": 1229,
+"assets": 97,
+"mean": 2.1,
+"t": 0.07,
+"cost": 22.7
 },
 {
-"id": "f032",
-"label": "Поток: продолжение (покупки/продажи по рынку + объём) 4h (k 4, th 0.15, rv 1.5) · выход quick",
+"id": "f203",
+"label": "Давление стакана 1h (lv 10, th 0.4) · выход trend",
+"kind": "flow",
+"family": "book_pressure",
+"tf": "1h",
+"params": {
+"lv": 10,
+"th": 0.4
+},
+"exit": "trend",
+"confirm": null,
+"group": 3,
+"n": 3885,
+"assets": 97,
+"mean": -0.1,
+"t": 0,
+"cost": 23.4
+},
+{
+"id": "f272",
+"label": "Движение цены с ростом открытого интереса 4h (mom 2, doi 0.01) · выход quick",
+"kind": "flow",
+"family": "oi_confirm",
+"tf": "4h",
+"params": {
+"mom": 2,
+"doi": 0.01
+},
+"exit": "quick",
+"confirm": null,
+"group": 4,
+"n": 850,
+"assets": 98,
+"mean": -1.1,
+"t": -0.03,
+"cost": 22.9
+},
+{
+"id": "f119",
+"label": "Кульминация объёма с отскоком 4h (rv 5, m 2.5) · выход target",
+"kind": "flow",
+"family": "climax_fade",
+"tf": "4h",
+"params": {
+"rv": 5,
+"m": 2.5
+},
+"exit": "target",
+"confirm": null,
+"group": 1,
+"n": 200,
+"assets": 75,
+"mean": -7.4,
+"t": -0.09,
+"cost": 24.2
+},
+{
+"id": "f242",
+"label": "Отскок от стены в стакане 15m (th 0.4) · выход quick",
+"kind": "flow",
+"family": "wall_bounce",
+"tf": "15m",
+"params": {
+"th": 0.4
+},
+"exit": "quick",
+"confirm": null,
+"group": 3,
+"n": 62,
+"assets": 36,
+"mean": -6.7,
+"t": -0.09,
+"cost": 24.3
+},
+{
+"id": "f037",
+"label": "Поток: продолжение (покупки/продажи по рынку + объём) 4h (k 4, th 0.3, rv 1.5) · выход trend",
 "kind": "flow",
 "family": "flow_follow",
 "tf": "4h",
 "params": {
 "k": 4,
-"th": 0.15,
+"th": 0.3,
 "rv": 1.5
+},
+"exit": "trend",
+"confirm": null,
+"group": 2,
+"n": 31,
+"assets": 15,
+"mean": -16.6,
+"t": -0.17,
+"cost": 29.1
+},
+{
+"id": "f258",
+"label": "Движение цены с ростом открытого интереса 15m (mom 2, doi 0.03) · выход quick",
+"kind": "flow",
+"family": "oi_confirm",
+"tf": "15m",
+"params": {
+"mom": 2,
+"doi": 0.03
 },
 "exit": "quick",
 "confirm": null,
-"group": 2,
-"n": 412,
-"assets": 73,
-"mean": -4.7,
-"t": -0.21,
-"cost": 26.7
+"group": 4,
+"n": 435,
+"assets": 92,
+"mean": -8.4,
+"t": -0.18,
+"cost": 23.2
 },
 {
-"id": "f423",
-"label": "Стохастик 4h + объём ≥ 1,5× нормы",
-"kind": "price",
-"family": "stoch",
+"id": "f284",
+"label": "Против перегретого фандинга после разворота 4h (th 0.0003) · выход quick",
+"kind": "flow",
+"family": "funding_fade",
 "tf": "4h",
 "params": {
-"k": 14,
-"smooth": 3,
-"dl": 3,
-"lo": 20,
-"hi": 80
+"th": 0.0003
 },
-"exit": "rule_target",
-"confirm": "vol",
-"group": 1,
-"n": 3155,
-"assets": 97,
-"mean": -2.8,
-"t": -0.21,
-"cost": 23
-},
-{
-"id": "f109",
-"label": "Кульминация объёма с отскоком 1h (rv 5, m 1.5) · выход target",
-"kind": "flow",
-"family": "climax_fade",
-"tf": "1h",
-"params": {
-"rv": 5,
-"m": 1.5
-},
-"exit": "target",
+"exit": "quick",
 "confirm": null,
-"group": 1,
-"n": 1507,
-"assets": 97,
-"mean": -5.2,
-"t": -0.31,
-"cost": 23.8
+"group": 4,
+"n": 1702,
+"assets": 88,
+"mean": -5,
+"t": -0.18,
+"cost": 23.5
 },
 {
-"id": "f083",
-"label": "Поток против цены: поглощение / истощение 4h (N 12, th 0.1, mode fade) · выход target",
+"id": "f091",
+"label": "Поток против цены: поглощение / истощение 4h (N 24, th 0.1, mode fade) · выход target",
 "kind": "flow",
 "family": "flow_absorb",
 "tf": "4h",
 "params": {
-"N": 12,
+"N": 24,
 "th": 0.1,
 "mode": "fade"
 },
 "exit": "target",
 "confirm": null,
 "group": 2,
-"n": 147,
-"assets": 49,
-"mean": -10.4,
-"t": -0.33,
-"cost": 26.9
-},
-{
-"id": "f339",
-"label": "Полосы Боллинджера: возврат 4h + объём ≥ 1,5× нормы",
-"kind": "price",
-"family": "bb_revert",
-"tf": "4h",
-"params": {
-"len": 20,
-"mult": 2
-},
-"exit": "rule_target",
-"confirm": "vol",
-"group": 1,
-"n": 3842,
-"assets": 98,
-"mean": -4.9,
-"t": -0.34,
-"cost": 22.9
+"n": 30,
+"assets": 12,
+"mean": -13.3,
+"t": -0.28,
+"cost": 29
 },
 {
 "id": "f283",
@@ -2925,50 +2940,30 @@
 "exit": "target",
 "confirm": null,
 "group": 4,
-"n": 1416,
-"assets": 62,
-"mean": -9.7,
-"t": -0.37,
-"cost": 22.9
+"n": 1518,
+"assets": 64,
+"mean": -7.5,
+"t": -0.29,
+"cost": 23.1
 },
 {
-"id": "f107",
-"label": "Кульминация объёма с отскоком 1h (rv 3, m 2.5) · выход target",
+"id": "f266",
+"label": "Движение цены с ростом открытого интереса 1h (mom 2, doi 0.03) · выход quick",
 "kind": "flow",
-"family": "climax_fade",
+"family": "oi_confirm",
 "tf": "1h",
 "params": {
-"rv": 3,
-"m": 2.5
+"mom": 2,
+"doi": 0.03
 },
-"exit": "target",
+"exit": "quick",
 "confirm": null,
-"group": 1,
-"n": 1050,
-"assets": 98,
-"mean": -7,
-"t": -0.39,
-"cost": 23
-},
-{
-"id": "f408",
-"label": "Z-score: возврат к среднему 4h + тренд EMA 200",
-"kind": "price",
-"family": "zscore",
-"tf": "4h",
-"params": {
-"len": 50,
-"entry": 2,
-"exit": 0.5
-},
-"exit": "rule_target",
-"confirm": "trend",
-"group": 0,
-"n": 656,
-"assets": 96,
-"mean": -10.1,
-"t": -0.39,
-"cost": 22.5
+"group": 4,
+"n": 953,
+"assets": 97,
+"mean": -10.6,
+"t": -0.31,
+"cost": 22.9
 },
 {
 "id": "f425",
@@ -2986,83 +2981,85 @@
 "exit": "rule_target",
 "confirm": "big",
 "group": 2,
-"n": 5095,
-"assets": 98,
-"mean": -2.9,
-"t": -0.4,
-"cost": 23.1
+"n": 5079,
+"assets": 99,
+"mean": -2.3,
+"t": -0.31,
+"cost": 23
 },
 {
-"id": "f284",
-"label": "Против перегретого фандинга после разворота 4h (th 0.0003) · выход quick",
+"id": "f116",
+"label": "Кульминация объёма с отскоком 4h (rv 5, m 1.5) · выход quick",
 "kind": "flow",
-"family": "funding_fade",
+"family": "climax_fade",
 "tf": "4h",
 "params": {
-"th": 0.0003
+"rv": 5,
+"m": 1.5
 },
 "exit": "quick",
 "confirm": null,
-"group": 4,
-"n": 1634,
-"assets": 87,
-"mean": -11.2,
-"t": -0.43,
-"cost": 23.4
+"group": 1,
+"n": 415,
+"assets": 91,
+"mean": -16.7,
+"t": -0.34,
+"cost": 24.4
 },
 {
-"id": "f272",
-"label": "Движение цены с ростом открытого интереса 4h (mom 2, doi 0.01) · выход quick",
+"id": "f036",
+"label": "Поток: продолжение (покупки/продажи по рынку + объём) 4h (k 4, th 0.3, rv 1.5) · выход quick",
 "kind": "flow",
-"family": "oi_confirm",
+"family": "flow_follow",
 "tf": "4h",
 "params": {
-"mom": 2,
-"doi": 0.01
+"k": 4,
+"th": 0.3,
+"rv": 1.5
 },
 "exit": "quick",
 "confirm": null,
-"group": 4,
-"n": 845,
-"assets": 97,
-"mean": -17.9,
-"t": -0.46,
-"cost": 22.9
+"group": 2,
+"n": 31,
+"assets": 15,
+"mean": -17.1,
+"t": -0.36,
+"cost": 29.1
 }
 ],
 "old_selection": {
 "from": "2025-06-03",
-"to": "2026-12-19"
+"to": "2026-12-20"
 },
 "forward": {
-"date": "2026-12-14",
-"frozen": "2026-12-14",
+"date": "2026-12-21",
+"frozen": "2026-12-21",
 "counts": {
-"asset-30-G0": 38,
-"asset-30-G1": 56,
-"asset-30-G2": 80,
-"asset-30-G3": 82,
-"asset-30-G4": 85,
-"asset-90-G0": 31,
-"asset-90-G1": 53,
-"asset-90-G2": 72,
-"asset-90-G3": 75,
-"asset-90-G4": 79,
+"asset-30-G0": 40,
+"asset-30-G1": 51,
+"asset-30-G2": 72,
+"asset-30-G3": 75,
+"asset-30-G4": 82,
+"asset-90-G0": 32,
+"asset-90-G1": 51,
+"asset-90-G2": 69,
+"asset-90-G3": 73,
+"asset-90-G4": 76,
 "asset-365-G0": 17,
-"asset-365-G1": 28,
-"asset-365-G2": 52,
-"asset-365-G3": 55,
-"asset-365-G4": 59,
-"market-30-G0": 296,
-"market-30-G1": 296,
-"market-30-G2": 296,
-"market-30-G3": 296,
-"market-30-G4": 296,
-"market-90-G0": 296,
-"market-90-G1": 296,
-"market-90-G2": 296,
-"market-90-G3": 296,
-"market-90-G4": 296,
+"asset-365-G1": 26,
+"asset-365-G2": 49,
+"asset-365-G3": 53,
+"asset-365-G4": 58,
+"market-30-G0": 198,
+"market-30-G1": 198,
+"market-30-G2": 297,
+"market-30-G3": 297,
+"market-30-G4": 297,
+"market-90-G0": 298,
+"market-90-G1": 298,
+"market-90-G2": 298,
+"market-90-G3": 298,
+"market-90-G4": 298,
 "market-365-G0": 0,
 "market-365-G1": 0,
 "market-365-G2": 0,
@@ -3071,120 +3068,104 @@
 },
 "primary": [
 {
-"cfg": "f304",
-"asset": "BTCUSDT"
-},
-{
-"cfg": "f184",
+"cfg": "f343",
 "asset": "ZECUSDT"
 },
 {
-"cfg": "f369",
-"asset": "XAUUSDT"
+"cfg": "f018",
+"asset": "NVDAUSDT"
 },
 {
-"cfg": "f019",
-"asset": "SKHYNIXUSDT"
-},
-{
-"cfg": "f292",
+"cfg": "f343",
 "asset": "1000PEPEUSDT"
 },
 {
-"cfg": "f345",
-"asset": "SUIUSDT"
+"cfg": "f254",
+"asset": "STRKUSDT"
+},
+{
+"cfg": "f405",
+"asset": "ADAUSDT"
 },
 {
 "cfg": "f294",
 "asset": "SNXXUSDT"
 },
 {
-"cfg": "f336",
-"asset": "BTWUSDT"
+"cfg": "f403",
+"asset": "LINKUSDT"
 },
 {
-"cfg": "f220",
-"asset": "PIEVERSEUSDT"
+"cfg": "f320",
+"asset": "BNBUSDT"
+},
+{
+"cfg": "f306",
+"asset": "DRAMUSDT"
+},
+{
+"cfg": "f319",
+"asset": "TQQQUSDT"
 },
 {
 "cfg": "f341",
 "asset": "NBISUSDT"
 },
 {
-"cfg": "f341",
-"asset": "AVAXUSDT"
-},
-{
-"cfg": "f343",
-"asset": "ONDOUSDT"
-},
-{
-"cfg": "f105",
-"asset": "XLMUSDT"
+"cfg": "f151",
+"asset": "INITUSDT"
 },
 {
 "cfg": "f322",
 "asset": "BCHUSDT"
 },
 {
-"cfg": "f335",
-"asset": "INITUSDT"
+"cfg": "f377",
+"asset": "FARTCOINUSDT"
 },
 {
-"cfg": "f173",
-"asset": "BLESSUSDT"
+"cfg": "f334",
+"asset": "DOTUSDT"
 },
 {
-"cfg": "f154",
-"asset": "APTUSDT"
+"cfg": "f426",
+"asset": "OPUSDT"
 },
 {
-"cfg": "f289",
-"asset": "PONSUSDT"
+"cfg": "f059",
+"asset": "TIAUSDT"
 },
 {
-"cfg": "f104",
-"asset": "VIRTUALUSDT"
+"cfg": "f422",
+"asset": "GRAMUSDT"
 },
 {
-"cfg": "f306",
-"asset": "ICNTUSDT"
-},
-{
-"cfg": "f366",
-"asset": "AEROUSDT"
-},
-{
-"cfg": "f343",
+"cfg": "f339",
 "asset": "ATOMUSDT"
 },
 {
-"cfg": "f403",
-"asset": "CASHCATUSDT"
-},
-{
-"cfg": "f343",
+"cfg": "f339",
 "asset": "1000BONKUSDT"
 },
 {
-"cfg": "f263",
+"cfg": "f156",
+"asset": "BERAUSDT"
+},
+{
+"cfg": "f185",
 "asset": "ETHUSDT"
 },
 {
-"cfg": "f318",
-"asset": "NEARUSDT"
+"cfg": "f229",
+"asset": "SNDKUSDT"
 },
 {
-"cfg": "f413",
-"asset": "SOXSUSDT"
+"cfg": "f407",
+"asset": "SPCXUSDT"
 },
 {
-"cfg": "f188",
-"asset": "KORUUSDT"
-},
-{
-"cfg": "f417",
-"asset": "EVAAUSDT"
+"cfg": "f200",
+"asset": "SUIUSDT"
 },
 {
 "cfg": "f318",
@@ -3195,43 +3176,47 @@
 "asset": "UNIUSDT"
 },
 {
-"cfg": "f339",
-"asset": "BNBUSDT"
+"cfg": "f337",
+"asset": "VVVUSDT"
 },
 {
-"cfg": "f208",
-"asset": "ZROUSDT"
+"cfg": "f320",
+"asset": "PUMPFUNUSDT"
 },
 {
-"cfg": "f426",
-"asset": "HBARUSDT"
+"cfg": "f321",
+"asset": "INJUSDT"
 },
 {
-"cfg": "f350",
-"asset": "FARTCOINUSDT"
+"cfg": "f422",
+"asset": "ALGOUSDT"
 },
 {
-"cfg": "f316",
-"asset": "DOTUSDT"
+"cfg": "f289",
+"asset": "PONSUSDT"
 },
 {
-"cfg": "f012",
-"asset": "QNTUSDT"
+"cfg": "f172",
+"asset": "BLESSUSDT"
 },
 {
-"cfg": "f159",
-"asset": "GRAMUSDT"
+"cfg": "f161",
+"asset": "MONUSDT"
 },
 {
-"cfg": "f343",
-"asset": "JUPUSDT"
+"cfg": "f302",
+"asset": "ICNTUSDT"
 },
 {
-"cfg": "f133",
-"asset": "JCTUSDT"
+"cfg": "f196",
+"asset": "PENGUUSDT"
 },
 {
-"cfg": "f128",
+"cfg": "f054",
+"asset": "ARIAUSDT"
+},
+{
+"cfg": "f132",
 "asset": "SOXLUSDT"
 },
 {
@@ -3239,84 +3224,88 @@
 "asset": "HYPEUSDT"
 },
 {
-"cfg": "f341",
-"asset": "XAGUSDT"
+"cfg": "f318",
+"asset": "NEARUSDT"
 },
 {
-"cfg": "f407",
-"asset": "SPCXUSDT"
+"cfg": "f348",
+"asset": "SOXSUSDT"
+},
+{
+"cfg": "f423",
+"asset": "QQQUSDT"
+},
+{
+"cfg": "f164",
+"asset": "MSTRUSDT"
 },
 {
 "cfg": "f204",
 "asset": "CLUSDT"
 },
 {
-"cfg": "f201",
-"asset": "WLDUSDT"
+"cfg": "f008",
+"asset": "BTWUSDT"
 },
 {
-"cfg": "f133",
-"asset": "XMRUSDT"
+"cfg": "f186",
+"asset": "SKHYUSDT"
 },
 {
-"cfg": "f396",
-"asset": "LTCUSDT"
+"cfg": "f000",
+"asset": "AKEUSDT"
 },
 {
-"cfg": "f339",
-"asset": "VVVUSDT"
+"cfg": "f270",
+"asset": "GOOGLUSDT"
 },
 {
-"cfg": "f319",
-"asset": "TQQQUSDT"
+"cfg": "f343",
+"asset": "ONDOUSDT"
 },
 {
-"cfg": "f050",
-"asset": "ARIAUSDT"
+"cfg": "f159",
+"asset": "MNTUSDT"
 },
 {
-"cfg": "f340",
-"asset": "XPLUSDT"
+"cfg": "f208",
+"asset": "ZROUSDT"
 },
 {
-"cfg": "f123",
-"asset": "MMTUSDT"
+"cfg": "f425",
+"asset": "BZUSDT"
 },
 {
-"cfg": "f097",
-"asset": "OPUSDT"
+"cfg": "f337",
+"asset": "USELESSUSDT"
 },
 {
-"cfg": "f185",
+"cfg": "f012",
+"asset": "QNTUSDT"
+},
+{
+"cfg": "f161",
 "asset": "ICPUSDT"
 },
 {
-"cfg": "f321",
-"asset": "TIAUSDT"
-},
-{
-"cfg": "f201",
-"asset": "ASTERUSDT"
+"cfg": "f343",
+"asset": "AEROUSDT"
 },
 {
 "cfg": "f318",
 "asset": "FILUSDT"
 },
 {
-"cfg": "f153",
-"asset": "HUSDT"
+"cfg": "f320",
+"asset": "JUPUSDT"
 },
 {
-"cfg": "f303",
+"cfg": "f404",
 "asset": "SOLUSDT"
 },
 {
-"cfg": "f018",
-"asset": "NVDAUSDT"
-},
-{
-"cfg": "f229",
-"asset": "SNDKUSDT"
+"cfg": "f019",
+"asset": "SKHYNIXUSDT"
 },
 {
 "cfg": "f318",
@@ -3327,64 +3316,60 @@
 "asset": "MUUSDT"
 },
 {
-"cfg": "f422",
-"asset": "MSTRUSDT"
+"cfg": "f188",
+"asset": "KORUUSDT"
 },
 {
-"cfg": "f186",
-"asset": "SKHYUSDT"
+"cfg": "f193",
+"asset": "EVAAUSDT"
 },
 {
-"cfg": "f403",
-"asset": "LINKUSDT"
+"cfg": "f201",
+"asset": "WLDUSDT"
 },
 {
-"cfg": "f319",
-"asset": "AKEUSDT"
+"cfg": "f406",
+"asset": "XMRUSDT"
 },
 {
-"cfg": "f304",
-"asset": "DRAMUSDT"
-},
-{
-"cfg": "f304",
-"asset": "INJUSDT"
-},
-{
-"cfg": "f372",
+"cfg": "f318",
 "asset": "TRUMPUSDT"
+},
+{
+"cfg": "f406",
+"asset": "TAOUSDT"
+},
+{
+"cfg": "f341",
+"asset": "AVAXUSDT"
 },
 {
 "cfg": "f363",
 "asset": "LITUSDT"
 },
 {
-"cfg": "f254",
-"asset": "STRKUSDT"
+"cfg": "f338",
+"asset": "XPLUSDT"
 },
 {
-"cfg": "f346",
-"asset": "MNTUSDT"
+"cfg": "f426",
+"asset": "HBARUSDT"
 },
 {
-"cfg": "f337",
-"asset": "USELESSUSDT"
+"cfg": "f104",
+"asset": "VIRTUALUSDT"
 },
 {
-"cfg": "f402",
-"asset": "MONUSDT"
-},
-{
-"cfg": "f422",
-"asset": "ALGOUSDT"
+"cfg": "f403",
+"asset": "CASHCATUSDT"
 },
 {
 "cfg": "f331",
 "asset": "GRASSUSDT"
 },
 {
-"cfg": "f366",
-"asset": "SEIUSDT"
+"cfg": "f133",
+"asset": "JCTUSDT"
 }
 ]
 },
@@ -3394,10 +3379,10 @@
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 4, th 0.15, rv 1.5) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 78648,
+"n": 78320,
 "assets": 100,
-"mean": -24.4,
-"t": -45.51,
+"mean": -24.1,
+"t": -44.38,
 "cost": 23.2
 },
 {
@@ -3405,32 +3390,32 @@
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 4, th 0.15, rv 1.5) · выход trend",
 "group": 2,
 "tf": "15m",
-"n": 64386,
+"n": 64120,
 "assets": 100,
-"mean": -24.6,
-"t": -31.77,
-"cost": 23.2
+"mean": -24.4,
+"t": -30.74,
+"cost": 23.1
 },
 {
 "id": "f002",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 4, th 0.15, rv 2.5) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 43789,
+"n": 43682,
 "assets": 100,
-"mean": -24.8,
-"t": -31.84,
-"cost": 23.5
+"mean": -24.4,
+"t": -30.74,
+"cost": 23.4
 },
 {
 "id": "f003",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 4, th 0.15, rv 2.5) · выход trend",
 "group": 2,
 "tf": "15m",
-"n": 38100,
+"n": 37997,
 "assets": 100,
-"mean": -25,
-"t": -23.08,
+"mean": -24.6,
+"t": -22.12,
 "cost": 23.4
 },
 {
@@ -3438,21 +3423,21 @@
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 4, th 0.3, rv 1.5) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 29305,
+"n": 29165,
 "assets": 100,
-"mean": -24.3,
-"t": -35.17,
-"cost": 24.4
+"mean": -24.2,
+"t": -34.91,
+"cost": 24.3
 },
 {
 "id": "f005",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 4, th 0.3, rv 1.5) · выход trend",
 "group": 2,
 "tf": "15m",
-"n": 26461,
+"n": 26341,
 "assets": 100,
 "mean": -22.3,
-"t": -21.63,
+"t": -21.56,
 "cost": 24.2
 },
 {
@@ -3460,10 +3445,10 @@
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 4, th 0.3, rv 2.5) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 16294,
+"n": 16276,
 "assets": 100,
-"mean": -24.3,
-"t": -24.77,
+"mean": -24.2,
+"t": -24.7,
 "cost": 24.6
 },
 {
@@ -3471,10 +3456,10 @@
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 4, th 0.3, rv 2.5) · выход trend",
 "group": 2,
 "tf": "15m",
-"n": 15175,
+"n": 15157,
 "assets": 100,
-"mean": -21.1,
-"t": -15.02,
+"mean": -21.2,
+"t": -15,
 "cost": 24.5
 },
 {
@@ -3482,120 +3467,120 @@
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 8, th 0.15, rv 1.5) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 51303,
+"n": 51090,
 "assets": 100,
-"mean": -25.1,
-"t": -41.65,
-"cost": 23.6
+"mean": -25,
+"t": -41.23,
+"cost": 23.5
 },
 {
 "id": "f009",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 8, th 0.15, rv 1.5) · выход trend",
 "group": 2,
 "tf": "15m",
-"n": 44393,
+"n": 44238,
 "assets": 100,
 "mean": -24.1,
-"t": -27.43,
-"cost": 23.5
+"t": -27.26,
+"cost": 23.4
 },
 {
 "id": "f010",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 8, th 0.15, rv 2.5) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 29691,
+"n": 29639,
 "assets": 100,
-"mean": -25.5,
-"t": -29.69,
-"cost": 23.8
+"mean": -25.3,
+"t": -29.49,
+"cost": 23.7
 },
 {
 "id": "f011",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 8, th 0.15, rv 2.5) · выход trend",
 "group": 2,
 "tf": "15m",
-"n": 26773,
+"n": 26725,
 "assets": 100,
-"mean": -23.9,
-"t": -20.25,
-"cost": 23.7
+"mean": -23.8,
+"t": -20.14,
+"cost": 23.6
 },
 {
 "id": "f012",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 8, th 0.3, rv 1.5) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 12437,
+"n": 12449,
 "assets": 100,
 "mean": -23.4,
 "t": -24.91,
-"cost": 25.1
+"cost": 25
 },
 {
 "id": "f013",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 8, th 0.3, rv 1.5) · выход trend",
 "group": 2,
 "tf": "15m",
-"n": 11675,
+"n": 11676,
 "assets": 100,
-"mean": -20.6,
-"t": -15.72,
-"cost": 25
+"mean": -20.9,
+"t": -15.98,
+"cost": 24.9
 },
 {
 "id": "f014",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 8, th 0.3, rv 2.5) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 7617,
+"n": 7661,
 "assets": 99,
 "mean": -23.6,
-"t": -18.73,
-"cost": 25.3
+"t": -18.71,
+"cost": 25.2
 },
 {
 "id": "f015",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 15m (k 8, th 0.3, rv 2.5) · выход trend",
 "group": 2,
 "tf": "15m",
-"n": 7274,
+"n": 7309,
 "assets": 99,
-"mean": -20.9,
-"t": -12.03,
-"cost": 25.2
+"mean": -21.2,
+"t": -12.31,
+"cost": 25.1
 },
 {
 "id": "f016",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 4, th 0.15, rv 1.5) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 8865,
+"n": 8839,
 "assets": 100,
-"mean": -17.4,
-"t": -6.29,
-"cost": 24.1
+"mean": -17.5,
+"t": -6.34,
+"cost": 24
 },
 {
 "id": "f017",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 4, th 0.15, rv 1.5) · выход trend",
 "group": 2,
 "tf": "1h",
-"n": 7884,
+"n": 7861,
 "assets": 100,
-"mean": -8.8,
-"t": -2.2,
-"cost": 24
+"mean": -8.2,
+"t": -2.02,
+"cost": 23.9
 },
 {
 "id": "f018",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 4, th 0.15, rv 2.5) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 4220,
-"assets": 98,
-"mean": -16.9,
-"t": -3.93,
+"n": 4225,
+"assets": 99,
+"mean": -17.2,
+"t": -3.99,
 "cost": 24.3
 },
 {
@@ -3603,43 +3588,43 @@
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 4, th 0.15, rv 2.5) · выход trend",
 "group": 2,
 "tf": "1h",
-"n": 3925,
-"assets": 98,
-"mean": -4.8,
-"t": -0.79,
-"cost": 24.3
+"n": 3933,
+"assets": 99,
+"mean": -4.3,
+"t": -0.71,
+"cost": 24.2
 },
 {
 "id": "f020",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 4, th 0.3, rv 1.5) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 1337,
-"assets": 89,
-"mean": -15.9,
-"t": -2.92,
-"cost": 26.2
+"n": 1361,
+"assets": 90,
+"mean": -17.9,
+"t": -3.34,
+"cost": 26.1
 },
 {
 "id": "f021",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 4, th 0.3, rv 1.5) · выход trend",
 "group": 2,
 "tf": "1h",
-"n": 1267,
-"assets": 89,
-"mean": -15.2,
-"t": -2.11,
-"cost": 26.1
+"n": 1289,
+"assets": 90,
+"mean": -15.8,
+"t": -2.21,
+"cost": 26
 },
 {
 "id": "f022",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 4, th 0.3, rv 2.5) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 698,
-"assets": 78,
-"mean": -29.6,
-"t": -4.92,
+"n": 727,
+"assets": 79,
+"mean": -31.1,
+"t": -5.33,
 "cost": 26.6
 },
 {
@@ -3647,10 +3632,10 @@
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 4, th 0.3, rv 2.5) · выход trend",
 "group": 2,
 "tf": "1h",
-"n": 663,
-"assets": 78,
-"mean": -26.7,
-"t": -3.06,
+"n": 688,
+"assets": 79,
+"mean": -28.1,
+"t": -3.28,
 "cost": 26.4
 },
 {
@@ -3658,32 +3643,32 @@
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 8, th 0.15, rv 1.5) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 4040,
-"assets": 97,
-"mean": -20.8,
-"t": -5.7,
-"cost": 25
+"n": 4039,
+"assets": 98,
+"mean": -21.6,
+"t": -5.94,
+"cost": 24.9
 },
 {
 "id": "f025",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 8, th 0.15, rv 1.5) · выход trend",
 "group": 2,
 "tf": "1h",
-"n": 3730,
-"assets": 97,
-"mean": -16.4,
-"t": -3.27,
-"cost": 25
+"n": 3722,
+"assets": 98,
+"mean": -16.2,
+"t": -3.21,
+"cost": 24.9
 },
 {
 "id": "f026",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 8, th 0.15, rv 2.5) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 2121,
-"assets": 95,
-"mean": -21.4,
-"t": -4.08,
+"n": 2137,
+"assets": 96,
+"mean": -22.6,
+"t": -4.33,
 "cost": 25.2
 },
 {
@@ -3691,10 +3676,10 @@
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 8, th 0.15, rv 2.5) · выход trend",
 "group": 2,
 "tf": "1h",
-"n": 2007,
-"assets": 95,
-"mean": -15.8,
-"t": -2.19,
+"n": 2021,
+"assets": 96,
+"mean": -16.6,
+"t": -2.31,
 "cost": 25.1
 },
 {
@@ -3702,9 +3687,9 @@
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 8, th 0.3, rv 1.5) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 373,
-"assets": 61,
-"mean": -35.6,
+"n": 381,
+"assets": 63,
+"mean": -35.2,
 "t": -5.32,
 "cost": 27.5
 },
@@ -3713,9 +3698,9 @@
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 8, th 0.3, rv 1.5) · выход trend",
 "group": 2,
 "tf": "1h",
-"n": 353,
-"assets": 61,
-"mean": -46,
+"n": 363,
+"assets": 63,
+"mean": -45.8,
 "t": -5.6,
 "cost": 27.4
 },
@@ -3724,43 +3709,43 @@
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 8, th 0.3, rv 2.5) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 236,
-"assets": 48,
-"mean": -42.7,
-"t": -5.12,
-"cost": 27.9
+"n": 246,
+"assets": 49,
+"mean": -42.2,
+"t": -5.16,
+"cost": 28
 },
 {
 "id": "f031",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 1h (k 8, th 0.3, rv 2.5) · выход trend",
 "group": 2,
 "tf": "1h",
-"n": 225,
-"assets": 48,
-"mean": -47.4,
-"t": -4.37,
-"cost": 27.7
+"n": 235,
+"assets": 49,
+"mean": -48.7,
+"t": -4.47,
+"cost": 27.9
 },
 {
 "id": "f032",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 4h (k 4, th 0.15, rv 1.5) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 412,
-"assets": 73,
-"mean": -4.7,
-"t": -0.21,
-"cost": 26.7
+"n": 421,
+"assets": 74,
+"mean": -11.2,
+"t": -0.52,
+"cost": 26.6
 },
 {
 "id": "f033",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 4h (k 4, th 0.15, rv 1.5) · выход trend",
 "group": 2,
 "tf": "4h",
-"n": 393,
-"assets": 73,
-"mean": -31.6,
-"t": -1.15,
+"n": 400,
+"assets": 74,
+"mean": -35.7,
+"t": -1.32,
 "cost": 26.5
 },
 {
@@ -3768,44 +3753,44 @@
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 4h (k 4, th 0.15, rv 2.5) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 160,
+"n": 164,
 "assets": 46,
-"mean": -29,
-"t": -0.95,
-"cost": 28.1
+"mean": -32,
+"t": -1.08,
+"cost": 28
 },
 {
 "id": "f035",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 4h (k 4, th 0.15, rv 2.5) · выход trend",
 "group": 2,
 "tf": "4h",
-"n": 157,
+"n": 160,
 "assets": 46,
-"mean": -51.6,
-"t": -1.33,
-"cost": 28.1
+"mean": -54.6,
+"t": -1.44,
+"cost": 27.9
 },
 {
 "id": "f036",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 4h (k 4, th 0.3, rv 1.5) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 29,
-"assets": 14,
-"mean": -19.5,
-"t": -0.4,
-"cost": 28.9
+"n": 31,
+"assets": 15,
+"mean": -17.1,
+"t": -0.36,
+"cost": 29.1
 },
 {
 "id": "f037",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 4h (k 4, th 0.3, rv 1.5) · выход trend",
 "group": 2,
 "tf": "4h",
-"n": 29,
-"assets": 14,
-"mean": -25,
-"t": -0.24,
-"cost": 28.9
+"n": 31,
+"assets": 15,
+"mean": -16.6,
+"t": -0.17,
+"cost": 29.1
 },
 {
 "id": "f038",
@@ -3834,44 +3819,44 @@
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 4h (k 8, th 0.15, rv 1.5) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 124,
+"n": 129,
 "assets": 39,
-"mean": -45.6,
-"t": -1.61,
-"cost": 28.4
+"mean": -48.6,
+"t": -1.78,
+"cost": 28.2
 },
 {
 "id": "f041",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 4h (k 8, th 0.15, rv 1.5) · выход trend",
 "group": 2,
 "tf": "4h",
-"n": 122,
+"n": 127,
 "assets": 39,
-"mean": -61.5,
-"t": -1.51,
-"cost": 28.4
+"mean": -55.4,
+"t": -1.4,
+"cost": 28.2
 },
 {
 "id": "f042",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 4h (k 8, th 0.15, rv 2.5) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 52,
+"n": 55,
 "assets": 20,
-"mean": -60,
-"t": -1.3,
-"cost": 29.7
+"mean": -63.3,
+"t": -1.44,
+"cost": 29.4
 },
 {
 "id": "f043",
 "label": "Поток: продолжение (покупки/продажи по рынку + объём) 4h (k 8, th 0.15, rv 2.5) · выход trend",
 "group": 2,
 "tf": "4h",
-"n": 51,
+"n": 54,
 "assets": 20,
-"mean": -74.6,
-"t": -1.25,
-"cost": 29.6
+"mean": -65.4,
+"t": -1.14,
+"cost": 29.3
 },
 {
 "id": "f044",
@@ -3922,484 +3907,484 @@
 "label": "Поток против цены: поглощение / истощение 15m (N 12, th 0.1, mode follow) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 31223,
+"n": 31228,
 "assets": 100,
-"mean": -24.4,
-"t": -37.69,
-"cost": 24.1
+"mean": -24.2,
+"t": -37.35,
+"cost": 24
 },
 {
 "id": "f049",
 "label": "Поток против цены: поглощение / истощение 15m (N 12, th 0.1, mode follow) · выход target",
 "group": 2,
 "tf": "15m",
-"n": 28984,
+"n": 28969,
 "assets": 100,
-"mean": -20.9,
-"t": -7.79,
-"cost": 24.1
+"mean": -20.7,
+"t": -7.68,
+"cost": 24
 },
 {
 "id": "f050",
 "label": "Поток против цены: поглощение / истощение 15m (N 12, th 0.1, mode fade) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 33853,
+"n": 33879,
 "assets": 100,
-"mean": -23.1,
-"t": -38.3,
-"cost": 24.2
+"mean": -23.2,
+"t": -38.71,
+"cost": 24.1
 },
 {
 "id": "f051",
 "label": "Поток против цены: поглощение / истощение 15m (N 12, th 0.1, mode fade) · выход target",
 "group": 2,
 "tf": "15m",
-"n": 30493,
+"n": 30515,
 "assets": 100,
 "mean": -22.7,
-"t": -30.6,
-"cost": 24.1
+"t": -30.66,
+"cost": 24
 },
 {
 "id": "f052",
 "label": "Поток против цены: поглощение / истощение 15m (N 12, th 0.2, mode follow) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 8860,
+"n": 8953,
 "assets": 99,
-"mean": -24.3,
-"t": -25.16,
-"cost": 25.1
+"mean": -23.9,
+"t": -25.07,
+"cost": 25
 },
 {
 "id": "f053",
 "label": "Поток против цены: поглощение / истощение 15m (N 12, th 0.2, mode follow) · выход target",
 "group": 2,
 "tf": "15m",
-"n": 8503,
+"n": 8594,
 "assets": 99,
-"mean": -24.1,
-"t": -22.75,
-"cost": 25.1
+"mean": -23.7,
+"t": -22.6,
+"cost": 25
 },
 {
 "id": "f054",
 "label": "Поток против цены: поглощение / истощение 15m (N 12, th 0.2, mode fade) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 9505,
+"n": 9645,
 "assets": 99,
-"mean": -23.9,
-"t": -28.26,
-"cost": 25.2
+"mean": -24.2,
+"t": -28.96,
+"cost": 25.1
 },
 {
 "id": "f055",
 "label": "Поток против цены: поглощение / истощение 15m (N 12, th 0.2, mode fade) · выход target",
 "group": 2,
 "tf": "15m",
-"n": 8945,
+"n": 9070,
 "assets": 99,
-"mean": -23.7,
-"t": -23.02,
-"cost": 25.1
+"mean": -24.2,
+"t": -23.77,
+"cost": 25
 },
 {
 "id": "f056",
 "label": "Поток против цены: поглощение / истощение 15m (N 24, th 0.1, mode follow) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 11642,
+"n": 11713,
 "assets": 100,
 "mean": -24.1,
-"t": -24.3,
-"cost": 24.7
+"t": -24.41,
+"cost": 24.6
 },
 {
 "id": "f057",
 "label": "Поток против цены: поглощение / истощение 15m (N 24, th 0.1, mode follow) · выход target",
 "group": 2,
 "tf": "15m",
-"n": 11296,
+"n": 11378,
 "assets": 100,
-"mean": -24.3,
-"t": -22.79,
-"cost": 24.7
+"mean": -24.5,
+"t": -23.11,
+"cost": 24.6
 },
 {
 "id": "f058",
 "label": "Поток против цены: поглощение / истощение 15m (N 24, th 0.1, mode fade) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 13315,
+"n": 13405,
 "assets": 100,
-"mean": -25.1,
-"t": -29.72,
-"cost": 24.8
+"mean": -24.8,
+"t": -29.61,
+"cost": 24.7
 },
 {
 "id": "f059",
 "label": "Поток против цены: поглощение / истощение 15m (N 24, th 0.1, mode fade) · выход target",
 "group": 2,
 "tf": "15m",
-"n": 12574,
+"n": 12650,
 "assets": 100,
-"mean": -25.3,
-"t": -25.02,
-"cost": 24.7
+"mean": -25,
+"t": -24.89,
+"cost": 24.6
 },
 {
 "id": "f060",
 "label": "Поток против цены: поглощение / истощение 15m (N 24, th 0.2, mode follow) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 2343,
+"n": 2411,
 "assets": 94,
-"mean": -26.6,
-"t": -17.5,
-"cost": 25.9
+"mean": -26.8,
+"t": -18.13,
+"cost": 25.8
 },
 {
 "id": "f061",
 "label": "Поток против цены: поглощение / истощение 15m (N 24, th 0.2, mode follow) · выход target",
 "group": 2,
 "tf": "15m",
-"n": 2312,
+"n": 2382,
 "assets": 94,
-"mean": -26.6,
-"t": -16.18,
-"cost": 25.8
+"mean": -26.5,
+"t": -16.49,
+"cost": 25.7
 },
 {
 "id": "f062",
 "label": "Поток против цены: поглощение / истощение 15m (N 24, th 0.2, mode fade) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 2672,
+"n": 2763,
 "assets": 94,
-"mean": -22.5,
-"t": -15.63,
-"cost": 25.8
+"mean": -22.2,
+"t": -15.8,
+"cost": 25.7
 },
 {
 "id": "f063",
 "label": "Поток против цены: поглощение / истощение 15m (N 24, th 0.2, mode fade) · выход target",
 "group": 2,
 "tf": "15m",
-"n": 2555,
+"n": 2635,
 "assets": 94,
 "mean": -21.8,
-"t": -13.47,
-"cost": 25.8
+"t": -13.76,
+"cost": 25.7
 },
 {
 "id": "f064",
 "label": "Поток против цены: поглощение / истощение 1h (N 12, th 0.1, mode follow) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 2580,
+"n": 2585,
 "assets": 98,
-"mean": -31,
-"t": -8.32,
-"cost": 25.4
+"mean": -30.4,
+"t": -8.22,
+"cost": 25.2
 },
 {
 "id": "f065",
 "label": "Поток против цены: поглощение / истощение 1h (N 12, th 0.1, mode follow) · выход target",
 "group": 2,
 "tf": "1h",
-"n": 2447,
+"n": 2467,
 "assets": 98,
-"mean": -27.1,
-"t": -6.07,
-"cost": 25.4
+"mean": -27.5,
+"t": -6.26,
+"cost": 25.2
 },
 {
 "id": "f066",
 "label": "Поток против цены: поглощение / истощение 1h (N 12, th 0.1, mode fade) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 2826,
+"n": 2841,
 "assets": 98,
-"mean": -24.1,
-"t": -6.11,
-"cost": 25.4
+"mean": -23.7,
+"t": -6.06,
+"cost": 25.3
 },
 {
 "id": "f067",
 "label": "Поток против цены: поглощение / истощение 1h (N 12, th 0.1, mode fade) · выход target",
 "group": 2,
 "tf": "1h",
-"n": 2620,
+"n": 2647,
 "assets": 98,
-"mean": -28,
-"t": -6.48,
-"cost": 25.3
+"mean": -27,
+"t": -6.3,
+"cost": 25.2
 },
 {
 "id": "f068",
 "label": "Поток против цены: поглощение / истощение 1h (N 12, th 0.2, mode follow) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 391,
-"assets": 57,
-"mean": -28,
-"t": -4.6,
-"cost": 26.5
+"n": 405,
+"assets": 58,
+"mean": -26.4,
+"t": -4.35,
+"cost": 26.4
 },
 {
 "id": "f069",
 "label": "Поток против цены: поглощение / истощение 1h (N 12, th 0.2, mode follow) · выход target",
 "group": 2,
 "tf": "1h",
-"n": 370,
-"assets": 57,
-"mean": -16.9,
-"t": -2.27,
-"cost": 26.5
+"n": 388,
+"assets": 58,
+"mean": -17.1,
+"t": -2.39,
+"cost": 26.3
 },
 {
 "id": "f070",
 "label": "Поток против цены: поглощение / истощение 1h (N 12, th 0.2, mode fade) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 429,
-"assets": 57,
-"mean": -28.4,
-"t": -5.1,
-"cost": 26.5
+"n": 446,
+"assets": 58,
+"mean": -28,
+"t": -5.18,
+"cost": 26.4
 },
 {
 "id": "f071",
 "label": "Поток против цены: поглощение / истощение 1h (N 12, th 0.2, mode fade) · выход target",
 "group": 2,
 "tf": "1h",
-"n": 400,
-"assets": 57,
-"mean": -23.3,
-"t": -3.3,
-"cost": 26.5
+"n": 421,
+"assets": 58,
+"mean": -22,
+"t": -3.25,
+"cost": 26.4
 },
 {
 "id": "f072",
 "label": "Поток против цены: поглощение / истощение 1h (N 24, th 0.1, mode follow) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 729,
-"assets": 81,
-"mean": -17.3,
-"t": -1.87,
-"cost": 26.3
+"n": 735,
+"assets": 82,
+"mean": -18.1,
+"t": -1.98,
+"cost": 26.1
 },
 {
 "id": "f073",
 "label": "Поток против цены: поглощение / истощение 1h (N 24, th 0.1, mode follow) · выход target",
 "group": 2,
 "tf": "1h",
-"n": 726,
-"assets": 81,
-"mean": -19.8,
-"t": -2.85,
-"cost": 26.3
+"n": 737,
+"assets": 82,
+"mean": -18.9,
+"t": -2.74,
+"cost": 26.1
 },
 {
 "id": "f074",
 "label": "Поток против цены: поглощение / истощение 1h (N 24, th 0.1, mode fade) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 857,
-"assets": 81,
-"mean": -30.3,
-"t": -5.38,
-"cost": 26.3
+"n": 873,
+"assets": 82,
+"mean": -30.9,
+"t": -5.55,
+"cost": 26.1
 },
 {
 "id": "f075",
 "label": "Поток против цены: поглощение / истощение 1h (N 24, th 0.1, mode fade) · выход target",
 "group": 2,
 "tf": "1h",
-"n": 815,
-"assets": 81,
-"mean": -27,
-"t": -4.07,
-"cost": 26.3
+"n": 834,
+"assets": 82,
+"mean": -28.1,
+"t": -4.33,
+"cost": 26.1
 },
 {
 "id": "f076",
 "label": "Поток против цены: поглощение / истощение 1h (N 24, th 0.2, mode follow) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 85,
-"assets": 27,
-"mean": -35.5,
-"t": -4.32,
-"cost": 27.3
+"n": 89,
+"assets": 28,
+"mean": -35,
+"t": -4.4,
+"cost": 26.8
 },
 {
 "id": "f077",
 "label": "Поток против цены: поглощение / истощение 1h (N 24, th 0.2, mode follow) · выход target",
 "group": 2,
 "tf": "1h",
-"n": 81,
-"assets": 27,
-"mean": -32.8,
-"t": -2.88,
-"cost": 27.5
+"n": 84,
+"assets": 28,
+"mean": -31.9,
+"t": -2.87,
+"cost": 27.1
 },
 {
 "id": "f078",
 "label": "Поток против цены: поглощение / истощение 1h (N 24, th 0.2, mode fade) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 93,
-"assets": 27,
-"mean": -8.5,
-"t": -0.69,
-"cost": 27.6
+"n": 98,
+"assets": 28,
+"mean": -9.2,
+"t": -0.79,
+"cost": 27.1
 },
 {
 "id": "f079",
 "label": "Поток против цены: поглощение / истощение 1h (N 24, th 0.2, mode fade) · выход target",
 "group": 2,
 "tf": "1h",
-"n": 90,
-"assets": 27,
-"mean": -20.9,
-"t": -1.87,
-"cost": 27.6
+"n": 95,
+"assets": 28,
+"mean": -18.7,
+"t": -1.74,
+"cost": 27
 },
 {
 "id": "f080",
 "label": "Поток против цены: поглощение / истощение 4h (N 12, th 0.1, mode follow) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 143,
+"n": 147,
 "assets": 49,
-"mean": -27.6,
-"t": -0.76,
-"cost": 26.7
+"mean": -31.5,
+"t": -0.89,
+"cost": 26.6
 },
 {
 "id": "f081",
 "label": "Поток против цены: поглощение / истощение 4h (N 12, th 0.1, mode follow) · выход target",
 "group": 2,
 "tf": "4h",
-"n": 136,
+"n": 140,
 "assets": 49,
-"mean": -41.2,
-"t": -1.33,
-"cost": 26.7
+"mean": -47.3,
+"t": -1.59,
+"cost": 26.6
 },
 {
 "id": "f082",
 "label": "Поток против цены: поглощение / истощение 4h (N 12, th 0.1, mode fade) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 150,
+"n": 155,
 "assets": 49,
-"mean": -19.2,
-"t": -0.72,
-"cost": 26.9
+"mean": -16.8,
+"t": -0.65,
+"cost": 26.8
 },
 {
 "id": "f083",
 "label": "Поток против цены: поглощение / истощение 4h (N 12, th 0.1, mode fade) · выход target",
 "group": 2,
 "tf": "4h",
-"n": 147,
+"n": 151,
 "assets": 49,
-"mean": -10.4,
-"t": -0.33,
-"cost": 26.9
+"mean": -12.1,
+"t": -0.39,
+"cost": 26.8
 },
 {
 "id": "f084",
 "label": "Поток против цены: поглощение / истощение 4h (N 12, th 0.2, mode follow) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 12,
-"assets": 7,
-"mean": -110.5,
-"t": -3.14,
-"cost": 29.3
+"n": 13,
+"assets": 8,
+"mean": -115.3,
+"t": -3.53,
+"cost": 28.7
 },
 {
 "id": "f085",
 "label": "Поток против цены: поглощение / истощение 4h (N 12, th 0.2, mode follow) · выход target",
 "group": 2,
 "tf": "4h",
-"n": 12,
-"assets": 7,
-"mean": -109.5,
-"t": -2.76,
-"cost": 29.3
+"n": 13,
+"assets": 8,
+"mean": -114.4,
+"t": -3.1,
+"cost": 28.7
 },
 {
 "id": "f086",
 "label": "Поток против цены: поглощение / истощение 4h (N 12, th 0.2, mode fade) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 13,
-"assets": 7,
-"mean": 181,
-"t": 1.61,
-"cost": 29.5
+"n": 14,
+"assets": 8,
+"mean": 156.5,
+"t": 1.46,
+"cost": 28.9
 },
 {
 "id": "f087",
 "label": "Поток против цены: поглощение / истощение 4h (N 12, th 0.2, mode fade) · выход target",
 "group": 2,
 "tf": "4h",
-"n": 13,
-"assets": 7,
-"mean": 103,
-"t": 1.48,
-"cost": 29.5
+"n": 14,
+"assets": 8,
+"mean": 84,
+"t": 1.25,
+"cost": 28.9
 },
 {
 "id": "f088",
 "label": "Поток против цены: поглощение / истощение 4h (N 24, th 0.1, mode follow) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 25,
-"assets": 11,
-"mean": -82.6,
-"t": -2.56,
-"cost": 29
+"n": 27,
+"assets": 12,
+"mean": -84.6,
+"t": -2.8,
+"cost": 28.8
 },
 {
 "id": "f089",
 "label": "Поток против цены: поглощение / истощение 4h (N 24, th 0.1, mode follow) · выход target",
 "group": 2,
 "tf": "4h",
-"n": 25,
-"assets": 11,
-"mean": -40.6,
-"t": -0.81,
-"cost": 29
+"n": 27,
+"assets": 12,
+"mean": -37.6,
+"t": -0.79,
+"cost": 28.8
 },
 {
 "id": "f090",
 "label": "Поток против цены: поглощение / истощение 4h (N 24, th 0.1, mode fade) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 28,
-"assets": 11,
-"mean": -27.6,
-"t": -0.62,
-"cost": 29.2
+"n": 30,
+"assets": 12,
+"mean": -26.8,
+"t": -0.64,
+"cost": 29
 },
 {
 "id": "f091",
 "label": "Поток против цены: поглощение / истощение 4h (N 24, th 0.1, mode fade) · выход target",
 "group": 2,
 "tf": "4h",
-"n": 28,
-"assets": 11,
-"mean": -3.9,
-"t": -0.08,
-"cost": 29.2
+"n": 30,
+"assets": 12,
+"mean": -13.3,
+"t": -0.28,
+"cost": 29
 },
 {
 "id": "f092",
@@ -4450,54 +4435,54 @@
 "label": "Кульминация объёма с отскоком 15m (rv 3, m 1.5) · выход quick",
 "group": 1,
 "tf": "15m",
-"n": 11918,
+"n": 11902,
 "assets": 100,
-"mean": -23.5,
-"t": -10.54,
-"cost": 23.1
+"mean": -24.4,
+"t": -10.76,
+"cost": 23
 },
 {
 "id": "f097",
 "label": "Кульминация объёма с отскоком 15m (rv 3, m 1.5) · выход target",
 "group": 1,
 "tf": "15m",
-"n": 11945,
+"n": 11932,
 "assets": 100,
-"mean": -16.9,
-"t": -5.82,
-"cost": 23.1
+"mean": -17.7,
+"t": -6.02,
+"cost": 23
 },
 {
 "id": "f098",
 "label": "Кульминация объёма с отскоком 15m (rv 3, m 2.5) · выход quick",
 "group": 1,
 "tf": "15m",
-"n": 3418,
+"n": 3438,
 "assets": 100,
-"mean": -26.5,
-"t": -5.92,
-"cost": 23
+"mean": -28.5,
+"t": -6.34,
+"cost": 22.9
 },
 {
 "id": "f099",
 "label": "Кульминация объёма с отскоком 15m (rv 3, m 2.5) · выход target",
 "group": 1,
 "tf": "15m",
-"n": 3432,
+"n": 3452,
 "assets": 100,
-"mean": -16.2,
-"t": -3.16,
-"cost": 23
+"mean": -17.7,
+"t": -3.43,
+"cost": 22.9
 },
 {
 "id": "f100",
 "label": "Кульминация объёма с отскоком 15m (rv 5, m 1.5) · выход quick",
 "group": 1,
 "tf": "15m",
-"n": 6045,
-"assets": 99,
-"mean": -19.1,
-"t": -5.17,
+"n": 6054,
+"assets": 100,
+"mean": -21,
+"t": -5.64,
 "cost": 23.3
 },
 {
@@ -4505,10 +4490,10 @@
 "label": "Кульминация объёма с отскоком 15m (rv 5, m 1.5) · выход target",
 "group": 1,
 "tf": "15m",
-"n": 6054,
-"assets": 99,
-"mean": -11.5,
-"t": -2.29,
+"n": 6063,
+"assets": 100,
+"mean": -12.7,
+"t": -2.51,
 "cost": 23.3
 },
 {
@@ -4516,21 +4501,21 @@
 "label": "Кульминация объёма с отскоком 15m (rv 5, m 2.5) · выход quick",
 "group": 1,
 "tf": "15m",
-"n": 2207,
-"assets": 99,
-"mean": -23.5,
-"t": -3.83,
-"cost": 23.2
+"n": 2215,
+"assets": 100,
+"mean": -26.5,
+"t": -4.29,
+"cost": 23.1
 },
 {
 "id": "f103",
 "label": "Кульминация объёма с отскоком 15m (rv 5, m 2.5) · выход target",
 "group": 1,
 "tf": "15m",
-"n": 2216,
-"assets": 99,
-"mean": -10.6,
-"t": -1.48,
+"n": 2224,
+"assets": 100,
+"mean": -12.5,
+"t": -1.74,
 "cost": 23.2
 },
 {
@@ -4538,43 +4523,43 @@
 "label": "Кульминация объёма с отскоком 1h (rv 3, m 1.5) · выход quick",
 "group": 1,
 "tf": "1h",
-"n": 3046,
+"n": 3035,
 "assets": 98,
-"mean": -7.8,
-"t": -0.95,
-"cost": 23.4
+"mean": -9.1,
+"t": -1.1,
+"cost": 23.3
 },
 {
 "id": "f105",
 "label": "Кульминация объёма с отскоком 1h (rv 3, m 1.5) · выход target",
 "group": 1,
 "tf": "1h",
-"n": 3048,
+"n": 3040,
 "assets": 98,
-"mean": -10.2,
-"t": -1.03,
-"cost": 23.4
+"mean": -11.1,
+"t": -1.11,
+"cost": 23.3
 },
 {
 "id": "f106",
 "label": "Кульминация объёма с отскоком 1h (rv 3, m 2.5) · выход quick",
 "group": 1,
 "tf": "1h",
-"n": 1045,
+"n": 1042,
 "assets": 98,
-"mean": 12.8,
-"t": 0.84,
-"cost": 23
+"mean": 7.1,
+"t": 0.46,
+"cost": 22.9
 },
 {
 "id": "f107",
 "label": "Кульминация объёма с отскоком 1h (rv 3, m 2.5) · выход target",
 "group": 1,
 "tf": "1h",
-"n": 1050,
+"n": 1048,
 "assets": 98,
-"mean": -7,
-"t": -0.39,
+"mean": -10.9,
+"t": -0.59,
 "cost": 23
 },
 {
@@ -4583,21 +4568,21 @@
 "group": 1,
 "tf": "1h",
 "n": 1508,
-"assets": 97,
-"mean": 8.9,
-"t": 0.64,
-"cost": 23.8
+"assets": 98,
+"mean": 4.7,
+"t": 0.33,
+"cost": 23.7
 },
 {
 "id": "f109",
 "label": "Кульминация объёма с отскоком 1h (rv 5, m 1.5) · выход target",
 "group": 1,
 "tf": "1h",
-"n": 1507,
-"assets": 97,
-"mean": -5.2,
-"t": -0.31,
-"cost": 23.8
+"n": 1509,
+"assets": 98,
+"mean": -7.2,
+"t": -0.43,
+"cost": 23.7
 },
 {
 "id": "f110",
@@ -4605,9 +4590,9 @@
 "group": 1,
 "tf": "1h",
 "n": 671,
-"assets": 96,
-"mean": 41.2,
-"t": 1.88,
+"assets": 97,
+"mean": 32.6,
+"t": 1.47,
 "cost": 23.4
 },
 {
@@ -4615,10 +4600,10 @@
 "label": "Кульминация объёма с отскоком 1h (rv 5, m 2.5) · выход target",
 "group": 1,
 "tf": "1h",
-"n": 674,
-"assets": 96,
-"mean": 12.9,
-"t": 0.49,
+"n": 675,
+"assets": 97,
+"mean": 5.9,
+"t": 0.22,
 "cost": 23.4
 },
 {
@@ -4626,10 +4611,10 @@
 "label": "Кульминация объёма с отскоком 4h (rv 3, m 1.5) · выход quick",
 "group": 1,
 "tf": "4h",
-"n": 867,
-"assets": 97,
-"mean": -29.7,
-"t": -1.08,
+"n": 870,
+"assets": 98,
+"mean": -23.8,
+"t": -0.81,
 "cost": 23.7
 },
 {
@@ -4637,10 +4622,10 @@
 "label": "Кульминация объёма с отскоком 4h (rv 3, m 1.5) · выход target",
 "group": 1,
 "tf": "4h",
-"n": 865,
-"assets": 97,
-"mean": -52.1,
-"t": -1.63,
+"n": 870,
+"assets": 98,
+"mean": -38.3,
+"t": -1.14,
 "cost": 23.7
 },
 {
@@ -4648,10 +4633,10 @@
 "label": "Кульминация объёма с отскоком 4h (rv 3, m 2.5) · выход quick",
 "group": 1,
 "tf": "4h",
-"n": 307,
-"assets": 92,
-"mean": -53.3,
-"t": -1.1,
+"n": 310,
+"assets": 93,
+"mean": -27.8,
+"t": -0.49,
 "cost": 23.4
 },
 {
@@ -4659,10 +4644,10 @@
 "label": "Кульминация объёма с отскоком 4h (rv 3, m 2.5) · выход target",
 "group": 1,
 "tf": "4h",
-"n": 306,
-"assets": 92,
-"mean": -116.3,
-"t": -2.07,
+"n": 311,
+"assets": 93,
+"mean": -61.2,
+"t": -1,
 "cost": 23.5
 },
 {
@@ -4670,10 +4655,10 @@
 "label": "Кульминация объёма с отскоком 4h (rv 5, m 1.5) · выход quick",
 "group": 1,
 "tf": "4h",
-"n": 411,
-"assets": 90,
-"mean": -31,
-"t": -0.7,
+"n": 415,
+"assets": 91,
+"mean": -16.7,
+"t": -0.34,
 "cost": 24.4
 },
 {
@@ -4681,10 +4666,10 @@
 "label": "Кульминация объёма с отскоком 4h (rv 5, m 1.5) · выход target",
 "group": 1,
 "tf": "4h",
-"n": 412,
-"assets": 90,
-"mean": -94.4,
-"t": -1.9,
+"n": 416,
+"assets": 91,
+"mean": -71.3,
+"t": -1.36,
 "cost": 24.4
 },
 {
@@ -4692,10 +4677,10 @@
 "label": "Кульминация объёма с отскоком 4h (rv 5, m 2.5) · выход quick",
 "group": 1,
 "tf": "4h",
-"n": 196,
-"assets": 75,
-"mean": 1.1,
-"t": 0.02,
+"n": 199,
+"assets": 76,
+"mean": 37.6,
+"t": 0.47,
 "cost": 24.2
 },
 {
@@ -4703,10 +4688,10 @@
 "label": "Кульминация объёма с отскоком 4h (rv 5, m 2.5) · выход target",
 "group": 1,
 "tf": "4h",
-"n": 196,
-"assets": 74,
-"mean": -66.4,
-"t": -0.85,
+"n": 200,
+"assets": 75,
+"mean": -7.4,
+"t": -0.09,
 "cost": 24.2
 },
 {
@@ -4714,10 +4699,10 @@
 "label": "Снятие стопов и возврат (с агрессивным потоком) 15m (N 24, th 0.1) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 76305,
+"n": 76231,
 "assets": 100,
-"mean": -21.6,
-"t": -41.03,
+"mean": -21.7,
+"t": -40.91,
 "cost": 22.7
 },
 {
@@ -4725,98 +4710,98 @@
 "label": "Снятие стопов и возврат (с агрессивным потоком) 15m (N 24, th 0.1) · выход target",
 "group": 2,
 "tf": "15m",
-"n": 70173,
+"n": 70132,
 "assets": 100,
-"mean": -23.8,
-"t": -19.31,
-"cost": 22.8
+"mean": -24,
+"t": -19.44,
+"cost": 22.7
 },
 {
 "id": "f122",
 "label": "Снятие стопов и возврат (с агрессивным потоком) 15m (N 24, th 0.25) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 42468,
+"n": 42392,
 "assets": 100,
-"mean": -22.3,
-"t": -38.83,
-"cost": 23.3
+"mean": -22.4,
+"t": -38.86,
+"cost": 23.2
 },
 {
 "id": "f123",
 "label": "Снятие стопов и возврат (с агрессивным потоком) 15m (N 24, th 0.25) · выход target",
 "group": 2,
 "tf": "15m",
-"n": 39987,
+"n": 39931,
 "assets": 100,
-"mean": -23.5,
-"t": -32.99,
-"cost": 23.3
+"mean": -23.6,
+"t": -33.02,
+"cost": 23.2
 },
 {
 "id": "f124",
 "label": "Снятие стопов и возврат (с агрессивным потоком) 15m (N 48, th 0.1) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 52541,
+"n": 52480,
 "assets": 100,
-"mean": -22.2,
-"t": -33.7,
-"cost": 22.8
+"mean": -22.4,
+"t": -33.65,
+"cost": 22.7
 },
 {
 "id": "f125",
 "label": "Снятие стопов и возврат (с агрессивным потоком) 15m (N 48, th 0.1) · выход target",
 "group": 2,
 "tf": "15m",
-"n": 50187,
+"n": 50156,
 "assets": 100,
-"mean": -23.4,
-"t": -28.01,
-"cost": 22.8
+"mean": -23.7,
+"t": -28.21,
+"cost": 22.7
 },
 {
 "id": "f126",
 "label": "Снятие стопов и возврат (с агрессивным потоком) 15m (N 48, th 0.25) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 28242,
+"n": 28179,
 "assets": 100,
 "mean": -23,
-"t": -32.22,
-"cost": 23.4
+"t": -32.08,
+"cost": 23.3
 },
 {
 "id": "f127",
 "label": "Снятие стопов и возврат (с агрессивным потоком) 15m (N 48, th 0.25) · выход target",
 "group": 2,
 "tf": "15m",
-"n": 27303,
+"n": 27257,
 "assets": 100,
-"mean": -25,
-"t": -28.96,
-"cost": 23.4
+"mean": -25.2,
+"t": -29.01,
+"cost": 23.3
 },
 {
 "id": "f128",
 "label": "Снятие стопов и возврат (с агрессивным потоком) 1h (N 24, th 0.1) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 14865,
+"n": 14885,
 "assets": 99,
-"mean": -28.2,
-"t": -13.52,
-"cost": 23.1
+"mean": -28.6,
+"t": -13.66,
+"cost": 23
 },
 {
 "id": "f129",
 "label": "Снятие стопов и возврат (с агрессивным потоком) 1h (N 24, th 0.1) · выход target",
 "group": 2,
 "tf": "1h",
-"n": 13642,
+"n": 13671,
 "assets": 99,
-"mean": -31.5,
-"t": -11.42,
+"mean": -32.1,
+"t": -11.69,
 "cost": 23
 },
 {
@@ -4824,10 +4809,10 @@
 "label": "Снятие стопов и возврат (с агрессивным потоком) 1h (N 24, th 0.25) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 4612,
+"n": 4643,
 "assets": 99,
-"mean": -27.7,
-"t": -8.3,
+"mean": -27.4,
+"t": -8.21,
 "cost": 24.2
 },
 {
@@ -4835,21 +4820,21 @@
 "label": "Снятие стопов и возврат (с агрессивным потоком) 1h (N 24, th 0.25) · выход target",
 "group": 2,
 "tf": "1h",
-"n": 4418,
+"n": 4451,
 "assets": 99,
 "mean": -30.9,
-"t": -8.04,
-"cost": 24.2
+"t": -8.09,
+"cost": 24.1
 },
 {
 "id": "f132",
 "label": "Снятие стопов и возврат (с агрессивным потоком) 1h (N 48, th 0.1) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 9973,
+"n": 9968,
 "assets": 99,
-"mean": -30,
-"t": -11.41,
+"mean": -30.4,
+"t": -11.52,
 "cost": 23.1
 },
 {
@@ -4857,10 +4842,10 @@
 "label": "Снятие стопов и возврат (с агрессивным потоком) 1h (N 48, th 0.1) · выход target",
 "group": 2,
 "tf": "1h",
-"n": 9477,
+"n": 9489,
 "assets": 99,
-"mean": -32.5,
-"t": -9.84,
+"mean": -33.2,
+"t": -10.06,
 "cost": 23.1
 },
 {
@@ -4868,22 +4853,22 @@
 "label": "Снятие стопов и возврат (с агрессивным потоком) 1h (N 48, th 0.25) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 2891,
+"n": 2902,
 "assets": 99,
-"mean": -31.2,
-"t": -6.86,
-"cost": 24.5
+"mean": -30.9,
+"t": -6.78,
+"cost": 24.4
 },
 {
 "id": "f135",
 "label": "Снятие стопов и возврат (с агрессивным потоком) 1h (N 48, th 0.25) · выход target",
 "group": 2,
 "tf": "1h",
-"n": 2815,
+"n": 2830,
 "assets": 99,
-"mean": -36.6,
-"t": -7.59,
-"cost": 24.5
+"mean": -37,
+"t": -7.71,
+"cost": 24.4
 },
 {
 "id": "f136",
@@ -4891,9 +4876,9 @@
 "group": 2,
 "tf": "4h",
 "n": 1933,
-"assets": 98,
-"mean": -21.3,
-"t": -1.69,
+"assets": 99,
+"mean": -18.8,
+"t": -1.47,
 "cost": 24
 },
 {
@@ -4901,10 +4886,10 @@
 "label": "Снятие стопов и возврат (с агрессивным потоком) 4h (N 24, th 0.1) · выход target",
 "group": 2,
 "tf": "4h",
-"n": 1811,
-"assets": 98,
-"mean": -31.4,
-"t": -2.2,
+"n": 1809,
+"assets": 99,
+"mean": -29.7,
+"t": -2.06,
 "cost": 23.9
 },
 {
@@ -4914,8 +4899,8 @@
 "tf": "4h",
 "n": 207,
 "assets": 70,
-"mean": -19.7,
-"t": -0.64,
+"mean": -18.8,
+"t": -0.62,
 "cost": 25.9
 },
 {
@@ -4925,7 +4910,7 @@
 "tf": "4h",
 "n": 203,
 "assets": 70,
-"mean": -32.7,
+"mean": -32.6,
 "t": -0.94,
 "cost": 25.9
 },
@@ -4934,21 +4919,21 @@
 "label": "Снятие стопов и возврат (с агрессивным потоком) 4h (N 48, th 0.1) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 1268,
-"assets": 97,
-"mean": -24.8,
-"t": -1.6,
-"cost": 24.1
+"n": 1271,
+"assets": 98,
+"mean": -21.8,
+"t": -1.38,
+"cost": 24
 },
 {
 "id": "f141",
 "label": "Снятие стопов и возврат (с агрессивным потоком) 4h (N 48, th 0.1) · выход target",
 "group": 2,
 "tf": "4h",
-"n": 1207,
-"assets": 97,
-"mean": -32.8,
-"t": -1.88,
+"n": 1210,
+"assets": 98,
+"mean": -31.1,
+"t": -1.76,
 "cost": 24
 },
 {
@@ -4956,307 +4941,307 @@
 "label": "Снятие стопов и возврат (с агрессивным потоком) 4h (N 48, th 0.25) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 130,
+"n": 129,
 "assets": 56,
-"mean": -37.6,
-"t": -1.03,
-"cost": 26.2
+"mean": -33,
+"t": -0.9,
+"cost": 26
 },
 {
 "id": "f143",
 "label": "Снятие стопов и возврат (с агрессивным потоком) 4h (N 48, th 0.25) · выход target",
 "group": 2,
 "tf": "4h",
-"n": 130,
+"n": 129,
 "assets": 56,
-"mean": -32.2,
-"t": -0.79,
-"cost": 26.2
+"mean": -30.9,
+"t": -0.76,
+"cost": 26
 },
 {
 "id": "f144",
 "label": "Крупные сделки: за ними 15m (k 4, z 0.05) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 282230,
+"n": 281880,
 "assets": 100,
-"mean": -22.9,
-"t": -83.21,
-"cost": 22.9
+"mean": -22.8,
+"t": -81.78,
+"cost": 22.8
 },
 {
 "id": "f145",
 "label": "Крупные сделки: за ними 15m (k 4, z 0.05) · выход trend",
 "group": 2,
 "tf": "15m",
-"n": 166717,
+"n": 166643,
 "assets": 100,
-"mean": -23.4,
-"t": -35.69,
-"cost": 22.9
+"mean": -23.3,
+"t": -35.29,
+"cost": 22.8
 },
 {
 "id": "f146",
 "label": "Крупные сделки: за ними 15m (k 4, z 0.1) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 177811,
+"n": 177596,
 "assets": 100,
-"mean": -23.6,
-"t": -47.08,
-"cost": 23.2
+"mean": -23.5,
+"t": -46.87,
+"cost": 23.1
 },
 {
 "id": "f147",
 "label": "Крупные сделки: за ними 15m (k 4, z 0.1) · выход trend",
 "group": 2,
 "tf": "15m",
-"n": 118824,
+"n": 118757,
 "assets": 100,
-"mean": -24,
-"t": -30.14,
-"cost": 23.1
+"mean": -23.9,
+"t": -30.01,
+"cost": 23
 },
 {
 "id": "f148",
 "label": "Крупные сделки: за ними 15m (k 12, z 0.05) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 195921,
+"n": 195746,
 "assets": 100,
-"mean": -23,
-"t": -48.34,
-"cost": 23.2
+"mean": -22.9,
+"t": -47.91,
+"cost": 23.1
 },
 {
 "id": "f149",
 "label": "Крупные сделки: за ними 15m (k 12, z 0.05) · выход trend",
 "group": 2,
 "tf": "15m",
-"n": 124810,
+"n": 124786,
 "assets": 100,
-"mean": -22.2,
-"t": -28.6,
-"cost": 23.2
+"mean": -22,
+"t": -28.28,
+"cost": 23.1
 },
 {
 "id": "f150",
 "label": "Крупные сделки: за ними 15m (k 12, z 0.1) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 77715,
+"n": 77689,
 "assets": 100,
 "mean": -23.6,
-"t": -56.84,
-"cost": 23.9
+"t": -56.67,
+"cost": 23.8
 },
 {
 "id": "f151",
 "label": "Крупные сделки: за ними 15m (k 12, z 0.1) · выход trend",
 "group": 2,
 "tf": "15m",
-"n": 56540,
+"n": 56532,
 "assets": 100,
-"mean": -21.1,
-"t": -14.67,
-"cost": 23.8
+"mean": -21,
+"t": -14.61,
+"cost": 23.7
 },
 {
 "id": "f152",
 "label": "Крупные сделки: за ними 1h (k 4, z 0.05) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 54595,
+"n": 54558,
 "assets": 100,
-"mean": -21.3,
-"t": -18.05,
-"cost": 23.2
+"mean": -21.2,
+"t": -17.94,
+"cost": 23.1
 },
 {
 "id": "f153",
 "label": "Крупные сделки: за ними 1h (k 4, z 0.05) · выход trend",
 "group": 2,
 "tf": "1h",
-"n": 33136,
+"n": 33134,
 "assets": 100,
-"mean": -14.6,
-"t": -6.74,
-"cost": 23.1
+"mean": -14.2,
+"t": -6.54,
+"cost": 23
 },
 {
 "id": "f154",
 "label": "Крупные сделки: за ними 1h (k 4, z 0.1) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 22625,
+"n": 22603,
 "assets": 100,
-"mean": -20.8,
-"t": -13.24,
-"cost": 23.9
+"mean": -20.6,
+"t": -13.07,
+"cost": 23.8
 },
 {
 "id": "f155",
 "label": "Крупные сделки: за ними 1h (k 4, z 0.1) · выход trend",
 "group": 2,
 "tf": "1h",
-"n": 16577,
+"n": 16562,
 "assets": 100,
-"mean": -12.4,
-"t": -4.74,
-"cost": 23.8
+"mean": -11.8,
+"t": -4.49,
+"cost": 23.7
 },
 {
 "id": "f156",
 "label": "Крупные сделки: за ними 1h (k 12, z 0.05) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 26485,
+"n": 26442,
 "assets": 100,
-"mean": -20.8,
-"t": -13.83,
-"cost": 23.9
+"mean": -20.6,
+"t": -13.65,
+"cost": 23.7
 },
 {
 "id": "f157",
 "label": "Крупные сделки: за ними 1h (k 12, z 0.05) · выход trend",
 "group": 2,
 "tf": "1h",
-"n": 18093,
+"n": 18077,
 "assets": 100,
-"mean": -18,
-"t": -7.17,
-"cost": 23.7
+"mean": -17.6,
+"t": -6.97,
+"cost": 23.6
 },
 {
 "id": "f158",
 "label": "Крупные сделки: за ними 1h (k 12, z 0.1) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 5526,
+"n": 5581,
 "assets": 99,
 "mean": -21.6,
-"t": -8.2,
-"cost": 25.2
+"t": -8.24,
+"cost": 25.1
 },
 {
 "id": "f159",
 "label": "Крупные сделки: за ними 1h (k 12, z 0.1) · выход trend",
 "group": 2,
 "tf": "1h",
-"n": 4291,
+"n": 4331,
 "assets": 99,
-"mean": -16.2,
-"t": -3.84,
-"cost": 25.1
+"mean": -16.1,
+"t": -3.85,
+"cost": 25
 },
 {
 "id": "f160",
 "label": "Крупные сделки: за ними 4h (k 4, z 0.05) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 7391,
-"assets": 98,
-"mean": -14,
-"t": -2.41,
-"cost": 23.9
+"n": 7359,
+"assets": 99,
+"mean": -13.8,
+"t": -2.36,
+"cost": 23.8
 },
 {
 "id": "f161",
 "label": "Крупные сделки: за ними 4h (k 4, z 0.05) · выход trend",
 "group": 2,
 "tf": "4h",
-"n": 5097,
-"assets": 98,
-"mean": -6.1,
-"t": -0.64,
-"cost": 23.6
+"n": 5089,
+"assets": 99,
+"mean": -5.8,
+"t": -0.62,
+"cost": 23.5
 },
 {
 "id": "f162",
 "label": "Крупные сделки: за ними 4h (k 4, z 0.1) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 1447,
-"assets": 97,
-"mean": -14.6,
-"t": -1.4,
-"cost": 25.5
+"n": 1456,
+"assets": 98,
+"mean": -17.2,
+"t": -1.67,
+"cost": 25.3
 },
 {
 "id": "f163",
 "label": "Крупные сделки: за ними 4h (k 4, z 0.1) · выход trend",
 "group": 2,
 "tf": "4h",
-"n": 1216,
-"assets": 97,
-"mean": 11,
-"t": 0.63,
-"cost": 25.1
+"n": 1217,
+"assets": 98,
+"mean": 7.2,
+"t": 0.41,
+"cost": 24.9
 },
 {
 "id": "f164",
 "label": "Крупные сделки: за ними 4h (k 12, z 0.05) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 2133,
-"assets": 98,
-"mean": -11.8,
-"t": -1.25,
-"cost": 25.3
+"n": 2130,
+"assets": 99,
+"mean": -12.8,
+"t": -1.36,
+"cost": 25.2
 },
 {
 "id": "f165",
 "label": "Крупные сделки: за ними 4h (k 12, z 0.05) · выход trend",
 "group": 2,
 "tf": "4h",
-"n": 1598,
-"assets": 98,
-"mean": 3.8,
-"t": 0.24,
-"cost": 25
+"n": 1596,
+"assets": 99,
+"mean": 1.8,
+"t": 0.11,
+"cost": 24.9
 },
 {
 "id": "f166",
 "label": "Крупные сделки: за ними 4h (k 12, z 0.1) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 211,
-"assets": 44,
-"mean": -40.1,
-"t": -1.89,
-"cost": 28.2
+"n": 222,
+"assets": 45,
+"mean": -41,
+"t": -2.05,
+"cost": 28.1
 },
 {
 "id": "f167",
 "label": "Крупные сделки: за ними 4h (k 12, z 0.1) · выход trend",
 "group": 2,
 "tf": "4h",
-"n": 178,
-"assets": 44,
-"mean": -41.6,
-"t": -1.24,
-"cost": 27.8
+"n": 186,
+"assets": 45,
+"mean": -44.6,
+"t": -1.38,
+"cost": 27.7
 },
 {
 "id": "f168",
 "label": "Возврат к дневному VWAP 15m (dist 1.5) · выход quick",
 "group": 1,
 "tf": "15m",
-"n": 173285,
+"n": 173031,
 "assets": 100,
 "mean": -24.1,
-"t": -42.58,
-"cost": 22.9
+"t": -42.35,
+"cost": 22.8
 },
 {
 "id": "f169",
 "label": "Возврат к дневному VWAP 15m (dist 1.5) · выход target",
 "group": 1,
 "tf": "15m",
-"n": 130694,
+"n": 130576,
 "assets": 100,
 "mean": -25,
-"t": -32.39,
+"t": -32.16,
 "cost": 22.9
 },
 {
@@ -5264,32 +5249,32 @@
 "label": "Возврат к дневному VWAP 15m (dist 2.5) · выход quick",
 "group": 1,
 "tf": "15m",
-"n": 93775,
+"n": 93570,
 "assets": 100,
-"mean": -24,
-"t": -43.3,
-"cost": 23
+"mean": -24.1,
+"t": -42.92,
+"cost": 22.9
 },
 {
 "id": "f171",
 "label": "Возврат к дневному VWAP 15m (dist 2.5) · выход target",
 "group": 1,
 "tf": "15m",
-"n": 73620,
+"n": 73482,
 "assets": 100,
-"mean": -25.1,
-"t": -33.26,
-"cost": 23.1
+"mean": -25.3,
+"t": -32.92,
+"cost": 23
 },
 {
 "id": "f172",
 "label": "Возврат к дневному VWAP 1h (dist 1.5) · выход quick",
 "group": 1,
 "tf": "1h",
-"n": 19311,
+"n": 19284,
 "assets": 100,
-"mean": -21.6,
-"t": -4.66,
+"mean": -21.5,
+"t": -4.6,
 "cost": 22.9
 },
 {
@@ -5297,22 +5282,22 @@
 "label": "Возврат к дневному VWAP 1h (dist 1.5) · выход target",
 "group": 1,
 "tf": "1h",
-"n": 18457,
+"n": 18446,
 "assets": 100,
-"mean": -29.9,
-"t": -10.11,
-"cost": 22.9
+"mean": -30.2,
+"t": -10.05,
+"cost": 22.8
 },
 {
 "id": "f174",
 "label": "Возврат к дневному VWAP 1h (dist 2.5) · выход quick",
 "group": 1,
 "tf": "1h",
-"n": 4426,
+"n": 4421,
 "assets": 99,
-"mean": -9.8,
-"t": -0.55,
-"cost": 22.9
+"mean": -10.8,
+"t": -0.61,
+"cost": 22.8
 },
 {
 "id": "f175",
@@ -5321,19 +5306,19 @@
 "tf": "1h",
 "n": 4390,
 "assets": 99,
-"mean": -23.7,
-"t": -3.98,
-"cost": 22.9
+"mean": -22.9,
+"t": -3.75,
+"cost": 22.8
 },
 {
 "id": "f176",
 "label": "Возврат к дневному VWAP 4h (dist 1.5) · выход quick",
 "group": 1,
 "tf": "4h",
-"n": 893,
-"assets": 94,
-"mean": 73.7,
-"t": 1.01,
+"n": 896,
+"assets": 95,
+"mean": 73.1,
+"t": 1,
 "cost": 23.2
 },
 {
@@ -5341,65 +5326,65 @@
 "label": "Возврат к дневному VWAP 4h (dist 1.5) · выход target",
 "group": 1,
 "tf": "4h",
-"n": 902,
-"assets": 94,
-"mean": 18.6,
-"t": 0.71,
-"cost": 23.3
+"n": 904,
+"assets": 95,
+"mean": 18.3,
+"t": 0.7,
+"cost": 23.2
 },
 {
 "id": "f178",
 "label": "Возврат к дневному VWAP 4h (dist 2.5) · выход quick",
 "group": 1,
 "tf": "4h",
-"n": 63,
-"assets": 39,
-"mean": -67.1,
-"t": -0.9,
-"cost": 24.4
+"n": 62,
+"assets": 38,
+"mean": -61.7,
+"t": -0.81,
+"cost": 24.3
 },
 {
 "id": "f179",
 "label": "Возврат к дневному VWAP 4h (dist 2.5) · выход target",
 "group": 1,
 "tf": "4h",
-"n": 64,
-"assets": 39,
-"mean": -47.6,
-"t": -0.61,
-"cost": 24.4
+"n": 63,
+"assets": 38,
+"mean": -41.9,
+"t": -0.53,
+"cost": 24.3
 },
 {
 "id": "f180",
 "label": "Пробой дневного VWAP с объёмом и потоком 15m (rv 1.5) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 29280,
+"n": 29276,
 "assets": 100,
-"mean": -25.5,
-"t": -20.17,
-"cost": 22.9
+"mean": -25.3,
+"t": -19.64,
+"cost": 22.8
 },
 {
 "id": "f181",
 "label": "Пробой дневного VWAP с объёмом и потоком 15m (rv 1.5) · выход trend",
 "group": 2,
 "tf": "15m",
-"n": 27662,
+"n": 27657,
 "assets": 100,
-"mean": -24.5,
-"t": -14.32,
-"cost": 22.9
+"mean": -24.4,
+"t": -13.9,
+"cost": 22.8
 },
 {
 "id": "f182",
 "label": "Пробой дневного VWAP с объёмом и потоком 15m (rv 2.5) · выход quick",
 "group": 2,
 "tf": "15m",
-"n": 14667,
+"n": 14700,
 "assets": 99,
-"mean": -26.1,
-"t": -12.33,
+"mean": -26.2,
+"t": -12.24,
 "cost": 23.2
 },
 {
@@ -5407,10 +5392,10 @@
 "label": "Пробой дневного VWAP с объёмом и потоком 15m (rv 2.5) · выход trend",
 "group": 2,
 "tf": "15m",
-"n": 14080,
+"n": 14113,
 "assets": 99,
-"mean": -24.3,
-"t": -8.52,
+"mean": -25.1,
+"t": -8.78,
 "cost": 23.2
 },
 {
@@ -5418,10 +5403,10 @@
 "label": "Пробой дневного VWAP с объёмом и потоком 1h (rv 1.5) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 11276,
-"assets": 99,
-"mean": -17.3,
-"t": -4.8,
+"n": 11270,
+"assets": 100,
+"mean": -16.6,
+"t": -4.38,
 "cost": 22.8
 },
 {
@@ -5429,10 +5414,10 @@
 "label": "Пробой дневного VWAP с объёмом и потоком 1h (rv 1.5) · выход trend",
 "group": 2,
 "tf": "1h",
-"n": 10031,
-"assets": 99,
-"mean": -11.5,
-"t": -2.04,
+"n": 10022,
+"assets": 100,
+"mean": -11,
+"t": -1.91,
 "cost": 22.8
 },
 {
@@ -5440,10 +5425,10 @@
 "label": "Пробой дневного VWAP с объёмом и потоком 1h (rv 2.5) · выход quick",
 "group": 2,
 "tf": "1h",
-"n": 4895,
-"assets": 98,
-"mean": -20.5,
-"t": -3.18,
+"n": 4907,
+"assets": 99,
+"mean": -18.9,
+"t": -2.72,
 "cost": 23.3
 },
 {
@@ -5451,10 +5436,10 @@
 "label": "Пробой дневного VWAP с объёмом и потоком 1h (rv 2.5) · выход trend",
 "group": 2,
 "tf": "1h",
-"n": 4595,
-"assets": 98,
-"mean": -15.7,
-"t": -1.58,
+"n": 4601,
+"assets": 99,
+"mean": -14.2,
+"t": -1.4,
 "cost": 23.3
 },
 {
@@ -5462,10 +5447,10 @@
 "label": "Пробой дневного VWAP с объёмом и потоком 4h (rv 1.5) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 3921,
-"assets": 96,
-"mean": -23.8,
-"t": -1.78,
+"n": 3930,
+"assets": 97,
+"mean": -18,
+"t": -1.27,
 "cost": 23
 },
 {
@@ -5473,21 +5458,21 @@
 "label": "Пробой дневного VWAP с объёмом и потоком 4h (rv 1.5) · выход trend",
 "group": 2,
 "tf": "4h",
-"n": 3413,
-"assets": 96,
-"mean": -34.1,
-"t": -2.13,
-"cost": 23
+"n": 3420,
+"assets": 97,
+"mean": -26.5,
+"t": -1.58,
+"cost": 22.9
 },
 {
 "id": "f190",
 "label": "Пробой дневного VWAP с объёмом и потоком 4h (rv 2.5) · выход quick",
 "group": 2,
 "tf": "4h",
-"n": 1468,
-"assets": 95,
-"mean": -1.4,
-"t": -0.05,
+"n": 1476,
+"assets": 96,
+"mean": 8,
+"t": 0.26,
 "cost": 23.9
 },
 {
@@ -5495,10 +5480,10 @@
 "label": "Пробой дневного VWAP с объёмом и потоком 4h (rv 2.5) · выход trend",
 "group": 2,
 "tf": "4h",
-"n": 1363,
-"assets": 95,
-"mean": -37.3,
-"t": -1.3,
+"n": 1370,
+"assets": 96,
+"mean": -32.2,
+"t": -1.04,
 "cost": 23.8
 },
 {
@@ -5506,10 +5491,10 @@
 "label": "Давление стакана 15m (lv 10, th 0.2) · выход quick",
 "group": 3,
 "tf": "15m",
-"n": 103357,
+"n": 104078,
 "assets": 100,
-"mean": -24.2,
-"t": -43.23,
+"mean": -24,
+"t": -42.32,
 "cost": 22.5
 },
 {
@@ -5517,10 +5502,10 @@
 "label": "Давление стакана 15m (lv 10, th 0.2) · выход trend",
 "group": 3,
 "tf": "15m",
-"n": 72228,
+"n": 72637,
 "assets": 100,
-"mean": -25.9,
-"t": -19.36,
+"mean": -25.8,
+"t": -19.16,
 "cost": 22.6
 },
 {
@@ -5528,21 +5513,21 @@
 "label": "Давление стакана 15m (lv 10, th 0.4) · выход quick",
 "group": 3,
 "tf": "15m",
-"n": 31082,
+"n": 31521,
 "assets": 100,
-"mean": -23.9,
-"t": -23.82,
-"cost": 22.5
+"mean": -23.5,
+"t": -22.5,
+"cost": 22.6
 },
 {
 "id": "f195",
 "label": "Давление стакана 15m (lv 10, th 0.4) · выход trend",
 "group": 3,
 "tf": "15m",
-"n": 24867,
+"n": 25186,
 "assets": 100,
-"mean": -26.1,
-"t": -7.94,
+"mean": -26,
+"t": -7.95,
 "cost": 22.5
 },
 {
@@ -5550,10 +5535,10 @@
 "label": "Давление стакана 15m (lv 50, th 0.2) · выход quick",
 "group": 3,
 "tf": "15m",
-"n": 44460,
+"n": 45194,
 "assets": 100,
 "mean": -23.4,
-"t": -24.8,
+"t": -24.47,
 "cost": 22.6
 },
 {
@@ -5561,32 +5546,32 @@
 "label": "Давление стакана 15m (lv 50, th 0.2) · выход trend",
 "group": 3,
 "tf": "15m",
-"n": 32679,
+"n": 33211,
 "assets": 100,
-"mean": -24.3,
-"t": -16.47,
-"cost": 22.6
+"mean": -24,
+"t": -15.94,
+"cost": 22.7
 },
 {
 "id": "f198",
 "label": "Давление стакана 15m (lv 50, th 0.4) · выход quick",
 "group": 3,
 "tf": "15m",
-"n": 8474,
+"n": 8608,
 "assets": 95,
-"mean": -22.8,
-"t": -9.91,
-"cost": 22.4
+"mean": -22.2,
+"t": -9.05,
+"cost": 22.5
 },
 {
 "id": "f199",
 "label": "Давление стакана 15m (lv 50, th 0.4) · выход trend",
 "group": 3,
 "tf": "15m",
-"n": 6905,
+"n": 7030,
 "assets": 95,
-"mean": -24.8,
-"t": -6.48,
+"mean": -23.3,
+"t": -5.79,
 "cost": 22.3
 },
 {
@@ -5594,32 +5579,32 @@
 "label": "Давление стакана 1h (lv 10, th 0.2) · выход quick",
 "group": 3,
 "tf": "1h",
-"n": 20457,
+"n": 20594,
 "assets": 100,
-"mean": -25.5,
-"t": -11.46,
-"cost": 22.6
+"mean": -24.7,
+"t": -10.43,
+"cost": 22.5
 },
 {
 "id": "f201",
 "label": "Давление стакана 1h (lv 10, th 0.2) · выход trend",
 "group": 3,
 "tf": "1h",
-"n": 14693,
+"n": 14797,
 "assets": 100,
-"mean": -20.2,
-"t": -3.5,
-"cost": 22.7
+"mean": -19.6,
+"t": -3.38,
+"cost": 22.6
 },
 {
 "id": "f202",
 "label": "Давление стакана 1h (lv 10, th 0.4) · выход quick",
 "group": 3,
 "tf": "1h",
-"n": 4590,
-"assets": 96,
-"mean": -23.8,
-"t": -5.34,
+"n": 4681,
+"assets": 97,
+"mean": -21.6,
+"t": -4.56,
 "cost": 23.6
 },
 {
@@ -5627,10 +5612,10 @@
 "label": "Давление стакана 1h (lv 10, th 0.4) · выход trend",
 "group": 3,
 "tf": "1h",
-"n": 3817,
-"assets": 95,
-"mean": -2.8,
-"t": -0.15,
+"n": 3885,
+"assets": 97,
+"mean": -0.1,
+"t": 0,
 "cost": 23.4
 },
 {
@@ -5638,142 +5623,142 @@
 "label": "Давление стакана 1h (lv 50, th 0.2) · выход quick",
 "group": 3,
 "tf": "1h",
-"n": 9547,
+"n": 9715,
 "assets": 100,
-"mean": -23.1,
-"t": -6.31,
-"cost": 22.8
+"mean": -21.9,
+"t": -5.94,
+"cost": 22.9
 },
 {
 "id": "f205",
 "label": "Давление стакана 1h (lv 50, th 0.2) · выход trend",
 "group": 3,
 "tf": "1h",
-"n": 7255,
+"n": 7393,
 "assets": 100,
-"mean": -23.2,
-"t": -4,
-"cost": 22.8
+"mean": -22,
+"t": -3.74,
+"cost": 22.9
 },
 {
 "id": "f206",
 "label": "Давление стакана 1h (lv 50, th 0.4) · выход quick",
 "group": 3,
 "tf": "1h",
-"n": 1603,
-"assets": 86,
-"mean": -16.9,
-"t": -2.22,
-"cost": 23.1
+"n": 1623,
+"assets": 87,
+"mean": -14.4,
+"t": -1.91,
+"cost": 23.2
 },
 {
 "id": "f207",
 "label": "Давление стакана 1h (lv 50, th 0.4) · выход trend",
 "group": 3,
 "tf": "1h",
-"n": 1324,
-"assets": 86,
-"mean": -13.3,
-"t": -1.17,
-"cost": 22.8
+"n": 1346,
+"assets": 87,
+"mean": -14.8,
+"t": -1.31,
+"cost": 22.9
 },
 {
 "id": "f208",
 "label": "Давление стакана 4h (lv 10, th 0.2) · выход quick",
 "group": 3,
 "tf": "4h",
-"n": 3424,
-"assets": 97,
-"mean": -41.1,
-"t": -4.14,
-"cost": 23.1
+"n": 3455,
+"assets": 98,
+"mean": -42.3,
+"t": -4.15,
+"cost": 23
 },
 {
 "id": "f209",
 "label": "Давление стакана 4h (lv 10, th 0.2) · выход trend",
 "group": 3,
 "tf": "4h",
-"n": 2674,
-"assets": 97,
-"mean": -31.9,
-"t": -1.89,
-"cost": 23.1
+"n": 2690,
+"assets": 98,
+"mean": -32.1,
+"t": -1.88,
+"cost": 23
 },
 {
 "id": "f210",
 "label": "Давление стакана 4h (lv 10, th 0.4) · выход quick",
 "group": 3,
 "tf": "4h",
-"n": 634,
-"assets": 74,
-"mean": -44.4,
-"t": -2.2,
-"cost": 24.8
+"n": 652,
+"assets": 75,
+"mean": -46.6,
+"t": -2.37,
+"cost": 24.9
 },
 {
 "id": "f211",
 "label": "Давление стакана 4h (lv 10, th 0.4) · выход trend",
 "group": 3,
 "tf": "4h",
-"n": 560,
-"assets": 73,
+"n": 571,
+"assets": 74,
 "mean": -32.5,
-"t": -1.01,
-"cost": 24.6
+"t": -1.02,
+"cost": 24.7
 },
 {
 "id": "f212",
 "label": "Давление стакана 4h (lv 50, th 0.2) · выход quick",
 "group": 3,
 "tf": "4h",
-"n": 1846,
-"assets": 94,
+"n": 1879,
+"assets": 95,
 "mean": 3.6,
-"t": 0.14,
-"cost": 23.4
+"t": 0.15,
+"cost": 23.5
 },
 {
 "id": "f213",
 "label": "Давление стакана 4h (lv 50, th 0.2) · выход trend",
 "group": 3,
 "tf": "4h",
-"n": 1479,
-"assets": 94,
-"mean": 18.2,
-"t": 0.55,
-"cost": 23.3
+"n": 1506,
+"assets": 95,
+"mean": 20.4,
+"t": 0.63,
+"cost": 23.4
 },
 {
 "id": "f214",
 "label": "Давление стакана 4h (lv 50, th 0.4) · выход quick",
 "group": 3,
 "tf": "4h",
-"n": 280,
-"assets": 58,
-"mean": -18.4,
-"t": -0.5,
-"cost": 23.6
+"n": 286,
+"assets": 59,
+"mean": -19.5,
+"t": -0.54,
+"cost": 23.7
 },
 {
 "id": "f215",
 "label": "Давление стакана 4h (lv 50, th 0.4) · выход trend",
 "group": 3,
 "tf": "4h",
-"n": 240,
-"assets": 57,
-"mean": 81.9,
+"n": 247,
+"assets": 59,
+"mean": 79.7,
 "t": 1.09,
-"cost": 23.6
+"cost": 23.7
 },
 {
 "id": "f216",
 "label": "Пробой при тонком стакане 15m (q 0.6, N 24) · выход quick",
 "group": 3,
 "tf": "15m",
-"n": 3411,
-"assets": 98,
-"mean": -36.5,
-"t": -6.34,
+"n": 3421,
+"assets": 99,
+"mean": -37.1,
+"t": -6.38,
 "cost": 22.4
 },
 {
@@ -5781,10 +5766,10 @@
 "label": "Пробой при тонком стакане 15m (q 0.6, N 24) · выход trend",
 "group": 3,
 "tf": "15m",
-"n": 3102,
-"assets": 98,
-"mean": -36.1,
-"t": -4.76,
+"n": 3115,
+"assets": 99,
+"mean": -35.7,
+"t": -4.5,
 "cost": 22.4
 },
 {
@@ -5792,21 +5777,21 @@
 "label": "Пробой при тонком стакане 15m (q 0.6, N 48) · выход quick",
 "group": 3,
 "tf": "15m",
-"n": 2587,
-"assets": 98,
-"mean": -34.8,
-"t": -5.08,
-"cost": 22.4
+"n": 2588,
+"assets": 99,
+"mean": -34.9,
+"t": -5.04,
+"cost": 22.3
 },
 {
 "id": "f219",
 "label": "Пробой при тонком стакане 15m (q 0.6, N 48) · выход trend",
 "group": 3,
 "tf": "15m",
-"n": 2354,
-"assets": 98,
-"mean": -32.7,
-"t": -3.6,
+"n": 2358,
+"assets": 99,
+"mean": -31.2,
+"t": -3.25,
 "cost": 22.3
 },
 {
@@ -5814,10 +5799,10 @@
 "label": "Пробой при тонком стакане 15m (q 0.8, N 24) · выход quick",
 "group": 3,
 "tf": "15m",
-"n": 12643,
-"assets": 98,
-"mean": -29.4,
-"t": -11.49,
+"n": 12630,
+"assets": 99,
+"mean": -29,
+"t": -11.22,
 "cost": 22.5
 },
 {
@@ -5825,21 +5810,21 @@
 "label": "Пробой при тонком стакане 15m (q 0.8, N 24) · выход trend",
 "group": 3,
 "tf": "15m",
-"n": 11339,
-"assets": 98,
-"mean": -29.4,
-"t": -9.3,
-"cost": 22.6
+"n": 11332,
+"assets": 99,
+"mean": -28.4,
+"t": -8.72,
+"cost": 22.5
 },
 {
 "id": "f222",
 "label": "Пробой при тонком стакане 15m (q 0.8, N 48) · выход quick",
 "group": 3,
 "tf": "15m",
-"n": 9530,
-"assets": 98,
-"mean": -29.6,
-"t": -9.7,
+"n": 9512,
+"assets": 99,
+"mean": -29.1,
+"t": -9.44,
 "cost": 22.5
 },
 {
@@ -5847,10 +5832,10 @@
 "label": "Пробой при тонком стакане 15m (q 0.8, N 48) · выход trend",
 "group": 3,
 "tf": "15m",
-"n": 8568,
-"assets": 98,
-"mean": -28.4,
-"t": -7.48,
+"n": 8556,
+"assets": 99,
+"mean": -27,
+"t": -6.91,
 "cost": 22.5
 },
 {
@@ -5859,10 +5844,10 @@
 "group": 3,
 "tf": "1h",
 "n": 880,
-"assets": 92,
-"mean": -27,
-"t": -1.41,
-"cost": 22.3
+"assets": 93,
+"mean": -29.7,
+"t": -1.53,
+"cost": 22.2
 },
 {
 "id": "f225",
@@ -5870,9 +5855,9 @@
 "group": 3,
 "tf": "1h",
 "n": 816,
-"assets": 92,
-"mean": -14.1,
-"t": -0.56,
+"assets": 93,
+"mean": -20.7,
+"t": -0.8,
 "cost": 22.3
 },
 {
@@ -5880,11 +5865,11 @@
 "label": "Пробой при тонком стакане 1h (q 0.6, N 48) · выход quick",
 "group": 3,
 "tf": "1h",
-"n": 690,
-"assets": 91,
-"mean": -43.8,
-"t": -2.09,
-"cost": 22.1
+"n": 689,
+"assets": 92,
+"mean": -47,
+"t": -2.2,
+"cost": 22
 },
 {
 "id": "f227",
@@ -5892,9 +5877,9 @@
 "group": 3,
 "tf": "1h",
 "n": 640,
-"assets": 91,
-"mean": -21.6,
-"t": -0.73,
+"assets": 92,
+"mean": -30.4,
+"t": -1.01,
 "cost": 22.1
 },
 {
@@ -5902,32 +5887,32 @@
 "label": "Пробой при тонком стакане 1h (q 0.8, N 24) · выход quick",
 "group": 3,
 "tf": "1h",
-"n": 3295,
-"assets": 98,
-"mean": -18.2,
-"t": -1.99,
-"cost": 22.4
+"n": 3294,
+"assets": 99,
+"mean": -20.7,
+"t": -2.24,
+"cost": 22.3
 },
 {
 "id": "f229",
 "label": "Пробой при тонком стакане 1h (q 0.8, N 24) · выход trend",
 "group": 3,
 "tf": "1h",
-"n": 2965,
-"assets": 98,
-"mean": -10.4,
+"n": 2963,
+"assets": 99,
+"mean": -10.6,
 "t": -0.93,
-"cost": 22.4
+"cost": 22.3
 },
 {
 "id": "f230",
 "label": "Пробой при тонком стакане 1h (q 0.8, N 48) · выход quick",
 "group": 3,
 "tf": "1h",
-"n": 2529,
-"assets": 98,
-"mean": -24.4,
-"t": -2.26,
+"n": 2536,
+"assets": 99,
+"mean": -29.1,
+"t": -2.68,
 "cost": 22.3
 },
 {
@@ -5935,10 +5920,10 @@
 "label": "Пробой при тонком стакане 1h (q 0.8, N 48) · выход trend",
 "group": 3,
 "tf": "1h",
-"n": 2273,
-"assets": 98,
-"mean": -9.5,
-"t": -0.73,
+"n": 2280,
+"assets": 99,
+"mean": -11.7,
+"t": -0.87,
 "cost": 22.4
 },
 {
@@ -5946,54 +5931,54 @@
 "label": "Пробой при тонком стакане 4h (q 0.6, N 24) · выход quick",
 "group": 3,
 "tf": "4h",
-"n": 208,
-"assets": 67,
-"mean": -133.6,
-"t": -2.66,
-"cost": 22
+"n": 210,
+"assets": 68,
+"mean": -139.9,
+"t": -2.8,
+"cost": 21.9
 },
 {
 "id": "f233",
 "label": "Пробой при тонком стакане 4h (q 0.6, N 24) · выход trend",
 "group": 3,
 "tf": "4h",
-"n": 201,
-"assets": 67,
-"mean": -146.4,
-"t": -2.52,
-"cost": 22.1
+"n": 203,
+"assets": 68,
+"mean": -151.8,
+"t": -2.64,
+"cost": 22
 },
 {
 "id": "f234",
 "label": "Пробой при тонком стакане 4h (q 0.6, N 48) · выход quick",
 "group": 3,
 "tf": "4h",
-"n": 186,
-"assets": 65,
-"mean": -123.5,
-"t": -2.25,
-"cost": 22
+"n": 188,
+"assets": 66,
+"mean": -130.7,
+"t": -2.39,
+"cost": 21.9
 },
 {
 "id": "f235",
 "label": "Пробой при тонком стакане 4h (q 0.6, N 48) · выход trend",
 "group": 3,
 "tf": "4h",
-"n": 179,
-"assets": 65,
-"mean": -150.3,
-"t": -2.47,
-"cost": 22.1
+"n": 181,
+"assets": 66,
+"mean": -156.3,
+"t": -2.6,
+"cost": 22
 },
 {
 "id": "f236",
 "label": "Пробой при тонком стакане 4h (q 0.8, N 24) · выход quick",
 "group": 3,
 "tf": "4h",
-"n": 855,
-"assets": 95,
-"mean": -31.4,
-"t": -1.02,
+"n": 858,
+"assets": 96,
+"mean": -35.8,
+"t": -1.16,
 "cost": 22.5
 },
 {
@@ -6001,10 +5986,10 @@
 "label": "Пробой при тонком стакане 4h (q 0.8, N 24) · выход trend",
 "group": 3,
 "tf": "4h",
-"n": 784,
-"assets": 95,
-"mean": -46,
-"t": -1.28,
+"n": 787,
+"assets": 96,
+"mean": -53.5,
+"t": -1.5,
 "cost": 22.5
 },
 {
@@ -6012,66 +5997,66 @@
 "label": "Пробой при тонком стакане 4h (q 0.8, N 48) · выход quick",
 "group": 3,
 "tf": "4h",
-"n": 724,
-"assets": 94,
-"mean": -56.7,
-"t": -1.93,
-"cost": 22.5
+"n": 726,
+"assets": 95,
+"mean": -61.2,
+"t": -2.09,
+"cost": 22.4
 },
 {
 "id": "f239",
 "label": "Пробой при тонком стакане 4h (q 0.8, N 48) · выход trend",
 "group": 3,
 "tf": "4h",
-"n": 660,
-"assets": 94,
-"mean": -83.4,
-"t": -2.34,
-"cost": 22.6
+"n": 662,
+"assets": 95,
+"mean": -91.1,
+"t": -2.58,
+"cost": 22.5
 },
 {
 "id": "f240",
 "label": "Отскок от стены в стакане 15m (th 0.2) · выход quick",
 "group": 3,
 "tf": "15m",
-"n": 248,
-"assets": 72,
-"mean": -67.7,
-"t": -2.3,
-"cost": 24.7
+"n": 258,
+"assets": 73,
+"mean": -82,
+"t": -2.67,
+"cost": 24.8
 },
 {
 "id": "f241",
 "label": "Отскок от стены в стакане 15m (th 0.2) · выход target",
 "group": 3,
 "tf": "15m",
-"n": 248,
-"assets": 72,
-"mean": -45.7,
-"t": -0.9,
-"cost": 24.7
+"n": 258,
+"assets": 73,
+"mean": -67.5,
+"t": -1.34,
+"cost": 24.8
 },
 {
 "id": "f242",
 "label": "Отскок от стены в стакане 15m (th 0.4) · выход quick",
 "group": 3,
 "tf": "15m",
-"n": 58,
-"assets": 34,
-"mean": 34.1,
-"t": 0.48,
-"cost": 24
+"n": 62,
+"assets": 36,
+"mean": -6.7,
+"t": -0.09,
+"cost": 24.3
 },
 {
 "id": "f243",
 "label": "Отскок от стены в стакане 15m (th 0.4) · выход target",
 "group": 3,
 "tf": "15m",
-"n": 57,
-"assets": 34,
-"mean": 128.4,
-"t": 0.68,
-"cost": 23.9
+"n": 61,
+"assets": 36,
+"mean": 81.6,
+"t": 0.45,
+"cost": 24.2
 },
 {
 "id": "f244",
@@ -6080,8 +6065,8 @@
 "tf": "1h",
 "n": 40,
 "assets": 26,
-"mean": -215.9,
-"t": -3.64,
+"mean": -212.8,
+"t": -3.58,
 "cost": 26.1
 },
 {
@@ -6091,8 +6076,8 @@
 "tf": "1h",
 "n": 40,
 "assets": 26,
-"mean": -138.9,
-"t": -1.32,
+"mean": -138.3,
+"t": -1.31,
 "cost": 26.1
 },
 {
@@ -6122,10 +6107,10 @@
 "label": "Отскок от стены в стакане 4h (th 0.2) · выход quick",
 "group": 3,
 "tf": "4h",
-"n": 1,
-"assets": 1,
-"mean": 1468.9,
-"t": 0,
+"n": 2,
+"assets": 2,
+"mean": 620.1,
+"t": 0.73,
 "cost": 31
 },
 {
@@ -6133,10 +6118,10 @@
 "label": "Отскок от стены в стакане 4h (th 0.2) · выход target",
 "group": 3,
 "tf": "4h",
-"n": 1,
-"assets": 1,
-"mean": 661.4,
-"t": 0,
+"n": 2,
+"assets": 2,
+"mean": 216.3,
+"t": 0.49,
 "cost": 31
 },
 {
@@ -6166,10 +6151,10 @@
 "label": "Движение цены с ростом открытого интереса 15m (mom 1, doi 0.01) · выход quick",
 "group": 4,
 "tf": "15m",
-"n": 20876,
+"n": 20916,
 "assets": 100,
-"mean": -23.9,
-"t": -12.16,
+"mean": -23,
+"t": -11.39,
 "cost": 22.7
 },
 {
@@ -6177,10 +6162,10 @@
 "label": "Движение цены с ростом открытого интереса 15m (mom 1, doi 0.01) · выход trend",
 "group": 4,
 "tf": "15m",
-"n": 17596,
+"n": 17622,
 "assets": 100,
-"mean": -22.2,
-"t": -8.19,
+"mean": -21.4,
+"t": -7.76,
 "cost": 22.7
 },
 {
@@ -6188,10 +6173,10 @@
 "label": "Движение цены с ростом открытого интереса 15m (mom 1, doi 0.03) · выход quick",
 "group": 4,
 "tf": "15m",
-"n": 9099,
+"n": 9215,
 "assets": 100,
-"mean": -26.6,
-"t": -6.59,
+"mean": -24.5,
+"t": -5.95,
 "cost": 22.6
 },
 {
@@ -6199,10 +6184,10 @@
 "label": "Движение цены с ростом открытого интереса 15m (mom 1, doi 0.03) · выход trend",
 "group": 4,
 "tf": "15m",
-"n": 7630,
+"n": 7715,
 "assets": 100,
-"mean": -23.5,
-"t": -4.22,
+"mean": -21.2,
+"t": -3.76,
 "cost": 22.6
 },
 {
@@ -6210,10 +6195,10 @@
 "label": "Движение цены с ростом открытого интереса 15m (mom 2, doi 0.01) · выход quick",
 "group": 4,
 "tf": "15m",
-"n": 688,
-"assets": 95,
-"mean": -43.9,
-"t": -1.37,
+"n": 699,
+"assets": 96,
+"mean": -34.5,
+"t": -1.07,
 "cost": 23.2
 },
 {
@@ -6221,10 +6206,10 @@
 "label": "Движение цены с ростом открытого интереса 15m (mom 2, doi 0.01) · выход trend",
 "group": 4,
 "tf": "15m",
-"n": 659,
-"assets": 95,
-"mean": -53.3,
-"t": -1.92,
+"n": 668,
+"assets": 96,
+"mean": -41.7,
+"t": -1.39,
 "cost": 23.2
 },
 {
@@ -6232,10 +6217,10 @@
 "label": "Движение цены с ростом открытого интереса 15m (mom 2, doi 0.03) · выход quick",
 "group": 4,
 "tf": "15m",
-"n": 425,
-"assets": 91,
-"mean": -23.5,
-"t": -0.5,
+"n": 435,
+"assets": 92,
+"mean": -8.4,
+"t": -0.18,
 "cost": 23.2
 },
 {
@@ -6243,10 +6228,10 @@
 "label": "Движение цены с ростом открытого интереса 15m (mom 2, doi 0.03) · выход trend",
 "group": 4,
 "tf": "15m",
-"n": 406,
-"assets": 91,
-"mean": -55,
-"t": -1.31,
+"n": 414,
+"assets": 92,
+"mean": -35.6,
+"t": -0.78,
 "cost": 23.2
 },
 {
@@ -6254,10 +6239,10 @@
 "label": "Движение цены с ростом открытого интереса 1h (mom 1, doi 0.01) · выход quick",
 "group": 4,
 "tf": "1h",
-"n": 10678,
+"n": 10713,
 "assets": 100,
-"mean": -27.4,
-"t": -5.52,
+"mean": -26,
+"t": -5.15,
 "cost": 22.6
 },
 {
@@ -6265,21 +6250,21 @@
 "label": "Движение цены с ростом открытого интереса 1h (mom 1, doi 0.01) · выход trend",
 "group": 4,
 "tf": "1h",
-"n": 9809,
+"n": 9844,
 "assets": 100,
-"mean": -15.9,
-"t": -2.56,
-"cost": 22.7
+"mean": -13.3,
+"t": -2.1,
+"cost": 22.6
 },
 {
 "id": "f262",
 "label": "Движение цены с ростом открытого интереса 1h (mom 1, doi 0.03) · выход quick",
 "group": 4,
 "tf": "1h",
-"n": 5398,
+"n": 5463,
 "assets": 100,
-"mean": -31.3,
-"t": -3.56,
+"mean": -27.1,
+"t": -3.06,
 "cost": 22.5
 },
 {
@@ -6287,10 +6272,10 @@
 "label": "Движение цены с ростом открытого интереса 1h (mom 1, doi 0.03) · выход trend",
 "group": 4,
 "tf": "1h",
-"n": 5049,
+"n": 5109,
 "assets": 100,
-"mean": -10.5,
-"t": -0.98,
+"mean": -5.8,
+"t": -0.53,
 "cost": 22.6
 },
 {
@@ -6298,10 +6283,10 @@
 "label": "Движение цены с ростом открытого интереса 1h (mom 2, doi 0.01) · выход quick",
 "group": 4,
 "tf": "1h",
-"n": 1310,
+"n": 1325,
 "assets": 97,
-"mean": -24.2,
-"t": -1,
+"mean": -17.3,
+"t": -0.7,
 "cost": 23
 },
 {
@@ -6309,10 +6294,10 @@
 "label": "Движение цены с ростом открытого интереса 1h (mom 2, doi 0.01) · выход trend",
 "group": 4,
 "tf": "1h",
-"n": 1287,
+"n": 1301,
 "assets": 97,
-"mean": -29.7,
-"t": -1.25,
+"mean": -24.5,
+"t": -1,
 "cost": 23.1
 },
 {
@@ -6320,10 +6305,10 @@
 "label": "Движение цены с ростом открытого интереса 1h (mom 2, doi 0.03) · выход quick",
 "group": 4,
 "tf": "1h",
-"n": 938,
+"n": 953,
 "assets": 97,
-"mean": -20.1,
-"t": -0.61,
+"mean": -10.6,
+"t": -0.31,
 "cost": 22.9
 },
 {
@@ -6331,10 +6316,10 @@
 "label": "Движение цены с ростом открытого интереса 1h (mom 2, doi 0.03) · выход trend",
 "group": 4,
 "tf": "1h",
-"n": 927,
+"n": 940,
 "assets": 97,
-"mean": -33.6,
-"t": -1.04,
+"mean": -25.3,
+"t": -0.76,
 "cost": 23
 },
 {
@@ -6342,21 +6327,21 @@
 "label": "Движение цены с ростом открытого интереса 4h (mom 1, doi 0.01) · выход quick",
 "group": 4,
 "tf": "4h",
-"n": 4327,
-"assets": 98,
-"mean": -22,
-"t": -1.26,
-"cost": 22.7
+"n": 4363,
+"assets": 99,
+"mean": -15.1,
+"t": -0.85,
+"cost": 22.6
 },
 {
 "id": "f269",
 "label": "Движение цены с ростом открытого интереса 4h (mom 1, doi 0.01) · выход trend",
 "group": 4,
 "tf": "4h",
-"n": 3858,
-"assets": 98,
-"mean": -35.5,
-"t": -2.16,
+"n": 3900,
+"assets": 99,
+"mean": -28.4,
+"t": -1.68,
 "cost": 22.7
 },
 {
@@ -6364,21 +6349,21 @@
 "label": "Движение цены с ростом открытого интереса 4h (mom 1, doi 0.03) · выход quick",
 "group": 4,
 "tf": "4h",
-"n": 2402,
-"assets": 98,
-"mean": -36,
-"t": -1.24,
-"cost": 22.4
+"n": 2432,
+"assets": 99,
+"mean": -23.1,
+"t": -0.77,
+"cost": 22.5
 },
 {
 "id": "f271",
 "label": "Движение цены с ростом открытого интереса 4h (mom 1, doi 0.03) · выход trend",
 "group": 4,
 "tf": "4h",
-"n": 2237,
-"assets": 98,
-"mean": -65,
-"t": -2.64,
+"n": 2273,
+"assets": 99,
+"mean": -53.8,
+"t": -2.14,
 "cost": 22.4
 },
 {
@@ -6386,10 +6371,10 @@
 "label": "Движение цены с ростом открытого интереса 4h (mom 2, doi 0.01) · выход quick",
 "group": 4,
 "tf": "4h",
-"n": 845,
-"assets": 97,
-"mean": -17.9,
-"t": -0.46,
+"n": 850,
+"assets": 98,
+"mean": -1.1,
+"t": -0.03,
 "cost": 22.9
 },
 {
@@ -6397,10 +6382,10 @@
 "label": "Движение цены с ростом открытого интереса 4h (mom 2, doi 0.01) · выход trend",
 "group": 4,
 "tf": "4h",
-"n": 835,
-"assets": 97,
-"mean": -47.8,
-"t": -1.2,
+"n": 840,
+"assets": 98,
+"mean": -31.9,
+"t": -0.78,
 "cost": 22.9
 },
 {
@@ -6408,10 +6393,10 @@
 "label": "Движение цены с ростом открытого интереса 4h (mom 2, doi 0.03) · выход quick",
 "group": 4,
 "tf": "4h",
-"n": 605,
-"assets": 97,
-"mean": -66.5,
-"t": -1.68,
+"n": 612,
+"assets": 98,
+"mean": -43.8,
+"t": -1.04,
 "cost": 22.9
 },
 {
@@ -6419,296 +6404,296 @@
 "label": "Движение цены с ростом открытого интереса 4h (mom 2, doi 0.03) · выход trend",
 "group": 4,
 "tf": "4h",
-"n": 605,
-"assets": 97,
-"mean": -77.7,
-"t": -1.66,
-"cost": 22.9
+"n": 611,
+"assets": 98,
+"mean": -56.1,
+"t": -1.16,
+"cost": 23
 },
 {
 "id": "f276",
 "label": "Против перегретого фандинга после разворота 15m (th 0.0003) · выход quick",
 "group": 4,
 "tf": "15m",
-"n": 15528,
-"assets": 90,
-"mean": -23.4,
-"t": -9.04,
-"cost": 23.3
+"n": 16289,
+"assets": 91,
+"mean": -23,
+"t": -8.93,
+"cost": 23.4
 },
 {
 "id": "f277",
 "label": "Против перегретого фандинга после разворота 15m (th 0.0003) · выход target",
 "group": 4,
 "tf": "15m",
-"n": 11513,
-"assets": 90,
-"mean": -24.8,
+"n": 12052,
+"assets": 91,
+"mean": -24.5,
 "t": -6.47,
-"cost": 23.4
+"cost": 23.5
 },
 {
 "id": "f278",
 "label": "Против перегретого фандинга после разворота 15m (th 0.0007) · выход quick",
 "group": 4,
 "tf": "15m",
-"n": 5149,
-"assets": 63,
-"mean": -26.3,
-"t": -4.34,
-"cost": 22.7
+"n": 5599,
+"assets": 64,
+"mean": -25.3,
+"t": -4.29,
+"cost": 23
 },
 {
 "id": "f279",
 "label": "Против перегретого фандинга после разворота 15m (th 0.0007) · выход target",
 "group": 4,
 "tf": "15m",
-"n": 3870,
-"assets": 63,
-"mean": -28.2,
-"t": -3.09,
-"cost": 22.8
+"n": 4180,
+"assets": 64,
+"mean": -28,
+"t": -3.19,
+"cost": 23
 },
 {
 "id": "f280",
 "label": "Против перегретого фандинга после разворота 1h (th 0.0003) · выход quick",
 "group": 4,
 "tf": "1h",
-"n": 4589,
-"assets": 90,
-"mean": -15,
-"t": -1.57,
-"cost": 23.4
+"n": 4807,
+"assets": 91,
+"mean": -13.7,
+"t": -1.45,
+"cost": 23.5
 },
 {
 "id": "f281",
 "label": "Против перегретого фандинга после разворота 1h (th 0.0003) · выход target",
 "group": 4,
 "tf": "1h",
-"n": 4009,
-"assets": 90,
-"mean": -24.9,
-"t": -2.14,
-"cost": 23.5
+"n": 4183,
+"assets": 91,
+"mean": -23.3,
+"t": -2.02,
+"cost": 23.6
 },
 {
 "id": "f282",
 "label": "Против перегретого фандинга после разворота 1h (th 0.0007) · выход quick",
 "group": 4,
 "tf": "1h",
-"n": 1576,
-"assets": 63,
-"mean": -19.2,
-"t": -0.84,
-"cost": 22.8
+"n": 1705,
+"assets": 64,
+"mean": -17,
+"t": -0.77,
+"cost": 23.1
 },
 {
 "id": "f283",
 "label": "Против перегретого фандинга после разворота 1h (th 0.0007) · выход target",
 "group": 4,
 "tf": "1h",
-"n": 1416,
-"assets": 62,
-"mean": -9.7,
-"t": -0.37,
-"cost": 22.9
+"n": 1518,
+"assets": 64,
+"mean": -7.5,
+"t": -0.29,
+"cost": 23.1
 },
 {
 "id": "f284",
 "label": "Против перегретого фандинга после разворота 4h (th 0.0003) · выход quick",
 "group": 4,
 "tf": "4h",
-"n": 1634,
-"assets": 87,
-"mean": -11.2,
-"t": -0.43,
-"cost": 23.4
+"n": 1702,
+"assets": 88,
+"mean": -5,
+"t": -0.18,
+"cost": 23.5
 },
 {
 "id": "f285",
 "label": "Против перегретого фандинга после разворота 4h (th 0.0003) · выход target",
 "group": 4,
 "tf": "4h",
-"n": 1411,
-"assets": 87,
-"mean": -48.8,
-"t": -1.51,
-"cost": 23.5
+"n": 1463,
+"assets": 88,
+"mean": -36.7,
+"t": -1.14,
+"cost": 23.6
 },
 {
 "id": "f286",
 "label": "Против перегретого фандинга после разворота 4h (th 0.0007) · выход quick",
 "group": 4,
 "tf": "4h",
-"n": 555,
-"assets": 61,
-"mean": 42.9,
-"t": 0.73,
-"cost": 22.8
+"n": 594,
+"assets": 62,
+"mean": 59.8,
+"t": 0.99,
+"cost": 23
 },
 {
 "id": "f287",
 "label": "Против перегретого фандинга после разворота 4h (th 0.0007) · выход target",
 "group": 4,
 "tf": "4h",
-"n": 513,
-"assets": 61,
-"mean": -3.7,
-"t": -0.06,
-"cost": 23
+"n": 551,
+"assets": 62,
+"mean": 23.9,
+"t": 0.38,
+"cost": 23.2
 },
 {
 "id": "f288",
 "label": "Пересечение EMA 1h",
 "group": 0,
 "tf": "1h",
-"n": 22418,
-"assets": 99,
-"mean": -17.1,
-"t": -4.77,
-"cost": 22.8
+"n": 22411,
+"assets": 100,
+"mean": -16.3,
+"t": -4.4,
+"cost": 22.7
 },
 {
 "id": "f289",
 "label": "Пересечение EMA 1h + тренд EMA 200",
 "group": 0,
 "tf": "1h",
-"n": 8807,
+"n": 8811,
 "assets": 99,
-"mean": -9.6,
-"t": -1.8,
-"cost": 22.8
+"mean": -7.7,
+"t": -1.35,
+"cost": 22.7
 },
 {
 "id": "f290",
 "label": "Пересечение EMA 1h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "1h",
-"n": 4909,
+"n": 4890,
 "assets": 99,
-"mean": -13.6,
-"t": -1.27,
-"cost": 22.7
+"mean": -11.8,
+"t": -1.08,
+"cost": 22.6
 },
 {
 "id": "f291",
 "label": "Пересечение EMA 1h + поток по сделке",
 "group": 2,
 "tf": "1h",
-"n": 15465,
-"assets": 99,
-"mean": -17.5,
-"t": -4.19,
-"cost": 22.6
+"n": 15441,
+"assets": 100,
+"mean": -16,
+"t": -3.66,
+"cost": 22.5
 },
 {
 "id": "f292",
 "label": "Пересечение EMA 1h + крупные сделки по сделке",
 "group": 2,
 "tf": "1h",
-"n": 13963,
-"assets": 99,
-"mean": -11.9,
-"t": -2.77,
-"cost": 22.6
+"n": 13973,
+"assets": 100,
+"mean": -11.7,
+"t": -2.69,
+"cost": 22.5
 },
 {
 "id": "f293",
 "label": "Пересечение EMA 1h + стакан по сделке",
 "group": 3,
 "tf": "1h",
-"n": 11547,
+"n": 11535,
 "assets": 99,
-"mean": -16.7,
-"t": -3.34,
-"cost": 22.7
+"mean": -14.6,
+"t": -2.75,
+"cost": 22.6
 },
 {
 "id": "f294",
 "label": "Пересечение EMA 1h + OI растёт",
 "group": 4,
 "tf": "1h",
-"n": 9794,
+"n": 9784,
 "assets": 99,
-"mean": -10.2,
-"t": -1.66,
-"cost": 22.8
+"mean": -10.6,
+"t": -1.72,
+"cost": 22.7
 },
 {
 "id": "f295",
 "label": "Пересечение EMA 4h",
 "group": 0,
 "tf": "4h",
-"n": 5493,
-"assets": 98,
-"mean": -34.6,
-"t": -2.93,
-"cost": 22.7
+"n": 5466,
+"assets": 99,
+"mean": -30.5,
+"t": -2.56,
+"cost": 22.6
 },
 {
 "id": "f296",
 "label": "Пересечение EMA 4h + тренд EMA 200",
 "group": 0,
 "tf": "4h",
-"n": 2242,
-"assets": 97,
-"mean": -1,
-"t": -0.05,
-"cost": 22.7
+"n": 2220,
+"assets": 98,
+"mean": 2.9,
+"t": 0.16,
+"cost": 22.6
 },
 {
 "id": "f297",
 "label": "Пересечение EMA 4h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "4h",
-"n": 1235,
-"assets": 96,
-"mean": -5.7,
-"t": -0.18,
-"cost": 22.8
+"n": 1229,
+"assets": 97,
+"mean": 2.1,
+"t": 0.07,
+"cost": 22.7
 },
 {
 "id": "f298",
 "label": "Пересечение EMA 4h + поток по сделке",
 "group": 2,
 "tf": "4h",
-"n": 3626,
-"assets": 98,
-"mean": -35.4,
-"t": -2.49,
-"cost": 22.6
+"n": 3603,
+"assets": 99,
+"mean": -31.1,
+"t": -2.15,
+"cost": 22.5
 },
 {
 "id": "f299",
 "label": "Пересечение EMA 4h + крупные сделки по сделке",
 "group": 2,
 "tf": "4h",
-"n": 3405,
-"assets": 98,
-"mean": -17.2,
-"t": -1.13,
-"cost": 22.5
+"n": 3378,
+"assets": 99,
+"mean": -12.3,
+"t": -0.79,
+"cost": 22.4
 },
 {
 "id": "f300",
 "label": "Пересечение EMA 4h + стакан по сделке",
 "group": 3,
 "tf": "4h",
-"n": 2808,
-"assets": 98,
-"mean": -26.8,
-"t": -1.66,
-"cost": 22.6
+"n": 2798,
+"assets": 99,
+"mean": -20.8,
+"t": -1.26,
+"cost": 22.5
 },
 {
 "id": "f301",
 "label": "Пересечение EMA 4h + OI растёт",
 "group": 4,
 "tf": "4h",
-"n": 2564,
-"assets": 98,
-"mean": -38,
-"t": -2.07,
+"n": 2554,
+"assets": 99,
+"mean": -32.2,
+"t": -1.73,
 "cost": 22.6
 },
 {
@@ -6716,87 +6701,87 @@
 "label": "SuperTrend 1h",
 "group": 0,
 "tf": "1h",
-"n": 15414,
+"n": 15401,
 "assets": 100,
-"mean": -15.1,
-"t": -3.16,
-"cost": 22.8
+"mean": -14.9,
+"t": -3.06,
+"cost": 22.7
 },
 {
 "id": "f303",
 "label": "SuperTrend 1h + тренд EMA 200",
 "group": 0,
 "tf": "1h",
-"n": 5501,
+"n": 5502,
 "assets": 100,
-"mean": 3.2,
-"t": 0.41,
-"cost": 22.8
+"mean": 5.3,
+"t": 0.66,
+"cost": 22.7
 },
 {
 "id": "f304",
 "label": "SuperTrend 1h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "1h",
-"n": 6392,
+"n": 6371,
 "assets": 99,
-"mean": -18.5,
-"t": -2.34,
-"cost": 22.7
+"mean": -16.3,
+"t": -1.97,
+"cost": 22.6
 },
 {
 "id": "f305",
 "label": "SuperTrend 1h + поток по сделке",
 "group": 2,
 "tf": "1h",
-"n": 11527,
+"n": 11510,
 "assets": 100,
-"mean": -12.9,
-"t": -2.41,
-"cost": 22.7
+"mean": -11.6,
+"t": -2.11,
+"cost": 22.6
 },
 {
 "id": "f306",
 "label": "SuperTrend 1h + крупные сделки по сделке",
 "group": 2,
 "tf": "1h",
-"n": 10204,
+"n": 10202,
 "assets": 100,
-"mean": -8.8,
-"t": -1.51,
-"cost": 22.6
+"mean": -7.7,
+"t": -1.28,
+"cost": 22.5
 },
 {
 "id": "f307",
 "label": "SuperTrend 1h + стакан по сделке",
 "group": 3,
 "tf": "1h",
-"n": 8030,
+"n": 8026,
 "assets": 100,
 "mean": -21.6,
-"t": -3.45,
-"cost": 22.7
+"t": -3.39,
+"cost": 22.6
 },
 {
 "id": "f308",
 "label": "SuperTrend 1h + OI растёт",
 "group": 4,
 "tf": "1h",
-"n": 7108,
+"n": 7109,
 "assets": 100,
-"mean": -11.4,
-"t": -1.46,
-"cost": 22.8
+"mean": -11.7,
+"t": -1.5,
+"cost": 22.7
 },
 {
 "id": "f309",
 "label": "SuperTrend 4h",
 "group": 0,
 "tf": "4h",
-"n": 3742,
-"assets": 98,
-"mean": -66.5,
-"t": -3.98,
+"n": 3748,
+"assets": 99,
+"mean": -62.4,
+"t": -3.7,
 "cost": 22.7
 },
 {
@@ -6804,21 +6789,21 @@
 "label": "SuperTrend 4h + тренд EMA 200",
 "group": 0,
 "tf": "4h",
-"n": 1400,
-"assets": 97,
-"mean": -20.8,
-"t": -0.81,
-"cost": 22.7
+"n": 1392,
+"assets": 98,
+"mean": -17.2,
+"t": -0.67,
+"cost": 22.6
 },
 {
 "id": "f311",
 "label": "SuperTrend 4h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "4h",
-"n": 1608,
-"assets": 96,
-"mean": -48.9,
-"t": -1.61,
+"n": 1609,
+"assets": 97,
+"mean": -42.4,
+"t": -1.37,
 "cost": 22.8
 },
 {
@@ -6826,21 +6811,21 @@
 "label": "SuperTrend 4h + поток по сделке",
 "group": 2,
 "tf": "4h",
-"n": 2686,
-"assets": 98,
-"mean": -53.5,
-"t": -2.83,
-"cost": 22.6
+"n": 2687,
+"assets": 99,
+"mean": -49.6,
+"t": -2.59,
+"cost": 22.5
 },
 {
 "id": "f313",
 "label": "SuperTrend 4h + крупные сделки по сделке",
 "group": 2,
 "tf": "4h",
-"n": 2435,
-"assets": 98,
-"mean": -44.3,
-"t": -2.16,
+"n": 2440,
+"assets": 99,
+"mean": -38.1,
+"t": -1.83,
 "cost": 22.5
 },
 {
@@ -6848,10 +6833,10 @@
 "label": "SuperTrend 4h + стакан по сделке",
 "group": 3,
 "tf": "4h",
-"n": 1954,
-"assets": 98,
-"mean": -66.6,
-"t": -3.01,
+"n": 1958,
+"assets": 99,
+"mean": -58.5,
+"t": -2.59,
 "cost": 22.5
 },
 {
@@ -6859,10 +6844,10 @@
 "label": "SuperTrend 4h + OI растёт",
 "group": 4,
 "tf": "4h",
-"n": 1849,
-"assets": 98,
-"mean": -81.6,
-"t": -3.28,
+"n": 1860,
+"assets": 99,
+"mean": -73.4,
+"t": -2.9,
 "cost": 22.8
 },
 {
@@ -6870,10 +6855,10 @@
 "label": "RSI: возврат к среднему 1h",
 "group": 0,
 "tf": "1h",
-"n": 14669,
+"n": 14703,
 "assets": 100,
 "mean": -23.9,
-"t": -6.67,
+"t": -6.61,
 "cost": 22.7
 },
 {
@@ -6881,10 +6866,10 @@
 "label": "RSI: возврат к среднему 1h + тренд EMA 200",
 "group": 0,
 "tf": "1h",
-"n": 1355,
-"assets": 97,
-"mean": 1.2,
-"t": 0.11,
+"n": 1364,
+"assets": 98,
+"mean": 3.4,
+"t": 0.3,
 "cost": 22.6
 },
 {
@@ -6892,10 +6877,10 @@
 "label": "RSI: возврат к среднему 1h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "1h",
-"n": 5802,
+"n": 5806,
 "assets": 99,
-"mean": -19.7,
-"t": -2.78,
+"mean": -21.1,
+"t": -2.95,
 "cost": 23.1
 },
 {
@@ -6903,32 +6888,32 @@
 "label": "RSI: возврат к среднему 1h + поток по сделке",
 "group": 2,
 "tf": "1h",
-"n": 5284,
-"assets": 99,
-"mean": -17.5,
-"t": -2.94,
-"cost": 23
+"n": 5328,
+"assets": 100,
+"mean": -15.5,
+"t": -2.6,
+"cost": 22.9
 },
 {
 "id": "f320",
 "label": "RSI: возврат к среднему 1h + крупные сделки по сделке",
 "group": 2,
 "tf": "1h",
-"n": 5391,
-"assets": 99,
-"mean": -18.9,
-"t": -3.28,
-"cost": 23.1
+"n": 5430,
+"assets": 100,
+"mean": -17.3,
+"t": -3,
+"cost": 23
 },
 {
 "id": "f321",
 "label": "RSI: возврат к среднему 1h + стакан по сделке",
 "group": 3,
 "tf": "1h",
-"n": 7748,
+"n": 7794,
 "assets": 100,
-"mean": -25.1,
-"t": -5.1,
+"mean": -24.9,
+"t": -5.04,
 "cost": 22.8
 },
 {
@@ -6936,10 +6921,10 @@
 "label": "RSI: возврат к среднему 1h + OI растёт",
 "group": 4,
 "tf": "1h",
-"n": 8252,
+"n": 8275,
 "assets": 100,
-"mean": -23.6,
-"t": -4.79,
+"mean": -24.3,
+"t": -4.89,
 "cost": 22.7
 },
 {
@@ -6947,10 +6932,10 @@
 "label": "RSI: возврат к среднему 4h",
 "group": 0,
 "tf": "4h",
-"n": 3730,
-"assets": 98,
-"mean": -35.4,
-"t": -2.5,
+"n": 3729,
+"assets": 99,
+"mean": -38.8,
+"t": -2.7,
 "cost": 22.6
 },
 {
@@ -6958,10 +6943,10 @@
 "label": "RSI: возврат к среднему 4h + тренд EMA 200",
 "group": 0,
 "tf": "4h",
-"n": 403,
-"assets": 92,
-"mean": 95.5,
-"t": 2.31,
+"n": 408,
+"assets": 93,
+"mean": 89.8,
+"t": 2.18,
 "cost": 22.3
 },
 {
@@ -6969,21 +6954,21 @@
 "label": "RSI: возврат к среднему 4h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "4h",
-"n": 1558,
-"assets": 97,
-"mean": -26.6,
-"t": -1.02,
-"cost": 23
+"n": 1563,
+"assets": 98,
+"mean": -30.4,
+"t": -1.15,
+"cost": 23.1
 },
 {
 "id": "f326",
 "label": "RSI: возврат к среднему 4h + поток по сделке",
 "group": 2,
 "tf": "4h",
-"n": 1303,
-"assets": 96,
-"mean": -25.4,
-"t": -1.05,
+"n": 1307,
+"assets": 97,
+"mean": -24,
+"t": -1,
 "cost": 23.2
 },
 {
@@ -6991,10 +6976,10 @@
 "label": "RSI: возврат к среднему 4h + крупные сделки по сделке",
 "group": 2,
 "tf": "4h",
-"n": 1318,
-"assets": 96,
-"mean": -19.3,
-"t": -0.8,
+"n": 1322,
+"assets": 97,
+"mean": -21.5,
+"t": -0.89,
 "cost": 23.1
 },
 {
@@ -7003,42 +6988,42 @@
 "group": 3,
 "tf": "4h",
 "n": 2147,
-"assets": 98,
-"mean": -49.4,
-"t": -2.57,
-"cost": 22.6
+"assets": 99,
+"mean": -53,
+"t": -2.73,
+"cost": 22.5
 },
 {
 "id": "f329",
 "label": "RSI: возврат к среднему 4h + OI растёт",
 "group": 4,
 "tf": "4h",
-"n": 2222,
-"assets": 97,
-"mean": -22.2,
-"t": -1.2,
-"cost": 22.9
+"n": 2215,
+"assets": 98,
+"mean": -22.8,
+"t": -1.22,
+"cost": 22.8
 },
 {
 "id": "f330",
 "label": "Полосы Боллинджера: возврат 1h",
 "group": 0,
 "tf": "1h",
-"n": 30851,
+"n": 30828,
 "assets": 100,
-"mean": -23.3,
-"t": -10.07,
-"cost": 22.8
+"mean": -23.6,
+"t": -10.1,
+"cost": 22.7
 },
 {
 "id": "f331",
 "label": "Полосы Боллинджера: возврат 1h + тренд EMA 200",
 "group": 0,
 "tf": "1h",
-"n": 8329,
+"n": 8380,
 "assets": 100,
-"mean": -21.3,
-"t": -6.22,
+"mean": -21.1,
+"t": -6.15,
 "cost": 22.8
 },
 {
@@ -7046,10 +7031,10 @@
 "label": "Полосы Боллинджера: возврат 1h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "1h",
-"n": 14871,
+"n": 14823,
 "assets": 100,
-"mean": -30.6,
-"t": -7.39,
+"mean": -31.2,
+"t": -7.45,
 "cost": 22.6
 },
 {
@@ -7057,32 +7042,32 @@
 "label": "Полосы Боллинджера: возврат 1h + поток по сделке",
 "group": 2,
 "tf": "1h",
-"n": 7799,
+"n": 7805,
 "assets": 100,
-"mean": -21.1,
-"t": -5.53,
-"cost": 23.3
+"mean": -20.1,
+"t": -5.22,
+"cost": 23.2
 },
 {
 "id": "f334",
 "label": "Полосы Боллинджера: возврат 1h + крупные сделки по сделке",
 "group": 2,
 "tf": "1h",
-"n": 10294,
+"n": 10270,
 "assets": 100,
-"mean": -18.8,
-"t": -5.8,
-"cost": 23.2
+"mean": -18.1,
+"t": -5.51,
+"cost": 23.1
 },
 {
 "id": "f335",
 "label": "Полосы Боллинджера: возврат 1h + стакан по сделке",
 "group": 3,
 "tf": "1h",
-"n": 16184,
+"n": 16197,
 "assets": 100,
-"mean": -19.2,
-"t": -5.26,
+"mean": -19.9,
+"t": -5.42,
 "cost": 22.8
 },
 {
@@ -7090,10 +7075,10 @@
 "label": "Полосы Боллинджера: возврат 1h + OI растёт",
 "group": 4,
 "tf": "1h",
-"n": 15662,
+"n": 15652,
 "assets": 100,
-"mean": -24.5,
-"t": -6.62,
+"mean": -25.3,
+"t": -6.78,
 "cost": 22.7
 },
 {
@@ -7101,10 +7086,10 @@
 "label": "Полосы Боллинджера: возврат 4h",
 "group": 0,
 "tf": "4h",
-"n": 7782,
-"assets": 98,
-"mean": -10.9,
-"t": -1.26,
+"n": 7770,
+"assets": 99,
+"mean": -12.7,
+"t": -1.45,
 "cost": 22.8
 },
 {
@@ -7112,10 +7097,10 @@
 "label": "Полосы Боллинджера: возврат 4h + тренд EMA 200",
 "group": 0,
 "tf": "4h",
-"n": 2206,
-"assets": 97,
-"mean": 33.3,
-"t": 2.44,
+"n": 2215,
+"assets": 99,
+"mean": 32.2,
+"t": 2.35,
 "cost": 22.8
 },
 {
@@ -7123,21 +7108,21 @@
 "label": "Полосы Боллинджера: возврат 4h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "4h",
-"n": 3842,
-"assets": 98,
-"mean": -4.9,
-"t": -0.34,
-"cost": 22.9
+"n": 3819,
+"assets": 99,
+"mean": -5.8,
+"t": -0.39,
+"cost": 22.8
 },
 {
 "id": "f340",
 "label": "Полосы Боллинджера: возврат 4h + поток по сделке",
 "group": 2,
 "tf": "4h",
-"n": 2260,
-"assets": 98,
-"mean": 23.3,
-"t": 1.45,
+"n": 2276,
+"assets": 99,
+"mean": 21.6,
+"t": 1.35,
 "cost": 23.2
 },
 {
@@ -7145,10 +7130,10 @@
 "label": "Полосы Боллинджера: возврат 4h + крупные сделки по сделке",
 "group": 2,
 "tf": "4h",
-"n": 2727,
-"assets": 98,
-"mean": 32.1,
-"t": 2.39,
+"n": 2739,
+"assets": 99,
+"mean": 30.5,
+"t": 2.27,
 "cost": 23.1
 },
 {
@@ -7156,32 +7141,32 @@
 "label": "Полосы Боллинджера: возврат 4h + стакан по сделке",
 "group": 3,
 "tf": "4h",
-"n": 4107,
-"assets": 98,
-"mean": -7.5,
-"t": -0.58,
-"cost": 22.9
+"n": 4113,
+"assets": 99,
+"mean": -8,
+"t": -0.61,
+"cost": 22.8
 },
 {
 "id": "f343",
 "label": "Полосы Боллинджера: возврат 4h + OI растёт",
 "group": 4,
 "tf": "4h",
-"n": 4545,
-"assets": 98,
-"mean": -13.8,
-"t": -1.13,
-"cost": 22.8
+"n": 4537,
+"assets": 99,
+"mean": -16.9,
+"t": -1.37,
+"cost": 22.7
 },
 {
 "id": "f344",
 "label": "Пробой Дончиана (Turtle) 1h",
 "group": 0,
 "tf": "1h",
-"n": 20940,
+"n": 20925,
 "assets": 100,
-"mean": -14.7,
-"t": -3.72,
+"mean": -13.9,
+"t": -3.46,
 "cost": 22.7
 },
 {
@@ -7189,21 +7174,21 @@
 "label": "Пробой Дончиана (Turtle) 1h + тренд EMA 200",
 "group": 0,
 "tf": "1h",
-"n": 11772,
+"n": 11752,
 "assets": 100,
-"mean": -7.1,
-"t": -1.38,
-"cost": 22.7
+"mean": -5.1,
+"t": -0.98,
+"cost": 22.6
 },
 {
 "id": "f346",
 "label": "Пробой Дончиана (Turtle) 1h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "1h",
-"n": 13394,
+"n": 13349,
 "assets": 100,
-"mean": -11.6,
-"t": -2.19,
+"mean": -10.4,
+"t": -1.92,
 "cost": 22.6
 },
 {
@@ -7211,21 +7196,21 @@
 "label": "Пробой Дончиана (Turtle) 1h + поток по сделке",
 "group": 2,
 "tf": "1h",
-"n": 18304,
+"n": 18288,
 "assets": 100,
-"mean": -14.9,
-"t": -3.78,
-"cost": 22.7
+"mean": -14,
+"t": -3.49,
+"cost": 22.6
 },
 {
 "id": "f348",
 "label": "Пробой Дончиана (Turtle) 1h + крупные сделки по сделке",
 "group": 2,
 "tf": "1h",
-"n": 17054,
+"n": 17047,
 "assets": 100,
-"mean": -11.6,
-"t": -2.73,
+"mean": -10.3,
+"t": -2.39,
 "cost": 22.6
 },
 {
@@ -7233,32 +7218,32 @@
 "label": "Пробой Дончиана (Turtle) 1h + стакан по сделке",
 "group": 3,
 "tf": "1h",
-"n": 13751,
+"n": 13752,
 "assets": 100,
-"mean": -15.7,
-"t": -3.38,
-"cost": 22.6
+"mean": -14.3,
+"t": -3.01,
+"cost": 22.5
 },
 {
 "id": "f350",
 "label": "Пробой Дончиана (Turtle) 1h + OI растёт",
 "group": 4,
 "tf": "1h",
-"n": 12682,
+"n": 12657,
 "assets": 100,
-"mean": -10.6,
-"t": -1.93,
-"cost": 22.7
+"mean": -8.8,
+"t": -1.58,
+"cost": 22.6
 },
 {
 "id": "f351",
 "label": "Пробой Дончиана (Turtle) 4h",
 "group": 0,
 "tf": "4h",
-"n": 5473,
-"assets": 98,
-"mean": -66.2,
-"t": -5.12,
+"n": 5474,
+"assets": 99,
+"mean": -60.1,
+"t": -4.5,
 "cost": 22.7
 },
 {
@@ -7266,21 +7251,21 @@
 "label": "Пробой Дончиана (Turtle) 4h + тренд EMA 200",
 "group": 0,
 "tf": "4h",
-"n": 3269,
-"assets": 98,
-"mean": -50,
-"t": -3.07,
-"cost": 22.8
+"n": 3257,
+"assets": 99,
+"mean": -43.8,
+"t": -2.57,
+"cost": 22.7
 },
 {
 "id": "f353",
 "label": "Пробой Дончиана (Turtle) 4h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "4h",
-"n": 3440,
-"assets": 98,
-"mean": -35.1,
-"t": -1.99,
+"n": 3438,
+"assets": 99,
+"mean": -28,
+"t": -1.52,
 "cost": 22.8
 },
 {
@@ -7288,10 +7273,10 @@
 "label": "Пробой Дончиана (Turtle) 4h + поток по сделке",
 "group": 2,
 "tf": "4h",
-"n": 4596,
-"assets": 98,
-"mean": -50.4,
-"t": -3.6,
+"n": 4597,
+"assets": 99,
+"mean": -43.8,
+"t": -3.02,
 "cost": 22.6
 },
 {
@@ -7299,10 +7284,10 @@
 "label": "Пробой Дончиана (Turtle) 4h + крупные сделки по сделке",
 "group": 2,
 "tf": "4h",
-"n": 4346,
-"assets": 98,
-"mean": -53.8,
-"t": -3.67,
+"n": 4349,
+"assets": 99,
+"mean": -46.6,
+"t": -3.06,
 "cost": 22.6
 },
 {
@@ -7310,10 +7295,10 @@
 "label": "Пробой Дончиана (Turtle) 4h + стакан по сделке",
 "group": 3,
 "tf": "4h",
-"n": 3534,
-"assets": 98,
-"mean": -76.5,
-"t": -4.89,
+"n": 3541,
+"assets": 99,
+"mean": -70.4,
+"t": -4.38,
 "cost": 22.5
 },
 {
@@ -7321,76 +7306,76 @@
 "label": "Пробой Дончиана (Turtle) 4h + OI растёт",
 "group": 4,
 "tf": "4h",
-"n": 3898,
-"assets": 98,
-"mean": -60.9,
-"t": -3.81,
-"cost": 22.7
+"n": 3907,
+"assets": 99,
+"mean": -53.4,
+"t": -3.26,
+"cost": 22.6
 },
 {
 "id": "f358",
 "label": "MACD 1h",
 "group": 0,
 "tf": "1h",
-"n": 49824,
+"n": 49765,
 "assets": 100,
-"mean": -23.1,
-"t": -9.88,
-"cost": 22.8
+"mean": -23,
+"t": -9.78,
+"cost": 22.7
 },
 {
 "id": "f359",
 "label": "MACD 1h + тренд EMA 200",
 "group": 0,
 "tf": "1h",
-"n": 22452,
+"n": 22435,
 "assets": 100,
-"mean": -21.1,
-"t": -7.52,
-"cost": 22.8
+"mean": -20.4,
+"t": -7.21,
+"cost": 22.7
 },
 {
 "id": "f360",
 "label": "MACD 1h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "1h",
-"n": 11212,
+"n": 11223,
 "assets": 100,
-"mean": -27.9,
-"t": -5.28,
-"cost": 22.8
+"mean": -27.2,
+"t": -5,
+"cost": 22.7
 },
 {
 "id": "f361",
 "label": "MACD 1h + поток по сделке",
 "group": 2,
 "tf": "1h",
-"n": 29961,
+"n": 29913,
 "assets": 100,
-"mean": -24.6,
-"t": -10.37,
-"cost": 22.7
+"mean": -24.4,
+"t": -10.21,
+"cost": 22.6
 },
 {
 "id": "f362",
 "label": "MACD 1h + крупные сделки по сделке",
 "group": 2,
 "tf": "1h",
-"n": 27312,
+"n": 27298,
 "assets": 100,
-"mean": -21.8,
-"t": -8.69,
-"cost": 22.7
+"mean": -21.9,
+"t": -8.73,
+"cost": 22.6
 },
 {
 "id": "f363",
 "label": "MACD 1h + стакан по сделке",
 "group": 3,
 "tf": "1h",
-"n": 25389,
+"n": 25361,
 "assets": 100,
-"mean": -25.4,
-"t": -7.05,
+"mean": -24.8,
+"t": -6.8,
 "cost": 22.7
 },
 {
@@ -7398,43 +7383,43 @@
 "label": "MACD 1h + OI растёт",
 "group": 4,
 "tf": "1h",
-"n": 23810,
+"n": 23755,
 "assets": 100,
-"mean": -20.2,
-"t": -4.96,
-"cost": 22.8
+"mean": -20.5,
+"t": -4.99,
+"cost": 22.7
 },
 {
 "id": "f365",
 "label": "MACD 4h",
 "group": 0,
 "tf": "4h",
-"n": 12483,
-"assets": 98,
-"mean": -27.2,
-"t": -3.65,
-"cost": 22.7
+"n": 12486,
+"assets": 99,
+"mean": -23.6,
+"t": -3.14,
+"cost": 22.6
 },
 {
 "id": "f366",
 "label": "MACD 4h + тренд EMA 200",
 "group": 0,
 "tf": "4h",
-"n": 5725,
-"assets": 98,
-"mean": 9.4,
-"t": 0.93,
-"cost": 22.7
+"n": 5705,
+"assets": 99,
+"mean": 11,
+"t": 1.07,
+"cost": 22.6
 },
 {
 "id": "f367",
 "label": "MACD 4h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "4h",
-"n": 2689,
-"assets": 98,
-"mean": -26.2,
-"t": -1.25,
+"n": 2698,
+"assets": 99,
+"mean": -19.5,
+"t": -0.93,
 "cost": 22.6
 },
 {
@@ -7442,11 +7427,11 @@
 "label": "MACD 4h + поток по сделке",
 "group": 2,
 "tf": "4h",
-"n": 7237,
-"assets": 98,
-"mean": -25.2,
-"t": -2.9,
-"cost": 22.6
+"n": 7245,
+"assets": 99,
+"mean": -21.4,
+"t": -2.44,
+"cost": 22.5
 },
 {
 "id": "f369",
@@ -7454,9 +7439,9 @@
 "group": 2,
 "tf": "4h",
 "n": 6759,
-"assets": 98,
-"mean": -20.2,
-"t": -2.24,
+"assets": 99,
+"mean": -16.6,
+"t": -1.82,
 "cost": 22.6
 },
 {
@@ -7464,54 +7449,54 @@
 "label": "MACD 4h + стакан по сделке",
 "group": 3,
 "tf": "4h",
-"n": 6453,
-"assets": 98,
-"mean": -36.5,
-"t": -3.39,
-"cost": 22.7
+"n": 6458,
+"assets": 99,
+"mean": -33.2,
+"t": -3.05,
+"cost": 22.6
 },
 {
 "id": "f371",
 "label": "MACD 4h + OI растёт",
 "group": 4,
 "tf": "4h",
-"n": 5769,
-"assets": 98,
-"mean": -24.1,
-"t": -2.03,
-"cost": 22.7
+"n": 5791,
+"assets": 99,
+"mean": -17.6,
+"t": -1.46,
+"cost": 22.6
 },
 {
 "id": "f372",
 "label": "ADX + DI (сила тренда) 1h",
 "group": 0,
 "tf": "1h",
-"n": 9627,
+"n": 9686,
 "assets": 100,
-"mean": -30.5,
-"t": -6.29,
-"cost": 22.6
+"mean": -30.9,
+"t": -6.39,
+"cost": 22.5
 },
 {
 "id": "f373",
 "label": "ADX + DI (сила тренда) 1h + тренд EMA 200",
 "group": 0,
 "tf": "1h",
-"n": 3164,
+"n": 3207,
 "assets": 100,
-"mean": -28.6,
-"t": -3.67,
-"cost": 22.6
+"mean": -28.4,
+"t": -3.68,
+"cost": 22.5
 },
 {
 "id": "f374",
 "label": "ADX + DI (сила тренда) 1h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "1h",
-"n": 3869,
-"assets": 98,
-"mean": -35.8,
-"t": -3.48,
+"n": 3872,
+"assets": 100,
+"mean": -37.1,
+"t": -3.61,
 "cost": 22.5
 },
 {
@@ -7519,32 +7504,32 @@
 "label": "ADX + DI (сила тренда) 1h + поток по сделке",
 "group": 2,
 "tf": "1h",
-"n": 6345,
+"n": 6384,
 "assets": 100,
-"mean": -26.1,
-"t": -3.95,
-"cost": 22.5
+"mean": -26.4,
+"t": -4.01,
+"cost": 22.4
 },
 {
 "id": "f376",
 "label": "ADX + DI (сила тренда) 1h + крупные сделки по сделке",
 "group": 2,
 "tf": "1h",
-"n": 5673,
+"n": 5714,
 "assets": 100,
-"mean": -31.2,
-"t": -4.58,
-"cost": 22.4
+"mean": -31.7,
+"t": -4.66,
+"cost": 22.3
 },
 {
 "id": "f377",
 "label": "ADX + DI (сила тренда) 1h + стакан по сделке",
 "group": 3,
 "tf": "1h",
-"n": 5124,
+"n": 5173,
 "assets": 100,
-"mean": -21.4,
-"t": -3.06,
+"mean": -22.1,
+"t": -3.19,
 "cost": 22.4
 },
 {
@@ -7552,21 +7537,21 @@
 "label": "ADX + DI (сила тренда) 1h + OI растёт",
 "group": 4,
 "tf": "1h",
-"n": 4651,
-"assets": 99,
-"mean": -39.5,
-"t": -5.12,
-"cost": 22.6
+"n": 4697,
+"assets": 100,
+"mean": -40.7,
+"t": -5.32,
+"cost": 22.5
 },
 {
 "id": "f379",
 "label": "ADX + DI (сила тренда) 4h",
 "group": 0,
 "tf": "4h",
-"n": 2573,
-"assets": 98,
-"mean": -60.9,
-"t": -3.91,
+"n": 2586,
+"assets": 99,
+"mean": -55.7,
+"t": -3.5,
 "cost": 22.7
 },
 {
@@ -7574,10 +7559,10 @@
 "label": "ADX + DI (сила тренда) 4h + тренд EMA 200",
 "group": 0,
 "tf": "4h",
-"n": 904,
-"assets": 97,
-"mean": -0.5,
-"t": -0.02,
+"n": 908,
+"assets": 98,
+"mean": 2.9,
+"t": 0.11,
 "cost": 22.5
 },
 {
@@ -7586,9 +7571,9 @@
 "group": 1,
 "tf": "4h",
 "n": 962,
-"assets": 95,
-"mean": -96.8,
-"t": -3.01,
+"assets": 96,
+"mean": -84,
+"t": -2.5,
 "cost": 22.7
 },
 {
@@ -7596,10 +7581,10 @@
 "label": "ADX + DI (сила тренда) 4h + поток по сделке",
 "group": 2,
 "tf": "4h",
-"n": 1592,
-"assets": 98,
-"mean": -62.8,
-"t": -3.02,
+"n": 1597,
+"assets": 99,
+"mean": -55.2,
+"t": -2.57,
 "cost": 22.7
 },
 {
@@ -7607,21 +7592,21 @@
 "label": "ADX + DI (сила тренда) 4h + крупные сделки по сделке",
 "group": 2,
 "tf": "4h",
-"n": 1438,
-"assets": 98,
-"mean": -63.1,
-"t": -2.91,
-"cost": 22.7
+"n": 1444,
+"assets": 99,
+"mean": -52.5,
+"t": -2.32,
+"cost": 22.6
 },
 {
 "id": "f384",
 "label": "ADX + DI (сила тренда) 4h + стакан по сделке",
 "group": 3,
 "tf": "4h",
-"n": 1357,
-"assets": 97,
-"mean": -58.7,
-"t": -2.95,
+"n": 1364,
+"assets": 98,
+"mean": -51.4,
+"t": -2.47,
 "cost": 22.5
 },
 {
@@ -7629,10 +7614,10 @@
 "label": "ADX + DI (сила тренда) 4h + OI растёт",
 "group": 4,
 "tf": "4h",
-"n": 1013,
-"assets": 96,
-"mean": -63.8,
-"t": -2.31,
+"n": 1021,
+"assets": 98,
+"mean": -48.8,
+"t": -1.68,
 "cost": 22.8
 },
 {
@@ -7640,10 +7625,10 @@
 "label": "Разворот Hull MA 1h",
 "group": 0,
 "tf": "1h",
-"n": 32177,
+"n": 32169,
 "assets": 100,
-"mean": -24.8,
-"t": -8.96,
+"mean": -24.4,
+"t": -8.66,
 "cost": 22.7
 },
 {
@@ -7651,32 +7636,32 @@
 "label": "Разворот Hull MA 1h + тренд EMA 200",
 "group": 0,
 "tf": "1h",
-"n": 13687,
+"n": 13689,
 "assets": 100,
-"mean": -17.6,
-"t": -4.24,
-"cost": 22.7
+"mean": -16.2,
+"t": -3.78,
+"cost": 22.6
 },
 {
 "id": "f388",
 "label": "Разворот Hull MA 1h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "1h",
-"n": 6997,
+"n": 6992,
 "assets": 99,
-"mean": -35.4,
-"t": -4.79,
-"cost": 22.7
+"mean": -32.8,
+"t": -4.21,
+"cost": 22.6
 },
 {
 "id": "f389",
 "label": "Разворот Hull MA 1h + поток по сделке",
 "group": 2,
 "tf": "1h",
-"n": 21385,
+"n": 21374,
 "assets": 100,
-"mean": -24,
-"t": -7.43,
+"mean": -23.2,
+"t": -6.98,
 "cost": 22.6
 },
 {
@@ -7684,21 +7669,21 @@
 "label": "Разворот Hull MA 1h + крупные сделки по сделке",
 "group": 2,
 "tf": "1h",
-"n": 19248,
+"n": 19239,
 "assets": 100,
-"mean": -21.6,
-"t": -6.2,
-"cost": 22.6
+"mean": -21.4,
+"t": -6.09,
+"cost": 22.5
 },
 {
 "id": "f391",
 "label": "Разворот Hull MA 1h + стакан по сделке",
 "group": 3,
 "tf": "1h",
-"n": 16475,
+"n": 16465,
 "assets": 99,
-"mean": -23.4,
-"t": -6.64,
+"mean": -22.5,
+"t": -6.13,
 "cost": 22.6
 },
 {
@@ -7706,43 +7691,43 @@
 "label": "Разворот Hull MA 1h + OI растёт",
 "group": 4,
 "tf": "1h",
-"n": 14957,
+"n": 14964,
 "assets": 100,
-"mean": -23.4,
-"t": -5.38,
-"cost": 22.8
+"mean": -23.9,
+"t": -5.5,
+"cost": 22.7
 },
 {
 "id": "f393",
 "label": "Разворот Hull MA 4h",
 "group": 0,
 "tf": "4h",
-"n": 8191,
-"assets": 98,
-"mean": -55.8,
-"t": -5.86,
-"cost": 22.7
+"n": 8185,
+"assets": 99,
+"mean": -53.7,
+"t": -5.58,
+"cost": 22.6
 },
 {
 "id": "f394",
 "label": "Разворот Hull MA 4h + тренд EMA 200",
 "group": 0,
 "tf": "4h",
-"n": 3585,
-"assets": 98,
-"mean": -19.5,
-"t": -1.41,
-"cost": 22.7
+"n": 3573,
+"assets": 99,
+"mean": -18.1,
+"t": -1.3,
+"cost": 22.6
 },
 {
 "id": "f395",
 "label": "Разворот Hull MA 4h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "4h",
-"n": 1736,
-"assets": 95,
-"mean": -95.3,
-"t": -3.64,
+"n": 1744,
+"assets": 96,
+"mean": -90.2,
+"t": -3.38,
 "cost": 22.5
 },
 {
@@ -7750,21 +7735,21 @@
 "label": "Разворот Hull MA 4h + поток по сделке",
 "group": 2,
 "tf": "4h",
-"n": 5214,
-"assets": 98,
-"mean": -51.3,
-"t": -4.48,
-"cost": 22.6
+"n": 5202,
+"assets": 99,
+"mean": -50.3,
+"t": -4.37,
+"cost": 22.5
 },
 {
 "id": "f397",
 "label": "Разворот Hull MA 4h + крупные сделки по сделке",
 "group": 2,
 "tf": "4h",
-"n": 4865,
-"assets": 98,
-"mean": -37.7,
-"t": -2.99,
+"n": 4856,
+"assets": 99,
+"mean": -37,
+"t": -2.92,
 "cost": 22.6
 },
 {
@@ -7772,21 +7757,21 @@
 "label": "Разворот Hull MA 4h + стакан по сделке",
 "group": 3,
 "tf": "4h",
-"n": 4228,
-"assets": 98,
-"mean": -67.1,
-"t": -5.02,
-"cost": 22.6
+"n": 4222,
+"assets": 99,
+"mean": -63.3,
+"t": -4.65,
+"cost": 22.5
 },
 {
 "id": "f399",
 "label": "Разворот Hull MA 4h + OI растёт",
 "group": 4,
 "tf": "4h",
-"n": 3795,
-"assets": 98,
-"mean": -53.3,
-"t": -3.58,
+"n": 3796,
+"assets": 99,
+"mean": -50.7,
+"t": -3.39,
 "cost": 22.6
 },
 {
@@ -7794,21 +7779,21 @@
 "label": "Z-score: возврат к среднему 1h",
 "group": 0,
 "tf": "1h",
-"n": 18595,
+"n": 18568,
 "assets": 100,
-"mean": -27.3,
-"t": -7.74,
-"cost": 22.8
+"mean": -28.1,
+"t": -7.9,
+"cost": 22.7
 },
 {
 "id": "f401",
 "label": "Z-score: возврат к среднему 1h + тренд EMA 200",
 "group": 0,
 "tf": "1h",
-"n": 2911,
+"n": 2934,
 "assets": 99,
-"mean": -24.1,
-"t": -3.8,
+"mean": -24.5,
+"t": -3.85,
 "cost": 22.7
 },
 {
@@ -7816,10 +7801,10 @@
 "label": "Z-score: возврат к среднему 1h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "1h",
-"n": 10245,
+"n": 10224,
 "assets": 100,
-"mean": -26.8,
-"t": -4.67,
+"mean": -28.7,
+"t": -4.95,
 "cost": 22.7
 },
 {
@@ -7827,43 +7812,43 @@
 "label": "Z-score: возврат к среднему 1h + поток по сделке",
 "group": 2,
 "tf": "1h",
-"n": 5255,
+"n": 5254,
 "assets": 100,
-"mean": -26.1,
-"t": -4.89,
-"cost": 23.3
+"mean": -25,
+"t": -4.64,
+"cost": 23.2
 },
 {
 "id": "f404",
 "label": "Z-score: возврат к среднему 1h + крупные сделки по сделке",
 "group": 2,
 "tf": "1h",
-"n": 6365,
+"n": 6368,
 "assets": 100,
-"mean": -20.6,
-"t": -4.53,
-"cost": 23.3
+"mean": -20.7,
+"t": -4.48,
+"cost": 23.2
 },
 {
 "id": "f405",
 "label": "Z-score: возврат к среднему 1h + стакан по сделке",
 "group": 3,
 "tf": "1h",
-"n": 10171,
+"n": 10178,
 "assets": 100,
-"mean": -24,
-"t": -4.41,
-"cost": 22.9
+"mean": -24.7,
+"t": -4.52,
+"cost": 22.8
 },
 {
 "id": "f406",
 "label": "Z-score: возврат к среднему 1h + OI растёт",
 "group": 4,
 "tf": "1h",
-"n": 10029,
+"n": 10016,
 "assets": 100,
-"mean": -30.1,
-"t": -5.48,
+"mean": -30.9,
+"t": -5.59,
 "cost": 22.7
 },
 {
@@ -7871,10 +7856,10 @@
 "label": "Z-score: возврат к среднему 4h",
 "group": 0,
 "tf": "4h",
-"n": 4331,
-"assets": 98,
-"mean": -50.3,
-"t": -3.73,
+"n": 4332,
+"assets": 99,
+"mean": -52.5,
+"t": -3.87,
 "cost": 22.7
 },
 {
@@ -7882,10 +7867,10 @@
 "label": "Z-score: возврат к среднему 4h + тренд EMA 200",
 "group": 0,
 "tf": "4h",
-"n": 656,
-"assets": 96,
-"mean": -10.1,
-"t": -0.39,
+"n": 658,
+"assets": 97,
+"mean": -11.3,
+"t": -0.43,
 "cost": 22.5
 },
 {
@@ -7893,32 +7878,32 @@
 "label": "Z-score: возврат к среднему 4h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "4h",
-"n": 2484,
-"assets": 97,
-"mean": -45.9,
-"t": -2.28,
-"cost": 22.9
+"n": 2474,
+"assets": 98,
+"mean": -49.7,
+"t": -2.45,
+"cost": 22.8
 },
 {
 "id": "f410",
 "label": "Z-score: возврат к среднему 4h + поток по сделке",
 "group": 2,
 "tf": "4h",
-"n": 1298,
-"assets": 98,
-"mean": -23.5,
-"t": -1.09,
-"cost": 23.6
+"n": 1300,
+"assets": 99,
+"mean": -20.1,
+"t": -0.93,
+"cost": 23.5
 },
 {
 "id": "f411",
 "label": "Z-score: возврат к среднему 4h + крупные сделки по сделке",
 "group": 2,
 "tf": "4h",
-"n": 1487,
-"assets": 96,
-"mean": -26.1,
-"t": -1.33,
+"n": 1490,
+"assets": 97,
+"mean": -26.6,
+"t": -1.34,
 "cost": 23.2
 },
 {
@@ -7926,21 +7911,21 @@
 "label": "Z-score: возврат к среднему 4h + стакан по сделке",
 "group": 3,
 "tf": "4h",
-"n": 2345,
-"assets": 98,
-"mean": -49.4,
-"t": -2.36,
-"cost": 22.8
+"n": 2353,
+"assets": 99,
+"mean": -50.2,
+"t": -2.4,
+"cost": 22.7
 },
 {
 "id": "f413",
 "label": "Z-score: возврат к среднему 4h + OI растёт",
 "group": 4,
 "tf": "4h",
-"n": 2753,
-"assets": 98,
-"mean": -32.2,
-"t": -1.77,
+"n": 2752,
+"assets": 99,
+"mean": -34.6,
+"t": -1.89,
 "cost": 22.7
 },
 {
@@ -7948,54 +7933,54 @@
 "label": "Стохастик 1h",
 "group": 0,
 "tf": "1h",
-"n": 61067,
+"n": 61006,
 "assets": 100,
 "mean": -26.1,
-"t": -24.66,
-"cost": 22.8
+"t": -24.43,
+"cost": 22.7
 },
 {
 "id": "f415",
 "label": "Стохастик 1h + тренд EMA 200",
 "group": 0,
 "tf": "1h",
-"n": 20048,
+"n": 20082,
 "assets": 100,
-"mean": -25.7,
-"t": -15.08,
-"cost": 22.7
+"mean": -25.6,
+"t": -14.72,
+"cost": 22.6
 },
 {
 "id": "f416",
 "label": "Стохастик 1h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "1h",
-"n": 12767,
+"n": 12761,
 "assets": 100,
-"mean": -29.2,
-"t": -9,
-"cost": 23.1
+"mean": -29.3,
+"t": -8.86,
+"cost": 23
 },
 {
 "id": "f417",
 "label": "Стохастик 1h + поток по сделке",
 "group": 2,
 "tf": "1h",
-"n": 20639,
+"n": 20643,
 "assets": 100,
-"mean": -24.5,
-"t": -12.7,
-"cost": 23
+"mean": -24.4,
+"t": -12.45,
+"cost": 22.9
 },
 {
 "id": "f418",
 "label": "Стохастик 1h + крупные сделки по сделке",
 "group": 2,
 "tf": "1h",
-"n": 22340,
+"n": 22322,
 "assets": 100,
 "mean": -24.1,
-"t": -13.7,
+"t": -13.47,
 "cost": 23
 },
 {
@@ -8003,10 +7988,10 @@
 "label": "Стохастик 1h + стакан по сделке",
 "group": 3,
 "tf": "1h",
-"n": 30976,
+"n": 30990,
 "assets": 100,
-"mean": -27,
-"t": -17.81,
+"mean": -27.1,
+"t": -17.73,
 "cost": 22.9
 },
 {
@@ -8014,43 +7999,43 @@
 "label": "Стохастик 1h + OI растёт",
 "group": 4,
 "tf": "1h",
-"n": 29503,
+"n": 29489,
 "assets": 100,
-"mean": -27.9,
-"t": -18.14,
-"cost": 22.7
+"mean": -28.4,
+"t": -18.37,
+"cost": 22.6
 },
 {
 "id": "f421",
 "label": "Стохастик 4h",
 "group": 0,
 "tf": "4h",
-"n": 14924,
-"assets": 98,
-"mean": -9.8,
-"t": -2.19,
-"cost": 22.8
+"n": 14900,
+"assets": 99,
+"mean": -10.7,
+"t": -2.37,
+"cost": 22.7
 },
 {
 "id": "f422",
 "label": "Стохастик 4h + тренд EMA 200",
 "group": 0,
 "tf": "4h",
-"n": 5003,
-"assets": 98,
-"mean": 6.8,
-"t": 0.92,
-"cost": 22.7
+"n": 4995,
+"assets": 99,
+"mean": 6.7,
+"t": 0.9,
+"cost": 22.6
 },
 {
 "id": "f423",
 "label": "Стохастик 4h + объём ≥ 1,5× нормы",
 "group": 1,
 "tf": "4h",
-"n": 3155,
-"assets": 97,
-"mean": -2.8,
-"t": -0.21,
+"n": 3164,
+"assets": 98,
+"mean": -4.9,
+"t": -0.37,
 "cost": 23
 },
 {
@@ -8058,44 +8043,44 @@
 "label": "Стохастик 4h + поток по сделке",
 "group": 2,
 "tf": "4h",
-"n": 4940,
-"assets": 98,
-"mean": -5.4,
-"t": -0.72,
-"cost": 23.1
+"n": 4927,
+"assets": 99,
+"mean": -4.7,
+"t": -0.62,
+"cost": 23
 },
 {
 "id": "f425",
 "label": "Стохастик 4h + крупные сделки по сделке",
 "group": 2,
 "tf": "4h",
-"n": 5095,
-"assets": 98,
-"mean": -2.9,
-"t": -0.4,
-"cost": 23.1
+"n": 5079,
+"assets": 99,
+"mean": -2.3,
+"t": -0.31,
+"cost": 23
 },
 {
 "id": "f426",
 "label": "Стохастик 4h + стакан по сделке",
 "group": 3,
 "tf": "4h",
-"n": 7988,
-"assets": 98,
-"mean": -18,
-"t": -2.89,
-"cost": 22.9
+"n": 7977,
+"assets": 99,
+"mean": -20,
+"t": -3.2,
+"cost": 22.8
 },
 {
 "id": "f427",
 "label": "Стохастик 4h + OI растёт",
 "group": 4,
 "tf": "4h",
-"n": 7634,
-"assets": 98,
-"mean": -9.5,
-"t": -1.46,
-"cost": 22.8
+"n": 7625,
+"assets": 99,
+"mean": -9.6,
+"t": -1.45,
+"cost": 22.7
 }
 ]
 }
