@@ -50,6 +50,17 @@ def validate(book, old, new):
         if any(row.get(f) != b[k].get(f) for f in FIELDS):
             raise ValueError(f"frozen recipe changed: {k}")
         rec = valid_record(row, new["end"])
+        terminal = row.get("terminal")
+        if terminal:
+            if row.get("status") != "архив: делистинг" or not row.get("error") or "nominated" in row:
+                raise ValueError(f"terminal contract still eligible: {k}")
+            if terminal.get("complete"):
+                if rec is None or stamp(rec["end"]) != stamp(terminal["at"]):
+                    raise ValueError(f"incomplete terminal record: {k}")
+                if bool(rec["fwd"]["open"]) != terminal["settlement_pending"]:
+                    raise ValueError(f"terminal settlement status mismatch: {k}")
+                if any(t.get("exit", 0) > terminal["end"] for t in rec["trade_history"]):
+                    raise ValueError(f"trade beyond delisting: {k}")
         if rec is not None:
             if stamp(rec["end"]) > stamp(new["end"]):
                 raise ValueError(f"record beyond endpoint: {k}")

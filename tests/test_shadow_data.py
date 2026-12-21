@@ -93,3 +93,49 @@ def test_targeted_repair_does_not_invent_missing_candles(tmp_path):
     sd.repair_gaps(Klines(), {"pair": pair, "symbol": "AAAUSDT"}, "1h", tmp_path, times[-1] + step)
     assert sd.valid_series(sd.load(p), step, times[-1] + step)
     assert sd.load(p)["c"] == [1., 2., 1.]
+
+
+def test_atlas_fixed_anchor_and_range_split(tmp_path):
+    from aitrader.research import universe as U
+
+    step = H // 4
+    start = 100 * D
+    end = start + 1001 * step
+    pair = "SOL/USDT:USDT"
+
+    class Klines:
+        def __init__(self):
+            self.calls = 0
+
+        def get(self, _, params):
+            self.calls += 1
+            if params["end"] - params["start"] >= 500 * step:
+                raise RuntimeError("bybit /v5/market/kline: 10016 svc error")
+            return {"list": [[str(t), "1", "2", "1", "2", "3", "4"]
+                             for t in range(params["start"], params["end"] + step, step)]}
+
+    relay = Klines()
+    coin = {"pair": pair, "symbol": "SOLUSDT", "launch": start-D, "atlas_anchor": start}
+    sd.atlas_candles(relay, coin, tmp_path, end)
+    result = sd.load(sd.file(tmp_path, pair, "15m"))
+    assert result["t"] == list(range(start, end, step))
+    assert result["q"] == [4.0] * 1001
+    assert relay.calls == 4
+    U.TIMEFRAMES["15m"] = 15
+    assert sd.valid_series(result, step, end)
+    assert sd.atlas_anchor(0, [{"frozen": "1971-01-01T12:00:00Z"}]) == 185 * D
+    sd.atlas_candles(relay, coin, tmp_path, end + step)
+    assert relay.calls == 5
+
+
+def test_atlas_missing_first_bar_is_not_silently_accepted(tmp_path):
+    start = 100 * D
+    pair = "SOL/USDT:USDT"
+
+    class Klines:
+        def get(self, _, p):
+            return {"list": [[str(t), "1", "2", "1", "2", "3", "4"]
+                             for t in range(p["start"] + H // 4, p["end"] + H // 4, H // 4)]}
+
+    with pytest.raises(ValueError, match="incomplete"):
+        sd.atlas_candles(Klines(), {"pair": pair, "symbol": "SOLUSDT", "launch": start}, tmp_path, start + 2 * H)

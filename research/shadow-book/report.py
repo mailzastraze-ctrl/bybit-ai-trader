@@ -41,6 +41,12 @@ def main(src, dst):
         w(f"Покрытие: {cov['current']}/{cov['total']} актуальных, {cov['stale']} с сохранённой записью, "
           f"{cov['never_covered']} без записи; закрытых сделок {cov['current_closed']} актуальных + "
           f"{cov['retained_closed']} сохранённых (не участвуют в текущем отборе).")
+        if cov.get("delisted"):
+            w(f"Делистинг: {cov['delisted']} замороженных рецептов архивированы отдельно "
+              f"({cov['delisted_complete']} подтверждены до окончания торгов, "
+              f"{cov['delisted_closed']} закрытых сделок; {cov['delisted_settlement_pending']} "
+              "открытых позиций требуют фактической расчётной цены контракта). "
+              "Они не участвуют в отборе; прибыль по незавершённому расчёту не считается.")
         w("")
     if (s.get("groups", {}).get("C") or {}).get("standalone_15m"):
         w("Atlas SOL: самостоятельная запись на native 15m и сигналах 45m; общий кошелёк C остаётся сопоставимым "
@@ -145,7 +151,19 @@ def main(src, dst):
         f, e = r["fwd"], r.get("evidence") or {}
         w(f"| {i} | {r['group']} | {r['coin']} | {r['timeframe']} | {r['strategy']} {json.dumps(r['params'], ensure_ascii=False)} | "
           f"{r.get('status') or '—'} | {pct(f['ret'])} | {f['n']} ({f['open']}) | {num(f['pf'])} | {pct(e.get('cagr'))} / {pct(e.get('year'))} |")
-    bad = [r for r in s["strategies"] if r.get("error")]
+    retired = [r for r in s["strategies"] if r.get("terminal")]
+    if retired:
+        w("")
+        w("## Архив делистингов")
+        w("")
+        for coin in sorted({r["coin"] for r in retired}):
+            rr = [r for r in retired if r["coin"] == coin]
+            t = rr[0]["terminal"]
+            w(f"- {coin}: {len(rr)} рецептов, завершение торгов {t['at']}, "
+              f"{sum(r['terminal']['complete'] for r in rr)} проверены до окончания торгов; "
+              f"{sum((r.get('last_good') or {}).get('fwd', {}).get('n', 0) for r in rr)} закрытых сделок. "
+              f"[Объявление Bybit]({t['source']}).")
+    bad = [r for r in s["strategies"] if r.get("error") and not (r.get("terminal") or {}).get("complete")]
     if bad:
         w("")
         w(f"Не посчитано ({len(bad)}): " + "; ".join(f"{r['coin']} {r['id']}: {r['error']}" for r in bad[:12]))

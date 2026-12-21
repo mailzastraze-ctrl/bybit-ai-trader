@@ -62,7 +62,8 @@ def main():
             raise ValueError("invalid native archive "+pair)
         old_end=end-24*S.H
         oldmeta={**m,"end":old_end,"coverage":{}}
-        coin={"pair":pair,"symbol":m["symbol"],"launch":launch}
+        coin={"pair":pair,"symbol":m["symbol"],"launch":launch,
+              **({"atlas_anchor":m["atlas_anchor"]} if "atlas_anchor" in m else {})}
         U.HISTORY_DAYS=math.ceil((end-launch)/S.D)+2
         cold=Relay({U.TIMEFRAMES[tf]:d for tf,d in series.items()},funding)
         warm=Relay(cold.candles,funding)

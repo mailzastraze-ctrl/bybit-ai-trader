@@ -239,3 +239,53 @@ def test_atlas_uses_quarter_hour_execution_without_hourly_wallet_mix(tmp_path):
     assert atlas["trade_history"][0]["exit"] == frozen + 3 * step
     assert after["groups"]["C"]["usable"] == 1 and after["groups"]["C"]["pooled_members"] == 0
     assert after["groups"]["A"] == st["groups"]["A"]
+
+
+def test_delisted_contract_archive_does_not_nominate_or_create_settlement(tmp_path):
+    base, _, _, _, end = _work(tmp_path)
+    pair = "AAA/USDT:USDT"
+    inv_path = tmp_path / "inventory.json"
+    inv = json.loads(inv_path.read_text())
+    cutoff = {"end": end, "at": datetime.fromtimestamp(end/1000, UTC).isoformat(), "source": "https://example.test/notice"}
+    inv.update(end=end + H, delistings={pair: cutoff})
+    active = "BBB/USDT:USDT"
+    inv["pairs"][active] = [{**inv["pairs"][pair][0], "pair": active, "id": "active"}]
+    native = tmp_path / "native"
+    pre = native / "AAA_USDT_USDT__"
+    meta_path = Path(str(pre) + "meta.json")
+    old_meta = json.loads(meta_path.read_text())
+    meta_path.write_text(json.dumps({**old_meta, "terminal": cutoff}))
+    for kind in ("1h", "funding", "meta"):
+        d = json.loads(Path(str(pre) + kind + ".json").read_text())
+        if kind == "1h":
+            d["t"].append(end)
+            for k in "ohlcv":
+                d[k].append(d[k][-1])
+        elif kind == "meta":
+            d = {**old_meta, "end": end + H}
+        (native / ("BBB_USDT_USDT__" + kind + ".json")).write_text(json.dumps(d))
+    inv_path.write_text(json.dumps(inv))
+    out = tmp_path / "retired"
+    subprocess.run(["node", str(ROOT / "research/shadow-book/shadow.js"), str(tmp_path), str(out)],
+                   check=True, capture_output=True, text=True, cwd=ROOT)
+    report = json.loads((out / "state.json").read_text())
+    archived = next(r for r in report["strategies"] if r["pair"] == pair)
+    assert archived["terminal"]["complete"]
+    assert archived["status"] == "архив: делистинг" and "nominated" not in archived
+    assert archived["last_good"]["trade_history"] == base["strategies"][0]["trade_history"]
+    assert archived["terminal"]["settlement_pending"] == bool(base["strategies"][0]["fwd"]["open"])
+    assert report["coverage"]["current"] == 1 and report["coverage"]["delisted"] == 1
+    assert report["groups"]["A"]["pooled_members"] == 1
+    assert report["attribution"]["delisted"]["all"]["n"] == archived["last_good"]["fwd"]["n"]
+
+
+def test_delisting_registry_is_prospective_and_prevents_new_freeze():
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("freeze", ROOT / "research/shadow-book/freeze.py")
+    fz = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(fz)
+    assert not fz.delisted("PNUT/USDT:USDT", "2026-12-17T08:00:00Z")
+    assert fz.delisted("PNUT/USDT:USDT", "2026-12-17T09:00:00Z")
+    assert fz.delisted("AIOZ/USDT:USDT", "2026-12-19T09:00:00Z")
+    assert not fz.delisted("SOL/USDT:USDT", "2026-12-21T00:00:00Z")

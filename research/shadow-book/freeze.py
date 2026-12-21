@@ -27,6 +27,14 @@ BOOK = Path("research/shadow-book/book.json")
 REPLAYABLE = {"1h", "2h", "4h", "6h", "12h", "1d"}
 
 
+def delisted(pair, frozen):
+    registry = Path(__file__).with_name("delistings.json")
+    rows = json.loads(registry.read_text()) if registry.exists() else {}
+    info = rows.get(pair)
+    return bool(info and datetime.fromisoformat(info["at"].replace("Z", "+00:00"))
+                <= datetime.fromisoformat(frozen.replace("Z", "+00:00")))
+
+
 def hour_ahead() -> str:
     t = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -48,7 +56,7 @@ def group_a(frozen):
     top = json.loads(Path("research/stability/pool.json").read_text())["top"]
     out, per = [], Counter()
     for r in top:
-        if r["timeframe"] not in REPLAYABLE or per[r["pair"]] >= 5:
+        if r["timeframe"] not in REPLAYABLE or per[r["pair"]] >= 5 or delisted(r["pair"], frozen):
             continue
         per[r["pair"]] += 1
         out.append(recipe(r, "A", len(out) + 1, frozen, ev(r)))
@@ -59,7 +67,7 @@ def group_a(frozen):
 
 def group_b(frozen, taken):
     rows = json.loads(Path("research/stability/pool-all.json").read_text())["rows"]
-    pick = [r for r in rows if r["id"] not in taken and r["timeframe"] in REPLAYABLE
+    pick = [r for r in rows if r["id"] not in taken and r["timeframe"] in REPLAYABLE and not delisted(r["pair"], frozen)
             and (r["year"].get("n") or 0) >= 8 and (r["year"].get("dd") or 99) <= 25 and (r["year"].get("ret") or 0) > 0
             and (r.get("s2year") or -1) > 0]
     pick.sort(key=lambda r: -(r["year"]["ret"] / max(r["year"]["dd"], 3)))
@@ -87,7 +95,7 @@ def group_d(frozen, taken, start_rank):
     out = []
     for r in rows:
         k = r["id"] + "|" + r["pair"]
-        if k in taken or r["timeframe"] not in REPLAYABLE:
+        if k in taken or r["timeframe"] not in REPLAYABLE or delisted(r["pair"], frozen):
             continue
         taken.add(k)
         f = r.get("full") or {}
@@ -101,6 +109,8 @@ def group_c(frozen):
     doc = json.loads(Path("config/demo-approvals.json").read_text())
     out = []
     for pair, sid in doc["approved"].items():
+        if delisted(pair, frozen):
+            continue
         r = next((c for c in doc["coins"].get(pair, []) if c["id"] == sid), None)
         if not r:
             continue
