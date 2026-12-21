@@ -22,7 +22,7 @@ class Relay:
             d = self.candles[int(p["interval"])]
             a = bisect.bisect_left(d["t"], p["start"])
             b = bisect.bisect_right(d["t"], p["end"])
-            return {"list": [[str(d[k][i]) for k in "tohlcv"] for i in range(b-1,a-1,-1)][:p["limit"]]}
+            return {"list": [[str(d[k][i]) for k in ("tohlcvq" if "q" in d else "tohlcv")] for i in range(b-1,a-1,-1)][:p["limit"]]}
         assert path.endswith("/funding/history")
         d = self.funding
         b = bisect.bisect_right(d["t"], p["endTime"])
@@ -35,13 +35,27 @@ def trim(d, cutoff):
 
 def main():
     inventory = json.loads(Path("work/inventory.json").read_text())
-    count = {"pairs":0,"series":0,"candles":0,"funding":0,"cold_requests":0,"warm_requests":0}
+    published = json.loads(Path("work/published.json").read_text())
+    rows = {(r["pair"],r["id"],r["group"],r["rank"]):r for r in published["strategies"]}
+    count = {"pairs":0,"series":0,"candles":0,"funding":0,"cold_requests":0,"warm_requests":0,"unavailable":[]}
     for pair in sorted(inventory["pairs"]):
         m = S.load(S.file(ROOT,pair,"meta"))
+        recipes = inventory["pairs"][pair]
+        known = [rows[(pair,c["id"],c["group"],c["rank"])] for c in recipes if c["strategy"]!="benchmark"]
         if not m:
+            if known and all(r.get("error") for r in known):
+                count["unavailable"].append(pair)
+                continue
             raise ValueError("missing metadata "+pair)
         end, launch = m["end"], m["launch"]
-        tfset = sorted({c["timeframe"] for c in inventory["pairs"][pair]} | {"1h"})
+        requested = {c["timeframe"] for c in recipes} | {"1h"}
+        tfset = sorted(tf for tf in requested if m["coverage"].get(tf,{}).get("usable"))
+        for tf in requested-set(tfset):
+            if any(r["timeframe"]==tf and not r.get("error") for r in known):
+                raise ValueError("missing usable timeframe "+pair+" "+tf)
+            count["unavailable"].append(pair+" "+tf)
+        if not tfset:
+            continue
         series = {tf:S.load(S.file(ROOT,pair,tf)) for tf in tfset}
         funding = S.load(S.file(ROOT,pair,"funding"))
         if not all(S.valid_series(d,U.TIMEFRAMES[tf]*60000,end) for tf,d in series.items()) or not S.valid_funding(funding,launch,end):
@@ -67,7 +81,11 @@ def main():
             for tf,d in series.items():
                 assert S.file(b,pair,tf).exists(),(pair,tf,"seed unexpectedly rejected")
                 for relay,folder in ((cold,a),(warm,b)):
-                    U.download(relay,coin,tf,folder,end)
+                    if tf=="15m" and "q" in d:
+                        S.atlas_candles(relay,coin,folder,end)
+                    else:
+                        U.download(relay,coin,tf,folder,end)
+                        S.repair_gaps(relay,coin,tf,folder,end)
                     assert S.load(S.file(folder,pair,tf))==d,(pair,tf,"candle mismatch")
                 count["series"]+=1; count["candles"]+=len(d["t"])
             for relay,folder in ((cold,a),(warm,b)):
@@ -85,3 +103,4 @@ def main():
 
 if __name__=="__main__":
     main()
+

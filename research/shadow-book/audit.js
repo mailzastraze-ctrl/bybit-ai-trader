@@ -18,7 +18,7 @@ const index = rows => {
   return m;
 };
 const old = index(published.strategies), fresh = index(replay.strategies);
-const errors = [], total = {recipes:0, candles:0, signalBars:0, ambiguous:0, blockedPosition:0,
+const errors = [], unavailable = [], total = {recipes:0, candles:0, signalBars:0, ambiguous:0, blockedPosition:0,
   insufficientWallet:0, invalidAtr:0, sizeRejected:0, entries:0, closed:0, open:0, endpointEntrySignals:0};
 const expected = new Set(), byTimeframe = {};
 function equal(a,b,label) {
@@ -35,20 +35,32 @@ function equal(a,b,label) {
   throw Error(label+' mismatch: '+JSON.stringify(a)+' vs '+JSON.stringify(b));
 }
 function reference(pair, recipe, get) {
-  const meta=get('meta'), fund=get('funding'), d=get(recipe.timeframe), h=get('1h');
-  const iv=recipe.timeframe.endsWith('d') ? parseInt(recipe.timeframe)*D : parseInt(recipe.timeframe)*H;
+  const atlas=recipe.strategy==='atlas_frozen', execution=atlas?900000:H, tf=atlas?'15m':'1h';
+  const meta=get('meta'), fund=get('funding'), d=get(recipe.timeframe), h=get(tf);
+  const iv=recipe.timeframe.endsWith('m')?parseInt(recipe.timeframe)*60000:recipe.timeframe.endsWith('d') ? parseInt(recipe.timeframe)*D : parseInt(recipe.timeframe)*H;
   const start=Math.ceil(Date.parse(recipe.frozen)/H)*H, end=inv.end;
-  if (meta.end!==end || h.t.at(-1)+H!==end || d.t.at(-1)+iv!==Math.floor(end/iv)*iv)
+  if (meta.end!==end || h.t.at(-1)+execution!==end || d.t.at(-1)+iv!==Math.floor(end/iv)*iv)
     throw Error('wrong endpoint');
-  if (!meta.coverage[recipe.timeframe]?.usable || !meta.coverage['1h']?.usable) throw Error('coverage');
-  for (const [series,step] of [[d,iv],[h,H]]) {
+  if (!meta.coverage[recipe.timeframe]?.usable || !meta.coverage[tf]?.usable) throw Error('coverage');
+  for (const [series,step] of [[d,iv],[h,execution]]) {
     if (series.t.some((t,i)=>i>0 && t-series.t[i-1]!==step)) throw Error('gap');
   }
   if (end>start && Math.max(d.t[500]+iv,h.t[0],fund.t[0])>start) throw Error('warmup');
-  const base=recipe.strategy==='external_frozen'?X.native:E.getBuiltin(recipe.strategy);
-  if (!base) throw Error('unknown strategy');
-  const signals=E.normalizeSignals(base.signals(d,E.paramsWithDefaults(base,recipe.params),E.ta),d.c.length);
-  const atr=E.ta.atr(d.h,d.l,d.c,14), funding=E.prepare(h,fund.t,fund.r,'60').fundBar;
+  if (!fund.t.length || fund.t[0]>meta.launch+2*D || fund.t.at(-1)<end-D) throw Error('funding coverage');
+  let signals,atr;
+  if(atlas) {
+    const a=get(recipe.id+'-atlas');
+    if(a.t.length!==d.t.length||a.sig.length!==d.t.length||a.atr.length!==d.t.length||a.t.some((t,i)=>t!==d.t[i]))throw Error('Atlas signals');
+    signals={longEntry:a.sig.map(v=>v&&a.side===1),shortEntry:a.sig.map(v=>v&&a.side===-1),
+      longExit:new Uint8Array(d.t.length),shortExit:new Uint8Array(d.t.length)};
+    atr=a.atr.map(v=>v===null?NaN:v);
+  }else {
+    const base=recipe.strategy==='external_frozen'?X.native:E.getBuiltin(recipe.strategy);
+    if (!base) throw Error('unknown strategy');
+    signals=E.normalizeSignals(base.signals(d,E.paramsWithDefaults(base,recipe.params),E.ta),d.c.length);
+    atr=E.ta.atr(d.h,d.l,d.c,14);
+  }
+  const funding=E.prepare(h,fund.t,fund.r,String(execution/60000)).fundBar;
   const counts={signalBars:0,ambiguous:0,blockedPosition:0,insufficientWallet:0,invalidAtr:0,sizeRejected:0,entries:0};
   let wallet=1000, position=null, ledger=[], caps=0, liquidations=0;
   const exits=recipe.exits, leverage=Math.min(1,Math.max(...meta.tiers.map(t=>t[2])));
@@ -65,7 +77,7 @@ function reference(pair, recipe, get) {
     if(reason==='liq')liquidations++;
     position=null;
   }
-  const i0=(start-h.t[0])/H, i1=(end-h.t[0])/H;
+  const i0=(start-h.t[0])/execution, i1=(end-h.t[0])/execution;
   if(end>start && (!Number.isInteger(i0)||i0<0||i1>h.t.length))throw Error('execution range');
   for(let i=i0;i<i1;i++) {
     const t=h.t[i], k=(t-d.t[0])/iv-1, boundary=Number.isInteger(k)&&k>=500&&k<d.t.length;
@@ -108,13 +120,13 @@ function reference(pair, recipe, get) {
     if(adverse(h.o[i],liq))settle(h.o[i],'liq',t);
     else if(adverse(h.o[i],stop))settle(h.o[i],'stop',t);
     else if(p.tp!==null&&favorable(h.o[i],p.tp))settle(h.o[i],'tp',t,true);
-    else if((p.dir>0?liq>=stop:liq<=stop)&&adverse(bad,liq))settle(liq,'liq',t+H);
-    else if(adverse(bad,stop))settle(stop,'stop',t+H);
-    else if(adverse(bad,liq))settle(liq,'liq',t+H);
-    else if(p.tp!==null&&favorable(good,p.tp))settle(p.tp,'tp',t+H,true);
+    else if((p.dir>0?liq>=stop:liq<=stop)&&adverse(bad,liq))settle(liq,'liq',t+execution);
+    else if(adverse(bad,stop))settle(stop,'stop',t+execution);
+    else if(adverse(bad,liq))settle(liq,'liq',t+execution);
+    else if(p.tp!==null&&favorable(good,p.tp))settle(p.tp,'tp',t+execution,true);
     else {
       p.hi=Math.max(p.hi,h.h[i]);p.lo=Math.min(p.lo,h.l[i]);
-      const j=(t+H-d.t[0])/iv-1;
+      const j=(t+execution-d.t[0])/iv-1;
       if(p.trail!==null&&Number.isInteger(j)&&j>=0&&Number.isFinite(atr[j])) {
         const next=p.dir>0?p.hi-exits.tr*atr[j]:p.lo+exits.tr*atr[j];
         p.trail=p.dir>0?Math.max(p.trail,next):Math.min(p.trail,next);
@@ -143,7 +155,15 @@ for(const [pair, recipes] of Object.entries(inv.pairs)) {
     const k=key(c,pair);if(expected.has(k))throw Error('duplicate inventory identity '+k);expected.add(k);
     try {
       const o=old.get(k), n=fresh.get(k);
-      if(!o||!n||o.error||n.error)throw Error('missing or failed published/replayed row');
+      if(!o||!n)throw Error('missing published/replayed row');
+      if(o.error) {
+        // A known unavailable recipe is never certified as a match. Audit it separately.
+        // A newly missing previously valid record is still a hard failure below.
+        if(!n.error)throw Error('published unavailable but replay unexpectedly usable');
+        unavailable.push({key:k,published:o.error,replayed:n.error});
+        continue;
+      }
+      if(n.error)throw Error('previously valid recipe failed replay');
       const a=reference(pair,c,get);
       equal(a.closed,o.trade_history,'published closed');equal(a.open,o.open_position||null,'published open');
       equal(a.closed,n.trade_history,'candidate closed');equal(a.open,n.open_position||null,'candidate open');
@@ -159,8 +179,8 @@ for(const [pair, recipes] of Object.entries(inv.pairs)) {
   }
 }
 if(expected.size!==old.size||expected.size!==fresh.size)errors.push({error:'inventory/state size mismatch'});
-const result={snapshot:published.end,expected:expected.size,matched:total.recipes,total,byTimeframe,errors,
+const result={snapshot:published.end,expected:expected.size,matched:total.recipes,unavailable,total,byTimeframe,errors,
   method:'Independent one-position execution using frozen indicator definitions; exact discrete fields and numeric tolerance 1e-10 relative/absolute. Terminal close signals are reported separately, not filled without the next hour.'};
 fs.writeFileSync(outFile,JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify({...result,errors:errors.slice(0,10)},null,2));
-if(errors.length)process.exitCode=1;
+if(errors.length || !total.recipes || total.recipes+unavailable.length!==expected.size)process.exitCode=1;

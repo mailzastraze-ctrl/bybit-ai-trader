@@ -39,7 +39,7 @@ MISSED_RU = {
     "demo_risk_budget": "лимит рисков демо и корреляции",
     "not_entered": "не вошёл (лимит бота, размер, заявка)",
 }
-REJECTS = {"side_count", "explore_count", "open_risk", "side_risk", "explore_risk", "inactive_pair", "market_qty_cap", "demo_risk_budget"}
+REJECTS = {"paused", "side_count", "explore_count", "open_risk", "side_risk", "explore_risk", "inactive_pair", "market_qty_cap", "demo_risk_budget"}
 
 
 # ---------------------------------------------------------------------- signal journal

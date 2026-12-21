@@ -1029,6 +1029,8 @@ class AIBase(IStrategy):
             return True
         if self.config.get("runmode") not in (RunMode.LIVE, RunMode.DRY_RUN):
             return True
+        if self.entries_paused():
+            return self._decline(entry_tag, pair, side, "paused")
         self._note_market_limit(pair, amount)
         count = self._equal_margin_pair_count()
         if count is not None:
@@ -1522,7 +1524,8 @@ class PortfolioBase(AIBase):
             return m.owner_of(trade.pair)  # untagged (manual) trade: as before
         snap = (self._plan(trade) or {}).get("sleeve")
         if isinstance(snap, dict) and snap.get("id") == tag:
-            return Sleeve.from_dict(snap)
+            current = m.by_id(tag)
+            return Sleeve.from_dict({**snap, "stage": current.stage if current else "closing"})
         s = m.by_id(tag)
         if s is not None:
             self._remember_plan(trade, sleeve=s)

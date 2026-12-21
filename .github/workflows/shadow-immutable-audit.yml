@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'research/shadow-book/audit.js'
+      - 'research/shadow-book/shadow.js'
       - 'research/shadow-book/data.py'
       - 'research/shadow-book/bench_cache.py'
       - '.github/workflows/shadow-immutable-audit.yml'
@@ -33,16 +34,39 @@ jobs:
       - name: Retrieve immutable published replay inputs (no exchange requests)
         env:
           GH_TOKEN: ${{ github.token }}
-          SOURCE_RUN: ${{ inputs.source_run || '49950631946' }}
-          SNAPSHOT_COMMIT: ${{ inputs.snapshot_commit || '9ea573e4a34556af6e8e5cc4ecbec82d7008baa4' }}
+          SOURCE_RUN: ${{ inputs.source_run || '' }}
+          SNAPSHOT_COMMIT: ${{ inputs.snapshot_commit || '' }}
         run: |
-          [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
-          [[ "$SNAPSHOT_COMMIT" =~ ^[0-9a-f]{40}$ ]]
-          mkdir -p work/native
-          gh run download "$SOURCE_RUN" -R "$GITHUB_REPOSITORY" -n shadow-inventory -D work
-          for shard in {0..7}; do
-            gh run download "$SOURCE_RUN" -R "$GITHUB_REPOSITORY" -n "shadow-native-$shard" -D work/native
-          done
+          # PRs use the newest available published snapshot, never an expired hard-coded artifact.
+          # A manual dispatch still pins both immutable inputs exactly.
+          if [ -z "$SOURCE_RUN" ] && [ -z "$SNAPSHOT_COMMIT" ]; then
+            git fetch --no-tags --depth=100 origin main
+            found=false
+            while read -r commit msg; do
+              run=$(printf '%s' "$msg" | sed -nE 's/^shadow-book: run ([0-9]+).*/\1/p')
+              [ -n "$run" ] || continue
+              rm -rf work
+              mkdir -p work/native
+              if ! gh run download "$run" -R "$GITHUB_REPOSITORY" -n shadow-inventory -D work; then continue; fi
+              ok=true
+              for shard in {0..7}; do
+                if ! gh run download "$run" -R "$GITHUB_REPOSITORY" -n "shadow-native-$shard" -D work/native; then ok=false; break; fi
+              done
+              if [ "$ok" = true ]; then
+                SOURCE_RUN="$run"; SNAPSHOT_COMMIT="$commit"; found=true; break
+              fi
+            done < <(git log FETCH_HEAD --format='%H %s' --grep='^shadow-book: run [0-9]' -n 10)
+            [ "$found" = true ]
+          else
+            [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]
+            [[ "$SNAPSHOT_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+            mkdir -p work/native
+            gh run download "$SOURCE_RUN" -R "$GITHUB_REPOSITORY" -n shadow-inventory -D work
+            for shard in {0..7}; do
+              gh run download "$SOURCE_RUN" -R "$GITHUB_REPOSITORY" -n "shadow-native-$shard" -D work/native
+            done
+          fi
+          echo "Pinned shadow run $SOURCE_RUN; snapshot $SNAPSHOT_COMMIT"
           git fetch --no-tags --depth=1 origin "$SNAPSHOT_COMMIT"
           git show FETCH_HEAD:research/shadow-book/state.json > work/published.json
           rm -f research/shadow-book/state.json
@@ -66,3 +90,4 @@ jobs:
             work/cache-benchmark.json
           retention-days: 30
           if-no-files-found: ignore
+
