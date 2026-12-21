@@ -1,594 +1,552 @@
 {
- "generated": "2026-12-20 10:43 UTC",
- "end": "2026-12-14",
+ "generated": "2026-12-21 09:00 UTC",
+ "end": "2026-12-20",
  "protocol": "research/orders/PROTOCOL.md",
  "summary": [
   {
    "part": "Второй порядок: судьба преимущества",
-   "tone": "off",
-   "verdict": "прогноз не лучше «смеси»: в отбор не внедряется, проверяется вперёд",
-   "text": "Один плохой квартал после хорошего года — не угасание (+1.5 п. к доле следующих в плюсе); один хороший после плохого года — не возвращение (-7.9 п.); три минусовых подряд — угасание (-8.3 п.). Выбор по прогнозу +14.8 % за квартал против +15.7 % у «смеси», лучше на 4 из 10."
+   "tone": "good",
+   "verdict": "прогноз лучше «смеси» на архиве — ждём проверки вперёд",
+   "text": "Один плохой квартал после хорошего года — не угасание (+1.8 п. к доле следующих в плюсе); один хороший после плохого года — не возвращение (-5.9 п.); три минусовых подряд — угасание (-5.8 п.). Выбор по прогнозу +15.4 % за квартал против +11.9 % у «смеси», лучше на 6 из 9."
   },
   {
    "part": "Третий порядок: соседи и семейства",
    "tone": "off",
    "verdict": "сверх своей истории не доказано",
-   "text": "Внутри одного квартала рецепты одной монеты чаще идут вместе (вклад соседей в плюс на 10 из 16 границ), семейства слабее (10 из 16), рост или спад семейства ничего не предсказывает. Но прогноз вперёд по времени соседи не улучшают: прибавка к связи +0.003."
+   "text": "Внутри одного квартала рецепты одной монеты чаще идут вместе (вклад соседей в плюс на 8 из 15 границ), семейства слабее (12 из 15), рост или спад семейства ничего не предсказывает. Но прогноз вперёд по времени соседи не улучшают: прибавка к связи -0.005."
   },
   {
    "part": "Повторные проверки выдвижения",
    "tone": "bad",
    "verdict": "случайных выдвижений «хоть раз» 14.9 % против 3.6 % в момент проверки",
-   "text": "На 1099 кандидатов тени это до 164 случайных выдвижений к 40 сделкам (в списке в любой момент ≈ 40). Параллельный строгий список (порог, верный при любом числе проверок): случайных 4.8 %. Правило конвейера не меняется без владельца."
+   "text": "На 1107 кандидатов тени это до 165 случайных выдвижений к 40 сделкам (в списке в любой момент ≈ 40). Параллельный строгий список (порог, верный при любом числе проверок): случайных 4.8 %. Правило конвейера не меняется без владельца."
   },
   {
    "part": "Портфель состава",
    "tone": "off",
    "verdict": "одновременных убыточных недель в 1,5 раза больше ожидаемого",
-   "text": "10 стратегий ≈ 9.1 независимых ставок; общая часть 17.5 %; связь +0.03, когда обе в рынке +0.19; недель «половина в минусе» 9.6 % при ожидаемых 6.1 % (случайно так бывает в 20.7 % лет)."
+   "text": "10 стратегий ≈ 9.1 независимых ставок; общая часть 17.5 %; связь +0.03, когда обе в рынке +0.19; недель «половина в минусе» 11.5 % при ожидаемых 5.5 % (случайно так бывает в 6.6 % лет)."
   },
   {
    "part": "Проверка вперёд (решающая)",
    "tone": "off",
-   "verdict": "ждёт: 5 дней записи из 30",
+   "verdict": "ждёт: 6 дней записи из 30",
    "text": "Прогноз заморожен 2026-12-15 для 3245 рецептов тени; первый взгляд — 30 дней, решение — 90 дней."
   }
  ],
  "criteria": {
-  "a": false,
+  "a": true,
   "b": true,
   "c": false,
-  "d": false,
-  "m3": 14.85,
-  "blend": 15.69,
-  "better": 4,
-  "common": 10,
-  "ic_m3": 0.084,
-  "ic_m3_t": 3.84,
-  "ic_gain": 0.003,
-  "ic_gain_t": 0.26,
+  "d": true,
+  "m3": 15.4,
+  "blend": 11.92,
+  "better": 6,
+  "common": 9,
+  "ic_m3": 0.071,
+  "ic_m3_t": 2.93,
+  "ic_gain": -0.005,
+  "ic_gain_t": -0.48,
   "halves": [
    [
-    12.47,
-    14.95
+    14.67,
+    13.47
    ],
    [
-    16.6,
-    10.8
+    12.89,
+    7.67
    ]
   ],
-  "brier_skill": 0.0
+  "brier_skill": -0.1
  },
  "dynamics": {
   "states": [
    {
     "state": "держится",
-    "lift": 1.3,
-    "t": 1.76,
-    "better": 13,
-    "boundaries": 16,
-    "cases": 22286,
-    "p_next": 69.1
+    "lift": 1.9,
+    "t": 2.68,
+    "better": 11,
+    "boundaries": 15,
+    "cases": 6336,
+    "p_next": 69.3
    },
    {
     "state": "слабеет",
-    "lift": 1.5,
-    "t": 1.88,
-    "better": 9,
-    "boundaries": 16,
-    "cases": 8021,
-    "p_next": 70.2
+    "lift": 1.8,
+    "t": 1.18,
+    "better": 8,
+    "boundaries": 15,
+    "cases": 2268,
+    "p_next": 69.1
    },
    {
     "state": "возвращается",
-    "lift": -7.9,
-    "t": -3.62,
+    "lift": -5.9,
+    "t": -2.29,
     "better": 4,
-    "boundaries": 16,
-    "cases": 2216,
-    "p_next": 59.9
+    "boundaries": 14,
+    "cases": 611,
+    "p_next": 62.2
    },
    {
     "state": "потеряно",
-    "lift": -6.5,
-    "t": -4.29,
-    "better": 2,
-    "boundaries": 16,
-    "cases": 4130,
-    "p_next": 59.3
+    "lift": -6.6,
+    "t": -3.49,
+    "better": 3,
+    "boundaries": 15,
+    "cases": 1197,
+    "p_next": 57.6
    }
   ],
   "streaks": [
    {
     "state": "1 квартал в плюсе",
-    "lift": -0.1,
-    "t": -0.12,
-    "better": 7,
-    "boundaries": 16,
-    "cases": 7848,
+    "lift": 0.1,
+    "t": 0.15,
+    "better": 8,
+    "boundaries": 15,
+    "cases": 2197,
     "p_next": 67.4
    },
    {
     "state": "2 подряд в плюсе",
-    "lift": 0.7,
-    "t": 0.71,
-    "better": 10,
-    "boundaries": 16,
-    "cases": 5170,
-    "p_next": 67.6
+    "lift": -0.2,
+    "t": -0.11,
+    "better": 8,
+    "boundaries": 15,
+    "cases": 1471,
+    "p_next": 68.4
    },
    {
     "state": "3 подряд в плюсе",
-    "lift": 0.8,
-    "t": 0.72,
-    "better": 10,
-    "boundaries": 15,
-    "cases": 3553,
-    "p_next": 68.2
+    "lift": 1.0,
+    "t": 0.62,
+    "better": 7,
+    "boundaries": 12,
+    "cases": 972,
+    "p_next": 69.7
    },
    {
     "state": "4+ подряд в плюсе",
-    "lift": 0.6,
-    "t": 0.73,
-    "better": 9,
-    "boundaries": 16,
-    "cases": 7922,
+    "lift": 2.7,
+    "t": 1.8,
+    "better": 8,
+    "boundaries": 15,
+    "cases": 2280,
     "p_next": 69.7
    },
    {
     "state": "1 квартал в минусе",
-    "lift": 1.0,
-    "t": 1.28,
-    "better": 11,
-    "boundaries": 16,
-    "cases": 7914,
-    "p_next": 68.6
+    "lift": -0.0,
+    "t": -0.01,
+    "better": 6,
+    "boundaries": 15,
+    "cases": 2200,
+    "p_next": 67.2
    },
    {
     "state": "2 подряд в минусе",
-    "lift": -0.8,
-    "t": -0.48,
-    "better": 6,
-    "boundaries": 16,
-    "cases": 2557,
-    "p_next": 66.0
+    "lift": -1.5,
+    "t": -0.79,
+    "better": 8,
+    "boundaries": 15,
+    "cases": 759,
+    "p_next": 65.0
    },
    {
     "state": "3+ подряд в минусе",
-    "lift": -8.3,
-    "t": -3.89,
-    "better": 2,
-    "boundaries": 15,
-    "cases": 1665,
-    "p_next": 57.2
+    "lift": -5.8,
+    "t": -2.06,
+    "better": 3,
+    "boundaries": 12,
+    "cases": 457,
+    "p_next": 55.6
    }
   ]
  },
  "walk": [
   {
-   "date": "2024-06",
-   "n": 1925,
-   "base_rate": 0.579,
-   "pos_rate": 0.727,
-   "ic_m2": 0.009,
-   "ic_m3": 0.052,
-   "brier_m3": 0.2204,
-   "brier_base": 0.2204,
-   "pick_m3": 27.54,
-   "pick_m2": 15.2,
-   "pick_blend": 7.63,
-   "pick_all": 9.91
-  },
-  {
    "date": "2024-09",
-   "n": 2115,
-   "base_rate": 0.61,
-   "pos_rate": 0.689,
-   "ic_m2": 0.102,
-   "ic_m3": 0.165,
-   "brier_m3": 0.2197,
-   "brier_base": 0.2206,
-   "pick_m3": 11.95,
-   "pick_m2": 19.95,
-   "pick_blend": 16.97,
-   "pick_all": 11.7
+   "n": 597,
+   "base_rate": 0.614,
+   "pos_rate": 0.678,
+   "ic_m2": 0.099,
+   "ic_m3": 0.127,
+   "brier_m3": 0.2215,
+   "brier_base": 0.2223,
+   "pick_m3": 25.72,
+   "pick_m2": 27.59,
+   "pick_blend": 5.11,
+   "pick_all": 13.88
   },
   {
    "date": "2024-12",
-   "n": 2366,
-   "base_rate": 0.624,
-   "pos_rate": 0.809,
-   "ic_m2": 0.144,
-   "ic_m3": 0.164,
-   "brier_m3": 0.1882,
-   "brier_base": 0.1886,
-   "pick_m3": 31.68,
-   "pick_m2": 24.24,
-   "pick_blend": 39.56,
-   "pick_all": 16.95
+   "n": 663,
+   "base_rate": 0.626,
+   "pos_rate": 0.786,
+   "ic_m2": 0.02,
+   "ic_m3": 0.012,
+   "brier_m3": 0.1957,
+   "brier_base": 0.1938,
+   "pick_m3": 17.47,
+   "pick_m2": 17.06,
+   "pick_blend": 18.14,
+   "pick_all": 17.48
   },
   {
    "date": "2025-03",
-   "n": 2654,
-   "base_rate": 0.656,
-   "pos_rate": 0.723,
-   "ic_m2": 0.181,
-   "ic_m3": 0.207,
-   "brier_m3": 0.2028,
-   "brier_base": 0.2047,
-   "pick_m3": 11.03,
-   "pick_m2": 29.22,
-   "pick_blend": 12.77,
-   "pick_all": 10.6
+   "n": 770,
+   "base_rate": 0.654,
+   "pos_rate": 0.712,
+   "ic_m2": 0.148,
+   "ic_m3": 0.121,
+   "brier_m3": 0.2075,
+   "brier_base": 0.2085,
+   "pick_m3": 17.65,
+   "pick_m2": 23.52,
+   "pick_blend": 24.05,
+   "pick_all": 12.99
   },
   {
    "date": "2025-06",
-   "n": 2938,
-   "base_rate": 0.667,
-   "pos_rate": 0.599,
-   "ic_m2": 0.018,
-   "ic_m3": 0.029,
-   "brier_m3": 0.2459,
-   "brier_base": 0.2449,
-   "pick_m3": 12.48,
-   "pick_m2": 1.62,
-   "pick_blend": 10.48,
-   "pick_all": 4.91
+   "n": 866,
+   "base_rate": 0.663,
+   "pos_rate": 0.59,
+   "ic_m2": -0.024,
+   "ic_m3": -0.009,
+   "brier_m3": 0.2501,
+   "brier_base": 0.2473,
+   "pick_m3": 3.95,
+   "pick_m2": -0.76,
+   "pick_blend": 4.77,
+   "pick_all": 4.95
   },
   {
    "date": "2025-09",
-   "n": 3252,
-   "base_rate": 0.657,
-   "pos_rate": 0.794,
-   "ic_m2": 0.115,
-   "ic_m3": 0.095,
-   "brier_m3": 0.1822,
-   "brier_base": 0.1824,
-   "pick_m3": 24.24,
-   "pick_m2": 23.93,
-   "pick_blend": 18.75,
-   "pick_all": 16.6
+   "n": 964,
+   "base_rate": 0.652,
+   "pos_rate": 0.82,
+   "ic_m2": 0.189,
+   "ic_m3": 0.177,
+   "brier_m3": 0.1759,
+   "brier_base": 0.176,
+   "pick_m3": 28.13,
+   "pick_m2": 35.36,
+   "pick_blend": 23.13,
+   "pick_all": 20.23
   },
   {
    "date": "2025-12",
-   "n": 3462,
-   "base_rate": 0.676,
-   "pos_rate": 0.715,
-   "ic_m2": 0.059,
-   "ic_m3": 0.022,
-   "brier_m3": 0.2063,
-   "brier_base": 0.2052,
-   "pick_m3": 17.93,
-   "pick_m2": -1.57,
-   "pick_blend": 8.68,
-   "pick_all": 8.22
+   "n": 991,
+   "base_rate": 0.677,
+   "pos_rate": 0.713,
+   "ic_m2": 0.088,
+   "ic_m3": 0.132,
+   "brier_m3": 0.2047,
+   "brier_base": 0.2058,
+   "pick_m3": 14.9,
+   "pick_m2": 6.23,
+   "pick_blend": 9.82,
+   "pick_all": 9.45
   },
   {
    "date": "2026-03",
-   "n": 3528,
+   "n": 999,
    "base_rate": 0.682,
-   "pos_rate": 0.627,
-   "ic_m2": 0.026,
-   "ic_m3": 0.026,
-   "brier_m3": 0.2373,
-   "brier_base": 0.2369,
-   "pick_m3": 1.66,
-   "pick_m2": 11.5,
-   "pick_blend": 10.89,
-   "pick_all": 5.45
+   "pos_rate": 0.624,
+   "ic_m2": -0.025,
+   "ic_m3": -0.036,
+   "brier_m3": 0.2403,
+   "brier_base": 0.2381,
+   "pick_m3": 4.95,
+   "pick_m2": 4.51,
+   "pick_blend": 3.94,
+   "pick_all": 5.39
   },
   {
    "date": "2026-06",
-   "n": 3535,
+   "n": 1006,
    "base_rate": 0.675,
-   "pos_rate": 0.624,
-   "ic_m2": 0.036,
-   "ic_m3": 0.024,
-   "brier_m3": 0.2371,
-   "brier_base": 0.2371,
-   "pick_m3": 1.91,
-   "pick_m2": 11.41,
-   "pick_blend": 15.34,
-   "pick_all": 5.15
+   "pos_rate": 0.652,
+   "ic_m2": 0.093,
+   "ic_m3": 0.066,
+   "brier_m3": 0.2268,
+   "brier_base": 0.2274,
+   "pick_m3": 15.44,
+   "pick_m2": 13.18,
+   "pick_blend": 13.56,
+   "pick_all": 5.9
   },
   {
    "date": "2026-09",
-   "n": 3545,
-   "base_rate": 0.67,
-   "pos_rate": 0.747,
-   "ic_m2": 0.124,
-   "ic_m3": 0.061,
-   "brier_m3": 0.1953,
-   "brier_base": 0.1951,
-   "pick_m3": 8.09,
-   "pick_m2": 19.76,
-   "pick_blend": 15.86,
-   "pick_all": 9.36
+   "n": 1008,
+   "base_rate": 0.673,
+   "pos_rate": 0.691,
+   "ic_m2": 0.093,
+   "ic_m3": 0.05,
+   "brier_m3": 0.2132,
+   "brier_base": 0.2137,
+   "pick_m3": 10.4,
+   "pick_m2": 10.28,
+   "pick_blend": 4.75,
+   "pick_all": 6.66
   }
  ],
  "split": [
   [
    {
-    "date": "2024-06",
-    "n": 752,
-    "base_rate": 0.575,
-    "pos_rate": 0.754,
-    "ic_m2": -0.026,
-    "ic_m3": -0.008,
-    "brier_m3": 0.2179,
-    "brier_base": 0.2174,
-    "pick_m3": 13.54,
-    "pick_m2": 14.23,
-    "pick_blend": 7.86,
-    "pick_all": 11.63
-   },
-   {
     "date": "2024-09",
-    "n": 870,
-    "base_rate": 0.603,
-    "pos_rate": 0.679,
-    "ic_m2": -0.028,
-    "ic_m3": 0.075,
-    "brier_m3": 0.2228,
-    "brier_base": 0.2237,
-    "pick_m3": 15.3,
-    "pick_m2": 21.53,
-    "pick_blend": 12.36,
-    "pick_all": 11.65
+    "n": 264,
+    "base_rate": 0.613,
+    "pos_rate": 0.659,
+    "ic_m2": 0.135,
+    "ic_m3": 0.123,
+    "brier_m3": 0.2253,
+    "brier_base": 0.2268,
+    "pick_m3": 23.18,
+    "pick_m2": 25.92,
+    "pick_blend": 7.93,
+    "pick_all": 12.32
    },
    {
     "date": "2024-12",
-    "n": 1006,
-    "base_rate": 0.62,
-    "pos_rate": 0.823,
-    "ic_m2": -0.003,
-    "ic_m3": 0.125,
-    "brier_m3": 0.1864,
-    "brier_base": 0.187,
-    "pick_m3": 21.62,
-    "pick_m2": 16.62,
-    "pick_blend": 36.09,
-    "pick_all": 19.4
+    "n": 307,
+    "base_rate": 0.628,
+    "pos_rate": 0.84,
+    "ic_m2": -0.04,
+    "ic_m3": -0.073,
+    "brier_m3": 0.1804,
+    "brier_base": 0.1794,
+    "pick_m3": 16.2,
+    "pick_m2": 15.52,
+    "pick_blend": 19.81,
+    "pick_all": 22.59
    },
    {
     "date": "2025-03",
-    "n": 1165,
-    "base_rate": 0.649,
-    "pos_rate": 0.748,
-    "ic_m2": -0.016,
-    "ic_m3": 0.046,
-    "brier_m3": 0.1978,
-    "brier_base": 0.1982,
-    "pick_m3": 15.72,
-    "pick_m2": 9.87,
-    "pick_blend": 12.26,
-    "pick_all": 11.16
+    "n": 398,
+    "base_rate": 0.646,
+    "pos_rate": 0.736,
+    "ic_m2": 0.027,
+    "ic_m3": -0.014,
+    "brier_m3": 0.201,
+    "brier_base": 0.2024,
+    "pick_m3": 8.91,
+    "pick_m2": 5.07,
+    "pick_blend": 17.81,
+    "pick_all": 12.7
    },
    {
     "date": "2025-06",
-    "n": 1281,
-    "base_rate": 0.657,
-    "pos_rate": 0.63,
-    "ic_m2": 0.004,
-    "ic_m3": 0.096,
-    "brier_m3": 0.2334,
-    "brier_base": 0.2338,
-    "pick_m3": 2.37,
-    "pick_m2": 2.21,
-    "pick_blend": 11.94,
-    "pick_all": 6.26
+    "n": 440,
+    "base_rate": 0.652,
+    "pos_rate": 0.6,
+    "ic_m2": -0.032,
+    "ic_m3": 0.025,
+    "brier_m3": 0.2456,
+    "brier_base": 0.2427,
+    "pick_m3": 10.05,
+    "pick_m2": -4.21,
+    "pick_blend": 7.37,
+    "pick_all": 6.49
    },
    {
     "date": "2025-09",
-    "n": 1436,
-    "base_rate": 0.645,
-    "pos_rate": 0.801,
-    "ic_m2": 0.054,
-    "ic_m3": 0.066,
-    "brier_m3": 0.1824,
-    "brier_base": 0.1837,
-    "pick_m3": 23.05,
-    "pick_m2": 27.87,
-    "pick_blend": 18.94,
-    "pick_all": 17.54
+    "n": 493,
+    "base_rate": 0.641,
+    "pos_rate": 0.846,
+    "ic_m2": 0.189,
+    "ic_m3": -0.02,
+    "brier_m3": 0.1742,
+    "brier_base": 0.1722,
+    "pick_m3": 28.79,
+    "pick_m2": 35.08,
+    "pick_blend": 24.82,
+    "pick_all": 22.61
    },
    {
     "date": "2025-12",
-    "n": 1550,
-    "base_rate": 0.665,
-    "pos_rate": 0.741,
-    "ic_m2": 0.081,
-    "ic_m3": 0.05,
-    "brier_m3": 0.1974,
-    "brier_base": 0.1978,
-    "pick_m3": 20.12,
-    "pick_m2": 21.08,
-    "pick_blend": 8.79,
-    "pick_all": 8.83
+    "n": 515,
+    "base_rate": 0.662,
+    "pos_rate": 0.746,
+    "ic_m2": 0.122,
+    "ic_m3": 0.164,
+    "brier_m3": 0.1951,
+    "brier_base": 0.1967,
+    "pick_m3": 16.01,
+    "pick_m2": 16.88,
+    "pick_blend": 10.63,
+    "pick_all": 9.67
    },
    {
     "date": "2026-03",
-    "n": 1583,
-    "base_rate": 0.669,
-    "pos_rate": 0.608,
-    "ic_m2": 0.057,
-    "ic_m3": 0.008,
-    "brier_m3": 0.2425,
-    "brier_base": 0.2421,
-    "pick_m3": 5.3,
-    "pick_m2": 3.2,
-    "pick_blend": 8.65,
-    "pick_all": 5.13
+    "n": 520,
+    "base_rate": 0.664,
+    "pos_rate": 0.573,
+    "ic_m2": 0.006,
+    "ic_m3": -0.043,
+    "brier_m3": 0.2559,
+    "brier_base": 0.2529,
+    "pick_m3": 6.83,
+    "pick_m2": 0.54,
+    "pick_blend": 0.93,
+    "pick_all": 3.24
    },
    {
     "date": "2026-06",
-    "n": 1588,
-    "base_rate": 0.666,
-    "pos_rate": 0.639,
-    "ic_m2": -0.016,
-    "ic_m3": -0.001,
-    "brier_m3": 0.2315,
-    "brier_base": 0.2315,
-    "pick_m3": 2.49,
-    "pick_m2": 1.68,
-    "pick_blend": 14.31,
-    "pick_all": 5.28
+    "n": 525,
+    "base_rate": 0.665,
+    "pos_rate": 0.695,
+    "ic_m2": 0.107,
+    "ic_m3": 0.037,
+    "brier_m3": 0.2127,
+    "brier_base": 0.2128,
+    "pick_m3": 12.15,
+    "pick_m2": 16.17,
+    "pick_blend": 13.69,
+    "pick_all": 7.28
    },
    {
     "date": "2026-09",
-    "n": 1592,
+    "n": 527,
     "base_rate": 0.66,
-    "pos_rate": 0.747,
-    "ic_m2": -0.022,
-    "ic_m3": -0.019,
-    "brier_m3": 0.1961,
-    "brier_base": 0.1964,
-    "pick_m3": 5.18,
-    "pick_m2": 3.04,
-    "pick_blend": 18.28,
-    "pick_all": 10.09
+    "pos_rate": 0.731,
+    "ic_m2": -0.006,
+    "ic_m3": -0.01,
+    "brier_m3": 0.2012,
+    "brier_base": 0.2019,
+    "pick_m3": 9.92,
+    "pick_m2": 12.12,
+    "pick_blend": 18.27,
+    "pick_all": 7.61
    }
   ],
   [
    {
-    "date": "2024-06",
-    "n": 1173,
-    "base_rate": 0.584,
-    "pos_rate": 0.71,
-    "ic_m2": 0.031,
-    "ic_m3": 0.049,
-    "brier_m3": 0.2229,
-    "brier_base": 0.2218,
-    "pick_m3": 16.15,
-    "pick_m2": 10.61,
-    "pick_blend": 7.73,
-    "pick_all": 8.81
-   },
-   {
     "date": "2024-09",
-    "n": 1245,
-    "base_rate": 0.62,
-    "pos_rate": 0.696,
-    "ic_m2": 0.12,
-    "ic_m3": 0.189,
-    "brier_m3": 0.2168,
-    "brier_base": 0.2175,
-    "pick_m3": 20.33,
-    "pick_m2": 25.26,
-    "pick_blend": 14.31,
-    "pick_all": 11.73
+    "n": 333,
+    "base_rate": 0.615,
+    "pos_rate": 0.694,
+    "ic_m2": 0.037,
+    "ic_m3": 0.13,
+    "brier_m3": 0.2211,
+    "brier_base": 0.2186,
+    "pick_m3": 16.96,
+    "pick_m2": 19.73,
+    "pick_blend": 0.6,
+    "pick_all": 15.11
    },
    {
     "date": "2024-12",
-    "n": 1360,
-    "base_rate": 0.632,
-    "pos_rate": 0.799,
-    "ic_m2": 0.184,
-    "ic_m3": 0.169,
-    "brier_m3": 0.1913,
-    "brier_base": 0.1888,
-    "pick_m3": 27.52,
-    "pick_m2": 27.43,
-    "pick_blend": 26.59,
-    "pick_all": 15.14
+    "n": 356,
+    "base_rate": 0.624,
+    "pos_rate": 0.739,
+    "ic_m2": 0.077,
+    "ic_m3": 0.093,
+    "brier_m3": 0.2111,
+    "brier_base": 0.2062,
+    "pick_m3": 18.44,
+    "pick_m2": 15.98,
+    "pick_blend": 6.2,
+    "pick_all": 13.07
    },
    {
     "date": "2025-03",
-    "n": 1489,
-    "base_rate": 0.667,
-    "pos_rate": 0.703,
-    "ic_m2": 0.227,
-    "ic_m3": 0.25,
-    "brier_m3": 0.2074,
-    "brier_base": 0.21,
-    "pick_m3": 24.04,
-    "pick_m2": 29.08,
-    "pick_blend": 9.63,
-    "pick_all": 10.16
+    "n": 372,
+    "base_rate": 0.664,
+    "pos_rate": 0.685,
+    "ic_m2": 0.246,
+    "ic_m3": 0.151,
+    "brier_m3": 0.2172,
+    "brier_base": 0.216,
+    "pick_m3": 31.32,
+    "pick_m2": 28.43,
+    "pick_blend": 16.03,
+    "pick_all": 13.3
    },
    {
     "date": "2025-06",
-    "n": 1657,
-    "base_rate": 0.681,
-    "pos_rate": 0.575,
-    "ic_m2": 0.01,
-    "ic_m3": -0.032,
-    "brier_m3": 0.2585,
-    "brier_base": 0.2559,
-    "pick_m3": 15.23,
-    "pick_m2": 2.82,
-    "pick_blend": 4.41,
-    "pick_all": 3.87
+    "n": 426,
+    "base_rate": 0.678,
+    "pos_rate": 0.58,
+    "ic_m2": -0.004,
+    "ic_m3": -0.124,
+    "brier_m3": 0.2576,
+    "brier_base": 0.2534,
+    "pick_m3": 4.77,
+    "pick_m2": 2.52,
+    "pick_blend": 2.57,
+    "pick_all": 3.37
    },
    {
     "date": "2025-09",
-    "n": 1816,
-    "base_rate": 0.673,
-    "pos_rate": 0.789,
-    "ic_m2": 0.11,
-    "ic_m3": 0.089,
-    "brier_m3": 0.1829,
-    "brier_base": 0.1799,
-    "pick_m3": 21.23,
-    "pick_m2": 38.13,
-    "pick_blend": 11.01,
-    "pick_all": 15.87
+    "n": 471,
+    "base_rate": 0.665,
+    "pos_rate": 0.792,
+    "ic_m2": 0.186,
+    "ic_m3": 0.245,
+    "brier_m3": 0.1811,
+    "brier_base": 0.181,
+    "pick_m3": 21.46,
+    "pick_m2": 27.99,
+    "pick_blend": 13.92,
+    "pick_all": 17.74
    },
    {
     "date": "2025-12",
-    "n": 1912,
-    "base_rate": 0.693,
-    "pos_rate": 0.695,
-    "ic_m2": 0.03,
-    "ic_m3": -0.005,
-    "brier_m3": 0.2157,
-    "brier_base": 0.2121,
-    "pick_m3": 3.37,
-    "pick_m2": 1.6,
-    "pick_blend": 4.87,
-    "pick_all": 7.72
+    "n": 476,
+    "base_rate": 0.695,
+    "pos_rate": 0.679,
+    "ic_m2": 0.02,
+    "ic_m3": 0.11,
+    "brier_m3": 0.2167,
+    "brier_base": 0.2184,
+    "pick_m3": 8.04,
+    "pick_m2": 3.81,
+    "pick_blend": 8.3,
+    "pick_all": 9.2
    },
    {
     "date": "2026-03",
-    "n": 1945,
-    "base_rate": 0.7,
-    "pos_rate": 0.643,
-    "ic_m2": 0.031,
-    "ic_m3": 0.044,
-    "brier_m3": 0.2327,
-    "brier_base": 0.2329,
-    "pick_m3": 10.03,
-    "pick_m2": 7.38,
-    "pick_blend": 12.37,
-    "pick_all": 5.7
+    "n": 479,
+    "base_rate": 0.702,
+    "pos_rate": 0.678,
+    "ic_m2": 0.0,
+    "ic_m3": -0.009,
+    "brier_m3": 0.2195,
+    "brier_base": 0.2187,
+    "pick_m3": 4.12,
+    "pick_m2": 11.49,
+    "pick_blend": 10.6,
+    "pick_all": 7.74
    },
    {
     "date": "2026-06",
-    "n": 1947,
-    "base_rate": 0.688,
-    "pos_rate": 0.613,
-    "ic_m2": 0.011,
-    "ic_m3": -0.007,
-    "brier_m3": 0.2433,
-    "brier_base": 0.2429,
-    "pick_m3": 8.61,
-    "pick_m2": 6.73,
-    "pick_blend": 7.01,
-    "pick_all": 5.05
+    "n": 481,
+    "base_rate": 0.685,
+    "pos_rate": 0.605,
+    "ic_m2": 0.033,
+    "ic_m3": 0.114,
+    "brier_m3": 0.2438,
+    "brier_base": 0.2454,
+    "pick_m3": 7.49,
+    "pick_m2": 3.88,
+    "pick_blend": 4.67,
+    "pick_all": 4.4
    },
    {
     "date": "2026-09",
-    "n": 1953,
-    "base_rate": 0.682,
-    "pos_rate": 0.746,
-    "ic_m2": 0.162,
-    "ic_m3": 0.08,
-    "brier_m3": 0.1953,
-    "brier_base": 0.1935,
-    "pick_m3": 19.52,
-    "pick_m2": 12.65,
-    "pick_blend": 10.04,
-    "pick_all": 8.78
+    "n": 481,
+    "base_rate": 0.687,
+    "pos_rate": 0.649,
+    "ic_m2": 0.155,
+    "ic_m3": 0.075,
+    "brier_m3": 0.2291,
+    "brier_base": 0.2293,
+    "pick_m3": 3.45,
+    "pick_m2": 7.2,
+    "pick_blend": 6.18,
+    "pick_all": 5.62
    }
   ]
  ],
@@ -596,510 +554,357 @@
   "coef": {
    "y4": {
     "mean": 0.084,
-    "t": 3.27,
-    "positive": 11,
-    "boundaries": 16
+    "t": 2.82,
+    "positive": 12,
+    "boundaries": 15
    },
    "last": {
     "mean": -0.006,
-    "t": -0.52,
+    "t": -0.28,
     "positive": 7,
-    "boundaries": 16
+    "boundaries": 15
    },
    "share": {
-    "mean": -0.011,
-    "t": -0.99,
-    "positive": 7,
-    "boundaries": 16
+    "mean": 0.001,
+    "t": 0.05,
+    "positive": 9,
+    "boundaries": 15
    },
    "coin": {
-    "mean": 0.034,
-    "t": 3.12,
-    "positive": 10,
-    "boundaries": 16
+    "mean": 0.035,
+    "t": 1.52,
+    "positive": 8,
+    "boundaries": 15
    },
    "fam": {
-    "mean": 0.024,
-    "t": 1.2,
-    "positive": 10,
-    "boundaries": 16
+    "mean": 0.049,
+    "t": 2.29,
+    "positive": 12,
+    "boundaries": 15
    },
    "fam_change": {
-    "mean": -0.003,
-    "t": -0.17,
+    "mean": -0.02,
+    "t": -1.1,
     "positive": 7,
-    "boundaries": 16
+    "boundaries": 15
    }
   },
   "families": [
    {
-    "name": "macd 1h",
+    "name": "zscore 4h",
+    "n": 49,
+    "breadth_prev": 41.0,
+    "breadth": 92.0,
+    "change": 51.0,
+    "mean": 11.3,
+    "tone": "усиливается"
+   },
+   {
+    "name": "hma_trend 12h",
     "n": 8,
-    "breadth_prev": 25.0,
-    "breadth": 100.0,
-    "change": 75.0,
-    "mean": 26.8,
-    "tone": "усиливается"
-   },
-   {
-    "name": "bb_revert 6h",
-    "n": 18,
-    "breadth_prev": 33.0,
-    "breadth": 83.0,
+    "breadth_prev": 12.0,
+    "breadth": 62.0,
     "change": 50.0,
-    "mean": 6.9,
-    "tone": "усиливается"
-   },
-   {
-    "name": "donchian 12h",
-    "n": 23,
-    "breadth_prev": 39.0,
-    "breadth": 87.0,
-    "change": 48.0,
-    "mean": 37.4,
-    "tone": "усиливается"
-   },
-   {
-    "name": "donchian 6h",
-    "n": 12,
-    "breadth_prev": 25.0,
-    "breadth": 67.0,
-    "change": 42.0,
-    "mean": 5.2,
+    "mean": 12.7,
     "tone": "усиливается"
    },
    {
     "name": "rsi_revert 2h",
-    "n": 316,
-    "breadth_prev": 55.0,
-    "breadth": 84.0,
-    "change": 29.0,
-    "mean": 7.9,
-    "tone": "усиливается"
-   },
-   {
-    "name": "zscore 4h",
-    "n": 212,
-    "breadth_prev": 54.0,
+    "n": 81,
+    "breadth_prev": 42.0,
     "breadth": 79.0,
-    "change": 25.0,
-    "mean": 9.0,
-    "tone": "усиливается"
-   },
-   {
-    "name": "adx_di 2h",
-    "n": 8,
-    "breadth_prev": 38.0,
-    "breadth": 62.0,
-    "change": 25.0,
-    "mean": 21.7,
-    "tone": "усиливается"
-   },
-   {
-    "name": "ema_cross 6h",
-    "n": 217,
-    "breadth_prev": 60.0,
-    "breadth": 82.0,
-    "change": 22.0,
-    "mean": 9.4,
-    "tone": "усиливается"
-   },
-   {
-    "name": "macd 2h",
-    "n": 66,
-    "breadth_prev": 50.0,
-    "breadth": 71.0,
-    "change": 21.0,
-    "mean": 12.4,
-    "tone": "усиливается"
-   },
-   {
-    "name": "rsi_revert 4h",
-    "n": 224,
-    "breadth_prev": 63.0,
-    "breadth": 84.0,
-    "change": 21.0,
-    "mean": 8.1,
-    "tone": "усиливается"
-   },
-   {
-    "name": "adx_di 12h",
-    "n": 20,
-    "breadth_prev": 70.0,
-    "breadth": 90.0,
-    "change": 20.0,
-    "mean": 13.4,
+    "change": 37.0,
+    "mean": 9.3,
     "tone": "усиливается"
    },
    {
     "name": "zscore 6h",
-    "n": 101,
-    "breadth_prev": 48.0,
-    "breadth": 67.0,
-    "change": 20.0,
-    "mean": 5.6,
-    "tone": "ровно"
-   },
-   {
-    "name": "supertrend 2h",
-    "n": 16,
-    "breadth_prev": 50.0,
-    "breadth": 69.0,
-    "change": 19.0,
-    "mean": 6.5,
-    "tone": "ровно"
-   },
-   {
-    "name": "ema_cross 2h",
-    "n": 232,
-    "breadth_prev": 60.0,
-    "breadth": 75.0,
-    "change": 15.0,
-    "mean": 11.8,
-    "tone": "ровно"
-   },
-   {
-    "name": "supertrend 12h",
-    "n": 46,
-    "breadth_prev": 67.0,
-    "breadth": 83.0,
-    "change": 15.0,
-    "mean": 18.5,
-    "tone": "ровно"
-   },
-   {
-    "name": "zscore 2h",
-    "n": 115,
-    "breadth_prev": 57.0,
-    "breadth": 71.0,
-    "change": 15.0,
-    "mean": 11.1,
-    "tone": "ровно"
-   },
-   {
-    "name": "ema_cross 4h",
-    "n": 263,
-    "breadth_prev": 70.0,
+    "n": 25,
+    "breadth_prev": 56.0,
     "breadth": 84.0,
-    "change": 14.0,
-    "mean": 9.0,
-    "tone": "ровно"
-   },
-   {
-    "name": "hma_trend 12h",
-    "n": 17,
-    "breadth_prev": 82.0,
-    "breadth": 94.0,
-    "change": 12.0,
-    "mean": 12.9,
-    "tone": "ровно"
-   },
-   {
-    "name": "macd 4h",
-    "n": 140,
-    "breadth_prev": 61.0,
-    "breadth": 71.0,
-    "change": 10.0,
-    "mean": 11.1,
-    "tone": "ровно"
-   },
-   {
-    "name": "macd 6h",
-    "n": 175,
-    "breadth_prev": 62.0,
-    "breadth": 70.0,
-    "change": 9.0,
-    "mean": 11.8,
-    "tone": "ровно"
-   },
-   {
-    "name": "macd 12h",
-    "n": 216,
-    "breadth_prev": 66.0,
-    "breadth": 74.0,
-    "change": 8.0,
-    "mean": 12.8,
-    "tone": "ровно"
-   },
-   {
-    "name": "adx_di 6h",
-    "n": 13,
-    "breadth_prev": 46.0,
-    "breadth": 54.0,
-    "change": 8.0,
-    "mean": 15.8,
-    "tone": "ровно"
-   },
-   {
-    "name": "ema_cross 12h",
-    "n": 51,
-    "breadth_prev": 76.0,
-    "breadth": 82.0,
-    "change": 6.0,
-    "mean": 16.7,
-    "tone": "ровно"
-   },
-   {
-    "name": "zscore 12h",
-    "n": 65,
-    "breadth_prev": 57.0,
-    "breadth": 63.0,
-    "change": 6.0,
-    "mean": 3.4,
-    "tone": "ровно"
+    "change": 28.0,
+    "mean": 7.4,
+    "tone": "усиливается"
    },
    {
     "name": "bb_revert 4h",
-    "n": 84,
-    "breadth_prev": 63.0,
-    "breadth": 69.0,
-    "change": 6.0,
-    "mean": 8.8,
+    "n": 20,
+    "breadth_prev": 50.0,
+    "breadth": 75.0,
+    "change": 25.0,
+    "mean": 9.7,
+    "tone": "усиливается"
+   },
+   {
+    "name": "rsi_revert 4h",
+    "n": 66,
+    "breadth_prev": 67.0,
+    "breadth": 80.0,
+    "change": 14.0,
+    "mean": 7.2,
     "tone": "ровно"
    },
    {
-    "name": "ema_cross 1h",
-    "n": 72,
-    "breadth_prev": 75.0,
-    "breadth": 79.0,
-    "change": 4.0,
-    "mean": 14.7,
-    "tone": "ровно"
-   },
-   {
-    "name": "stoch 6h",
-    "n": 27,
-    "breadth_prev": 59.0,
-    "breadth": 63.0,
-    "change": 4.0,
+    "name": "ema_cross 6h",
+    "n": 78,
+    "breadth_prev": 67.0,
+    "breadth": 77.0,
+    "change": 10.0,
     "mean": 7.5,
     "tone": "ровно"
    },
    {
-    "name": "rsi_revert 12h",
-    "n": 155,
-    "breadth_prev": 71.0,
-    "breadth": 74.0,
-    "change": 3.0,
-    "mean": 3.9,
-    "tone": "ровно"
-   },
-   {
     "name": "rsi_revert 6h",
-    "n": 154,
+    "n": 37,
     "breadth_prev": 68.0,
-    "breadth": 70.0,
-    "change": 3.0,
-    "mean": 6.1,
-    "tone": "ровно"
-   },
-   {
-    "name": "bb_revert 2h",
-    "n": 55,
-    "breadth_prev": 64.0,
-    "breadth": 65.0,
-    "change": 2.0,
-    "mean": 7.8,
-    "tone": "ровно"
-   },
-   {
-    "name": "adx_di 4h",
-    "n": 11,
-    "breadth_prev": 55.0,
-    "breadth": 55.0,
-    "change": 0.0,
-    "mean": -0.7,
-    "tone": "ровно"
-   },
-   {
-    "name": "supertrend 4h",
-    "n": 24,
-    "breadth_prev": 62.0,
-    "breadth": 58.0,
-    "change": -4.0,
-    "mean": 2.4,
+    "breadth": 76.0,
+    "change": 8.0,
+    "mean": 5.0,
     "tone": "ровно"
    },
    {
     "name": "bb_revert 1h",
-    "n": 39,
-    "breadth_prev": 72.0,
-    "breadth": 67.0,
-    "change": -5.0,
-    "mean": 6.0,
+    "n": 13,
+    "breadth_prev": 69.0,
+    "breadth": 77.0,
+    "change": 8.0,
+    "mean": 14.0,
     "tone": "ровно"
    },
    {
-    "name": "supertrend 6h",
-    "n": 31,
-    "breadth_prev": 68.0,
-    "breadth": 61.0,
-    "change": -6.0,
-    "mean": 3.1,
+    "name": "macd 2h",
+    "n": 28,
+    "breadth_prev": 61.0,
+    "breadth": 68.0,
+    "change": 7.0,
+    "mean": 7.0,
+    "tone": "ровно"
+   },
+   {
+    "name": "macd 12h",
+    "n": 61,
+    "breadth_prev": 70.0,
+    "breadth": 74.0,
+    "change": 3.0,
+    "mean": 10.2,
     "tone": "ровно"
    },
    {
     "name": "rsi_revert 1h",
-    "n": 127,
-    "breadth_prev": 68.0,
-    "breadth": 62.0,
-    "change": -6.0,
-    "mean": 6.5,
+    "n": 33,
+    "breadth_prev": 61.0,
+    "breadth": 64.0,
+    "change": 3.0,
+    "mean": 4.1,
     "tone": "ровно"
    },
    {
-    "name": "zscore 1h",
-    "n": 67,
-    "breadth_prev": 75.0,
-    "breadth": 66.0,
-    "change": -9.0,
-    "mean": 9.3,
+    "name": "zscore 12h",
+    "n": 17,
+    "breadth_prev": 47.0,
+    "breadth": 47.0,
+    "change": 0.0,
+    "mean": 1.3,
     "tone": "ровно"
    },
    {
-    "name": "stoch 4h",
-    "n": 10,
-    "breadth_prev": 80.0,
-    "breadth": 70.0,
-    "change": -10.0,
-    "mean": 10.4,
-    "tone": "ровно"
-   },
-   {
-    "name": "donchian 4h",
-    "n": 8,
-    "breadth_prev": 75.0,
-    "breadth": 62.0,
-    "change": -12.0,
-    "mean": 6.2,
-    "tone": "ровно"
-   },
-   {
-    "name": "stoch 12h",
-    "n": 61,
-    "breadth_prev": 74.0,
-    "breadth": 54.0,
-    "change": -20.0,
+    "name": "supertrend 12h",
+    "n": 11,
+    "breadth_prev": 73.0,
+    "breadth": 73.0,
+    "change": 0.0,
     "mean": 9.7,
     "tone": "ровно"
    },
    {
-    "name": "external_frozen 4h",
-    "n": 8,
-    "breadth_prev": 88.0,
-    "breadth": 62.0,
-    "change": -25.0,
-    "mean": 8.3,
+    "name": "ema_cross 12h",
+    "n": 14,
+    "breadth_prev": 79.0,
+    "breadth": 79.0,
+    "change": 0.0,
+    "mean": 7.0,
     "tone": "ровно"
    },
    {
-    "name": "adx_di 1h",
-    "n": 15,
-    "breadth_prev": 80.0,
-    "breadth": 53.0,
-    "change": -27.0,
+    "name": "rsi_revert 12h",
+    "n": 38,
+    "breadth_prev": 74.0,
+    "breadth": 71.0,
+    "change": -3.0,
+    "mean": 3.3,
+    "tone": "ровно"
+   },
+   {
+    "name": "zscore 2h",
+    "n": 24,
+    "breadth_prev": 75.0,
+    "breadth": 71.0,
+    "change": -4.0,
+    "mean": 6.8,
+    "tone": "ровно"
+   },
+   {
+    "name": "ema_cross 4h",
+    "n": 85,
+    "breadth_prev": 69.0,
+    "breadth": 65.0,
+    "change": -5.0,
+    "mean": 5.4,
+    "tone": "ровно"
+   },
+   {
+    "name": "zscore 1h",
+    "n": 22,
+    "breadth_prev": 73.0,
+    "breadth": 68.0,
+    "change": -5.0,
     "mean": 6.7,
     "tone": "ровно"
    },
    {
-    "name": "bb_revert 12h",
-    "n": 11,
-    "breadth_prev": 82.0,
-    "breadth": 45.0,
-    "change": -36.0,
-    "mean": -1.3,
+    "name": "bb_revert 2h",
+    "n": 14,
+    "breadth_prev": 64.0,
+    "breadth": 57.0,
+    "change": -7.0,
+    "mean": 4.4,
+    "tone": "ровно"
+   },
+   {
+    "name": "ema_cross 1h",
+    "n": 25,
+    "breadth_prev": 84.0,
+    "breadth": 76.0,
+    "change": -8.0,
+    "mean": 13.8,
+    "tone": "ровно"
+   },
+   {
+    "name": "ema_cross 2h",
+    "n": 87,
+    "breadth_prev": 76.0,
+    "breadth": 64.0,
+    "change": -11.0,
+    "mean": 7.4,
+    "tone": "ровно"
+   },
+   {
+    "name": "stoch 12h",
+    "n": 16,
+    "breadth_prev": 75.0,
+    "breadth": 56.0,
+    "change": -19.0,
+    "mean": 2.0,
+    "tone": "ровно"
+   },
+   {
+    "name": "macd 6h",
+    "n": 50,
+    "breadth_prev": 70.0,
+    "breadth": 48.0,
+    "change": -22.0,
+    "mean": 0.9,
+    "tone": "ровно"
+   },
+   {
+    "name": "macd 4h",
+    "n": 37,
+    "breadth_prev": 81.0,
+    "breadth": 51.0,
+    "change": -30.0,
+    "mean": 4.6,
     "tone": "ровно"
    }
   ],
   "coins_up": [
-   {
-    "name": "KAIA",
-    "n": 8,
-    "breadth_prev": 0.0,
-    "breadth": 88.0,
-    "change": 88.0,
-    "mean": 18.5,
-    "tone": "усиливается"
-   },
-   {
-    "name": "CORE",
-    "n": 23,
-    "breadth_prev": 30.0,
-    "breadth": 100.0,
-    "change": 70.0,
-    "mean": 46.6,
-    "tone": "усиливается"
-   },
-   {
-    "name": "FLOW",
-    "n": 16,
-    "breadth_prev": 25.0,
-    "breadth": 88.0,
-    "change": 62.0,
-    "mean": 10.6,
-    "tone": "усиливается"
-   },
-   {
-    "name": "1000BTT",
-    "n": 18,
-    "breadth_prev": 22.0,
-    "breadth": 83.0,
-    "change": 61.0,
-    "mean": 13.0,
-    "tone": "усиливается"
-   },
-   {
-    "name": "TAO",
-    "n": 7,
-    "breadth_prev": 29.0,
-    "breadth": 86.0,
-    "change": 57.0,
-    "mean": 8.5,
-    "tone": "усиливается"
-   },
-   {
-    "name": "GOAT",
-    "n": 9,
-    "breadth_prev": 33.0,
-    "breadth": 89.0,
-    "change": 56.0,
-    "mean": 12.8,
-    "tone": "усиливается"
-   },
    {
     "name": "ONDO",
     "n": 11,
     "breadth_prev": 45.0,
     "breadth": 100.0,
     "change": 55.0,
-    "mean": 10.3,
+    "mean": 9.2,
     "tone": "усиливается"
    },
    {
-    "name": "SUPER",
-    "n": 21,
-    "breadth_prev": 33.0,
-    "breadth": 86.0,
+    "name": "ID",
+    "n": 20,
+    "breadth_prev": 30.0,
+    "breadth": 85.0,
+    "change": 55.0,
+    "mean": 5.6,
+    "tone": "усиливается"
+   },
+   {
+    "name": "CKB",
+    "n": 25,
+    "breadth_prev": 24.0,
+    "breadth": 76.0,
     "change": 52.0,
-    "mean": 18.6,
+    "mean": 11.3,
     "tone": "усиливается"
    },
    {
-    "name": "1000000BABYDOGE",
-    "n": 10,
-    "breadth_prev": 40.0,
-    "breadth": 90.0,
-    "change": 50.0,
-    "mean": 7.1,
-    "tone": "усиливается"
-   },
-   {
-    "name": "EIGEN",
+    "name": "VIRTUAL",
     "n": 6,
     "breadth_prev": 33.0,
     "breadth": 83.0,
     "change": 50.0,
-    "mean": 12.5,
+    "mean": 8.4,
+    "tone": "усиливается"
+   },
+   {
+    "name": "CYBER",
+    "n": 22,
+    "breadth_prev": 55.0,
+    "breadth": 95.0,
+    "change": 41.0,
+    "mean": 23.5,
+    "tone": "усиливается"
+   },
+   {
+    "name": "CVC",
+    "n": 17,
+    "breadth_prev": 47.0,
+    "breadth": 82.0,
+    "change": 35.0,
+    "mean": 16.6,
+    "tone": "усиливается"
+   },
+   {
+    "name": "SUI",
+    "n": 22,
+    "breadth_prev": 45.0,
+    "breadth": 77.0,
+    "change": 32.0,
+    "mean": 9.0,
+    "tone": "усиливается"
+   },
+   {
+    "name": "TNSR",
+    "n": 13,
+    "breadth_prev": 54.0,
+    "breadth": 85.0,
+    "change": 31.0,
+    "mean": 9.8,
+    "tone": "усиливается"
+   },
+   {
+    "name": "DYDX",
+    "n": 10,
+    "breadth_prev": 60.0,
+    "breadth": 90.0,
+    "change": 30.0,
+    "mean": 9.6,
+    "tone": "усиливается"
+   },
+   {
+    "name": "JASMY",
+    "n": 12,
+    "breadth_prev": 58.0,
+    "breadth": 83.0,
+    "change": 25.0,
+    "mean": 7.6,
     "tone": "усиливается"
    }
   ],
@@ -1107,64 +912,28 @@
    {
     "name": "AVA",
     "n": 3,
-    "breadth_prev": 100.0,
-    "breadth": 33.0,
+    "breadth_prev": 67.0,
+    "breadth": 0.0,
     "change": -67.0,
-    "mean": -10.7,
-    "tone": "слабеет"
-   },
-   {
-    "name": "ONT",
-    "n": 17,
-    "breadth_prev": 76.0,
-    "breadth": 35.0,
-    "change": -41.0,
-    "mean": -2.3,
-    "tone": "слабеет"
-   },
-   {
-    "name": "ACT",
-    "n": 5,
-    "breadth_prev": 80.0,
-    "breadth": 40.0,
-    "change": -40.0,
-    "mean": -2.9,
+    "mean": -9.8,
     "tone": "слабеет"
    },
    {
     "name": "ZEC",
-    "n": 26,
-    "breadth_prev": 73.0,
-    "breadth": 35.0,
-    "change": -38.0,
-    "mean": -6.4,
-    "tone": "слабеет"
-   },
-   {
-    "name": "LDO",
-    "n": 6,
+    "n": 21,
     "breadth_prev": 67.0,
-    "breadth": 33.0,
-    "change": -33.0,
-    "mean": -13.4,
+    "breadth": 29.0,
+    "change": -38.0,
+    "mean": -9.1,
     "tone": "слабеет"
    },
    {
-    "name": "FIDA",
-    "n": 7,
-    "breadth_prev": 43.0,
-    "breadth": 14.0,
-    "change": -29.0,
-    "mean": -7.7,
-    "tone": "слабеет"
-   },
-   {
-    "name": "ZRO",
-    "n": 8,
-    "breadth_prev": 62.0,
-    "breadth": 38.0,
-    "change": -25.0,
-    "mean": -2.0,
+    "name": "SKL",
+    "n": 19,
+    "breadth_prev": 63.0,
+    "breadth": 32.0,
+    "change": -32.0,
+    "mean": -0.9,
     "tone": "слабеет"
    }
   ],
@@ -1597,9 +1366,9 @@
    }
   ],
   "expected": {
-   "candidates": 1099,
+   "candidates": 1107,
    "rate_ever_40": 14.9,
-   "count": 164,
+   "count": 165,
    "rate_end_40": 3.6,
    "count_end": 40
   },
@@ -1626,28 +1395,28 @@
    "MNT 2h",
    "SIGN 1h",
    "UMA 4h",
+   "ARPA 1h",
    "WAL 4h",
    "DEXE 4h",
-   "BNB 12h",
-   "ARPA 1h"
+   "BNB 12h"
   ],
   "days": 365,
-  "mean_corr": 0.031,
+  "mean_corr": 0.032,
   "bad_corr": -0.054,
   "other_corr": -0.006,
-  "bad_days": 134,
+  "bad_days": 135,
   "enb": 9.1,
   "pc1": 17.5,
   "weeks": {
    "n": 52,
-   "observed": 9.6,
-   "expected": 6.1,
-   "chance": 20.7
+   "observed": 11.5,
+   "expected": 5.5,
+   "chance": 6.6
   },
   "in_market": 27.0,
   "both": {
    "pairs": 25,
-   "mean": 0.186,
+   "mean": 0.191,
    "top": [
     {
      "a": "CORE 4h",
@@ -1657,15 +1426,15 @@
     },
     {
      "a": "CORE 4h",
-     "b": "DEXE 4h",
-     "days": 26,
+     "b": "MNT 2h",
+     "days": 22,
      "corr": 0.61
     },
     {
      "a": "CORE 4h",
-     "b": "MNT 2h",
-     "days": 21,
-     "corr": 0.6
+     "b": "DEXE 4h",
+     "days": 27,
+     "corr": 0.59
     },
     {
      "a": "MNT 2h",
@@ -1675,35 +1444,35 @@
     },
     {
      "a": "MNT 2h",
-     "b": "SIGN 1h",
-     "days": 30,
-     "corr": 0.45
+     "b": "DEXE 4h",
+     "days": 37,
+     "corr": 0.41
     }
    ]
   },
   "quarters": {
    "n": 13,
    "observed": 0.0,
-   "expected": 3.7
+   "expected": 1.3
   },
   "pairs": [
    {
-    "a": "MNT 2h",
-    "b": "SIGN 1h",
-    "corr": 0.12,
-    "bad_corr": 0.18
-   },
-   {
-    "a": "WAL 4h",
-    "b": "ARPA 1h",
+    "a": "ARPA 1h",
+    "b": "WAL 4h",
     "corr": 0.1,
     "bad_corr": 0.16
+   },
+   {
+    "a": "MNT 2h",
+    "b": "SIGN 1h",
+    "corr": 0.11,
+    "bad_corr": 0.14
    },
    {
     "a": "SIGN 1h",
     "b": "WAL 4h",
     "corr": 0.08,
-    "bad_corr": 0.09
+    "bad_corr": 0.11
    },
    {
     "a": "1000000MOG 6h",
@@ -1712,10 +1481,10 @@
     "bad_corr": 0.07
    },
    {
-    "a": "CORE 4h",
+    "a": "1000000MOG 6h",
     "b": "DEXE 4h",
-    "corr": 0.09,
-    "bad_corr": 0.07
+    "corr": 0.03,
+    "bad_corr": 0.05
    }
   ],
   "matrix": [
@@ -1723,13 +1492,13 @@
     1.0,
     -0.01,
     -0.01,
-    -0.05,
+    -0.04,
     0.0,
     -0.06,
+    0.0,
     -0.09,
     0.03,
-    0.02,
-    0.0
+    0.02
    ],
    [
     -0.01,
@@ -1738,94 +1507,58 @@
     0.07,
     0.03,
     0.03,
+    -0.04,
     0.11,
     0.02,
-    0.02,
-    -0.04
+    0.02
    ],
    [
     -0.01,
     0.01,
     1.0,
-    0.29,
+    0.28,
     -0.01,
     0.02,
+    -0.17,
     0.03,
     0.09,
-    0.44,
-    -0.17
+    0.44
    ],
    [
-    -0.05,
+    -0.04,
     0.07,
-    0.29,
+    0.28,
     1.0,
-    0.12,
+    0.11,
     0.0,
-    0.01,
+    -0.03,
+    0.0,
     0.15,
-    0.25,
-    -0.03
+    0.25
    ],
    [
     0.0,
     0.03,
     -0.01,
-    0.12,
+    0.11,
     1.0,
     -0.01,
+    0.04,
     0.08,
     -0.03,
-    -0.03,
-    0.04
-   ],
-   [
-    -0.06,
-    0.03,
-    0.02,
-    0.0,
-    -0.01,
-    1.0,
-    0.01,
-    -0.01,
-    -0.02,
     -0.01
    ],
    [
-    -0.09,
-    0.11,
-    0.03,
-    0.01,
-    0.08,
-    0.01,
-    1.0,
-    -0.11,
-    0.08,
-    0.1
-   ],
-   [
+    -0.06,
     0.03,
     0.02,
-    0.09,
-    0.15,
-    -0.03,
+    0.0,
     -0.01,
-    -0.11,
     1.0,
-    0.06,
-    0.11
-   ],
-   [
-    0.02,
-    0.02,
-    0.44,
-    0.25,
-    -0.03,
-    -0.02,
-    0.08,
-    0.06,
-    1.0,
-    -0.12
+    -0.01,
+    0.01,
+    -0.01,
+    -0.02
    ],
    [
     0.0,
@@ -1834,9 +1567,45 @@
     -0.03,
     0.04,
     -0.01,
+    1.0,
     0.1,
     0.11,
+    -0.12
+   ],
+   [
+    -0.09,
+    0.11,
+    0.03,
+    0.0,
+    0.08,
+    0.01,
+    0.1,
+    1.0,
+    -0.11,
+    0.08
+   ],
+   [
+    0.03,
+    0.02,
+    0.09,
+    0.15,
+    -0.03,
+    -0.01,
+    0.11,
+    -0.11,
+    1.0,
+    0.06
+   ],
+   [
+    0.02,
+    0.02,
+    0.44,
+    0.25,
+    -0.01,
+    -0.02,
     -0.12,
+    0.08,
+    0.06,
     1.0
    ]
   ],
@@ -1845,60 +1614,61 @@
   ]
  },
  "forward": {
-  "days": 5.4,
+  "days": 6.3,
   "recipes": 3245,
   "frozen": "2026-12-15T00:00:00Z",
   "decide_days": 90,
   "look_days": 30,
-  "status": "ждёт: 5 дней записи из 30"
+  "status": "ждёт: 6 дней записи из 30"
  },
  "pool": {
-  "recipes": 3613,
-  "coins": 241,
-  "candidate": 825,
-  "blend": 627
+  "recipes": 1008,
+  "coins": 71,
+  "candidate": 227,
+  "blend": 177
  },
  "shadow": {
-  "generated": "2026-12-20T09:45:04.149Z",
-  "end": "2026-12-20T09:00:00.000Z",
-  "recipes": 3693,
+  "generated": "2026-12-21T08:05:56.892Z",
+  "end": "2026-12-21T07:00:00.000Z",
+  "recipes": 3721,
   "counts": {
-   "в тени": 1099,
-   "контроль": 2573,
-   "в составе": 10
+   "в тени": 1106,
+   "контроль": 2593,
+   "в составе": 10,
+   "отсеян": 1
   },
   "groups": {
    "A": {
     "members": 50,
-    "ret": 0.17,
-    "n": 38,
-    "open": 8,
-    "pf": 1.15,
-    "btc": -2.65
+    "ret": 0.02,
+    "n": 47,
+    "open": 2,
+    "pf": 1.07,
+    "btc": -4.17
    },
    "B": {
     "members": 25,
-    "ret": -0.21,
-    "n": 12,
-    "open": 3,
-    "pf": 0.68,
-    "btc": -2.95
+    "ret": -0.62,
+    "n": 18,
+    "open": 1,
+    "pf": 0.44,
+    "btc": -4.46
    },
    "C": {
     "members": 10,
-    "ret": 0.34,
-    "n": 10,
-    "open": 1,
-    "pf": 1.4,
-    "btc": -2.65
+    "ret": 0.55,
+    "n": 13,
+    "open": 0,
+    "pf": 1.49,
+    "btc": -4.17
    },
    "D": {
-    "members": 3608,
+    "members": 3636,
     "ret": null,
-    "n": 1051,
-    "open": 350,
-    "pf": 0.44,
-    "btc": 1.85
+    "n": 1314,
+    "open": 366,
+    "pf": 0.52,
+    "btc": 0.27
    }
   }
  }
