@@ -2,11 +2,17 @@
 
 Каждая стратегия торгует виртуально с часа своей заморозки (без отбора задним числом): 1x, весь кошелёк; группы A–C — один кошелёк, равные доли; группа D (весь пул) — средняя по её рецептам. Открытые позиции оценены по последнему закрытому часу. PF и доля выигрышей — только по закрытым сделкам; «BTC» — изменение цены BTC за те же часы, для сравнения.
 
+Покрытие: 3710/3722 актуальных, 11 с сохранённой записью, 1 без записи; закрытых сделок 1512 актуальных + 5 сохранённых (не участвуют в текущем отборе).
+
+Atlas SOL: самостоятельная запись на native 15m и сигналах 45m; общий кошелёк C остаётся сопоставимым часовым портфелем и явно не включает эту 15m стратегию.
+
+Проспективный эксперимент btc-24h-168h-v1 с 2026-12-22T00:00:00.000Z: отдельный контроль и фильтр BTC; не влияет на демо или выдвижение кандидатов.
+
 | Группа | С | Стратегий | Доходность | BTC за то же время | Просадка | Сделок (откр.) | PF |
 |---|---|---|---|---|---|---|---|
 | 50 лучших по всей истории (критерии владельца) | 2026-12-13 16:00 | 50/50 | +0,1 % | -5,8 % | 2,0 % | 47 (8) | 1.07 |
 | 25 лучших по последнему году | 2026-12-13 18:00 | 25/25 | -0,6 % | -6,1 % | 0,8 % | 18 (1) | 0.44 |
-| текущий состав демо (виртуально) | 2026-12-13 16:00 | 10/10 | +0,6 % | -5,8 % | 1,9 % | 13 (0) | 1.49 |
+| текущий состав демо (виртуально) | 2026-12-13 16:00 | 10/11 | +0,6 % | -5,8 % | 1,9 % | 13 (0) | 1.49 |
 | D: весь пул — кандидаты по истории | 2026-12-15 00:00 | 1032/1036 | -0,1 % в среднем | -1,5 % | — | 389 (105) | 0,65 |
 | D: весь пул — контроль | 2026-12-15 00:00 | 2593/2600 | -0,2 % в среднем | -1,5 % | — | 1045 (281) | 0,54 |
 
@@ -25,6 +31,27 @@
 | 2026-12 (14–21) | +0,1 % (40 %, 50) | -0,7 % (22 %, 25) | +0,7 % (50 %, 10) | — | — |
 
 - Выдвинутых с 30 днями после выдвижения ещё нет.
+
+## Разбор закрытых сделок
+
+Сделки разных рецептов могут дублировать один рыночный эпизод; суммы — результаты самостоятельных виртуальных кошельков, не результат одного портфеля.
+
+| Сегмент | Закрыто | Прибыльных | Убыточных | PF | Чистый P/L USDT | Комиссии | Funding |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| all | 1512 | 518 | 994 | 0,58 | -13343.82 | 1625.41 | 33.10 |
+| exit:signal/time | 763 | 352 | 411 | 0,94 | -656.23 | 835.29 | -32.14 |
+| exit:stop | 650 | 67 | 583 | 0,09 | -20000.90 | 716.36 | 29.58 |
+| exit:tp | 99 | 99 | 0 | — | 7313.31 | 73.76 | 35.66 |
+| regime:bear | 802 | 226 | 576 | 0,44 | -10128.10 | 868.46 | -5.41 |
+| regime:mixed | 710 | 292 | 418 | 0,77 | -3215.72 | 756.96 | 38.50 |
+| side:long | 489 | 186 | 303 | 1,1 | 917.66 | 513.95 | 281.37 |
+| side:short | 1023 | 332 | 691 | 0,38 | -14261.48 | 1111.46 | -248.27 |
+| side_regime:long:bear | 200 | 82 | 118 | 1,25 | 808.53 | 214.47 | 169.10 |
+| side_regime:long:mixed | 289 | 104 | 185 | 1,02 | 109.13 | 299.48 | 112.27 |
+| side_regime:short:bear | 602 | 144 | 458 | 0,27 | -10936.62 | 653.99 | -174.51 |
+| side_regime:short:mixed | 421 | 188 | 233 | 0,59 | -3324.85 | 457.48 | -73.77 |
+
+Проспективная проверка режима: 0 рецептов; закрытых сделок контроль 0, фильтр 0; отклонено входов 0; средняя разница доходности в п.п. —. Не считать копии независимыми наблюдениями.
 
 ## Лучшие в тени
 
@@ -81,4 +108,4 @@
 | 49 | D | ARKM | 4h | rsi_revert {"len": 15, "lower": 35, "upper": 65, "exitL": 55, "exitS": 45, "trend": 200} | в тени | +5,6 % | 1 (0) | 99 | +39,9 % / +24,3 % |
 | 50 | D | MOCA | 4h | zscore {"len": 30, "entry": 2.75, "exit": 1.25} | в тени | +5,5 % | 1 (0) | 99 | +96,9 % / +37,9 % |
 
-Не посчитано (11): AIOZ singlerev-mw-macd-6h-813@AIOZ: ENOENT: no such file or directory, open 'work/native/AIOZ_USDT_USDT__meta.json'; AIOZ singlerev-mw-macd-12h-472@AIOZ: ENOENT: no such file or directory, open 'work/native/AIOZ_USDT_USDT__meta.json'; AIOZ singlerev-mw-rsi_revert-4h-924@AIOZ: ENOENT: no such file or directory, open 'work/native/AIOZ_USDT_USDT__meta.json'; AIOZ mw-macd-4h-277: ENOENT: no such file or directory, open 'work/native/AIOZ_USDT_USDT__meta.json'; AIOZ mw-macd-6h-170: ENOENT: no such file or directory, open 'work/native/AIOZ_USDT_USDT__meta.json'; PNUT single1h-reverse-mw-rsi_revert-1h-879@PNUT: ENOENT: no such file or directory, open 'work/native/PNUT_USDT_USDT__meta.json'; PNUT singlerev-mw-rsi_revert-2h-4@PNUT: ENOENT: no such file or directory, open 'work/native/PNUT_USDT_USDT__meta.json'; PNUT single1h-reverse-mw-zscore-1h-1448@PNUT: ENOENT: no such file or directory, open 'work/native/PNUT_USDT_USDT__meta.json'; PNUT singlerev-mw-supertrend-2h-250@PNUT: ENOENT: no such file or directory, open 'work/native/PNUT_USDT_USDT__meta.json'; PNUT single1h-reverse-mw-ema_cross-1h-344@PNUT: ENOENT: no such file or directory, open 'work/native/PNUT_USDT_USDT__meta.json'; PNUT singlerev-mw-ema_cross-2h-406@PNUT: ENOENT: no such file or directory, open 'work/native/PNUT_USDT_USDT__meta.json'
+Не посчитано (12): AIOZ singlerev-mw-macd-6h-813@AIOZ: no continuous usable timeframe; AIOZ singlerev-mw-macd-12h-472@AIOZ: no continuous usable timeframe; AIOZ singlerev-mw-rsi_revert-4h-924@AIOZ: no continuous usable timeframe; AIOZ mw-macd-4h-277: no continuous usable timeframe; AIOZ mw-macd-6h-170: no continuous usable timeframe; PNUT single1h-reverse-mw-rsi_revert-1h-879@PNUT: no continuous usable timeframe; PNUT singlerev-mw-rsi_revert-2h-4@PNUT: no continuous usable timeframe; PNUT single1h-reverse-mw-zscore-1h-1448@PNUT: no continuous usable timeframe; PNUT singlerev-mw-supertrend-2h-250@PNUT: no continuous usable timeframe; PNUT single1h-reverse-mw-ema_cross-1h-344@PNUT: no continuous usable timeframe; PNUT singlerev-mw-ema_cross-2h-406@PNUT: no continuous usable timeframe; SOL atlas-sol-eff8-v1: missing timeframe: bybit /v5/market/kline: 10016 svc error: Get kline failed
