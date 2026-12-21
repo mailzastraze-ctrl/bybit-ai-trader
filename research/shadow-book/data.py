@@ -32,7 +32,8 @@ def file(folder, pair, kind):
 
 def prune(folder, pairs):
     allowed = {file(folder, p, k) for p, recipes in pairs.items()
-               for k in {"1h", "meta", "funding"} | {c["timeframe"] for c in recipes}}
+               for k in {"1h", "meta", "funding", "error", "seed"} | {c["timeframe"] for c in recipes}
+               | {c["id"] + "-atlas" for c in recipes if c.get("strategy") == "atlas_frozen"}}
     for p in folder.glob("*.json"):
         if p not in allowed:
             p.unlink()
@@ -60,7 +61,7 @@ def valid_funding(d, launch, end):
 
 def prepare_seed(folder, pair, launch, end, tfset, intervals):
     """Remove only untrusted seed files. A changed launch/anchor invalidates all."""
-    meta = load(file(folder, pair, "meta"))
+    meta = load(file(folder, pair, "meta")) or load(file(folder, pair, "seed"))
     old_end = meta.get("end")
     if (meta.get("launch") != launch or not isinstance(old_end, int)
             or old_end % H or old_end > end):
@@ -119,6 +120,74 @@ def funding_rows(relay, symbol, launch, end, old):
     return rates
 
 
+def repair_gaps(relay, coin, tf, folder, end, *, max_requests=30):
+    """Refetch exact missing closed intervals. Never impute prices or turnover."""
+    from aitrader.research import universe as U
+    step = U.TIMEFRAMES[tf] * 60_000
+    p = file(folder, coin["pair"], tf)
+    old = load(p)
+    ts = old.get("t") or []
+    if not ts:
+        return
+    expected = end // step * step - step
+    ranges = [(a + step, b - step) for a, b in zip(ts, ts[1:]) if b - a > step]
+    if ts[-1] < expected:
+        ranges.append((ts[-1] + step, expected))
+    rows = []
+    requests = 0
+    for low, high in ranges:
+        while low <= high and requests < max_requests:
+            upper = min(high, low + 999 * step)
+            result = relay.get("/v5/market/kline", {"category": "linear", "symbol": coin["symbol"],
+                               "interval": str(U.TIMEFRAMES[tf]), "start": low, "end": upper, "limit": 1000})
+            rows.extend(r for r in result.get("list", []) if low <= int(r[0]) <= upper)
+            low = upper + step
+            requests += 1
+    if rows:
+        U._write_series(p, U.merge_rows(old, rows, ts[0]))
+
+
+def atlas_candles(relay, coin, folder, end):
+    """Native 15m with exact quote turnover. Incremental overlap and closed bars only."""
+    from aitrader.research import universe as U
+    step = 900000
+    p = file(folder, coin["pair"], "15m")
+    old = load(p)
+    ts = old.get("t") or []
+    if len(old.get("q", [])) != len(ts):
+        old, ts = {}, []
+    start = max(coin["launch"] // step * step, ts[-1] + step if ts else 0)
+    last = end // step * step - step
+    rows = []
+    while start <= last:
+        high = min(start + 999 * step, last)
+        page = relay.get("/v5/market/kline", {"category": "linear", "symbol": coin["symbol"],
+                         "interval": "15", "start": start, "end": high, "limit": 1000})
+        rows.extend(r for r in page.get("list", []) if start <= int(r[0]) <= high and len(r) >= 7)
+        start = high + step
+    quotes = dict(zip(ts, old.get("q", [])))
+    quotes.update({int(r[0]): float(r[6]) for r in rows})
+    result = U.merge_rows(old, rows, coin["launch"] // step * step)
+    result["q"] = [quotes[t] for t in result["t"]]
+    if not valid_series(result, step, end) or not all(math.isfinite(q) and q >= 0 for q in result["q"]):
+        raise ValueError("Atlas: incomplete 15m candle/turnover history")
+    U._write_series(p, result)
+
+
+def atlas_signals(folder, pair, recipe):
+    import pandas as pd
+    from aitrader.families import atlas
+    from aitrader.research import universe as U
+    r = next(x for x in atlas.RECIPES if x.id == recipe["id"])
+    data = load(file(folder, pair, "15m"))
+    df = pd.DataFrame({long: data[short] for short, long in zip("ohlcvq",
+         ("open", "high", "low", "close", "volume", "quote"))})
+    df["date"] = pd.to_datetime(data["t"], unit="ms", utc=True)
+    sig = atlas.recipe_signals(df, r)
+    U._write_series(file(folder, pair, r.id + "-atlas"), {
+        "t": data["t"], "sig": sig["sig"].astype(bool).tolist(), "side": r.side,
+        "atr": [float(a) if math.isfinite(a) else None for a in sig["atr"]]})
+
 def fetch(shard, n):
     from aitrader.research import universe as U
 
@@ -153,7 +222,14 @@ def fetch(shard, n):
             coverage = {}
             for tf in tfset:
                 try:
-                    U.download(relay, coin, tf, folder, end)
+                    atlas_recipes = [c for c in pairs[pair] if c.get("strategy") == "atlas_frozen"]
+                    if tf == "15m" and atlas_recipes:
+                        atlas_candles(relay, coin, folder, end)
+                        for recipe in atlas_recipes:
+                            atlas_signals(folder, pair, recipe)
+                    else:
+                        U.download(relay, coin, tf, folder, end)
+                        repair_gaps(relay, coin, tf, folder, end)
                     series = load(file(folder, pair, tf))
                     step = U.TIMEFRAMES[tf] * 60_000
                     if not valid_series(series, step, end) or len(series["t"]) <= 500:
@@ -180,12 +256,18 @@ def fetch(shard, n):
             U._write_series(file(folder, pair, "meta"), {"launch": launch, "end": end, "symbol": symbol,
                             "tiers": tiers, "coverage": coverage, "qty": row.get("lotSizeFilter") or {}})
             err.unlink(missing_ok=True)
+            file(folder, pair, "error").unlink(missing_ok=True)
+            file(folder, pair, "seed").unlink(missing_ok=True)
             print("DATA OK", pair, tfset, "funding appended", len(rates), flush=True)
         except Exception as exc:
             print("DATA FAIL", pair, str(exc), flush=True)
-            err.write_text(json.dumps({"pair": pair, "error": str(exc)}))
+            error = {"pair": pair, "error": str(exc), "end": end}
+            err.write_text(json.dumps(error))
+            U._write_series(file(folder, pair, "error"), error)
             # Never allow metadata from a previous run to masquerade as current.
-            file(folder, pair, "meta").unlink(missing_ok=True)
+            current = file(folder, pair, "meta")
+            if current.exists():
+                current.replace(file(folder, pair, "seed"))
 
 
 if __name__ == "__main__":

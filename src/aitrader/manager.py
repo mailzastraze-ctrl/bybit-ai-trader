@@ -8,7 +8,17 @@ import os
 import threading
 import time
 
-from aitrader import context, memguard, observe, readiness, reconcile, selftest, storage, tradfi
+from aitrader import (
+    context,
+    memguard,
+    observe,
+    readiness,
+    reconcile,
+    selftest,
+    storage,
+    trade_audit,
+    tradfi,
+)
 from aitrader.ftclient import FtClient
 from aitrader.learner import Learner
 from aitrader.lifecycle import Lifecycle
@@ -175,7 +185,13 @@ def main() -> None:
                 reg.kv_set("last_equity", equity)
                 reg.upsert("equity", {"ts": iso()[:15] + "0", "equity": equity, "free": free,
                                       "open_trades": len(open_trades)}, key="ts")
-                learner.sync_trades(ft.all_closed_trades())
+                synced = learner.sync_trades(ft.all_closed_trades())
+                last_audit = parse_dt((reg.kv_get("trade_audit") or {}).get("ts"))
+                if synced or last_audit is None or (utcnow() - last_audit).total_seconds() >= 900:
+                    try:
+                        trade_audit.update(reg, ft)
+                    except Exception as e:  # noqa: BLE001
+                        log.warning("trade audit failed: %s", e)
                 detail.update(equity=round(equity, 2), open_trades=len(open_trades))
                 try:  # one-line health for the supervisor's STATUS (observation only)
                     reg.kv_set("health", observe.health(open_trades, equity))

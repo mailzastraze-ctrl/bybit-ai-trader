@@ -16,7 +16,7 @@
 const fs = require('fs'), path = require('path');
 const E = require('../../screener/engine.js'), X = require('../../screener/external-models.js');
 const H = 3600000, D = 24 * H;
-const interval = tf => /^\d+h$/.test(tf) ? parseInt(tf)*H : /^\d+d$/.test(tf) ? parseInt(tf)*D : NaN;
+const interval = tf => /^\d+m$/.test(tf) ? parseInt(tf)*60000 : /^\d+h$/.test(tf) ? parseInt(tf)*H : /^\d+d$/.test(tf) ? parseInt(tf)*D : NaN;
 const argv = process.argv.slice(2);
 const W = argv[0] || 'work', OUT = argv[1] || path.join(W, 'final');
 const inv = JSON.parse(fs.readFileSync(path.join(W, 'inventory.json')));
@@ -62,21 +62,34 @@ function checked(p, k) {
 }
 function prep(pair, c) {
   const meta = cached(pair, 'meta'), fund = cached(pair, 'funding'), iv = interval(c.timeframe);
+  const atlas = c.strategy === 'atlas_frozen', step = atlas ? 900000 : H, executionTf = atlas ? '15m' : '1h';
   if (!Number.isFinite(iv) || !Number.isSafeInteger(meta.end) || meta.end % H !== 0) throw Error('invalid timeframe/end');
   if (inv.end !== undefined && meta.end !== inv.end) throw Error('stale data: endpoint differs from inventory');
-  if (!meta.coverage[c.timeframe]?.usable || !meta.coverage['1h']?.usable) throw Error('missing timeframe');
+  if (!meta.coverage[c.timeframe]?.usable || !meta.coverage[executionTf]?.usable) throw Error('missing timeframe: ' + (meta.coverage[c.timeframe]?.error || meta.coverage[executionTf]?.error || c.timeframe));
   if (!fund.t.length || fund.t[0] > meta.launch + 2 * D || fund.t.at(-1) < meta.end - D) throw Error('funding coverage');
-  const d = checked(pair, c.timeframe), h = checked(pair, '1h');
-  if (h.t.at(-1) + H !== meta.end || d.t.at(-1) + iv !== Math.floor(meta.end / iv)*iv) throw Error('incomplete candle endpoint');
+  const d = checked(pair, c.timeframe), h = checked(pair, executionTf);
+  if (h.t.at(-1) + step !== meta.end || d.t.at(-1) + iv !== Math.floor(meta.end / iv)*iv) throw Error('incomplete candle endpoint');
   if (fund.r.length !== fund.t.length || fund.t.some((t,i) => !Number.isSafeInteger(t) || !Number.isFinite(fund.r[i]) || (i && (t <= fund.t[i-1] || t-fund.t[i-1] > D)))) throw Error('invalid funding series');
-  const base = c.strategy === 'external_frozen' ? X.native : E.getBuiltin(c.strategy);
-  if (!base) throw Error('unknown strategy ' + c.strategy);
-  const p = E.paramsWithDefaults(base, c.params), sg = E.normalizeSignals(base.signals(d, p, E.ta), d.c.length);
-  const atr = E.ta.atr(d.h, d.l, d.c, 14), f = E.prepare(h, fund.t, fund.r, '60').fundBar;
-  const first = Math.ceil(Math.max(d.t[500] + iv, h.t[0], fund.t[0]) / H) * H;
+  let sg, atr;
+  if (atlas) {
+    const a = cached(pair, c.id + '-atlas');
+    if (a.t.length !== d.t.length || a.sig.length !== d.t.length || a.atr.length !== d.t.length ||
+        a.t.some((t,i) => t !== d.t[i]) || ![1,-1].includes(a.side)) throw Error('Atlas signal data mismatch');
+    sg = {longEntry:a.sig.map(v=>v && a.side===1),shortEntry:a.sig.map(v=>v && a.side===-1),
+      longExit:new Uint8Array(d.t.length),shortExit:new Uint8Array(d.t.length)};
+    atr = a.atr.map(v => v === null ? NaN : v);
+  } else {
+    const base = c.strategy === 'external_frozen' ? X.native : E.getBuiltin(c.strategy);
+    if (!base) throw Error('unknown strategy ' + c.strategy);
+    const p = E.paramsWithDefaults(base, c.params);
+    sg = E.normalizeSignals(base.signals(d, p, E.ta), d.c.length);
+    atr = E.ta.atr(d.h, d.l, d.c, 14);
+  }
+  const f = E.prepare(h, fund.t, fund.r, String(step/60000)).fundBar;
+  const first = Math.ceil(Math.max(d.t[500] + iv, h.t[0], fund.t[0]) / step) * step;
   if (!Number.isFinite(first) || first >= meta.end) throw Error('warmup');
   const q = meta.qty || {};
-  return {pair, c, meta, d, h, iv, sg, atr, f, first, levMax: Math.max(...meta.tiers.map((t) => t[2])),
+  return {pair, c, meta, d, h, iv, sg, atr, f, first, step, levMax: Math.max(...meta.tiers.map((t) => t[2])),
     qtyStep: +q.qtyStep || 0, minQty: +q.minOrderQty || 0, minNotional: +q.minNotionalValue || 0};
 }
 // the latest available hour for summaries only; each recipe uses its own verified endpoint
@@ -91,11 +104,13 @@ try { bench = read(BENCH, '1h'); } catch (e) { errors.push({pair: BENCH, error: 
 // ---------- one wallet, hourly execution (same rules as research/top25-exam/top9-pooled-replay.js) ----------
 // safe: the same position size as the live sizing (1/shares of the wallet × lev), but each entry's leverage lowered
 // (margin raised) so the liquidation price lies beyond the stop: 1/lev ≥ 1.25 × stop distance + 1 % maintenance.
-function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = false, capital = 1000}) {
+function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = false, capital = 1000, gate = null}) {
+  const step = list[0]?.step || H;
+  if (list.some(x => (x.step || H) !== step)) throw Error("mixed execution intervals");
   const fee = .00055 * cm, maker = .0002 * cm, slip = .0002 * cm;
   let wallet = capital, liqs = 0, cap = 0, skip = 0;
   const audit = {signalBars:0, ambiguous:0, blockedPosition:0, insufficientWallet:0, invalidAtr:0, sizeRejected:0, entries:0};
-  const pos = new Map(), trades = [], hours = Math.round((end - start) / H);
+  const pos = new Map(), trades = [], hours = Math.round((end - start) / step);
   const eq = new Float64Array(hours + 1), worst = new Float64Array(hours + 1);
   eq[0] = worst[0] = wallet;
   const close = (x, p, raw, why, ts, isMaker = false) => {
@@ -108,9 +123,9 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
       entryPrice:p.ep, exitPrice:px, qty:p.qty, gross, entryFee:p.entryFee, exitFee:fx, funding:p.fund});
     pos.delete(x);
   };
-  for (let t = start, j = 0; t < end; t += H, j++) {
+  for (let t = start, j = 0; t < end; t += step, j++) {
     for (const [x, p] of [...pos]) {
-      const i = (t - x.h.t[0]) / H; if (i < 0 || i >= x.h.t.length) throw Error('missing active hour ' + x.pair);
+      const i = (t - x.h.t[0]) / step; if (i < 0 || i >= x.h.t.length) throw Error('missing active hour ' + x.pair);
       const cost = -p.dir * p.qty * x.h.o[i] * x.f[i]; wallet += cost; p.fund += cost;
       const k = (t - x.d.t[0]) / x.iv - 1;
       if (Number.isInteger(k) && k >= 0 && ((p.dir > 0 ? x.sg.longExit[k] : x.sg.shortExit[k]) ||
@@ -119,7 +134,7 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
     const baseWallet = Math.max(0, wallet);
     for (const x of list) {
       if (t < x.first) continue;
-      const k = (t - x.d.t[0]) / x.iv - 1, i = (t - x.h.t[0]) / H;
+      const k = (t - x.d.t[0]) / x.iv - 1, i = (t - x.h.t[0]) / step;
       if (!Number.isInteger(k) || k < 500 || k >= x.d.t.length || !Number.isInteger(i) || i < 0 || i >= x.h.t.length) continue;
       const l = x.sg.longEntry[k], s = x.sg.shortEntry[k];
       if (!l && !s) continue;
@@ -127,7 +142,9 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
       if (pos.has(x)) { audit.blockedPosition++; continue; }
       if (wallet <= 0) { audit.insufficientWallet++; continue; }
       if (l && s) { audit.ambiguous++; continue; }
-      const dir = l ? 1 : -1, a = x.atr[k]; if (!(a > 0)) { audit.invalidAtr++; continue; }
+      const dir = l ? 1 : -1;
+      if (gate && !gate(t, dir)) { audit.regimeBlocked = (audit.regimeBlocked || 0) + 1; continue; }
+      const a = x.atr[k]; if (!(a > 0)) { audit.invalidAtr++; continue; }
       const locked = [...pos.values()].reduce((z, p) => z + p.margin, 0);
       let lv = Math.min(lev, x.levMax);
       const avail = Math.max(0, wallet - locked), target = baseWallet / shares, want = target * lv;
@@ -150,7 +167,7 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
         trail: x.c.exits.tr > 0 ? ep - dir * x.c.exits.tr * a : null, hi: ep, lo: ep});
     }
     for (const [x, p] of [...pos]) {
-      const i = (t - x.h.t[0]) / H, o = x.h.o[i], h = x.h.h[i], l = x.h.l[i];
+      const i = (t - x.h.t[0]) / step, o = x.h.o[i], h = x.h.h[i], l = x.h.l[i];
       const stop = p.trail === null ? p.sl : (p.dir > 0 ? Math.max(p.sl, p.trail) : Math.min(p.sl, p.trail));
       const liq = p.ep - p.dir * (p.margin - p.mmr * p.qty * p.ep) / p.qty;
       const adverse = (price, level) => p.dir > 0 ? price <= level : price >= level;
@@ -159,12 +176,12 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
       if (adverse(o, liq)) { close(x, p, o, 'liq', t); continue; }
       if (adverse(o, stop)) { close(x, p, o, 'stop', t); continue; }
       if (p.tp !== null && favorable(o, p.tp)) { close(x, p, o, 'tp', t, true); continue; }
-      if ((p.dir > 0 ? liq >= stop : liq <= stop) && adverse(bad, liq)) { close(x, p, liq, 'liq', t + H); continue; }
-      if (adverse(bad, stop)) { close(x, p, stop, 'stop', t + H); continue; }
-      if (adverse(bad, liq)) { close(x, p, liq, 'liq', t + H); continue; }
-      if (p.tp !== null && favorable(good, p.tp)) { close(x, p, p.tp, 'tp', t + H, true); continue; }
+      if ((p.dir > 0 ? liq >= stop : liq <= stop) && adverse(bad, liq)) { close(x, p, liq, 'liq', t + step); continue; }
+      if (adverse(bad, stop)) { close(x, p, stop, 'stop', t + step); continue; }
+      if (adverse(bad, liq)) { close(x, p, liq, 'liq', t + step); continue; }
+      if (p.tp !== null && favorable(good, p.tp)) { close(x, p, p.tp, 'tp', t + step, true); continue; }
       p.hi = Math.max(p.hi, h); p.lo = Math.min(p.lo, l);
-      const k = (t + H - x.d.t[0]) / x.iv - 1;
+      const k = (t + step - x.d.t[0]) / x.iv - 1;
       if (p.trail !== null && Number.isInteger(k) && k >= 0 && Number.isFinite(x.atr[k])) {
         const next = p.dir > 0 ? p.hi - x.c.exits.tr * x.atr[k] : p.lo + x.c.exits.tr * x.atr[k];
         p.trail = p.dir > 0 ? Math.max(p.trail, next) : Math.min(p.trail, next);
@@ -173,14 +190,14 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
     // Mark to market at the hour's close (eq) and at its worst price (worst) for drawdown inside trades.
     let e = wallet, w = wallet;
     for (const [x, p] of pos) {
-      const i = (t - x.h.t[0]) / H;
+      const i = (t - x.h.t[0]) / step;
       e += p.dir * p.qty * (x.h.c[i] - p.ep); w += p.dir * p.qty * ((p.dir > 0 ? x.h.l[i] : x.h.h[i]) - p.ep);
     }
     eq[j + 1] = e; worst[j + 1] = Math.min(w, e);
   }
-  for (const [x, p] of [...pos]) { const i = (end - H - x.h.t[0]) / H; close(x, p, x.h.c[i], 'end', end, false); }
+  for (const [x, p] of [...pos]) { const i = (end - step - x.h.t[0]) / step; close(x, p, x.h.c[i], 'end', end, false); }
   eq[hours] = wallet;
-  return {start, end, eq, worst, trades, liqs, notionalCaps: cap, skipped: skip, audit};
+  return {start, end, step, eq, worst, trades, liqs, notionalCaps: cap, skipped: skip, audit};
 }
 
 // ---------- forward record: helpers ----------
@@ -194,7 +211,7 @@ function stats(sim) {
   for (const x of closed) { if (x.pnl > 0) { gp += x.pnl; win++; } else gl -= x.pnl; }
   return {ret: r2(100 * (sim.eq.at(-1) / sim.eq[0] - 1)), dd: r2(100 * dd), n: closed.length, open: sim.trades.length - closed.length,
     pf: gl > 0 ? r2(gp / gl) : (gp > 0 ? 99 : null), win: closed.length ? r2(100 * win / closed.length) : null,
-    hours: sim.eq.length - 1};
+    hours: (sim.eq.length - 1) * (sim.step ? sim.step / 3600000 : 1)};
 }
 // BTC's price change from the open of hour `a` to the close of the hour before `b` (research/stability/scorecard.js).
 function priceRet(series, a, b) {
@@ -205,7 +222,7 @@ function priceRet(series, a, b) {
 }
 function daily(sim) {
   const out = [];
-  for (let t = sim.start; t <= sim.end; t += D) out.push([t, r2(100 * (sim.eq[Math.round((t - sim.start) / H)] / sim.eq[0] - 1))]);
+  for (let t = sim.start; t <= sim.end; t += D) out.push([t, r2(100 * (sim.eq[Math.round((t - sim.start) / (sim.step || H))] / sim.eq[0] - 1))]);
   return out;
 }
 
@@ -227,7 +244,7 @@ function judge(row, sim) {
   let gp = 0, gl = 0, peak = sim.eq[0], dd = 0, j = 0, at = null, s1 = 0, s2 = 0, tNow = 0;
   const tOf = (n) => { if (n < 2) return 0; const m = s1 / n, v = (s2 - n * m * m) / (n - 1); return v > 0 ? m / Math.sqrt(v / n) : (m > 0 ? 99 : 0); };
   for (let k = 0; k < closed.length; k++) {
-    const t = closed[k], upto = Math.min(sim.eq.length - 1, Math.max(0, Math.round((t.exit - sim.start) / H)));
+    const t = closed[k], upto = Math.min(sim.eq.length - 1, Math.max(0, Math.round((t.exit - sim.start) / (sim.step || H))));
     for (; j <= upto; j++) { dd = Math.max(dd, peak > 0 ? 1 - sim.worst[j] / peak : 1); peak = Math.max(peak, sim.eq[j]); }
     if (t.pnl > 0) gp += t.pnl; else gl -= t.pnl;
     s1 += t.ret; s2 += t.ret * t.ret; tNow = tOf(k + 1);
@@ -248,7 +265,7 @@ function judge(row, sim) {
 // the recipe's equity at every UTC midnight of its record (start = 1000)
 function days(sim) {
   const d0 = Math.ceil(sim.start / D) * D, v = [];
-  for (let t = d0; t <= sim.end; t += D) v.push(sim.eq[Math.round((t - sim.start) / H)]);
+  for (let t = d0; t <= sim.end; t += D) v.push(sim.eq[Math.round((t - sim.start) / (sim.step || H))]);
   return {d0, v: Float64Array.from(v), start: sim.start};
 }
 const eqAt = (s, t) => { const i = Math.round((t - s.d0) / D); return i >= 0 && i < s.v.length ? s.v[i] : null; };
@@ -256,6 +273,30 @@ const classOf = (row) => row.group === 'D' ? (row.rule ? 'D+' : 'D−') : row.gr
 const CLASS = {A: 'A: вся история', B: 'B: последний год', C: 'C: состав демо', 'D+': 'D: кандидаты по истории', 'D−': 'D: контроль'};
 
 // ---------- forward record, coin by coin ----------
+// Registered before evaluation: baseline vs identical recipe with a simple BTC direction gate.
+const REGIME_START = Date.parse('2026-12-22T00:00:00Z');
+function btcRegime(t) {
+  if (!bench) return 'unknown';
+  const i = (Math.floor(t/H)*H - H - bench.t[0])/H;
+  if (!Number.isInteger(i) || i < 168 || i >= bench.c.length) return 'unknown';
+  for (let j=i-168; j<=i; j++) if (bench.t[j] !== bench.t[i]-(i-j)*H || !(bench.c[j]>0)) return 'unknown';
+  const r24=bench.c[i]/bench.c[i-24]-1, r168=bench.c[i]/bench.c[i-168]-1;
+  return r24>=.01 && r168>=.02 ? 'bull' : r24<=-.01 && r168<=-.02 ? 'bear' : 'mixed';
+}
+function tradeAnalysis(history) {
+  const buckets = {};
+  for (const t of history || []) {
+    const reg = btcRegime(t.entry), side=t.dir>0?'long':'short';
+    for (const key of ['all','side:'+side,'exit:'+t.reason,'regime:'+reg,'side_regime:'+side+':'+reg]) {
+      const b=buckets[key] ||= {n:0,wins:0,losses:0,gp:0,gl:0,net:0,gross:0,fees:0,funding:0};
+      b.n++; b.wins+=+(t.pnl>0); b.losses+=+(t.pnl<0); b.net+=t.pnl;
+      b.gp+=Math.max(0,t.pnl); b.gl+=Math.max(0,-t.pnl);
+      b.gross+=t.gross||0; b.fees+=(t.entryFee||0)+(t.exitFee||0); b.funding+=t.funding||0;
+    }
+  }
+  for (const b of Object.values(buckets)) b.pf=b.gl>0?r2(b.gp/b.gl):null;
+  return buckets;
+}
 const strategies = [], wallet = new Map(), series = new Map(), pooled = new Map();
 let usable = 0;
 for (const [pair, cs] of Object.entries(inv.pairs)) {
@@ -288,13 +329,26 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
         series.set(key, days(sim));
       }
       usable++;
-      if (WALLET.has(c.group)) wallet.set(key, x);
+      const prospectiveStart = Math.max(start, REGIME_START);
+      if (end > prospectiveStart && x.first <= prospectiveStart && btcRegime(prospectiveStart) !== 'unknown') {
+        const baseline = simulate([x], {start:prospectiveStart,end});
+        const filtered = simulate([x], {start:prospectiveStart,end,gate:(t,dir)=>{
+          const reg=btcRegime(t); return !((reg==='bull' && dir<0)||(reg==='bear' && dir>0));
+        }});
+        row.regime_test = {policy:'btc-24h-168h-v1',from:new Date(prospectiveStart).toISOString(),
+          baseline:stats(baseline),filtered:stats(filtered),blocked:filtered.audit.regimeBlocked||0,
+          mode:'prospective_research_only'};
+      }
+      if (WALLET.has(c.group) && x.step === H) wallet.set(key, x);
     } catch (e) {
-      row.error = String(e.message || e) || 'no data';
+      let failure = null;
+      try { failure = read(pair, 'error'); } catch (_) { /* optional download detail */ }
+      row.error = failure?.error || String(e.message || e) || 'no data';
       errors.push({pair, id: c.id, error:row.error});
       delete row.fwd; delete row.status; delete row.nominated;
       retain(row, key);
     }
+    row.trade_analysis = tradeAnalysis(row.trade_history || row.last_good?.trade_history || []);
     strategies.push(row);
   }
   // free this coin's candles: only the wallet groups' recipes keep references to theirs
@@ -332,8 +386,10 @@ for (const g of [...new Set(strategies.map((s) => s.group))].sort()) {
   const members = strategies.filter((s) => s.group === g);
   if (WALLET.has(g)) {
     const list = members.map((s) => wallet.get(entryKey(s))).filter(Boolean);
-    const start = Math.max(...members.map((s) => hourOf(s.frozen)));
-    const out = {members: members.length, usable: list.length, from: new Date(start).toISOString()};
+    const hourlyMembers = members.filter(s => s.strategy !== 'atlas_frozen');
+    const start = Math.max(...(hourlyMembers.length ? hourlyMembers : members).map((s) => hourOf(s.frozen)));
+    const out = {members: members.length, usable: members.filter(s=>!s.error).length, pooled_members: list.length,
+      standalone_15m: members.filter(s=>s.strategy==='atlas_frozen').length, from: new Date(start).toISOString()};
     const end = Math.min(...list.map(x => x.meta.end));
     if (list.length && end > start) {
       try {
@@ -398,7 +454,35 @@ const pipeline = {rule: RULE, counts: count, classes: CLASS, monthly, after: aft
   nominated: strategies.filter((r) => r.status === 'выдвинут').sort((a, b) => Date.parse(a.nominated || 0) - Date.parse(b.nominated || 0))
     .map((r) => r.id + '|' + r.pair)};
 
-const out = {generated: new Date().toISOString(), end: new Date(END).toISOString(), created: inv.created, benchmark: BENCH,
+// Aggregate the attribution of each frozen record. Cohorts count virtual trades, not
+// statistically independent samples (the same underlying market may be represented many times).
+const attribution = {current:{},retained:{}};
+for (const r of strategies) {
+  const target=attribution[r.error?'retained':'current'];
+  for (const [key,b] of Object.entries(r.trade_analysis)) {
+    for (const name of [key,'group:'+r.group+':'+key,'strategy:'+r.strategy+':'+key,'coin:'+r.coin+':'+key]) {
+      const agg=target[name] ||= {n:0,wins:0,losses:0,gp:0,gl:0,net:0,gross:0,fees:0,funding:0};
+      for (const field of Object.keys(agg)) agg[field]+=b[field];
+    }
+  }
+}
+for (const target of Object.values(attribution)) for(const b of Object.values(target)) b.pf=b.gl>0?r2(b.gp/b.gl):null;
+const experiments=strategies.filter(r=>r.regime_test && !r.error).map(r=>r.regime_test);
+const regime_summary={recipes:experiments.length,baseline_closed:0,filtered_closed:0,blocked:0,
+  mean_return_delta:null,improved:0,worsened:0};
+let delta=0;
+for(const e of experiments) {
+  regime_summary.baseline_closed+=e.baseline.n; regime_summary.filtered_closed+=e.filtered.n;
+  regime_summary.blocked+=e.blocked; delta+=e.filtered.ret-e.baseline.ret;
+  regime_summary.improved+=+(e.filtered.ret>e.baseline.ret); regime_summary.worsened+=+(e.filtered.ret<e.baseline.ret);
+}
+if(experiments.length) regime_summary.mean_return_delta=r2(delta/experiments.length);
+const coverage = {total:strategies.length,current:strategies.filter(r=>!r.error).length,
+  stale:strategies.filter(r=>r.error && r.last_good).length,never_covered:strategies.filter(r=>r.error&&!r.last_good).length,
+  current_closed:strategies.reduce((n,r)=>n+(r.fwd?.n||0),0),
+  retained_closed:strategies.reduce((n,r)=>n+(r.error?r.last_good?.fwd?.n||0:0),0)};
+const out = {coverage, attribution, regime_summary, regime_policy:{id:'btc-24h-168h-v1',from:new Date(REGIME_START).toISOString(),mode:'research_only'},
+  generated: new Date().toISOString(), end: new Date(END).toISOString(), created: inv.created, benchmark: BENCH,
   method: 'Frozen recipes, native Bybit candles and funding, hourly execution of research/stability/scorecard.js; each alone at 1x from its freeze hour; groups A–C one wallet, equal shares, 1x; group D summed over its recipes; open positions valued at the last closed hour.',
   groups, pipeline, strategies, errors};
 fs.mkdirSync(OUT, {recursive: true});

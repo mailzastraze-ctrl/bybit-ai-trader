@@ -204,3 +204,38 @@ def test_inventory_endpoint_rejects_stale_shards(tmp_path):
                           capture_output=True, text=True, cwd=ROOT)
     assert proc.returncode != 0 and "endpoint differs from inventory" in proc.stderr
     assert not (out / "state.json").exists()
+
+
+def test_atlas_uses_quarter_hour_execution_without_hourly_wallet_mix(tmp_path):
+    st, _, _, frozen, end = _work(tmp_path)
+    inv_path = tmp_path / "inventory.json"
+    inv = json.loads(inv_path.read_text())
+    pair = "AAA/USDT:USDT"
+    prefix = tmp_path / "native" / "AAA_USDT_USDT__"
+    meta_path = Path(str(prefix) + "meta.json")
+    meta = json.loads(meta_path.read_text())
+    step = H // 4
+    times = list(range(meta["launch"] // step * step, end, step))
+    n = len(times)
+    bars = {"t": times, "o": [100.] * n, "h": [101.] * n, "l": [99.] * n,
+            "c": [100.] * n, "v": [1.] * n}
+    signal = [False] * n
+    signal[times.index(frozen + step) - 1] = True
+    Path(str(prefix) + "15m.json").write_text(json.dumps(bars))
+    Path(str(prefix) + "atlas-test-atlas.json").write_text(json.dumps(
+        {"t": times, "sig": signal, "side": -1, "atr": [1.] * n}))
+    meta["coverage"]["15m"] = {"usable": True}
+    meta_path.write_text(json.dumps(meta))
+    row = {**inv["pairs"][pair][0], "id": "atlas-test", "group": "C", "strategy": "atlas_frozen",
+           "timeframe": "15m", "exits": {"sl": 5, "tp": 1, "tr": 0, "hold": 2}}
+    inv["pairs"][pair].append(row)
+    inv_path.write_text(json.dumps(inv))
+    out = tmp_path / "atlas"
+    subprocess.run(["node", str(ROOT / "research/shadow-book/shadow.js"), str(tmp_path), str(out)],
+                   check=True, capture_output=True, text=True, cwd=ROOT)
+    after = json.loads((out / "state.json").read_text())
+    atlas = next(x for x in after["strategies"] if x["id"] == "atlas-test")
+    assert atlas["trade_history"][0]["entry"] == frozen + step
+    assert atlas["trade_history"][0]["exit"] == frozen + 3 * step
+    assert after["groups"]["C"]["usable"] == 1 and after["groups"]["C"]["pooled_members"] == 0
+    assert after["groups"]["A"] == st["groups"]["A"]

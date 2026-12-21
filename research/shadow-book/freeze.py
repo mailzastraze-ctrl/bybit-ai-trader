@@ -102,8 +102,14 @@ def group_c(frozen):
     out = []
     for pair, sid in doc["approved"].items():
         r = next((c for c in doc["coins"].get(pair, []) if c["id"] == sid), None)
-        if not r or r.get("family") == "atlas_frozen" or r["timeframe"] not in REPLAYABLE:
-            continue  # Atlas' 45m recipe has no twin in the hourly replay (research/atlas measures it)
+        if not r:
+            continue
+        if r.get("family") == "atlas_frozen":
+            # Atlas uses exact 15m execution, full 45m frames and native quote turnover.
+            r = {**r, "strategy": "atlas_frozen", "timeframe": "15m",
+                 "exits": {**r["exits"], "tp": r["exits"]["tp_atr"] / r["exits"]["sl"]}}
+        elif r["timeframe"] not in REPLAYABLE:
+            continue
         out.append(recipe({**r, "pair": pair}, "C", len(out) + 1, frozen, {}))
     return out
 
@@ -121,6 +127,16 @@ if __name__ == "__main__":
                           sum(e["group"] == "D" for e in book["entries"]))
             book["entries"] += add
             print("group D (queue):", len(add), "new entries frozen at", frozen)
+            continue
+        if g == "C":
+            # Append newly approved recipes prospectively, never move an existing freeze.
+            taken = {(e["id"], e["pair"]) for e in book["entries"] if e["group"] == "C"}
+            rank = max((e["rank"] for e in book["entries"] if e["group"] == "C"), default=0)
+            add = [e for e in group_c(frozen) if (e["id"], e["pair"]) not in taken]
+            for i, e in enumerate(add, rank + 1):
+                e["rank"] = i
+            book["entries"] += add
+            print("group C:", len(add), "new recipes frozen at", frozen)
             continue
         if g in have:
             print("group", g, "already frozen – skipped")

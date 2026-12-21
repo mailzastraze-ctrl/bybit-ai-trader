@@ -74,3 +74,22 @@ def test_funding_revisions_and_missing_overlap_are_rejected():
         sd.funding_rows(Relay([(start, .001), (start + H, .003)]), "AAAUSDT", start, start + 2 * H, seed)
     with pytest.raises(ValueError, match="overlap"):
         sd.funding_rows(Relay([(start + 2 * H, .004)]), "AAAUSDT", start, start + 3 * H, seed)
+
+
+def test_targeted_repair_does_not_invent_missing_candles(tmp_path):
+    import json
+
+    from aitrader.research import universe as U
+    step = H
+    pair = "AAA/USDT:USDT"
+    times = [100 * D, 100 * D + 2 * step]
+    p = sd.file(tmp_path, pair, "1h")
+    p.write_text(json.dumps({"t": times, **{k: [1., 1.] for k in "ohlcv"}}))
+    class Klines:
+        def get(self, _, params):
+            assert params["start"] == params["end"] == times[0] + step
+            return {"list": [[str(params["start"]), "1", "2", "1", "2", "3", "4"]]}
+    U.TIMEFRAMES["1h"] = 60
+    sd.repair_gaps(Klines(), {"pair": pair, "symbol": "AAAUSDT"}, "1h", tmp_path, times[-1] + step)
+    assert sd.valid_series(sd.load(p), step, times[-1] + step)
+    assert sd.load(p)["c"] == [1., 2., 1.]
