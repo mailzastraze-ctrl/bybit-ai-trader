@@ -44,7 +44,7 @@ def main(src, dst):
         if cov.get("delisted"):
             w(f"Делистинг: {cov['delisted']} замороженных рецептов архивированы отдельно "
               f"({cov['delisted_complete']} подтверждены до окончания торгов, "
-              f"{cov['delisted_closed']} закрытых сделок; {cov['delisted_settlement_pending']} "
+              f"{cov['delisted_closed']} сохранённых закрытых сделок; {cov['delisted']-cov['delisted_complete']} архивов неполны; расчёт неизвестен. Из подтверждённых {cov['delisted_settlement_pending']} "
               "открытых позиций требуют фактической расчётной цены контракта). "
               "Они не участвуют в отборе; прибыль по незавершённому расчёту не считается.")
         w("")

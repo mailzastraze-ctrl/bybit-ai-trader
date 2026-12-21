@@ -22,6 +22,7 @@ on:
       - 'research/shadow-book/data.py'
       - 'research/shadow-book/delistings.json'
       - 'research/shadow-book/publish.py'
+      - 'research/shadow-book/compact.py'
   workflow_dispatch:
     inputs:
       recover_run:
@@ -47,7 +48,9 @@ jobs:
         with:
           ref: main
       - name: Publication regression checks
-        run: python3 research/shadow-book/publish.py --self-test
+        run: |
+          python3 research/shadow-book/publish.py --self-test
+          python3 research/shadow-book/compact.py --self-test
       - name: Recover an unpublished forward record
         env:
           GH_TOKEN: ${{ github.token }}
@@ -150,10 +153,16 @@ jobs:
           def ok(p):
               pre = "work/native/" + p.replace("/", "_").replace(":", "_") + "__"
               tfs = {c["timeframe"] for c in inv[p]} | {"1h"}
+              terminal = doc.get("delistings", {}).get(p, {})
+              expected = min(doc["end"], terminal.get("end", doc["end"]))
+              try:
+                  error = json.loads(pathlib.Path(pre + "error.json").read_text())
+                  if terminal and expected == terminal.get("end") and error.get("terminal_blocked") == terminal and error.get("end") == expected:
+                      return True
+              except (OSError, ValueError, TypeError):
+                  pass
               try:
                   meta = json.loads(pathlib.Path(pre + "meta.json").read_text())
-                  terminal = doc.get("delistings", {}).get(p, {})
-                  expected = min(doc["end"], terminal.get("end", doc["end"]))
                   return (meta["end"] == expected and pathlib.Path(pre + "funding.json").exists()
                           and all(meta["coverage"].get(tf, {}).get("usable") and pathlib.Path(pre + tf + ".json").exists() for tf in tfs))
               except (OSError, ValueError, KeyError, TypeError):

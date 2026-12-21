@@ -217,6 +217,16 @@ def atlas_signals(folder, pair, recipe):
         "t": data["t"], "sig": sig["sig"].astype(bool).tolist(), "side": r.side,
         "atr": [float(a) if math.isfinite(a) else None for a in sig["atr"]]})
 
+def is_terminal_blocked(marker, terminal, end):
+    return bool(terminal and isinstance(marker, dict) and
+                marker.get("terminal_blocked") == terminal and marker.get("end") == end)
+
+
+def is_permanent_tier_refusal(exc, terminal):
+    return bool(terminal and isinstance(exc, RuntimeError) and
+                "10001" in str(exc) and "symbol is closed or invalid" in str(exc).lower())
+
+
 def fetch(shard, n):
     from aitrader.research import universe as U
 
@@ -240,6 +250,10 @@ def fetch(shard, n):
             terminal = None
         end = terminal["end"] if terminal else current_end
         try:
+            blocked = load(file(folder, pair, "error"))
+            if is_terminal_blocked(blocked, terminal, end):
+                print("ARCHIVE INCOMPLETE (permanent risk-tier refusal)", pair, terminal["at"], flush=True)
+                continue
             # A fully verified terminal archive is immutable; retry only
             # missing data, never ask the exchange for post-delisting bars.
             prior = load(file(folder, pair, "meta"))
@@ -295,7 +309,15 @@ def fetch(shard, n):
             if not valid_funding(funding, launch, end):
                 raise ValueError("incomplete funding")
             U._write_series(file(folder, pair, "funding"), funding)
-            tiers = relay.get("/v5/market/risk-limit", {"category": "linear", "symbol": symbol}).get("list", [])
+            try:
+                tiers = relay.get("/v5/market/risk-limit", {"category": "linear", "symbol": symbol}).get("list", [])
+            except RuntimeError as exc:
+                # Only a documented delisting + exact permanent Bybit refusal is terminal.
+                # Do not invent margin tiers; keep the previous verified ledger.
+                if is_permanent_tier_refusal(exc, terminal):
+                    U._write_series(file(folder, pair, "error"), {
+                        "pair": pair, "error": str(exc), "end": end, "terminal_blocked": terminal})
+                raise
             tiers = sorted([[float(x["riskLimitValue"]), float(x["maintenanceMargin"]) * 100, float(x["maxLeverage"])]
                             for x in tiers if x.get("symbol") == symbol])
             if not tiers:
@@ -311,6 +333,9 @@ def fetch(shard, n):
         except Exception as exc:
             print("DATA FAIL", pair, str(exc), flush=True)
             error = {"pair": pair, "error": str(exc), "end": end}
+            marker = load(file(folder, pair, "error"))
+            if is_terminal_blocked(marker, terminal, end):
+                error["terminal_blocked"] = terminal
             err.write_text(json.dumps(error))
             U._write_series(file(folder, pair, "error"), error)
             # Never allow metadata from a previous run to masquerade as current.

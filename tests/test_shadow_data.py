@@ -139,3 +139,17 @@ def test_atlas_missing_first_bar_is_not_silently_accepted(tmp_path):
 
     with pytest.raises(ValueError, match="incomplete"):
         sd.atlas_candles(Klines(), {"pair": pair, "symbol": "SOLUSDT", "launch": start}, tmp_path, start + 2 * H)
+
+
+def test_permanent_delisting_refusal_only_for_exact_registered_cutoff():
+    terminal = {"end": 123, "at": "cutoff", "source": "announcement"}
+    exc = RuntimeError("bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid")
+    assert sd.is_permanent_tier_refusal(exc, terminal)
+    assert not sd.is_permanent_tier_refusal(exc, None)
+    assert not sd.is_permanent_tier_refusal(RuntimeError("timeout"), terminal)
+    assert not sd.is_permanent_tier_refusal(ValueError(str(exc)), terminal)
+    marker = {"end": 123, "terminal_blocked": terminal}
+    assert sd.is_terminal_blocked(marker, terminal, 123)
+    assert not sd.is_terminal_blocked(marker, terminal, 124)
+    assert not sd.is_terminal_blocked(marker, {**terminal, "source": "new"}, 123)
+    assert not sd.is_terminal_blocked(marker, None, 123)

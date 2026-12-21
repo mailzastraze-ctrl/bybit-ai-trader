@@ -63,7 +63,7 @@ function setTab(t) {
   slow();
   renderAll();
 }
-document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => setTab(b.dataset.t));
+document.querySelectorAll("#tabs button").forEach((b) => b.onclick = () => { setTab(b.dataset.t); window.scrollTo(0, 0); });
 $("#openLab")?.addEventListener("click", () => { setTab("lab"); window.scrollTo(0, 0); });
 
 // ---------------------------------------------------------------------------- шапка + KPI
@@ -74,8 +74,10 @@ function renderHeader() {
   else chip("#chBot", ov.bot_up ? "good live" : "crit", ov.bot_up ? "Бот онлайн · Bybit Demo" : "Бот не отвечает");
   chip("#chLab", ...(window.Autolab?.badge?.() || ["", "Автолаб"]));
   const ks = ov.kill_switch, paused = ov.entries_paused;
-  chip("#chRisk", ks ? "crit" : paused ? "warn" : "good", ks ? "Аварийный стоп" : paused ? "Входы на паузе" : "Риск в норме");
-  if (S.updated) $("#updClock").textContent = `обновлено ${S.updated.toLocaleTimeString("ru-RU", {timeZone: "Europe/Oslo"})}`;
+  const unknown = S.err || !S.ov || !ov.bot_up || typeof paused !== "boolean";
+  chip("#chRisk", ks ? "crit" : unknown ? "warn" : paused ? "warn" : "good",
+    ks ? "Аварийный стоп" : unknown ? "Защита: нет данных" : paused ? "Входы на паузе" : "Входы разрешены");
+  if (S.updated) $("#updClock").textContent = `обновлено ${S.updated.toLocaleTimeString("ru-RU", {timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone})}`;
 }
 function kpi(label, value, sub, k = "") { return `<div class="kpi"><div class="l">${esc(label)}</div><div class="v num ${k}">${value}</div><div class="s">${sub}</div></div>`; }
 function renderKpis() {
@@ -136,7 +138,7 @@ function renderDemoNow() {
   const {rows = []} = book;
   const occupied = new Set(rows.filter((r) => r.position).map((r) => r.pair));
   const sizing = book.funding_mode === "equal_margin" && book.pairs > 0
-    ? `<div class="conote">На новый вход 1/${book.pairs} капитала (${nf(100 * book.margin_fraction, 1)}%) в марже при плече до ${nf(book.target_leverage, 1)}×` +
+    ? `<div class="conote">Лимит маржи на новый вход: 1/${book.pairs} капитала (${nf(100 * book.margin_fraction, 1)}%) при плече до ${nf(book.target_leverage, 1)}×` +
       (book.target_margin == null ? "" : ` · маржа около ${usd(book.target_margin, 0)} · номинал до ${usd(book.target_notional, 0)}`) +
       `.</div>` : "";
   el.innerHTML = rows.length ? `<div class="scroll"><table class="demo-roster"><thead><tr><th>Монета</th><th>Стратегия</th><th>Новые входы</th><th>Позиция</th></tr></thead><tbody>` +
@@ -241,7 +243,7 @@ function renderBrief() {
       ${ov.demo_book?.open_positions == null ? "Данные об открытых позициях недоступны." : `Открыто позиций ${ov.demo_book.open_positions}${open.length ? ` (<span class="${cls(upnl)}">${sgnUsd(upnl)}</span>)` : ""}.`}</p>
     <p>Исследования: ${labLine}; за 7 дней — ${(S.goals?.goals || []).find((g) => g.id === "research")?.value ?? 0} строгих проверок.${auto}</p>
     <p>Главный вопрос «может ли система зарабатывать»: ${fw.verdict === "works" ? "<b class=pos>да, форвард-тест подтвердил</b>" : fw.verdict === "not_working" ? "<b class=neg>пока нет</b>" : `копим данные — ${fw.top?.trades || 0} из ${fw.rules?.final_trades ?? 200} сделок форвард-теста`}.</p>
-    <div class="upd">обновлено ${S.updated ? S.updated.toLocaleTimeString("ru-RU", {timeZone: "Europe/Oslo"}) : "—"}</div>`;
+    <div class="upd">обновлено ${S.updated ? S.updated.toLocaleTimeString("ru-RU", {timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone}) : "—"}</div>`;
   $("#attention").innerHTML = `<div class="t">Требует внимания</div>` + (att.length
     ? att.map(([k, t]) => `<div class="it ${k}">${t}</div>`).join("")
     : `<div class="it good">Ничего — компания работает сама. Можно просто заглядывать.</div>`);

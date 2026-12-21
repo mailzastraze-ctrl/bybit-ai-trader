@@ -95,6 +95,8 @@ def publish(candidate, message):
     state = (candidate / "state.json").read_bytes()
     report = (candidate / "REPORT.md").read_bytes()
     new = json.loads(state)
+    from compact import build
+    compact = (json.dumps(build(new), ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
     if not report.strip():
         raise ValueError("empty report")
     git("config", "user.name", "shadow-book")
@@ -106,7 +108,8 @@ def publish(candidate, message):
         validate(load(ROOT / "book.json"), old, new)
         (ROOT / "state.json").write_bytes(state)
         (ROOT / "REPORT.md").write_bytes(report)
-        git("add", str(ROOT / "state.json"), str(ROOT / "REPORT.md"))
+        (ROOT / "compact.json").write_bytes(compact)
+        git("add", str(ROOT / "state.json"), str(ROOT / "REPORT.md"), str(ROOT / "compact.json"))
         if git("diff", "--cached", "--quiet", check=False).returncode == 0:
             print("Already published")
             return

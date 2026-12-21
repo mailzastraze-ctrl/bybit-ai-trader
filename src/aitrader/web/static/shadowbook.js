@@ -7,7 +7,8 @@
 // истории и контроль), список «Выдвинуты», самопроверка по месяцам, фильтры по статусу и поиск по монете.
 (() => {
   const RAW = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/main/research/shadow-book/";
-  const X = {book: null, st: null, at: 0, sig: "", group: "", status: "", q: "", limit: 100, open: new Set(), sort: {col: 6, dir: -1}, fetchFailed: false, loading: false};
+  const pageSize = () => matchMedia("(max-width:680px)").matches ? 20 : 100;
+  const X = {book: null, st: null, at: 0, sig: "", group: "", status: "", q: "", limit: pageSize(), open: new Set(), sort: {col: 6, dir: -1}, fetchFailed: false, loading: false};
   const SORT_KEY = "pult.shadow.global-sort.v1";
   try {
     const s = JSON.parse(localStorage.getItem(SORT_KEY));
@@ -27,7 +28,7 @@
   const WHY = {end: "открыта", tp: "цель", stop: "стоп", "signal/time": "сигнал или время", liq: "ликвидация"};
   const GROUP = {A: ["50 лучших по всей истории", "good"], B: ["25 лучших по последнему году", "blue"], C: ["состав демо, виртуально", "off"],
     "D+": ["весь пул: кандидаты по истории", "good"], "D−": ["весь пул: контроль", "off"]};
-  const STATUS = [["", "все"], ["выдвинут", "выдвинуты"], ["в тени", "в тени"], ["отсеян", "отсеяны"], ["контроль", "контроль"], ["в составе", "в составе"]];
+  const STATUS = [["", "актуальные"], ["выдвинут", "выдвинуты"], ["в тени", "в тени"], ["отсеян", "отсеяны"], ["контроль", "контроль"], ["в составе", "в составе"], ["archive", "архив / нет данных"]];
   const f1 = (v) => v == null || isNaN(v) ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toLocaleString("ru-RU", {maximumFractionDigits: 1, minimumFractionDigits: 1}) + " %";
   const n2 = (v) => v == null || isNaN(v) ? "—" : (+v).toLocaleString("ru-RU", {maximumFractionDigits: 2});
   const sg = (v) => v > 0 ? "pos" : v < 0 ? "neg" : "";
@@ -36,7 +37,8 @@
   const stTone = (s) => s === "выдвинут" ? "good" : s === "отсеян" ? "bad" : s === "в составе" ? "blue" : "off";
 
   async function load(force) {
-    if (!force && !onTab("overview")) return;
+    if (document.hidden || (!force && !onTab("overview"))) return;
+    if (!force && X.fetchFailed && Date.now() - X.at < 60000) return;
     if (!force && Date.now() - X.at < 10 * 60e3 && (X.st || X.book)) return render();
     if (X.loading) return;
     X.loading = true;
@@ -83,15 +85,24 @@
     let tr = `<tr class="sb-row" data-k="${esc(k)}"><td>${i + 1}</td><td>${esc(r.group)}</td><td><b>${esc(r.coin)}</b> <span class="dim">${esc(r.timeframe)}</span></td>
       <td class="sb-rule">${esc(r.strategy)} ${esc(JSON.stringify(r.params))}</td>
       <td>${r.status ? pill(r.status, stTone(r.status)) : "—"}${r.rule ? `<div class="dim sb-small">${esc(r.rule)}</div>` : ""}</td>
-      <td class="num ${sg(f.ret)}">${f1(f.ret)}</td><td class="num">${f.n}${f.open ? ` +${f.open}` : ""}</td><td class="num">${n2(f.pf)}</td>
+      <td class="num ${sg(f.ret)}">${f1(f.ret)}</td><td class="num">${f.n ?? "—"}${f.open ? ` +${f.open}` : ""}</td><td class="num">${n2(f.pf)}</td>
       <td class="dim">${f1(e.cagr)} · ${esc(e.blocks || "—")} · ${f1(e.year)}${e.pf != null ? ` · PF ${n2(e.pf)}` : ""}</td></tr>`;
     if (open) {
       const need = r.need ? `Порог выдвижения: PF ≥ ${n2(r.need.pf)}${r.need.dd != null ? `, просадка в тени ≤ ${n2(r.need.dd)} %` : ""}. ` : "";
       const nom = r.nominated ? `Выдвинут ${when(r.nominated)} UTC. ` : r.forward_only ? `Прошёл бы по тени ${when(r.forward_only)} UTC, но правила по истории нет. ` : "";
-      tr += `<tr class="sb-det"><td colspan="9">${esc(nom + need)}Заморожен ${when(r.frozen)} UTC. ${(r.trades || []).length ? r.trades.map((t) => `${when(new Date(t[0]).toISOString())} ${t[2] > 0 ? "лонг" : "шорт"}
+      tr += `<tr class="sb-det"><td colspan="9">${esc(nom + need)}${recordNote(r)}Заморожен ${when(r.frozen)} UTC. ${(r.trades || []).length ? r.trades.map((t) => `${when(new Date(t[0]).toISOString())} ${t[2] > 0 ? "лонг" : "шорт"}
         ${f1(t[3])} (${esc(WHY[t[4]] || t[4])})`).join(" · ") : "сделок ещё не было"}</td></tr>`;
     }
     return tr;
+  }
+  function recordNote(r) {
+    if (!r.error) return "";
+    return esc((r.last_good ? `Последняя проверенная запись: ${when(r.last_good.end)} UTC. ` : "Проверенной записи нет. ") +
+      (r.terminal?.complete ? "Архив завершён. " : r.terminal ? "Архив неполон; расчёт контракта неизвестен. " : "Неактуальная запись. ") + r.error) + " ";
+  }
+  function mobileRow(r) {
+    const f=r.fwd, k=keyOf(r), opened=X.open.has(k);
+    return `<div><button type="button" class="sb-row sb-mobile-row" aria-expanded="${opened}" data-k="${esc(k)}"><span class="sb-mobile-row-top"><b>${esc(r.coin)} · ${esc(r.timeframe)}</b><strong class="${sg(f.ret)}">${f1(f.ret)}</strong></span><small>${esc(r.strategy)} · ${esc(r.status||"—")}</small><span class="sb-mobile-metrics"><span>Закрыто: ${f.n??"—"}${f.open?` · откр. ${f.open}`:""}</span><span>PF ${n2(f.pf)}</span><span>›</span></span></button>${opened?`<div class="sb-mobile-detail">${recordNote(r)}Параметры: ${esc(JSON.stringify(r.params))}<br>Заморожен ${when(r.frozen)} UTC<br>${(r.trades||[]).map(t=>esc(when(new Date(t[0]).toISOString())+" · "+(t[2]>0?"лонг":"шорт")+" · "+f1(t[3])+" · "+(WHY[t[4]]||t[4]))).join("<br>")||"Нет записей о сделках"}</div>`:""}</div>`;
   }
   const HEAD = `<thead><tr><th>#</th><th>Группа</th><th>Монета</th><th>Стратегия</th><th>Статус</th><th>В тени</th><th>Сделок</th><th>PF</th>
     <th>История: в год · кварталы · последний год</th></tr></thead>`;
@@ -112,7 +123,7 @@
     let html = `<h3 class="sb-h">Конвейер кандидатов</h3><div class="dim sb-note">Выдвигается рецепт с правилом по истории (A — вся история,
       B — последний год, D — ваши критерии или «смесь»), когда в тени ≥ ${rr.minTrades} закрытых сделок, доходность в тени выше нуля,
       PF ≥ ${n2(rr.minPf)} и не меньше половины PF истории, просадка в тени не больше ${n2(rr.ddMult)} × просадки истории, а средняя сделка
-      выше нуля с запасом в ${n2(rr.minT)} своей погрешности (на случайных данных такое проходят 2 из 100). Рецепты без правила по
+      выше нуля с запасом в ${n2(rr.minT)} своей погрешности (это порог отбора, не доказательство независимости). Рецепты без правила по
       истории — контрольная группа: по ней видно, сколько «находок» даёт одно везение. Допуск к демо — только вашим словом.</div>
       <div class="sb-counts">${pill("выдвинуто " + (c["выдвинут"] || 0), "good")} ${pill("в тени " + (c["в тени"] || 0), "blue")}
       ${pill("отсеяно " + (c["отсеян"] || 0), "bad")} ${pill("контроль " + ctrl + (c["контроль: прошёл бы по тени"] ? ` (прошли бы по тени ${c["контроль: прошёл бы по тени"]})` : ""), "off")}
@@ -153,20 +164,22 @@
       return html;
     }
     const total = st.strategies.length, ready = st.strategies.filter(r => r.fwd && !r.error).length;
-    const latest = st.end;
+    const latest = st.end, cov=st.coverage||{};
     html += '<div class="dim sb-note">Данные по '+esc(when(latest))+' UTC · актуальных: <b>'+ready+' / '+total+'</b>'
-      +(ready<total ? ' · без новых данных: '+(total-ready) : '')+(X.fetchFailed ? ' · ошибка обновления, показан последний снимок' : '')+'</div>';
+      +(cov.delisted ? ' · архив делистинга: '+cov.delisted+' (неполных '+(cov.delisted-cov.delisted_complete)+')' : '')+(cov.stale||cov.never_covered ? ' · неактуальных: '+((cov.stale||0)+(cov.never_covered||0)) : '')+(X.fetchFailed ? ' · ошибка обновления, показан последний снимок' : '')+'</div>';
     html += tiles(st) + pipeline(st);
     const q = X.q.trim().toUpperCase();
     const inGroup = (r) => !X.group || (X.group === "D+" ? r.group === "D" && r.rule : X.group === "D−" ? r.group === "D" && !r.rule : r.group === X.group);
-    const inStatus = (r) => !X.status || (r.status || "").startsWith(X.status);
-    const rows = sortRows(st.strategies.filter((r) => r.fwd && inGroup(r) && inStatus(r) && (!q || r.coin.toUpperCase().includes(q))), X.sort);
+    const inStatus = (r) => X.status==="archive" ? !!r.error : !r.error && (!X.status || (r.status || "").startsWith(X.status));
+    const rows = sortRows(st.strategies.filter((r) => inGroup(r) && inStatus(r) && (!q || r.coin.toUpperCase().includes(q))).map(r=>r.error?{...r,fwd:r.last_good?.fwd||{},trades:r.last_good?.trades||[]}:r), X.sort);
     html += `<h3 class="sb-h">Все стратегии в тени <span class="dim">${rows.length}</span></h3>
-      <div class="sb-tools"><input class="sb-q" type="search" placeholder="Монета…" value="${esc(X.q)}">
+      <div class="sb-tools"><input class="sb-q" type="search" aria-label="Поиск монеты в тени" placeholder="Монета…" value="${esc(X.q)}">
       ${STATUS.map(([k, t]) => `<button type="button" class="btn sb-st ${X.status === k ? "on" : ""}" data-st="${esc(k)}">${esc(t)}</button>`).join("")}</div>
-      <div class="scroll sb-wrap"><table id="shadowGlobalTable">${globalHead()}<tbody>${rows.slice(0, X.limit).map(row).join("")}</tbody></table></div>
-      ${rows.length > X.limit ? `<button type="button" class="btn sb-more">Показать ещё ${Math.min(100, rows.length - X.limit)} из ${rows.length - X.limit}</button>` : ""}`;
-    const bad = st.strategies.filter((r) => r.error);
+      <select class="sb-mobile-sort" aria-label="Сортировка стратегий">${SORT_LABELS.flatMap((t,i)=>[-1,1].map(dir=>`<option value="${i}:${dir}" ${X.sort.col===i&&X.sort.dir===dir?"selected":""}>${esc(t)} ${dir<0?"↓":"↑"}</option>`)).join("")}</select>
+      <div class="sb-mobile">${rows.slice(0,X.limit).map(mobileRow).join("")||'<div class="empty">Нет стратегий по фильтру</div>'}</div>
+      <div class="scroll sb-wrap sb-global"><table id="shadowGlobalTable">${globalHead()}<tbody>${rows.slice(0, X.limit).map(row).join("")}</tbody></table></div>
+      ${rows.length > X.limit ? `<button type="button" class="btn sb-more">Показать ещё ${Math.min(pageSize(), rows.length - X.limit)} из ${rows.length - X.limit}</button>` : ""}`;
+    const bad = st.strategies.filter((r) => r.error && !r.terminal);
     if (bad.length) html += `<div class="dim sb-note">Без данных (${bad.length}): ${[...new Set(bad.map((r) => r.coin))].slice(0, 40).map(esc).join(", ")}</div>`;
     const other = (st.errors || []).filter((e) => !e.id);
     if (other.length) html += `<div class="dim sb-note">Ошибки данных: ${other.map((e) => esc(`${e.pair || "?"}: ${e.error || ""}`)).join("; ")}</div>`;
@@ -206,22 +219,28 @@
         if (!Number.isInteger(col) || col < 0 || col > 8) return;
         X.sort = {col, dir: X.sort.col === col ? -X.sort.dir : ([0,5,6,7,8].includes(col) ? -1 : 1)};
         try { localStorage.setItem(SORT_KEY,JSON.stringify(X.sort)); } catch(e) { /* no storage */ }
-        X.limit = 100; X.sig = ""; render(); return;
+        X.limit = pageSize(); X.sig = ""; render(); return;
       }
       const g = e.target.closest(".sb-g");
-      if (g) { X.group = X.group === g.dataset.g ? "" : g.dataset.g; X.limit = 100; X.sig = ""; render(); return; }
+      if (g) { X.group = X.group === g.dataset.g ? "" : g.dataset.g; X.limit = pageSize(); X.sig = ""; render(); return; }
       const st = e.target.closest(".sb-st");
-      if (st) { X.status = st.dataset.st; X.limit = 100; X.sig = ""; render(); return; }
-      if (e.target.closest(".sb-more")) { X.limit += 100; X.sig = ""; render(); return; }
+      if (st) { X.status = st.dataset.st; X.limit = pageSize(); X.sig = ""; render(); return; }
+      if (e.target.closest(".sb-more")) { X.limit += pageSize(); X.sig = ""; render(); return; }
       const tr = e.target.closest(".sb-row");
       if (!tr) return;
       const k = tr.dataset.k; X.open.has(k) ? X.open.delete(k) : X.open.add(k); X.sig = ""; render();
     });
     document.addEventListener("input", (e) => {
       if (!e.target.classList.contains("sb-q") || !e.target.closest("#sbook")) return;
-      X.q = e.target.value; X.limit = 100; X.sig = ""; render();
+      X.q = e.target.value; X.limit = pageSize(); X.sig = ""; render();
     });
-    load(true).catch(() => {});
+    document.addEventListener("change",e=>{
+      if(!e.target.classList.contains("sb-mobile-sort"))return;
+      const [col,dir]=e.target.value.split(":").map(Number);
+      X.sort={col,dir};X.limit=pageSize();X.sig="";render();
+      try{localStorage.setItem(SORT_KEY,JSON.stringify(X.sort));}catch(e){}
+    });
+    load(false).catch(() => {});
   }
   window.ShadowBook = {state: () => X.st, sortRows};   // «Лента сделок» (layout.js) читает виртуальные сделки отсюда, без второй загрузки
   setInterval(() => { mount(); load(false).catch(() => {}); }, 3000);
