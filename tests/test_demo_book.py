@@ -24,7 +24,7 @@ def test_equal_margin_uses_unique_pairs_and_reloads_as_assignments_change(tmp_pa
     m.save(path)
     st = AIPortfolio({"aitrader": {"manifest_path": str(path), "stake_mode": "equal_demo_margin", "max_leverage": 2},
                       "runmode": RunMode.LIVE, "exchange": {"demo_trading": True}})
-    monkeypatch.setattr(Trade, "get_open_trades", staticmethod(lambda: []))
+    monkeypatch.setattr(Trade, "get_open_trades", staticmethod(lambda: []), raising=False)
     st.dp = SimpleNamespace(get_analyzed_dataframe=lambda *args: (pd.DataFrame({"atr": [.1], "at:s0": [.1]}), None),
                             market=lambda _: {"info": {"lotSizeFilter": {"maxMktOrderQty": "1000000"}}})
     st.wallets = SimpleNamespace(get_total_stake_amount=lambda: 49_000.)
@@ -120,7 +120,7 @@ def test_demo_tier_limit_uses_mark_price_without_increasing_margin(tmp_path, mon
         quotes.append((symbol, rate, lev))
         return max_notional / lev
 
-    monkeypatch.setattr(Trade, "get_open_trades", staticmethod(lambda: []))
+    monkeypatch.setattr(Trade, "get_open_trades", staticmethod(lambda: []), raising=False)
     st.dp = SimpleNamespace(get_analyzed_dataframe=lambda *_: (pd.DataFrame({"atr": [0.000001], "at:s0": [0.000001]}), None),
                             market=lambda _: {"info": {"lotSizeFilter": {"maxMktOrderQty": "100000000"}}},
                             ticker=lambda _: {"info": {"markPrice": str(mark)}},
@@ -185,7 +185,7 @@ def test_equal_demo_leverage_keeps_liquidation_beyond_the_stop(tmp_path, monkeyp
                       "runmode": RunMode.LIVE, "exchange": {"demo_trading": True}})
     st.wallets = SimpleNamespace(get_total_stake_amount=lambda: 60_000.)
     sl = float(get_family("trend_ema").normalize({})["sl_atr"])
-    monkeypatch.setattr(Trade, "get_open_trades", staticmethod(lambda: []))
+    monkeypatch.setattr(Trade, "get_open_trades", staticmethod(lambda: []), raising=False)
 
     def entry(atr, price=100.0, max_leverage=25.0):
         st.dp = SimpleNamespace(get_analyzed_dataframe=lambda *args:

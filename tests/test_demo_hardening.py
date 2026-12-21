@@ -25,7 +25,7 @@ def test_market_quantity_cap_and_risk_budget(tmp_path, monkeypatch):
     market = {"info": {"lotSizeFilter": {"maxMktOrderQty": "50000", "qtyStep": "1"}}}
     st.dp = SimpleNamespace(market=lambda p: market, get_analyzed_dataframe=lambda p, tf:
                             (pd.DataFrame({"at:mnt": [.01], "atr": [.01]}), None))
-    monkeypatch.setattr(Trade, "get_open_trades", staticmethod(lambda: []))
+    monkeypatch.setattr(Trade, "get_open_trades", staticmethod(lambda: []), raising=False)
     now = datetime(2026, 12, 21, tzinfo=UTC)
     stake = st.custom_stake_amount(pair, now, 1., 1., None, 100000., 7., "mnt", "short")
     assert 0 < stake * 7 <= 49000
@@ -33,7 +33,7 @@ def test_market_quantity_cap_and_risk_budget(tmp_path, monkeypatch):
     assert not st.confirm_trade_entry(pair, "limit", 181619, 1., "GTC", now, "mnt", "short")
     monkeypatch.setattr(Trade, "get_open_trades", staticmethod(lambda: [
         SimpleNamespace(pair="OTHER", is_short=True, open_rate=1., amount=100000.,
-                        stake_amount=100000., leverage=1., stop_loss=1.05)]))
+                        stake_amount=100000., leverage=1., stop_loss=1.05)]), raising=False)
     assert st.custom_stake_amount(pair, now, 1., 1., None, 100000., 7., "mnt", "short") == 0
     assert not st.confirm_trade_entry(pair, "limit", 1., 1., "GTC", now, "mnt", "short")
     st.dp.market = lambda p: None
