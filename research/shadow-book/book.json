@@ -125666,6 +125666,36 @@
     "blend": false,
     "level": "red"
    }
+  },
+  {
+   "id": "atlas-sol-eff8-v1",
+   "pair": "SOL/USDT:USDT",
+   "strategy": "atlas_frozen",
+   "timeframe": "15m",
+   "params": {
+    "frame": 45,
+    "period": 8,
+    "level": 0.46,
+    "side": "short",
+    "filters": [
+     [
+      "flow_low",
+      64,
+      0.65
+     ]
+    ]
+   },
+   "exits": {
+    "sl": 5.7,
+    "tp_atr": 5.4,
+    "tr": 0,
+    "hold": 75,
+    "tp": 0.9473684210526316
+   },
+   "group": "C",
+   "rank": 11,
+   "frozen": "2026-12-21T16:00:00Z",
+   "evidence": {}
   }
  ]
 }
