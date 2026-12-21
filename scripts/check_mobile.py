@@ -13,7 +13,7 @@ with sync_playwright() as p:
  for width in (375,390,430,1440):
   context=browser.new_context(viewport={"width":width,"height":844},is_mobile=width<700,has_touch=width<700)
   page=context.new_page(); errs=[]; requests=[]
-  page.on('pageerror',lambda e:errs.append(str(e)))
+  page.on('pageerror',lambda e:errs.append(e.stack or str(e)))
   def route(r):
    url=r.request.url;requests.append(url)
    if url.startswith('http://demo.test/static/'):
@@ -24,7 +24,7 @@ with sync_playwright() as p:
    if 'shadow-book/state.json' in url:return r.fulfill(body=state,content_type='application/json',headers={'Access-Control-Allow-Origin':'*'})
    if '/api/overview' in url:return r.fulfill(json=ov)
    if '/api/trade-audit' in url:return r.fulfill(json=audit)
-   return r.fulfill(json={},headers={'Access-Control-Allow-Origin':'*'})
+   return r.fulfill(status=404,json={'error':'unavailable in fixture'},headers={'Access-Control-Allow-Origin':'*'})
   page.route('**/*',route)
   page.goto('http://demo.test/',wait_until='domcontentloaded')
   page.wait_for_timeout(3500)

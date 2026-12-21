@@ -25,7 +25,7 @@
   }
   function nowCard() {
     const c = X.r?.now;
-    if (!c) return `<div class="empty">Данные ещё собираются (первый прогон context.yml).</div>`;
+    if (!c || !Array.isArray(c.coins)) return `<div class="empty">Данные ещё собираются (первый прогон context.yml).</div>`;
     const tile = (k, v, s) => `<div class="od-t"><span class="dim">${k}</span><b>${v}</b>${s ? `<span class="dim">${s}</span>` : ""}</div>`;
     return `<div class="od-tiles">${tile("Индекс страха и жадности", u(c.fng, 0), esc(c.fng_note || ""))}
       ${tile("DVOL BTC (ожидаемая волатильность)", u(c.dvol), c.dvol_z != null ? `к своим 90 дням: ${n(c.dvol_z)}` : "")}
