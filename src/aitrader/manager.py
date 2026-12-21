@@ -8,7 +8,17 @@ import os
 import threading
 import time
 
-from aitrader import context, memguard, observe, readiness, reconcile, selftest, storage, trade_audit, tradfi
+from aitrader import (
+    context,
+    memguard,
+    observe,
+    readiness,
+    reconcile,
+    selftest,
+    storage,
+    trade_audit,
+    tradfi,
+)
 from aitrader.ftclient import FtClient
 from aitrader.learner import Learner
 from aitrader.lifecycle import Lifecycle

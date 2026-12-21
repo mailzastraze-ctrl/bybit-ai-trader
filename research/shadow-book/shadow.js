@@ -454,11 +454,34 @@ const pipeline = {rule: RULE, counts: count, classes: CLASS, monthly, after: aft
   nominated: strategies.filter((r) => r.status === 'выдвинут').sort((a, b) => Date.parse(a.nominated || 0) - Date.parse(b.nominated || 0))
     .map((r) => r.id + '|' + r.pair)};
 
+// Aggregate the attribution of each frozen record. Cohorts count virtual trades, not
+// statistically independent samples (the same underlying market may be represented many times).
+const attribution = {current:{},retained:{}};
+for (const r of strategies) {
+  const target=attribution[r.error?'retained':'current'];
+  for (const [key,b] of Object.entries(r.trade_analysis)) {
+    for (const name of [key,'group:'+r.group+':'+key,'strategy:'+r.strategy+':'+key,'coin:'+r.coin+':'+key]) {
+      const agg=target[name] ||= {n:0,wins:0,losses:0,gp:0,gl:0,net:0,gross:0,fees:0,funding:0};
+      for (const field of Object.keys(agg)) agg[field]+=b[field];
+    }
+  }
+}
+for (const target of Object.values(attribution)) for(const b of Object.values(target)) b.pf=b.gl>0?r2(b.gp/b.gl):null;
+const experiments=strategies.filter(r=>r.regime_test && !r.error).map(r=>r.regime_test);
+const regime_summary={recipes:experiments.length,baseline_closed:0,filtered_closed:0,blocked:0,
+  mean_return_delta:null,improved:0,worsened:0};
+let delta=0;
+for(const e of experiments) {
+  regime_summary.baseline_closed+=e.baseline.n; regime_summary.filtered_closed+=e.filtered.n;
+  regime_summary.blocked+=e.blocked; delta+=e.filtered.ret-e.baseline.ret;
+  regime_summary.improved+=+(e.filtered.ret>e.baseline.ret); regime_summary.worsened+=+(e.filtered.ret<e.baseline.ret);
+}
+if(experiments.length) regime_summary.mean_return_delta=r2(delta/experiments.length);
 const coverage = {total:strategies.length,current:strategies.filter(r=>!r.error).length,
   stale:strategies.filter(r=>r.error && r.last_good).length,never_covered:strategies.filter(r=>r.error&&!r.last_good).length,
   current_closed:strategies.reduce((n,r)=>n+(r.fwd?.n||0),0),
   retained_closed:strategies.reduce((n,r)=>n+(r.error?r.last_good?.fwd?.n||0:0),0)};
-const out = {coverage, regime_policy:{id:'btc-24h-168h-v1',from:new Date(REGIME_START).toISOString(),mode:'research_only'},
+const out = {coverage, attribution, regime_summary, regime_policy:{id:'btc-24h-168h-v1',from:new Date(REGIME_START).toISOString(),mode:'research_only'},
   generated: new Date().toISOString(), end: new Date(END).toISOString(), created: inv.created, benchmark: BENCH,
   method: 'Frozen recipes, native Bybit candles and funding, hourly execution of research/stability/scorecard.js; each alone at 1x from its freeze hour; groups A–C one wallet, equal shares, 1x; group D summed over its recipes; open positions valued at the last closed hour.',
   groups, pipeline, strategies, errors};

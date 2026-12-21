@@ -27,9 +27,9 @@ from freqtrade.strategy import (
     stoploss_from_absolute,
 )
 
+from aitrader import demo_risk, reconcile, tradfi
 from aitrader import indicators as ta
 from aitrader import oi as oimod
-from aitrader import demo_risk, reconcile, tradfi
 from aitrader.families import (
     EXIT_PARAMS,
     MARKET_PAIR,

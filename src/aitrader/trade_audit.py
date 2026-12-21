@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
+from datetime import timedelta
 
 from aitrader import reconcile
 from aitrader.util import iso, parse_dt, utcnow
@@ -133,6 +134,18 @@ def update(reg, ft, now=None) -> dict:
             pass
     rows = reg.q("SELECT * FROM live_trades ORDER BY trade_id")
     results = {str(r["trade_id"]): audit(r, btc, old.get(str(r["trade_id"]))) for r in rows}
+    ledger = reg.kv_get("sigcheck_ledger") or {}
+    matched = defaultdict(list)
+    for key, v in ledger.items():
+        if isinstance(v, dict) and v.get("v") == "taken":
+            matched[(v.get("pair"), v.get("tag"), key.rsplit("|", 1)[-1])].append(parse_dt(v.get("close")))
+    for tid, r in results.items():
+        opened = parse_dt(r["open"])
+        matches = [t for t in matched[(r["pair"], reconcile.strategy_of(r["strategy"]), r["side"])]
+                   if opened and t and t - timedelta(minutes=1) <= opened <= t + timedelta(minutes=40)]
+        previous = old.get(tid) or {}
+        r["entry_signal_evidence"] = (iso(max(matches)) if matches else previous.get("entry_signal_evidence"))
+        r["entry_signal_status"] = "matched" if r["entry_signal_evidence"] else "unverified"
     prospective = [r for r in results.values() if r["evidence"] == "prospective" and r["filter_would_skip"] is not None]
     out = {"ts": iso(now), "policy": POLICY, "policy_start": POLICY_START, "trades": results,
            "summary": summarize(list(results.values())), "prospective": {

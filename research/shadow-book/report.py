@@ -115,6 +115,26 @@ def main(src, dst):
             w(f"- Для сравнения — контроль, прошедший только по тени (без правила по истории): {fo['n']}, в среднем {pct(fo['mean'])}, "
               f"лучше контроля {num(fo.get('beat'))} %. Если выдвинутые не лучше этой строки, история при отборе ничего не добавляет.")
     w("")
+    attr = (s.get("attribution") or {}).get("current") or {}
+    if attr:
+        w("## Разбор закрытых сделок")
+        w("")
+        w("Сделки разных рецептов могут дублировать один рыночный эпизод; суммы — результаты "
+          "самостоятельных виртуальных кошельков, не результат одного портфеля.")
+        w("")
+        w("| Сегмент | Закрыто | Прибыльных | Убыточных | PF | Чистый P/L USDT | Комиссии | Funding |")
+        w("|---|---:|---:|---:|---:|---:|---:|---:|")
+        for key in sorted(k for k in attr if k == "all" or k.startswith(("side:", "exit:", "regime:", "side_regime:"))):
+            b = attr[key]
+            w(f"| {key} | {b['n']} | {b['wins']} | {b['losses']} | {num(b['pf'])} | "
+              f"{b['net']:.2f} | {b['fees']:.2f} | {b['funding']:.2f} |")
+        exp = s.get("regime_summary") or {}
+        w("")
+        w(f"Проспективная проверка режима: {exp.get('recipes', 0)} рецептов; "
+          f"закрытых сделок контроль {exp.get('baseline_closed', 0)}, фильтр {exp.get('filtered_closed', 0)}; "
+          f"отклонено входов {exp.get('blocked', 0)}; средняя разница доходности в п.п. "
+          f"{num(exp.get('mean_return_delta'))}. Не считать копии независимыми наблюдениями.")
+        w("")
     w("## Лучшие в тени")
     w("")
     best = sorted((r for r in rows if r.get("group") != "D" or r.get("rule")), key=lambda r: -(r["fwd"]["ret"]))
