@@ -59,7 +59,7 @@ body.t-home #mobileOverview {display:none}
   .mobile-action {display:flex;justify-content:space-between;align-items:center;gap:5px;min-height:44px;width:100%;text-align:left;white-space:normal}
   .mobile-action span {color:var(--accent-text);font-size:18px}
   .mobile-evidence summary {min-height:44px;display:flex;align-items:center}
-  .card {padding:13px;overflow-x:hidden}
+  .card {padding:13px;overflow-x:auto}
   .card h2 {font-size:16px;min-height:28px}
   .card-about {grid-template-columns:minmax(0,1fr);font-size:12px;padding:8px}
   .card-about dt {display:none}

@@ -68,6 +68,7 @@
     const b=e.target.closest("[data-jump]");if(!b)return;
     setTab("overview");setTimeout(()=>jump(b.dataset.jump),50);
   });
+  window.ShadowCompact = {state: () => snapshot};
   setInterval(()=>{draw();load();},2000);
   draw();load();
 })();

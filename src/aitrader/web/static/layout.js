@@ -197,9 +197,9 @@
     const rows = [];
     const coin = (p) => String(p || "").split("/")[0];
     for (const t of S.ov?.open_trades || []) rows.push({t: Date.parse(t.open_date), src: "demo", open: true,
-      what: `${coin(t.pair)} · ${t.is_short ? "шорт" : "лонг"} · ${UI.method(t.enter_tag, t.enter_tag || "")}`, res: +t.profit_abs, unit: "$"});
+      what: `${coin(t.pair)} · ${t.is_short ? "шорт" : "лонг"} · ${UI.method(t.enter_tag, t.enter_tag || "")}`, res: t.profit_abs==null?null:+t.profit_abs, unit: "$"});
     for (const t of S.trades?.closed || []) rows.push({t: Date.parse(t.close_date), src: "demo", open: false,
-      what: `${coin(t.pair)} · ${t.is_short ? "шорт" : "лонг"} · ${UI.method(t.sleeve_id, t.sleeve_id || "")}`, res: +t.profit_abs, unit: "$"});
+      what: `${coin(t.pair)} · ${t.is_short ? "шорт" : "лонг"} · ${UI.method(t.sleeve_id, t.sleeve_id || "")}`, res: t.profit_abs==null?null:+t.profit_abs, unit: "$"});
     const st = window.ShadowBook?.state?.();
     for (const r of st?.strategies || []) for (const x of r.trades || []) {
       const open = x[4] === "end";
@@ -207,7 +207,7 @@
         what: `${r.coin || coin(r.pair)} ${r.timeframe || ""} · ${x[2] > 0 ? "лонг" : "шорт"} · ${r.strategy || ""} ${JSON.stringify(r.params || {}).replace(/["{}]/g, "").replace(/,/g, " ").slice(0, 40)} · группа ${r.group}`,
         res: +x[3], unit: "%"});
     }
-    const sig = JSON.stringify([F.f, rows.length, S.ov?.open_trades?.length, S.trades?.closed?.[0]?.close_date, st?.generated]);
+    const sig = JSON.stringify([F.f, rows.length, S.ov?.open_trades?.map(t=>[t.trade_id,t.profit_abs]), S.trades?.closed?.[0]?.close_date, st?.generated]);
     if (sig === F.sig) return;
     F.sig = sig;
     const show = rows.filter((r) => isFinite(r.t) && (F.f === "all" || (F.f === "open" ? r.open : r.src === F.f)))
@@ -216,7 +216,7 @@
     const sub = document.getElementById("feedSub");
     if (sub) sub.textContent = `демо ${nd} · тень ${ns}${st?.generated ? ` · тень обновлена ${new Date(st.generated).toLocaleString("ru-RU", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"})}` : ""}`;
     const when = (t) => new Date(t).toLocaleString("ru-RU", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
-    const val = (r) => r.unit === "$" ? (r.res > 0 ? "+" : r.res < 0 ? "−" : "") + Math.abs(r.res).toLocaleString("ru-RU", {maximumFractionDigits: 0}) + " $"
+    const val = (r) => r.res==null||!Number.isFinite(r.res) ? "—" : r.unit === "$" ? (r.res > 0 ? "+" : r.res < 0 ? "−" : "") + Math.abs(r.res).toLocaleString("ru-RU", {maximumFractionDigits: 0}) + " $"
       : (r.res > 0 ? "+" : r.res < 0 ? "−" : "") + Math.abs(r.res).toLocaleString("ru-RU", {maximumFractionDigits: 2}) + " %";
     el.innerHTML = show.length ? `<div class="feed">${show.map((r) => `<div class="feed-row"><span class="when">${when(r.t)}</span>
       <span class="src ${r.src}">${r.src === "demo" ? "демо" : "тень"}</span><span class="what" title="${esc(r.what)}">${esc(r.what)}</span>
