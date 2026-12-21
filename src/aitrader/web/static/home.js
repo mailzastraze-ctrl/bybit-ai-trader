@@ -21,9 +21,13 @@
     render();
   }
 
+  function shadowSummary() {
+    const current = window.ShadowCompact?.state?.();
+    return current ? {...current, recipes: current.coverage?.current} : {};
+  }
   function hero() {
-    const d = S.ov?.company?.demo || {}, book = S.ov?.demo_book || {}, sh = H.r?.shadow || {}, c = sh.counts || {};
-    const total = (d.closed_pnl ?? 0) + (d.open_pnl ?? 0);
+    const d = S.ov?.company?.demo || {}, book = S.ov?.demo_book || {}, sh = shadowSummary(), c = sh.counts || {};
+    const total = d.closed_pnl == null || d.open_pnl == null ? null : d.closed_pnl + d.open_pnl;
     const kpi = (k, v, small, cls = "") => `<div class="hm-kpi"><span>${k}</span><b class="${cls}">${v}</b>${small ? `<small>${small}</small>` : ""}</div>`;
     return `<div class="hm-hero">
       <div class="hm-kicker">AI Trader · исследовательская торговая компания · Bybit Demo</div>
@@ -32,17 +36,17 @@
         вперёд без денег. Лучшие торгуют на демо. Реальные деньги — только после ворот с порогами, записанными заранее.</p>
       <div class="hm-formula">преимущество: E[r − издержки | правило] &gt; 0 · доказательство: вне выборки → вперёд по времени → с поправкой на число проверок</div>
       <div class="hm-kpis">
-        ${kpi("Результат демо", usd(S.ov ? total : null), d.since ? `с ${day(d.since)} · закрытые ${usd(d.closed_pnl)}` : "", sg(total))}
+        ${kpi("Результат демо", usd(total), d.since ? `с ${day(d.since)} · закрытые ${usd(d.closed_pnl)}` : "", sg(total))}
         ${kpi("Закрыто сделок", nfx(d.closed), d.closed ? `${d.wins} в плюс · доля ${nfx((d.win_rate || 0) * 100, 0)} %` : "")}
         ${kpi("Профит-фактор", d.pf == null ? "—" : nfx(d.pf, 2), "прибыль / убыток")}
         ${kpi("Стратегий в торговле", nfx(book.strategies), book.open_positions != null ? `открыто позиций: ${book.open_positions}` : "")}
         ${kpi("Рецептов в тени", nfx(sh.recipes), sh.generated ? `запись вперёд · ${day(sh.end)}` : "ждёт данных")}
-        ${kpi("Выдвинуто тенью", nfx(c["выдвинут"] || 0), `в тени ${nfx(c["в тени"])} · контроль ${nfx(c["контроль"])}`)}
+        ${kpi("Выдвинуто тенью", nfx(sh.generated ? (c["выдвинут"] || 0) : null), `в тени ${nfx(c["в тени"])} · контроль ${nfx(c["контроль"])}`)}
       </div></div>`;
   }
 
   function stages() {
-    const d = S.ov?.company?.demo || {}, book = S.ov?.demo_book || {}, r = H.r || {}, pool = r.pool || {}, sh = r.shadow || {};
+    const d = S.ov?.company?.demo || {}, book = S.ov?.demo_book || {}, r = H.r || {}, pool = r.pool || {}, sh = shadowSummary();
     const c = sh.counts || {}, seq = r.sequential || {}, null40 = (seq.table || []).find((x) => x.world === "без преимущества, с издержками" && x.trades === 40);
     const al = window.Autolab?.badge?.() || ["", "Автолаб"];
     const st = (i, tone, title, big, math, plain, tab, go) => `<div class="hm-stage ${tone}" data-go="${tab}">
@@ -58,16 +62,16 @@
       ${st(3, "done", "Карта стабильности", `${nfx(pool.candidate)}<small>по критериям · «смесь» ${nfx(pool.blend)}</small>`,
         "3-месячные блоки: доля в плюсе, PF, просадка; правило «смесь»",
         "Один плохой квартал после хорошего года — шум; три минусовых подряд — угасание.", "exp", "Эксперименты")}
-      ${st(4, "", "Тень", `${nfx(sh.recipes)}<small>рецептов торгуют вперёд</small>`,
+      ${st(4, "", "Тень", `${nfx(sh.recipes)}<small>актуальных рецептов</small>`,
         "запись с часа заморозки · 1x · свечи и фандинг Bybit · контрольная группа",
-        "Единственная честная проверка — время вперёд, без денег и без подгонки.", "overview", "Торговля")}
-      ${st(5, (c["выдвинут"] || 0) ? "" : "wait", "Выдвижение", `${nfx(c["выдвинут"] || 0)}<small>выдвинуто · строгий список рядом</small>`,
+        "Проспективная проверка без денег; зависимые рецепты не считаются независимыми испытаниями.", "overview", "Торговля")}
+      ${st(5, (c["выдвинут"] || 0) ? "" : "wait", "Выдвижение", `${nfx(sh.generated ? (c["выдвинут"] || 0) : null)}<small>выдвинуто · строгий список рядом</small>`,
         "≥ 10 сделок, PF ≥ max(1,2; ½·PF), t ≥ 1,5 · строго: t ≥ b(n), Роббинс",
         null40 ? `Без преимущества «хоть раз» выдвигается ${nfx(null40.ever, 1)} %, строгий список — ${nfx(null40.list_ever, 1)} %.` : "Проверка правила на случайных рецептах.",
         "overview", "Торговля")}
-      ${st(6, "", "Демо", `${nfx(book.strategies)} × 7x<small>${nfx(d.closed)} сделок · PF ${d.pf == null ? "—" : nfx(d.pf, 2)}</small>`,
-        "1/N кошелька × 7x · стоп всегда ближе ликвидации · состав — только словом владельца",
-        "Живые сделки сверяются с бэктестом: расхождение — ошибка, а не невезение.", "overview", "Торговля")}
+      ${st(6, "", "Демо", `${nfx(book.strategies)} · до 7×<small>${nfx(d.closed)} сделок · PF ${d.pf == null ? "—" : nfx(d.pf, 2)}</small>`,
+        "лимит маржи ≤ 1/N кошелька · целевое плечо до 7× · проверка риска и стопов",
+        "Расхождения с бэктестом проверяются: реальные издержки и ошибки исполнения анализируются отдельно.", "overview", "Торговля")}
       ${st(7, "idle", "Реальные деньги", "закрыто<small>ворота пилота ниже</small>",
         "≥ 120 сделок · PF ≥ 1,3 после поправки · просадка ≤ 10 % при 1x · 8 недель без изменений",
         "Решение — по порогам, записанным заранее, а не по удачной неделе.", "archive", "Архив")}
@@ -106,7 +110,7 @@
         ${g("Совпадение сделок с бэктестом", "сверка", "90 %", 0, false)}
       </div>
       <div class="hm-cal">
-        <div><b>ежедневно</b>тень пересчитывает все рецепты; «Порядки» проверяют правило выдвижения</div>
+        <div><b>ежедневно</b>тень обновляется по целевому графику ежечасно; «Порядки» проверяют правило выдвижения</div>
         <div><b>по вс</b>новые рецепты лабораторий → пул → очередь тени</div>
         <div><b>≈ 14.01.2027</b>первый взгляд на замороженный прогноз «Порядков» (30 дней тени)</div>
         <div><b>≈ 23.02.2027</b>форвард v3: 90 дней записи замороженной книги</div>
@@ -127,7 +131,7 @@
   function render() {
     const el = $("#homeRoot");
     if (!el || !onTab("home")) return;
-    const sig = JSON.stringify([S.ov?.company?.demo, S.ov?.demo_book?.strategies, S.ov?.events?.[0]?.id, H.r?.generated, H.c?.generated, window.Autolab?.badge?.()]);
+    const sig = JSON.stringify([S.ov?.company?.demo, S.ov?.demo_book?.strategies, S.ov?.events?.[0]?.id, H.r?.generated, H.c?.generated, window.ShadowCompact?.state?.()?.generated, window.Autolab?.badge?.()]);
     if (sig === H.sig) return;
     H.sig = sig;
     el.innerHTML = hero() + stages() + `<div class="hm-two">${findings()}<div style="display:grid;gap:14px;align-content:start">${gates()}${now()}</div></div>`;

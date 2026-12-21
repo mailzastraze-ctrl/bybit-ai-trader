@@ -27,14 +27,16 @@
       plain: "Итог системы с первой сделки текущей конфигурации. Ручные закрытия сюда не входят."},
     {sel: "#eqChart", order: 20, math: "equity(t) по часам: закрытые сделки + открытые позиции по рынку",
       plain: "Кривая капитала — откройте график, когда нужно."},
-    {sel: "#demoNow", order: 30, math: "доля = 1/N реализованного кошелька × 7x · плечо ниже, если стоп дальше 1/1,25 ликвидации",
+    {sel: "#demoNow", order: 30, math: "лимит маржи ≤ 1/N кошелька · целевое плечо до 7× · дополнительные ограничения риска и количества",
       plain: "Кто торгует сейчас и где открыты позиции."},
     {sel: "#ctxNow", order: 35, math: "фандинг (знак = кто платит) · доля счетов в лонгах · ΔOI сутки/неделя · σ(сутки)/σ(30 дн.) · индекс страха · DVOL",
       plain: "В каком рынке сейчас торгуют наши монеты: перегрета ли толпа, растут ли позиции. Наблюдение, торговля — строго по правилам."},
     {sel: "#positions", order: 40, math: "нереализованный PnL · стоп на бирже · время в позиции",
-      plain: "У каждой позиции есть стоп на бирже; без стопа загорается красный флаг."},
+      plain: "Защитный стоп проверяется; отсутствие подтверждения — повод для проверки."},
     {sel: "#feed", order: 45, math: "события «вход / выход»: демо (деньги, 7x) и тень (1x, без денег)",
       plain: "Всё, что происходило, — одним списком, новые сверху."},
+    {sel: "#shadowCompact", order: 46},
+    {sel: "#tradeAudit", order: 47},
     {sel: "#sbook", order: 50, math: "запись вперёд с часа заморозки · выдвижение: n ≥ 10, PF ≥ max(1,2; ½·PF), t ≥ 1,5",
       plain: "Весь пул торгует виртуально; контрольная группа показывает, добавляет ли история что-то к удаче.", fold: true},
     {sel: "#sleeves", order: 60, math: "n сделок и Σ PnL по стратегии", plain: "Вклад каждой стратегии.", fold: true},
@@ -195,9 +197,9 @@
     const rows = [];
     const coin = (p) => String(p || "").split("/")[0];
     for (const t of S.ov?.open_trades || []) rows.push({t: Date.parse(t.open_date), src: "demo", open: true,
-      what: `${coin(t.pair)} · ${t.is_short ? "шорт" : "лонг"} · ${UI.method(t.enter_tag, t.enter_tag || "")}`, res: +t.profit_abs, unit: "$"});
+      what: `${coin(t.pair)} · ${t.is_short ? "шорт" : "лонг"} · ${UI.method(t.enter_tag, t.enter_tag || "")}`, res: t.profit_abs==null?null:+t.profit_abs, unit: "$"});
     for (const t of S.trades?.closed || []) rows.push({t: Date.parse(t.close_date), src: "demo", open: false,
-      what: `${coin(t.pair)} · ${t.is_short ? "шорт" : "лонг"} · ${UI.method(t.sleeve_id, t.sleeve_id || "")}`, res: +t.profit_abs, unit: "$"});
+      what: `${coin(t.pair)} · ${t.is_short ? "шорт" : "лонг"} · ${UI.method(t.sleeve_id, t.sleeve_id || "")}`, res: t.profit_abs==null?null:+t.profit_abs, unit: "$"});
     const st = window.ShadowBook?.state?.();
     for (const r of st?.strategies || []) for (const x of r.trades || []) {
       const open = x[4] === "end";
@@ -205,7 +207,7 @@
         what: `${r.coin || coin(r.pair)} ${r.timeframe || ""} · ${x[2] > 0 ? "лонг" : "шорт"} · ${r.strategy || ""} ${JSON.stringify(r.params || {}).replace(/["{}]/g, "").replace(/,/g, " ").slice(0, 40)} · группа ${r.group}`,
         res: +x[3], unit: "%"});
     }
-    const sig = JSON.stringify([F.f, rows.length, S.ov?.open_trades?.length, S.trades?.closed?.[0]?.close_date, st?.generated]);
+    const sig = JSON.stringify([F.f, rows.length, S.ov?.open_trades?.map(t=>[t.trade_id,t.profit_abs]), S.trades?.closed?.[0]?.close_date, st?.generated]);
     if (sig === F.sig) return;
     F.sig = sig;
     const show = rows.filter((r) => isFinite(r.t) && (F.f === "all" || (F.f === "open" ? r.open : r.src === F.f)))
@@ -214,7 +216,7 @@
     const sub = document.getElementById("feedSub");
     if (sub) sub.textContent = `демо ${nd} · тень ${ns}${st?.generated ? ` · тень обновлена ${new Date(st.generated).toLocaleString("ru-RU", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"})}` : ""}`;
     const when = (t) => new Date(t).toLocaleString("ru-RU", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit"});
-    const val = (r) => r.unit === "$" ? (r.res > 0 ? "+" : r.res < 0 ? "−" : "") + Math.abs(r.res).toLocaleString("ru-RU", {maximumFractionDigits: 0}) + " $"
+    const val = (r) => r.res==null||!Number.isFinite(r.res) ? "—" : r.unit === "$" ? (r.res > 0 ? "+" : r.res < 0 ? "−" : "") + Math.abs(r.res).toLocaleString("ru-RU", {maximumFractionDigits: 0}) + " $"
       : (r.res > 0 ? "+" : r.res < 0 ? "−" : "") + Math.abs(r.res).toLocaleString("ru-RU", {maximumFractionDigits: 2}) + " %";
     el.innerHTML = show.length ? `<div class="feed">${show.map((r) => `<div class="feed-row"><span class="when">${when(r.t)}</span>
       <span class="src ${r.src}">${r.src === "demo" ? "демо" : "тень"}</span><span class="what" title="${esc(r.what)}">${esc(r.what)}</span>

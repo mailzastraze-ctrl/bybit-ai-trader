@@ -25,8 +25,8 @@
       get("research/auto/summary.json"), X.bench || get("screener/auto/bench-results.json"),
       X.replay || get("research/auto/replay-2026-12-11/summary.json"),
     ]);
-    if (s.status === "fulfilled") { X.sum = s.value; X.err = ""; } else X.err = s.reason.message;
-    if (b.status === "fulfilled") X.bench = b.value;
+    if (s.status === "fulfilled" && s.value?.totals && s.value?.learner && Number.isFinite(Date.parse(s.value.updated))) { X.sum = s.value; X.err = ""; } else X.err = s.status === "rejected" ? s.reason.message : "Неполный отчёт Автолаба";
+    if (b.status === "fulfilled" && b.value?.markets && Array.isArray(b.value?.pairs)) X.bench = b.value;
     if (r.status === "fulfilled") X.replay = r.value;
     X.sig = "";
     render();

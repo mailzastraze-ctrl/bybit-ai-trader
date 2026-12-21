@@ -2,20 +2,21 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Trader · Пульт управления</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233987e5'/%3E%3Ctext x='16' y='21' font-size='14' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;600;650;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/theme.css">
 <link rel="stylesheet" href="/static/control.css?v=20261215">
+<link rel="stylesheet" href="/static/mobile.css?v=20261221">
 </head>
 <body class="t-home">
 <header class="app-head">
   <div class="brand"><div class="logo">AI</div><div>AI Trader<small>Bybit Demo</small></div></div>
   <nav class="tabs navlinks" id="tabs">
-    <button data-t="home" class="on">Обзор</button><button data-t="overview">Торговля</button><button data-t="strategies">Стратегии</button>
-    <button data-t="lab">Лаборатория</button><button data-t="exp">Эксперименты</button><button data-t="archive">Архив</button>
+    <button type="button" data-t="home" class="on" aria-label="Обзор"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-full">Обзор</span><span class="nav-short" aria-hidden="true">Обзор</span></button><button type="button" data-t="overview" aria-label="Торговля"><span class="nav-icon" aria-hidden="true">↗</span><span class="nav-full">Торговля</span><span class="nav-short" aria-hidden="true">Демо</span></button><button type="button" data-t="strategies" aria-label="Стратегии"><span class="nav-icon" aria-hidden="true">≡</span><span class="nav-full">Стратегии</span><span class="nav-short" aria-hidden="true">Стратегии</span></button>
+    <button type="button" data-t="lab" aria-label="Лаборатория"><span class="nav-icon" aria-hidden="true">⌕</span><span class="nav-full">Лаборатория</span><span class="nav-short" aria-hidden="true">Поиск</span></button><button type="button" data-t="exp" aria-label="Эксперименты"><span class="nav-icon" aria-hidden="true">∿</span><span class="nav-full">Эксперименты</span><span class="nav-short" aria-hidden="true">Опыты</span></button><button type="button" data-t="archive" aria-label="Архив"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-full">Архив</span><span class="nav-short" aria-hidden="true">Архив</span></button>
   </nav>
   <div class="chips">
     <div class="chip" id="chBot"><i></i><span>Бот</span></div>
@@ -25,6 +26,7 @@
   </div>
 </header>
 <main>
+  <section class="c12" data-tab="home" id="mobileOverview" aria-label="Сводка компании"><div class="empty">Загрузка…</div></section>
   <section class="c12 home" data-tab="home" id="homeRoot"><div class="empty">Загрузка…</div></section>
   <section class="page-intro c12" data-tab="overview">
     <h1>Bybit Demo</h1>
@@ -46,6 +48,15 @@
     <h2>Автолаб сейчас</h2>
     <div id="alOverview"><div class="empty">Загрузка…</div></div>
     <button type="button" class="btn" id="openLab">Открыть Автолаб</button>
+  </section>
+
+  <section class="card c12" data-tab="overview" id="shadowDiagnostics">
+    <h2>Тень · сводка и статистика</h2>
+    <div id="shadowCompact"><div class="empty">Загрузка…</div></div>
+  </section>
+  <section class="card c12" data-tab="overview" id="auditCard">
+    <h2>Аудит закрытых сделок Demo</h2>
+    <div id="tradeAudit"><div class="empty">Загрузка…</div></div>
   </section>
 
   <!-- ======================= СТРАТЕГИИ ======================= -->
@@ -152,19 +163,21 @@
 <script src="/static/chart.js"></script>
 <script src="/static/backtest.js"></script>
 <script src="/static/equity.js"></script>
-<script src="/static/control.js?v=20261215"></script>
+<script src="/static/control.js?v=20261221"></script>
 <script src="/static/eventlab.js?v=20261215"></script>
 <script src="/static/search3.js?v=20261215"></script>
 <script src="/static/flow.js?v=20261215"></script>
 <script src="/static/classic.js?v=20261215"></script>
-<script src="/static/autolab.js?v=20261215"></script>
+<script src="/static/autolab.js?v=20261221"></script>
 <script src="/static/stability.js?v=20261215"></script>
 <script src="/static/patternlab.js?v=20261215"></script>
 <script src="/static/atlas.js?v=20261215"></script>
-<script src="/static/shadowbook.js?v=20261218"></script>
+<script src="/static/shadowbook.js?v=20261221"></script>
 <script src="/static/orders.js?v=20261215b"></script>
-<script src="/static/context.js?v=20261215"></script>
-<script src="/static/home.js?v=20261215b"></script>
-<script src="/static/layout.js?v=20261215b"></script>
+<script src="/static/context.js?v=20261221"></script>
+<script src="/static/home.js?v=20261221"></script>
+<script src="/static/layout.js?v=20261221"></script>
+<script src="/static/mobile.js?v=20261221"></script>
+<script src="/static/tradeaudit.js?v=20261221"></script>
 </body>
 </html>

@@ -1,0 +1,70 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+import json
+from datetime import datetime, timezone
+root=Path('src/aitrader/web/static')
+compact=json.loads(Path('research/shadow-book/compact.json').read_text())
+state=Path('research/shadow-book/state.json').read_text()
+now=datetime.now(timezone.utc).isoformat()
+ov={"bot_up":True,"entries_paused":False,"kill_switch":None,"company":{"demo":{"closed_pnl":-137.34,"open_pnl":12.34,"closed":27,"wins":11,"pf":.76,"open_positions":1,"since":"2026-12-13T00:00:00Z"},"rows":[],"tested":0,"roster_confirmed":True},"demo_book":{"strategies":11,"pairs":11,"open_positions":1,"rows":[{"coin":"MNT","pair":"MNT/USDT:USDT","id":"mnt","method":"MACD + ADX","timeframe":"2h","status":"active","admits_entry":True}]},"open_trades":[],"equity":[]}
+audit={"ts":now,"trades":{"1":{"id":1,"pair":"MNT/USDT:USDT","strategy":"MNT-MACD","side":"long","outcome":"loss","pnl":-12.34,"reason":"stop_loss","close":now,"open":now,"manual":False,"data_complete":True,"entry_signal_status":"matched","exit_fills":2,"initial_r":-1.1,"regime":"bear"},"2":{"id":2,"pair":"BNB/USDT:USDT","strategy":"BNB-MACD","side":"short","outcome":"win","pnl":20.25,"reason":"roi","close":now,"open":now,"manual":False},"3":{"id":3,"pair":"MNT/USDT:USDT","strategy":"manual-123","side":"long","outcome":"loss","pnl":-1,"manual":True,"close":now}}}
+with sync_playwright() as p:
+ browser=p.chromium.launch(args=['--no-sandbox'])
+ for width in (375,390,430,1440):
+  context=browser.new_context(viewport={"width":width,"height":844},is_mobile=width<700,has_touch=width<700)
+  page=context.new_page(); errs=[]; requests=[]
+  page.on('pageerror',lambda e:errs.append(e.stack or str(e)))
+  def route(r):
+   url=r.request.url;requests.append(url)
+   if url.startswith('http://demo.test/static/'):
+    f=root/url.split('/static/')[1].split('?')[0]
+    if f.exists():return r.fulfill(path=str(f),content_type='text/javascript' if f.suffix=='.js' else 'text/css')
+   if url=='http://demo.test/':return r.fulfill(path=str(root/'control.html'),content_type='text/html')
+   if 'compact.json' in url:return r.fulfill(json=compact,headers={'Access-Control-Allow-Origin':'*'})
+   if 'shadow-book/state.json' in url:return r.fulfill(body=state,content_type='application/json',headers={'Access-Control-Allow-Origin':'*'})
+   if '/api/overview' in url:return r.fulfill(json=ov)
+   if '/api/trade-audit' in url:return r.fulfill(json=audit)
+   return r.fulfill(status=404,json={'error':'unavailable in fixture'},headers={'Access-Control-Allow-Origin':'*'})
+  page.route('**/*',route)
+  page.goto('http://demo.test/',wait_until='domcontentloaded')
+  page.wait_for_timeout(3500)
+  assert not any('shadow-book/state.json' in u for u in requests), 'heavy shadow download on home'
+  assert 'Входы разрешены' in page.locator('#chRisk').inner_text()
+  assert page.evaluate('document.documentElement.scrollWidth===innerWidth'), ('home overflow',width)
+  if width<700:
+   assert page.locator('#mobileOverview').is_visible()
+   assert '137,34 USDT' in page.locator('#mobileOverview').inner_text()
+   nav=page.locator('#tabs').bounding_box();assert nav['y']>700 and nav['y']+nav['height']<=845,nav
+   assert page.locator('#tabs button').first.bounding_box()['height']>=44
+   if width==390:page.screenshot(path='mobile-home.png')
+   page.locator('[data-jump="tradeAudit"]').click()
+  else:
+   assert not page.locator('#mobileOverview').is_visible()
+   page.locator('#tabs [data-t=overview]').click()
+  page.locator('#auditRows .audit-row').first.wait_for(timeout=15000)
+  page.locator('#shadowGlobalTable').wait_for(state='attached',timeout=20000)
+  assert page.locator('#auditRows .audit-row').count()==2
+  page.locator('#auditQ').fill('MNT')
+  page.locator('#auditOutcome').select_option('loss')
+  assert page.locator('#auditRows .audit-row').count()==1
+  page.locator('#auditRows summary').click()
+  assert 'Подтверждён журналом' in page.locator('#auditRows').inner_text()
+  assert page.evaluate('document.documentElement.scrollWidth===innerWidth'), ('overview overflow',width)
+  if width==390:
+   page.locator('#auditCard').scroll_into_view_if_needed()
+   page.screenshot(path='mobile-audit.png')
+  # open shadow section, search archived records, ensure visible card & details
+  section=page.locator('section:has(> #sbook)')
+  if 'folded' in section.get_attribute('class'):section.locator('h2').click()
+  page.locator('.sb-st[data-st=archive]').click()
+  page.locator('.sb-q').fill('AIOZ')
+  if width<700:
+   assert page.locator('.sb-mobile-row').count()>0
+   page.locator('.sb-mobile-row').first.click()
+   assert 'Архив неполон' in page.locator('.sb-mobile-detail').first.inner_text()
+   page.locator('.sb-mobile-sort').select_option('2:1')
+  else:assert page.locator('#shadowGlobalTable').is_visible()
+  print(width, 'PASS','page errors:',errs[:5])
+  assert not errs, errs
+  context.close()
+ browser.close()

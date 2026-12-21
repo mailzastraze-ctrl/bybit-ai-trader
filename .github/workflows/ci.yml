@@ -32,3 +32,24 @@ jobs:
         run: |
           docker run --rm -w /app --entrypoint "" aitrader:ci sh -c \
             "freqtrade create-userdir --userdir /tmp/ud && freqtrade list-strategies --userdir /tmp/ud --strategy-path ft/strategies -1 | tee /tmp/s.txt && grep -q AIPortfolio /tmp/s.txt && grep -q FamSqueeze /tmp/s.txt && grep -q FamTsmom /tmp/s.txt && grep -q FamFunding /tmp/s.txt && python -c 'import sys; sys.path.insert(0, \"ft/hyperopts\"); from AIRobustLoss import AIRobustLoss; from freqtrade.optimize.hyperopt import IHyperOptLoss; assert issubclass(AIRobustLoss, IHyperOptLoss); print(\"AIRobustLoss ok\")' && python -c 'import jwt, cryptography; jwt.PyJWKClient; print(\"pyjwt ok\")'"
+
+
+  mobile:
+    name: Mobile control panel (Chromium)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.13"}
+      - run: pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: |
+          python research/shadow-book/compact.py --self-test
+          python research/shadow-book/compact.py research/shadow-book/state.json research/shadow-book/compact.json
+          python scripts/check_mobile.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-screenshots
+          path: mobile-*.png
+          if-no-files-found: ignore
