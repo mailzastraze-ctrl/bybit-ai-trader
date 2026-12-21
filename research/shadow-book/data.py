@@ -8,6 +8,7 @@ import json
 import math
 import os
 import sys
+from datetime import datetime
 from pathlib import Path
 
 H = 3_600_000
@@ -44,8 +45,11 @@ def valid_series(d, step, old_end):
         ts = d["t"]
         return (bool(ts) and ts[0] % step == 0 and ts[-1] + step == old_end // step * step
                 and all(b - a == step for a, b in zip(ts, ts[1:]))
-                and all(len(d[k]) == len(ts) for k in "ohlcv"))
-    except (KeyError, TypeError, IndexError):
+                and all(len(d[k]) == len(ts) for k in "ohlcv")
+                and all(math.isfinite(x) for k in "ohlcv" for x in d[k])
+                and all(lo > 0 and hi >= max(o, c) and lo <= min(o, c) and v >= 0
+                        for o, hi, lo, c, v in zip(*(d[k] for k in "ohlcv"), strict=True)))
+    except (KeyError, TypeError, IndexError, ValueError):
         return False
 
 
@@ -147,6 +151,17 @@ def repair_gaps(relay, coin, tf, folder, end, *, max_requests=30):
         U._write_series(p, U.merge_rows(old, rows, ts[0]))
 
 
+def atlas_anchor(launch, recipes):
+    """Fixed 180-day signal warmup before the earliest frozen Atlas recipe.
+
+    The forward record starts at the freeze, not this anchor. No dates are
+    optimized; 180 days is > 5,700 complete 45m frames for the 96-bar warmup.
+    """
+    frozen = min(int(datetime.fromisoformat(c["frozen"].replace("Z", "+00:00")).timestamp() * 1000)
+                 for c in recipes)
+    return max(launch, (frozen // D - 180) * D)
+
+
 def atlas_candles(relay, coin, folder, end):
     """Native 15m with exact quote turnover. Incremental overlap and closed bars only."""
     from aitrader.research import universe as U
@@ -154,22 +169,36 @@ def atlas_candles(relay, coin, folder, end):
     p = file(folder, coin["pair"], "15m")
     old = load(p)
     ts = old.get("t") or []
-    if len(old.get("q", [])) != len(ts):
+    anchor = coin.get("atlas_anchor", coin["launch"]) // step * step
+    if len(old.get("q", [])) != len(ts) or (ts and ts[0] != anchor):
         old, ts = {}, []
-    start = max(coin["launch"] // step * step, ts[-1] + step if ts else 0)
+    start = max(anchor, ts[-1] + step if ts else 0)
     last = end // step * step - step
     rows = []
+    def page_range(low, high):
+        # Bybit may return application-level 10016 for a range. Split only
+        # that exact range, at most four levels, never synthesize empty bars.
+        def get(lo, hi, depth):
+            try:
+                response = relay.get("/v5/market/kline", {"category": "linear", "symbol": coin["symbol"],
+                                     "interval": "15", "start": lo, "end": hi, "limit": 1000})
+            except RuntimeError as exc:
+                if "10016" not in str(exc) or depth >= 4 or lo == hi:
+                    raise
+                mid = lo + ((hi - lo) // step // 2) * step
+                return get(lo, mid, depth+1) + get(mid+step, hi, depth+1)
+            return [r for r in response.get("list", []) if lo <= int(r[0]) <= hi and len(r) >= 7]
+        return get(low, high, 0)
     while start <= last:
         high = min(start + 999 * step, last)
-        page = relay.get("/v5/market/kline", {"category": "linear", "symbol": coin["symbol"],
-                         "interval": "15", "start": start, "end": high, "limit": 1000})
-        rows.extend(r for r in page.get("list", []) if start <= int(r[0]) <= high and len(r) >= 7)
+        rows.extend(page_range(start, high))
         start = high + step
     quotes = dict(zip(ts, old.get("q", [])))
     quotes.update({int(r[0]): float(r[6]) for r in rows})
-    result = U.merge_rows(old, rows, coin["launch"] // step * step)
+    result = U.merge_rows(old, rows, anchor)
     result["q"] = [quotes[t] for t in result["t"]]
-    if not valid_series(result, step, end) or not all(math.isfinite(q) and q >= 0 for q in result["q"]):
+    if (not valid_series(result, step, end) or result["t"][0] != anchor
+            or not all(math.isfinite(q) and q >= 0 for q in result["q"])):
         raise ValueError("Atlas: incomplete 15m candle/turnover history")
     U._write_series(p, result)
 
@@ -194,7 +223,8 @@ def fetch(shard, n):
     relay = U.Relay(os.environ["LAB_SERVER"], os.environ["GITHUB_RUN_ID"])
     U.TIMEFRAMES.update({"15m": 15, "1h": 60, "1d": 1440})
     inv = json.loads(Path("work/inventory.json").read_text())
-    pairs, full, end = inv["pairs"], set(inv.get("full") or []), inv["end"]
+    pairs, full, current_end = inv["pairs"], set(inv.get("full") or []), inv["end"]
+    delistings = inv.get("delistings", {})
     folder, results = Path("work/native"), Path("work/results")
     folder.mkdir(parents=True, exist_ok=True)
     results.mkdir(parents=True, exist_ok=True)
@@ -205,7 +235,22 @@ def fetch(shard, n):
         prune(folder, {p: pairs[p] for p in mine})
     for pair in mine:
         err = results / (pair.split("/")[0] + ".error.json")
+        terminal = delistings.get(pair)
+        if terminal and terminal["end"] > current_end:
+            terminal = None
+        end = terminal["end"] if terminal else current_end
         try:
+            # A fully verified terminal archive is immutable; retry only
+            # missing data, never ask the exchange for post-delisting bars.
+            prior = load(file(folder, pair, "meta"))
+            if terminal and prior.get("terminal") == terminal and prior.get("end") == end:
+                tfset = {c["timeframe"] for c in pairs[pair]} | {"1h"}
+                if (all(prior["coverage"].get(tf, {}).get("usable")
+                        and valid_series(load(file(folder, pair, tf)), U.TIMEFRAMES[tf]*60_000, end)
+                        for tf in tfset)
+                        and valid_funding(load(file(folder, pair, "funding")), prior["launch"], end)):
+                    print("ARCHIVE OK", pair, terminal["at"], flush=True)
+                    continue
             symbol = pair.split("/")[0] + "USDT"
             rows = relay.get("/v5/market/instruments-info", {"category": "linear", "symbol": symbol}).get("list", [])
             row = next(x for x in rows if x.get("symbol") == symbol and x.get("contractType") == "LinearPerpetual"
@@ -220,9 +265,11 @@ def fetch(shard, n):
             tfset = sorted({c["timeframe"] for c in pairs[pair]} | {"1h"})
             prepare_seed(folder, pair, launch, end, tfset, U.TIMEFRAMES)
             coverage = {}
+            atlas_recipes = [c for c in pairs[pair] if c.get("strategy") == "atlas_frozen"]
+            if atlas_recipes:
+                coin["atlas_anchor"] = atlas_anchor(launch, atlas_recipes)
             for tf in tfset:
                 try:
-                    atlas_recipes = [c for c in pairs[pair] if c.get("strategy") == "atlas_frozen"]
                     if tf == "15m" and atlas_recipes:
                         atlas_candles(relay, coin, folder, end)
                         for recipe in atlas_recipes:
@@ -254,7 +301,9 @@ def fetch(shard, n):
             if not tiers:
                 raise ValueError("missing risk tiers")
             U._write_series(file(folder, pair, "meta"), {"launch": launch, "end": end, "symbol": symbol,
-                            "tiers": tiers, "coverage": coverage, "qty": row.get("lotSizeFilter") or {}})
+                            "tiers": tiers, "coverage": coverage, "qty": row.get("lotSizeFilter") or {},
+                            **({"terminal": terminal} if terminal else {}),
+                            **({"atlas_anchor": coin["atlas_anchor"]} if atlas_recipes else {})})
             err.unlink(missing_ok=True)
             file(folder, pair, "error").unlink(missing_ok=True)
             file(folder, pair, "seed").unlink(missing_ok=True)

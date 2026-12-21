@@ -18,7 +18,7 @@ const index = rows => {
   return m;
 };
 const old = index(published.strategies), fresh = index(replay.strategies);
-const errors = [], unavailable = [], total = {recipes:0, candles:0, signalBars:0, ambiguous:0, blockedPosition:0,
+const errors = [], unavailable = [], archived = [], total = {recipes:0, candles:0, signalBars:0, ambiguous:0, blockedPosition:0,
   insufficientWallet:0, invalidAtr:0, sizeRejected:0, entries:0, closed:0, open:0, endpointEntrySignals:0};
 const expected = new Set(), byTimeframe = {};
 function equal(a,b,label) {
@@ -38,7 +38,7 @@ function reference(pair, recipe, get) {
   const atlas=recipe.strategy==='atlas_frozen', execution=atlas?900000:H, tf=atlas?'15m':'1h';
   const meta=get('meta'), fund=get('funding'), d=get(recipe.timeframe), h=get(tf);
   const iv=recipe.timeframe.endsWith('m')?parseInt(recipe.timeframe)*60000:recipe.timeframe.endsWith('d') ? parseInt(recipe.timeframe)*D : parseInt(recipe.timeframe)*H;
-  const start=Math.ceil(Date.parse(recipe.frozen)/H)*H, end=inv.end;
+  const start=Math.ceil(Date.parse(recipe.frozen)/H)*H, end=inv.delistings?.[pair]?.end <= inv.end ? inv.delistings[pair].end : inv.end;
   if (meta.end!==end || h.t.at(-1)+execution!==end || d.t.at(-1)+iv!==Math.floor(end/iv)*iv)
     throw Error('wrong endpoint');
   if (!meta.coverage[recipe.timeframe]?.usable || !meta.coverage[tf]?.usable) throw Error('coverage');
@@ -156,6 +156,18 @@ for(const [pair, recipes] of Object.entries(inv.pairs)) {
     try {
       const o=old.get(k), n=fresh.get(k);
       if(!o||!n)throw Error('missing published/replayed row');
+      if(o.terminal?.complete) {
+        if(!n.terminal?.complete)throw Error('terminal archive replay unavailable');
+        const a=reference(pair,c,get);
+        equal(a.closed,o.last_good.trade_history,'archived published closed');
+        equal(a.closed,n.last_good.trade_history,'archived replay closed');
+        equal(a.open,o.last_good.open_position||null,'archived published mark');
+        equal(a.open,n.last_good.open_position||null,'archived replay mark');
+        equal(o.last_good.fwd,n.last_good.fwd,'archived forward stats');
+        equal(n.terminal.settlement_pending,Boolean(a.open),'archived settlement pending');
+        archived.push({key:k,closed:a.closed.length,settlement_pending:Boolean(a.open)});
+        continue;
+      }
       if(o.error) {
         // A known unavailable recipe is never certified as a match. Audit it separately.
         // A newly missing previously valid record is still a hard failure below.
@@ -179,8 +191,8 @@ for(const [pair, recipes] of Object.entries(inv.pairs)) {
   }
 }
 if(expected.size!==old.size||expected.size!==fresh.size)errors.push({error:'inventory/state size mismatch'});
-const result={snapshot:published.end,expected:expected.size,matched:total.recipes,unavailable,total,byTimeframe,errors,
+const result={snapshot:published.end,expected:expected.size,matched:total.recipes,archived,unavailable,total,byTimeframe,errors,
   method:'Independent one-position execution using frozen indicator definitions; exact discrete fields and numeric tolerance 1e-10 relative/absolute. Terminal close signals are reported separately, not filled without the next hour.'};
 fs.writeFileSync(outFile,JSON.stringify(result,null,2)+'\n');
 console.log(JSON.stringify({...result,errors:errors.slice(0,10)},null,2));
-if(errors.length || !total.recipes || total.recipes+unavailable.length!==expected.size)process.exitCode=1;
+if(errors.length || !total.recipes || total.recipes+unavailable.length+archived.length!==expected.size)process.exitCode=1;

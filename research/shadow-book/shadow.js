@@ -23,6 +23,10 @@ const inv = JSON.parse(fs.readFileSync(path.join(W, 'inventory.json')));
 const file = (p, k) => path.join(W, 'native', p.replace(/[/:]/g, '_') + '__' + k + '.json');
 const read = (p, k) => JSON.parse(fs.readFileSync(file(p, k)));
 const BENCH = inv.benchmark || 'BTC/USDT:USDT';
+const retirement = pair => {
+  const d = inv.delistings?.[pair];
+  return d && Number.isSafeInteger(d.end) && d.end <= inv.end ? d : null;
+};
 // Keep the last valid record when a data shard fails; never treat it as a current nomination.
 // Frozen-entry identity must match publish.py (IDs may be shared across A/C).
 const entryKey = (r, pair = r.pair) => JSON.stringify([r.id, pair, r.group, r.rank]);
@@ -54,7 +58,7 @@ function checked(p, k) {
   if (!VALID.has(key)) {
     const a = cached(p, k);
     const step = interval(k);
-    VALID.set(key, Number.isFinite(step) && a.t.length > 0 && a.t[0] % step === 0 && ['o','h','l','c','v'].every(f => a[f]?.length === a.t.length) && !a.t.some((t, i) => !Number.isSafeInteger(t) || (i > 0 && t-a.t[i-1] !== step) || ![a.o[i], a.h[i], a.l[i], a.c[i], a.v[i]].every(Number.isFinite) || a.l[i] <= 0 ||
+    VALID.set(key, Number.isFinite(step) && a.t.length > 0 && a.t[0] % step === 0 && ['o','h','l','c','v'].every(f => a[f]?.length === a.t.length) && !a.t.some((t, i) => !Number.isSafeInteger(t) || (i > 0 && t-a.t[i-1] !== step) || ![a.o[i], a.h[i], a.l[i], a.c[i], a.v[i]].every(Number.isFinite) || a.v[i] < 0 || a.l[i] <= 0 ||
       a.h[i] < Math.max(a.o[i], a.c[i]) || a.l[i] > Math.min(a.o[i], a.c[i])));
   }
   if (!VALID.get(key)) throw Error('invalid price');
@@ -64,7 +68,11 @@ function prep(pair, c) {
   const meta = cached(pair, 'meta'), fund = cached(pair, 'funding'), iv = interval(c.timeframe);
   const atlas = c.strategy === 'atlas_frozen', step = atlas ? 900000 : H, executionTf = atlas ? '15m' : '1h';
   if (!Number.isFinite(iv) || !Number.isSafeInteger(meta.end) || meta.end % H !== 0) throw Error('invalid timeframe/end');
-  if (inv.end !== undefined && meta.end !== inv.end) throw Error('stale data: endpoint differs from inventory');
+  const terminal = retirement(pair);
+  const expected = terminal?.end ?? inv.end;
+  if (expected !== undefined && meta.end !== expected) throw Error('stale data: endpoint differs from inventory');
+  if (terminal && (meta.terminal?.end !== terminal.end || meta.terminal?.source !== terminal.source))
+    throw Error('terminal archive metadata mismatch');
   if (!meta.coverage[c.timeframe]?.usable || !meta.coverage[executionTf]?.usable) throw Error('missing timeframe: ' + (meta.coverage[c.timeframe]?.error || meta.coverage[executionTf]?.error || c.timeframe));
   if (!fund.t.length || fund.t[0] > meta.launch + 2 * D || fund.t.at(-1) < meta.end - D) throw Error('funding coverage');
   const d = checked(pair, c.timeframe), h = checked(pair, executionTf);
@@ -95,11 +103,15 @@ function prep(pair, c) {
 // the latest available hour for summaries only; each recipe uses its own verified endpoint
 let END = -Infinity;
 for (const [pair, cs] of Object.entries(inv.pairs)) {
-  if (cs.every((c) => c.strategy === 'benchmark')) continue;
+  if (cs.every((c) => c.strategy === 'benchmark') || retirement(pair)) continue;
   try { const end = read(pair, 'meta').end; if (Number.isSafeInteger(end) && end % H === 0) END = Math.max(END, end); } catch (e) { /* named per recipe below */ }
 }
 let bench = null;
-try { bench = read(BENCH, '1h'); } catch (e) { errors.push({pair: BENCH, error: 'benchmark: ' + e.message}); }
+try {
+  const b = checked(BENCH, '1h');
+  if (inv.end !== undefined && b.t.at(-1) + H !== inv.end) throw Error('stale benchmark endpoint');
+  bench = b;
+} catch (e) { errors.push({pair: BENCH, error: 'benchmark: ' + e.message}); }
 
 // ---------- one wallet, hourly execution (same rules as research/top25-exam/top9-pooled-replay.js) ----------
 // safe: the same position size as the live sizing (1/shares of the wallet × lev), but each entry's leverage lowered
@@ -305,6 +317,8 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
     const start = hourOf(c.frozen), key = entryKey(c, pair);
     const row = {id: c.id, pair, coin: pair.split('/')[0], group: c.group, rank: c.rank, strategy: c.strategy, timeframe: c.timeframe,
       params: c.params, exits: c.exits, frozen: c.frozen, evidence: c.evidence || {}};
+    const terminal = retirement(pair);
+    if (terminal) row.terminal = {...terminal, complete:false};
     try {
       const x = prep(pair, c), end = x.meta.end;
       if (!Number.isFinite(start)) throw Error('invalid freeze');
@@ -328,6 +342,25 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
         pooled.set(key, judge(row, sim));
         series.set(key, days(sim));
       }
+      if (terminal) {
+        // Keep the same priced ledger through the final complete interval.
+        // The exchange settles open positions at its index-based price, not
+        // this contract candle. Never count the mark as a closed trade.
+        row.last_good = {end:row.through, fwd:row.fwd, trades:row.trades,
+          trade_history:row.trade_history, open_position:row.open_position || null,
+          status:'архив: делистинг'};
+        row.terminal.complete = true;
+        row.terminal.settlement_pending = Boolean(row.fwd.open);
+        row.error = 'contract delisted; archived through final tradable interval';
+        row.status = 'архив: делистинг';
+        delete row.fwd; delete row.trades; delete row.trade_history;
+        delete row.open_position; delete row.execution; delete row.nominated; delete row.forward_only;
+        delete row.rule; delete row.judgement;
+        pooled.delete(key); series.delete(key);
+        row.trade_analysis = tradeAnalysis(row.last_good.trade_history);
+        strategies.push(row);
+        continue;
+      }
       usable++;
       const prospectiveStart = Math.max(start, REGIME_START);
       if (end > prospectiveStart && x.first <= prospectiveStart && btcRegime(prospectiveStart) !== 'unknown') {
@@ -344,9 +377,11 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
       let failure = null;
       try { failure = read(pair, 'error'); } catch (_) { /* optional download detail */ }
       row.error = failure?.error || String(e.message || e) || 'no data';
+      if (terminal) row.error = 'terminal archive incomplete: ' + row.error;
       errors.push({pair, id: c.id, error:row.error});
       delete row.fwd; delete row.status; delete row.nominated;
       retain(row, key);
+      if (terminal) row.status = 'архив: делистинг';
     }
     row.trade_analysis = tradeAnalysis(row.trade_history || row.last_good?.trade_history || []);
     strategies.push(row);
@@ -456,9 +491,9 @@ const pipeline = {rule: RULE, counts: count, classes: CLASS, monthly, after: aft
 
 // Aggregate the attribution of each frozen record. Cohorts count virtual trades, not
 // statistically independent samples (the same underlying market may be represented many times).
-const attribution = {current:{},retained:{}};
+const attribution = {current:{},retained:{},delisted:{}};
 for (const r of strategies) {
-  const target=attribution[r.error?'retained':'current'];
+  const target=attribution[r.terminal?'delisted':r.error?'retained':'current'];
   for (const [key,b] of Object.entries(r.trade_analysis)) {
     for (const name of [key,'group:'+r.group+':'+key,'strategy:'+r.strategy+':'+key,'coin:'+r.coin+':'+key]) {
       const agg=target[name] ||= {n:0,wins:0,losses:0,gp:0,gl:0,net:0,gross:0,fees:0,funding:0};
@@ -478,9 +513,14 @@ for(const e of experiments) {
 }
 if(experiments.length) regime_summary.mean_return_delta=r2(delta/experiments.length);
 const coverage = {total:strategies.length,current:strategies.filter(r=>!r.error).length,
-  stale:strategies.filter(r=>r.error && r.last_good).length,never_covered:strategies.filter(r=>r.error&&!r.last_good).length,
+  stale:strategies.filter(r=>r.error && !r.terminal && r.last_good).length,
+  never_covered:strategies.filter(r=>r.error && !r.terminal && !r.last_good).length,
+  delisted:strategies.filter(r=>r.terminal).length,
+  delisted_complete:strategies.filter(r=>r.terminal?.complete).length,
+  delisted_settlement_pending:strategies.filter(r=>r.terminal?.settlement_pending).length,
+  delisted_closed:strategies.reduce((n,r)=>n+(r.terminal?r.last_good?.fwd?.n||0:0),0),
   current_closed:strategies.reduce((n,r)=>n+(r.fwd?.n||0),0),
-  retained_closed:strategies.reduce((n,r)=>n+(r.error?r.last_good?.fwd?.n||0:0),0)};
+  retained_closed:strategies.reduce((n,r)=>n+(r.error&&!r.terminal?r.last_good?.fwd?.n||0:0),0)};
 const out = {coverage, attribution, regime_summary, regime_policy:{id:'btc-24h-168h-v1',from:new Date(REGIME_START).toISOString(),mode:'research_only'},
   generated: new Date().toISOString(), end: new Date(END).toISOString(), created: inv.created, benchmark: BENCH,
   method: 'Frozen recipes, native Bybit candles and funding, hourly execution of research/stability/scorecard.js; each alone at 1x from its freeze hour; groups A–C one wallet, equal shares, 1x; group D summed over its recipes; open positions valued at the last closed hour.',
