@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-22 — Простые контрольные стратегии и фандинг в пульте
+
+New authenticated «Стратегии и фандинг» page under Experiments. Fixed BTC, ETH, SOL, BNB and MNT spot controls use the
+same 360 days, four separate 90-day windows, next-open fills and 1x/2x trading cost scenarios. The separate carry view
+shows contemporaneous spot and perpetual quotes, top-of-book capacity and the cost of four fills. It replays 7/30
+full UTC days using published settlement rates, preceding hourly mark closes and spot/perpetual daily opens, split into
+funding, basis and costs. Public market reads are bounded and cached on demand. Demo execution, admission and storage
+are untouched.
+
 ## 2026-12-15 — «Исполнение выходов»: the stop price of an exit filled in pieces is its first stop piece (report fix)
 
 The first run of #192 (demo-results 49636066747) put the stops of the trades stopped in pieces next to their entries
