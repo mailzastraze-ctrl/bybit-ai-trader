@@ -6,9 +6,10 @@ The two most important properties (ChatGPT's review):
 """
 
 import json
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 
+import pandas as pd
 import pytest
 from test_forward import _FwRunner
 
@@ -75,6 +76,43 @@ def result(rid, v3, freeze=None, score=1.0, **kw):
 
 
 # ---------------------------------------------------------------------------- lab side: daily values
+@pytest.mark.parametrize("hours, closes, expected", [
+    ([0, 4, 8, 12, 16, 20], [100, 101, 102, 103, 104, 105], 6),
+    ([0, 4, 8, 12, 12, 20], [100, 101, 102, 103, 104, 105], 4),
+    ([0, 4, 8, 13, 16, 20], [100, 101, 102, 103, 104, 105], 5),
+    ([0, 4, 8, 12, 16, 20], [100, 101, float("inf"), 103, 104, 105], 5),
+    ([0, 4, 8, 12, 16, 20], [100, 101, 102, 103, 104, 0], 5),
+])
+def test_daily_coverage_means_every_distinct_aligned_finite_slot(tmp_path, monkeypatch, hours, closes, expected):
+    path = tmp_path / "candles.feather"
+    path.touch()
+    local = timezone(timedelta(hours=4))
+    frame = pd.DataFrame({"date": [at(0, hour).astimezone(local) for hour in hours], "close": closes})
+    monkeypatch.setattr(pd, "read_feather", lambda *args, **kwargs: frame)
+    daily = marks.day_candles(path, "4h")
+    assert daily[1] == {day(0): expected}
+    result = marks.v3_record([], at(0, 0).astimezone(local), ["BTC"], {"BTC": daily}, "4h",
+                             at(1, 0).astimezone(local))
+    assert result["from"] == day(0) and result["until"] == day(0)
+    assert result["missing"] == ([] if expected == 6 else [day(0)])
+
+
+def test_an_unknown_close_does_not_invalidate_preceding_observed_values():
+    unknown = trade(0, 2, 104.0) | {"profit_abs": float("nan")}
+    prices = {0: 101, 1: 102, 2: 104}
+    before = rec([unknown], prices, now_day=2)
+    after = rec([unknown], prices, now_day=3)
+    assert before["missing"] == [] and after["missing"] == [day(2)]
+    assert before["values"] == after["values"]
+
+
+def test_absent_universe_and_unsupported_daily_grid_cannot_publish_zero_returns():
+    row = marks.v3_record([], at(0, 0), [], {}, "4h", at(1))
+    assert row["missing"] == [day(0)] and not row["values"]
+    with pytest.raises(ValueError, match="whole UTC day"):
+        marks.v3_record([], at(0, 0), ["BTC"], {}, "1w", at(1))
+
+
 @pytest.mark.parametrize("short,lev", [(False, 1.0), (False, 3.0), (True, 1.0), (True, 3.0)])
 def test_each_day_is_the_liquidation_value_change_and_the_close_reconciles(short, lev):
     t = trade(0, 3, 96.0 if short else 104.0, short=short, lev=lev, amount=2.0)
@@ -198,7 +236,7 @@ def test_the_shadow_record_carries_v3_and_its_provenance(env, tmp_path, monkeypa
             (out / ".last_result.json").write_text(json.dumps({"latest_backtest": "bt.json"}))
             return out
     days = [(now - timedelta(days=k)).date().isoformat() for k in range(8)]
-    monkeypatch.setattr(marks, "day_candles", lambda path: ({d: 101.0 for d in days}, {d: 24 for d in days}))
+    monkeypatch.setattr(marks, "day_candles", lambda path, tf: ({d: 101.0 for d in days}, {d: 24 for d in days}))
     monkeypatch.setenv("GITHUB_SHA", "deadbeef")
     entry = {"id": "x1", "family": "trend_ema", "params": {}, "pairs": ["BTC/USDT:USDT"], "timeframe": "1h",
              "freeze": iso(now - timedelta(days=6)), "score": 1.0}

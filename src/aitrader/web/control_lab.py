@@ -28,7 +28,9 @@ def _cached(key: str, period: int, ttl: int, load) -> dict:
     with _locks[key]:
         previous = _cache.get(key)
         if previous and previous[0] == period and time.monotonic() < previous[1]:
-            return previous[2]
+            expires = previous[2].get("expires_ms")
+            if expires is None or time.time() * 1000 < expires:
+                return previous[2]
         try:
             data = load()
         except lab.DataUnavailable as error:
@@ -112,7 +114,7 @@ def _history(symbol: str, end: int) -> dict:
         marks = pool.submit(_candles, "mark-price-kline", "linear", symbol, "60", lab.HOUR,
                             start=start, end=end - 1, limit=999)
         rates = pool.submit(_funding_rates, symbol, start, end)
-        data = {"available": False, "symbol": symbol, "benchmarks": None, "hedge": {}}
+        data = {"available": False, "symbol": symbol, "benchmarks": None, "hedge": {}, "hedge_errors": {}}
         try:
             spot_bars = spot.result()
         except lab.DataUnavailable as error:
@@ -133,6 +135,7 @@ def _history(symbol: str, end: int) -> dict:
                         spot_bars, perp_bars, mark_bars, funding, end - days * lab.DAY, end,
                     )
                 except lab.DataUnavailable as error:
+                    data["hedge_errors"][str(days)] = error.code
                     log.warning("control lab %s hedge %sd: %s", symbol, days, error)
         data["available"] = bool(data["benchmarks"] or data["hedge"])
         return data

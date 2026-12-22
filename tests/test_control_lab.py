@@ -77,19 +77,28 @@ def test_hedge_has_actual_short_side_funding_basis_and_cost_without_boundary_pay
     spot = {t: lab.Bar(100, 100), END: lab.Bar(110, 110)}
     perp = {t: lab.Bar(101, 101), END: lab.Bar(109, 109)}
     rates = {t: 0.1, t + 8 * lab.HOUR: 0.002, t + 16 * lab.HOUR: -0.001, END: 0.1}
-    marks = {t + 7 * lab.HOUR: lab.Bar(1, 100), t + 15 * lab.HOUR: lab.Bar(1, 120)}
+    marks = {stamp: lab.Bar(100, 100) for stamp in range(t, END, lab.HOUR)}
+    marks[t + 15 * lab.HOUR] = lab.Bar(100, 120)
     result = lab.replay_hedge(spot, perp, marks, rates, t, END)
     fees, slip = 210 * (lab.SPOT_FEE + lab.PERP_FEE), 420 * lab.SLIP
     actual_funding = 100 * 0.002 - 120 * 0.001
     assert result["payments"] == 2
+    assert result["mark_hours"] == 24
+    assert result["max_mark_rise"] == pytest.approx(120 / 101 - 1)
     assert result["positive_payments"] == 1
     assert result["funding"] == pytest.approx(actual_funding / 201)
     assert result["basis"] == pytest.approx(2 / 201)
     assert result["return"] == pytest.approx((actual_funding + 2 - fees - slip) / 201)
     assert result["stress_return"] < result["return"]
-    del marks[t + 7 * lab.HOUR]
-    with pytest.raises(lab.DataUnavailable, match="missing settlement"):
+    # No funding event needs this candle, but its absence invalidates the margin path.
+    del marks[t + 3 * lab.HOUR]
+    with pytest.raises(lab.DataUnavailable, match="incomplete hourly mark") as missing:
         lab.replay_hedge(spot, perp, marks, rates, t, END)
+    assert missing.value.code == "mark_gap"
+    marks[t + 3 * lab.HOUR] = lab.Bar(100, 100, 202)
+    with pytest.raises(lab.DataUnavailable, match="exhaust 1x collateral") as exhausted:
+        lab.replay_hedge(spot, perp, marks, rates, t, END)
+    assert exhausted.value.code == "margin_exhausted"
     del rates[t + 8 * lab.HOUR]
     with pytest.raises(lab.DataUnavailable, match="funding gap"):
         lab.replay_hedge(spot, perp, marks, rates, t, END)
@@ -102,6 +111,31 @@ def test_daily_parser_does_not_silently_repair_duplicates_or_nonfinite_close():
     candle[-1] = "NaN"
     with pytest.raises(lab.DataUnavailable, match="non-finite"):
         lab.bars_from_rows([candle], lab.DAY)
+    candle[-1] = "102"
+    with pytest.raises(lab.DataUnavailable, match="inconsistent OHLC"):
+        lab.bars_from_rows([candle], lab.DAY)
+
+
+def test_ticker_cache_refreshes_at_the_snapshot_expiry_even_with_ttl_left(monkeypatch):
+    pytest.importorskip("fastapi")
+    from aitrader.web import control_lab as routes
+
+    monkeypatch.setattr(routes, "_cache", {})
+    clock = [100.0]
+    monkeypatch.setattr(routes.time, "monotonic", lambda: clock[0])
+    monkeypatch.setattr(routes.time, "time", lambda: clock[0])
+    calls = []
+
+    def load():
+        calls.append(clock[0])
+        return {"available": True, "expires_ms": (clock[0] + 10) * 1000}
+
+    assert routes._cached("tickers", 0, 60, load)["expires_ms"] == 110_000
+    clock[0] = 109.0
+    assert routes._cached("tickers", 0, 60, load)["expires_ms"] == 110_000
+    clock[0] = 110.0
+    assert routes._cached("tickers", 0, 60, load)["expires_ms"] == 120_000
+    assert calls == [100.0, 110.0]
 
 
 def test_lab_routes_require_auth_and_reject_untracked_assets(monkeypatch):

@@ -22,6 +22,10 @@ CONTROLS = ("hold", "momentum", "reversion")
 class DataUnavailable(ValueError):
     """Missing, stale or inconsistent public market data."""
 
+    def __init__(self, message: str, code: str = "incomplete"):
+        super().__init__(message)
+        self.code = code
+
 
 def number(raw: object) -> float:
     try:
@@ -44,6 +48,7 @@ def positive(raw: object) -> float:
 class Bar:
     open: float
     close: float
+    high: float | None = None
 
 
 def bars_from_rows(rows: list, step: int) -> dict[int, Bar]:
@@ -53,11 +58,14 @@ def bars_from_rows(rows: list, step: int) -> dict[int, Bar]:
             raise DataUnavailable("malformed kline")
         try:
             stamp = int(row[0])
-        except (TypeError, ValueError) as error:
+        except (TypeError, ValueError, OverflowError) as error:
             raise DataUnavailable("invalid kline timestamp") from error
         if stamp <= 0 or stamp % step or stamp in bars:
             raise DataUnavailable("invalid or duplicate kline timestamp")
-        bars[stamp] = Bar(positive(row[1]), positive(row[4]))
+        opening, high, low, closing = (positive(raw) for raw in row[1:5])
+        if not low <= min(opening, closing) <= max(opening, closing) <= high:
+            raise DataUnavailable("inconsistent OHLC prices")
+        bars[stamp] = Bar(opening, closing, high)
     return bars
 
 
@@ -183,22 +191,36 @@ def replay_hedge(
     The mark is approximated by the close of the hour preceding each settlement.
     Boundary payments are excluded because the simulated entry/exit uses that instant.
     """
+    if start % HOUR or end % HOUR or end <= start:
+        raise DataUnavailable("invalid hedge time window")
     stamps = sorted(t for t in rates if start < t < end)
     timeline = [start, *stamps, end]
-    if not stamps or any(b - a > 12 * HOUR for a, b in zip(timeline, timeline[1:], strict=False)):
+    if (not stamps or any(t % HOUR for t in stamps)
+            or any(b - a > 12 * HOUR for a, b in zip(timeline, timeline[1:], strict=False))):
         raise DataUnavailable("funding gap exceeds 12 hours")
+    expected = range(start, end, HOUR)
+    missing = sum(t not in mark for t in expected)
+    if missing:
+        raise DataUnavailable(f"incomplete hourly mark history ({missing} missing)", "mark_gap")
     try:
         so, sc = spot[start].open, spot[end].open
         po, pc = perp[start].open, perp[end].open
-        funding = sum(mark[t - HOUR].close * rates[t] for t in stamps)
+        funding = sum(mark[t - HOUR].close * number(rates[t]) for t in stamps)
     except KeyError as error:
         raise DataUnavailable("missing settlement mark or boundary price") from error
+    maximum_mark = max(mark[t].high if mark[t].high is not None else max(mark[t].open, mark[t].close)
+                       for t in expected)
+    # A fully collateralized short loses its initial collateral by 2× the executed entry.
+    # This is an upper bound on liquidation, not the venue's trigger (maintenance moves it closer).
+    if maximum_mark >= 2 * po * (1 - 2 * SLIP):
+        raise DataUnavailable("short can exhaust 1x collateral on the observed mark path", "margin_exhausted")
     basis = (sc - so) + (po - pc)
     fees = (so + sc) * SPOT_FEE + (po + pc) * PERP_FEE
     slippage = (so + sc + po + pc) * SLIP
     capital = so + po
     return {
-        "start_ms": start, "end_ms": end, "payments": len(stamps),
+        "start_ms": start, "end_ms": end, "payments": len(stamps), "mark_hours": len(expected),
+        "max_mark_rise": maximum_mark / po - 1,
         "positive_payments": sum(rates[t] > 0 for t in stamps),
         "funding": funding / capital, "basis": basis / capital,
         "fees": fees / capital, "slippage": slippage / capital,

@@ -51,7 +51,7 @@ def _v3(s: Settings, e: dict, trades: list[dict], freeze, now) -> dict | None:
     try:
         tf = e.get("timeframe") or s.research.timeframe
         pairs = sorted(set(e.get("pairs") or []) | {t.get("pair") for t in trades if t.get("pair")})
-        candles = {p: c for p in pairs if (c := marks.day_candles(pair_file(s, p, tf)))}
+        candles = {p: c for p in pairs if (c := marks.day_candles(pair_file(s, p, tf), tf))}
         return marks.v3_record(trades, freeze, e.get("pairs") or pairs, candles, tf, now)
     except Exception as ex:  # noqa: BLE001 – the v3 record must never break the v2 forward test
         log.warning("forward v3 record %s failed: %s", e.get("id"), ex)
