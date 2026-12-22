@@ -1,6 +1,6 @@
 # «Поиск v3» — selection exam and market-wide grid
 
-Updated 2026-12-21T03:13:33Z. Protocol `research/search3/protocol.json` (hash `6542844a8e26`). Research only: nothing here trades.
+Updated 2026-12-22T03:23:47Z. Protocol `research/search3/protocol.json` (hash `6542844a8e26`). Research only: nothing here trades.
 
 ## Step 0 — data inventory
 
@@ -57,6 +57,7 @@ Updated 2026-12-21T03:13:33Z. Protocol `research/search3/protocol.json` (hash `6
 | 2026-10-20 | 213 | 479 |
 | 2026-11-10 | 219 | 480 |
 | 2026-12-01 | 225 | 482 |
+| 2026-12-22 | 223 | 477 |
 
 ## Stage 1 — selection exam (the frozen universe screen every 21 days)
 
@@ -100,5 +101,5 @@ SPA p 0.5465, DSR 0.3573 / 0.5363. **Not confirmed.**
 
 ## Forward (shadow)
 
-Start 2026-12-01, evaluation 2027-02-23; frozen dates: 2026-12-01. 
+Start 2026-12-01, evaluation 2027-02-23; frozen dates: 2026-12-01, 2026-12-22. 
 
