@@ -84,8 +84,8 @@ def test_exact_trade_link_not_legacy_and_basis_points():
 
 
 def test_atlas_requires_native_turnover_and_contiguous_closed_data():
-    from aitrader.manifest import Sleeve
     from aitrader.families.atlas import FAMILY
+    from aitrader.manifest import Sleeve
 
     # Atlas variant identity is immaterial to the transport check.
     sl = Sleeve(id="atlas-test", family=FAMILY.name, params={"atlas_variant": 0},
@@ -98,5 +98,5 @@ def test_atlas_requires_native_turnover_and_contiguous_closed_data():
     assert coverage[(sl.pairs[0], sl.id)] == "exchange"
     for bad in ([r[:6] for r in rows], rows[:5] + rows[6:], rows[1:]):
         coverage = {}
-        assert observe.exchange_frames([sl], sl.pairs, NOW, fetch=lambda *a: bad, coverage=coverage) == {}
+        assert observe.exchange_frames([sl], sl.pairs, NOW, fetch=lambda *a, bad=bad: bad, coverage=coverage) == {}
         assert coverage[(sl.pairs[0], sl.id)] == "unavailable"
