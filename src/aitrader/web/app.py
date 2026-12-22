@@ -211,6 +211,12 @@ def trade_audit_view():
     return reg().kv_get("trade_audit") or {"status": "pending"}
 
 
+@app.get("/api/signal-audit", dependencies=[Depends(auth)])
+def signal_audit_view():
+    """Read-only v2 exact-ID and direction entry diagnostics, rolling UTC 24h."""
+    return reg().kv_get("signal_audit") or {"status": "pending"}
+
+
 @app.get("/api/explorer", dependencies=[Depends(auth)])
 def explorer_list(show: str = "all") -> dict:
     from aitrader.web import explorer

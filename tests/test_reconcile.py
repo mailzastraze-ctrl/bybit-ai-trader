@@ -158,7 +158,7 @@ def test_signal_check_counts_the_entry_of_a_trade_closed_by_hand_as_taken():
     since = parse_dt("2026-11-30T00:00:00Z")
     cols = ["date", "enter_tag", "enter_long", "enter_short"]
     candles = {"ARM/USDT:USDT": {"columns": cols, "data": [["2026-11-30T10:00:00Z", "uni-1060", 0, 1]]}}
-    trades = [{"sleeve_id": "manual-uni-1060", "pair": "ARM/USDT:USDT", "open_date": "2026-11-30T10:16:00Z",
+    trades = [{"trade_id": 22, "is_short": 1, "sleeve_id": "manual-uni-1060", "pair": "ARM/USDT:USDT", "open_date": "2026-11-30T10:16:00Z",
                "close_date": "2026-11-30T19:40:00Z"}]
     out = observe.signal_check(candles, trades, since, now=parse_dt("2026-11-30T20:00:00Z"))
     assert (out["signals"], out["taken"], out["missed"]) == (1, 1, 0)

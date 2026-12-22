@@ -35,7 +35,7 @@
       '<div class="mobile-balance"><span>Закрытый P&L'+(error&&d?' · последний снимок':'')+'</span><strong class="'+safeTone(d?.closed_pnl)+'">'+esc(money(d?.closed_pnl))+'</strong></div>'+
       '<div class="mobile-grid">'+stat("Открытый P&L",money(d?.open_pnl),safeTone(d?.open_pnl))+stat("Позиций",number(b?.open_positions))+stat("Закрытых сделок",number(d?.closed))+stat("PF закрытых",number(d?.pf,2))+'</div>'+
       '<p class="mobile-muted">Стратегий: '+number(b?.strategies)+' · '+(ov?.kill_switch?'аварийный стоп':error||!ov?.bot_up?'статус защиты неизвестен':ov?.entries_paused?'входы на паузе':'проверка статуса защиты — в разделе Демо')+'</p>'+
-      '<div class="mobile-actions">'+button("Позиции","positions")+button("Аудит сделок","tradeAudit")+'</div></div>'+
+      '<div class="mobile-actions">'+button("Позиции","positions")+button("Аудит сделок","tradeAudit")+button("Сверка входов","signalAudit")+'</div></div>'+
       '<div class="mobile-panel"><h2>Виртуальная торговля</h2>'+snap()+button("Все стратегии в тени","sbook")+'</div>';
       if(opened&&home.querySelector(".mobile-evidence")) home.querySelector(".mobile-evidence").open=true;
     }

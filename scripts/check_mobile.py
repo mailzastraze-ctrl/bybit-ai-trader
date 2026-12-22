@@ -7,7 +7,11 @@ compact=json.loads(Path('research/shadow-book/compact.json').read_text())
 state=Path('research/shadow-book/state.json').read_text()
 now=datetime.now(timezone.utc).isoformat()
 ov={"bot_up":True,"entries_paused":False,"kill_switch":None,"company":{"demo":{"closed_pnl":-137.34,"open_pnl":12.34,"closed":27,"wins":11,"pf":.76,"open_positions":1,"since":"2026-12-13T00:00:00Z"},"rows":[],"tested":0,"roster_confirmed":True},"demo_book":{"strategies":11,"pairs":11,"open_positions":1,"rows":[{"coin":"MNT","pair":"MNT/USDT:USDT","id":"mnt","method":"MACD + ADX","timeframe":"2h","status":"active","admits_entry":True}]},"open_trades":[],"equity":[]}
-audit={"ts":now,"trades":{"1":{"id":1,"pair":"MNT/USDT:USDT","strategy":"MNT-MACD","side":"long","outcome":"loss","pnl":-12.34,"reason":"stop_loss","close":now,"open":now,"manual":False,"data_complete":True,"entry_signal_status":"matched","exit_fills":2,"initial_r":-1.1,"regime":"bear"},"2":{"id":2,"pair":"BNB/USDT:USDT","strategy":"BNB-MACD","side":"short","outcome":"win","pnl":20.25,"reason":"roi","close":now,"open":now,"manual":False},"3":{"id":3,"pair":"MNT/USDT:USDT","strategy":"manual-123","side":"long","outcome":"loss","pnl":-1,"manual":True,"close":now}}}
+audit={"ts":now,"trades":{"1":{"id":1,"pair":"MNT/USDT:USDT","strategy":"MNT-MACD","side":"long","outcome":"loss","pnl":-12.34,"reason":"stop_loss","close":now,"open":now,"manual":False,"data_complete":True,"entry_signal_status":"matched","entry_match_version":2,"exit_fills":2,"initial_r":-1.1,"regime":"bear"},"2":{"id":2,"pair":"BNB/USDT:USDT","strategy":"BNB-MACD","side":"short","outcome":"win","pnl":20.25,"reason":"roi","close":now,"open":now,"manual":False},"3":{"id":3,"pair":"MNT/USDT:USDT","strategy":"manual-123","side":"long","outcome":"loss","pnl":-1,"manual":True,"close":now}}}
+signals={"version":2,"ts":now,"coverage":{"expected":2,"exchange":1,"fallback":1,"unavailable":0},
+ "coverage_rows":[{"pair":"MNT/USDT:USDT","strategy":"MNT-MACD","source":"exchange"}],
+ "rows":[{"key":"m","pair":"MNT/USDT:USDT","tag":"MNT-MACD","side":"long","close":now,"entry":now,"trade_id":1,"source":"exchange","v":"taken","delay_s":5},
+ {"key":"b","pair":"BNB/USDT:USDT","tag":"BNB-MACD","side":"short","close":now,"source":"bot","v":"unknown","why":"fallback_candles"}]}
 with sync_playwright() as p:
  browser=p.chromium.launch(args=['--no-sandbox'])
  for width in (375,390,430,1440):
@@ -24,6 +28,7 @@ with sync_playwright() as p:
    if 'shadow-book/state.json' in url:return r.fulfill(body=state,content_type='application/json',headers={'Access-Control-Allow-Origin':'*'})
    if '/api/overview' in url:return r.fulfill(json=ov)
    if '/api/trade-audit' in url:return r.fulfill(json=audit)
+   if '/api/signal-audit' in url:return r.fulfill(json=signals)
    return r.fulfill(status=404,json={'error':'unavailable in fixture'},headers={'Access-Control-Allow-Origin':'*'})
   page.route('**/*',route)
   page.goto('http://demo.test/',wait_until='domcontentloaded')
@@ -48,7 +53,15 @@ with sync_playwright() as p:
   page.locator('#auditOutcome').select_option('loss')
   assert page.locator('#auditRows .audit-row').count()==1
   page.locator('#auditRows summary').click()
-  assert 'Подтверждён журналом' in page.locator('#auditRows').inner_text()
+  assert 'Совпадение ID, стороны и времени' in page.locator('#auditRows').inner_text()
+  signal_section=page.locator('section:has(> #signalAudit)')
+  if 'folded' in signal_section.get_attribute('class'):signal_section.locator('h2').click()
+  page.locator('#saRows .audit-row').first.wait_for(timeout=15000)
+  page.locator('#saQ').fill('BNB')
+  page.locator('#saVerdict').select_option('unknown')
+  assert page.locator('#saRows .audit-row').count()==1
+  page.locator('#saRows summary').click()
+  assert 'Только резервные свечи' in page.locator('#saRows').inner_text()
   assert page.evaluate('document.documentElement.scrollWidth===innerWidth'), ('overview overflow',width)
   if width==390:
    page.locator('#auditCard').scroll_into_view_if_needed()
