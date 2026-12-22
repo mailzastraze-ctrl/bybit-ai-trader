@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-22 — Тень: раздельный учёт капитала и сверка доходности
+
+The compact shadow report reconciles the published return and profit factor of every current single-recipe wallet with
+its net trade ledger and the estimated exit value of any open position. Trading → Shadow shows the individual 1,000
+USDT wallets at 100% × 1x, closed profit/loss totals, first actual entry size, signal counts, and PF shown as unavailable
+when there are no losses. The pooled 10,000 USDT simulation shows its separate allocation and explicitly rounded USDT
+result. This is reporting over the frozen research book. The execution simulator, promotion gates and Demo are unchanged.
+
 ## 2026-12-22 — Простые контрольные стратегии и фандинг в пульте
 
 New authenticated «Стратегии и фандинг» page under Experiments. Fixed BTC, ETH, SOL, BNB and MNT spot controls use the

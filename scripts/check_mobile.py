@@ -48,6 +48,24 @@ with sync_playwright() as p:
    page.locator('#tabs [data-t=overview]').click()
   page.locator('#auditRows .audit-row').first.wait_for(timeout=15000)
   page.locator('#shadowGlobalTable').wait_for(state='attached',timeout=20000)
+  wallet=page.locator("#shadowCompact .shadow-wallets")
+  wallet.get_by_role("heading",name="Отдельные кошельки · 100%").wait_for()
+  assert "на стратегию" in wallet.inner_text()
+  assert "расхождений:" in wallet.inner_text()
+  solo=wallet.locator(":scope > .shadow-wallet-row").first
+  if solo.count():
+   solo.locator("summary").click()
+   assert "Выигрышные сделки" in solo.inner_text() and "Убыточные сделки" in solo.inner_text()
+   assert "PF закрытых" in solo.inner_text()
+   solo.locator("summary").click()
+  common=wallet.locator('[data-wallet-key="portfolio"]')
+  if common.count():
+   common.locator("summary").click()
+   assert "кошелька на вход" in common.inner_text() and "Капитал на старте" in common.inner_text()
+   assert page.evaluate('document.documentElement.scrollWidth===innerWidth'), ('wallet overflow',width)
+  if width==390:
+   wallet.scroll_into_view_if_needed()
+   page.screenshot(path='mobile-shadow-wallets.png')
   assert page.locator('#auditRows .audit-row').count()==2
   page.locator('#auditQ').fill('MNT')
   page.locator('#auditOutcome').select_option('loss')
