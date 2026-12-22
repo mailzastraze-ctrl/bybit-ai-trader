@@ -61,10 +61,15 @@
         </div>
       </div>
       <div id="hedge-history" aria-live="polite"><p class="lab-state">Загрузка истории…</p></div>
+      <details id="hedge-coverage" hidden>
+        <summary>Покрытие свечей и риск шорта</summary>
+        <div id="hedge-coverage-rows"></div>
+        <p class="dim">Порог исчерпания начальной маржи проверяется по максимумам часовых свечей mark price. Поддерживающая маржа и очередность событий внутри часа могут приблизить ликвидацию.</p>
+      </details>
       <details>
         <summary>Метод и ограничения</summary>
         <p>Вход и выход по дневным открытиям UTC. В расчёте используются фактические ставки, а цена для каждой выплаты приближается закрытием предыдущей часовой свечи mark price. Выплаты ровно на границе окна исключены.</p>
-        <p>Плечо, ликвидации, ограничения размера ордера и изменение требований к залогу отдельно не моделируются. В таблице показан расчёт с резервом на проскальзывание.</p>
+        <p>Позиции рассчитаны при 1×. Результат скрывается при пробеле в часовой истории или если движение дошло до порога исчерпания маржи. Точная цена ликвидации и изменение требований биржи к залогу требуют отдельной модели.</p>
       </details>
     </section>
 
@@ -76,14 +81,15 @@
         </div>
       </div>
       <p id="bench-status" class="lab-state" role="status">Загрузка истории…</p>
-      <div id="chart-wrap" hidden>
+      <details id="chart-wrap" hidden open>
+        <summary>Кривые доходности</summary>
         <div class="lab-legend" aria-label="Легенда графика">
           <span class="hold">Купить и держать</span>
           <span class="momentum">Моментум 30</span>
           <span class="reversion">Возврат к средней 20</span>
         </div>
         <canvas id="chart" role="img" aria-label="Кривые доходности на 360 днях. Итоговые значения приведены ниже."></canvas>
-      </div>
+      </details>
       <div id="baseline-metrics"></div>
       <details id="block-details" hidden>
         <summary>Результаты четырёх непересекающихся окон</summary>

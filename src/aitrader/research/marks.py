@@ -17,7 +17,8 @@ part of the v3 record (the v2 `trades` record is unchanged).
 from __future__ import annotations
 
 import logging
-from datetime import date, datetime, timedelta
+import math
+from datetime import UTC, date, datetime, timedelta
 from functools import lru_cache
 
 import pandas as pd
@@ -33,14 +34,34 @@ def tf_seconds(tf: str) -> int:
     return int(tf[:-1]) * _UNITS[tf[-1]]
 
 
+def _utc(d: datetime) -> datetime:
+    return d.astimezone(UTC) if d.tzinfo else d.replace(tzinfo=UTC)
+
+
+def _trade_time(trade: dict, key: str) -> datetime | None:
+    try:
+        stamp = parse_dt(trade.get(key))
+    except (TypeError, ValueError, OverflowError, OSError):
+        return None
+    return _utc(stamp) if stamp is not None else None
+
+
+def _daily_slots(tf: str) -> tuple[int, int]:
+    step = tf_seconds(tf)
+    if step <= 0 or 86400 % step:
+        raise ValueError(f"{tf} cannot cover a whole UTC day")
+    return step, 86400 // step
+
+
 def first_full_day(freeze: datetime) -> date:
     """The first UTC day the strategy is observed for its whole length."""
+    freeze = _utc(freeze)
     d = freeze.date()
     return d if (freeze.hour, freeze.minute, freeze.second, freeze.microsecond) == (0, 0, 0, 0) else d + timedelta(days=1)
 
 
 def last_complete_day(now: datetime) -> date:
-    return now.date() - timedelta(days=1)
+    return _utc(now).date() - timedelta(days=1)
 
 
 def _days(a: date, b: date) -> list[str]:
@@ -48,18 +69,33 @@ def _days(a: date, b: date) -> list[str]:
 
 
 @lru_cache(maxsize=512)
-def _day_file(path: str, mtime: float) -> tuple[dict, dict]:
-    d = pd.read_feather(path, columns=["date", "close"]).set_index("date")["close"]
+def _day_file(path: str, step: int, _fingerprint: tuple[int, int, int]) -> tuple[dict, dict]:
+    frame = pd.read_feather(path, columns=["date", "close"])
+    index = pd.DatetimeIndex(pd.to_datetime(frame["date"], utc=True, errors="raise"))
+    if index.hasnans:
+        raise ValueError("missing candle timestamp")
+    close = pd.to_numeric(frame["close"], errors="coerce")
+    # A duplicated slot is ambiguous. Neither row can fill it or cover a different missing slot.
+    valid = (~index.duplicated(keep=False) & (index == index.floor(f"{step}s"))
+             & close.gt(0) & close.lt(math.inf))
+    d = pd.Series(close[valid].to_numpy(), index=index[valid]).sort_index()
     g = d.resample("1D")
     last, count = g.last().dropna(), g.count()
     return ({i.date().isoformat(): float(v) for i, v in last.items()},
             {i.date().isoformat(): int(v) for i, v in count.items()})
 
 
-def day_candles(path) -> tuple[dict, dict] | None:
-    """{day: last close}, {day: candle count} from a Freqtrade candle file (None if unavailable)."""
+def day_candles(path, tf: str) -> tuple[dict, dict] | None:
+    """Last close and the number of distinct, valid UTC slots for each day."""
     try:
-        return _day_file(str(path), path.stat().st_mtime) if path.exists() else None
+        step, _ = _daily_slots(tf)
+        before = path.stat()
+        key = (before.st_ino, before.st_size, before.st_mtime_ns)
+        result = _day_file(str(path), step, key)
+        after = path.stat()
+        return result if key == (after.st_ino, after.st_size, after.st_mtime_ns) else None
+    except FileNotFoundError:
+        return None
     except Exception as ex:  # noqa: BLE001 – an odd file means missing days, not a crash
         log.info("forward v3: unreadable candles %s: %s", path, ex)
         return None
@@ -67,9 +103,9 @@ def day_candles(path) -> tuple[dict, dict] | None:
 
 def _f(t: dict, k: str) -> float | None:
     try:
-        v = t.get(k)
-        return None if v is None else float(v)
-    except (TypeError, ValueError):
+        v = float(t.get(k))
+        return v if math.isfinite(v) else None
+    except (TypeError, ValueError, OverflowError):
         return None
 
 
@@ -82,7 +118,7 @@ def trade_path(t: dict, closes: dict, valid: dict, days: list[str], baseline_day
     close, so nothing from before the observation (entry costs included) is counted."""
     from aitrader.research.shadow import BALANCE
     amount, entry = _f(t, "amount") or 0.0, _f(t, "open_rate") or 0.0
-    od, cd = parse_dt(str(t.get("open_date") or "")), parse_dt(str(t.get("close_date") or ""))
+    od, cd = _trade_time(t, "open_date"), _trade_time(t, "close_date")
     out, jumps = {}, set()
     diag = {"unallocated": 0.0, "fees_unknown": 0, "funding_mismatch": 0, "close_carried": 0, "boundary": 0}
     od_s, cd_s = od.date().isoformat(), cd.date().isoformat()
@@ -99,9 +135,9 @@ def trade_path(t: dict, closes: dict, valid: dict, days: list[str], baseline_day
     def liquidation(mark: float) -> float:
         return sign * amount * (mark - entry) - entry_cost - amount * mark * fc - haircut
 
-    realised = real_pnl(t)
+    realised = real_pnl(t) if not forced and _f(t, "profit_abs") is not None else None
     rate = _f(t, "close_rate")
-    if not forced and rate is not None and fee_o is not None and fee_c is not None:
+    if realised is not None and rate is not None and fee_o is not None and fee_c is not None:
         residual = realised - (sign * amount * (rate - entry) - amount * entry * fee_o - amount * rate * fee_c - 2 * haircut)
         diag["unallocated"] = residual / BALANCE  # funding and rounding, first known at the close
         ff = _f(t, "funding_fees")
@@ -115,7 +151,7 @@ def trade_path(t: dict, closes: dict, valid: dict, days: list[str], baseline_day
         if d < od_s:
             continue
         if d > cd_s:
-            if not pending:
+            if not pending or realised is None:
                 break
             if not valid.get(d):
                 continue
@@ -125,8 +161,10 @@ def trade_path(t: dict, closes: dict, valid: dict, days: list[str], baseline_day
             break
         if not valid.get(d):
             gap = True
-            pending = d == cd_s and not forced
+            pending = d == cd_s and realised is not None
             continue
+        if d == cd_s and not forced and realised is None:
+            break
         val = realised if d == cd_s and not forced else liquidation(closes[d])
         out[d] = (val - prev) / BALANCE
         if gap and (d != od_s or baseline_day is not None):
@@ -135,16 +173,22 @@ def trade_path(t: dict, closes: dict, valid: dict, days: list[str], baseline_day
     return out, jumps, diag
 
 
+def _complete(closes: dict, counts: dict, day: str, need: int) -> bool:
+    return counts.get(day) == need and (_f(closes, day) or 0) > 0
+
+
 def markable(t: dict, closes: dict, counts: dict, need: int, first_day: str) -> tuple[bool, str | None]:
     """(can the trade be valued, baseline day). A trade without size, prices or dates cannot; one
     opened before the first full day needs a complete freeze day to start from."""
-    od, cd = parse_dt(str(t.get("open_date") or "")), parse_dt(str(t.get("close_date") or ""))
-    if od is None or cd is None or (_f(t, "amount") or 0.0) <= 0 or (_f(t, "open_rate") or 0.0) <= 0:
+    od, cd = _trade_time(t, "open_date"), _trade_time(t, "close_date")
+    if od is None or cd is None or cd < od or (_f(t, "amount") or 0.0) <= 0 or (_f(t, "open_rate") or 0.0) <= 0:
+        return False, None
+    if any(t.get(k) not in (None, "") and _f(t, k) is None for k in ("stake_amount", "leverage")):
         return False, None
     if od.date().isoformat() >= first_day:
         return True, None
     b = od.date().isoformat()
-    return (b in closes and counts.get(b, 0) >= need), b
+    return _complete(closes, counts, b, need), b
 
 
 def v3_record(trades: list[dict], freeze: datetime, pairs: list[str], candles: dict, tf: str, now: datetime) -> dict:
@@ -155,6 +199,7 @@ def v3_record(trades: list[dict], freeze: datetime, pairs: list[str], candles: d
     liquidation value at that day's close. A trade that cannot be valued (no size, prices or dates,
     or no complete freeze day to start from) makes its days missing, never zeros: the other trades'
     changes on those days move to the next valid day as a jump."""
+    freeze = _utc(freeze)
     start, until = first_full_day(freeze), last_complete_day(now)
     rec = {"from": start.isoformat(), "until": until.isoformat(), "values": [], "missing": [], "jumps": [],
            "diag": {"trades": 0, "unallocated": 0.0, "fees_unknown": 0, "funding_mismatch": 0, "unmarked": 0,
@@ -162,11 +207,12 @@ def v3_record(trades: list[dict], freeze: datetime, pairs: list[str], candles: d
     days = _days(start, until)
     if not days:
         return rec
-    need = 86400 // tf_seconds(tf)
-    valid = {d: all(((candles.get(p) or ({}, {}))[1]).get(d, 0) >= need for p in pairs) for d in days}
+    _, need = _daily_slots(tf)
+    coverage = [candles.get(p) or ({}, {}) for p in pairs]
+    valid = {d: bool(coverage) and all(_complete(closes, counts, d, need) for closes, counts in coverage) for d in days}
     scope, plans = [], []
     for t in trades:
-        od = parse_dt(str(t.get("open_date") or ""))
+        od = _trade_time(t, "open_date")
         if od is not None and od < freeze:
             continue  # opened before the freeze: never part of the forward test (as in v2)
         scope.append(t)
@@ -174,10 +220,18 @@ def v3_record(trades: list[dict], freeze: datetime, pairs: list[str], candles: d
         closes, counts = candles.get(t.get("pair")) or ({}, {})
         ok, base = markable(t, closes, counts, need, days[0])
         if ok:
+            cd = _trade_time(t, "close_date")
+            if cd is not None and t.get("exit_reason") != "force_exit" and _f(t, "profit_abs") is None:
+                close_day = cd.date().isoformat()
+                if close_day in valid:
+                    valid[close_day] = False
+                    rec["diag"]["unmarked"] += 1
             plans.append((t, closes, base))
             continue
         rec["diag"]["unmarked"] += 1
-        od, cd = parse_dt(str(t.get("open_date") or "")), parse_dt(str(t.get("close_date") or ""))
+        od, cd = _trade_time(t, "open_date"), _trade_time(t, "close_date")
+        if od is not None and cd is not None and cd < od:
+            od, cd = cd, None
         lo = od.date().isoformat() if od else days[0]
         hi = cd.date().isoformat() if cd else days[-1]
         for d in days:

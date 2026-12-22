@@ -700,7 +700,12 @@ function backtest(d, sg, st, o) {
       if (r !== 0) { const pay = pos * qty * O[i] * r; cash -= pay; tradeFund -= pay; totalFund -= pay; }
     }
     // 2) отложенные рыночные ордера по открытию
-    if (pendExit && pos !== 0) closePos(pos > 0 ? sell(O[i]) : buy(O[i]), i, 'signal', false);
+    if (pendExit && pos !== 0) {
+      const liq = liqOn ? liqPrice() : NaN;
+      // A gap through liquidation has already closed the position before a signal can fill.
+      if (pos > 0 ? O[i] <= liq : O[i] >= liq) liquidate(i, O[i]);
+      else closePos(pos > 0 ? sell(O[i]) : buy(O[i]), i, 'signal', false);
+    }
     if (pendEnter !== 0 && pos === 0 && !ruined) openPos(pendEnter, O[i], i, pendSig);
     pendExit = false; pendEnter = 0;
     // 3) внутрибарные выходы

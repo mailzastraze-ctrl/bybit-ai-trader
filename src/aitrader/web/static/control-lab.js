@@ -147,14 +147,22 @@ async function loadFunding() {
   }
 }
 
-function drawHedge(windows) {
+function drawHedge(windows, errors) {
   const target = byId("hedge-history");
   target.replaceChildren();
   const grid = el("div", "lab-grid duo");
+  const [coverage, rows] = table(["Окно", "Свечи mark price", "Макс. рост от входа"]);
+  coverage.setAttribute("aria-label", "Покрытие часовых свечей и движение mark price");
+  const reasons = {
+    mark_gap: "Пробел в часовых свечах mark price.",
+    margin_exhausted: "Движение mark price могло исчерпать маржу шорта.",
+  };
   for (const days of [7, 30]) {
     const w = windows?.[days];
     if (!w) {
-      grid.append(tile(days + " дней", "Нет данных", 0, []));
+      const unavailable = tile(days + " дней", "Нет оценки", 0, []);
+      unavailable.append(el("p", "dim", reasons[errors?.[days]] || "Неполные данные или недоступен источник."));
+      grid.append(unavailable);
       continue;
     }
     grid.append(tile(days + " дней · " + w.payments + " выплат", percent(w.return), w.return, [
@@ -163,8 +171,16 @@ function drawHedge(windows) {
       ["Комиссии и проскальзывание", percent(-w.fees - w.slippage)],
       ["При двойных издержках", percent(w.stress_return)],
     ]));
+    const row = rows.insertRow();
+    for (const value of [
+      days + " дней",
+      w.mark_hours === undefined ? "—" : fmt.format(w.mark_hours) + " из " + fmt.format(days * 24),
+      Number.isFinite(w.max_mark_rise) ? percent(w.max_mark_rise) : "—",
+    ]) row.insertCell().textContent = value;
   }
   target.append(grid);
+  byId("hedge-coverage-rows").replaceChildren(coverage);
+  byId("hedge-coverage").hidden = !rows.rows.length;
 }
 
 function drawChart() {
@@ -256,6 +272,7 @@ async function loadHistory() {
   status.textContent = "Загрузка истории…";
   byId("period").textContent = "360 дней · дневные свечи UTC";
   byId("hedge-history").replaceChildren(state("Загрузка истории…"));
+  byId("hedge-coverage").hidden = true;
   byId("baseline-metrics").replaceChildren();
   byId("block-details").hidden = true;
   byId("chart-wrap").hidden = true;
@@ -263,7 +280,7 @@ async function loadHistory() {
   try {
     const data = await get("/api/control-lab/history?symbol=" + encodeURIComponent(symbol.value), request.signal);
     if (request.signal.aborted) return;
-    drawHedge(data.hedge);
+    drawHedge(data.hedge, data.hedge_errors);
     drawBenchmarks(data.benchmarks);
   } catch {
     if (request.signal.aborted) return;
