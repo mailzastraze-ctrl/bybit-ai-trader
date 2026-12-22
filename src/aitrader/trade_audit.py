@@ -3,9 +3,8 @@ from __future__ import annotations
 
 import math
 from collections import defaultdict
-from datetime import timedelta
 
-from aitrader import reconcile
+from aitrader import reconcile, signal_audit
 from aitrader.util import iso, parse_dt, utcnow
 
 POLICY = "btc-24h-168h-v1"
@@ -77,7 +76,7 @@ def audit(trade: dict, btc: dict[int, float], old: dict | None = None) -> dict:
     return {"id": trade.get("trade_id"), "pair": trade.get("pair"), "strategy": trade.get("sleeve_id"),
             "side": side, "open": trade.get("open_date"), "close": trade.get("close_date"), "pnl": pnl,
             "outcome": "unknown" if pnl is None else "win" if pnl > 0 else "loss" if pnl < 0 else "flat",
-            "reason": reason, "manual": manual, "exit_fills": len(fills), "exit_qty": qty or None,
+            "reason": reason, "manual": manual, "entry_price": entry, "exit_fills": len(fills), "exit_qty": qty or None,
             "exit_span_s": span, "weighted_exit": close, "gross": gross, "gross_minus_net": residual,
             "initial_r": r, "stop_slippage_quote": slip, "split_adverse_quote": split,
             "observed_mfe_r": sign * (best - entry) / risk if best and risk else None,
@@ -134,18 +133,8 @@ def update(reg, ft, now=None) -> dict:
             pass
     rows = reg.q("SELECT * FROM live_trades ORDER BY trade_id")
     results = {str(r["trade_id"]): audit(r, btc, old.get(str(r["trade_id"]))) for r in rows}
-    ledger = reg.kv_get("sigcheck_ledger") or {}
-    matched = defaultdict(list)
-    for key, v in ledger.items():
-        if isinstance(v, dict) and v.get("v") == "taken":
-            matched[(v.get("pair"), v.get("tag"), key.rsplit("|", 1)[-1])].append(parse_dt(v.get("close")))
-    for tid, r in results.items():
-        opened = parse_dt(r["open"])
-        matches = [t for t in matched[(r["pair"], reconcile.strategy_of(r["strategy"]), r["side"])]
-                   if opened and t and t - timedelta(minutes=1) <= opened <= t + timedelta(minutes=40)]
-        previous = old.get(tid) or {}
-        r["entry_signal_evidence"] = (iso(max(matches)) if matches else previous.get("entry_signal_evidence"))
-        r["entry_signal_status"] = "matched" if r["entry_signal_evidence"] else "unverified"
+    links = (reg.kv_get(signal_audit.ENTRY_LINKS_KEY) or {}) | (reg.kv_get(signal_audit.LEDGER_KEY) or {})
+    signal_audit.entry_evidence(results, links, old)
     prospective = [r for r in results.values() if r["evidence"] == "prospective" and r["filter_would_skip"] is not None]
     out = {"ts": iso(now), "policy": POLICY, "policy_start": POLICY_START, "trades": results,
            "summary": summarize(list(results.values())), "prospective": {

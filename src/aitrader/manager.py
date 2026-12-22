@@ -15,6 +15,7 @@ from aitrader import (
     readiness,
     reconcile,
     selftest,
+    signal_audit,
     storage,
     trade_audit,
     tradfi,
@@ -262,8 +263,10 @@ def main() -> None:
                         storage.janitor_hourly(reg, s)
                     except Exception as e:  # noqa: BLE001
                         log.warning("janitor failed: %s", e)
-                last_sc = parse_dt((reg.kv_get("sigcheck") or {}).get("ts"))
-                if up and man is not None and (last_sc is None or (utcnow() - last_sc).total_seconds() >= 3600):
+                sc = reg.kv_get("sigcheck") or {}
+                last_sc = parse_dt(sc.get("ts"))
+                if up and man is not None and (sc.get("version") != signal_audit.VERSION or last_sc is None
+                                               or (utcnow() - last_sc).total_seconds() >= 3600):
                     try:  # hourly: every signal on the bot's own candles since the experiment start vs entries made
                         observe.run_signal_check(reg, ft, man.all_pairs(), open_trades,
                                                  sleeves=[x for x in man.sleeves if x.accept_entries])

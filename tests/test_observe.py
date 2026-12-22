@@ -197,7 +197,7 @@ def test_run_signal_check_is_the_same_before_and_after_a_restart(tmp_path):
     from aitrader.registry import Registry
     from aitrader.web import chart
     reg = Registry(tmp_path / "r.db")
-    now = utcnow().replace(second=0, microsecond=0)
+    now = utcnow().replace(minute=5, second=0, microsecond=0)
     rows = _sig_candles(now)
 
     class Bot:   # the bot's own candles: before the restart they show a stale signal, after it nothing

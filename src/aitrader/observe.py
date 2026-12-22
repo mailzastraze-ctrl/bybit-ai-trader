@@ -18,7 +18,7 @@ import os
 from datetime import timedelta
 from pathlib import Path
 
-from aitrader import atlaswatch, reconcile
+from aitrader import atlaswatch, reconcile, signal_audit
 from aitrader import desks as D
 from aitrader.util import iso, parse_dt, utcnow
 
@@ -479,37 +479,26 @@ SIGNAL_GAP_ALARM = 3  # entry signals the bot's own strategy shows on its own ca
 
 def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, grace_min: int = 40,
                  active_since: dict | None = None, journal: list[dict] | None = None,
-                 records: list[dict] | None = None) -> dict:
-    """Owner, 23.11: "entries must happen actively, without stalls". The bot's analysed 15m candles
-    (Freqtrade /pair_candles: what its strategies signal on its own data) against the entries it
-    actually made since `since`. A signal counts as taken if a trade with that strategy opened on
-    that coin within `grace_min` minutes after it, as busy if the coin already held a position,
-    or as blocked if the entry journal records an explicit refusal. A signal without a trade
-    or a documented refusal counts as missed.
-
-    `active_since[(strategy, coin)]`: when that strategy started on that coin. The bot's candles are
-    analysed with TODAY's strategies, so a strategy the owner (or a new desk) put on a coin later
-    shows "signals" from before it traded there – they are not counted (29.11: 17 such "missed"
-    signals kept the red flag on for 5 days; all came from desks the owner changed in the control room).
-
-    `records` (optional): one {"key", "close", "v", "pair", "tag"} per judged signal, for the ledger."""
+                 records: list[dict] | None = None, prior_ledger: dict | None = None) -> dict:
+    """Observe closed-candle signals, matching actual trade IDs one-to-one and by direction.
+    Time matching is evidence of consistency, not proof of causation. Missing provenance is
+    unknown, not execution failure. Signals from before admission are excluded.
+    """
     now = now or utcnow()
     active_since = active_since or {}
     since = parse_dt(since) or now - timedelta(days=1)
     decisions: dict[tuple, list[tuple]] = {}
     for entry in journal or []:
-        if entry.get("k") == "cfm" and (ts := parse_dt(entry.get("ts"))) is not None:
+        if entry.get("k") == "cfm" and (ts := signal_audit.dt(entry.get("ts"))) is not None:
             key = (entry.get("s"), entry.get("p"), entry.get("d"))
             decisions.setdefault(key, []).append((ts, entry.get("o")))
-    spans: dict[str, list[tuple]] = {}
-    for t in trades or []:
-        od = parse_dt(t.get("open_date"))
-        if od is None or str(t.get("enter_tag") or t.get("sleeve_id") or "").startswith("exec-test"):
-            continue
-        spans.setdefault(t.get("pair"), []).append((od, parse_dt(t.get("close_date")) or now,  # closed by hand:
-                                                    reconcile.strategy_of(t.get("enter_tag") or t.get("sleeve_id"))))
+    spans = signal_audit.trade_spans(trades, now)
+    by_pair = {}
+    for t in spans:
+        by_pair.setdefault(t["pair"], []).append(t)
     out = {"ts": iso(now), "since": iso(since), "signals": 0, "taken": 0, "busy": 0, "blocked": 0,
-           "blocked_by": {}, "missed": 0, "missed_by": {}, "coins": len(candles)}
+           "blocked_by": {}, "missed": 0, "missed_by": {}, "unknown": 0, "coins": len(candles)}
+    unique = {}
     for pair, data in (candles or {}).items():
         cols = (data or {}).get("columns") or []
         if not {"date", "enter_tag"} <= set(cols):
@@ -517,51 +506,68 @@ def signal_check(candles: dict[str, dict], trades: list[dict], since, now=None, 
         ix = {c: cols.index(c) for c in cols}
         for row in (data or {}).get("data") or []:
             try:
-                d = parse_dt(row[ix["date"]])
+                d = signal_audit.dt(row[ix["date"]])
                 el = ix.get("enter_long") is not None and row[ix["enter_long"]] == 1
                 es = ix.get("enter_short") is not None and row[ix["enter_short"]] == 1
+                tag = row[ix["enter_tag"]]
             except (TypeError, ValueError, IndexError):
                 continue
-            if d is None or not (el or es):
+            if d is None or not tag or not (el or es):
                 continue
-            close = d + timedelta(minutes=15)  # the analysed candle closes 15 min after its start
+            close = d + timedelta(minutes=15)
             if close < since or close > now - timedelta(minutes=5):
-                continue  # before the experiment, or too fresh to judge
-            tag = row[ix["enter_tag"]]
+                continue
             started = active_since.get((tag, pair))
             if started is not None and close < started:
-                continue  # the strategy did not trade this coin yet
-            out["signals"] += 1
-            side = "long" if el else "short"
-            rec = {"key": f"{pair}|{tag}|{iso(close)}|{side}", "close": iso(close), "pair": pair, "tag": tag}
-            sp = spans.get(pair, [])
-            start, end = close - timedelta(minutes=1), close + timedelta(minutes=grace_min)
-            if any(t == tag and start <= od <= end for od, _c, t in sp):
-                out["taken"] += 1
-                if records is not None:
-                    records.append({**rec, "v": "taken"})
-            elif any(od < close <= c for od, c, _t in sp):
-                out["busy"] += 1
-                if records is not None:
-                    records.append({**rec, "v": "busy"})
+                continue
+            # Both sides on the same candle are separate events, not arbitrarily
+            # turned into a long. Normal strategy code emits only one.
+            for side in (["long"] if el and not es else ["short"] if es and not el else ["long", "short"]):
+                key = f"{pair}|{tag}|{iso(close)}|{side}"
+                ref = (data.get("references") or {}).get(key) or {}
+                source = ref.get("source") or data.get("source") or "bot"
+                rec = {"key": key, "close": iso(close), "at": close, "pair": pair,
+                       "tag": tag, "side": side, "source": source,
+                       "signal_reference": signal_audit.signal_ref(ref.get("price")),
+                       "timeframe": ref.get("timeframe"), "dual_signal": bool(el and es)}
+                if key not in unique or source == "exchange":
+                    unique[key] = rec
+    matched = signal_audit.match(list(unique.values()), spans, prior_ledger, grace_min)
+    for key, signal in sorted(unique.items(), key=lambda item: (item[1]["at"], item[0])):
+        rec = {k: v for k, v in signal.items() if k != "at"}
+        close, pair, tag, side = signal["at"], rec["pair"], rec["tag"], rec["side"]
+        sp = by_pair.get(pair, [])
+        out["signals"] += 1
+        start, end = close - timedelta(minutes=1), close + timedelta(minutes=grace_min)
+        if key in matched:
+            rec.update(v="taken", **matched[key])
+        elif any(t["open"] < close <= t["close"] for t in sp):
+            rec["v"] = "busy"
+        else:
+            events = decisions.get((tag, pair, side), ())
+            recent = sorted((ts, reason) for ts, reason in events if close <= ts < close + timedelta(minutes=15)
+                            and (reason in REJECTS or reason == "accepted"))
+            if recent and recent[-1][1] in REJECTS and not any(reason == "accepted" for _, reason in recent):
+                rec.update(v="blocked", why=recent[-1][1])
+            elif any(t["tag"] == tag and start <= t["open"] <= end and
+                     (t["side"] is None or t["id"] is None) for t in sp):
+                rec.update(v="unknown", why="entry_identity_missing")
+            elif rec.get("dual_signal"):
+                rec.update(v="unknown", why="contradictory_candle")
+            elif rec["source"] != "exchange" and prior_ledger is not None:
+                rec.update(v="unknown", why="fallback_candles")
             else:
-                # Use the signal's own 15-minute candle for refusals. A later signal on the
-                # same coin must not hide this one. An accepted retry without a trade stays missed.
-                events = decisions.get((tag, pair, "long" if el else "short"), ())
-                recent = sorted((ts, reason) for ts, reason in events if close <= ts < close + timedelta(minutes=15)
-                                and (reason in REJECTS or reason == "accepted"))
-                if recent and recent[-1][1] in REJECTS and not any(reason == "accepted" for _, reason in recent):
-                    reason = recent[-1][1]
-                    out["blocked"] += 1
-                    out["blocked_by"][reason] = out["blocked_by"].get(reason, 0) + 1
-                    if records is not None:
-                        records.append({**rec, "v": "blocked", "why": reason})
-                    continue
-                if records is not None:
-                    records.append({**rec, "v": "missed"})
-                out["missed"] += 1
-                k = f"{str(pair).split('/')[0]}:{tag}"
-                out["missed_by"][k] = out["missed_by"].get(k, 0) + 1
+                rec["v"] = "missed"
+        v = rec["v"]
+        out[v] += 1
+        if v == "blocked":
+            reason = rec["why"]
+            out["blocked_by"][reason] = out["blocked_by"].get(reason, 0) + 1
+        if v == "missed":
+            k = f"{str(pair).split('/')[0]}:{tag}"
+            out["missed_by"][k] = out["missed_by"].get(k, 0) + 1
+        if records is not None:
+            records.append(rec)
     return out
 
 
@@ -580,10 +586,10 @@ def desk_starts(reg) -> dict:
 
 TF_MIN = {"15m": 15, "30m": 30, "1h": 60, "2h": 120, "4h": 240, "6h": 360, "12h": 720, "1d": 1440}
 SIGCHECK_GRACE_MIN = 40   # a signal is judged once its entry window has passed (signal_check's grace)
-LEDGER_KEY = "sigcheck_ledger"
+LEDGER_KEY = signal_audit.LEDGER_KEY
 
 
-def exchange_frames(sleeves, pairs: list[str], now=None, fetch=None) -> dict[str, dict]:
+def exchange_frames(sleeves, pairs: list[str], now=None, fetch=None, coverage=None) -> dict[str, dict]:
     """Owner, 07.12.2026: «Исправить зависимость SIGCHECK от перезапусков». The bot's analysed candles are rebuilt at every
     restart (a candle read non-final through REST during a websocket outage stays in memory until then), so a signal
     recomputed from them could appear or vanish with a restart (07.12: OG 02:00 UTC «missed» before the 13:49 restart,
@@ -609,10 +615,40 @@ def exchange_frames(sleeves, pairs: list[str], now=None, fetch=None) -> dict[str
         for pair in sl.pairs:
             if pair not in want:
                 continue
+            if coverage is not None:
+                coverage[(pair, sl.id)] = "unavailable"
             try:
                 if sl.family == "demo14_frozen":
                     from aitrader.demo14_data import closed_frame
                     df = closed_frame(pair, tf, now_ms, fetch=fetch)
+                elif sl.family == "atlas_frozen":
+                    # Atlas explicitly uses native quote turnover, not close × base volume.
+                    # Rebuild from the same final native 15m candles in one request.
+                    from aitrader.demo14_data import fetch_rows
+                    if tf != "15m":
+                        raise ValueError("unexpected Atlas input timeframe")
+                    step_ms = step * 60_000
+                    boundary = now_ms // step_ms * step_ms
+                    symbol = pair.split("/")[0] + "USDT"
+                    native = (fetch or fetch_rows)(symbol, "15", boundary - 1, 1000)
+                    rows = []
+                    for row in native:
+                        t = int(row[0])
+                        if t + step_ms > boundary:
+                            continue
+                        if len(row) < 7:
+                            raise ValueError("missing Atlas native turnover")
+                        vals = [float(v) for v in row[1:7]]
+                        o, h, low, c, volume, quote = vals
+                        if (not all(math.isfinite(v) for v in vals) or min(o, h, low, c) <= 0
+                                or low > min(o, c) or h < max(o, c) or min(volume, quote) < 0):
+                            raise ValueError("invalid Atlas native candle")
+                        rows.append([t, *vals])
+                    rows.sort(key=lambda r: r[0])
+                    if len(rows) < 300:
+                        raise ValueError("insufficient Atlas warmup")
+                    df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close", "volume", "quote"])
+                    df["date"] = pd.to_datetime(df["t"], unit="ms", utc=True)
                 else:
                     rows = chart.candles(pair, tf, limit=1000, fetch=fetch)["candles"]
                     rows = [r for r in rows if r[0] + step * 60_000 <= now_ms]   # closed candles only
@@ -620,17 +656,30 @@ def exchange_frames(sleeves, pairs: list[str], now=None, fetch=None) -> dict[str
                         continue
                     df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close", "volume"])
                     df["date"] = pd.to_datetime(df["t"], unit="ms", utc=True)
+                step_ms = step * 60_000
+                expected = now_ms // step_ms * step_ms - step_ms
+                times = [int(t) for t in df["t"]]
+                if (not times or times[-1] != expected or any(b - a != step_ms for a, b in zip(times, times[1:], strict=False))
+                        or any(t % step_ms for t in times)):
+                    raise ValueError("stale/gapped exchange signal candles")
                 res = get_family(sl.family).populate(df, sl.params)
             except Exception as e:  # noqa: BLE001 – one strategy failing never stops the check
                 log.info("signal check: exchange candles for %s %s unavailable: %s", pair, sl.id, e)
                 continue
+            if coverage is not None:
+                coverage[(pair, sl.id)] = "exchange"
             frame = out.setdefault(pair, {"columns": ["date", "enter_long", "enter_short", "enter_tag"], "data": [],
-                                          "source": "exchange"})
+                                          "source": "exchange", "references": {}})
             for i in range(len(df)):
-                lo, sh = bool(res["long_sig"].iat[i]), bool(res["short_sig"].iat[i])
+                lv, sv = res["long_sig"].iat[i], res["short_sig"].iat[i]
+                lo, sh = bool(pd.notna(lv) and lv == 1), bool(pd.notna(sv) and sv == 1)
                 if lo or sh:
                     close = (df["date"].iat[i] + pd.Timedelta(minutes=step)).to_pydatetime()
-                    frame["data"].append([iso(close - timedelta(minutes=15)), int(lo), int(sh and not lo), sl.id])
+                    frame["data"].append([iso(close - timedelta(minutes=15)), int(lo), int(sh), sl.id])
+                    for side in (["long"] if lo and not sh else ["short"] if sh and not lo else ["long", "short"]):
+                        key = f"{pair}|{sl.id}|{iso(close)}|{side}"
+                        frame["references"][key] = {"source": "exchange", "timeframe": tf,
+                                                      "price": signal_audit.signal_ref(df["close"].iat[i])}
     return out
 
 
@@ -667,11 +716,17 @@ def ledger_merge(ledger: dict, records: list[dict], now, since, grace_min: int =
         old = led.get(r["key"])
         why = {"why": r["why"]} if r.get("why") else {}
         if old is None:
-            led[r["key"]] = {k: r[k] for k in ("close", "pair", "tag", "v")} | why | {"at": iso(now)}
-        elif old["v"] == "missed" and r["v"] != "missed":
-            led[r["key"]] = {**old, "v": r["v"], "upgraded": iso(now)} | why
+            fields = ("close", "pair", "tag", "v", "source", "signal_reference", "timeframe", "dual_signal",
+                      "trade_id", "entry", "delay_s", "candidates")
+            led[r["key"]] = {k: r[k] for k in fields if k in r} | why | {"at": iso(now)}
+        elif ((old["v"] in ("missed", "unknown") and r["v"] not in ("missed", "unknown"))
+              or (old["v"] == "unknown" and r["v"] == "missed" and r.get("source") == "exchange")
+              or (old["v"] != "taken" and r["v"] == "taken")):
+            fields = ("v", "source", "signal_reference", "timeframe", "trade_id", "entry", "delay_s", "candidates")
+            led[r["key"]] = {**{k: v for k, v in old.items() if k != "why"},
+                             **{k: r[k] for k in fields if k in r}, "upgraded": iso(now)} | why
     tot = {"signals": 0, "taken": 0, "busy": 0, "blocked": 0, "blocked_by": {}, "missed": 0, "missed_by": {},
-           "not_seen_now": 0, "upgraded": 0}
+           "not_seen_now": 0, "upgraded": 0, "unknown": 0}
     for k, v in led.items():
         if (parse_dt(v.get("close")) or now) < since:
             continue
@@ -692,37 +747,84 @@ def run_signal_check(reg, ft, pairs: list[str], open_trades: list[dict], now=Non
     (`signal_check`); stored in kv `sigcheck`. 24 h, not 7 days: the flag is about stalls now.
 
     With `sleeves` (the trading strategies, owner 07.12.2026) the signals come from Bybit's final candles
-    (`exchange_frames`) and every verdict is kept in kv `sigcheck_ledger` (`ledger_merge`), so the counts no longer
+    (`exchange_frames`) and every verdict is kept in kv `sigcheck_ledger_v2` (`ledger_merge`), so the counts no longer
     depend on when the bot was restarted; pairs without exchange candles use the bot's analysed candles as before."""
     now = now or utcnow()
     start = parse_dt((reg.kv_get("desks") or {}).get("created")) or now - timedelta(days=1)
     since = max(start, now - timedelta(days=1))
     rows = min(700, int((now - since).total_seconds() // 900) + 8)
-    candles = exchange_frames(sleeves, pairs, now, fetch) if sleeves else {}
-    for p in pairs:
-        if p in candles:
+    coverage = {(p, sl.id): "unavailable" for sl in (sleeves or []) for p in sl.pairs if p in pairs}
+    candles = exchange_frames(sleeves, pairs, now, fetch, coverage=coverage) if sleeves is not None else {}
+    exchange_pairs = sum(c.get("source") == "exchange" for c in candles.values())
+    for p in pairs if sleeves is None else sorted({p for p, _ in coverage}):
+        missing = {sid for (pair, sid), state in coverage.items() if pair == p and state != "exchange"}
+        if p in candles and not missing:
             continue
         try:
-            candles[p] = ft.pair_candles(p, "15m", rows)
+            fallback = ft.pair_candles(p, "15m", rows) or {}
+            cols = fallback.get("columns") or []
+            if not {"date", "enter_tag", "enter_long", "enter_short"} <= set(cols):
+                continue
+            if sleeves is not None:
+                ix = {c: cols.index(c) for c in cols}
+                frame = candles.setdefault(p, {"columns": ["date", "enter_long", "enter_short", "enter_tag"],
+                                                "data": [], "source": "bot", "references": {}})
+                # Fallback can observe missing strategies on the same pair, but cannot
+                # certify coverage or fabricate a canonical exchange signal.
+                for row in fallback.get("data") or []:
+                    try:
+                        tag = row[ix["enter_tag"]]
+                        if tag not in missing:
+                            continue
+                        d = signal_audit.dt(row[ix["date"]])
+                        if d is None:
+                            continue
+                        lo, sh = int(row[ix["enter_long"]] == 1), int(row[ix["enter_short"]] == 1)
+                        frame["data"].append([row[ix["date"]], lo, sh, tag])
+                        for side in (["long"] if lo and not sh else ["short"] if sh and not lo else
+                                     ["long", "short"] if lo and sh else []):
+                            key = f"{p}|{tag}|{iso(d + timedelta(minutes=15))}|{side}"
+                            frame["references"][key] = {"source": "bot", "timeframe": None}
+                    except (ValueError, TypeError, IndexError):
+                        continue
+                for sid in missing:
+                    coverage[(p, sid)] = "fallback"
+            else:
+                candles[p] = fallback
         except Exception as e:  # noqa: BLE001 – one coin failing never stops the check
             log.info("signal check: candles for %s unavailable: %s", p, e)
-    trades = [dict(r) for r in reg.q("SELECT sleeve_id, pair, open_date, close_date FROM live_trades WHERE open_date >= ?",
-                                     (iso(since - timedelta(days=1)),))]
-    trades += [{"enter_tag": t.get("enter_tag"), "pair": t.get("pair"), "open_date": t.get("open_date"), "close_date": None}
-               for t in open_trades or []]
+    prior = (reg.kv_get(LEDGER_KEY) or {}) if sleeves is not None else None
+    links = (reg.kv_get(signal_audit.ENTRY_LINKS_KEY) or {}) if sleeves is not None else {}
+    trades = [dict(r) for r in reg.q(
+        "SELECT trade_id, sleeve_id, pair, is_short, open_date, close_date FROM live_trades "
+        "WHERE julianday(close_date) >= julianday(?) OR julianday(open_date) >= julianday(?)",
+        (iso(since - timedelta(days=1)), iso(since - timedelta(days=1))))]
+    trades += [{"trade_id": t.get("trade_id"), "is_short": t.get("is_short"), "enter_tag": t.get("enter_tag"),
+                "pair": t.get("pair"), "open_date": t.get("open_date"), "close_date": None}
+               for t in open_trades or [] if t.get("nr_of_successful_entries") != 0
+               and (t.get("amount") is None or signal_audit.signal_ref(t.get("amount")) is not None)]
     journal = read_journal(journal_path(reg.path.parent), since)
     active = desk_starts(reg)
-    if sleeves:
+    if sleeves is not None:
         for k, t in admission_starts(reg, sleeves).items():
             if t is not None and (active.get(k) is None or t > active[k]):
                 active[k] = t
     records: list[dict] = []
-    out = signal_check(candles, trades, since, now, active_since=active, journal=journal, records=records)
-    if sleeves:
-        led, tot = ledger_merge(reg.kv_get(LEDGER_KEY) or {}, records, now, since)
+    out = signal_check(candles, trades, since, now, active_since=active, journal=journal, records=records,
+                       prior_ledger=(links | prior) if prior is not None else None)
+    if sleeves is not None:
+        led, tot = ledger_merge(prior, records, now, since)
         reg.kv_set(LEDGER_KEY, led)
+        reg.kv_set(signal_audit.ENTRY_LINKS_KEY, signal_audit.archive_links(links, led))
         out.update(tot)
-        out["source"] = f"exchange {sum(1 for c in candles.values() if c.get('source') == 'exchange')}/{len(candles)}"
+        out["version"] = signal_audit.VERSION
+        out["source"] = f"exchange {exchange_pairs}/{len(candles)}"
+        out["coverage"] = {"expected": len(coverage),
+                           **{state: sum(x == state for x in coverage.values())
+                              for state in ("exchange", "fallback", "unavailable")}}
+        out["coverage_rows"] = [{"pair": p, "strategy": sid, "source": state}
+                                for (p, sid), state in sorted(coverage.items())]
+        reg.kv_set("signal_audit", {**out, **signal_audit.group_report(led, since)})
     reg.kv_set("sigcheck", out)
     return out
 
@@ -733,7 +835,7 @@ def sigcheck_line(reg) -> str:
     blocked = ", ".join(f"{k} {v}" for k, v in sorted((s.get("blocked_by") or {}).items()))
     return (f"SIGCHECK since={s.get('since')} coins={s.get('coins', 0)} signals={s.get('signals', 0)} taken={s.get('taken', 0)} "
             f"busy={s.get('busy', 0)} blocked={s.get('blocked', 0)} blocked_by=[{blocked or 'none'}] "
-            f"missed={s.get('missed', 0)} missed_by=[{top or 'none'}]"
+            f"missed={s.get('missed', 0)} unknown={s.get('unknown', 0)} missed_by=[{top or 'none'}]"
             + (f" source={s['source']} upgraded={s.get('upgraded', 0)} not_seen_now={s.get('not_seen_now', 0)}"
                if s.get("source") else ""))
 
@@ -788,8 +890,12 @@ def red_flags(reg, now=None) -> list[str]:
         if le is None or (now - le).total_seconds() > h * 3600:
             out.append(f"no entry > {h}h")
     sc = reg.kv_get("sigcheck") or {}
-    if (sc.get("missed") or 0) >= SIGNAL_GAP_ALARM:
+    if (sc.get("missed") or 0) >= SIGNAL_GAP_ALARM and sc.get("version") == signal_audit.VERSION:
         out.append(f"signals not acted on {sc['missed']}")
+    if sc.get("version") == signal_audit.VERSION:
+        c = sc.get("coverage") or {}
+        if (c.get("fallback") or 0) + (c.get("unavailable") or 0):
+            out.append("signal coverage incomplete")
     out += reconcile.flags(reg, now)  # positions changed by hand on Bybit that the reload could not settle
     out += atlaswatch.flags(reg, now)  # the owner's main engine (13.12): neither answering nor moving for hours
     return out
