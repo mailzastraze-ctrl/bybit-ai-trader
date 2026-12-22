@@ -98,3 +98,10 @@ body.t-home #mobileOverview {display:none}
   .drawer {padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 }
 @media(prefers-reduced-motion:reduce) {*,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.shadow-wallets {border-bottom:1px solid var(--line);margin-bottom:14px;padding-bottom:12px}
+.shadow-wallets h3 {margin:3px 0;font-size:15px}
+.shadow-wallet-check {font-variant-numeric:tabular-nums}
+.shadow-wallet-row .audit-fields {grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.shadow-wallet-group>summary {min-height:42px}
+.shadow-wallet-row p {padding-bottom:8px}

@@ -7,6 +7,16 @@ from pathlib import Path
 from statistics import mean
 
 DAY = 86_400_000
+SOLO_CAPITAL = 1_000
+PORTFOLIO_CAPITAL = 10_000
+ROUNDING = 0.005001  # shadow.js publishes ret and PF to two decimal places.
+SIGNAL_REASONS = {
+    "blockedPosition": "position_open",
+    "insufficientWallet": "insufficient_wallet",
+    "invalidAtr": "invalid_atr",
+    "ambiguous": "ambiguous",
+    "sizeRejected": "size_rejected",
+}
 
 
 def canonical(x):
@@ -51,6 +61,117 @@ def dependence(rows, side=None):
     }
 
 
+
+def numeric(value):
+    return type(value) in (int, float) and math.isfinite(value)
+
+
+def count(value):
+    return type(value) is int and value >= 0
+
+
+def same_rounded(calculated, published):
+    return numeric(published) and abs(calculated - published) <= ROUNDING
+
+
+def solo_ledger(row):
+    """Reconcile a single frozen recipe with the actual published net trade P&L."""
+    fwd = row.get("fwd")
+    if row.get("error") or row.get("terminal") or not isinstance(fwd, dict):
+        return {"status": "unavailable"}
+    past, current = row.get("trade_history"), row.get("open_position")
+    if not isinstance(past, list) or not count(fwd.get("n")) or not isinstance(current, (dict, type(None))):
+        return {"status": "mismatch"}
+    if len(past) != fwd["n"] or not count(fwd.get("open")) or fwd["open"] != int(current is not None):
+        return {"status": "mismatch"}
+    if any(not isinstance(t, dict) or t.get("reason") == "end" or not numeric(t.get("pnl")) for t in past):
+        return {"status": "mismatch"}
+    if current is not None and (current.get("reason") != "end" or not numeric(current.get("pnl"))):
+        return {"status": "mismatch"}
+    if not numeric(fwd.get("hours")) or fwd["hours"] < 0:
+        return {"status": "mismatch"}
+    won = math.fsum(t["pnl"] for t in past if t["pnl"] > 0)
+    lost = math.fsum(-t["pnl"] for t in past if t["pnl"] < 0)
+    open_pnl = current["pnl"] if current else 0.0
+    pnl = (won - lost) + open_pnl
+    ret = 100 * pnl / SOLO_CAPITAL
+    pf = won / lost if lost else None
+    # A winner-only ledger uses 99 as the engine's legacy sortable marker.
+    expected_pf = pf if lost else 99 if won else None
+    published_pf = fwd.get("pf")
+    pf_matches = (published_pf is None if expected_pf is None
+                  else same_rounded(expected_pf, published_pf))
+    if not same_rounded(ret, fwd.get("ret")) or not pf_matches:
+        return {"status": "mismatch"}
+    if fwd["hours"] == 0:
+        return {"status": "pending"} if not (past or current) else {"status": "mismatch"}
+    first = past[0] if past else current
+    nominal = (first["entryPrice"] * first["qty"] if first and numeric(first.get("entryPrice"))
+               and numeric(first.get("qty")) else None)
+    execution = row.get("execution") or {}
+    signals, entries = execution.get("signalBars"), execution.get("entries")
+    skipped = {name: execution.get(key) for key, name in SIGNAL_REASONS.items()}
+    if (not count(signals) or not count(entries) or not all(count(v) for v in skipped.values())
+            or entries != len(past) + fwd["open"] or signals != entries + sum(skipped.values())):
+        signals = entries = None
+        skipped = {}
+    return {
+        "status": "verified", "hours": fwd["hours"], "closed": len(past), "open": fwd["open"],
+        "return_pct": round(ret, 8), "equity_usdt": round(SOLO_CAPITAL + pnl, 8),
+        "winning_pnl_usdt": round(won, 8), "losing_pnl_usdt": round(lost, 8),
+        "closed_pnl_usdt": round(won - lost, 8), "open_pnl_usdt": round(open_pnl, 8),
+        "profit_factor": round(pf, 8) if pf is not None else None,
+        "first_trade_notional_usdt": round(nominal, 8) if numeric(nominal) and nominal > 0 else None,
+        "signals": signals, "entries": entries, "skips": {k: v for k, v in skipped.items() if v},
+    }
+
+
+def wallet_accounting(state):
+    """Add a small accounting view; leave the book, trades and promotion decisions intact."""
+    counts = Counter()
+    composition = []
+    for row in state["strategies"]:
+        if row.get("terminal"):
+            continue
+        ledger = solo_ledger(row)
+        counts[ledger["status"]] += 1
+        if row.get("group") == "C":
+            frame = (row.get("params") or {}).get("frame") if row.get("strategy") == "atlas_frozen" else None
+            composition.append({
+                "id": row.get("id"), "coin": row.get("coin"), "timeframe": row.get("timeframe"),
+                "signal_frame_minutes": frame, "frozen": row.get("frozen"), "through": row.get("through"),
+                **ledger,
+            })
+    group = state.get("groups", {}).get("C", {})
+    count_c = group.get("pooled_members")
+    ret = group.get("ret")
+    portfolio = None
+    if count(count_c) and count_c > 0 and numeric(ret):
+        portfolio = {
+            "start_usdt": PORTFOLIO_CAPITAL, "leverage": 1, "members": count_c,
+            "target_share_pct": 100 / count_c, "start_target_usdt": PORTFOLIO_CAPITAL / count_c,
+            "return_pct": ret, "pnl_usdt_approx": round(PORTFOLIO_CAPITAL * ret / 100, 2),
+            "equity_usdt_approx": round(PORTFOLIO_CAPITAL * (1 + ret / 100), 2),
+            "closed": group.get("n"), "open": group.get("open"),
+            "profit_factor": group.get("pf") if numeric(group.get("pf")) and group["pf"] != 99 else None,
+            "through": group.get("through"),
+            "separate": group.get("standalone_15m"),
+        }
+        pf = portfolio["profit_factor"]
+        # With everything closed, W-L=equity-start and W/L=PF.
+        # Do not estimate the split with open P&L or an ill-conditioned denominator.
+        if group.get("open") == 0 and pf is not None and abs(pf - 1) >= 0.05:
+            lost = (PORTFOLIO_CAPITAL * ret / 100) / (pf - 1)
+            if lost > 0 and pf >= 0:
+                portfolio["winning_pnl_usdt_approx"] = round(lost * pf, 2)
+                portfolio["losing_pnl_usdt_approx"] = round(lost, 2)
+    return {
+        "initial_usdt": SOLO_CAPITAL, "target_share_pct": 100, "leverage": 1,
+        "checks": {s: counts[s] for s in ("verified", "pending", "unavailable", "mismatch")},
+        "composition": composition, "portfolio": portfolio,
+    }
+
+
 def build(state):
     rows = [r for r in state["strategies"] if r.get("fwd") and not r.get("error") and not r.get("terminal")]
     attribution = state.get("attribution", {}).get("current", {})
@@ -63,12 +184,55 @@ def build(state):
                    for g, x in state.get("groups", {}).items()},
         "counts": state.get("pipeline", {}).get("counts", {}),
         "attribution": {k: attribution[k] for k in keys if k in attribution},
+        "wallets": wallet_accounting(state),
         "dependence": {"method": "recipe-event/pair-entry-day-side-v1",
                        "all": dependence(rows), "long": dependence(rows, 1), "short": dependence(rows, -1)},
     }
 
 
+def wallet_self_test():
+    fwd = dict(ret=0.85, n=2, open=1, pf=1.6, hours=48)
+    row = dict(id="test-v1", coin="TEST", group="C", fwd=fwd,
+               trade_history=[dict(pnl=16, reason="stop", entryPrice=10, qty=99.94), dict(pnl=-10)],
+               open_position=dict(pnl=2.5, reason="end"),
+               execution=dict(signalBars=4, entries=3, blockedPosition=1, insufficientWallet=0,
+                              invalidAtr=0, ambiguous=0, sizeRejected=0))
+    a = solo_ledger(row)
+    assert a["status"] == "verified" and a["equity_usdt"] == 1008.5
+    assert a["profit_factor"] == 1.6 and a["winning_pnl_usdt"] == 16 and a["losing_pnl_usdt"] == 10
+    assert (a["closed_pnl_usdt"], a["open_pnl_usdt"], a["first_trade_notional_usdt"]) == (6, 2.5, 999.4)
+    assert a["signals"] == 4 and a["skips"] == {"position_open": 1}
+    winner = {**row, "trade_history": [{"pnl": 16}], "open_position": None,
+              "fwd": {**fwd, "n": 1, "open": 0, "ret": 1.6, "pf": 99}}
+    assert solo_ledger(winner)["profit_factor"] is None
+    assert solo_ledger({**row, "fwd": {**fwd, "ret": 8.5}})["status"] == "mismatch"
+    assert solo_ledger({**row, "fwd": {**fwd, "pf": 1.45}})["status"] == "mismatch"
+    assert solo_ledger({**row, "error": "missing candles"})["status"] == "unavailable"
+    zero = {**row, "fwd": dict(ret=0, n=0, open=0, pf=None, hours=12),
+            "trade_history": [], "open_position": None}
+    assert solo_ledger(zero)["status"] == "verified" and solo_ledger(zero)["equity_usdt"] == 1000
+    assert solo_ledger({**zero, "fwd": {**zero["fwd"], "hours": 0}})["status"] == "pending"
+    assert solo_ledger({**row, "open_position": None})["status"] == "mismatch"
+    assert solo_ledger({**row, "trade_history": [{"pnl": float("inf")}, {"pnl": 0}]})["status"] == "mismatch"
+    state = dict(strategies=[row, {**row, "group": "D"}, {**row, "error": "stale"}],
+                 groups={"C": dict(pooled_members=10, n=14, open=0, ret=0.62, pf=1.56)})
+    w = wallet_accounting(state)
+    assert w["checks"] == {"verified": 2, "unavailable": 1, "pending": 0, "mismatch": 0}
+    assert len(w["composition"]) == 2 and w["initial_usdt"] == 1000
+    assert w["portfolio"]["start_usdt"] == 10_000 and w["portfolio"]["target_share_pct"] == 10
+    assert w["portfolio"]["pnl_usdt_approx"] == 62
+    assert w["portfolio"]["winning_pnl_usdt_approx"] == 172.71
+    assert w["portfolio"]["losing_pnl_usdt_approx"] == 110.71
+    state["groups"]["C"]["open"] = 1
+    assert "winning_pnl_usdt_approx" not in wallet_accounting(state)["portfolio"]
+    state["groups"]["C"].update(open=0, pf=1)
+    assert "winning_pnl_usdt_approx" not in wallet_accounting(state)["portfolio"]
+    assert wallet_accounting({"strategies": [], "groups": {"C": {"pooled_members": 0}}})["portfolio"] is None
+    print("wallet accounting: fixture reconciled; stale data, zero losses, missing valuation and sizing checked")
+
+
 def self_test():
+    wallet_self_test()
     r = dict(pair="X", strategy="a", timeframe="1h", params={"a": 1}, exits={}, fwd={"n": 2},
              trade_history=[dict(dir=1, entry=1, exit=2, ret=2, reason="tp"),
                             dict(dir=-1, entry=DAY, exit=DAY+1, ret=-1, reason="stop")])
