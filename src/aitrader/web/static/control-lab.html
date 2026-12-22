@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Стратегии и фандинг · AI Trader</title>
+  <link rel="stylesheet" href="/static/theme.css">
+  <link rel="stylesheet" href="/static/control-lab.css">
+  <script defer src="/static/control-lab.js"></script>
+</head>
+<body>
+  <header class="lab-header">
+    <div class="lab-shell">
+      <a href="/#exp">← Эксперименты</a>
+      <span>AI Trader</span>
+    </div>
+  </header>
+  <main class="lab-shell">
+    <div class="lab-intro">
+      <div>
+        <h1>Стратегии и фандинг</h1>
+        <p>Простые правила на споте и расчёт связки «спот + шорт» на рыночных данных Bybit.</p>
+      </div>
+      <div class="lab-controls">
+        <label for="symbol">Актив
+          <select id="symbol">
+            <option value="BTCUSDT">BTC / USDT</option>
+            <option value="ETHUSDT">ETH / USDT</option>
+            <option value="SOLUSDT">SOL / USDT</option>
+            <option value="BNBUSDT">BNB / USDT</option>
+            <option value="MNTUSDT">MNT / USDT</option>
+          </select>
+        </label>
+        <button type="button" id="refresh">Обновить рынок</button>
+      </div>
+    </div>
+
+    <section class="lab-card" aria-labelledby="current-title">
+      <div class="section-head">
+        <div>
+          <h2 id="current-title">Фандинг сейчас</h2>
+          <p id="snapshot-time" class="dim" role="status">Загрузка котировок…</p>
+        </div>
+        <label for="capital">Капитал обеих ног, USDT
+          <input id="capital" type="number" inputmode="decimal" min="1" max="1000000" step="any" value="100">
+        </label>
+      </div>
+      <div id="funding-live"></div>
+      <details>
+        <summary>Как посчитана оценка</summary>
+        <p>Ближайшая ставка Bybit может измениться. Расчёт предполагает покупку спота и шорт бессрочного контракта на одинаковое количество монет при полном обеспечении обеих ног. Вход и выход оцениваются по текущим ценам покупки и продажи.</p>
+        <p>Учитываются базовые тейкер-комиссии (0,10% на споте, 0,055% на фьючерсе) и дополнительный запас 0,05% на каждое исполнение. Проверка размера ограничена первым уровнем стакана.</p>
+      </details>
+    </section>
+
+    <section class="lab-card" aria-labelledby="history-title">
+      <div class="section-head">
+        <div>
+          <h2 id="history-title">Фандинг на истории</h2>
+          <p class="dim">Одинаковый объём спота и шорта. Доходность на капитал обеих ног.</p>
+        </div>
+      </div>
+      <div id="hedge-history" aria-live="polite"><p class="lab-state">Загрузка истории…</p></div>
+      <details>
+        <summary>Метод и ограничения</summary>
+        <p>Вход и выход по дневным открытиям UTC. В расчёте используются фактические ставки, а цена для каждой выплаты приближается закрытием предыдущей часовой свечи mark price. Выплаты ровно на границе окна исключены.</p>
+        <p>Плечо, ликвидации, ограничения размера ордера и изменение требований к залогу отдельно не моделируются. В таблице показан расчёт с резервом на проскальзывание.</p>
+      </details>
+    </section>
+
+    <section class="lab-card" aria-labelledby="controls-title">
+      <div class="section-head">
+        <div>
+          <h2 id="controls-title">Простые правила на споте</h2>
+          <p id="period" class="dim">360 дней · дневные свечи UTC</p>
+        </div>
+      </div>
+      <p id="bench-status" class="lab-state" role="status">Загрузка истории…</p>
+      <div id="chart-wrap" hidden>
+        <div class="lab-legend" aria-label="Легенда графика">
+          <span class="hold">Купить и держать</span>
+          <span class="momentum">Моментум 30</span>
+          <span class="reversion">Возврат к средней 20</span>
+        </div>
+        <canvas id="chart" role="img" aria-label="Кривые доходности на 360 днях. Итоговые значения приведены ниже."></canvas>
+      </div>
+      <div id="baseline-metrics"></div>
+      <details id="block-details" hidden>
+        <summary>Результаты четырёх непересекающихся окон</summary>
+        <div id="blocks"></div>
+        <p class="dim">Каждое 90-дневное окно начинается с денежных средств и закрывает позицию на своей границе.</p>
+      </details>
+      <details>
+        <summary>Точные правила и издержки</summary>
+        <ul>
+          <li><strong>Купить и держать.</strong> Вход на открытии первого дня, выход на границе окна.</li>
+          <li><strong>Моментум 30.</strong> Держим спот, если последнее закрытие выше закрытия 30 дней назад.</li>
+          <li><strong>Возврат к средней 20.</strong> Вход, если закрытие ниже своей средней за 20 последних закрытий более чем на 5%. Выход при возврате к средней.</li>
+        </ul>
+        <p>Сигнал по закрытию, исполнение на следующем открытии. Базовая модель — 0,10% комиссии и 0,05% проскальзывания за сторону. Стресс удваивает оба расхода. Просадка оценена по дневным закрытиям и финальному выходу. PF не выводится, если в окне нет убыточных сделок.</p>
+        <p>Это исторические контрольные прогоны с фиксированными правилами. Результаты подходят для постановки форвард-эксперимента. Допуск на Demo оценивается отдельно.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>

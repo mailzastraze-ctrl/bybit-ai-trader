@@ -102,7 +102,8 @@
       main.insertAdjacentHTML("afterbegin", `<section class="view-intro c12" data-tab="${tab}" id="intro-${tab}" style="order:1">
         <h1>${x.title}</h1><p class="lead">${x.lead}</p>
         <div class="steps">${x.steps.map((s, i) => `<span><b>${i + 1}</b>${s}</span>`).join("")}</div>
-        <div class="view-tools"><button class="btn" data-fold="all">Свернуть всё</button><button class="btn" data-fold="none">Развернуть всё</button></div>
+        <div class="view-tools">${tab === "exp" ? '<a class="btn" href="/control-lab">Стратегии и фандинг</a>' : ""}
+          <button class="btn" data-fold="all">Свернуть всё</button><button class="btn" data-fold="none">Развернуть всё</button></div>
       </section>`);
     }
     // старая шапка «Bybit Demo» в Торговле: её строка состава уходит во вступление

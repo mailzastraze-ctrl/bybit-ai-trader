@@ -20,6 +20,7 @@ from aitrader.registry import Registry
 from aitrader.research.generator import Generator
 from aitrader.settings import get_settings
 from aitrader.util import parse_dt, read_json, utcnow
+from aitrader.web.control_lab import router as control_lab_router
 
 S = get_settings()
 STATIC = Path(__file__).parent / "static"
@@ -79,6 +80,8 @@ def auth(creds: HTTPBasicCredentials = Depends(security)) -> str:
         raise HTTPException(401, "unauthorized", headers={"WWW-Authenticate": "Basic"})
     return creds.username
 
+
+app.include_router(control_lab_router, dependencies=[Depends(auth)])
 
 if os.environ.get("AITRADER_EMBED_MANAGER") == "1":
     # Small instances: run the manager loop in this process instead of a separate interpreter.
