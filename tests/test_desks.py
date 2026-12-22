@@ -265,13 +265,15 @@ def test_signal_check_finds_signals_the_bot_never_acted_on(env):
                "ETH/USDT:USDT": {"columns": cols, "data": [row(200, "b", False), row(100, "b")]},
                "SOL/USDT:USDT": {"columns": cols, "data": [row(60, "c"), row(45, "c"), row(30, "c")]},
                "XRP/USDT:USDT": {"columns": cols, "data": [row(0, "d")]}}  # too fresh to judge
-    trades = [{"sleeve_id": "a", "pair": "BNB/USDT:USDT", "open_date": iso(now - timedelta(minutes=104))},  # taken
-              {"sleeve_id": "b", "pair": "ETH/USDT:USDT", "open_date": iso(now - timedelta(minutes=184)),
+    trades = [{"trade_id": 1, "is_short": False, "sleeve_id": "a", "pair": "BNB/USDT:USDT", "open_date": iso(now - timedelta(minutes=104))},  # taken
+              {"trade_id": 2, "is_short": True, "sleeve_id": "b", "pair": "ETH/USDT:USDT", "open_date": iso(now - timedelta(minutes=184)),
                "close_date": iso(now - timedelta(minutes=50))}]  # ETH 200: taken; ETH 100: busy (b's own trade open)
     out = observe.signal_check(candles, trades, iso(start), now)
     assert (out["signals"], out["taken"], out["busy"], out["missed"]) == (6, 2, 1, 3)
     assert out["missed_by"] == {"SOL:c": 3}
     reg.kv_set("sigcheck", out)
+    assert "signals not acted on 3" not in observe.red_flags(reg, now)  # legacy source is not canonical
+    reg.kv_set("sigcheck", {**out, "version": 2})
     assert "signals not acted on 3" in observe.red_flags(reg, now)
     assert observe.sigcheck_line(reg).startswith("SIGCHECK since=") and "SOL:c 3" in observe.sigcheck_line(reg)
 
