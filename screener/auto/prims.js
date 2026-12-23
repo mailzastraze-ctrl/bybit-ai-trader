@@ -229,6 +229,20 @@ function masks(d, e) {
   return cache(d, 'm|' + JSON.stringify(e), () => def.make(d, e));
 }
 
+// The gate applies to both alternatives on the decision close, before detecting a new entry.
+function alternativeMasks(d, entry, regime) {
+  const parts = entry.map(e => masks(d, e)), gate = regime && masks(d, regime);
+  const L = u8(d.c.length), S = u8(d.c.length);
+  for (let i = 0; i < L.length; i++) {
+    if (gate && !(gate.L[i] || gate.S[i])) continue;
+    let long = 0, short = 0;
+    for (const part of parts) { long |= part.L[i]; short |= part.S[i]; }
+    L[i] = gate ? long & gate.L[i] : long;
+    S[i] = gate ? short & gate.S[i] : short;
+  }
+  return { L, S };
+}
+
 function afterMasks(d, after) {
   return cache(d, 'after|' + JSON.stringify(after), () => {
     const m = masks(d, after.event);
@@ -248,4 +262,4 @@ function afterMasks(d, after) {
 /* allowed entries of the bot-twin filters (combo.js: htf, vol, session, weekend, adx, side) */
 function filterMasks(d, f) { return C.entryMasks(d, f || {}); }
 
-module.exports = { PRIMS, masks, afterMasks, filterMasks, cache, setCap, htf, pctRank };
+module.exports = { PRIMS, masks, alternativeMasks, afterMasks, filterMasks, cache, setCap, htf, pctRank };
