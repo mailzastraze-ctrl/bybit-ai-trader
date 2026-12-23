@@ -195,6 +195,32 @@ async function loadSearchReport() {
   }
 }
 
+async function loadExamReport() {
+  const target = byId("exam-validation-results");
+  try {
+    const data = await get("/api/control-lab/exam-validation");
+    const content = document.createDocumentFragment();
+    for (const group of data.groups) {
+      const detail = el("details", "search-result");
+      detail.append(el("summary", "", group.title), el("p", "dim", group.description));
+      const [metrics, body] = table(["Показатель", "До", "После"]);
+      for (const [label, before, after] of group.rows) {
+        const row = body.insertRow();
+        const header = el("th", "", label);
+        header.scope = "row";
+        row.append(header);
+        row.insertCell().textContent = before;
+        row.insertCell().textContent = after;
+      }
+      detail.append(metrics);
+      content.append(detail);
+    }
+    target.replaceChildren(content);
+  } catch {
+    target.replaceChildren(state("Результаты проверки экзаменатора недоступны.", true));
+  }
+}
+
 async function loadFunding() {
   if (refresh.disabled) return;
   refresh.disabled = true;
@@ -377,3 +403,4 @@ setInterval(() => {
 }, 60_000);
 
 loadSearchReport();
+loadExamReport();

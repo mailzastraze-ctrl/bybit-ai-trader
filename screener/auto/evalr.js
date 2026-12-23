@@ -67,8 +67,9 @@ function discover(g, ctx, opt = {}) {
   rec._validationDaily = calendar(d, v);
   rec.v = brief(v.m);
   const tv = bt(d, sg, g, w.TV, { equity: true });
-  const dr = daily(d, tv);
+  const dr = calendar(d, tv);
   rec._tv = Float32Array.from(dr.r);
+  rec._tvLegacy = Float32Array.from(daily(d, tv).r);
   rec._tvDays = dr.days;
   rec.tv = brief(tv.m);
   return rec;
@@ -84,14 +85,24 @@ function confirm(g, rec, ctx, trials) {
   const s = bt(d, sg, g, w.TV, { stress: STRESS });
   rec.stress = brief(s.m);
   if (!(s.m.netPct > P.stress_net_gt)) fails.push('cost stress');
-  const nb = G.neighbors(g, 8);
-  let pos = 0;
-  for (const c of nb) { const m = bt(d, signalsOf(d, c), c, w.T).m; if (m.netPct > 0) pos++; }
-  rec.neighbors = { n: nb.length, positive: pos };
-  if (nb.length && pos / nb.length < P.neighbors_positive_share) fails.push('neighbours');
-  const ds = ST.dsr(Array.from(rec._tv), Math.max(1, trials.n), trials.srVar);
-  rec.dsr = { p: L.r4(ds.dsr), sr: L.r4(ds.sr), sr0: L.r4(ds.sr0), trials: trials.n };
-  if (ds.dsr < P.dsr_tv) fails.push('deflated Sharpe');
+  const raw = G.neighbors(g, 8);
+  const neighbors = new Map(raw.map(c => [G.key(c), c]));
+  neighbors.delete(G.key(g));
+  const positive = new Set();
+  for (const [key, c] of neighbors) {
+    const m = bt(d, signalsOf(d, c), c, w.T).m;
+    if (m.netPct > 0) positive.add(key);
+  }
+  rec.neighbors = { n: neighbors.size, positive: positive.size, proposed: raw.length };
+  const legacyShare = raw.filter(c => positive.has(G.key(c)) || G.key(c) === G.key(g) && rec.r1.net > 0).length / raw.length;
+  if (!neighbors.size || positive.size / neighbors.size < P.neighbors_positive_share ||
+      legacyShare < P.neighbors_positive_share) fails.push('neighbours');
+  const ds = ST.dsr(rec._tv, Math.max(1, trials.n), trials.srVar);
+  const old = ST.dsr(rec._tvLegacy || rec._tv, Math.max(1, trials.legacyN || trials.n), trials.srVar);
+  const corrected = Math.min(ds.dsr, old.dsr);
+  rec.dsr = { p: corrected, sr: L.r4(ds.sr), sr0: L.r4(ds.sr0), trials: trials.n, training_sharpes: trials.legacyN, observations: ds.n, legacy_p: old.dsr };
+  if (corrected < P.dsr_tv) fails.push('deflated Sharpe');
+  if (ctx.pboUnavailable) fails.push('PBO: no continuous shared calendar');
   if (ctx.pbo != null && ctx.pbo > P.pbo_max) fails.push('PBO of this asset\'s selection');
   if (P.null_tv && !ctx.nullsTV) fails.push('missing null histories on T+V');
   if (P.null_tv && ctx.nullsTV && !fails.length) {   // only for those that passed everything else (it is the costly check)
@@ -170,19 +181,32 @@ function holdoutMany(asset, gs, proto, opt = {}) {
   const recs = gs.map((g) => {
     if (!byTf[g.tf]) { const d = D.series(asset, g.tf); byTf[g.tf] = { d, w: D.windows(d, proto.epochs) }; }
     const { d, w } = byTf[g.tf];
-    if (!w.H) return { status: 'short' };
+    if (!w.H || d.t[w.H[1]] + d._step !== Date.parse(proto.epochs.h_end)) return { status: 'short' };
     const sg = signalsOf(d, g);
     const r = bt(d, sg, g, w.H, { equity: true });
-    const dr = daily(d, r);
+    const dr = calendar(d, r);
+    const contiguous = dr.days.every((day, i) => !i || day === dr.days[i - 1] + 1);
     const rec = { status: 'ok', window: [L.iso(d.t[w.H[0]]), L.iso(d.t[w.H[1]])], h: brief(r.m), _sharpe: r.m.sharpe, _nulls: 0, _better: 0, _ser: [] };
     const pcts = r.trades.map((t) => t.pct);
     rec.p_trades = L.r4(L.pMeanPositive(pcts));
     rec.stress = brief(bt(d, sg, g, w.H, { stress: STRESS }).m);
-    const bc = ST.bootCI(dr.r, { seed: L.seedOf(G.key(g), 'boot') });
-    rec.boot = { lo: L.r4(bc.lo * 365 * 100), hi: L.r4(bc.hi * 365 * 100), mean: L.r4(bc.mean * 365 * 100), unit: '% a year (mean daily × 365)' };
+    const legacy = ST.bootCI(daily(d, r).r, { seed: L.seedOf(G.key(g), 'boot') });
+    const intervals = contiguous ? [5, 10, 20].map(block => ({
+      block, ...ST.bootCI(dr.r, { block, seed: L.seedOf(G.key(g), 'boot') }),
+    })) : [];
+    const dailyAnnual = value => value == null ? null : L.r4(value * 365 * 100);
+    const bounds = intervals.length && intervals.every(x => x.lo != null) ? intervals : null;
+    rec.boot = { lo: bounds ? dailyAnnual(Math.min(legacy.lo, ...bounds.map(x => x.lo))) : null,
+      hi: bounds ? dailyAnnual(Math.max(legacy.hi, ...bounds.map(x => x.hi))) : null,
+      mean: dailyAnnual(L.mean(dr.r)), days: dr.r.length, contiguous,
+      intervals: intervals.map(x => ({ block: x.block, lo: dailyAnnual(x.lo), hi: dailyAnnual(x.hi) })),
+      unit: '% a year (mean daily × 365)' };
+    rec.psr = contiguous ? ST.dsr(dr.r, 1, 0).dsr : null;
     const perYear = r.m.days > 0 ? r.trades.length / r.m.days * 365 : r.trades.length;
     rec.ruin = {};
     for (const lev of [1, 3, 7]) { const x = ST.ruin(pcts, { perYear, lev, seed: L.seedOf(G.key(g), 'ruin' + lev) }); rec.ruin['x' + lev] = { p: x.p, dd_median: L.r3(x.dd_median), dd_p95: L.r3(x.dd_p95) }; }
+    const clustered = ST.ruin(pcts, { perYear, block: 5, seed: L.seedOf(G.key(g), 'ruin-blocks') });
+    rec.ruin.x1_blocks = clustered;
     const months = {}, years = {};
     for (const t of r.trades) { const dt = new Date(t.xt), ym = dt.toISOString().slice(0, 7), y = dt.getUTCFullYear(); months[ym] = (months[ym] || 0) + t.pct; years[y] = (years[y] || 0) + t.pct; }
     rec.months = Object.fromEntries(Object.entries(months).map(([k, v]) => [k, L.r2(v)]));
@@ -232,10 +256,11 @@ function equityDaily(d, r) {
 }
 
 /* verdict of a holdout exam: thresholds from the protocol, `looks` = every holdout look ever made (Bonferroni) */
-function verdict(rec, disc, proto, looks) {
+function verdict(rec, disc, proto, looks, look = looks) {
   const H = proto.holdout, s = H.strong, c = H.candidate, h = rec.h || {};
   const why = [];
-  const strong = h.trades >= s.trades && h.net > s.net_gt && h.pf >= s.pf && h.dd <= s.dd && rec.p_null != null && rec.p_null <= s.p_null &&
+  const riskOK = rec.ruin?.x1_blocks?.p_upper95 != null && rec.ruin.x1_blocks.p_upper95 <= s.ruin_1x;
+  const strong = riskOK && h.trades >= s.trades && h.net > s.net_gt && h.pf >= s.pf && h.dd <= s.dd && rec.p_null != null && rec.p_null <= s.p_null &&
     disc.dsr && disc.dsr.p >= s.dsr_tv && rec.boot.lo > s.boot_lo_gt && rec.stress.net > s.stress_net_gt && rec.ruin.x1.p != null && rec.ruin.x1.p <= s.ruin_1x;
   if (!(h.trades >= s.trades)) why.push(`сделок ${h.trades} < ${s.trades}`);
   if (!(h.net > 0)) why.push('в минусе');
@@ -246,11 +271,21 @@ function verdict(rec, disc, proto, looks) {
   if (!(rec.boot.lo > 0)) why.push('нижняя граница доходности ≤ 0');
   if (!(rec.stress.net > 0)) why.push('не выдерживает издержки ×2');
   if (!(rec.ruin.x1.p != null && rec.ruin.x1.p <= s.ruin_1x)) why.push('риск разорения');
+  if (!riskOK) why.push('верхняя граница риска по блокам сделок');
   const bonf = 0.05 / Math.max(1, looks);
-  if (strong && rec.p_null <= bonf) return { level: 'very_strong', label: '✓✓ очень сильная', why: [], bonferroni: bonf };
-  if (strong) return { level: 'strong', label: '✓ сильная', why: [`не проходит поправку на все ${looks} проверок хвоста (нужно ≤ ${bonf.toExponential(1)})`], bonferroni: bonf };
-  if (h.trades >= c.trades && h.net > c.net_gt && h.pf >= c.pf && rec.p_null != null && rec.p_null <= c.p_null) return { level: 'candidate', label: 'кандидат', why, bonferroni: bonf };
-  return { level: 'fail', label: 'не прошла', why, bonferroni: bonf };
+  const sequential = ST.lookAlpha(look);
+  const fixedBudget = rec.nulls >= H.nulls_more;
+  const independent = H.evidence_scope === 'independent';
+  const audit = { bonferroni: bonf, sequential_alpha: sequential, look, fixed_budget: fixedBudget,
+    evidence_scope: H.evidence_scope || 'unknown' };
+  if (strong && fixedBudget && rec.p_null <= Math.min(bonf, sequential) && independent)
+    return { level: 'very_strong', label: '✓✓ очень сильная', why: [], ...audit };
+  if (strong) return { level: 'strong', label: '✓ сильная', why: [
+    !independent ? 'независимость исторического окна не подтверждена' :
+      `нужны полный бюджет и p ≤ ${Math.min(bonf, sequential).toExponential(1)}`,
+  ], ...audit };
+  if (h.trades >= c.trades && h.net > c.net_gt && h.pf >= c.pf && rec.p_null != null && rec.p_null <= c.p_null) return { level: 'candidate', label: 'кандидат', why, ...audit };
+  return { level: 'fail', label: 'не прошла', why, ...audit };
 }
 
 /* forward record of a frozen genome (candles after its freeze) */
@@ -273,13 +308,14 @@ function forward(asset, g, proto, freeze) {
 // A daily return spanning a data gap cannot be paired with a one-day return on another asset.
 function calendar(d, run) {
   const { r, days } = daily(d, run);
-  const ends = new Set();
+  const counts = new Map();
   for (let i = 0; i < run.eq.length; i++) {
-    const t = d.t[run.from + i];
-    if ((t + d._step) % L.DAY === 0) ends.add(Math.floor(t / L.DAY));
+    const day = Math.floor(d.t[run.from + i] / L.DAY);
+    counts.set(day, (counts.get(day) || 0) + 1);
   }
+  const barsPerDay = L.DAY / d._step;
   const keep = days.map((day, i) => i > 0 && day === days[i - 1] + 1 &&
-    ends.has(day - 1) && ends.has(day) && Number.isFinite(r[i]));
+    counts.get(day - 1) === barsPerDay && counts.get(day) === barsPerDay && Number.isFinite(r[i]));
   return { days: days.filter((_, i) => keep[i]), r: r.filter((_, i) => keep[i]) };
 }
 

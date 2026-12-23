@@ -193,12 +193,13 @@ function makePlan(o) {
   // These pairs have native data independent of the legacy archive's quality record. The shard still applies all QA.
   for (const a of assets) if (nativePairs.has(a.pair)) a.discOk = true;
   const shardOf = new Map(assets.map(a => [a.pair, a.shard]));
-  const known = new Set(), known_in_shard = {}, regions = new Map();
+  const known = new Set(), known_in_shard = {}, regions = new Map(), trialCounts = new Map();
   for (const r of memoryRows(o.state)) {
     if (r.c >= cycle) continue; // a pre-upgrade crash could leave an uncommitted memory file
     const shard = shardOf.get(r.p);
     if (shard == null) continue;
     known.add(r.k);
+    if (r.r0) trialCounts.set(r.p, (trialCounts.get(r.p) || 0) + 1);
     (known_in_shard[shard] ||= []).push(r.k);
     if (r.c >= cycle - 12) LR.observeRegion(regions, r);
   }
@@ -214,7 +215,8 @@ function makePlan(o) {
     let j = shards[s].find((x) => x.pair === pair);
     if (!j) {
       const la = st.ledger.assets[pair] || {};
-      j = { pair, items: [], trials: la.trials || { n: 0, s: 0, s2: 0 }, holdout: [], forward: [], champions: [],
+      j = { pair, items: [], trials: la.trials || { n: 0, s: 0, s2: 0 }, trialCount: trialCounts.get(pair) || 0,
+        neighborTrials: la.neighbor_trials || 0, holdout: [], forward: [], champions: [],
         native: nativePairs.has(pair), profiled: !!la.profile, mine: !la.profile || !la.mined || la.mined !== la.version };
       shards[s].push(j);
     }
@@ -257,7 +259,7 @@ function makePlan(o) {
     if ((perAsset[q.pair] || 0) >= H.budget_per_asset_per_cycle) continue;
     perAsset[q.pair] = (perAsset[q.pair] || 0) + 1; taken++;
     const j = job(q.pair);
-    (j.holdout = j.holdout || []).push({ k: q.k, g: q.g, family: q.family, rec: q.rec, audit: audit.get(q.k) });
+    (j.holdout = j.holdout || []).push({ k: q.k, g: q.g, family: q.family, rec: q.rec, audit: audit.get(q.k), look: st.ledger.looks + taken });
   }
   for (const f of st.forward) if (shardOf.has(f.g.pair)) job(f.g.pair).forward.push({ k: f.k, g: f.g, freeze: f.freeze });
   for (const c of champions()) if (shardOf.has(c.pair) && c.g && (st.ledger.champions[c.id]?.genome !== G.key(c.g) || !st.ledger.champions[c.id]?.TV || st.ledger.champions[c.id].version !== st.ledger.assets[c.pair]?.version)) job(c.pair).champions.push(c);
@@ -279,6 +281,7 @@ function compact(r) {
   if (r.r1) o.r1 = [r.r1.trades, r.r1.net, r.r1.pf, r.r1.dd, r.r1.sharpe, r.r1.tpm];
   if (r.v) o.v = [r.v.trades, r.v.net, r.v.pf, r.v.sharpe];
   if (r.stage >= 2) o.g = r.g;
+  if (r.dsr) o.dsr = r.dsr;
   return o;
 }
 
@@ -314,7 +317,8 @@ function learn(o) {
     if (a.profile) la.profile = a.profile;
     if (a.trials) { const t = la.trials || { n: 0, s: 0, s2: 0 }; la.trials = { n: t.n + a.trials.n, s: t.s + a.trials.s, s2: t.s2 + a.trials.s2 }; }
     if (a.patterns) { la.mined = a.version; la.patterns = a.patterns.patterns; patterns[a.pair] = a.patterns.hints; }
-    if (a.pbo != null) la.pbo = { cycle: plan.cycle, pbo: a.pbo, k: a.pbo_k };
+    la.neighbor_trials = (la.neighbor_trials || 0) + (a.neighbor_trials || 0);
+    if (a.pbo_k != null) la.pbo = { cycle: plan.cycle, pbo: a.pbo, k: a.pbo_k, days: a.pbo_days };
     for (const r of a.recs) { r.cycle = plan.cycle; recs.push(r); }
     ab.push(...a.ab); abl.push(...a.abl);
     for (const h of a.holdout) exams.push({ ...h, family: SH.canonicalFamily(h.family), pair: a.pair });
@@ -336,7 +340,18 @@ function learn(o) {
   const lu = LR.update(st.learner, proto, recs.map((r) => ({ k: r.k, g: r.g, op: r.op, grp: r.grp, stage: r.stage, r1: r.r1, v: r.v, tv: r.tv, stress: r.stress, portfolioV: r.portfolioV })), ab, abl, patterns, plan.cycle);
   // the queue for the holdout: every R2 passer of this cycle whose family never looked at the holdout
   const queue = st.ledger.queue || (st.ledger.queue = []);
-  for (const e of exams) { st.ledger.families[e.family] = plan.cycle; }
+  const scheduled = Object.values(plan.shards).flatMap(shard => shard.flatMap(job => job.holdout || []));
+  const reserved = scheduled.filter(e => Number.isSafeInteger(e.look));
+  const scheduledByKey = new Map(reserved.map(e => [e.k, e]));
+  const returned = new Set(exams.map(e => e.k));
+  for (const e of reserved) {
+    // A failed worker may have opened H before it lost its output. That family still consumed its look.
+    if (!returned.has(e.k)) exams.push({ ...e, pair: e.g.pair, exam: { status: 'missing exam result' } });
+  }
+  for (const e of exams) {
+    e.family = SH.canonicalFamily(e.family);
+    st.ledger.families[e.family] = plan.cycle;
+  }
   st.ledger.queue = queue.filter((q) => !exams.some((e) => e.k === q.k) && !st.ledger.families[q.family]);
   // one entry per family: the best member by discovery score; a family matures for `mature_cycles` before its one look,
   // so the look goes to the family's best configuration found on discovery data, not to the first one
@@ -354,16 +369,19 @@ function learn(o) {
   }
   for (const q of st.ledger.queue) if (q.born == null) q.born = q.cycle;
   st.ledger.queue = st.ledger.queue.slice(-400);
+  const priorLooks = st.ledger.looks;
   st.ledger.looks += exams.length;
   const newEvidence = [];
   const sealedRef = PF.reference(roster, curves, 'H');
+  let legacyLook = priorLooks;
   for (const e of exams) {
     const portfolio = PF.compare(e.exam._daily, sealedRef);
     e.exam.portfolio = portfolio;
-    const vd = e.exam.status === 'ok' ? V.verdict(e.exam, e.rec, proto, st.ledger.looks) : { level: 'fail', label: 'мало данных', why: [e.exam.status] };
+    const look = scheduledByKey.get(e.k)?.look ?? ++legacyLook;
+    const vd = e.exam.status === 'ok' ? V.verdict(e.exam, e.rec, proto, st.ledger.looks, look) : { level: 'fail', label: 'мало данных', why: [e.exam.status] };
     const row = { k: e.k, pair: e.pair, cycle: plan.cycle, g: e.rec.g, verdict: vd, h: e.exam.h, p_null: e.exam.p_null, nulls: e.exam.nulls,
       portfolioLevel: portfolio.qualified ? vd.level : portfolio.status === 'unavailable' ? 'unverified' : 'rejected',
-      group: e.rec.grp, origin: e.rec.cycle, audit: e.audit, portfolio, boot: e.exam.boot, stress: e.exam.stress, ruin: e.exam.ruin, years: e.exam.years, dsr: e.rec.dsr, looks: st.ledger.looks };
+      group: e.rec.grp, origin: e.rec.cycle, audit: e.audit, portfolio, boot: e.exam.boot, stress: e.exam.stress, ruin: e.exam.ruin, years: e.exam.years, dsr: e.rec.dsr, looks: st.ledger.looks, look, evidence_scope: proto.holdout.evidence_scope };
     st.holdout.push(row);
     if (vd.level !== 'fail') newEvidence.push({ e, vd });
     if (portfolio.qualified && (vd.level === 'strong' || vd.level === 'very_strong') && !st.forward.some((f) => f.k === e.k)) st.forward.push({ k: e.k, g: e.rec.g, freeze: Math.max(decisionAt, Date.parse(plan.created), Date.parse(proto.epochs.h_end)), cycle: plan.cycle, level: vd.level });
@@ -377,6 +395,8 @@ function learn(o) {
     groups: ['control', 'explore', 'guided', 'transfer', 'replay', 'corrective', 'ablate'].reduce((acc, g) => { const x = recs.filter((r) => r.grp === g); acc[g] = { n: x.length, r1: x.filter((r) => r.stage >= 2).length, r2: x.filter((r) => r.stage >= 3).length }; return acc; }, {}) };
   st.ledger.cycles.push(cycleRow);
   cycleRow.blindAudit = ST.blindAudit(st.holdout, st.ledger.cycles);
+  // These assets share market shocks and the archived dates were used by other laboratories.
+  cycleRow.blindAudit = { ...cycleRow.blindAudit, proven: false, scope: 'retrospective_shared_markets' };
   st.ledger.cycles = st.ledger.cycles.slice(-500);
   st.ledger.ingested.push(tag);
   st.ledger.ingested = st.ledger.ingested.slice(-500);

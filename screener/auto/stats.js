@@ -35,9 +35,10 @@ function dsr(returns, N, srVar) {
 /* CSCV: M = array of K configurations, each an array of T per-period returns (same periods). S even number of blocks. */
 function pbo(M, S = 10, maxCombos = 252) {
   const K = M.length;
-  if (K < 4) return { pbo: null, combos: 0, k: K };
+  const unavailable = { pbo: null, combos: 0, k: K };
+  if (K < 4 || !Number.isInteger(S) || S < 2 || S % 2 || maxCombos < 1) return unavailable;
   const T = M[0].length, bl = Math.floor(T / S);
-  if (bl < 5) return { pbo: null, combos: 0, k: K };
+  if (bl < 5 || M.some(r => r.length !== T || !r.every(Number.isFinite))) return unavailable;
   // per block mean and sd sums for a quick Sharpe of any block union
   const sums = M.map((r) => {
     const out = [];
@@ -71,13 +72,33 @@ function pbo(M, S = 10, maxCombos = 252) {
     const oosV = M.map((_, k) => sharpe(k, oos));
     const mine = oosV[best];
     let rank = 0;
-    for (const v of oosV) if (v < mine) rank++;
+    for (const v of oosV) rank += v < mine ? 1 : v === mine ? 0.5 : 0;
+    rank -= 0.5; // mid-rank of ties, excluding the selected row itself
     const w = (rank + 1) / (K + 1);
     const lam = Math.log(w / (1 - w));
     lambdas.push(lam);
     if (lam <= 0) below++;
   }
   return { pbo: below / use.length, combos: use.length, k: K, median_logit: lambdas.sort((a, b) => a - b)[Math.floor(lambdas.length / 2)] };
+}
+
+// A CSCV diagnostic on the longest contiguous interval shared by every participant.
+function alignedPbo(records) {
+  if (records.length < 4) return { pbo: null, k: records.length, days: 0 };
+  const rows = records.map(r => new Map(r._tvDays.map((day, i) => [day, r._tv[i]])));
+  const common = [...rows[0].keys()].filter(day => rows.every(row => row.has(day))).sort((a, b) => a - b);
+  let start = 0, first = 0, length = 0;
+  for (let i = 0; i < common.length; i++) {
+    if (i && common[i] !== common[i - 1] + 1) start = i;
+    if (i - start + 1 > length) { first = start; length = i - start + 1; }
+  }
+  const days = common.slice(first, first + length);
+  return { ...pbo(rows.map(row => days.map(day => row.get(day)))), days: days.length };
+}
+
+// Union bound over a stream of preassigned looks: sum 1/[j(j+1)] = 1.
+function lookAlpha(j) {
+  return Number.isSafeInteger(j) && j > 0 ? 0.05 / j / (j + 1) : 0;
 }
 
 /* circular block bootstrap CI of the mean of x */
@@ -99,7 +120,7 @@ function bootCI(x, { B = 2000, block = 5, alpha = 0.05, seed = 7 } = {}) {
 
 /* Monte Carlo: trades (in % of equity at 1x) resampled with replacement, `perYear` trades a year, leverage `lev`.
    Returns the chance of a peak-to-trough fall ≥ `ddLimit` (or of losing everything) within one year. */
-function ruin(pcts, { perYear, lev = 1, ddLimit = 0.5, paths = 2000, seed = 11 } = {}) {
+function ruin(pcts, { perYear, lev = 1, ddLimit = 0.5, paths = 2000, seed = 11, block = 1 } = {}) {
   const n = pcts.length;
   if (n < 10) return { p: null, paths: 0 };
   const steps = Math.max(1, Math.round(perYear || n));
@@ -107,9 +128,10 @@ function ruin(pcts, { perYear, lev = 1, ddLimit = 0.5, paths = 2000, seed = 11 }
   let hit = 0;
   const dds = new Float64Array(paths);
   for (let p = 0; p < paths; p++) {
-    let eq = 1, peak = 1, worst = 0;
+    let eq = 1, peak = 1, worst = 0, i = 0;
     for (let s = 0; s < steps; s++) {
-      const r = pcts[Math.floor(rnd() * n)] / 100 * lev;
+      i = s % block === 0 ? Math.floor(rnd() * n) : (i + 1) % n;
+      const r = pcts[i] / 100 * lev;
       eq *= Math.max(0, 1 + r);
       if (eq > peak) peak = eq;
       const dd = 1 - eq / peak;
@@ -120,7 +142,9 @@ function ruin(pcts, { perYear, lev = 1, ddLimit = 0.5, paths = 2000, seed = 11 }
     if (worst >= ddLimit) hit++;
   }
   dds.sort();
-  return { p: hit / paths, paths, dd_median: dds[Math.floor(paths / 2)], dd_p95: dds[Math.floor(paths * 0.95)] };
+  const rate = hit / paths, z = 1.645, a = z * z / paths;
+  const upper = (rate + a / 2 + z * Math.sqrt((rate * (1 - rate) + a / 4) / paths)) / (1 + a);
+  return { p: rate, p_upper95: upper, paths, block, dd_median: dds[Math.floor(paths / 2)], dd_p95: dds[Math.floor(paths * 0.95)] };
 }
 
 /* Benjamini–Hochberg: the largest p that is still a discovery at level q among ps (null if none) */
@@ -189,4 +213,4 @@ function blindAudit(history, cycles) {
     proven: !!(n && rungs && wins > losses && pv <= alpha) };
 }
 
-module.exports = { expectedMaxZ, dsr, pbo, bootCI, ruin, blindAudit, bhThreshold, fisher };
+module.exports = { expectedMaxZ, dsr, pbo, alignedPbo, lookAlpha, bootCI, ruin, blindAudit, bhThreshold, fisher };

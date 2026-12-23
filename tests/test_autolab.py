@@ -202,3 +202,8 @@ def test_data_quality_trims_a_long_hole_and_rejects_bad_data(tmp_path):
     out = json.loads(subprocess.check_output(["node", "-e", js_code, str(AUTO / "data.js"), str(tmp_path)], text=True))
     assert out["a"]["ok"] and out["a"]["trimmed"]["gap_days"] == 20 and out["from"] == ts[24 * 500]
     assert not out["b"]["ok"] and "non-positive price" in out["b"]["why"]
+
+
+@node
+def test_exam_statistics_and_resume_with_missing_holdout():
+    subprocess.run(["node", "--test", str(AUTO / "upgrade.test.js")], check=True, cwd=ROOT)
