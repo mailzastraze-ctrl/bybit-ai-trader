@@ -182,6 +182,7 @@ function assetList(st, nShards, dataDir) {
 /* ------------------------------------------------------------------ plan */
 function makePlan(o) {
   const proto = readJ(PROTO);
+  if (o['legacy-search']) proto.search.structural_share = 0;
   const st = loadState(o.state, proto);
   const nShards = +o.shards || 12;
   const cycle = st.learner.cycle + 1;
@@ -205,8 +206,9 @@ function makePlan(o) {
   }
   const patterns = {};
   for (const [pair, a] of Object.entries(st.ledger.assets)) if (a.patterns && a.patterns.length) patterns[pair] = a.patterns;
+  const proposals = {};
   const items = LR.plan(st.learner, proto, assets, +o.budget || 6000, seed, known, patterns, regions,
-    new Set(Object.keys(st.ledger.families)), replay);
+    new Set(Object.keys(st.ledger.families)), replay, proposals);
   const rnd = L.mulberry32(seed ^ 0x5bd1e995);
   const shards = {};
   const job = (pair) => {
@@ -253,10 +255,15 @@ function makePlan(o) {
     }
   }
   const perAsset = {};
-  let taken = 0;
+  const structuralLimit = LR.structuralSlots(proto, H.budget_per_cycle);
+  let taken = 0, structural = 0;
   for (const { q } of [...priority, ...order.filter(x => !audit.has(x.q.k))]) {
     if (taken >= H.budget_per_cycle) break;
     if ((perAsset[q.pair] || 0) >= H.budget_per_asset_per_cycle) continue;
+    if (G.isStructural(q.g)) {
+      if (structural >= structuralLimit) continue;
+      structural++;
+    }
     perAsset[q.pair] = (perAsset[q.pair] || 0) + 1; taken++;
     const j = job(q.pair);
     (j.holdout = j.holdout || []).push({ k: q.k, g: q.g, family: q.family, rec: q.rec, audit: audit.get(q.k), look: st.ledger.looks + taken });
@@ -265,7 +272,7 @@ function makePlan(o) {
   for (const c of champions()) if (shardOf.has(c.pair) && c.g && (st.ledger.champions[c.id]?.genome !== G.key(c.g) || !st.ledger.champions[c.id]?.TV || st.ledger.champions[c.id].version !== st.ledger.assets[c.pair]?.version)) job(c.pair).champions.push(c);
   const plan = { version: VERSION, cycle, seed, created: new Date(o['as-of'] ?? Date.now()).toISOString(), run: o.run || null, proto, budget: +o.budget || 6000,
     roster: champions(), useReference: o['use-reference'] ?? !o['plan-data'], weight: st.learner.weight, looks_before: st.ledger.looks, diagWeights: LR.diagWeights(st.learner, rnd), shards, known_in_shard,
-    groups: items.reduce((a, x) => (a[x.grp] = (a[x.grp] || 0) + 1, a), {}) };
+    proposals, groups: items.reduce((a, x) => (a[x.grp] = (a[x.grp] || 0) + 1, a), {}) };
   writeJ(o.out, plan);
   console.log(`autolab plan: cycle ${cycle}, ${items.length} genomes on ${Object.values(shards).reduce((s, x) => s + x.length, 0)} assets in ` +
     `${Object.keys(shards).length} shards, groups ${JSON.stringify(plan.groups)}, learner weight ${st.learner.weight.toFixed(2)}`);
@@ -280,7 +287,7 @@ function compact(r) {
   if (r.r0) o.r0 = [r.r0.trades, r.r0.sharpe];
   if (r.r1) o.r1 = [r.r1.trades, r.r1.net, r.r1.pf, r.r1.dd, r.r1.sharpe, r.r1.tpm];
   if (r.v) o.v = [r.v.trades, r.v.net, r.v.pf, r.v.sharpe];
-  if (r.stage >= 2) o.g = r.g;
+  if (r.stage >= 2 || (r.g && G.isStructural(r.g))) o.g = r.g;
   if (r.dsr) o.dsr = r.dsr;
   return o;
 }
@@ -294,7 +301,7 @@ function learn(o) {
   if (plan.cycle !== st.learner.cycle + 1) throw new Error(`autolab learn: plan cycle ${plan.cycle} after state cycle ${st.learner.cycle} (recovered run)`);
   const files = fs.existsSync(o.results) ? fs.readdirSync(o.results, { recursive: true }).filter((f) => /\.json$/.test(f) || /\.partial\.jsonl$/.test(f)).sort() : [];
   const assets = new Map();
-  let cpu = 0, wall = 0;
+  let cpu = 0, wall = 0, neighborEvaluations = 0;
   for (const f of files) {
     const full = path.join(o.results, f);
     if (f.endsWith('.partial.jsonl')) {
@@ -318,6 +325,7 @@ function learn(o) {
     if (a.trials) { const t = la.trials || { n: 0, s: 0, s2: 0 }; la.trials = { n: t.n + a.trials.n, s: t.s + a.trials.s, s2: t.s2 + a.trials.s2 }; }
     if (a.patterns) { la.mined = a.version; la.patterns = a.patterns.patterns; patterns[a.pair] = a.patterns.hints; }
     la.neighbor_trials = (la.neighbor_trials || 0) + (a.neighbor_trials || 0);
+    neighborEvaluations += a.neighbor_trials || 0;
     if (a.pbo_k != null) la.pbo = { cycle: plan.cycle, pbo: a.pbo, k: a.pbo_k, days: a.pbo_days };
     for (const r of a.recs) { r.cycle = plan.cycle; recs.push(r); }
     ab.push(...a.ab); abl.push(...a.abl);
@@ -390,9 +398,10 @@ function learn(o) {
   const evals = recs.length, by = (f) => recs.filter(f).length;
   const cycleRow = { cycle: plan.cycle, run: o.run || plan.run, at: new Date(decisionAt).toISOString(), seed: plan.seed, planned: Object.values(plan.shards).reduce((s, x) => s + x.reduce((t, j) => t + j.items.length, 0), 0),
     evaluated: evals, unique: new Set(recs.map((r) => r.k)).size, r0: by((r) => r.stage >= 1), r1: by((r) => r.stage >= 2), r2: by((r) => r.stage >= 3),
+    proposals: plan.proposals, r0_evaluations: by(r => r.r0), neighbor_evaluations: neighborEvaluations,
     holdout: exams.length, holdout_pass: newEvidence.length, queue: st.ledger.queue.length, cpu_s: +cpu.toFixed(1), wall_s: wall, assets: assets.size,
     assets_planned: Object.values(plan.shards).reduce((s, x) => s + x.length, 0), learner: { weight: +lu.weight.toFixed(3), lift: lu.lift, decision: lu.decision },
-    groups: ['control', 'explore', 'guided', 'transfer', 'replay', 'corrective', 'ablate'].reduce((acc, g) => { const x = recs.filter((r) => r.grp === g); acc[g] = { n: x.length, r1: x.filter((r) => r.stage >= 2).length, r2: x.filter((r) => r.stage >= 3).length }; return acc; }, {}) };
+    groups: ['control', 'explore', 'guided', 'transfer', 'replay', 'structural', 'corrective', 'ablate'].reduce((acc, g) => { const x = recs.filter((r) => r.grp === g); acc[g] = { n: x.length, r1: x.filter((r) => r.stage >= 2).length, r2: x.filter((r) => r.stage >= 3).length }; return acc; }, {}) };
   st.ledger.cycles.push(cycleRow);
   cycleRow.blindAudit = ST.blindAudit(st.holdout, st.ledger.cycles);
   // These assets share market shocks and the archived dates were used by other laboratories.

@@ -142,8 +142,7 @@ function similarity(a, b) {
 }
 
 function region(g) {
-  const logic = g.kind === 'rule' ? g.rule : g.entry.map(e => e.p).sort().join('+') + (g.after ? '<' + g.after.event.p : '');
-  return [g.pair, g.tf, g.kind, logic].join('|');
+  return [g.pair, g.tf, g.kind, G.entryShape(g)].join('|');
 }
 
 // Discovery records only. Old low-rung rows lack a genome and contribute only to their broader cell.
@@ -167,28 +166,39 @@ function cold(index, g) {
   return g.kind === 'rule' && dead(index.get(`${g.pair}|${g.tf}|${g.kind}`));
 }
 
-function plan(state, proto, assets, budget, seed, known, patterns, regions = new Map(), examined = new Set(), replay = []) {
+function structuralSlots(proto, budget) {
+  const share = Math.max(0, Math.min(0.15, proto.search.structural_share || 0));
+  return Math.floor(budget * share);
+}
+
+function plan(state, proto, assets, budget, seed, known, patterns, regions = new Map(), examined = new Set(), replay = [], audit = {}) {
   const rnd = L.mulberry32(seed);
   const S = proto.search;
   const pool = assets.filter((a) => a.discOk);
   if (!pool.length) return [];
-  const items = [], seen = new Set(), cnt = { control: 0, explore: 0, transfer: 0, guided: 0 };
+  const items = [], seen = new Set(), cnt = { control: 0, explore: 0, transfer: 0, guided: 0, structural: 0 };
   const plannedByFamily = new Map();
   const familyBudget = Math.max(8, Math.ceil(budget * 0.02));
   const push = (g, op, grp, parent) => {
-    if (!g || !G.validGenome(g) || !G.supported(g, byPair.get(g.pair))) return false;
+    const tally = audit[op === 'replay' ? 'replay' : grp] ||= {};
+    const count = outcome => { tally[outcome] = (tally[outcome] || 0) + 1; return outcome === 'accepted'; };
+    if (!g || !G.validGenome(g)) return count('invalid');
+    if (G.isStructural(g) && grp !== 'structural') return count('outside_structural_share');
+    if (!G.supported(g, byPair.get(g.pair))) return count('unsupported');
     const k = G.key(g);
-    if (known.has(k) || seen.has(k)) return false;
-    if (grp === 'guided' || grp === 'transfer') {
+    if (known.has(k)) return count('known');
+    if (seen.has(k)) return count('duplicate');
+    if (grp === 'guided' || grp === 'transfer' || grp === 'structural') {
       const family = G.family(g), n = plannedByFamily.get(family) || 0;
-      if (examined.has(family) || n >= familyBudget) return false;
-      if (op !== 'replay' && cold(regions, g) && L.seedOf(seed, k, 'probe') % 10 !== 0) return false;
+      if (examined.has(family)) return count('examined');
+      if (n >= familyBudget) return count('family_budget');
+      if (op !== 'replay' && cold(regions, g) && L.seedOf(seed, k, 'probe') % 10 !== 0) return count('cold');
       plannedByFamily.set(family, n + 1);
     }
     seen.add(k);
     items.push({ g, k, op, grp: op === 'replay' ? 'replay' : grp, parent: parent || null });
     cnt[grp]++;
-    return true;
+    return count('accepted');
   };
   const nControl = Math.round(budget * S.control_share);
   const nGuided = Math.round((budget - nControl) * state.weight);
@@ -207,7 +217,7 @@ function plan(state, proto, assets, budget, seed, known, patterns, regions = new
     push(G.random(rnd, { ...a }, G.uniform(rnd)), 'random', 'explore');
   }
   // Transfer a frozen discovery parent unchanged; rank other assets on common pre-cutoff observations.
-  const elites = diverseElites(state.elites);
+  const elites = diverseElites(state.elites.filter(e => !G.isStructural(e.g)));
   const best = elites.filter(e => e.stage >= 3);
   const parents = best.slice(0, 60).map(e => ({ g: e.g, k: e.k }));
   for (const [pair, list] of Object.entries(patterns || {})) {
@@ -240,19 +250,21 @@ function plan(state, proto, assets, budget, seed, known, patterns, regions = new
     if (cnt.guided >= nG) break;
     if (byPair.has(g.pair)) push(g, 'replay', 'guided', parent);
   }
+  const nStructural = Math.min(structuralSlots(proto, budget), Math.floor((nG - cnt.guided) / 2));
+  const nLegacyGuided = nG - nStructural;
   const pats = {};
   for (const [p, list] of Object.entries(patterns || {})) { const pos = list.filter((x) => x.t > 0); if (pos.length && byPair.has(p)) pats[p] = pos; }
   const leads = Object.entries(pats).flatMap(([pair, list]) => list.map(pat => ({ pair, pat })))
     .sort((a, b) => b.pat.t - a.pat.t || a.pair.localeCompare(b.pair));
-  for (const { pair, pat } of leads.slice(0, Math.ceil(nG / 8))) {
-    if (cnt.guided >= nG) break;
+  for (const { pair, pat } of leads.slice(0, Math.ceil(nLegacyGuided / 8))) {
+    if (cnt.guided >= nLegacyGuided) break;
     push(fromPattern(rnd, pat, pair, chooser(state, rnd, { pair, tf: pat.tf })), 'pattern', 'guided');
   }
   const guidedRandom = () => {
     const a = byPair.get(thompsonPick(rnd, state.genes.pair || {}, pool.map((x) => x.pair))) || L.pick(rnd, pool);
     return push(G.random(rnd, { ...a }, chooser(state, rnd, { pair: a.pair })), 'random', 'guided');
   };
-  for (let t = 0; t < nG * 6 && cnt.guided < nG; t++) {
+  for (let t = 0; t < nLegacyGuided * 6 && cnt.guided < nLegacyGuided; t++) {
     const avail = OPS.filter((o) => o !== 'transfer' && (o !== 'pattern' || Object.keys(pats).length) && (elites.length || o === 'random' || o === 'pattern'));
     const op = thompsonPick(rnd, state.ops, avail);
     let ok = false;
@@ -269,6 +281,13 @@ function plan(state, proto, assets, budget, seed, known, patterns, regions = new
       if (a) ok = push(G.mutate(rnd, e.g, op.split(':')[1], a, chooser(state, rnd, { pair: a.pair, tf: e.g.tf })), op, 'guided', e.k);
     }
     if (!ok) guidedRandom();
+  }
+  // Use the existing guided allocation and keep at least half of its remaining places for legacy proposals.
+  const structuralRng = L.mulberry32(L.seedOf(seed, 'structural-v1'));
+  for (let t = 0; t < nStructural * 5 && cnt.structural < nStructural; t++) {
+    const a = L.pick(structuralRng, pool);
+    const choose = t % 2 ? chooser(state, structuralRng, { pair: a.pair }) : G.uniform(structuralRng);
+    push(G.randomStructural(structuralRng, a, choose), 'structural', 'structural');
   }
   // Do not leave unused transfer or exhausted guided slots idle. The blind control allocation stays independent.
   for (let i = 0; items.length < budget && i < budget * 8; i++) {
@@ -358,4 +377,4 @@ function addElite(state, r) {
   state.elites = diverseElites(state.elites);
 }
 
-module.exports = { OPS, DIAGS, GRADE, fresh, migrate, frequency, similarity, region, observeRegion, cold, plan, chooser, update, diagWeights, learnGenes, score, thompsonPick };
+module.exports = { OPS, DIAGS, GRADE, fresh, migrate, frequency, similarity, region, observeRegion, cold, structuralSlots, plan, chooser, update, diagWeights, learnGenes, score, thompsonPick };

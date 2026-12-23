@@ -37,6 +37,7 @@
  },
  "forward": {"validated": {"trades": 20, "net_gt": 0, "pf": 1.2, "p_mean": 0.05}, "why": "the only verdict called «подтверждена»: trades after the freeze"},
  "search": {
+  "structural_share": 0.15,
   "control_share": 0.15,
   "explore_share_min": 0.25,
   "corrective_share_max": 0.12,

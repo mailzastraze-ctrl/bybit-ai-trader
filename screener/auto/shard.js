@@ -134,8 +134,9 @@ function processAsset(job, ctx) {
   const full = (rec) => { const r = V.discover(rec.g, ser(rec.g.tf), { passedR0: rec.r0 }); Object.assign(rec, r, { k: rec.k }); return rec; };
   for (const rec of live.slice(0, keep)) { if (Date.now() > deadline) { res.cut = true; break; } full(rec); }
   // error analysis → corrective experiments; the fix was found on T, its effect is judged on V against the parent
+  // Structural v1 runs the full rungs and exam without spawning additional discovery experiments.
   const corrBudget = Math.round(job.items.length * proto.search.corrective_share_max);
-  const withDiag = res.recs.filter((r) => r.diag && r.r1 && r.r1.trades >= 40).sort((a, b) => b.r1.sharpe - a.r1.sharpe);
+  const withDiag = res.recs.filter((r) => r.diag && r.r1 && r.r1.trades >= 40 && !G.isStructural(r.g)).sort((a, b) => b.r1.sharpe - a.r1.sharpe);
   let made = 0;
   for (const p of withDiag) {
     if (made >= corrBudget || Date.now() > deadline) break;
@@ -167,7 +168,7 @@ function processAsset(job, ctx) {
   const srVar = n > 1 ? Math.max(1e-8, (s2 - s * s / n) / (n - 1)) : 1 / 365;
   res.trials = { n: n - tr.n, s: s - tr.s, s2: s2 - tr.s2 };
   res.neighbor_trials = 0;
-  const reserve = r1.reduce((sum, r) => sum + 8 + 9 * G.ablations(r.g).length, 0);
+  const reserve = r1.reduce((sum, r) => sum + 8 + (G.isStructural(r.g) ? 0 : 9 * G.ablations(r.g).length), 0);
   const trialCount = Math.max(tr.n, job.trialCount || 0) + (job.neighborTrials || 0) +
     res.recs.filter(r => r.r0).length + reserve;
   const confirm = (r, c) => {
@@ -177,7 +178,7 @@ function processAsset(job, ctx) {
   };
   for (const rec of r1) { if (Date.now() > deadline) break; confirm(rec, ser(rec.g.tf)); }
   // ablation of every R2 passer: which component carries the edge
-  for (const p of res.recs.filter((r) => r.stage >= 3 && r.op !== 'ablate')) {
+  for (const p of res.recs.filter((r) => r.stage >= 3 && r.op !== 'ablate' && !G.isStructural(r.g))) {
     for (const a of G.ablations(p.g)) {
       if (Date.now() > deadline) break;
       const k = G.key(a.g);

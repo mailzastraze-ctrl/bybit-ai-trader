@@ -45,6 +45,68 @@ test('temporal entry uses strictly prior onsets; completed HTF and all modes are
   }
 });
 
+test('OR is canonical, respects a shared closed-bar regime and shares its holdout family with AND', () => {
+  const d = D.series(asset, '1h');
+  const a = { p: 'streak', k: 3 }, b = { p: 'body', k: 1.25 }, regime = { p: 'mtreg', hrs: 4, mode: 2 };
+  const g = G.norm({ v: 1, kind: 'combo', pair: 'T', tf: '1h', join: 'or', entry: [a, b], regime,
+    filters: {}, exit: { x: 'flip', len: 0 }, risk: { sl: 2, tp: 0, tr: 0, hold: 6 } });
+  assert.ok(G.validGenome(g));
+  assert.equal(G.key(g), G.key({ ...g, entry: [b, a, a] }));
+  const and = G.norm({ ...g, join: undefined, regime: undefined, entry: [a, b, regime] });
+  delete and.join;
+  delete and.regime;
+  assert.equal(G.family(and), G.family(g));
+  assert.notEqual(G.key(and), G.key(g));
+  assert.ok(!G.validGenome({ ...g, entry: [a, b, { p: 'rsi', len: 5, lvl: 20 }] }));
+  assert.ok(!G.validGenome({ ...g, after: { event: b, bars: 1 } }));
+  assert.ok(G.key({ ...g, entry: [a, a] }) === G.key(G.norm({ ...and, entry: [a, regime] })));
+  const withFunding = { ...g, regime: { p: 'fundreg', n: 8, mode: 1 } };
+  assert.equal(G.supported(withFunding, { hasFund: false }), false);
+  assert.equal(V.signalsOf(D.series({ d: data }, '1h'), withFunding).longEntry.some(Boolean), false);
+  for (const recipe of [g, withFunding, { ...g, regime: undefined }]) {
+    const out = V.signalsOf(d, recipe);
+    for (const [side, entry, exit] of [['L', 'longEntry', 'shortExit'], ['S', 'shortEntry', 'longExit']]) {
+      const left = PR.masks(d, a)[side], right = PR.masks(d, b)[side];
+      const gate = recipe.regime && PR.masks(d, recipe.regime)[side];
+      let previous = false;
+      for (let i = 0; i < left.length; i++) {
+        const current = Boolean((left[i] || right[i]) && (!gate || gate[i]));
+        const expected = +(i > 0 && current && !previous);
+        assert.equal(out[entry][i], expected);
+        assert.equal(out[exit][i], expected);
+        previous = current;
+      }
+    }
+    assert.ok(out.longEntry.some(Boolean) || out.shortEntry.some(Boolean));
+    for (const cut of [577, 1203, 2111]) {
+      const prefix = V.signalsOf(D.series(asset, '1h', t0 + cut * H), recipe);
+      for (const [k, v] of Object.entries(out)) assert.deepEqual(prefix[k], v.slice(0, cut));
+    }
+  }
+});
+
+test('structural proposals use the existing budget and record rejected attempts', () => {
+  const proto = require('../../research/auto/protocol.json');
+  const legacy = { ...proto, search: { ...proto.search, structural_share: 0 } };
+  const pool = ['A', 'B', 'C'].map(pair => ({ pair, discOk: true, hasFund: false }));
+  const state = LR.fresh(proto), budget = 320, seed = 71, tally = {};
+  const old = LR.plan(state, legacy, pool, budget, seed, new Set(), {});
+  const plan = LR.plan(state, proto, pool, budget, seed, new Set(), {}, new Map(), new Set(), [], tally);
+  const proposed = plan.filter(x => G.isStructural(x.g));
+  assert.equal(plan.length, old.length);
+  assert.equal(new Set(plan.map(x => x.k)).size, budget);
+  assert.equal(proposed.length, 48);
+  assert.equal(LR.structuralSlots(proto, proto.holdout.budget_per_cycle), 3);
+  assert.deepEqual(plan.filter(x => x.grp === 'control'), old.filter(x => x.grp === 'control'));
+  assert.equal(proposed.length, tally.structural.accepted);
+  assert.ok(proposed.some(x => x.g.regime) && proposed.some(x => !x.g.regime));
+  const known = new Set(proposed.map(x => x.k)), rejected = {};
+  const retry = LR.plan(state, proto, pool, budget, seed, known, {}, new Map(), new Set(), [], rejected);
+  assert.equal(retry.length, budget);
+  assert.ok(rejected.structural.known > 0);
+  assert.ok(retry.every(x => !known.has(x.k)));
+});
+
 test('portfolio uses a common dated calendar, detects a clone and fails closed on incomplete inputs', () => {
   const days = Array.from({ length: 80 }, (_, i) => i + 900);
   const a = { days, r: days.map((_, i) => i % 2 ? 0.01 : -0.009) }, opposite = { days, r: a.r.map(r => -0.8 * r + 0.002) };

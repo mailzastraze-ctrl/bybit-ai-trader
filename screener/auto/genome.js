@@ -2,9 +2,8 @@
  *
  *   kind 'rule'   one of the screen's ten rules (screen.js FAMILY) with its parameters, the bot-twin filters of combo.js
  *                 and the screen's exits – a strategy of this kind can be traded by the bot as it is.
- *   kind 'combo'  new logic: an entry of 1–3 conditions (prims.js) that must all hold, taken on the candle they start
- *                 to hold together, the same filters, a signal exit and the risk exits. Research only: a combo needs a
- *                 bot twin and the owner's word before it can trade.
+ *   kind 'combo'  research entries on the first bar of an AND, a temporal setup or a bounded OR, with the same filters
+ *                 and exits. An OR can require a common market regime.
  *
  * Every random choice goes through `choose(gene, options)`, so the same code draws blind (uniform) or guided by the
  * learner (learner.js), and every genome lists its genes for the learner's credit.
@@ -54,12 +53,17 @@ function filtersFor(tf, choose) {
 
 const AFTER_BARS = [1, 2, 3, 6];
 const REGIMES = PRIMS.filter(p => PR.PRIMS[p].regime);
+const DIRECTIONAL = PRIMS.filter(p => !PR.PRIMS[p].both && !PR.PRIMS[p].regime);
+const OR_EXITS = EXITS.filter(x => x !== 'cond_off');
+const isStructural = g => g.kind === 'combo' && g.join === 'or';
+const atoms = g => g.after ? [...g.entry, g.after.event] : g.regime ? [...g.entry, g.regime] : g.entry;
+
 function available(p, ctx) {
   const def = PR.PRIMS[p];
   return (!def.fund || !!ctx?.hasFund) && (!def.oi || !!ctx?.hasOI);
 }
 function supported(g, ctx) {
-  return g.kind === 'rule' || [...g.entry, ...(g.after ? [g.after.event] : [])].every(e => available(e.p, ctx));
+  return g.kind === 'rule' || atoms(g).every(e => available(e.p, ctx));
 }
 function condFor(rnd, choose, tf, ctx, avoid, choices = PRIMS, gene = 'prim') {
   const pool = choices.filter(p => available(p, ctx) && !avoid?.has(p));
@@ -75,12 +79,21 @@ function condFor(rnd, choose, tf, ctx, avoid, choices = PRIMS, gene = 'prim') {
   return e;
 }
 
+function riskFor(choose) {
+  return { sl: choose('risk.sl', RISK.sl), tp: choose('risk.tp', RISK.tp), tr: choose('risk.tr', RISK.tr), hold: choose('risk.hold', RISK.hold) };
+}
+
+function exitFor(choose, exits) {
+  const x = choose('exit', exits);
+  return { x, len: x === 'ma_cross' || x === 'ma_touch' ? choose('exit.len', MA_LEN) : 0 };
+}
+
 /* a new genome; ctx = { pair, tf?, kind?, hasFund } */
 function random(rnd, ctx, choose) {
   choose = choose || uniform(rnd);
   const tf = ctx.tf || choose('tf', TFS);
   const kind = ctx.kind || choose('kind', KINDS);
-  const risk = { sl: choose('risk.sl', RISK.sl), tp: choose('risk.tp', RISK.tp), tr: choose('risk.tr', RISK.tr), hold: choose('risk.hold', RISK.hold) };
+  const risk = riskFor(choose);
   const filters = filtersFor(tf, choose);
   if (kind === 'rule') {
     for (let tries = 0; tries < 30; tries++) {
@@ -103,22 +116,54 @@ function random(rnd, ctx, choose) {
     const event = condFor(rnd, choose, tf, ctx, used, PRIMS.filter(p => !REGIMES.includes(p)), 'event');
     if (event) after = { event, bars: choose('after.bars', AFTER_BARS) };
   }
-  const x = choose('exit', EXITS);
-  const exit = { x, len: x === 'ma_cross' || x === 'ma_touch' ? choose('exit.len', MA_LEN) : 0 };
+  const exit = exitFor(choose, EXITS);
   return norm({ v: 1, kind: 'combo', pair: ctx.pair, tf, entry, ...(after ? { after } : {}), filters, exit, risk });
+}
+
+function randomStructural(rnd, ctx, choose = uniform(rnd)) {
+  const tf = ctx.tf || choose('tf', TFS);
+  const regime = choose('or.gated', [0, 1]) ? condFor(rnd, choose, tf, ctx, null, REGIMES, 'or.regime') : null;
+  const n = regime ? 2 : choose('or.ncond', [2, 3]);
+  const entry = [], used = new Set();
+  for (let k = 0; k < n; k++) {
+    const e = condFor(rnd, choose, tf, ctx, used, DIRECTIONAL);
+    if (!e) return null;
+    entry.push(e);
+    used.add(e.p);
+  }
+  return norm({ v: 1, kind: 'combo', pair: ctx.pair, tf, join: 'or', entry, ...(regime ? { regime } : {}),
+    filters: filtersFor(tf, choose), exit: exitFor(choose, OR_EXITS), risk: riskFor(choose) });
 }
 
 /* canonical order: conditions sorted, so the same logic is one key */
 function norm(g) {
-  if (g.entry) g.entry = g.entry.slice().sort((a, b) => L.canon(a) < L.canon(b) ? -1 : 1);
+  if (g.entry) {
+    if (isStructural(g)) {
+      g.entry = [...new Map(g.entry.map(e => [L.canon(e), e])).values()];
+      if (g.entry.length === 1 && !g.after && OR_EXITS.includes(g.exit?.x) &&
+          (!g.regime || REGIMES.includes(g.regime.p))) {
+        if (g.regime) g.entry.push(g.regime);
+        delete g.regime;
+        delete g.join;
+      }
+    }
+    g.entry = g.entry.slice().sort((a, b) => L.canon(a) < L.canon(b) ? -1 : 1);
+  }
   if (g.filters) for (const k of Object.keys(C.OFF)) g.filters[k] = +g.filters[k] || 0;
   return g;
 }
-const key = (g) => L.keyOf(g);
+const key = g => L.keyOf(isStructural(g) ? norm({ ...g, filters: { ...g.filters } }) : g);
 
-// The registered family is independent of parameters, the order of conditions, and the timing of a setup.
+function entryShape(g) {
+  if (g.kind === 'rule') return g.rule;
+  const ps = g.entry.map(e => e.p).sort();
+  if (isStructural(g)) return '(' + ps.join(' OR ') + ')' + (g.regime ? ' AND ' + g.regime.p : '');
+  return ps.join('+') + (g.after ? '<' + g.after.event.p : '');
+}
+
+// The registered family shares one holdout look across parameters and logical forms using the same primitives.
 function family(g) {
-  const logic = g.kind === 'rule' ? g.rule : [...g.entry, ...(g.after ? [g.after.event] : [])].map(e => e.p).sort().join('+');
+  const logic = g.kind === 'rule' ? g.rule : atoms(g).map(e => e.p).sort().join('+');
   return [g.pair, g.tf, g.kind, logic].join('|');
 }
 
@@ -133,7 +178,14 @@ function genes(g) {
     out.push(['rule', g.rule]);
     for (const [k, v] of Object.entries(g.params)) out.push([`${g.rule}.${k}`, v]);
   } else {
-    out.push(['ncond', g.entry.length], ['exit', g.exit.x], ['temporal', g.after ? 1 : 0]);
+    if (isStructural(g)) {
+      out.push(['or.gated', g.regime ? 1 : 0]);
+      if (g.regime) {
+        out.push(['or.regime', g.regime.p]);
+        for (const [k, v] of Object.entries(g.regime)) if (k !== 'p') out.push([`${g.regime.p}.${k}`, v]);
+      } else out.push(['or.ncond', g.entry.length]);
+      out.push(['exit', g.exit.x]);
+    } else out.push(['ncond', g.entry.length], ['exit', g.exit.x], ['temporal', g.after ? 1 : 0]);
     if (g.after) {
       out.push(['event', g.after.event.p], ['after.bars', g.after.bars]);
       for (const [k, v] of Object.entries(g.after.event)) if (k !== 'p') out.push([`${g.after.event.p}.${k}`, v]);
@@ -154,7 +206,7 @@ function compile(g) {
     id: 'auto_combo', name: 'Autolab combo', params: [],
     signals(d) {
       const n = d.c.length;
-      const conditions = g.entry.map(e => PR.masks(d, e));
+      const conditions = isStructural(g) ? [PR.alternativeMasks(d, g.entry, g.regime)] : g.entry.map(e => PR.masks(d, e));
       if (g.after) conditions.push(PR.afterMasks(d, g.after));
       const f = PR.filterMasks(d, g.filters);
       const r = E.ta.signals(n), x = g.exit.x, flip = x === 'flip';
@@ -212,6 +264,7 @@ function numericSlots(g) {   // [path, grid] of every parameter that can move by
     }
   } else {
     g.entry.forEach((e, k) => { for (const q of PR.PRIMS[e.p].params) out.push([['entry', k, q.key], gridOf(q)]); });
+    if (g.regime) for (const q of PR.PRIMS[g.regime.p].params) out.push([['regime', q.key], gridOf(q)]);
     if (g.after) {
       out.push([['after', 'bars'], AFTER_BARS]);
       for (const q of PR.PRIMS[g.after.event.p].params) out.push([['after', 'event', q.key], gridOf(q)]);
@@ -227,9 +280,13 @@ const clone = (g) => JSON.parse(JSON.stringify(g));
 
 function validGenome(g) {
   if (g.kind === 'rule') { const st = E.STRATEGIES.find((x) => x.id === g.rule); return !st.valid || st.valid(S.symmetric(g.rule, { ...g.params })); }
+  if (isStructural(g)) {
+    if (g.after || !OR_EXITS.includes(g.exit?.x) || g.entry.length < 2 || atoms(g).length > 3 ||
+        g.entry.some(e => !DIRECTIONAL.includes(e.p)) || (g.regime && !REGIMES.includes(g.regime.p))) return false;
+  } else if (g.join != null || g.regime) return false;
   if (g.after && (!AFTER_BARS.includes(g.after.bars) || !g.entry.some(e => REGIMES.includes(e.p)) ||
     !g.after.event || g.entry.some(e => e.p === g.after.event.p))) return false;
-  for (const e of [...g.entry, ...(g.after ? [g.after.event] : [])]) { const def = PR.PRIMS[e.p]; if (!def) return false; if (def.valid && !def.valid(e, TF_H[g.tf])) return false; }
+  for (const e of atoms(g)) { const def = PR.PRIMS[e.p]; if (!def) return false; if (def.valid && !def.valid(e, TF_H[g.tf])) return false; }
   return g.entry.length >= 1 && g.entry.length <= 3 && new Set(g.entry.map((e) => e.p)).size === g.entry.length;
 }
 
@@ -324,7 +381,8 @@ function describe(g) {
     const st = E.STRATEGIES.find((x) => x.id === g.rule);
     return `${st.name} ${Object.values(g.params).join('/')}` + (f ? ` + ${f}` : '') + `; ${risk}`;
   }
-  const ent = g.entry.map((e) => PR.PRIMS[e.p].label(e)).join(' И ');
+  const labels = g.entry.map(e => PR.PRIMS[e.p].label(e));
+  const ent = isStructural(g) ? `(${labels.join(' ИЛИ ')})` + (g.regime ? ` И ${PR.PRIMS[g.regime.p].label(g.regime)}` : '') : labels.join(' И ');
   const ex = { none: '', flip: '; выход по обратному сигналу', ma_cross: `; выход при пересечении EMA ${g.exit.len}`,
     ma_touch: `; выход при возврате к EMA ${g.exit.len}`, cond_off: '; выход, когда первое условие пропало' }[g.exit.x];
   const timing = g.after ? `после события «${PR.PRIMS[g.after.event.p].label(g.after.event)}» в предыдущие ${g.after.bars} свечи, ` : '';
@@ -333,5 +391,5 @@ function describe(g) {
 
 const tradable = (g) => g.kind === 'rule' && !C.needsBot(g.filters);
 
-module.exports = { TFS, TF_H, RULES, PRIMS, RISK, FILTERS, EXITS, KINDS, random, norm, key, family, genes, compile, settings, mutate, crossover,
+module.exports = { TFS, TF_H, RULES, PRIMS, RISK, FILTERS, EXITS, KINDS, random, randomStructural, isStructural, entryShape, norm, key, family, genes, compile, settings, mutate, crossover,
   ablations, neighbors, describe, validGenome, supported, available, uniform, tradable, clone };
