@@ -91,3 +91,17 @@ details p, details ul { color: var(--text-2); }
   .lab-tile { padding: 11px; }
   .lab-controls button { padding-inline: 8px; font-size: 14px; }
 }
+
+
+.search-graph {
+  display: grid; gap: 12px; margin-block: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+.search-graph > div { background: var(--surface-2); border-radius: var(--r); padding: 12px; }
+.search-bar { display: grid; grid-template-columns: 3.4rem 1fr 2.7rem; align-items: center; gap: 8px; }
+.search-bar > .num { text-align: right; }
+.search-track { display: block; height: 9px; border-radius: 8px; background: var(--line-2); }
+.search-track > span { display: block; height: 100%; border-radius: inherit; }
+.search-track > .before { background: var(--hold); }
+.search-track > .after { background: var(--momentum); }
+.search-result .lab-rows th[scope="row"] { color: var(--text); font-size: inherit; }

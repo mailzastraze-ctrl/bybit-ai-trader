@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 root=Path('src/aitrader/web/static')
 compact=json.loads(Path('research/shadow-book/compact.json').read_text())
 state=Path('research/shadow-book/state.json').read_text()
+validation=json.loads(Path('src/aitrader/data/stage2-validation.json').read_text())
 now=datetime.now(timezone.utc).isoformat()
 ov={"bot_up":True,"entries_paused":False,"kill_switch":None,"company":{"demo":{"closed_pnl":-137.34,"open_pnl":12.34,"closed":27,"wins":11,"pf":.76,"open_positions":1,"since":"2026-12-13T00:00:00Z"},"rows":[],"tested":0,"roster_confirmed":True},"demo_book":{"strategies":11,"pairs":11,"open_positions":1,"rows":[{"coin":"MNT","pair":"MNT/USDT:USDT","id":"mnt","method":"MACD + ADX","timeframe":"2h","status":"active","admits_entry":True}]},"open_trades":[],"equity":[]}
 audit={"ts":now,"trades":{"1":{"id":1,"pair":"MNT/USDT:USDT","strategy":"MNT-MACD","side":"long","outcome":"loss","pnl":-12.34,"reason":"stop_loss","close":now,"open":now,"manual":False,"data_complete":True,"entry_signal_status":"matched","entry_match_version":2,"exit_fills":2,"initial_r":-1.1,"regime":"bear"},"2":{"id":2,"pair":"BNB/USDT:USDT","strategy":"BNB-MACD","side":"short","outcome":"win","pnl":20.25,"reason":"roi","close":now,"open":now,"manual":False},"3":{"id":3,"pair":"MNT/USDT:USDT","strategy":"manual-123","side":"long","outcome":"loss","pnl":-1,"manual":True,"close":now}}}
@@ -24,6 +25,9 @@ with sync_playwright() as p:
     f=root/url.split('/static/')[1].split('?')[0]
     if f.exists():return r.fulfill(path=str(f),content_type='text/javascript' if f.suffix=='.js' else 'text/css')
    if url=='http://demo.test/':return r.fulfill(path=str(root/'control.html'),content_type='text/html')
+   if url=='http://demo.test/control-lab':return r.fulfill(path=str(root/'control-lab.html'),content_type='text/html')
+   if url.endswith('/api/control-lab/search-validation'):return r.fulfill(json=validation)
+   if '/api/control-lab/' in url:return r.fulfill(json={'available':False})
    if 'compact.json' in url:return r.fulfill(json=compact,headers={'Access-Control-Allow-Origin':'*'})
    if 'shadow-book/state.json' in url:return r.fulfill(body=state,content_type='application/json',headers={'Access-Control-Allow-Origin':'*'})
    if '/api/overview' in url:return r.fulfill(json=ov)
@@ -95,6 +99,15 @@ with sync_playwright() as p:
    assert 'Архив неполон' in page.locator('.sb-mobile-detail').first.inner_text()
    page.locator('.sb-mobile-sort').select_option('2:1')
   else:assert page.locator('#shadowGlobalTable').is_visible()
+  page.goto('http://demo.test/control-lab#search-validation',wait_until='domcontentloaded')
+  reports=page.locator('#search-validation .search-result')
+  reports.last.wait_for()
+  assert reports.count()==3
+  for item in reports.all():
+   item.locator('summary').click()
+   assert item.locator('.search-track').count()==6 and item.locator('.search-graph').is_visible()
+  assert 'Кандидатов на продолжении' in reports.last.inner_text()
+  assert page.evaluate('document.documentElement.scrollWidth===innerWidth'), ('lab results overflow',width)
   print(width, 'PASS','page errors:',errs[:5])
   assert not errs, errs
   context.close()

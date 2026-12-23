@@ -129,6 +129,72 @@ async function get(path, signal) {
   return response.json();
 }
 
+const searchScenarios = {
+  null: "Ложное срабатывание",
+  continuation: "Продолжение импульса",
+  reversal: "Разворот",
+};
+
+function searchBar(label, stats, version) {
+  const row = el("div", "search-bar");
+  const bar = el("span", "search-track");
+  const fill = el("span", version);
+  fill.style.width = (100 * stats.markets / stats.total) + "%";
+  bar.setAttribute("aria-hidden", "true");
+  bar.append(fill);
+  row.append(el("span", "", label), bar, el("span", "num", stats.markets + "/" + stats.total));
+  return row;
+}
+
+function drawSearchReport(data) {
+  const content = document.createDocumentFragment();
+  for (const lab of data.labs) {
+    const detail = el("details", "search-result");
+    const speed = fmt.format(lab.old.ms) + " → " + fmt.format(lab.new.ms) + " мс";
+    detail.append(el("summary", "", lab.name + " · " + speed));
+    detail.append(el("p", "dim", lab.gate));
+    const graph = el("div", "search-graph");
+    for (const [key, label] of Object.entries(searchScenarios)) {
+      const group = el("div", "");
+      group.append(el("h3", "", label), searchBar("До", lab.old.scenarios[key], "before"),
+        searchBar("После", lab.new.scenarios[key], "after"));
+      graph.append(group);
+    }
+    detail.append(graph);
+    const [metrics, body] = table(["Показатель", "До", "После"]);
+    for (const [label, before, after] of [
+      ["Проверено вариантов", lab.old.tested, lab.new.tested],
+      ["Семейств, медиана", lab.old.families, lab.new.families],
+      ["Кандидатов на продолжении", lab.old.scenarios.continuation.candidates, lab.new.scenarios.continuation.candidates],
+      ["Кандидатов на развороте", lab.old.scenarios.reversal.candidates, lab.new.scenarios.reversal.candidates],
+      ["Контрольные рынки с находкой, %", lab.old.scenarios.null.rate * 100, lab.new.scenarios.null.rate * 100],
+    ]) {
+      const row = body.insertRow();
+      const header = el("th", "", label);
+      header.scope = "row";
+      row.append(header);
+      row.insertCell().textContent = fmt.format(before);
+      row.insertCell().textContent = fmt.format(after);
+    }
+    detail.append(metrics);
+    if (lab.name === "Автолаб") {
+      const timing = data.calendar_ms;
+      detail.append(el("p", "dim", "Отдельный тест расчёта торговых сессий с холодного старта — " +
+        fmt.format(timing.old) + " → " + fmt.format(timing.new) + " мс."));
+    }
+    content.append(detail);
+  }
+  byId("search-validation-results").replaceChildren(content);
+}
+
+async function loadSearchReport() {
+  try {
+    drawSearchReport(await get("/api/control-lab/search-validation"));
+  } catch {
+    byId("search-validation-results").replaceChildren(state("Результаты проверки лабораторий недоступны.", true));
+  }
+}
+
 async function loadFunding() {
   if (refresh.disabled) return;
   refresh.disabled = true;
@@ -309,3 +375,5 @@ loadHistory();
 setInterval(() => {
   if (document.visibilityState === "visible") loadFunding();
 }, 60_000);
+
+loadSearchReport();

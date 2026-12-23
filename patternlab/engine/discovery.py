@@ -3,7 +3,7 @@ import json, math, time
 import numpy as np
 from numba import njit, prange
 from engine import simulate, score, bootstrap, direction_screen, config_key
-from search_space import Explorer, seeds
+from search_space import Explorer, seeds, tail_seeds
 from settings import slippage_atr_mult as ATR_SLIP, liq_threshold as LIQ_THRESHOLD
 
 BATCH = 128
@@ -140,6 +140,9 @@ def run(r,notify,limit=0):
     seed_plan = list(seeds(r))
     seed_key = "seed_v6_" + getattr(r, "family_key", "all")
     seed_offset = meta(r, seed_key)
+    tail_plan = list(tail_seeds(r)) if r.family == "All" else []
+    tail_key = "tail_seed_v1_" + r.family_key
+    tail_offset = meta(r, tail_key)
     next_refresh, explorer = -1, None
     first = True
     baseline = None
@@ -155,12 +158,20 @@ def run(r,notify,limit=0):
             next_refresh = r.total + 1024
         new = {}
         seed_quota = min(target, max(1, target // 2))
+        tail_quota = min(seed_quota // 4, max(0, len(tail_plan) - tail_offset))
         attempts = 0
         while len(new) < target and not r.stop.is_set():
             proposed = {}
             # Read only a full, consumable page of seeds. The cursor advances
             # atomically with the trials, so pause/resume never skips a recipe.
-            if seed_quota and seed_offset < len(seed_plan):
+            if tail_quota:
+                step = min(tail_quota, target - len(new))
+                for c in tail_plan[tail_offset:tail_offset + step]:
+                    proposed[config_key(c)] = c
+                tail_offset += step
+                tail_quota -= step
+                seed_quota -= step
+            elif seed_quota and seed_offset < len(seed_plan):
                 step = min(seed_quota, target - len(new), len(seed_plan) - seed_offset)
                 for c in seed_plan[seed_offset:seed_offset + step]:
                     proposed[config_key(c)] = c
@@ -227,7 +238,7 @@ def run(r,notify,limit=0):
         r.db.executemany('INSERT OR REPLACE INTO activity_v6 VALUES (?,?)',activity)
         if updates or added:r.db.execute('DELETE FROM gate_epochs')
         simulated+=len(entries);strict_n+=added
-        r.db.executemany('INSERT OR REPLACE INTO meta VALUES (?,?)',[(r.family_key,str(r.family_total+len(tested))),('rng',json.dumps(r.rng.getstate())),('v5_replay_cursor',str(cursor)),('v5_simulated',str(simulated)),('v5_strict',str(strict_n)),(seed_key,str(seed_offset))]);r.db.commit();r.total+=len(tested);r.family_total+=len(tested)
+        r.db.executemany('INSERT OR REPLACE INTO meta VALUES (?,?)',[(r.family_key,str(r.family_total+len(tested))),('rng',json.dumps(r.rng.getstate())),('v5_replay_cursor',str(cursor)),('v5_simulated',str(simulated)),('v5_strict',str(strict_n)),(seed_key,str(seed_offset)),(tail_key,str(tail_offset))]);r.db.commit();r.total+=len(tested);r.family_total+=len(tested)
         if added and r.gate_mode!='Off':r.gate_checkpoint()
         elif r.gate_mode!='Off' and r.total//4096!=(r.total-len(tested))//4096:r.gate_checkpoint()
         notify(r.total,(r.total-initial)/max(.001,time.monotonic()-started),None)

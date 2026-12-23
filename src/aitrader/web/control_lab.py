@@ -155,3 +155,9 @@ def funding() -> dict:
 def history(symbol: Symbol = "BTCUSDT") -> dict:
     end = int(time.time() // (lab.DAY / 1000)) * lab.DAY
     return _cached(symbol, end, 600, lambda: _history(symbol, end))
+
+
+@router.get("/api/control-lab/search-validation")
+def search_validation() -> FileResponse:
+    report = STATIC.parent.parent / "data" / "stage2-validation.json"
+    return FileResponse(report, media_type="application/json", headers={"Cache-Control": "no-cache"})

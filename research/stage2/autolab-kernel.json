@@ -1,0 +1,49 @@
+{
+  "genomes": 192,
+  "compared": 10616832,
+  "node": "v24.24.0",
+  "runs": [
+    {
+      "old": 45.455375,
+      "oldProbe": 568,
+      "new": 45.984875,
+      "newProbe": 568
+    },
+    {
+      "new": 45.69725,
+      "newProbe": 568,
+      "old": 46.00025,
+      "oldProbe": 568
+    },
+    {
+      "old": 44.169875,
+      "oldProbe": 568,
+      "new": 43.214625,
+      "newProbe": 568
+    },
+    {
+      "new": 46.42275,
+      "newProbe": 568,
+      "old": 46.205,
+      "oldProbe": 568
+    },
+    {
+      "old": 42.333625,
+      "oldProbe": 568,
+      "new": 40.904625,
+      "newProbe": 568
+    },
+    {
+      "new": 38.795125,
+      "newProbe": 568,
+      "old": 50.177625,
+      "oldProbe": 568
+    },
+    {
+      "old": 48.606375,
+      "oldProbe": 568,
+      "new": 43.8605,
+      "newProbe": 568
+    }
+  ]
+}

@@ -153,22 +153,31 @@ function compile(g) {
   const strat = {
     id: 'auto_combo', name: 'Autolab combo', params: [],
     signals(d) {
-      const n = d.c.length, Lc = new Uint8Array(n).fill(1), Sc = new Uint8Array(n).fill(1);
-      for (const e of g.entry) { const m = PR.masks(d, e); for (let i = 0; i < n; i++) { if (!m.L[i]) Lc[i] = 0; if (!m.S[i]) Sc[i] = 0; } }
-      if (g.after) {
-        const prev = PR.afterMasks(d, g.after);
-        for (let i = 0; i < n; i++) { Lc[i] &= prev.L[i]; Sc[i] &= prev.S[i]; }
-      }
-      const coreL = g.exit.x === 'flip' ? Uint8Array.from(Lc) : null;
-      const coreS = g.exit.x === 'flip' ? Uint8Array.from(Sc) : null;
+      const n = d.c.length;
+      const conditions = g.entry.map(e => PR.masks(d, e));
+      if (g.after) conditions.push(PR.afterMasks(d, g.after));
       const f = PR.filterMasks(d, g.filters);
-      for (let i = 0; i < n; i++) { if (!f.long[i]) Lc[i] = 0; if (!f.short[i]) Sc[i] = 0; }
-      const r = E.ta.signals(n);
-      for (let i = 1; i < n; i++) { if (Lc[i] && !Lc[i - 1]) r.longEntry[i] = 1; if (Sc[i] && !Sc[i - 1]) r.shortEntry[i] = 1; }
-      const x = g.exit.x;
-      if (x === 'flip') {
-        for (let i = 1; i < n; i++) { if (coreS[i] && !coreS[i - 1]) r.longExit[i] = 1; if (coreL[i] && !coreL[i - 1]) r.shortExit[i] = 1; }
-      } else if (x === 'ma_cross' || x === 'ma_touch') {
+      const r = E.ta.signals(n), x = g.exit.x, flip = x === 'flip';
+      let lastLong = false, lastShort = false, lastCoreLong = false, lastCoreShort = false;
+      for (let i = 0; i < n; i++) {
+        let coreLong = true, coreShort = true;
+        for (const mask of conditions) {
+          coreLong = coreLong && !!mask.L[i];
+          coreShort = coreShort && !!mask.S[i];
+        }
+        const long = coreLong && !!f.long[i], short = coreShort && !!f.short[i];
+        if (i > 0) {
+          if (long && !lastLong) r.longEntry[i] = 1;
+          if (short && !lastShort) r.shortEntry[i] = 1;
+          if (flip && coreShort && !lastCoreShort) r.longExit[i] = 1;
+          if (flip && coreLong && !lastCoreLong) r.shortExit[i] = 1;
+        }
+        lastLong = long;
+        lastShort = short;
+        lastCoreLong = coreLong;
+        lastCoreShort = coreShort;
+      }
+      if (x === 'ma_cross' || x === 'ma_touch') {
         const e = PR.cache(d, 'ema' + g.exit.len, () => E.ta.ema(d.c, g.exit.len));
         for (let i = 0; i < n; i++) {
           if (!Number.isFinite(e[i])) continue;
@@ -176,7 +185,7 @@ function compile(g) {
           else { r.longExit[i] = d.c[i] >= e[i] ? 1 : 0; r.shortExit[i] = d.c[i] <= e[i] ? 1 : 0; }
         }
       } else if (x === 'cond_off') {
-        const m = PR.masks(d, g.entry[0]);
+        const m = conditions[0];
         for (let i = 0; i < n; i++) { r.longExit[i] = m.L[i] ? 0 : 1; r.shortExit[i] = m.S[i] ? 0 : 1; }
       }
       return r;
