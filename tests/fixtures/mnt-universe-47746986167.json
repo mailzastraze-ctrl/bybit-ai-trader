@@ -1,0 +1,72 @@
+{
+  "source_commit": "ee2615e9bb1735f08c45477d0061dfb5d562460c",
+  "run_id": "47746986167",
+  "result": {
+    "strategy": "external_frozen",
+    "family": "external_frozen",
+    "name": "macd_adx MNT (native)",
+    "pair": "MNT/USDT:USDT",
+    "timeframe": "2h",
+    "params": {
+      "model": "macd_adx",
+      "fast": 14,
+      "slow": 34,
+      "signal": 9,
+      "zero": 1,
+      "adx": 20
+    },
+    "exits": {
+      "sl": 2,
+      "tp": 2,
+      "tr": 3,
+      "hold": 500
+    },
+    "A": {
+      "trades": 155,
+      "pf": 2.66124700771819,
+      "net": 755.6466498955798,
+      "dd": 12.396544609376111,
+      "sharpe": 2.7069265971883234,
+      "win": 47.74193548387097,
+      "tpm": 4.507116701162236,
+      "years": 2.868036529680365
+    },
+    "B": {
+      "trades": 15,
+      "pf": 3.2396762966198613,
+      "net": 21.293109489403463,
+      "dd": 5.751801794672774,
+      "sharpe": 3.056151726714473,
+      "win": 60,
+      "tpm": 5.0686401480111005,
+      "years": 0.24680365296803652
+    },
+    "r2": 0.8910414287358658,
+    "robust": 1,
+    "wf": {
+      "trades": 50,
+      "pf": 2.678504212453902,
+      "net": 111.89223193960372,
+      "dd": 7.750832551821356,
+      "sharpe": 2.892821324683563,
+      "win": 54,
+      "tpm": 4.16986301369863,
+      "years": 1
+    },
+    "mc": {
+      "dd95": 22.908594219333963,
+      "ploss": 0
+    },
+    "p": 1,
+    "score": 2.411983742641799,
+    "holdout_from": 1788832800000,
+    "wf_from": 1757296800000,
+    "cagr": 111.38,
+    "calmar": 8.985,
+    "desk_score": 8.006,
+    "id": "uni-eb93b51347",
+    "beats_luck": true,
+    "candidate_id": "dec02-mnt-macd_adx-2h-1",
+    "luck": 0.33
+  }
+}
