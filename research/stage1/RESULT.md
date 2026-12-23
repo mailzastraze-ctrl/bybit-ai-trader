@@ -42,3 +42,5 @@
 На `main` новый автоматический рейтинг перестал содержать архивную конфигурацию `uni-eb93b51347` среди пяти текущих лидеров MNT. Воспроизведён отказ теста `test_the_row_is_the_archived_one` с `StopIteration` на этой версии рейтинга. В действующем утверждении Demo сохранён тот же идентификатор и тот же рецепт.
 
 Проверка берёт неизменяемую строку из [исходного запуска 47746986167](https://github.com/mailzastraze-ctrl/bybit-ai-trader/commit/ee2615e9bb1735f08c45477d0061dfb5d562460c), сверяет её с независимыми ожидаемыми параметрами и с одобренным рецептом, когда тот активен. Контроль совпадения Python и JS по сигналам и проверка причинности выполняются отдельно. Рейтинг может обновляться без потери архивного доказательства.
+
+[PR #208](https://github.com/mailzastraze-ctrl/bybit-ai-trader/pull/208), коммит `62af155c3a5bd886d0501273f579c1245325df2a`. Локально 5/5 тестов MNT. В GitHub прошли CI [на PR](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51256158367) и [на main](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51256862028), по три задания.
