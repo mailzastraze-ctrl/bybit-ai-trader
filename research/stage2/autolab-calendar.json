@@ -1,0 +1,65 @@
+{
+  "node": "v24.24.0",
+  "runs": [
+    {
+      "old": {
+        "ms": 1476.341797,
+        "digest": "5401e3b944eacea4a578e8c0897f3f534789c4ffa502007414c8817c6a96ede2",
+        "flags": 33000
+      },
+      "new": {
+        "ms": 142.180158,
+        "digest": "5401e3b944eacea4a578e8c0897f3f534789c4ffa502007414c8817c6a96ede2",
+        "flags": 33000
+      }
+    },
+    {
+      "new": {
+        "ms": 152.67807399999998,
+        "digest": "5401e3b944eacea4a578e8c0897f3f534789c4ffa502007414c8817c6a96ede2",
+        "flags": 33000
+      },
+      "old": {
+        "ms": 1254.639557,
+        "digest": "5401e3b944eacea4a578e8c0897f3f534789c4ffa502007414c8817c6a96ede2",
+        "flags": 33000
+      }
+    },
+    {
+      "old": {
+        "ms": 1126.531046,
+        "digest": "5401e3b944eacea4a578e8c0897f3f534789c4ffa502007414c8817c6a96ede2",
+        "flags": 33000
+      },
+      "new": {
+        "ms": 129.397157,
+        "digest": "5401e3b944eacea4a578e8c0897f3f534789c4ffa502007414c8817c6a96ede2",
+        "flags": 33000
+      }
+    },
+    {
+      "new": {
+        "ms": 151.824332,
+        "digest": "5401e3b944eacea4a578e8c0897f3f534789c4ffa502007414c8817c6a96ede2",
+        "flags": 33000
+      },
+      "old": {
+        "ms": 1226.581964,
+        "digest": "5401e3b944eacea4a578e8c0897f3f534789c4ffa502007414c8817c6a96ede2",
+        "flags": 33000
+      }
+    },
+    {
+      "old": {
+        "ms": 1156.4950869999998,
+        "digest": "5401e3b944eacea4a578e8c0897f3f534789c4ffa502007414c8817c6a96ede2",
+        "flags": 33000
+      },
+      "new": {
+        "ms": 133.242935,
+        "digest": "5401e3b944eacea4a578e8c0897f3f534789c4ffa502007414c8817c6a96ede2",
+        "flags": 33000
+      }
+    }
+  ]
+}

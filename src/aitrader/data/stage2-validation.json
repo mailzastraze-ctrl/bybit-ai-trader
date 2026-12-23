@@ -1,0 +1,187 @@
+{
+  "baseline": "0d171c2d1b6940fa8d732d88ec75efea46078710",
+  "cases_per_scenario": 12,
+  "labs": [
+    {
+      "name": "Atlas",
+      "gate": "Обучение, шаги Walk-Forward и проверка соседних параметров.",
+      "old": {
+        "ms": 121.12,
+        "tested": 33744,
+        "families": 24.0,
+        "scenarios": {
+          "null": {
+            "markets": 2,
+            "total": 12,
+            "rate": 0.16666666666666666,
+            "candidates": 2
+          },
+          "continuation": {
+            "markets": 10,
+            "total": 12,
+            "rate": 0.8333333333333334,
+            "candidates": 37,
+            "markets_with_extra_candidate": 10
+          },
+          "reversal": {
+            "markets": 6,
+            "total": 12,
+            "rate": 0.5,
+            "candidates": 10,
+            "markets_with_extra_candidate": 6
+          }
+        }
+      },
+      "new": {
+        "ms": 110.6,
+        "tested": 33744,
+        "families": 24.0,
+        "scenarios": {
+          "null": {
+            "markets": 2,
+            "total": 12,
+            "rate": 0.16666666666666666,
+            "candidates": 2
+          },
+          "continuation": {
+            "markets": 10,
+            "total": 12,
+            "rate": 0.8333333333333334,
+            "candidates": 37,
+            "markets_with_extra_candidate": 10
+          },
+          "reversal": {
+            "markets": 6,
+            "total": 12,
+            "rate": 0.5,
+            "candidates": 10,
+            "markets_with_extra_candidate": 6
+          }
+        }
+      },
+      "identical_cases": 36
+    },
+    {
+      "name": "Автолаб",
+      "gate": "R1 и пороги сделок, PF и прибыли на валидации V. Полный R2 здесь не запускался.",
+      "old": {
+        "ms": 235.74,
+        "tested": 6912,
+        "families": 125.5,
+        "scenarios": {
+          "null": {
+            "markets": 7,
+            "total": 12,
+            "rate": 0.5833333333333334,
+            "candidates": 10
+          },
+          "continuation": {
+            "markets": 12,
+            "total": 12,
+            "rate": 1.0,
+            "candidates": 277,
+            "markets_with_extra_candidate": 12
+          },
+          "reversal": {
+            "markets": 9,
+            "total": 12,
+            "rate": 0.75,
+            "candidates": 14,
+            "markets_with_extra_candidate": 8
+          }
+        }
+      },
+      "new": {
+        "ms": 230.21,
+        "tested": 6912,
+        "families": 125.5,
+        "scenarios": {
+          "null": {
+            "markets": 7,
+            "total": 12,
+            "rate": 0.5833333333333334,
+            "candidates": 10
+          },
+          "continuation": {
+            "markets": 12,
+            "total": 12,
+            "rate": 1.0,
+            "candidates": 277,
+            "markets_with_extra_candidate": 12
+          },
+          "reversal": {
+            "markets": 9,
+            "total": 12,
+            "rate": 0.75,
+            "candidates": 14,
+            "markets_with_extra_candidate": 8
+          }
+        }
+      },
+      "identical_cases": 36
+    },
+    {
+      "name": "Patternlab",
+      "gate": "Поисковый порог с минимальной частотой 15 сделок в месяц и PF 1,2.",
+      "old": {
+        "ms": 138.5,
+        "tested": 6912,
+        "families": 93.0,
+        "scenarios": {
+          "null": {
+            "markets": 0,
+            "total": 12,
+            "rate": 0.0,
+            "candidates": 0
+          },
+          "continuation": {
+            "markets": 12,
+            "total": 12,
+            "rate": 1.0,
+            "candidates": 44,
+            "markets_with_extra_candidate": 12
+          },
+          "reversal": {
+            "markets": 0,
+            "total": 12,
+            "rate": 0.0,
+            "candidates": 0,
+            "markets_with_extra_candidate": 0
+          }
+        }
+      },
+      "new": {
+        "ms": 140.58,
+        "tested": 6912,
+        "families": 93.0,
+        "scenarios": {
+          "null": {
+            "markets": 0,
+            "total": 12,
+            "rate": 0.0,
+            "candidates": 0
+          },
+          "continuation": {
+            "markets": 12,
+            "total": 12,
+            "rate": 1.0,
+            "candidates": 68,
+            "markets_with_extra_candidate": 12
+          },
+          "reversal": {
+            "markets": 0,
+            "total": 12,
+            "rate": 0.0,
+            "candidates": 0,
+            "markets_with_extra_candidate": 0
+          }
+        }
+      },
+      "identical_cases": 0
+    }
+  ],
+  "calendar_ms": {
+    "old": 1226.58,
+    "new": 142.18
+  }
+}

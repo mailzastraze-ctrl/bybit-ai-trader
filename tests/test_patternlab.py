@@ -107,3 +107,61 @@ for data in (None, aux):
 print('ok')
 """
     assert run(code, tmp_path).strip().endswith("ok")
+
+
+def test_tail_seeds_have_an_independent_resume_cursor(tmp_path):
+    code = """
+import os
+import random
+import sqlite3
+import threading
+from pathlib import Path
+from types import SimpleNamespace
+
+import numpy as np
+
+import discovery
+from engine import config_key
+from search_space import tail_seeds
+
+db_path = Path(os.environ["BPE_DATA_DIR"]) / "tail-cursor.sqlite"
+fields = dict(names=["return 3", "return 6", "return 12"], allowed=(0, 1, 2), gp_seeds=[],
+              family="All", family_key="family_all", gate_mode="Off", stop=threading.Event(),
+              a=np.ones((300, 5)), X=np.ones((3, 300)), Q=np.ones((3, 12)), atr=np.ones(300),
+              funding=np.zeros(300), bounds=np.array([200, 225, 250, 275, 300]), cost=.00055,
+              months=[1, 1, 1, 1], minpf=1.2, minfreq=15,
+              rng=random.Random(47), top=lambda limit: [], gate_checkpoint=lambda: None)
+discovery.simulate_batch = lambda a, X, Q, atr, funding, C, *args: np.zeros((len(C), 4, 11))
+
+def reopen():
+    db = sqlite3.connect(db_path)
+    db.executescript("CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v TEXT);"
+                     "CREATE TABLE IF NOT EXISTS tested(k TEXT PRIMARY KEY,rank REAL,metrics TEXT);"
+                     "CREATE TABLE IF NOT EXISTS gate_epochs(k TEXT PRIMARY KEY);")
+    n = db.execute("SELECT count(*) FROM tested").fetchone()[0]
+    return SimpleNamespace(db=db, total=n, family_total=n, **fields)
+
+r = reopen()
+legacy = list(discovery.seeds(r))
+plan = list(tail_seeds(r))
+assert len(plan) == len(set(map(config_key, plan))) == 72
+assert plan[0][0] == -plan[1][0] and plan[0][1:] == plan[1][1:]
+r.db.execute("INSERT INTO tested VALUES (?, NULL, '{}')", (config_key(legacy[0]),))
+r.db.execute("INSERT INTO meta VALUES ('seed_v6_family_all','1')")
+r.db.commit()
+r.db.close()
+r = reopen()
+discovery.run(r, lambda *_: None, 12)
+assert (discovery.meta(r, "seed_v6_family_all"), discovery.meta(r, "tail_seed_v1_family_all")) == (6, 1)
+r.db.close()
+r = reopen()
+discovery.run(r, lambda *_: None, 10)
+assert (discovery.meta(r, "seed_v6_family_all"), discovery.meta(r, "tail_seed_v1_family_all")) == (10, 2)
+assert r.total == 23
+for recipe in [legacy[0], *plan[:2]]:
+    assert r.db.execute("SELECT 1 FROM tested WHERE k=?", (config_key(recipe),)).fetchone()
+r.db.close()
+db_path.unlink()
+print("ok")
+"""
+    assert run(code, tmp_path).strip().endswith("ok")

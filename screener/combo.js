@@ -94,13 +94,17 @@ function adx(d, n) {                         // indicators.adx (pandas)
 }
 
 // ------------------------------------------------------------- time context
-const offCache = new Map();
+const offCache = new Map(), formatters = new Map();
 function tzOffsetMin(tz, ms) {               // minutes local − UTC, cached per UTC hour
   const key = tz + '|' + Math.floor(ms / 3600000);
   let v = offCache.get(key);
   if (v === undefined) {
-    const f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit',
-      day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    let f = formatters.get(tz);
+    if (!f) {
+      f = new Intl.DateTimeFormat('en-US', { timeZone: tz, hourCycle: 'h23', year: 'numeric', month: '2-digit',
+        day: '2-digit', hour: '2-digit', minute: '2-digit' });
+      formatters.set(tz, f);
+    }
     const p = Object.fromEntries(f.formatToParts(new Date(Math.floor(ms / 3600000) * 3600000)).map((x) => [x.type, x.value]));
     const local = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
     v = Math.round((local - Math.floor(ms / 3600000) * 3600000) / 60000);

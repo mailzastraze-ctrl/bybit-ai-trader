@@ -93,6 +93,23 @@ def seeds(research):
             yield rule(side, atoms, *EXITS[(i + j) % len(EXITS)], onset)
 
 
+
+def tail_seeds(research):
+    """Symmetric shock continuation and reversal, calibrated on training quantiles."""
+    available = {research.names[index]: index for index in research.allowed}
+    for hold, stop, take in ((6, 175, 350), (12, 200, 450), (24, 250, 550)):
+        for period in (3, 6, 12):
+            index = available.get(f"return {period}")
+            if index is None:
+                continue
+            for quantile in (10, 9):
+                for direction in (1, -1):
+                    q = quantile if direction == 1 else 10 - quantile
+                    condition = (index, q, 2 if direction == 1 else 3)
+                    for side in (direction, -direction):
+                        yield rule(side, [condition], hold, stop, take, 0, 0)
+
+
 def feature_group(name):
     return "GP" if name.startswith("GP:") else re.sub(r" [\d/]+$", "", name)
 
