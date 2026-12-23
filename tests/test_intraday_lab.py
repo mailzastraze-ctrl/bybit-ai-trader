@@ -164,5 +164,6 @@ def test_spa_selected_rule_must_beat_the_family_maximum():
     weaker = S.spa(d, B=500, mean_block=5, selected=1)
     assert leader["p"] == weaker["p"] == leader["p_selected"] == 1 / 501
     assert weaker["p_selected"] > 0.95
+    assert S.blocked_max_p(d, 0) < 0.05 < S.blocked_max_p(d, 1)
     d[1, 5] = np.nan
     assert S.spa(d, B=500)["p"] == 1

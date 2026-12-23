@@ -102,7 +102,8 @@ def gates_local(w: dict, c: int, st: dict) -> dict:
     _, mvs = per_trade(meta, cid, 2, stress=True)
     g2 = val["t"] >= 2 and mv > 0 and mvs > 0
     spa = IS.spa(pnl[:, sa:sb], B=2000, selected=c)
-    g3 = spa["p"] <= 0.05 and spa.get("p_selected", 1.0) <= 0.05
+    spa["p_blocks"] = IS.blocked_max_p(pnl[:, sa:sb], c)
+    g3 = max(spa["p"], spa.get("p_selected", 1.0), spa["p_blocks"]) <= 0.05
     coin = w["coin"][c]                                   # coins × periods
     sv = coin[:, 1] + coin[:, 2]
     tot = float(sv.sum())

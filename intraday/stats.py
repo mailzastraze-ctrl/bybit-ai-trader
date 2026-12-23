@@ -112,6 +112,26 @@ def spa(d: np.ndarray, B: int = 1000, seed: int = 11, mean_block: float | None =
     return result
 
 
+def blocked_max_p(d: np.ndarray, selected: int, blocks: int = 10, gap: int = 5) -> float:
+    """Joint sign-flip sensitivity check on equal, separated blocks of daily P&L.
+
+    Exact over all block sign assignments under independent, centrally symmetric
+    block vectors. Dependence within a block and across candidates is retained.
+    """
+    d = np.asarray(d, dtype=float)
+    width = d.shape[1] // blocks
+    if width - gap < 5 or not np.isfinite(d).all():
+        return 1.0
+    means = d[:, :blocks * width].reshape(d.shape[0], blocks, width)[:, :, :width - gap].mean(axis=2)
+    scale = np.linalg.norm(means, axis=1)
+    if scale[selected] == 0:
+        return 1.0
+    standardized = np.divide(means, scale[:, None], out=np.zeros_like(means), where=scale[:, None] > 0)
+    signs = 1 - 2 * ((np.arange(1 << blocks)[:, None] >> np.arange(blocks)) & 1)
+    statistics = standardized @ signs.T
+    return float(np.mean(statistics.max(axis=0) >= statistics[selected, 0] - 1e-12))
+
+
 # --------------------------------------------------------------------------- deflated Sharpe
 def dsr(d: np.ndarray, n_trials: int, sr_var: float, sr0: float | None = None, sr_mean: float = 0.0) -> float:
     """Bailey & López de Prado (2014): the probability that the true Sharpe is above the expected
