@@ -45,9 +45,9 @@
     const forward = d.forward || [];
     return `<div class="kv2">
       <div><span>Циклы и гипотезы</span><b class="num">${t.cycles} / ${nf(t.evals, 0)}</b><span class="num">Последний цикл ${d.cycle} · ${new Date(d.updated).toLocaleString("ru-RU", {timeZone: "Europe/Oslo"})}</span></div>
-      <div><span>Запечатанный хвост</span><b class="num">${lv.strong || 0} сильных · ${lv.very_strong || 0} очень сильных</b><span class="num">${t.looks} экзаменов · с вкладом в портфель ${d.portfolioQualifiedStrong ?? "—"}</span></div>
+      <div><span>Исторический экзамен</span><b class="num">${lv.strong || 0} сильных · ${lv.very_strong || 0} очень сильных</b><span class="num">${t.looks} экзаменов · с вкладом в портфель ${d.portfolioQualifiedStrong ?? "—"}</span></div>
       <div><span>Форвард</span><b class="num">${forward.filter((f) => f.last?.validated).length} подтверждено</b><span class="num">${forward.length} стратегий после заморозки</span></div>
-      <div><span>Учитель против слепого поиска на хвосте</span><b>${blind?.proven ? "Преимущество подтверждено" : "Преимущество пока не доказано"}</b><span class="num">Парных экзаменов ${blind?.pairs ?? "—"}</span></div>
+      <div><span>Учитель против слепого поиска на хвосте</span><b>${"Независимых доказательств пока нет"}</b><span class="num">Парных экзаменов ${blind?.pairs ?? "—"}</span></div>
     </div>${X.err ? '<p class="dim">Показан последний доступный отчёт</p>' : ""}`;
   }
 

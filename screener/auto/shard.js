@@ -154,24 +154,28 @@ function processAsset(job, ctx) {
     const pv = V.bt(c.d, V.signalsOf(c.d, p.g), p.g, c.w.V).m, cv = V.bt(c.d, V.signalsOf(c.d, child), child, c.w.V).m;
     res.ab.push({ type: dx.type, parent: p.k, child: k, t: dx.t, note: dx.note, pv: L.r2(pv.netPct), cv: L.r2(cv.netPct), helped: cv.netPct > pv.netPct });
   }
-  // PBO of this asset's selection: the configurations that passed R1 in this cycle, on T+V
   const r1 = res.recs.filter((r) => r.stage >= 2 && r._tv);
-  if (r1.length >= 4) {
-    const days = new Map();
-    r1.forEach((r, j) => r._tvDays.forEach((day, i) => { if (!days.has(day)) days.set(day, new Array(r1.length).fill(0)); days.get(day)[j] = r._tv[i]; }));
-    const order = [...days.keys()].sort((a, b) => a - b);
-    const M = r1.map((_, j) => order.map((day) => days.get(day)[j]));
-    const p = ST.pbo(M, 10);
-    res.pbo = p.pbo == null ? null : L.r3(p.pbo);
-    res.pbo_k = p.k;
-  }
-  // R2 with the deflated Sharpe over every R1 trial of this asset so far
+  const p = ST.alignedPbo(r1);
+  res.pbo = p.pbo;
+  res.pbo_k = p.k;
+  res.pbo_days = p.days;
+  // Preserve the training Sharpe moments. Count the whole archived search, including R0 rejects.
+  // Reserve the maximum number of downstream checks before the first R2 verdict.
   const tr = job.trials || { n: 0, s: 0, s2: 0 };
   let n = tr.n, s = tr.s, s2 = tr.s2;
   for (const r of res.recs) if (r.r1) { const x = r.r1.sharpe / Math.sqrt(365); n++; s += x; s2 += x * x; }
   const srVar = n > 1 ? Math.max(1e-8, (s2 - s * s / n) / (n - 1)) : 1 / 365;
   res.trials = { n: n - tr.n, s: s - tr.s, s2: s2 - tr.s2 };
-  for (const rec of r1) { if (Date.now() > deadline) break; V.confirm(rec.g, rec, { ...ser(rec.g.tf), pbo: res.pbo, nullsTV }, { n, srVar }); }
+  res.neighbor_trials = 0;
+  const reserve = r1.reduce((sum, r) => sum + 8 + 9 * G.ablations(r.g).length, 0);
+  const trialCount = Math.max(tr.n, job.trialCount || 0) + (job.neighborTrials || 0) +
+    res.recs.filter(r => r.r0).length + reserve;
+  const confirm = (r, c) => {
+    V.confirm(r.g, r, { ...c, pbo: res.pbo, pboUnavailable: p.k >= 4 && p.pbo == null, nullsTV },
+      { n: Math.max(n, trialCount), srVar, legacyN: n });
+    res.neighbor_trials += r.neighbors.n;
+  };
+  for (const rec of r1) { if (Date.now() > deadline) break; confirm(rec, ser(rec.g.tf)); }
   // ablation of every R2 passer: which component carries the edge
   for (const p of res.recs.filter((r) => r.stage >= 3 && r.op !== 'ablate')) {
     for (const a of G.ablations(p.g)) {
@@ -183,7 +187,7 @@ function processAsset(job, ctx) {
       const rec = { k, g: a.g, op: 'ablate', grp: 'ablate', parent: p.k, pair: a.g.pair, tf: a.g.tf, kind: a.g.kind, part: a.part };
       Object.assign(rec, V.discover(a.g, c));
       rec.k = k;
-      if (rec.stage >= 2) V.confirm(a.g, rec, { ...c, pbo: res.pbo, nullsTV }, { n, srVar });
+      if (rec.stage >= 2) confirm(rec, c);
       res.recs.push(rec);
       const useful = rec.stage < 2 || (rec.tv && p.tv && rec.tv.sharpe < p.tv.sharpe);
       res.abl.push({ part: a.part.split(':')[0] + ':' + a.part.split(':')[1], parent: p.k, child: k, useful, parent_sharpe: p.tv.sharpe, child_sharpe: rec.tv ? rec.tv.sharpe : null });
@@ -191,7 +195,7 @@ function processAsset(job, ctx) {
   }
   if (job.mine) res.patterns = mine(asset, proto);
   for (const k of Object.keys(NT)) delete NT[k];
-  for (const r of res.recs) { delete r._tv; delete r._tvDays; }
+  for (const r of res.recs) { delete r._tv; delete r._tvDays; delete r._tvLegacy; }
   const cpu = start && process.threadCpuUsage(start);
   res.cpu_s = cpu ? (cpu.user + cpu.system) / 1e6 : (Date.now() - wallStart) / 1000;
   return res;

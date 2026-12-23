@@ -1,0 +1,204 @@
+{
+  "null": {
+    "old": {
+      "cycles": [
+        {
+          "evaluated": 203,
+          "r1": 7,
+          "r2": 0,
+          "holdout": 0,
+          "cpu_s": 2.7
+        },
+        {
+          "evaluated": 208,
+          "r1": 9,
+          "r2": 0,
+          "holdout": 0,
+          "cpu_s": 2.4
+        },
+        {
+          "evaluated": 213,
+          "r1": 27,
+          "r2": 0,
+          "holdout": 0,
+          "cpu_s": 2.4
+        },
+        {
+          "evaluated": 212,
+          "r1": 26,
+          "r2": 0,
+          "holdout": 0,
+          "cpu_s": 1.7
+        }
+      ],
+      "looks": 0,
+      "seconds": 5.89,
+      "exams": []
+    },
+    "new": {
+      "cycles": [
+        {
+          "evaluated": 203,
+          "r1": 7,
+          "r2": 0,
+          "holdout": 0,
+          "cpu_s": 2.5
+        },
+        {
+          "evaluated": 208,
+          "r1": 9,
+          "r2": 0,
+          "holdout": 0,
+          "cpu_s": 2.4
+        },
+        {
+          "evaluated": 213,
+          "r1": 27,
+          "r2": 0,
+          "holdout": 0,
+          "cpu_s": 2.3
+        },
+        {
+          "evaluated": 212,
+          "r1": 26,
+          "r2": 0,
+          "holdout": 0,
+          "cpu_s": 1.8
+        }
+      ],
+      "looks": 0,
+      "seconds": 5.58,
+      "exams": []
+    }
+  },
+  "edge": {
+    "old": {
+      "cycles": [
+        {
+          "evaluated": 203,
+          "r1": 6,
+          "r2": 0,
+          "holdout": 0,
+          "cpu_s": 3.2
+        },
+        {
+          "evaluated": 234,
+          "r1": 28,
+          "r2": 16,
+          "holdout": 0,
+          "cpu_s": 3.6
+        },
+        {
+          "evaluated": 221,
+          "r1": 33,
+          "r2": 6,
+          "holdout": 0,
+          "cpu_s": 3.4
+        },
+        {
+          "evaluated": 220,
+          "r1": 37,
+          "r2": 6,
+          "holdout": 1,
+          "cpu_s": 4.6
+        }
+      ],
+      "looks": 1,
+      "seconds": 9.86,
+      "exams": [
+        {
+          "k": "a88054521a0ac9",
+          "pair": "EDGE/USDT:USDT",
+          "level": "very_strong",
+          "h": {
+            "trades": 675,
+            "net": 20766.03,
+            "pf": 1.831,
+            "dd": 34.68,
+            "sharpe": 5.172,
+            "tpm": 37.49,
+            "win": 59.7,
+            "cagr": 3406.57
+          },
+          "p_null": 0.003322,
+          "dsr": {
+            "p": 1,
+            "sr": 0.304,
+            "sr0": 0.1821,
+            "trials": 28
+          }
+        }
+      ]
+    },
+    "new": {
+      "cycles": [
+        {
+          "evaluated": 203,
+          "r1": 6,
+          "r2": 0,
+          "holdout": 0,
+          "cpu_s": 2.5
+        },
+        {
+          "evaluated": 212,
+          "r1": 21,
+          "r2": 1,
+          "holdout": 0,
+          "cpu_s": 2.7
+        },
+        {
+          "evaluated": 221,
+          "r1": 34,
+          "r2": 4,
+          "holdout": 0,
+          "cpu_s": 3
+        },
+        {
+          "evaluated": 225,
+          "r1": 45,
+          "r2": 7,
+          "holdout": 1,
+          "cpu_s": 4.2
+        }
+      ],
+      "looks": 1,
+      "seconds": 8.62,
+      "exams": [
+        {
+          "k": "ba9cd29e622ec4",
+          "pair": "EDGE/USDT:USDT",
+          "level": "candidate",
+          "h": {
+            "trades": 677,
+            "net": 20574.29,
+            "pf": 1.874,
+            "dd": 34.68,
+            "sharpe": 5.215,
+            "tpm": 37.61,
+            "win": 59.68,
+            "cagr": 3385.07
+          },
+          "p_null": 0.003322,
+          "dsr": {
+            "p": 0.8488659121187319,
+            "sr": 0.3065,
+            "sr0": 0.2834,
+            "trials": 1328,
+            "training_sharpes": 56,
+            "observations": 1440,
+            "legacy_p": 0.9999994541083335
+          },
+          "risk": {
+            "p": 0.0005,
+            "p_upper95": 0.0022382917421869468,
+            "paths": 2000,
+            "block": 5,
+            "dd_median": 0.1998644752587353,
+            "dd_p95": 0.31222759395866073
+          },
+          "look": 1
+        }
+      ]
+    }
+  }
+}

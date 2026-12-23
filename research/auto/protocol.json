@@ -21,6 +21,7 @@
   "R2": {"window": "V", "trades": 10, "net_gt": 0, "pf": 1.2, "stress_window": "TV", "stress_net_gt": 0, "neighbors_positive_share": 0.6, "dsr_tv": 0.8, "pbo_max": 0.5, "null_tv": {"nulls": 30, "p_max": 0.1, "why": "drift or cheap trading alone earns on the null histories too: a strategy that does not beat 90 % of them on T+V does not reach the holdout and teaches the learner nothing"}}
  },
  "holdout": {
+  "evidence_scope": "retrospective",
   "budget_per_asset_per_cycle": 2,
   "budget_per_cycle": 24,
   "mature_cycles": 1,
@@ -30,7 +31,7 @@
   "nulls_more": 5000,
   "extend_if_p_below": 0.02,
   "strong": {"trades": 20, "net_gt": 0, "pf": 1.3, "dd": 35, "p_null": 0.01, "dsr_tv": 0.95, "boot_lo_gt": 0, "stress_net_gt": 0, "ruin_1x": 0.05},
-  "very_strong": "strong + p_null ≤ 0.05 / (every holdout look ever made by this lab, this one included)",
+  "very_strong": "independent window, strong, full null budget and p_null below both 0.05 / total reserved looks and 0.05 / (look × (look + 1)); this historical window is retrospective",
   "candidate": {"trades": 15, "net_gt": 0, "pf": 1.2, "p_null": 0.05},
   "learner_blind": "holdout results never reach the generator or the learner (learner.js reads R0–R2 only)"
  },

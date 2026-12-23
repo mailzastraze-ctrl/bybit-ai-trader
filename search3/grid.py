@@ -73,7 +73,8 @@ def summarize(folder: Path) -> dict:
     st = search_stats(w)
     tt = np.where(st["ok"], st["t"], -np.inf)
     best = int(np.argmax(tt)) if np.isfinite(tt.max()) else None
-    out = {"world": meta["world"], "kind": meta["kind"], "bp": meta.get("bp", 0), "seed": meta.get("seed", 0),
+    sr = st["sr"]
+    out = {"sr_all": {"n": int(len(sr)), "sum": float(sr.sum()), "sq": float(sr @ sr)}, "world": meta["world"], "kind": meta["kind"], "bp": meta.get("bp", 0), "seed": meta.get("seed", 0),
            "max_t": float(tt[best]) if best is not None else 0.0,
            "sr": {"n": int(st["ok"].sum()), "sum": float(st["sr"][st["ok"]].sum()), "sq": float((st["sr"][st["ok"]] ** 2).sum()),
                   "max": float(st["sr"][st["ok"]].max()) if st["ok"].any() else 0.0},
@@ -100,8 +101,8 @@ def gates_local(w: dict, c: int, st: dict) -> dict:
     nv, mv = per_trade(meta, cid, 2)
     _, mvs = per_trade(meta, cid, 2, stress=True)
     g2 = val["t"] >= 2 and mv > 0 and mvs > 0
-    spa = IS.spa(pnl[:, sa:sb], B=2000)
-    g3 = spa["p"] <= 0.05
+    spa = IS.spa(pnl[:, sa:sb], B=2000, selected=c)
+    g3 = spa["p"] <= 0.05 and spa.get("p_selected", 1.0) <= 0.05
     coin = w["coin"][c]                                   # coins × periods
     sv = coin[:, 1] + coin[:, 2]
     tot = float(sv.sum())
@@ -142,7 +143,12 @@ def null_thresholds(summaries: list[dict], n_trials: int) -> dict:
     sn = sum(s["sr"]["n"] for s in nl)
     sr_mean = sum(s["sr"]["sum"] for s in nl) / sn if sn else 0.0
     sr_var = (sum(s["sr"]["sq"] for s in nl) / sn - sr_mean ** 2) if sn > 1 else 0.0
-    return {"worlds": len(nl), "q95_best_t": float(np.quantile(mx, 0.95)) if len(mx) else math.inf,
+    all_stats = [s["sr_all"] for s in nl if "sr_all" in s]
+    n_all = sum(x["n"] for x in all_stats)
+    mean_all = sum(x["sum"] for x in all_stats) / n_all if n_all else 0.0
+    var_all = max(0.0, sum(x["sq"] for x in all_stats) / n_all - mean_all ** 2) if n_all else 0.0
+    return {"all_sharpes": n_all, "all_worlds": len(all_stats), "sr_mean_all": mean_all, "sr_var_all": var_all,
+            "worlds": len(nl), "q95_best_t": float(np.quantile(mx, 0.95)) if len(mx) else math.inf,
             "median_best_t": float(np.median(mx)) if len(mx) else None, "sr_mean": sr_mean, "sr_var": sr_var,
             "sr_max_mean": float(np.mean([s["sr"]["max"] for s in nl])) if nl else 0.0, "n_trials": n_trials, "max_t": mx.tolist()}
 
@@ -154,9 +160,11 @@ def finish(s: dict, null: dict) -> dict:
     d = np.array(s["dsr_in"]["series"])
     dsr = IS.dsr(d, null["n_trials"], null["sr_var"], sr_mean=null["sr_mean"])
     dsr_b = IS.dsr(d, null["n_trials"], 0.0, sr0=null["sr_max_mean"])
+    dsr_all = IS.dsr(d, null["n_trials"], null["sr_var_all"], sr_mean=null["sr_mean_all"])
+    complete_null = null["worlds"] > 0 and null["all_worlds"] == null["worlds"] and null["all_sharpes"] == null["worlds"] * null["n_trials"]
     g = {"G1": bool(s["chosen_t"] > null["q95_best_t"]), **{k: s["gates_local"][k] for k in ("G2", "G3")},
-         "G4": bool(dsr >= 0.95 and dsr_b >= 0.95), **{k: s["gates_local"][k] for k in ("G5", "G6", "G7")}}
-    return s | {"dsr": round(dsr, 4), "dsr_boot": round(dsr_b, 4), "gates": g, "confirmed": all(g.values())}
+         "G4": bool(complete_null and min(dsr, dsr_b, dsr_all) >= 0.95), **{k: s["gates_local"][k] for k in ("G5", "G6", "G7")}}
+    return s | {"dsr": round(dsr, 4), "dsr_boot": round(dsr_b, 4), "dsr_all": round(dsr_all, 4), "gates": g, "confirmed": all(g.values())}
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:

@@ -153,3 +153,16 @@ def test_pipeline_rejects_noise_and_confirms_a_real_edge(tmp_path, rev, expect):
     assert next(v for v in ex["variants"] if v["vid"] == vid)["detail"] is True
     if not expect:
         assert rep["confirmed"] == []
+
+
+def test_spa_selected_rule_must_beat_the_family_maximum():
+    rng = np.random.default_rng(8)
+    d = rng.normal(size=(20, 300))
+    d[0] += 0.7
+    d[1] -= 0.2
+    leader = S.spa(d, B=500, mean_block=5, selected=0)
+    weaker = S.spa(d, B=500, mean_block=5, selected=1)
+    assert leader["p"] == weaker["p"] == leader["p_selected"] == 1 / 501
+    assert weaker["p_selected"] > 0.95
+    d[1, 5] = np.nan
+    assert S.spa(d, B=500)["p"] == 1

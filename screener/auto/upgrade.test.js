@@ -141,3 +141,56 @@ test('recovery publishes only a complete cycle with its trial memory', () => {
     fs.rmSync(dir, { recursive: true });
   }
 });
+
+test('PBO only compares common contiguous observations and does not penalize ties as last rank', () => {
+  const rows = Array.from({ length: 4 }, (_, j) => ({
+    _tvDays: Array.from({ length: 85 }, (_, i) => i + j),
+    _tv: Array.from({ length: 85 }, (_, i) => [0.01, -0.01, 0.02, -0.02][(i + j) % 4]),
+  }));
+  assert.equal(ST.alignedPbo(rows).days, 82);
+  assert.equal(ST.alignedPbo(rows).combos, 252);
+  assert.equal(ST.alignedPbo(rows.map(r => ({ ...r, _tvDays: r._tvDays.map(day => 2 * day) }))).pbo, null);
+  assert.equal(ST.pbo([[1], [2], [3], [4, 5]]).pbo, null);
+  const tied = Array.from({ length: 5 }, () => Array.from({ length: 100 }, (_, i) => i % 2 ? 0.01 : -0.009));
+  assert.equal(ST.pbo(tied).median_logit, 0);
+});
+
+test('sequential alpha is bounded and a reused window cannot receive the independent grade', () => {
+  const sum = Array.from({ length: 10000 }, (_, i) => ST.lookAlpha(i + 1)).reduce((a, b) => a + b);
+  assert.ok(sum < 0.05 && sum > 0.04999);
+  const proto = require('../../research/auto/protocol.json');
+  const h = { trades: 25, net: 15, pf: 2, dd: 4 };
+  const rec = { h, boot: { lo: 1 }, stress: h, ruin: { x1: { p: 0 }, x1_blocks: { p_upper95: 0.01 } },
+    p_null: 0.0002, nulls: 5000 };
+  const disc = { dsr: { p: 0.99 } };
+  assert.equal(V.verdict(rec, disc, proto, 1).level, 'strong');
+  const independent = { ...proto, holdout: { ...proto.holdout, evidence_scope: 'independent' } };
+  assert.equal(V.verdict(rec, disc, independent, 1).level, 'very_strong');
+  assert.equal(V.verdict(rec, disc, independent, 34).level, 'strong');
+  assert.equal(V.verdict({ ...rec, nulls: 500 }, disc, independent, 1).level, 'strong');
+  assert.equal(V.verdict({ ...rec, ruin: { x1: { p: 0 } } }, disc, proto, 1).level, 'candidate');
+});
+
+test('a scheduled holdout survives a lost shard and recovery does not spend it twice', () => {
+  const fs = require('node:fs'), os = require('node:os'), path = require('node:path');
+  const cycle = require('./cycle');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'autolab-exposure-'));
+  try {
+    const g = G.random(L.mulberry32(44), { pair: 'X/USDT:USDT', discOk: true });
+    const plan = { cycle: 1, seed: 2, created: '2026-12-22T00:00:00Z', roster: [],
+      shards: { 0: [{ pair: g.pair, items: [], holdout: [{ k: G.key(g), g, family: G.family(g), look: 1, rec: { g } }] }] } };
+    const planFile = path.join(dir, 'plan.json');
+    fs.writeFileSync(planFile, JSON.stringify(plan));
+    const options = { state: dir, plan: planFile, results: path.join(dir, 'missing') };
+    cycle.learn(options);
+    assert.equal(cycle.learn(options), null);
+    const ledger = JSON.parse(fs.readFileSync(path.join(dir, 'ledger.json')));
+    const [exam] = JSON.parse(fs.readFileSync(path.join(dir, 'holdout.json')));
+    assert.equal(ledger.looks, 1);
+    assert.equal(ledger.families[G.family(g)], 1);
+    assert.equal(exam.look, 1);
+    assert.equal(exam.verdict.level, 'fail');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

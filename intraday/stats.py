@@ -79,12 +79,12 @@ def stationary_indices(n: int, mean_block: float, B: int, rng: np.random.Generat
     return idx
 
 
-def spa(d: np.ndarray, B: int = 1000, seed: int = 11, mean_block: float | None = None) -> dict:
+def spa(d: np.ndarray, B: int = 1000, seed: int = 11, mean_block: float | None = None, selected: int | None = None) -> dict:
     """Hansen (2005) SPA, consistent version: H0 = no configuration beats doing nothing.
     `d` is K × n (daily net returns of every configuration that took part in the selection)."""
     d = np.atleast_2d(np.asarray(d, dtype=float))
     K, n = d.shape
-    if n < 10:
+    if K == 0 or n < 10 or not np.isfinite(d).all():
         return {"p": 1.0, "p_c": 1.0, "p_u": 1.0, "stat": 0.0, "block": 0.0}
     L = mean_block or float(np.median([block_length(row) for row in d]))
     rng = np.random.default_rng(seed)
@@ -96,15 +96,20 @@ def spa(d: np.ndarray, B: int = 1000, seed: int = 11, mean_block: float | None =
     zs = math.sqrt(n) * (boot - dbar[:, None])
     omega = zs.std(axis=1)
     omega[omega <= 0] = np.inf
-    stat = max(0.0, float(np.max(math.sqrt(n) * dbar / omega)))
+    observed = math.sqrt(n) * dbar / omega
+    stat = max(0.0, float(np.max(observed)))
     thr = -math.sqrt(2 * math.log(math.log(n)))
     g = np.where(math.sqrt(n) * dbar / omega <= thr, dbar, 0.0)
     tb = np.maximum(0.0, np.max((zs + math.sqrt(n) * g[:, None]) / omega[:, None], axis=0))
     tu = np.maximum(0.0, np.max(zs / omega[:, None], axis=0))   # no recentring (Hansen's SPA_u)
     # the gate uses the conservative p (SPA_c is slightly oversized in finite samples when many
     # configurations sit exactly at zero)
-    pc, pu = float(np.mean(tb >= stat)), float(np.mean(tu >= stat))
-    return {"p": max(pc, pu), "p_c": pc, "p_u": pu, "stat": stat, "block": L}
+    pc = (1 + int(np.count_nonzero(tb >= stat))) / (B + 1)
+    pu = (1 + int(np.count_nonzero(tu >= stat))) / (B + 1)
+    result = {"p": max(pc, pu), "p_c": pc, "p_u": pu, "stat": stat, "block": L}
+    if selected is not None:
+        result["p_selected"] = (1 + int(np.count_nonzero(tu >= observed[selected]))) / (B + 1)
+    return result
 
 
 # --------------------------------------------------------------------------- deflated Sharpe

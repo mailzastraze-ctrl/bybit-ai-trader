@@ -161,3 +161,9 @@ def history(symbol: Symbol = "BTCUSDT") -> dict:
 def search_validation() -> FileResponse:
     report = STATIC.parent.parent / "data" / "stage2-validation.json"
     return FileResponse(report, media_type="application/json", headers={"Cache-Control": "no-cache"})
+
+
+@router.get("/api/control-lab/exam-validation")
+def exam_validation() -> FileResponse:
+    report = STATIC.parent.parent / "data" / "stage3-validation.json"
+    return FileResponse(report, media_type="application/json", headers={"Cache-Control": "no-cache"})
