@@ -105,3 +105,11 @@ details p, details ul { color: var(--text-2); }
 .search-track > .before { background: var(--hold); }
 .search-track > .after { background: var(--momentum); }
 .search-result .lab-rows th[scope="row"] { color: var(--text); font-size: inherit; }
+
+.shadow-table { overflow-x: auto; }
+.shadow-table .lab-rows { min-width: 510px; }
+.shadow-curve { display: block; width: 100%; height: 180px; }
+.shadow-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0; }
+.shadow-legend span::before { content: ""; display: inline-block; width: 12px; height: 2px;
+  margin-right: 5px; vertical-align: middle; background: var(--series); }
+#shadow-validation details { margin-top: 12px; }

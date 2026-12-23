@@ -153,7 +153,7 @@ def test_lab_routes_require_auth_and_reject_untracked_assets(monkeypatch):
     monkeypatch.setattr(routes, "_history", lambda symbol, _: {"available": True, "symbol": symbol})
     client = TestClient(web.app)
     for path in ("/control-lab", "/api/control-lab/funding", "/api/control-lab/history",
-                 "/api/control-lab/search-validation"):
+                 "/api/control-lab/search-validation", "/api/control-lab/shadow-pilot"):
         assert client.get(path).status_code == 401
     creds = ("admin", "lab-test")
     assert client.get("/control-lab", auth=creds).status_code == 200
@@ -166,6 +166,9 @@ def test_lab_routes_require_auth_and_reject_untracked_assets(monkeypatch):
                 assert stats["total"] == 12
                 assert 0 <= stats["markets"] <= stats["total"]
 
+    pilot = client.get("/api/control-lab/shadow-pilot", auth=creds)
+    assert pilot.status_code == 200 and pilot.json()["mode"] == "retrospective"
+    assert pilot.json()["arms"]["cash"]["metrics"]["ret"] == 0
     assert client.get("/api/control-lab/funding", auth=creds).json()["available"]
     assert client.get("/api/control-lab/history?symbol=MNTUSDT", auth=creds).json()["symbol"] == "MNTUSDT"
     assert client.get("/api/control-lab/history?symbol=UNKNOWNUSDT", auth=creds).status_code == 422

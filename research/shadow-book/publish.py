@@ -8,6 +8,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 ROOT = Path("research/shadow-book")
+FORWARD = Path("research/stage4/forward-v1.json")
 FIELDS = ("id", "pair", "group", "rank", "strategy", "timeframe", "params", "exits", "frozen", "evidence")
 
 
@@ -90,6 +91,25 @@ def git(*args, check=True):
     return subprocess.run(["git", *args], check=check, text=True)
 
 
+def update_forward(new, native):
+    if not native.is_dir() or not FORWARD.is_file():
+        return
+    try:
+        from research.stage4.forward import forward, verify_prefix
+
+        previous = load(FORWARD)
+        if previous["status"] == "complete":
+            return
+        result = forward(new, native, load(FORWARD.with_name("protocol-v1.json")))
+        verify_prefix(previous, result)
+    except (ImportError, KeyError, TypeError, OSError, ValueError) as exc:
+        print(f"::warning title=Stage 4 forward paused::{exc}")
+        return
+    FORWARD.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n")
+    git("add", str(FORWARD))
+    print("Stage 4 forward", result["status"], result["source_through"])
+
+
 def publish(candidate, message):
     # Candidate lives outside the disposable Git worktree, including across retries.
     state = (candidate / "state.json").read_bytes()
@@ -110,6 +130,7 @@ def publish(candidate, message):
         (ROOT / "REPORT.md").write_bytes(report)
         (ROOT / "compact.json").write_bytes(compact)
         git("add", str(ROOT / "state.json"), str(ROOT / "REPORT.md"), str(ROOT / "compact.json"))
+        update_forward(new, candidate.parent / "native")
         if git("diff", "--cached", "--quiet", check=False).returncode == 0:
             print("Already published")
             return

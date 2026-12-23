@@ -15,7 +15,7 @@ jobs:
         with: {python-version: "3.13"}
       - run: pip install pandas numpy requests psutil pyjwt cryptography pytest ruff
       - run: ruff check src ft tests portfolio cameron intraday search3 flow classic
-      - run: pytest -q
+      - run: pytest -q tests research/stage4/test_stage4_shadow.py
 
   integration:
     name: Tests inside the real Freqtrade image
