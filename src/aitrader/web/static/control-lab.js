@@ -221,6 +221,118 @@ async function loadExamReport() {
   }
 }
 
+const shadowArms = {
+  fixed: ["Фиксированный", "#72a7ff"],
+  regime: ["Режим BTC", "#48c9aa"],
+  rotation: ["Ротация", "#e5ac57"],
+  both: ["Режим и ротация", "#c295ed"],
+  calendar: ["Календарь", "#e7828b"],
+  cash: ["Денежный контроль", "#9fa9ba"],
+};
+const shadowUrl = "https://raw.githubusercontent.com/mailzastraze-ctrl/bybit-ai-trader/" +
+  "main/research/stage4/forward-v1.json";
+const utc = (time) => dateTime.format(new Date(time)) + " UTC";
+
+function shadowMetrics(result) {
+  const content = document.createDocumentFragment();
+  const [tab, body] = table(["Портфель", "Чистая доходн.", "PF", "Просадка", "Закрыто", "За 30 дней"]);
+  tab.setAttribute("aria-label", "Портфели при двойных издержках");
+  for (const [key, [name]] of Object.entries(shadowArms)) {
+    const m = result.arms[key].metrics;
+    const row = body.insertRow();
+    const header = el("th", "", name);
+    header.scope = "row";
+    row.append(header);
+    const pf = m.pf === null ? (m.winning_pnl > 0 ? "∞" : "—") : fmt.format(m.pf);
+    for (const value of [percent(m.ret), pf, percent(m.dd), fmt.format(m.closed), fmt.format(m.per_30d)]) {
+      row.insertCell().textContent = value;
+    }
+  }
+  const wrap = el("div", "shadow-table");
+  wrap.append(tab);
+  content.append(wrap);
+
+  const detail = el("details");
+  detail.append(el("summary", "", "График капитала и решения портфелей"));
+  const legend = el("div", "shadow-legend dim");
+  const canvas = el("canvas", "shadow-curve");
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", "Изменение капитала по дням UTC");
+  const series = Object.entries(shadowArms).map(([key, [name, color]]) => {
+    const item = el("span", "", name);
+    item.style.setProperty("--series", color);
+    legend.append(item);
+    return {color, curve: result.arms[key].daily.map(([, value], day) => ({day, return: value.ret}))};
+  });
+  new ResizeObserver(() => paintChart(canvas, series, Math.max(1, Math.floor(result.days)))).observe(canvas);
+  const [decisions, decisionRows] = table(["Портфель", "Открыто на срезе", "Замен", "Входов отклонено"]);
+  for (const [key, [name]] of Object.entries(shadowArms)) {
+    const m = result.arms[key].metrics;
+    const row = decisionRows.insertRow();
+    for (const value of [name, m.open, m.switches, m.blocked]) row.insertCell().textContent = value;
+  }
+  detail.append(legend, canvas, decisions);
+  content.append(detail);
+
+  const estimate = Object.entries(result.intervals);
+  if (!estimate.length) {
+    content.append(el("p", "dim", "Для оценки неопределённости требуется 42 полных суток. " +
+      "Промежуточные значения описывают наблюдавшийся период."));
+  } else {
+    const bounds = el("details");
+    bounds.append(el("summary", "", "Интервалы разницы с фиксированным портфелем"));
+    const [intervalTable, intervalRows] = table(["Портфель", "Блоки 7 дней", "Блоки 14 дней"]);
+    for (const [key, intervals] of estimate) {
+      const row = intervalRows.insertRow();
+      row.insertCell().textContent = shadowArms[key][0];
+      for (const block of ["7", "14"]) row.insertCell().textContent = intervals[block].map(percent).join(" … ");
+    }
+    bounds.append(el("p", "dim", "Разница средней дневной лог-доходности. Для режима и ротации интервалы 97,5%, " +
+      "для остальных сравнений 95%."), intervalTable);
+    content.append(bounds);
+  }
+  return content;
+}
+
+async function loadShadowForward() {
+  const target = byId("shadow-forward");
+  try {
+    const record = await get(shadowUrl);
+    if (record.id !== "shadow-adaptation-v1") throw new Error("Unknown protocol");
+    const {result} = record;
+    const statuses = {registered: "Протокол зарегистрирован", running: "Форвард идёт", complete: "Окно завершено"};
+    target.replaceChildren(el("p", "lab-state", statuses[record.status] + " · " +
+      utc(record.from) + " — " + utc(record.until)));
+    target.append(el("p", "dim", "Данные тени по " + utc(record.source_through) + "."));
+    if (record.status !== "complete" && Date.now() - Date.parse(record.source_through) > 6 * 3600000) {
+      target.append(state("Данные старше шести часов. Показана последняя опубликованная запись.", true));
+    }
+    if (result) target.append(shadowMetrics(result));
+    else target.append(el("p", "dim", "Метрики появятся после первого полного дня UTC."));
+  } catch {
+    target.replaceChildren(state("Запись форварда недоступна.", true));
+  }
+}
+
+let pilotLoaded = false;
+byId("shadow-pilot").addEventListener("toggle", async () => {
+  if (!byId("shadow-pilot").open || pilotLoaded) return;
+  pilotLoaded = true;
+  const target = byId("shadow-pilot-results");
+  target.replaceChildren(state("Загрузка исторического прогона…"));
+  try {
+    const result = await get("/api/control-lab/shadow-pilot");
+    target.replaceChildren(
+      el("p", "dim", utc(result.from) + " — " + utc(result.through) + " · " +
+        result.coverage + " рынков, " + result.recipes + " рецептов."),
+      shadowMetrics(result),
+    );
+  } catch {
+    pilotLoaded = false;
+    target.replaceChildren(state("Исторический прогон недоступен.", true));
+  }
+});
+
 async function loadFunding() {
   if (refresh.disabled) return;
   refresh.disabled = true;
@@ -275,9 +387,7 @@ function drawHedge(windows, errors) {
   byId("hedge-coverage").hidden = !rows.rows.length;
 }
 
-function drawChart() {
-  if (!activeSeries) return;
-  const canvas = byId("chart");
+function paintChart(canvas, series, days) {
   const ctx = canvas.getContext("2d");
   const {width, height} = canvas.getBoundingClientRect();
   if (!width || !height) return;
@@ -286,10 +396,10 @@ function drawChart() {
   canvas.height = Math.round(height * scale);
   ctx.scale(scale, scale);
   const style = getComputedStyle(canvas);
-  const points = Object.values(activeSeries).flatMap(({curve}) => curve.map((p) => p.return));
+  const points = series.flatMap(({curve}) => curve.map((p) => p.return));
   const min = Math.min(-0.01, ...points);
   const max = Math.max(0.01, ...points);
-  const x = (day) => 60 + day / 360 * (width - 68);
+  const x = (day) => 60 + day / days * (width - 68);
   const y = (value) => 11 + (max - value) / (max - min) * (height - 26);
   ctx.font = "11px system-ui";
   ctx.textAlign = "right";
@@ -299,18 +409,29 @@ function drawChart() {
   for (const value of [min, ...(y(0) > 29 && y(0) < height - 32 ? [0] : []), max]) {
     ctx.beginPath();
     ctx.moveTo(x(0), y(value));
-    ctx.lineTo(x(360), y(value));
+    ctx.lineTo(x(days), y(value));
     ctx.stroke();
     ctx.fillText(percent(value), x(0) - 6, y(value));
   }
-  for (const key of Object.keys(rules)) {
+  for (const {color, curve} of series) {
     ctx.beginPath();
-    ctx.strokeStyle = style.getPropertyValue("--" + key);
+    ctx.strokeStyle = color;
     ctx.lineWidth = 2;
     ctx.moveTo(x(0), y(0));
-    for (const point of activeSeries[key].curve) ctx.lineTo(x(point.day), y(point.return));
+    for (const point of curve) ctx.lineTo(x(point.day), y(point.return));
     ctx.stroke();
   }
+}
+
+
+function drawChart() {
+  if (!activeSeries) return;
+  const canvas = byId("chart");
+  const style = getComputedStyle(canvas);
+  const series = Object.keys(rules).map((key) => ({
+    color: style.getPropertyValue("--" + key), curve: activeSeries[key].curve,
+  }));
+  paintChart(canvas, series, 360);
 }
 
 function drawBenchmarks(data) {
@@ -404,3 +525,4 @@ setInterval(() => {
 
 loadSearchReport();
 loadExamReport();
+loadShadowForward();

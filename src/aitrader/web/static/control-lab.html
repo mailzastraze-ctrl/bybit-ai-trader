@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Стратегии и фандинг · AI Trader</title>
   <link rel="stylesheet" href="/static/theme.css">
-  <link rel="stylesheet" href="/static/control-lab.css">
-  <script defer src="/static/control-lab.js"></script>
+  <link rel="stylesheet" href="/static/control-lab.css?v=4">
+  <script defer src="/static/control-lab.js?v=4"></script>
 </head>
 <body>
   <header class="lab-header">
@@ -50,6 +50,22 @@
       <h2 id="exam-validation-title">Независимый экзаменатор</h2>
       <p class="dim">Исторический экзамен Автолаба использует период, который уже видели другие лаборатории проекта.</p>
       <div id="exam-validation-results" aria-live="polite"><p class="lab-state">Загрузка результатов…</p></div>
+    </section>
+
+    <section id="shadow-validation" class="lab-card" aria-labelledby="shadow-validation-title">
+      <h2 id="shadow-validation-title">Тень и адаптация</h2>
+      <p class="dim">Шесть виртуальных портфелей на одном календаре. Комиссии, проскальзывание и чистые платежи фандинга учтены с двойным запасом.</p>
+      <div id="shadow-forward" aria-live="polite"><p class="lab-state">Загрузка форварда…</p></div>
+      <details id="shadow-pilot">
+        <summary>Исторический прогон до регистрации</summary>
+        <div id="shadow-pilot-results" aria-live="polite"></div>
+      </details>
+      <details>
+        <summary>Правила и ограничения</summary>
+        <p>В 10 рынках по одной базовой стратегии. У 8 рынков есть по одной замороженной альтернативе. Ротация выбирает вариант раз в семь дней по закрытым сделкам предыдущих 28 дней с минимумом двух сделок, положительным итогом и PF от 1,2. При отсутствии подходящего варианта действует базовый. Календарный контроль чередует варианты каждые семь дней. При замене открытая позиция сохраняет собственный выход.</p>
+        <p>Режим BTC оценивается по закрытым часовым свечам за 24 часа и семь дней. При согласованном росте от 1% и 2% блокируется новый шорт, при соответствующем падении блокируется новый лонг. Все варианты берут входы из уже работающих виртуальных журналов. Издержки увеличены на записанных ценах исполнения. Пропуск входа не создаёт новые сигналы.</p>
+        <p>Просадка измеряется по часовым оценкам капитала. PF учитывает закрытые сделки. Частота приведена к 30 дням. Интервалы используют одинаковые календарные блоки для всех вариантов и появляются после 42 полных суток. Итоговое сравнение запланировано на 84-е сутки.</p>
+      </details>
     </section>
 
     <section class="lab-card" aria-labelledby="current-title">

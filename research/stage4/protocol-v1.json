@@ -1,0 +1,155 @@
+{
+  "id": "shadow-adaptation-v1",
+  "from": "2026-12-24T00:00:00Z",
+  "days": 84,
+  "capital_per_market": 1000,
+  "fee_multiplier": 2,
+  "slippage_multiplier": 2,
+  "base_taker": 0.00055,
+  "base_slippage": 0.0002,
+  "paid_funding_multiplier": 2,
+  "rotation_days": 7,
+  "lookback_days": 28,
+  "minimum_closes": 2,
+  "minimum_pf": 1.2,
+  "btc_thresholds": [
+    0.01,
+    0.02
+  ],
+  "bootstrap_min_days": 42,
+  "bootstrap_samples": 2000,
+  "bootstrap_blocks": [
+    7,
+    14
+  ],
+  "cohort": {
+    "MNT/USDT:USDT": [
+      {
+        "id": "uni-eb93b51347",
+        "group": "C",
+        "rank": 1,
+        "sha256": "3638c2cbcaa98c63030e463e4449e8b903e3bb7f62e5562a2e4e1957c0e979c7"
+      },
+      {
+        "id": "scr-95616fd979",
+        "group": "A",
+        "rank": 6,
+        "sha256": "b4531ab27c6cff2413aa90ae08f7f7c38b61aacb2315c009f87dec6f1ef124bb"
+      }
+    ],
+    "ARPA/USDT:USDT": [
+      {
+        "id": "uni-0d81fda780",
+        "group": "C",
+        "rank": 2,
+        "sha256": "1200cd6e215dff097fb1a763b267277f1515ecd7186ef378c8c8ca0a7e725a2f"
+      },
+      {
+        "id": "single-cv-tf-forward-mw-zscore-12h-46@ARPA",
+        "group": "D",
+        "rank": 344,
+        "sha256": "daf10f12ecb8497af24ea322fb2b945a381043c366550c234d5888814d201743"
+      }
+    ],
+    "BNB/USDT:USDT": [
+      {
+        "id": "uni-9a82e0b46f",
+        "group": "C",
+        "rank": 3,
+        "sha256": "72f1603f0e4cbf35ca0025b6fba2d8e1f29e20f854ec4a768897d8ebd6a97d4f"
+      },
+      {
+        "id": "uni-f2c436d9e8",
+        "group": "D",
+        "rank": 648,
+        "sha256": "d00deefb6ceada8afec2211a8b937fee7a03b25f65a83df090da7287f2ad4deb"
+      }
+    ],
+    "1000000MOG/USDT:USDT": [
+      {
+        "id": "uni-772461050a",
+        "group": "C",
+        "rank": 4,
+        "sha256": "a30036612224e4123911338448f0bee07402c7afe12b2ac76997c91fc9d48959"
+      },
+      {
+        "id": "uni-b33b4543de",
+        "group": "D",
+        "rank": 3337,
+        "sha256": "3439bba52b11ca20e696f2f0b690d27ff2ee83b662659e6e6f25753631733c21"
+      }
+    ],
+    "SIGN/USDT:USDT": [
+      {
+        "id": "demo-year-sign-v1",
+        "group": "C",
+        "rank": 5,
+        "sha256": "77c342a20c258ef51945737c6219f53428e103db81656b1cc1b7130055897b4f"
+      }
+    ],
+    "RAYDIUM/USDT:USDT": [
+      {
+        "id": "demo-year-raydium-v1",
+        "group": "C",
+        "rank": 6,
+        "sha256": "460c9fc4e40c54cb67de7e348cae0510c395442934652af05a84e85eff0a5ab5"
+      },
+      {
+        "id": "uni-be6b6552f4",
+        "group": "A",
+        "rank": 18,
+        "sha256": "a27caa649585bbbbe6823fa117ed5359ba790e2d7eedd3aebbd376260e0bef5c"
+      }
+    ],
+    "CORE/USDT:USDT": [
+      {
+        "id": "demo-year-core-v1",
+        "group": "C",
+        "rank": 7,
+        "sha256": "8f912903d9b7325b93191e747bcce9f1603ca70909caa72a15669283f8ad0906"
+      },
+      {
+        "id": "singlerev-mw-macd-4h-102@CORE",
+        "group": "A",
+        "rank": 13,
+        "sha256": "e3395b198cd8371e25fed8f04fbec4120639aee74ffc977d5e0b6c25f68570b1"
+      }
+    ],
+    "DEXE/USDT:USDT": [
+      {
+        "id": "demo-year-dexe-v1",
+        "group": "C",
+        "rank": 8,
+        "sha256": "d36b319dc77c87b7e642a82115665f9328eca40fd11b794c38ad82807328b3ae"
+      },
+      {
+        "id": "singlerev-mw-rsi_revert-6h-833@DEXE",
+        "group": "D",
+        "rank": 953,
+        "sha256": "9435c6f5f6fddf8be902af3310e3e522d62ccf368678a55120458162b8b2d10e"
+      }
+    ],
+    "WAL/USDT:USDT": [
+      {
+        "id": "demo-year-wal-v1",
+        "group": "C",
+        "rank": 9,
+        "sha256": "25a22e95cb5372e7a7b670dee4cccf7230c6e417c2cc8fb6456a476e416ab70a"
+      }
+    ],
+    "UMA/USDT:USDT": [
+      {
+        "id": "uni-5f012907f0",
+        "group": "C",
+        "rank": 10,
+        "sha256": "7420118c3ca1d996ac495b4edbec7807dd5383202e77ccabe3e8f341fd59090d"
+      },
+      {
+        "id": "single-cv-reverse-mw-zscore-4h-518@UMA",
+        "group": "D",
+        "rank": 41,
+        "sha256": "75087dcb87520023722d53f417d06667664c5a6f6ebdbd49a2f73dbaffac16aa"
+      }
+    ]
+  }
+}

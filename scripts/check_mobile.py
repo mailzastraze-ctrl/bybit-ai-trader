@@ -7,6 +7,8 @@ compact=json.loads(Path('research/shadow-book/compact.json').read_text())
 state=Path('research/shadow-book/state.json').read_text()
 validation=json.loads(Path('src/aitrader/data/stage2-validation.json').read_text())
 exam_validation=json.loads(Path('src/aitrader/data/stage3-validation.json').read_text())
+shadow_pilot=json.loads(Path('src/aitrader/data/stage4-pilot.json').read_text())
+shadow_forward=json.loads(Path('research/stage4/forward-v1.json').read_text())
 now=datetime.now(timezone.utc).isoformat()
 ov={"bot_up":True,"entries_paused":False,"kill_switch":None,"company":{"demo":{"closed_pnl":-137.34,"open_pnl":12.34,"closed":27,"wins":11,"pf":.76,"open_positions":1,"since":"2026-12-13T00:00:00Z"},"rows":[],"tested":0,"roster_confirmed":True},"demo_book":{"strategies":11,"pairs":11,"open_positions":1,"rows":[{"coin":"MNT","pair":"MNT/USDT:USDT","id":"mnt","method":"MACD + ADX","timeframe":"2h","status":"active","admits_entry":True}]},"open_trades":[],"equity":[]}
 audit={"ts":now,"trades":{"1":{"id":1,"pair":"MNT/USDT:USDT","strategy":"MNT-MACD","side":"long","outcome":"loss","pnl":-12.34,"reason":"stop_loss","close":now,"open":now,"manual":False,"data_complete":True,"entry_signal_status":"matched","entry_match_version":2,"exit_fills":2,"initial_r":-1.1,"regime":"bear"},"2":{"id":2,"pair":"BNB/USDT:USDT","strategy":"BNB-MACD","side":"short","outcome":"win","pnl":20.25,"reason":"roi","close":now,"open":now,"manual":False},"3":{"id":3,"pair":"MNT/USDT:USDT","strategy":"manual-123","side":"long","outcome":"loss","pnl":-1,"manual":True,"close":now}}}
@@ -29,6 +31,8 @@ with sync_playwright() as p:
    if url=='http://demo.test/control-lab':return r.fulfill(path=str(root/'control-lab.html'),content_type='text/html')
    if url.endswith('/api/control-lab/search-validation'):return r.fulfill(json=validation)
    if url.endswith('/api/control-lab/exam-validation'):return r.fulfill(json=exam_validation)
+   if url.endswith('/api/control-lab/shadow-pilot'):return r.fulfill(json=shadow_pilot)
+   if 'stage4/forward-v1.json' in url:return r.fulfill(json=shadow_forward,headers={'Access-Control-Allow-Origin':'*'})
    if '/api/control-lab/' in url:return r.fulfill(json={'available':False})
    if 'compact.json' in url:return r.fulfill(json=compact,headers={'Access-Control-Allow-Origin':'*'})
    if 'shadow-book/state.json' in url:return r.fulfill(body=state,content_type='application/json',headers={'Access-Control-Allow-Origin':'*'})
@@ -117,6 +121,14 @@ with sync_playwright() as p:
    item.locator('summary').click()
    assert item.locator('table').is_visible()
   assert page.evaluate('document.documentElement.scrollWidth===innerWidth'), ('exam results overflow',width)
+  page.get_by_text('Данные тени по',exact=False).wait_for()
+  assert 'Запись форварда недоступна' not in page.locator('#shadow-forward').inner_text()
+  page.locator('#shadow-pilot > summary').click()
+  page.locator('#shadow-pilot .lab-rows').first.wait_for()
+  assert page.locator('#shadow-pilot .lab-rows').first.locator('tbody tr').count()==6
+  page.locator('#shadow-pilot-results details > summary').first.click()
+  assert page.locator('#shadow-pilot canvas').is_visible()
+  assert page.evaluate('document.documentElement.scrollWidth===innerWidth'), ('shadow results overflow',width)
   print(width, 'PASS','page errors:',errs[:5])
   assert not errs, errs
   context.close()

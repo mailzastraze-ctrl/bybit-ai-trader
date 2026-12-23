@@ -167,3 +167,9 @@ def search_validation() -> FileResponse:
 def exam_validation() -> FileResponse:
     report = STATIC.parent.parent / "data" / "stage3-validation.json"
     return FileResponse(report, media_type="application/json", headers={"Cache-Control": "no-cache"})
+
+
+@router.get("/api/control-lab/shadow-pilot")
+def shadow_pilot() -> FileResponse:
+    report = STATIC.parent.parent / "data" / "stage4-pilot.json"
+    return FileResponse(report, media_type="application/json", headers={"Cache-Control": "no-cache"})
