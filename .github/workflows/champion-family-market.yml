@@ -1,4 +1,4 @@
-name: champion-family-market
+name: champion-family-short-tf
 on:
   push:
     branches: [main]
@@ -9,7 +9,7 @@ permissions:
   actions: read
   id-token: write
 concurrency:
-  group: champion-family-market
+  group: champion-family-short-tf-${{ github.ref }}
   cancel-in-progress: false
 env:
   LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
@@ -49,15 +49,17 @@ jobs:
                   excluded.append({"symbol":sym,"reason":"instrument identity or symbol unsupported"});continue
               if not launch or end-launch<180*86400000:
                   excluded.append({"symbol":sym,"reason":"less than 180 days history or missing launch"});continue
-              eligible[base+"/USDT:USDT"]=[{"timeframe":tf} for tf in ("1h","2h","4h","6h","12h")]
-          a={"originals":seeds,"pairs":dict(sorted(eligible.items())),"excluded":excluded,"configs":int(a.get("configs",0))+16128,"cutoff":end}
+              eligible[base+"/USDT:USDT"]=[{"timeframe":tf} for tf in ("15m","30m")]
+          budget={"families":5,"timeframes":["15m","30m"],"randomPerFamilyTimeframe":32}
+          a={"originals":seeds,"pairs":dict(sorted(eligible.items())),"excluded":excluded,
+             "configs":int(a.get("configs",0))+len(eligible)*5*2*32,"cutoff":end,"budget":budget}
           p.write_text(json.dumps(a))
           print("FAMILY INVENTORY",len(eligible),"eligible",len(excluded),"excluded",flush=True)
           for c in seeds.values():print("FAMILY SEED",json.dumps(c),flush=True)
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: family-market-inventory
+          name: family-short-tf-inventory
           path: work/inventory.json
           retention-days: 30
   search:
@@ -78,7 +80,7 @@ jobs:
       - run: pip install -q requests pandas numpy psutil pyjwt cryptography arch
       - uses: actions/download-artifact@v4
         with:
-          name: family-market-inventory
+          name: family-short-tf-inventory
           path: work
       - name: Isolated runner adapters and syntax tests
         run: |
@@ -92,6 +94,17 @@ jobs:
           s=rep(s,"datetime(2026,12,9,tzinfo=timezone.utc)","datetime(2026,12,11,tzinfo=timezone.utc)")
           s=rep(s,'END-launch<PRO["gates"]["minHistoryDays"]*D','END-launch<180*D')
           s=rep(s,'research/top25-exam/exam.js','research/top25-exam/family-market-search.js')
+          s=rep(s,'["15m","1h","2h","4h","6h","12h","1d"]','["15m","30m","1h","2h","4h","6h","12h","1d"]')
+          s=rep(s,'U.TIMEFRAMES.update({"15m":15,"1h":60,"1d":1440})','U.TIMEFRAMES.update({"15m":15,"30m":30,"1h":60,"1d":1440})')
+          p.write_text(s)
+          p=Path("research/top25-exam/family-market-search.js")
+          s=p.read_text()
+          s=rep(s,"TF=['1h','2h','4h','6h','12h']","TF=['15m','30m']")
+          s=rep(s,"L.seedOf(pair,tf,f,'family-20261212')","L.seedOf(pair,tf,f,'family-short-20261213')")
+          s=rep(s,"while(count<96&&attempt++<3000)","while(count<32&&attempt++<3000)")
+          s=rep(s,"if(!okay(a,40,1.4,25))return row;","if(!okay(a,40,1.4,25)||a.tpm<15||a.tpm>40)return row;")
+          s=rep(s,"if(!okay(b,20,1.5,25)||!okay(q,15,1.2,30))continue;","if(!okay(b,20,1.5,25)||!okay(q,15,1.2,30)||b.tpm<15||b.tpm>40)continue;")
+          s=rep(s,"if(!okay(out.holdout,20,1.5,35)||!okay(out.holdout2,15,1.2,35)||!okay(out.full,20,1.4,25))","if(!okay(out.holdout,20,1.5,35)||!okay(out.holdout2,15,1.2,35)||!okay(out.full,20,1.4,25)||out.holdout.tpm<15||out.holdout.tpm>40||out.full.tpm<15||out.full.tpm>40)")
           p.write_text(s)
           p=Path("research/top25-exam/top9-strict-exam.js")
           s=p.read_text()
@@ -108,10 +121,10 @@ jobs:
           node --check research/top25-exam/family-exam-runner.js
           node - <<'JS'
           const a=require('./research/top25-exam/family-market-search.js'),L=require('./screener/auto/lib.js');
-          for(const f of ['macd_adx','rsi_revert','zscore','macd','ema_cross']){
+          for(const tf of ['15m','30m'])for(const f of ['macd_adx','rsi_revert','zscore','macd','ema_cross']){
             const r=L.mulberry32(42);let n=0;
-            for(let i=0;i<200;i++){const c=a.propose(f,'1h',r);if(a.valid(c)){n++;if(!a.neighbors(c).every(a.valid))throw Error('invalid neighbor');}}
-            if(n<50)throw Error('proposal coverage '+f);
+            for(let i=0;i<200;i++){const c=a.propose(f,tf,r);if(a.valid(c)){n++;if(!a.neighbors(c).every(a.valid))throw Error('invalid neighbor');}}
+            if(n<50)throw Error('proposal coverage '+tf+' '+f);
           }
           console.log('proposal smoke test passed');
           JS
@@ -124,7 +137,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: family-market-shard-${{ matrix.shard }}
+          name: family-short-tf-shard-${{ matrix.shard }}
           path: work/results/
           retention-days: 30
   report:
@@ -134,12 +147,12 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: family-market-inventory
+          name: family-short-tf-inventory
           path: work
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with:
-          pattern: family-market-shard-*
+          pattern: family-short-tf-shard-*
           path: work/shards
       - name: Final comparison, explicit coverage, no automatic admission
         run: |
@@ -161,12 +174,16 @@ jobs:
               allrows.append(r)
               if s.get("selected"):
                   print("CANDIDATE",json.dumps({"pair":k,"recipe":s["selected"]["c"],"full":s.get("full"),"holdout":s.get("holdout"),"stress2":s.get("holdout2"),"tested":s.get("tested"),"status":s.get("strictStatus"),"failed":[k for k,v in e.get("gates",{}).items() if not v],"historicalSurvivor":e.get("historicalSurvivor",False),"score":e.get("score")},ensure_ascii=False))
-          summary={"eligible":len(inv["pairs"]),"excluded":len(inv["excluded"]),"reported":len(rows),"missing":missing,"tested":sum(r.get("search",{}).get("tested",0) for r in allrows),"locked":sum(bool(r.get("search",{}).get("selected")) for r in allrows),"examined":sum(bool(r.get("exam",{}).get("full")) for r in allrows),"historicalSurvivors":sum(r.get("exam",{}).get("historicalSurvivor") is True for r in allrows),"qualified":0}
+          summary={"eligible":len(inv["pairs"]),"excluded":len(inv["excluded"]),"reported":len(rows),"missing":missing,
+                   "budget":inv["budget"],"tested":sum(r.get("search",{}).get("tested",0) for r in allrows),
+                   "locked":sum(bool(r.get("search",{}).get("selected")) for r in allrows),
+                   "examined":sum(bool(r.get("exam",{}).get("full")) for r in allrows),
+                   "historicalSurvivors":sum(r.get("exam",{}).get("historicalSurvivor") is True for r in allrows),"qualified":0}
           p("work/final").mkdir();p("work/final/results.json").write_text(json.dumps({"summary":summary,"inventory":inv,"all":allrows}))
           print("TOTAL",json.dumps(summary))
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: family-market-final
+          name: family-short-tf-final
           path: work/final/
           retention-days: 30
