@@ -77,13 +77,16 @@
   }
 
   function data(url) {
+    const cached = memo.get(url);
+    if (cached && Date.now() - cached.at >= 2 * 60_000) memo.delete(url);
     if (!memo.has(url)) {
-      const pending = fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(15_000) })
+      const entry = { at: Date.now(), request: null };
+      entry.request = fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(15_000) })
         .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
-        .catch(() => { if (memo.get(url) === pending) memo.delete(url); return null; });
-      memo.set(url, pending);
+        .catch(() => { if (memo.get(url) === entry) memo.delete(url); return null; });
+      memo.set(url, entry);
     }
-    return memo.get(url);
+    return memo.get(url).request;
   }
   const shadowData = () => data(publicRepo + 'research/shadow-book/state.json');
   const compactData = () => data(publicRepo + 'research/shadow-book/compact.json');
@@ -163,6 +166,7 @@
     const compare = l.sorts.find(([key]) => l.sort === key)?.[2];
     if (compare) matches = matches.slice().sort(compare);
     if (!matches.length) { el.innerHTML = empty('Ничего не найдено.'); return; }
+    l.offset = Math.min(l.offset, Math.floor((matches.length - 1) / pageSize) * pageSize);
     const view = matches.slice(l.offset, l.offset + pageSize);
     el.innerHTML = `<div class="stack">${view.map(l.rowRender).join('')}</div>` + (matches.length > pageSize ? `<div class="pagination">
       <button class="action" type="button" data-page="-1" ${l.offset ? '' : 'disabled'}>Назад</button>
@@ -355,12 +359,13 @@
         ${link('Atlas', '/atlas')}${link('Остальные лаборатории', '/control-classic#lab')}</div>`);
   }
 
-  async function render(focus = false) {
+  async function render(focus = false, preserveList = false) {
     const raw = location.hash.slice(1);
     const aliases = new Map([['overview', 'demo'], ['scenes', 'research'], ['journal', 'archive'], ['al', 'research']]);
     const view = Object.hasOwn(screenNames, raw) ? raw : aliases.get(raw) || 'home';
     const token = ++state.version;
     const changed = state.view !== view;
+    const listBefore = preserveList && !changed ? state.list : null;
     state.view = view;
     if (changed) {
       state.list = null;
@@ -395,6 +400,12 @@
       shadow: () => shadow(...content), archive: () => archive(...content), research: () => research(...content) }[view]();
     root.innerHTML = html;
     root.removeAttribute('aria-busy');
+    if (listBefore && state.list) {
+      Object.assign(state.list, { query: listBefore.query, sort: listBefore.sort, offset: listBefore.offset });
+      const query = root.querySelector('#desk-query'), sort = root.querySelector('#desk-sort');
+      if (query) query.value = listBefore.query;
+      if (sort) sort.value = listBefore.sort;
+    }
     drawList();
     DeskChart.mount(root, charts);
     if (focus) root.querySelector('h1')?.focus({ preventScroll: true });
@@ -681,8 +692,24 @@
     DeskChart.mount(details, detailCharts);
     detailCharts.clear();
   });
-  document.querySelector('#desk-refresh').addEventListener('click', () => { memo.clear(); render(); });
+  function refreshLive() {
+    if (document.hidden || dialog.open || root.getAttribute('aria-busy') === 'true') return;
+    memo.delete('/api/overview');
+    if (['home', 'demo'].includes(state.view) && !root.querySelector('input:focus, select:focus, canvas:focus, button:focus')) {
+      memo.delete('/api/trades');
+      memo.delete('/api/system/curve?tf=1h');
+      render(false, true);
+    } else {
+      data('/api/overview').then(ov => {
+        if (ov) state.overview = ov;
+        showStatus(ov);
+      });
+    }
+  }
+  document.querySelector('#desk-refresh').addEventListener('click', () => { memo.clear(); render(false, true); });
   window.addEventListener('hashchange', () => render(true));
-  window.addEventListener('pageshow', event => { if (event.persisted) { memo.clear(); render(); } });
+  window.addEventListener('pageshow', event => { if (event.persisted) refreshLive(); });
+  document.addEventListener('visibilitychange', refreshLive);
+  setInterval(refreshLive, 60_000);
   render();
 })();

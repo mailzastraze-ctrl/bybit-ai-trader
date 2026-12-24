@@ -110,6 +110,11 @@ def check(browser):
             page.screenshot(path="mobile-desk-home.png")
 
         navigate("demo")
+        if width == 390:
+            page.locator("#desk-query").fill("MNT")
+            page.get_by_role("button", name="Обновить данные").click()
+            page.locator("#desk-main[aria-busy]").wait_for(state="detached")
+            assert page.locator("#desk-query").input_value() == "MNT"
         item = page.locator(".row-card").first
         assert "MACD + ADX" in item.inner_text() and "external_frozen" not in item.inner_text()
         assert "123,45 USDT" in item.inner_text()
