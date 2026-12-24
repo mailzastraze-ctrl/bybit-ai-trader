@@ -1,0 +1,193 @@
+{
+  "name": "NVDAUSDT rebound grid v1",
+  "registered_utc": "2026-12-24",
+  "venue": "Bybit TradFi Perpetual, public linear V5",
+  "purpose": "Research only. Validate whether selective intraday rebound risk-taking in NVDAUSDT improves matched net returns over one entry and whether increasing size after confirmation adds value over the same grid.",
+  "economics": "Cash P&L comes from NVDAUSDT price recovery following a stock-specific selloff. Counterparties bear the opposite leg of the price move. The trader bears further repricing, execution, fees and funding. The null is nonpositive expected session log return after costs. Paired contrasts grid minus single, boost minus grid and martingale minus grid locate any incremental gain.",
+  "inputs": {
+    "trade": "NVDAUSDT regular-session 1m trade candles",
+    "mark": "NVDAUSDT 1m mark candles",
+    "sector": "SOXXUSDT 5m index candles (Bybit's reference for the SOXX ETF)",
+    "funding": "NVDAUSDT exchange funding at its exact timestamp, sized at the prior closed minute mark",
+    "price_tick": 0.01,
+    "quantity_tick": 0.01,
+    "min_notional": 5,
+    "scheduled_funding_hours_utc": [
+      0,
+      8,
+      16
+    ]
+  },
+  "calendar": {
+    "timezone": "America/New_York",
+    "open": "09:30",
+    "ordinary_close": "16:00",
+    "closed": [
+      "2026-09-07",
+      "2026-11-26",
+      "2026-12-25"
+    ],
+    "early_close": {
+      "2026-11-27": "13:00",
+      "2026-12-24": "13:00"
+    },
+    "exclude_after_earnings": [
+      "2026-08-27",
+      "2026-11-18"
+    ],
+    "data_start": "2026-07-21",
+    "data_end_exclusive": "2026-12-24",
+    "missing": "Record and exclude an entire incomplete session from all variants. An incomplete T/V fails the data admission gate. Excluded event sessions are common to all variants."
+  },
+  "windows": {
+    "T": [
+      "2026-07-22",
+      "2026-10-01"
+    ],
+    "V": [
+      "2026-10-01",
+      "2026-12-01"
+    ],
+    "D_recent_diagnostic": [
+      "2026-12-01",
+      "2026-12-24"
+    ],
+    "H_prospective_first_session": "2026-12-28",
+    "H_min_calendar_days": 84,
+    "H_min_closed_cycles": 100,
+    "H_state": "Sealed and unobserved for this study. December evaluation is descriptive and includes the public Aurora window."
+  },
+  "signal": {
+    "nvda_30m_return_at_most": -0.01,
+    "sector_30m_return_at_least": -0.004,
+    "first_minutes_skip": 30,
+    "last_minutes_for_entry": 30,
+    "confirmation": "NVDA 5m close above the preceding 5m high, based on regular-session completed bars only. Queue entry on the next 1m open.",
+    "step": "max(0.006 × first fill, simple mean of the last 14 closed 5m true ranges); use prior complete sessions for warm-up, exclude overnight jumps from the first regular bar",
+    "sector_exit_30m_at_most": -0.006
+  },
+  "variants": {
+    "single": {
+      "weights": [
+        1
+      ],
+      "adds": "none",
+      "boost": false
+    },
+    "grid": {
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "adds": "only after a closed 5m bar straddles and reclaims the next level while sector still qualifies; rest at the level on the following minutes for five minutes",
+      "boost": false
+    },
+    "boost": {
+      "weights": [
+        0.5,
+        0.3,
+        0.2
+      ],
+      "adds": "grid",
+      "boost": true
+    },
+    "bounded_martingale": {
+      "weights": [
+        1,
+        1.5,
+        2.25
+      ],
+      "adds": "rest successive buy limits on adverse levels immediately from the following minute",
+      "boost": false
+    }
+  },
+  "risk": {
+    "initial_usdt": 1000,
+    "cycle_planned_loss_fraction": 0.015,
+    "session_loss_fraction": 0.025,
+    "max_gross_exposure": 1.5,
+    "max_holding_minutes": 90,
+    "flatten_minutes_before_market_close": 10,
+    "stop_steps": 3,
+    "take_steps": 2,
+    "boost_activate_steps": 1,
+    "boost_limit_steps": 1.25,
+    "boost_size_fraction": 0.5,
+    "boost_target_steps": 3,
+    "boost_sector_min": 0,
+    "boost_stop": "at initial fill, before adding; cancel pending grid levels; require an executable next open at or below boost cap",
+    "daily_cutoff": "From session open equity, including mark-to-market. Risk of each later cycle also limited by the remaining daily budget. No same-signal reentry."
+  },
+  "execution": {
+    "maker_fee": 0,
+    "taker_fee": 0.000275,
+    "market_slippage": 0.0004,
+    "passive_penetration_ticks": 2,
+    "stress_fee_multiple": 2,
+    "stress_slippage_multiple": 3,
+    "stress_penetration_ticks": 4,
+    "rules": "Round quantity down; stop uses mark and is a taker execution, pays worse trade open on a gap. Count only passive fills through the level with positive volume. Use stop first at the open, then conservative new-risk-before-stop and no adding and taking profit in the same minute. Session daily loss and nominal limits are modelled controls; stop gaps can exceed them. Capital compounds between sessions. No book or fill-queue data."
+  },
+  "controls": [
+    "cash",
+    "daily 3x NVDAUSDT long at 10:00 until 10 minutes before close, fixed quantity within that session with funding, fees, stress and a modelled margin exit",
+    "single entry at equal planned cycle risk",
+    "bounded_martingale is a defined structural baseline; Aurora order parameters and complete transaction records are needed for an exact replica"
+  ],
+  "exams": {
+    "repository": "research/auto/protocol.json",
+    "sensitivity_step_multipliers": [
+      0.8,
+      1,
+      1.2
+    ],
+    "selection": "Four frozen main variants. Neighbors are diagnostic and counted toward the selection/multiplicity budget. Total active parameter trials 12 at each cost regime; model stress is a check, not a new search.",
+    "walk_forward": {
+      "train_sessions": 30,
+      "test_sessions": 10,
+      "embargo_sessions": 1,
+      "select": "Largest stress log return within training, with cash if every frozen family is nonpositive. No parameters fitted to the test."
+    },
+    "cpcv": {
+      "groups": 6,
+      "test_groups": 2,
+      "embargo_sessions": 1,
+      "select": "same as walk-forward; report all 15 combinations and aggregate only disjointly within each split."
+    },
+    "pbo": "Autolab aligned CSCV on all 12 alternatives, 10 contiguous session blocks",
+    "sharpe": "Session log return including no-trade sessions. Compute PSR vs 0 and DSR with all 12 candidates and the variance across their observed Sharpe values.",
+    "spa": {
+      "seed": 762391,
+      "draws": 2000,
+      "block_lengths": [
+        5,
+        10,
+        20
+      ],
+      "include": "test corrected superiority to cash on the shared out-of-sample calendar, with paired strategy comparisons using the same block resampling."
+    },
+    "monte_carlo": {
+      "seed": 762392,
+      "draws": 2000,
+      "block_sessions": 5,
+      "thresholds": [
+        0.12,
+        0.5
+      ]
+    },
+    "randomness": {
+      "seed": 762393,
+      "draws": 300,
+      "test": "Random re-pairing by whole sector session via circular offsets on T/V as a falsification diagnostic, preserving each individual session's shape. For the finite sample enumerate distinct nonzero offsets up to the draw budget."
+    },
+    "additional_gate": {
+      "min_total_closed_cycles": 100,
+      "min_validation_trade_pf": 1.2,
+      "max_validation_drawdown": 0.12,
+      "validation_stress_log_gt": 0,
+      "needs_positive_paired_stress_vs_single": true,
+      "needs_independent_H": true
+    }
+  }
+}
