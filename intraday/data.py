@@ -91,6 +91,10 @@ def classify(items: list[dict], turnover: dict[str, float], now_ms: int, shards:
             launch = int(it.get("launchTime") or 0)
         except ValueError:
             launch = 0
+        try:
+            delivery = int(it.get("deliveryTime") or 0)
+        except (TypeError, ValueError):
+            delivery = 0
         if status == "Trading" and (not launch or now_ms - launch < MIN_DAYS * DAY_MS):
             skipped["young"] += 1
             continue
@@ -99,7 +103,7 @@ def classify(items: list[dict], turnover: dict[str, float], now_ms: int, shards:
         except ValueError:
             fund_min = 480
         seen.add(sym)
-        coins.append({"pair": pair_of(base), "symbol": sym, "base": base, "launch": launch, "status": status,
+        coins.append({"pair": pair_of(base), "symbol": sym, "base": base, "launch": launch, "delivery": delivery, "status": status,
                       "funding_minutes": fund_min, "turnover24h": round(float(turnover.get(sym, 0.0)), 0),
                       "shard": shard_of(sym, shards)})
     ranked = sorted((c for c in coins if c["status"] == "Trading"), key=lambda c: -c["turnover24h"])
@@ -121,6 +125,12 @@ def listing(relay, now_ms: int, shards: int = SHARDS) -> dict:
     except RuntimeError as e:
         log.warning("tickers: %s", e)
     return classify(_instruments(relay), turnover, now_ms, shards)
+
+
+def outside_window(coin: dict, start_ms: int) -> bool:
+    """A closed market with verified delivery before the first eligible candle."""
+    delivery = coin.get("delivery") or 0
+    return coin.get("status") == "Closed" and 0 < delivery <= start_ms
 
 
 def _merge(old: dict | None, rows: list[list], since_ms: int, fields: tuple[str, ...]) -> dict:
@@ -149,7 +159,9 @@ def download_kline(relay, coin: dict, kind: str, folder: Path, now_ms: int, days
     start = max(since, coin.get("launch") or 0)
     if old and old.get("t"):
         start = max(start, int(old["t"][-1]) + iv)
-    last_closed = (now_ms // iv) * iv - iv
+    delivery = coin.get("delivery") if coin.get("status") == "Closed" else None
+    stop = min(now_ms, delivery) if delivery else now_ms
+    last_closed = (stop // iv) * iv - iv
     rows: list[list] = []
     s = (start // iv) * iv
     while s <= last_closed:
@@ -205,8 +217,13 @@ def download_oi(relay, coin: dict, folder: Path, now_ms: int, days: int = HISTOR
 def refresh_shard(relay, doc: dict, shard: int, folder: Path, now_ms: int) -> dict:
     """Everything of one shard's coins (+ BTC and ETH as context). One failure never stops the shard."""
     coins = [c for c in doc["coins"] if c["shard"] == shard or c["symbol"] in CONTEXT]
-    done = {"shard": shard, "coins": len(coins), "series": 0, "failed": [], "empty": []}
+    start = now_ms - HISTORY_DAYS * DAY_MS
+    expired = {c["symbol"] for c in coins if outside_window(c, start)}
+    done = {"shard": shard, "coins": len(coins) - len(expired), "outside_window": sorted(expired),
+            "series": 0, "failed": [], "empty": []}
     for c in coins:
+        if c["symbol"] in expired:
+            continue
         if c["status"] != "Trading" and (folder / series_file(c["pair"], "1h")).exists():
             continue                       # a closed contract never changes again
         n1 = 0
