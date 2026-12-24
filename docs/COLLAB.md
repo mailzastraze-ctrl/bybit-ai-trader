@@ -18,7 +18,6 @@
 
 - Codex, 2026-12-14 07:31 Oslo — аудит Bybit Demo и проверка новых лабораторных прогонов; исследование 15m/30m без торговых изменений.
 
-- Codex, 2026-12-24 14:55 Oslo — проверка границ окон и калибровки intraday, отдельный эксперимент с открытым интересом на Bybit.
 
 - Codex, 2026-12-24 17:24 Oslo — сетки NVDAUSDT и экзамен в research/nvda-grid-v1.
 
@@ -70,6 +69,8 @@
    позицию» как страховка поверх стопа бота — следующий шаг (проверить на демо поведение Bybit и учёт таких выходов).
 
 ## Журнал
+
+- 2026-12-24 17:31 Oslo — Codex — [#219](https://github.com/mailzastraze-ctrl/bybit-ai-trader/pull/219) `30c4789`, [CI 3/3 на main](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51623910875). Изоляция окон Intraday, точный SPA выбранного рецепта, калибровка G1 и восстановление полной загрузки восьми шардов. 11 контрактов закрылись до анализируемого окна. [#220](https://github.com/mailzastraze-ctrl/bybit-ai-trader/pull/220) `91588fb`, [CI 3/3](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51622910654). OI и парная ротация после общего рыночного шока, восемь рецептов, 0 допусков. [#221](https://github.com/mailzastraze-ctrl/bybit-ai-trader/pull/221) `439f5d0`, [CI 3/3](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51624726053). Межконтрактный фандинг BTC и ETH, максимум V 5,99 б.п. за неделю при базовых расходах 15 б.п., 0 входов. Манифест Demo и протокол 84-дневной тени сверены, Railway online. Широкий пересчёт Intraday ожидает штатного задания. Отметка этой сессии снята.
 
 - 2026-12-24 14:33 Oslo — Codex — [PR #218](https://github.com/mailzastraze-ctrl/bybit-ai-trader/pull/218), `9bc4ecf`, [CI 3/3](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51594958600). В исследовательский контур добавлены запаздывание спота и локальное давление на перпетуал. 8 вариантов на нативных данных Bybit. Фильтр давления улучшил сопоставимые сделки V на 24,76 б.п. В стрессе последние три месяца V дали +4,37%, полный V −7,91%, с поправкой β −8,21%. Допусков 0. Манифест Demo и протоколы сохранены. Отметка снята.
 
