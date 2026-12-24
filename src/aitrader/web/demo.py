@@ -10,6 +10,14 @@ from aitrader.web.cards import TITLE
 from aitrader.web.names import names
 
 
+def describe_recipe(source: dict | None) -> dict | None:
+    if source is None:
+        return None
+    keys = ("strategy", "name", "frame", "params", "filters", "exits", "verdict",
+            "test_window", "chosen_on", "annual_replay", "atlas_report", "A", "B")
+    return {key: source[key] for key in keys if key in source}
+
+
 def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool, loaded: bool,
              config: dict, equity: float | None = None, approvals: dict | None = None) -> dict:
     current = {
@@ -22,6 +30,7 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
     leverage = min(EQUAL_DEMO_LEVERAGE, float(config.get("aitrader", {}).get("max_leverage", EQUAL_DEMO_LEVERAGE)))
     state = "offline" if not bot_up else "paused" if manifest.entries_paused else "syncing" if not loaded else "ready"
     labels = names(reg)
+    recipes = {(r.get("id"), pair): r for pair, records in (approvals or {}).get("coins", {}).items() for r in records}
     frozen_names = {(r.get("id"), pair): r.get("name") for pair, rows in (approvals or {}).get("coins", {}).items()
                     for r in rows if r.get("strategy") == "external_frozen" or r.get("family") == "atlas_frozen"}
     # the 12.12 experiments by what they do (owner, 14.12: «Исправь отображение статистики»), not just the coin
@@ -32,6 +41,7 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
 
     def assignment(sid: str | None, pair: str, sleeve, admits_entry: bool, position: dict | None) -> dict:
         label = labels.get(sid) or {}
+        source = recipes.get((sid, pair))
         owner = OWNER_DEMO.get(sid)
         if owner and (pair != owner[0] or sleeve is None or sleeve.timeframe != owner[1]):
             owner = None
@@ -46,6 +56,7 @@ def overview(reg, manifest: Manifest, positions: list[dict] | None, bot_up: bool
         return {
             "id": sid, "pair": pair, "coin": coin_name(pair), "code": label.get("code"), "method": method,
             "experimental": experimental, "research_status": "failed" if experimental else None,
+            "recipe": describe_recipe(source),
             "timeframe": sleeve.timeframe if sleeve else None, "manual": owner is not None,
             "admits_entry": admits_entry, "status": state if admits_entry else "closing",
             "leverage": (leverage if equal else sleeve.leverage) if admits_entry else None,

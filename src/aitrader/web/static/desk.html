@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111821">
+  <title>AI Trader | Пульт управления</title>
+  <link rel="stylesheet" href="/static/desk.css?v=1">
+  <script defer src="/static/desk-chart.js?v=1"></script>
+  <script defer src="/static/desk.js?v=1"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#home" class="brand" aria-label="AI Trader, главная">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>AI <b>Trader</b><small>Bybit Demo</small></span>
+    </a>
+    <div class="top-tools">
+      <span id="desk-status" class="system-state" role="status"><i></i><span>Подключение</span></span>
+      <button class="icon-button" id="desk-refresh" type="button" aria-label="Обновить данные" title="Обновить данные">↻</button>
+    </div>
+  </header>
+  <div class="desk-layout">
+    <aside class="sidebar">
+      <nav class="navigation" aria-label="Разделы">
+        <a href="#home" data-nav="home"><i class="nav-icon home-icon" aria-hidden="true"></i><span>Главная</span></a>
+        <a href="#demo" data-nav="demo"><i class="nav-icon demo-icon" aria-hidden="true"></i><span>Демо</span></a>
+        <a href="#strategies" data-nav="strategies"><i class="nav-icon list-icon" aria-hidden="true"></i><span>Стратегии</span></a>
+        <a href="#shadow" data-nav="shadow"><i class="nav-icon shadow-icon" aria-hidden="true"></i><span>Тень</span></a>
+        <a href="#research" data-nav="research"><i class="nav-icon search-icon" aria-hidden="true"></i><span>Поиск</span></a>
+        <a href="#archive" data-nav="archive"><i class="nav-icon archive-icon" aria-hidden="true"></i><span>Архив</span></a>
+      </nav>
+      <div class="side-footer"><a href="/control-classic#archive">Диагностика</a><a href="/hq">3D-офис</a></div>
+    </aside>
+    <main class="desk-main" id="desk-main" aria-busy="true"><p class="empty">Загружаем данные…</p></main>
+  </div>
+  <dialog id="strategy-dialog" aria-labelledby="strategy-title">
+    <header class="detail-header">
+      <div><div class="detail-symbol" id="strategy-symbol"></div><h2 id="strategy-title"></h2></div>
+      <form method="dialog"><button class="icon-button" type="submit" aria-label="Закрыть стратегию">×</button></form>
+    </header>
+    <div class="detail-content" id="strategy-content"></div>
+  </dialog>
+  <noscript><p class="empty">Для работы пульта включите JavaScript.</p></noscript>
+</body>
+</html>

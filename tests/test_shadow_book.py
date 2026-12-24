@@ -71,6 +71,10 @@ def test_group_carries_btc_over_the_same_hours_and_pf_counts_closed_trades_only(
     assert g["btc"] > 0
     row = st["strategies"][0]["fwd"]
     assert row["n"] > 0, "the synthetic wave must close trades"
+    series = st["strategies"][0]["equity_curve"]
+    assert series[0] == [frozen, 0]
+    assert series[-1] == [end, row["ret"]]
+    assert all(a[0] < b[0] for a, b in zip(series, series[1:], strict=False))
     # the nomination rule fixed 15.12.2026 before the first record of group D (docs/PIPELINE.md)
     assert st["pipeline"]["rule"] == {"minTrades": 10, "minPf": 1.2, "pfShare": 0.5, "ddMult": 1.5, "minT": 1.5, "afterDays": 30}
     for x in [g, row]:

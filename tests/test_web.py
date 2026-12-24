@@ -26,7 +26,8 @@ def test_auth_and_endpoints(client):
     assert client.get("/api/overview").status_code == 401
     assert client.get("/api/overview", auth=("admin", "wrong")).status_code == 401
     a = ("admin", "pw")
-    assert "Пульт управления" in client.get("/", auth=a).text
+    home = client.get("/", auth=a).text
+    assert "Пульт управления" in home and "/static/desk.js" in home and 'id="strategy-dialog"' in home
     assert "AI TRADER HQ" in client.get("/hq", auth=a).text
     assert "renderForward" in client.get("/static/control.js").text
     assert "class Person" in client.get("/static/hq-people.js").text
@@ -163,7 +164,7 @@ def test_backtest_endpoint_and_page_scripts(client):
                                                   "curve": [[0, 0.0], [86_400_000 * 400, 10.0]]}]})
     d = client.get("/api/backtest", params={"sid": "uni-a", "pair": "BTC/USDT:USDT"}, auth=a).json()
     assert d["source"] == "engine" and d["trades"][0]["ret"] == 0.1 and d["stats"]["net"] == 10.0
-    assert "TBacktest" in client.get("/static/backtest.js").text and "/static/backtest.js" in client.get("/", auth=a).text
+    assert "TBacktest" in client.get("/static/backtest.js").text and "/static/backtest.js" in client.get("/control-classic", auth=a).text
 
 
 def test_owner_backtests_show_up_under_the_active_demo_rules(client, monkeypatch):
@@ -270,7 +271,7 @@ def test_event_lab_page_api_and_chart(client):
     assert client.get("/api/eventlab/variant", params={"vid": "ev-x"}, auth=a).status_code == 404
     ch = client.get("/api/chart/trades", params={"pair": "SOL/USDT:USDT", "sid": "ev-1"}, auth=a).json()
     assert ch["history"]["ev-1"]["trades"][0]["why"] == "sl" and ch["labels"]["ev-1"]["method"] == "Разворот · x"
-    html = client.get("/", auth=a).text
+    html = client.get("/control-classic", auth=a).text
     assert 'id="evLab"' in html and "/static/eventlab.js" in html
     assert "openVariant" in client.get("/static/eventlab.js").text
 
@@ -285,7 +286,7 @@ def test_system_curve_and_shared_design(client):
     assert client.get("/api/system/curve?tf=3h", auth=a).status_code == 400
     assert "EquityChart" in client.get("/static/equity.js").text
     assert "--surface" in client.get("/static/theme.css").text
-    page = client.get("/", auth=a).text
+    page = client.get("/control-classic", auth=a).text
     assert "/static/theme.css" in page and "/static/equity.js" in page
     assert "/static/theme.css" in client.get("/explorer", auth=a).text
 
