@@ -1,16 +1,16 @@
 {
- "frozen": "2026-12-23T09:15:56Z",
+ "frozen": "2026-12-24T09:18:11Z",
  "choices": {
   "REV": null,
   "MOM": {
    "config": {
-    "hold_h": 2,
+    "hold_h": 1,
     "regime": "none",
     "window_h": 720,
     "z0": 4.0
    },
-   "key": "MOM|hold_h=2,regime=none,window_h=720,z0=4.0",
-   "group": "B"
+   "key": "MOM|hold_h=1,regime=none,window_h=720,z0=4.0",
+   "group": "A"
   },
   "PREM": {
    "config": {
