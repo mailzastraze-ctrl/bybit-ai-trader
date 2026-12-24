@@ -73,7 +73,7 @@
     if (typeof value === 'boolean') return value ? 'Да' : 'Нет';
     if (typeof value === 'number') return fmt(value, 10);
     if (value && typeof value === 'object') return Object.entries(value).map(([k, v]) => Array.isArray(value) ? formatRaw(v) : `${labels[k] || k} · ${formatRaw(v)}`).join(' / ');
-    return methods[value] || String(value ?? '—');
+    return Object.hasOwn(methods, value) ? methods[value] : String(value ?? '—');
   }
 
   function data(url) {
@@ -357,7 +357,8 @@
 
   async function render(focus = false) {
     const raw = location.hash.slice(1);
-    const view = screenNames[raw] ? raw : ({ overview: 'demo', scenes: 'research', journal: 'archive', al: 'research' }[raw] || 'home');
+    const aliases = new Map([['overview', 'demo'], ['scenes', 'research'], ['journal', 'archive'], ['al', 'research']]);
+    const view = Object.hasOwn(screenNames, raw) ? raw : aliases.get(raw) || 'home';
     const token = ++state.version;
     const changed = state.view !== view;
     state.view = view;
