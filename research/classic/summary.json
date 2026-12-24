@@ -1,5 +1,5 @@
 {
- "made": "2026-12-23T08:53:20.844Z",
+ "made": "2026-12-24T08:58:05.810Z",
  "costs": {
   "fee_pct": 0.055,
   "slip_pct": 0.02
@@ -168,7 +168,7 @@
    "per_year": 63.9,
    "final": 5264,
    "profit": -4736,
-   "cagr": -9.66,
+   "cagr": -9.65,
    "max_dd": 53.1,
    "win": 22,
    "ret_dd": -0.89,
@@ -192,69 +192,69 @@
     "atr": 20
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
-   "years": 9.3,
+   "to": "2026-12-23",
+   "years": 9.4,
    "trades": 533,
    "per_year": 57,
-   "final": 8673,
-   "profit": -1327,
-   "cagr": -1.51,
+   "final": 8639,
+   "profit": -1361,
+   "cagr": -1.55,
    "max_dd": 33.8,
-   "win": 28,
-   "ret_dd": -0.39,
+   "win": 27,
+   "ret_dd": -0.4,
    "costs": 2504,
    "half1": {
     "trades": 267,
-    "profit": 1008
+    "profit": 1007
    },
    "half2": {
     "trades": 266,
-    "profit": -2335
+    "profit": -2368
    },
-   "split": "2022-04-20",
+   "split": "2022-04-21",
    "quarters": [
-    1950,
-    -942,
-    -1385,
-    -950
+    1870,
+    -863,
+    -1437,
+    -932
    ],
    "ohlc_path": {
-    "years": 9.3,
+    "years": 9.4,
     "trades": 449,
     "per_year": 48,
-    "final": 27702,
-    "profit": 17702,
-    "cagr": 11.51,
+    "final": 27596,
+    "profit": 17596,
+    "cagr": 11.47,
     "max_dd": 8.9,
     "win": 35,
-    "ret_dd": 19.84,
-    "costs": 4392
+    "ret_dd": 19.72,
+    "costs": 4393
    },
    "neighbours": [
     {
      "params": {
       "n": 150
      },
-     "cagr": -3.39,
+     "cagr": -3.43,
      "max_dd": 45,
-     "profit": -2756
+     "profit": -2783
     },
     {
      "params": {
       "n": 250
      },
-     "cagr": -1.23,
+     "cagr": -1.25,
      "max_dd": 32.1,
-     "profit": -1093
+     "profit": -1106
     }
    ],
-   "last_year_pct": -5.4,
+   "last_year_pct": -5.8,
    "hold": {
-    "cagr": 29.55,
+    "cagr": 29.26,
     "max_dd": 83.9,
-    "final": 112547
+    "final": 110284
    },
-   "funding_per_year_pct": 3.99,
+   "funding_per_year_pct": 4,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -277,16 +277,16 @@
     "atr": 20
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
-   "years": 9.3,
+   "to": "2026-12-23",
+   "years": 9.4,
    "trades": 992,
    "per_year": 106.1,
-   "final": 4303,
-   "profit": -5697,
-   "cagr": -8.63,
+   "final": 4286,
+   "profit": -5714,
+   "cagr": -8.66,
    "max_dd": 66.6,
    "win": 26,
-   "ret_dd": -0.85,
+   "ret_dd": -0.86,
    "costs": 3356,
    "half1": {
     "trades": 471,
@@ -294,25 +294,25 @@
    },
    "half2": {
     "trades": 521,
-    "profit": -4664
+    "profit": -4680
    },
-   "split": "2022-04-20",
+   "split": "2022-04-21",
    "quarters": [
-    1260,
-    -2293,
-    -1838,
-    -2826
+    1185,
+    -2218,
+    -1876,
+    -2804
    ],
    "ohlc_path": {
-    "years": 9.3,
+    "years": 9.4,
     "trades": 827,
-    "per_year": 88.5,
-    "final": 33092,
-    "profit": 23092,
-    "cagr": 13.66,
+    "per_year": 88.4,
+    "final": 32966,
+    "profit": 22966,
+    "cagr": 13.6,
     "max_dd": 16.4,
     "win": 34,
-    "ret_dd": 14.06,
+    "ret_dd": 13.98,
     "costs": 8886
    },
    "neighbours": [
@@ -320,26 +320,26 @@
      "params": {
       "n": 150
      },
-     "cagr": -12.42,
+     "cagr": -12.45,
      "max_dd": 76.8,
-     "profit": -7106
+     "profit": -7117
     },
     {
      "params": {
       "n": 250
      },
-     "cagr": -7.54,
+     "cagr": -7.55,
      "max_dd": 61.2,
-     "profit": -5194
+     "profit": -5201
     }
    ],
-   "last_year_pct": -18.1,
+   "last_year_pct": -18.4,
    "hold": {
-    "cagr": 29.55,
+    "cagr": 29.26,
     "max_dd": 83.9,
-    "final": 112547
+    "final": 110284
    },
-   "funding_per_year_pct": 3.99,
+   "funding_per_year_pct": 4,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -363,16 +363,16 @@
     "hold": 500
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
-   "years": 9.3,
+   "to": "2026-12-23",
+   "years": 9.4,
    "trades": 342,
    "per_year": 36.6,
-   "final": 18257,
-   "profit": 8257,
-   "cagr": 6.65,
+   "final": 18176,
+   "profit": 8176,
+   "cagr": 6.6,
    "max_dd": 8.4,
    "win": 34,
-   "ret_dd": 9.86,
+   "ret_dd": 9.76,
    "costs": 2162,
    "half1": {
     "trades": 180,
@@ -380,14 +380,14 @@
    },
    "half2": {
     "trades": 162,
-    "profit": 3180
+    "profit": 3100
    },
-   "split": "2022-04-20",
+   "split": "2022-04-21",
    "quarters": [
-    4162,
-    915,
+    4088,
+    988,
     2139,
-    1041
+    961
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -395,26 +395,26 @@
      "params": {
       "n": 150
      },
-     "cagr": 7.62,
+     "cagr": 7.57,
      "max_dd": 10.7,
-     "profit": 9868
+     "profit": 9780
     },
     {
      "params": {
       "n": 250
      },
-     "cagr": 6.52,
+     "cagr": 6.49,
      "max_dd": 8.3,
-     "profit": 8042
+     "profit": 8003
     }
    ],
-   "last_year_pct": 3.8,
+   "last_year_pct": 3.3,
    "hold": {
-    "cagr": 29.55,
+    "cagr": 29.26,
     "max_dd": 83.9,
-    "final": 112547
+    "final": 110284
    },
-   "funding_per_year_pct": 3.99,
+   "funding_per_year_pct": 4,
    "passed": true,
    "why": []
   },
@@ -432,8 +432,8 @@
     "atr": 20
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
-   "years": 9.3,
+   "to": "2026-12-23",
+   "years": 9.4,
    "trades": 279,
    "per_year": 29.8,
    "final": 25389,
@@ -442,7 +442,7 @@
    "max_dd": 11.9,
    "win": 32,
    "ret_dd": 12.91,
-   "costs": 1242,
+   "costs": 1243,
    "half1": {
     "trades": 133,
     "profit": 8966
@@ -451,7 +451,7 @@
     "trades": 146,
     "profit": 6423
    },
-   "split": "2022-04-20",
+   "split": "2022-04-21",
    "quarters": [
     3439,
     5527,
@@ -465,9 +465,9 @@
       "n": 40,
       "x": 15
      },
-     "cagr": 11.26,
+     "cagr": 11.23,
      "max_dd": 9,
-     "profit": 17112
+     "profit": 17047
     },
     {
      "params": {
@@ -476,16 +476,16 @@
      },
      "cagr": 10.24,
      "max_dd": 13.9,
-     "profit": 14876
+     "profit": 14875
     }
    ],
    "last_year_pct": 8.6,
    "hold": {
-    "cagr": 29.56,
+    "cagr": 29.26,
     "max_dd": 83.9,
-    "final": 112547
+    "final": 110284
    },
-   "funding_per_year_pct": 3.99,
+   "funding_per_year_pct": 4,
    "passed": true,
    "why": []
   },
@@ -501,7 +501,7 @@
     "s": 200
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.3,
    "trades": 10,
    "per_year": 1.1,
@@ -545,16 +545,16 @@
      },
      "cagr": 1.56,
      "max_dd": 13.6,
-     "profit": 1555
+     "profit": 1554
     }
    ],
    "last_year_pct": -3.8,
    "hold": {
-    "cagr": 29.56,
+    "cagr": 29.27,
     "max_dd": 83.2,
-    "final": 112547
+    "final": 110284
    },
-   "funding_per_year_pct": 3.99,
+   "funding_per_year_pct": 4,
    "passed": false,
    "why": [
     "в минусе 1 из 4 четвертей истории"
@@ -571,20 +571,20 @@
     "s": 200
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.3,
    "trades": 33,
    "per_year": 3.5,
-   "final": 13358,
-   "profit": 3358,
-   "cagr": 3.15,
+   "final": 13357,
+   "profit": 3357,
+   "cagr": 3.14,
    "max_dd": 13.9,
    "win": 24,
    "ret_dd": 2.41,
    "costs": 305,
    "half1": {
     "trades": 16,
-    "profit": 1739
+    "profit": 1738
    },
    "half2": {
     "trades": 17,
@@ -605,24 +605,24 @@
      },
      "cagr": 4.58,
      "max_dd": 11.4,
-     "profit": 5199
+     "profit": 5198
     },
     {
      "params": {
       "s": 250
      },
-     "cagr": 2.39,
+     "cagr": 2.38,
      "max_dd": 15,
-     "profit": 2466
+     "profit": 2465
     }
    ],
    "last_year_pct": 0.2,
    "hold": {
-    "cagr": 29.56,
+    "cagr": 29.27,
     "max_dd": 83.2,
-    "final": 112547
+    "final": 110284
    },
-   "funding_per_year_pct": 3.99,
+   "funding_per_year_pct": 4,
    "passed": true,
    "why": []
   },
@@ -637,31 +637,31 @@
     "k": 30
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.3,
    "trades": 137,
    "per_year": 14.7,
-   "final": 17848,
-   "profit": 7848,
+   "final": 17847,
+   "profit": 7847,
    "cagr": 6.39,
    "max_dd": 8.4,
    "win": 35,
    "ret_dd": 9.34,
-   "costs": 428,
+   "costs": 429,
    "half1": {
-    "trades": 62,
-    "profit": 5042
+    "trades": 63,
+    "profit": 5018
    },
    "half2": {
-    "trades": 75,
-    "profit": 2806
+    "trades": 74,
+    "profit": 2829
    },
    "split": "2022-04-20",
    "quarters": [
     2025,
-    3017,
-    1960,
-    846
+    2993,
+    1984,
+    845
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -669,9 +669,9 @@
      "params": {
       "k": 20
      },
-     "cagr": 4.1,
+     "cagr": 4.09,
      "max_dd": 4.4,
-     "profit": 4554
+     "profit": 4553
     },
     {
      "params": {
@@ -679,16 +679,16 @@
      },
      "cagr": 6.39,
      "max_dd": 8,
-     "profit": 7844
+     "profit": 7843
     }
    ],
    "last_year_pct": 1.7,
    "hold": {
-    "cagr": 29.56,
+    "cagr": 29.27,
     "max_dd": 83.2,
-    "final": 112547
+    "final": 110284
    },
-   "funding_per_year_pct": 3.99,
+   "funding_per_year_pct": 4,
    "passed": true,
    "why": []
   },
@@ -703,7 +703,7 @@
     "lo": 10
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.3,
    "trades": 72,
    "per_year": 7.7,
@@ -750,11 +750,11 @@
    ],
    "last_year_pct": 0.6,
    "hold": {
-    "cagr": 29.56,
+    "cagr": 29.27,
     "max_dd": 83.2,
-    "final": 112547
+    "final": 110284
    },
-   "funding_per_year_pct": 3.99,
+   "funding_per_year_pct": 4,
    "passed": false,
    "why": [
     "в минусе 1 из 4 четвертей истории"
@@ -774,10 +774,10 @@
     "atr": 20
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
-   "years": 9.3,
+   "to": "2026-12-23",
+   "years": 9.4,
    "trades": 540,
-   "per_year": 57.8,
+   "per_year": 57.7,
    "final": 7648,
    "profit": -2352,
    "cagr": -2.83,
@@ -793,7 +793,7 @@
     "trades": 265,
     "profit": -2794
    },
-   "split": "2022-04-20",
+   "split": "2022-04-21",
    "quarters": [
     -1028,
     1470,
@@ -801,7 +801,7 @@
     -1139
    ],
    "ohlc_path": {
-    "years": 9.3,
+    "years": 9.4,
     "trades": 445,
     "per_year": 47.6,
     "final": 21840,
@@ -832,9 +832,9 @@
    ],
    "last_year_pct": -7.4,
    "hold": {
-    "cagr": 19.11,
+    "cagr": 18.93,
     "max_dd": 94.3,
-    "final": 51289
+    "final": 50608
    },
    "funding_per_year_pct": 3.73,
    "passed": false,
@@ -859,8 +859,8 @@
     "atr": 20
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
-   "years": 9.3,
+   "to": "2026-12-23",
+   "years": 9.4,
    "trades": 948,
    "per_year": 101.4,
    "final": 6363,
@@ -878,7 +878,7 @@
     "trades": 481,
     "profit": -2798
    },
-   "split": "2022-04-20",
+   "split": "2022-04-21",
    "quarters": [
     -1069,
     230,
@@ -886,12 +886,12 @@
     -1081
    ],
    "ohlc_path": {
-    "years": 9.3,
+    "years": 9.4,
     "trades": 778,
     "per_year": 83.2,
     "final": 51214,
     "profit": 41214,
-    "cagr": 19.09,
+    "cagr": 19.08,
     "max_dd": 8.8,
     "win": 37,
     "ret_dd": 46.81,
@@ -917,9 +917,9 @@
    ],
    "last_year_pct": -8,
    "hold": {
-    "cagr": 19.11,
+    "cagr": 18.93,
     "max_dd": 94.3,
-    "final": 51289
+    "final": 50608
    },
    "funding_per_year_pct": 3.73,
    "passed": false,
@@ -945,13 +945,13 @@
     "hold": 500
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
-   "years": 9.3,
+   "to": "2026-12-23",
+   "years": 9.4,
    "trades": 333,
    "per_year": 35.6,
    "final": 17191,
    "profit": 7191,
-   "cagr": 5.97,
+   "cagr": 5.96,
    "max_dd": 6.5,
    "win": 38,
    "ret_dd": 11.08,
@@ -964,7 +964,7 @@
     "trades": 147,
     "profit": 4211
    },
-   "split": "2022-04-20",
+   "split": "2022-04-21",
    "quarters": [
     537,
     2443,
@@ -992,9 +992,9 @@
    ],
    "last_year_pct": 11.3,
    "hold": {
-    "cagr": 19.11,
+    "cagr": 18.93,
     "max_dd": 94.3,
-    "final": 51289
+    "final": 50608
    },
    "funding_per_year_pct": 3.73,
    "passed": true,
@@ -1014,8 +1014,8 @@
     "atr": 20
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
-   "years": 9.3,
+   "to": "2026-12-23",
+   "years": 9.4,
    "trades": 296,
    "per_year": 31.7,
    "final": 17962,
@@ -1033,7 +1033,7 @@
     "trades": 158,
     "profit": 2367
    },
-   "split": "2022-04-20",
+   "split": "2022-04-21",
    "quarters": [
     3343,
     2252,
@@ -1063,9 +1063,9 @@
    ],
    "last_year_pct": 1.4,
    "hold": {
-    "cagr": 19.11,
+    "cagr": 18.93,
     "max_dd": 94.1,
-    "final": 51289
+    "final": 50608
    },
    "funding_per_year_pct": 3.73,
    "passed": false,
@@ -1085,7 +1085,7 @@
     "s": 200
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.3,
    "trades": 10,
    "per_year": 1.1,
@@ -1134,9 +1134,9 @@
    ],
    "last_year_pct": -2.1,
    "hold": {
-    "cagr": 19.11,
+    "cagr": 18.94,
     "max_dd": 94,
-    "final": 51289
+    "final": 50608
    },
    "funding_per_year_pct": 3.73,
    "passed": false,
@@ -1155,7 +1155,7 @@
     "s": 200
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.3,
    "trades": 28,
    "per_year": 3,
@@ -1178,7 +1178,7 @@
    "quarters": [
     -99,
     2735,
-    824,
+    825,
     15
    ],
    "ohlc_path": null,
@@ -1202,9 +1202,9 @@
    ],
    "last_year_pct": -0.5,
    "hold": {
-    "cagr": 19.11,
+    "cagr": 18.94,
     "max_dd": 94,
-    "final": 51289
+    "final": 50608
    },
    "funding_per_year_pct": 3.73,
    "passed": false,
@@ -1223,13 +1223,13 @@
     "k": 30
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.3,
    "trades": 121,
    "per_year": 12.9,
    "final": 13762,
    "profit": 3762,
-   "cagr": 3.48,
+   "cagr": 3.47,
    "max_dd": 7.5,
    "win": 35,
    "ret_dd": 5,
@@ -1268,11 +1268,11 @@
      "profit": 4716
     }
    ],
-   "last_year_pct": 1.5,
+   "last_year_pct": 1.6,
    "hold": {
-    "cagr": 19.11,
+    "cagr": 18.94,
     "max_dd": 94,
-    "final": 51289
+    "final": 50608
    },
    "funding_per_year_pct": 3.73,
    "passed": true,
@@ -1289,7 +1289,7 @@
     "lo": 10
    },
    "from": "2017-08-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.3,
    "trades": 68,
    "per_year": 7.3,
@@ -1336,9 +1336,9 @@
    ],
    "last_year_pct": 0.2,
    "hold": {
-    "cagr": 19.11,
+    "cagr": 18.94,
     "max_dd": 94,
-    "final": 51289
+    "final": 50608
    },
    "funding_per_year_pct": 3.73,
    "passed": false,
@@ -1360,12 +1360,12 @@
     "atr": 20
    },
    "from": "2020-08-28",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.3,
    "trades": 418,
-   "per_year": 66.2,
-   "final": 2904,
-   "profit": -7096,
+   "per_year": 66.1,
+   "final": 2905,
+   "profit": -7095,
    "cagr": -17.77,
    "max_dd": 71,
    "win": 18,
@@ -1389,21 +1389,21 @@
    "ohlc_path": {
     "years": 6.3,
     "trades": 370,
-    "per_year": 58.6,
+    "per_year": 58.5,
     "final": 4914,
     "profit": -5086,
-    "cagr": -10.64,
+    "cagr": -10.63,
     "max_dd": 55.1,
     "win": 22,
     "ret_dd": -0.92,
-    "costs": 2153
+    "costs": 2152
    },
    "neighbours": [
     {
      "params": {
       "n": 150
      },
-     "cagr": -21.17,
+     "cagr": -21.16,
      "max_dd": 77.8,
      "profit": -7775
     },
@@ -1416,13 +1416,13 @@
      "profit": -6636
     }
    ],
-   "last_year_pct": -12.3,
+   "last_year_pct": -12.8,
    "hold": {
-    "cagr": 10.17,
+    "cagr": 10.18,
     "max_dd": 38.5,
-    "final": 18435
+    "final": 18454
    },
-   "funding_per_year_pct": 4.91,
+   "funding_per_year_pct": 4.9,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -1445,69 +1445,69 @@
     "atr": 20
    },
    "from": "2020-08-28",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.3,
-   "trades": 714,
-   "per_year": 113,
-   "final": 1377,
-   "profit": -8623,
-   "cagr": -26.94,
+   "trades": 715,
+   "per_year": 113.1,
+   "final": 1369,
+   "profit": -8631,
+   "cagr": -26.99,
    "max_dd": 86.3,
    "win": 18,
    "ret_dd": -1,
-   "costs": 2315,
+   "costs": 2316,
    "half1": {
     "trades": 344,
     "profit": -6908
    },
    "half2": {
-    "trades": 370,
-    "profit": -1715
+    "trades": 371,
+    "profit": -1723
    },
    "split": "2023-10-26",
    "quarters": [
     -3975,
     -2933,
     -1265,
-    -450
+    -458
    ],
    "ohlc_path": {
     "years": 6.3,
-    "trades": 621,
-    "per_year": 98.3,
-    "final": 3337,
-    "profit": -6663,
-    "cagr": -15.95,
+    "trades": 622,
+    "per_year": 98.4,
+    "final": 3317,
+    "profit": -6683,
+    "cagr": -16.02,
     "max_dd": 70.5,
     "win": 23,
     "ret_dd": -0.95,
-    "costs": 2730
+    "costs": 2733
    },
    "neighbours": [
     {
      "params": {
       "n": 150
      },
-     "cagr": -30.17,
+     "cagr": -30.22,
      "max_dd": 89.8,
-     "profit": -8965
+     "profit": -8972
     },
     {
      "params": {
       "n": 250
      },
-     "cagr": -23.86,
-     "max_dd": 82.3,
-     "profit": -8214
+     "cagr": -23.93,
+     "max_dd": 82.4,
+     "profit": -8224
     }
    ],
-   "last_year_pct": -19.4,
+   "last_year_pct": -20.3,
    "hold": {
-    "cagr": 10.17,
+    "cagr": 10.18,
     "max_dd": 38.5,
-    "final": 18435
+    "final": 18454
    },
-   "funding_per_year_pct": 4.91,
+   "funding_per_year_pct": 4.9,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -1531,17 +1531,17 @@
     "hold": 500
    },
    "from": "2020-08-28",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.3,
    "trades": 218,
    "per_year": 34.5,
    "final": 7785,
    "profit": -2215,
-   "cagr": -3.89,
+   "cagr": -3.88,
    "max_dd": 31.8,
    "win": 27,
    "ret_dd": -0.7,
-   "costs": 1650,
+   "costs": 1649,
    "half1": {
     "trades": 93,
     "profit": -2526
@@ -1554,7 +1554,7 @@
    "quarters": [
     -1385,
     -1141,
-    -423,
+    -422,
     734
    ],
    "ohlc_path": null,
@@ -1576,13 +1576,13 @@
      "profit": -2063
     }
    ],
-   "last_year_pct": 0.7,
+   "last_year_pct": 0.3,
    "hold": {
-    "cagr": 10.17,
+    "cagr": 10.18,
     "max_dd": 38.5,
-    "final": 18435
+    "final": 18454
    },
-   "funding_per_year_pct": 4.91,
+   "funding_per_year_pct": 4.9,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -1605,31 +1605,31 @@
     "atr": 20
    },
    "from": "2020-08-28",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.3,
    "trades": 191,
    "per_year": 30.2,
-   "final": 8564,
-   "profit": -1436,
-   "cagr": -2.42,
+   "final": 8561,
+   "profit": -1439,
+   "cagr": -2.43,
    "max_dd": 28.2,
    "win": 23,
    "ret_dd": -0.51,
-   "costs": 899,
+   "costs": 898,
    "half1": {
     "trades": 98,
-    "profit": -2133
+    "profit": -2134
    },
    "half2": {
     "trades": 93,
-    "profit": 698
+    "profit": 694
    },
    "split": "2023-10-26",
    "quarters": [
     -1119,
     -1015,
     -324,
-    1022
+    1018
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -1638,9 +1638,9 @@
       "n": 40,
       "x": 15
      },
-     "cagr": -1.97,
+     "cagr": -1.98,
      "max_dd": 20.7,
-     "profit": -1183
+     "profit": -1187
     },
     {
      "params": {
@@ -1649,16 +1649,16 @@
      },
      "cagr": -0.6,
      "max_dd": 21.5,
-     "profit": -371
+     "profit": -375
     }
    ],
-   "last_year_pct": -0.7,
+   "last_year_pct": -1.4,
    "hold": {
-    "cagr": 10.17,
+    "cagr": 10.18,
     "max_dd": 38.4,
-    "final": 18435
+    "final": 18454
    },
-   "funding_per_year_pct": 4.91,
+   "funding_per_year_pct": 4.9,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -1678,30 +1678,30 @@
     "s": 200
    },
    "from": "2020-08-28",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.3,
    "trades": 4,
    "per_year": 0.6,
-   "final": 12387,
-   "profit": 2387,
+   "final": 12388,
+   "profit": 2388,
    "cagr": 3.45,
    "max_dd": 9.6,
    "win": 75,
    "ret_dd": 2.48,
-   "costs": 565,
+   "costs": 564,
    "half1": {
     "trades": 3,
     "profit": 10
    },
    "half2": {
     "trades": 1,
-    "profit": 2377
+    "profit": 2378
    },
-   "split": "2023-10-25",
+   "split": "2023-10-26",
    "quarters": [
     -63,
     73,
-    2377,
+    2378,
     0
    ],
    "ohlc_path": null,
@@ -1722,16 +1722,16 @@
      },
      "cagr": 2.77,
      "max_dd": 13.4,
-     "profit": 1883
+     "profit": 1884
     }
    ],
-   "last_year_pct": -0.9,
+   "last_year_pct": -1.3,
    "hold": {
-    "cagr": 10.17,
+    "cagr": 10.18,
     "max_dd": 36.1,
-    "final": 18435
+    "final": 18454
    },
-   "funding_per_year_pct": 4.91,
+   "funding_per_year_pct": 4.9,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории",
@@ -1749,7 +1749,7 @@
     "s": 200
    },
    "from": "2020-08-28",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.3,
    "trades": 33,
    "per_year": 5.2,
@@ -1759,7 +1759,7 @@
    "max_dd": 10.4,
    "win": 12,
    "ret_dd": 1.58,
-   "costs": 569,
+   "costs": 568,
    "half1": {
     "trades": 27,
     "profit": -392
@@ -1768,7 +1768,7 @@
     "trades": 6,
     "profit": 2040
    },
-   "split": "2023-10-25",
+   "split": "2023-10-26",
    "quarters": [
     -221,
     -171,
@@ -1783,7 +1783,7 @@
      },
      "cagr": 3.11,
      "max_dd": 11.2,
-     "profit": 2136
+     "profit": 2137
     },
     {
      "params": {
@@ -1791,16 +1791,16 @@
      },
      "cagr": 2.19,
      "max_dd": 9.8,
-     "profit": 1469
+     "profit": 1470
     }
    ],
-   "last_year_pct": -2.4,
+   "last_year_pct": -2.7,
    "hold": {
-    "cagr": 10.17,
+    "cagr": 10.18,
     "max_dd": 36.1,
-    "final": 18435
+    "final": 18454
    },
-   "funding_per_year_pct": 4.91,
+   "funding_per_year_pct": 4.9,
    "passed": false,
    "why": [
     "в минусе 3 из 4 четвертей истории"
@@ -1817,12 +1817,12 @@
     "k": 30
    },
    "from": "2020-08-28",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.3,
    "trades": 86,
    "per_year": 13.6,
-   "final": 10822,
-   "profit": 822,
+   "final": 10824,
+   "profit": 824,
    "cagr": 1.26,
    "max_dd": 4.5,
    "win": 29,
@@ -1834,14 +1834,14 @@
    },
    "half2": {
     "trades": 49,
-    "profit": 1122
+    "profit": 1124
    },
-   "split": "2023-10-25",
+   "split": "2023-10-26",
    "quarters": [
     -210,
     -90,
     602,
-    520
+    522
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -1859,16 +1859,16 @@
      },
      "cagr": 2.23,
      "max_dd": 5.6,
-     "profit": 1496
+     "profit": 1497
     }
    ],
-   "last_year_pct": 1,
+   "last_year_pct": 0.8,
    "hold": {
-    "cagr": 10.17,
+    "cagr": 10.18,
     "max_dd": 36.1,
-    "final": 18435
+    "final": 18454
    },
-   "funding_per_year_pct": 4.91,
+   "funding_per_year_pct": 4.9,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории"
@@ -1885,17 +1885,17 @@
     "lo": 10
    },
    "from": "2020-08-28",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.3,
    "trades": 55,
    "per_year": 8.7,
-   "final": 9841,
-   "profit": -159,
+   "final": 9842,
+   "profit": -158,
    "cagr": -0.25,
    "max_dd": 2,
    "win": 60,
    "ret_dd": -0.78,
-   "costs": 158,
+   "costs": 157,
    "half1": {
     "trades": 17,
     "profit": -122
@@ -1904,7 +1904,7 @@
     "trades": 38,
     "profit": -37
    },
-   "split": "2023-10-25",
+   "split": "2023-10-26",
    "quarters": [
     -83,
     -39,
@@ -1932,11 +1932,11 @@
    ],
    "last_year_pct": -0.6,
    "hold": {
-    "cagr": 10.17,
+    "cagr": 10.18,
     "max_dd": 36.1,
-    "final": 18435
+    "final": 18454
    },
-   "funding_per_year_pct": 4.91,
+   "funding_per_year_pct": 4.9,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -1958,69 +1958,69 @@
     "atr": 20
    },
    "from": "2017-11-06",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.1,
    "trades": 513,
    "per_year": 56.2,
-   "final": 8453,
-   "profit": -1547,
-   "cagr": -1.82,
+   "final": 8416,
+   "profit": -1584,
+   "cagr": -1.87,
    "max_dd": 34.3,
    "win": 30,
-   "ret_dd": -0.45,
-   "costs": 1889,
+   "ret_dd": -0.46,
+   "costs": 1891,
    "half1": {
     "trades": 251,
     "profit": 1690
    },
    "half2": {
     "trades": 262,
-    "profit": -3237
+    "profit": -3273
    },
    "split": "2022-05-31",
    "quarters": [
     530,
     1160,
     -1535,
-    -1702
+    -1738
    ],
    "ohlc_path": {
     "years": 9.1,
     "trades": 446,
-    "per_year": 48.9,
-    "final": 18192,
-    "profit": 8192,
-    "cagr": 6.78,
+    "per_year": 48.8,
+    "final": 18113,
+    "profit": 8113,
+    "cagr": 6.72,
     "max_dd": 11.3,
     "win": 37,
-    "ret_dd": 7.24,
-    "costs": 2656
+    "ret_dd": 7.17,
+    "costs": 2658
    },
    "neighbours": [
     {
      "params": {
       "n": 150
      },
-     "cagr": -2.67,
+     "cagr": -2.72,
      "max_dd": 39.7,
-     "profit": -2191
+     "profit": -2225
     },
     {
      "params": {
       "n": 250
      },
-     "cagr": -1.29,
+     "cagr": -1.34,
      "max_dd": 34.7,
-     "profit": -1117
+     "profit": -1156
     }
    ],
-   "last_year_pct": -10.4,
+   "last_year_pct": -10.8,
    "hold": {
-    "cagr": 87.28,
+    "cagr": 86.92,
     "max_dd": 83.4,
-    "final": 3070055
+    "final": 3022127
    },
-   "funding_per_year_pct": 2.1,
+   "funding_per_year_pct": 2.14,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -2043,69 +2043,69 @@
     "atr": 20
    },
    "from": "2017-11-06",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.1,
    "trades": 920,
    "per_year": 100.8,
-   "final": 5159,
-   "profit": -4841,
-   "cagr": -6.99,
+   "final": 5137,
+   "profit": -4863,
+   "cagr": -7.04,
    "max_dd": 60.6,
    "win": 28,
    "ret_dd": -0.8,
    "costs": 2778,
    "half1": {
     "trades": 426,
-    "profit": 1059
+    "profit": 1058
    },
    "half2": {
     "trades": 494,
-    "profit": -5899
+    "profit": -5921
    },
    "split": "2022-05-31",
    "quarters": [
     729,
     330,
     -3385,
-    -2515
+    -2536
    ],
    "ohlc_path": {
     "years": 9.1,
     "trades": 773,
     "per_year": 84.7,
-    "final": 25649,
-    "profit": 15649,
-    "cagr": 10.87,
+    "final": 25540,
+    "profit": 15540,
+    "cagr": 10.82,
     "max_dd": 12.3,
     "win": 36,
-    "ret_dd": 12.69,
-    "costs": 5865
+    "ret_dd": 12.6,
+    "costs": 5866
    },
    "neighbours": [
     {
      "params": {
       "n": 150
      },
-     "cagr": -7.66,
+     "cagr": -7.7,
      "max_dd": 65.3,
-     "profit": -5167
+     "profit": -5187
     },
     {
      "params": {
       "n": 250
      },
-     "cagr": -5.39,
+     "cagr": -5.43,
      "max_dd": 55.3,
-     "profit": -3970
+     "profit": -3996
     }
    ],
-   "last_year_pct": -20.3,
+   "last_year_pct": -20.6,
    "hold": {
-    "cagr": 87.28,
+    "cagr": 86.92,
     "max_dd": 83.4,
-    "final": 3070055
+    "final": 3022127
    },
-   "funding_per_year_pct": 2.1,
+   "funding_per_year_pct": 2.14,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -2129,31 +2129,31 @@
     "hold": 500
    },
    "from": "2017-11-06",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.1,
    "trades": 332,
    "per_year": 36.4,
-   "final": 16309,
-   "profit": 6309,
-   "cagr": 5.5,
+   "final": 16239,
+   "profit": 6239,
+   "cagr": 5.45,
    "max_dd": 9.7,
    "win": 37,
-   "ret_dd": 6.54,
-   "costs": 1500,
+   "ret_dd": 6.46,
+   "costs": 1502,
    "half1": {
     "trades": 173,
     "profit": 4115
    },
    "half2": {
     "trades": 159,
-    "profit": 2193
+    "profit": 2125
    },
    "split": "2022-05-31",
    "quarters": [
     1992,
     2123,
     2001,
-    192
+    124
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -2161,26 +2161,26 @@
      "params": {
       "n": 150
      },
-     "cagr": 5.51,
+     "cagr": 5.46,
      "max_dd": 11.9,
-     "profit": 6312
+     "profit": 6243
     },
     {
      "params": {
       "n": 250
      },
-     "cagr": 4.18,
+     "cagr": 4.13,
      "max_dd": 9.4,
-     "profit": 4531
+     "profit": 4469
     }
    ],
-   "last_year_pct": -1.1,
+   "last_year_pct": -1.5,
    "hold": {
-    "cagr": 87.28,
+    "cagr": 86.92,
     "max_dd": 83.4,
-    "final": 3070055
+    "final": 3022127
    },
-   "funding_per_year_pct": 2.1,
+   "funding_per_year_pct": 2.14,
    "passed": true,
    "why": []
   },
@@ -2198,31 +2198,31 @@
     "atr": 20
    },
    "from": "2017-11-06",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.1,
-   "trades": 303,
-   "per_year": 33.2,
-   "final": 16051,
-   "profit": 6051,
-   "cagr": 5.32,
+   "trades": 304,
+   "per_year": 33.3,
+   "final": 16011,
+   "profit": 6011,
+   "cagr": 5.29,
    "max_dd": 18.6,
    "win": 27,
-   "ret_dd": 3.26,
-   "costs": 781,
+   "ret_dd": 3.24,
+   "costs": 785,
    "half1": {
     "trades": 147,
     "profit": 4447
    },
    "half2": {
-    "trades": 156,
-    "profit": 1603
+    "trades": 157,
+    "profit": 1565
    },
-   "split": "2022-05-30",
+   "split": "2022-05-31",
    "quarters": [
-    1166,
-    3282,
+    1165,
+    3281,
     2238,
-    -635
+    -673
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -2231,27 +2231,27 @@
       "n": 40,
       "x": 15
      },
-     "cagr": 6.89,
+     "cagr": 6.86,
      "max_dd": 22,
-     "profit": 8364
+     "profit": 8319
     },
     {
      "params": {
       "n": 70,
       "x": 25
      },
-     "cagr": 4.57,
+     "cagr": 4.54,
      "max_dd": 17.2,
-     "profit": 5039
+     "profit": 5002
     }
    ],
-   "last_year_pct": -5.7,
+   "last_year_pct": -6.2,
    "hold": {
-    "cagr": 87.28,
+    "cagr": 86.92,
     "max_dd": 82.7,
-    "final": 3070055
+    "final": 3022127
    },
-   "funding_per_year_pct": 2.1,
+   "funding_per_year_pct": 2.14,
    "passed": false,
    "why": [
     "в минусе 1 из 4 четвертей истории"
@@ -2269,31 +2269,31 @@
     "s": 200
    },
    "from": "2017-11-06",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.1,
    "trades": 13,
    "per_year": 1.4,
-   "final": 18725,
-   "profit": 8725,
-   "cagr": 7.12,
+   "final": 18720,
+   "profit": 8720,
+   "cagr": 7.11,
    "max_dd": 40.3,
    "win": 38,
    "ret_dd": 2.16,
-   "costs": 235,
+   "costs": 239,
    "half1": {
     "trades": 7,
-    "profit": 7785
+    "profit": 7782
    },
    "half2": {
     "trades": 6,
-    "profit": 940
+    "profit": 937
    },
-   "split": "2022-05-30",
+   "split": "2022-05-31",
    "quarters": [
     274,
-    7511,
-    1073,
-    -133
+    7509,
+    1072,
+    -134
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -2302,27 +2302,27 @@
       "f": 40,
       "s": 160
      },
-     "cagr": 8.09,
+     "cagr": 8.08,
      "max_dd": 42.7,
-     "profit": 10330
+     "profit": 10325
     },
     {
      "params": {
       "f": 60,
       "s": 240
      },
-     "cagr": 9.94,
+     "cagr": 9.93,
      "max_dd": 44.9,
-     "profit": 13737
+     "profit": 13727
     }
    ],
-   "last_year_pct": -3.7,
+   "last_year_pct": -3.5,
    "hold": {
-    "cagr": 87.31,
+    "cagr": 86.95,
     "max_dd": 80,
-    "final": 3070055
+    "final": 3022127
    },
-   "funding_per_year_pct": 2.1,
+   "funding_per_year_pct": 2.14,
    "passed": false,
    "why": [
     "в минусе 1 из 4 четвертей истории",
@@ -2340,31 +2340,31 @@
     "s": 200
    },
    "from": "2017-11-06",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.1,
    "trades": 55,
    "per_year": 6,
-   "final": 21224,
-   "profit": 11224,
-   "cagr": 8.6,
+   "final": 21217,
+   "profit": 11217,
+   "cagr": 8.59,
    "max_dd": 47.4,
    "win": 15,
    "ret_dd": 2.37,
-   "costs": 342,
+   "costs": 348,
    "half1": {
     "trades": 21,
-    "profit": 10434
+    "profit": 10431
    },
    "half2": {
     "trades": 34,
-    "profit": 789
+    "profit": 787
    },
-   "split": "2022-05-30",
+   "split": "2022-05-31",
    "quarters": [
     458,
-    9977,
-    712,
-    77
+    9973,
+    711,
+    75
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -2372,9 +2372,9 @@
      "params": {
       "s": 150
      },
-     "cagr": 9.3,
+     "cagr": 9.29,
      "max_dd": 47.7,
-     "profit": 12503
+     "profit": 12498
     },
     {
      "params": {
@@ -2382,16 +2382,16 @@
      },
      "cagr": 10.27,
      "max_dd": 46,
-     "profit": 14410
+     "profit": 14401
     }
    ],
    "last_year_pct": 0.3,
    "hold": {
-    "cagr": 87.31,
+    "cagr": 86.95,
     "max_dd": 80,
-    "final": 3070055
+    "final": 3022127
    },
-   "funding_per_year_pct": 2.1,
+   "funding_per_year_pct": 2.14,
    "passed": false,
    "why": [
     "падение 47.4 % больше 30 %"
@@ -2408,31 +2408,31 @@
     "k": 30
    },
    "from": "2017-11-06",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.1,
    "trades": 139,
    "per_year": 15.2,
-   "final": 18416,
-   "profit": 8416,
+   "final": 18412,
+   "profit": 8412,
    "cagr": 6.92,
    "max_dd": 13.6,
    "win": 37,
-   "ret_dd": 6.18,
-   "costs": 268,
+   "ret_dd": 6.17,
+   "costs": 271,
    "half1": {
     "trades": 59,
-    "profit": 5982
+    "profit": 5980
    },
    "half2": {
     "trades": 80,
-    "profit": 2434
+    "profit": 2432
    },
-   "split": "2022-05-30",
+   "split": "2022-05-31",
    "quarters": [
-    2124,
-    3858,
-    981,
-    1453
+    2123,
+    3857,
+    980,
+    1452
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -2442,24 +2442,24 @@
      },
      "cagr": 5.81,
      "max_dd": 10.6,
-     "profit": 6742
+     "profit": 6740
     },
     {
      "params": {
       "k": 60
      },
-     "cagr": 6.85,
+     "cagr": 6.84,
      "max_dd": 32.7,
-     "profit": 8299
+     "profit": 8295
     }
    ],
-   "last_year_pct": 1.1,
+   "last_year_pct": 1.2,
    "hold": {
-    "cagr": 87.31,
+    "cagr": 86.95,
     "max_dd": 80,
-    "final": 3070055
+    "final": 3022127
    },
-   "funding_per_year_pct": 2.1,
+   "funding_per_year_pct": 2.14,
    "passed": true,
    "why": []
   },
@@ -2474,7 +2474,7 @@
     "lo": 10
    },
    "from": "2017-11-06",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9.1,
    "trades": 77,
    "per_year": 8.4,
@@ -2493,11 +2493,11 @@
     "trades": 41,
     "profit": 80
    },
-   "split": "2022-05-30",
+   "split": "2022-05-31",
    "quarters": [
     31,
     67,
-    -75,
+    -76,
     155
    ],
    "ohlc_path": null,
@@ -2521,11 +2521,11 @@
    ],
    "last_year_pct": 0.3,
    "hold": {
-    "cagr": 87.31,
+    "cagr": 86.95,
     "max_dd": 80,
-    "final": 3070055
+    "final": 3022127
    },
-   "funding_per_year_pct": 2.1,
+   "funding_per_year_pct": 2.14,
    "passed": false,
    "why": [
     "в минусе 1 из 4 четвертей истории"
@@ -2545,7 +2545,7 @@
     "atr": 20
    },
    "from": "2018-05-04",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.6,
    "trades": 400,
    "per_year": 46.3,
@@ -2564,7 +2564,7 @@
     "trades": 198,
     "profit": -1709
    },
-   "split": "2022-08-28",
+   "split": "2022-08-29",
    "quarters": [
     -1585,
     -305,
@@ -2588,7 +2588,7 @@
      "params": {
       "n": 150
      },
-     "cagr": -5.71,
+     "cagr": -5.7,
      "max_dd": 52.6,
      "profit": -3980
     },
@@ -2603,11 +2603,11 @@
    ],
    "last_year_pct": 8.7,
    "hold": {
-    "cagr": 5.26,
+    "cagr": 5.19,
     "max_dd": 87.2,
-    "final": 15567
+    "final": 15481
    },
-   "funding_per_year_pct": 2.82,
+   "funding_per_year_pct": 2.81,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -2630,7 +2630,7 @@
     "atr": 20
    },
    "from": "2018-05-04",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.6,
    "trades": 837,
    "per_year": 96.9,
@@ -2649,17 +2649,17 @@
     "trades": 430,
     "profit": -3916
    },
-   "split": "2022-08-28",
+   "split": "2022-08-29",
    "quarters": [
     -1753,
     -1093,
-    -3634,
-    -282
+    -3646,
+    -270
    ],
    "ohlc_path": {
     "years": 8.6,
     "trades": 708,
-    "per_year": 82,
+    "per_year": 81.9,
     "final": 25034,
     "profit": 15034,
     "cagr": 11.21,
@@ -2688,11 +2688,11 @@
    ],
    "last_year_pct": -7,
    "hold": {
-    "cagr": 5.26,
+    "cagr": 5.19,
     "max_dd": 87.2,
-    "final": 15567
+    "final": 15481
    },
-   "funding_per_year_pct": 2.82,
+   "funding_per_year_pct": 2.81,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -2716,10 +2716,10 @@
     "hold": 500
    },
    "from": "2018-05-04",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.6,
    "trades": 244,
-   "per_year": 28.3,
+   "per_year": 28.2,
    "final": 13593,
    "profit": 3593,
    "cagr": 3.62,
@@ -2735,7 +2735,7 @@
     "trades": 121,
     "profit": 2095
    },
-   "split": "2022-08-28",
+   "split": "2022-08-29",
    "quarters": [
     905,
     592,
@@ -2748,7 +2748,7 @@
      "params": {
       "n": 150
      },
-     "cagr": 3.61,
+     "cagr": 3.6,
      "max_dd": 24.6,
      "profit": 3579
     },
@@ -2763,11 +2763,11 @@
    ],
    "last_year_pct": 12.5,
    "hold": {
-    "cagr": 5.26,
+    "cagr": 5.19,
     "max_dd": 87.2,
-    "final": 15567
+    "final": 15481
    },
-   "funding_per_year_pct": 2.82,
+   "funding_per_year_pct": 2.81,
    "passed": false,
    "why": [
     "в минусе 1 из 4 четвертей истории"
@@ -2787,7 +2787,7 @@
     "atr": 20
    },
    "from": "2018-05-04",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.6,
    "trades": 261,
    "per_year": 30.2,
@@ -2799,18 +2799,18 @@
    "ret_dd": 3.66,
    "costs": 490,
    "half1": {
-    "trades": 114,
-    "profit": 3667
+    "trades": 115,
+    "profit": 3598
    },
    "half2": {
-    "trades": 147,
-    "profit": 3034
+    "trades": 146,
+    "profit": 3103
    },
-   "split": "2022-08-28",
+   "split": "2022-08-29",
    "quarters": [
     1203,
-    2464,
-    -1712,
+    2394,
+    -1643,
     4746
    ],
    "ohlc_path": null,
@@ -2820,7 +2820,7 @@
       "n": 40,
       "x": 15
      },
-     "cagr": 9.18,
+     "cagr": 9.17,
      "max_dd": 16.7,
      "profit": 11345
     },
@@ -2834,13 +2834,13 @@
      "profit": 7266
     }
    ],
-   "last_year_pct": 2.8,
+   "last_year_pct": 2.6,
    "hold": {
-    "cagr": 5.26,
+    "cagr": 5.19,
     "max_dd": 85.8,
-    "final": 15567
+    "final": 15481
    },
-   "funding_per_year_pct": 2.82,
+   "funding_per_year_pct": 2.81,
    "passed": false,
    "why": [
     "в минусе 1 из 4 четвертей истории"
@@ -2858,7 +2858,7 @@
     "s": 200
    },
    "from": "2018-05-04",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.6,
    "trades": 12,
    "per_year": 1.4,
@@ -2907,11 +2907,11 @@
    ],
    "last_year_pct": -1.8,
    "hold": {
-    "cagr": 5.26,
+    "cagr": 5.19,
     "max_dd": 85,
-    "final": 15567
+    "final": 15481
    },
-   "funding_per_year_pct": 2.82,
+   "funding_per_year_pct": 2.81,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории",
@@ -2929,7 +2929,7 @@
     "s": 200
    },
    "from": "2018-05-04",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.6,
    "trades": 49,
    "per_year": 5.7,
@@ -2976,11 +2976,11 @@
    ],
    "last_year_pct": -1.3,
    "hold": {
-    "cagr": 5.26,
+    "cagr": 5.19,
     "max_dd": 85,
-    "final": 15567
+    "final": 15481
    },
-   "funding_per_year_pct": 2.82,
+   "funding_per_year_pct": 2.81,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории"
@@ -2997,7 +2997,7 @@
     "k": 30
    },
    "from": "2018-05-04",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.6,
    "trades": 142,
    "per_year": 16.4,
@@ -3044,11 +3044,11 @@
    ],
    "last_year_pct": -3,
    "hold": {
-    "cagr": 5.26,
+    "cagr": 5.19,
     "max_dd": 85,
-    "final": 15567
+    "final": 15481
    },
-   "funding_per_year_pct": 2.82,
+   "funding_per_year_pct": 2.81,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории"
@@ -3065,7 +3065,7 @@
     "lo": 10
    },
    "from": "2018-05-04",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.6,
    "trades": 53,
    "per_year": 6.1,
@@ -3112,11 +3112,11 @@
    ],
    "last_year_pct": 0.2,
    "hold": {
-    "cagr": 5.26,
+    "cagr": 5.19,
     "max_dd": 85,
-    "final": 15567
+    "final": 15481
    },
-   "funding_per_year_pct": 2.82,
+   "funding_per_year_pct": 2.81,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории"
@@ -3136,7 +3136,7 @@
     "atr": 20
    },
    "from": "2017-12-13",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9,
    "trades": 544,
    "per_year": 60.3,
@@ -3155,7 +3155,7 @@
     "trades": 291,
     "profit": -3591
    },
-   "split": "2022-06-18",
+   "split": "2022-06-19",
    "quarters": [
     -2734,
     -1377,
@@ -3187,18 +3187,18 @@
      "params": {
       "n": 250
      },
-     "cagr": -14.09,
+     "cagr": -14.08,
      "max_dd": 75.2,
      "profit": -7460
     }
    ],
    "last_year_pct": -11.1,
    "hold": {
-    "cagr": -18.6,
+    "cagr": -18.64,
     "max_dd": 93.7,
-    "final": 1561
+    "final": 1553
    },
-   "funding_per_year_pct": 4.1,
+   "funding_per_year_pct": 4.09,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -3221,13 +3221,13 @@
     "atr": 20
    },
    "from": "2017-12-13",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9,
    "trades": 994,
    "per_year": 110.1,
    "final": 1083,
    "profit": -8917,
-   "cagr": -21.83,
+   "cagr": -21.82,
    "max_dd": 89.5,
    "win": 21,
    "ret_dd": -1,
@@ -3240,7 +3240,7 @@
     "trades": 512,
     "profit": -3730
    },
-   "split": "2022-06-18",
+   "split": "2022-06-19",
    "quarters": [
     -2624,
     -2562,
@@ -3279,11 +3279,11 @@
    ],
    "last_year_pct": -20.7,
    "hold": {
-    "cagr": -18.6,
+    "cagr": -18.64,
     "max_dd": 93.7,
-    "final": 1561
+    "final": 1553
    },
-   "funding_per_year_pct": 4.1,
+   "funding_per_year_pct": 4.09,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -3307,7 +3307,7 @@
     "hold": 500
    },
    "from": "2017-12-13",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9,
    "trades": 335,
    "per_year": 37.1,
@@ -3326,7 +3326,7 @@
     "trades": 169,
     "profit": -2228
    },
-   "split": "2022-06-18",
+   "split": "2022-06-19",
    "quarters": [
     37,
     -844,
@@ -3354,11 +3354,11 @@
    ],
    "last_year_pct": -2.2,
    "hold": {
-    "cagr": -18.6,
+    "cagr": -18.64,
     "max_dd": 93.7,
-    "final": 1561
+    "final": 1553
    },
-   "funding_per_year_pct": 4.1,
+   "funding_per_year_pct": 4.09,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -3381,16 +3381,16 @@
     "atr": 20
    },
    "from": "2017-12-13",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9,
    "trades": 296,
    "per_year": 32.8,
-   "final": 9746,
-   "profit": -254,
-   "cagr": -0.28,
+   "final": 9741,
+   "profit": -259,
+   "cagr": -0.29,
    "max_dd": 18.9,
    "win": 30,
-   "ret_dd": -0.13,
+   "ret_dd": -0.14,
    "costs": 416,
    "half1": {
     "trades": 138,
@@ -3398,14 +3398,14 @@
    },
    "half2": {
     "trades": 158,
-    "profit": -1350
+    "profit": -1355
    },
    "split": "2022-06-18",
    "quarters": [
     730,
     366,
     -1328,
-    -22
+    -27
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -3423,18 +3423,18 @@
       "n": 70,
       "x": 25
      },
-     "cagr": -1.34,
+     "cagr": -1.35,
      "max_dd": 27,
-     "profit": -1150
+     "profit": -1155
     }
    ],
    "last_year_pct": 2,
    "hold": {
-    "cagr": -18.6,
+    "cagr": -18.64,
     "max_dd": 93.6,
-    "final": 1561
+    "final": 1553
    },
-   "funding_per_year_pct": 4.1,
+   "funding_per_year_pct": 4.09,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -3454,7 +3454,7 @@
     "s": 200
    },
    "from": "2017-12-13",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9,
    "trades": 11,
    "per_year": 1.2,
@@ -3503,11 +3503,11 @@
    ],
    "last_year_pct": -1.9,
    "hold": {
-    "cagr": -18.6,
+    "cagr": -18.64,
     "max_dd": 93.4,
-    "final": 1561
+    "final": 1553
    },
-   "funding_per_year_pct": 4.1,
+   "funding_per_year_pct": 4.09,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -3526,7 +3526,7 @@
     "s": 200
    },
    "from": "2017-12-13",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9,
    "trades": 45,
    "per_year": 5,
@@ -3573,11 +3573,11 @@
    ],
    "last_year_pct": -0.8,
    "hold": {
-    "cagr": -18.6,
+    "cagr": -18.64,
     "max_dd": 93.4,
-    "final": 1561
+    "final": 1553
    },
-   "funding_per_year_pct": 4.1,
+   "funding_per_year_pct": 4.09,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории"
@@ -3594,12 +3594,12 @@
     "k": 30
    },
    "from": "2017-12-13",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9,
    "trades": 155,
    "per_year": 17.2,
-   "final": 10516,
-   "profit": 516,
+   "final": 10514,
+   "profit": 514,
    "cagr": 0.56,
    "max_dd": 10.1,
    "win": 26,
@@ -3611,14 +3611,14 @@
    },
    "half2": {
     "trades": 95,
-    "profit": -458
+    "profit": -460
    },
    "split": "2022-06-18",
    "quarters": [
     109,
     865,
     -423,
-    -35
+    -37
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -3628,7 +3628,7 @@
      },
      "cagr": 0.73,
      "max_dd": 8.2,
-     "profit": 681
+     "profit": 678
     },
     {
      "params": {
@@ -3639,13 +3639,13 @@
      "profit": 1059
     }
    ],
-   "last_year_pct": 0.6,
+   "last_year_pct": 0.5,
    "hold": {
-    "cagr": -18.6,
+    "cagr": -18.64,
     "max_dd": 93.4,
-    "final": 1561
+    "final": 1553
    },
-   "funding_per_year_pct": 4.1,
+   "funding_per_year_pct": 4.09,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории"
@@ -3662,7 +3662,7 @@
     "lo": 10
    },
    "from": "2017-12-13",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 9,
    "trades": 55,
    "per_year": 6.1,
@@ -3709,11 +3709,11 @@
    ],
    "last_year_pct": 0.8,
    "hold": {
-    "cagr": -18.6,
+    "cagr": -18.64,
     "max_dd": 93.4,
-    "final": 1561
+    "final": 1553
    },
-   "funding_per_year_pct": 4.1,
+   "funding_per_year_pct": 4.09,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории"
@@ -3733,12 +3733,12 @@
     "atr": 20
    },
    "from": "2018-04-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.7,
    "trades": 406,
-   "per_year": 46.8,
-   "final": 10675,
-   "profit": 675,
+   "per_year": 46.7,
+   "final": 10676,
+   "profit": 676,
    "cagr": 0.76,
    "max_dd": 21.8,
    "win": 30,
@@ -3750,26 +3750,26 @@
    },
    "half2": {
     "trades": 187,
-    "profit": 40
+    "profit": 41
    },
    "split": "2022-08-20",
    "quarters": [
     -747,
     1381,
-    -773,
-    814
+    -827,
+    868
    ],
    "ohlc_path": {
     "years": 8.7,
     "trades": 357,
     "per_year": 41.1,
-    "final": 20487,
-    "profit": 10487,
+    "final": 20488,
+    "profit": 10488,
     "cagr": 8.61,
     "max_dd": 11.2,
     "win": 36,
     "ret_dd": 9.4,
-    "costs": 1293
+    "costs": 1292
    },
    "neighbours": [
     {
@@ -3778,7 +3778,7 @@
      },
      "cagr": 0.96,
      "max_dd": 17.1,
-     "profit": 868
+     "profit": 869
     },
     {
      "params": {
@@ -3786,16 +3786,16 @@
      },
      "cagr": 0.74,
      "max_dd": 15,
-     "profit": 663
+     "profit": 664
     }
    ],
    "last_year_pct": -3.6,
    "hold": {
-    "cagr": -7.47,
+    "cagr": -7.71,
     "max_dd": 96.3,
-    "final": 5096
+    "final": 4983
    },
-   "funding_per_year_pct": 3.34,
+   "funding_per_year_pct": 3.31,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории"
@@ -3815,10 +3815,10 @@
     "atr": 20
    },
    "from": "2018-04-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.7,
    "trades": 869,
-   "per_year": 100.1,
+   "per_year": 100,
    "final": 6376,
    "profit": -3624,
    "cagr": -5.05,
@@ -3838,16 +3838,16 @@
    "quarters": [
     -369,
     420,
-    -3270,
-    -406
+    -3306,
+    -369
    ],
    "ohlc_path": {
     "years": 8.7,
     "trades": 742,
     "per_year": 85.4,
-    "final": 25787,
-    "profit": 15787,
-    "cagr": 11.53,
+    "final": 25788,
+    "profit": 15788,
+    "cagr": 11.52,
     "max_dd": 14,
     "win": 35,
     "ret_dd": 11.3,
@@ -3858,7 +3858,7 @@
      "params": {
       "n": 150
      },
-     "cagr": -4.58,
+     "cagr": -4.57,
      "max_dd": 42.3,
      "profit": -3342
     },
@@ -3873,11 +3873,11 @@
    ],
    "last_year_pct": -20.6,
    "hold": {
-    "cagr": -7.47,
+    "cagr": -7.71,
     "max_dd": 96.3,
-    "final": 5096
+    "final": 4983
    },
-   "funding_per_year_pct": 3.34,
+   "funding_per_year_pct": 3.31,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -3901,12 +3901,12 @@
     "hold": 500
    },
    "from": "2018-04-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.7,
    "trades": 288,
    "per_year": 33.2,
-   "final": 13444,
-   "profit": 3444,
+   "final": 13445,
+   "profit": 3445,
    "cagr": 3.47,
    "max_dd": 12.7,
    "win": 34,
@@ -3925,7 +3925,7 @@
     -159,
     1542,
     364,
-    1697
+    1698
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -3943,16 +3943,16 @@
      },
      "cagr": 3.75,
      "max_dd": 11.1,
-     "profit": 3762
+     "profit": 3763
     }
    ],
    "last_year_pct": 2.5,
    "hold": {
-    "cagr": -7.47,
+    "cagr": -7.71,
     "max_dd": 96.3,
-    "final": 5096
+    "final": 4983
    },
-   "funding_per_year_pct": 3.34,
+   "funding_per_year_pct": 3.31,
    "passed": false,
    "why": [
     "в минусе 1 из 4 четвертей истории"
@@ -3972,20 +3972,20 @@
     "atr": 20
    },
    "from": "2018-04-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.7,
    "trades": 281,
-   "per_year": 32.4,
+   "per_year": 32.3,
    "final": 18315,
    "profit": 8315,
-   "cagr": 7.22,
+   "cagr": 7.21,
    "max_dd": 10.7,
    "win": 32,
    "ret_dd": 7.76,
    "costs": 518,
    "half1": {
     "trades": 132,
-    "profit": 4851
+    "profit": 4852
    },
    "half2": {
     "trades": 149,
@@ -3993,7 +3993,7 @@
    },
    "split": "2022-08-20",
    "quarters": [
-    3613,
+    3614,
     1238,
     1179,
     2285
@@ -4019,13 +4019,13 @@
      "profit": 9043
     }
    ],
-   "last_year_pct": -2.5,
+   "last_year_pct": -2.7,
    "hold": {
-    "cagr": -7.47,
+    "cagr": -7.71,
     "max_dd": 96.2,
-    "final": 5096
+    "final": 4983
    },
-   "funding_per_year_pct": 3.34,
+   "funding_per_year_pct": 3.31,
    "passed": true,
    "why": []
   },
@@ -4041,28 +4041,28 @@
     "s": 200
    },
    "from": "2018-04-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.7,
    "trades": 9,
    "per_year": 1,
-   "final": 17423,
-   "profit": 7423,
+   "final": 17427,
+   "profit": 7427,
    "cagr": 6.6,
    "max_dd": 43.2,
    "win": 33,
    "ret_dd": 1.72,
-   "costs": 419,
+   "costs": 415,
    "half1": {
     "trades": 3,
-    "profit": 8257
+    "profit": 8261
    },
    "half2": {
     "trades": 6,
     "profit": -834
    },
-   "split": "2022-08-19",
+   "split": "2022-08-20",
    "quarters": [
-    8257,
+    8261,
     0,
     -128,
     -706
@@ -4076,7 +4076,7 @@
      },
      "cagr": 1.34,
      "max_dd": 15.1,
-     "profit": 1224
+     "profit": 1225
     },
     {
      "params": {
@@ -4085,16 +4085,16 @@
      },
      "cagr": 6.04,
      "max_dd": 42.1,
-     "profit": 6636
+     "profit": 6639
     }
    ],
    "last_year_pct": -1.6,
    "hold": {
-    "cagr": -7.47,
+    "cagr": -7.71,
     "max_dd": 96,
-    "final": 5096
+    "final": 4983
    },
-   "funding_per_year_pct": 3.34,
+   "funding_per_year_pct": 3.31,
    "passed": false,
    "why": [
     "в минусе 3 из 4 четвертей истории",
@@ -4112,31 +4112,31 @@
     "s": 200
    },
    "from": "2018-04-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.7,
    "trades": 35,
    "per_year": 4,
-   "final": 14453,
-   "profit": 4453,
+   "final": 14455,
+   "profit": 4455,
    "cagr": 4.33,
    "max_dd": 26.3,
    "win": 20,
    "ret_dd": 1.69,
-   "costs": 196,
+   "costs": 195,
    "half1": {
     "trades": 11,
-    "profit": 4608
+    "profit": 4609
    },
    "half2": {
     "trades": 24,
-    "profit": -155
+    "profit": -154
    },
-   "split": "2022-08-19",
+   "split": "2022-08-20",
    "quarters": [
-    272,
-    4336,
+    273,
+    4337,
     -8,
-    -147
+    -146
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -4146,7 +4146,7 @@
      },
      "cagr": 4.69,
      "max_dd": 23.4,
-     "profit": 4882
+     "profit": 4883
     },
     {
      "params": {
@@ -4154,16 +4154,16 @@
      },
      "cagr": 10.88,
      "max_dd": 37.7,
-     "profit": 14509
+     "profit": 14514
     }
    ],
    "last_year_pct": -0.8,
    "hold": {
-    "cagr": -7.47,
+    "cagr": -7.71,
     "max_dd": 96,
-    "final": 5096
+    "final": 4983
    },
-   "funding_per_year_pct": 3.34,
+   "funding_per_year_pct": 3.31,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории"
@@ -4180,26 +4180,26 @@
     "k": 30
    },
    "from": "2018-04-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.7,
    "trades": 111,
    "per_year": 12.8,
-   "final": 13574,
-   "profit": 3574,
+   "final": 13575,
+   "profit": 3575,
    "cagr": 3.58,
    "max_dd": 9.4,
    "win": 29,
    "ret_dd": 3.79,
-   "costs": 157,
+   "costs": 156,
    "half1": {
     "trades": 49,
-    "profit": 2665
+    "profit": 2666
    },
    "half2": {
     "trades": 62,
-    "profit": 909
+    "profit": 910
    },
-   "split": "2022-08-19",
+   "split": "2022-08-20",
    "quarters": [
     788,
     1877,
@@ -4214,7 +4214,7 @@
      },
      "cagr": 3.44,
      "max_dd": 7.2,
-     "profit": 3410
+     "profit": 3411
     },
     {
      "params": {
@@ -4222,16 +4222,16 @@
      },
      "cagr": 6.03,
      "max_dd": 10.1,
-     "profit": 6621
+     "profit": 6623
     }
    ],
    "last_year_pct": -1.9,
    "hold": {
-    "cagr": -7.47,
+    "cagr": -7.71,
     "max_dd": 96,
-    "final": 5096
+    "final": 4983
    },
-   "funding_per_year_pct": 3.34,
+   "funding_per_year_pct": 3.31,
    "passed": true,
    "why": []
   },
@@ -4246,7 +4246,7 @@
     "lo": 10
    },
    "from": "2018-04-17",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 8.7,
    "trades": 58,
    "per_year": 6.7,
@@ -4263,9 +4263,9 @@
    },
    "half2": {
     "trades": 25,
-    "profit": -193
+    "profit": -192
    },
-   "split": "2022-08-19",
+   "split": "2022-08-20",
    "quarters": [
     -5,
     170,
@@ -4293,11 +4293,11 @@
    ],
    "last_year_pct": 0.2,
    "hold": {
-    "cagr": -7.47,
+    "cagr": -7.71,
     "max_dd": 96,
-    "final": 5096
+    "final": 4983
    },
-   "funding_per_year_pct": 3.34,
+   "funding_per_year_pct": 3.31,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -4318,13 +4318,13 @@
     "atr": 20
    },
    "from": "2019-01-16",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.9,
    "trades": 476,
    "per_year": 60,
    "final": 4576,
    "profit": -5424,
-   "cagr": -9.39,
+   "cagr": -9.38,
    "max_dd": 56.5,
    "win": 23,
    "ret_dd": -0.96,
@@ -4339,15 +4339,15 @@
    },
    "split": "2023-01-04",
    "quarters": [
-    -1292,
-    -2655,
+    -1379,
+    -2568,
     -961,
     -516
    ],
    "ohlc_path": {
     "years": 7.9,
     "trades": 413,
-    "per_year": 52.1,
+    "per_year": 52,
     "final": 9341,
     "profit": -659,
     "cagr": -0.86,
@@ -4376,11 +4376,11 @@
    ],
    "last_year_pct": -6.1,
    "hold": {
-    "cagr": 40.32,
+    "cagr": 39.93,
     "max_dd": 90.5,
-    "final": 146894
+    "final": 143874
    },
-   "funding_per_year_pct": 4.21,
+   "funding_per_year_pct": 4.2,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -4403,7 +4403,7 @@
     "atr": 20
    },
    "from": "2019-01-16",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.9,
    "trades": 857,
    "per_year": 108,
@@ -4424,8 +4424,8 @@
    },
    "split": "2023-01-04",
    "quarters": [
-    -2280,
-    -2796,
+    -2358,
+    -2718,
     -1676,
     -858
    ],
@@ -4446,7 +4446,7 @@
      "params": {
       "n": 150
      },
-     "cagr": -16.28,
+     "cagr": -16.27,
      "max_dd": 76.7,
      "profit": -7557
     },
@@ -4461,11 +4461,11 @@
    ],
    "last_year_pct": -19.2,
    "hold": {
-    "cagr": 40.32,
+    "cagr": 39.93,
     "max_dd": 90.5,
-    "final": 146894
+    "final": 143874
    },
-   "funding_per_year_pct": 4.21,
+   "funding_per_year_pct": 4.2,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -4489,7 +4489,7 @@
     "hold": 500
    },
    "from": "2019-01-16",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.9,
    "trades": 306,
    "per_year": 38.6,
@@ -4510,8 +4510,8 @@
    },
    "split": "2023-01-04",
    "quarters": [
-    -19,
-    -1437,
+    -65,
+    -1390,
     -86,
     114
    ],
@@ -4536,11 +4536,11 @@
    ],
    "last_year_pct": -0.1,
    "hold": {
-    "cagr": 40.32,
+    "cagr": 39.93,
     "max_dd": 90.5,
-    "final": 146894
+    "final": 143874
    },
-   "funding_per_year_pct": 4.21,
+   "funding_per_year_pct": 4.2,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -4562,10 +4562,10 @@
     "atr": 20
    },
    "from": "2019-01-16",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.9,
    "trades": 271,
-   "per_year": 34.2,
+   "per_year": 34.1,
    "final": 11434,
    "profit": 1434,
    "cagr": 1.7,
@@ -4604,18 +4604,18 @@
       "n": 70,
       "x": 25
      },
-     "cagr": 0.95,
+     "cagr": 0.92,
      "max_dd": 19.9,
-     "profit": 779
+     "profit": 755
     }
    ],
    "last_year_pct": 0.4,
    "hold": {
-    "cagr": 40.32,
+    "cagr": 39.93,
     "max_dd": 90.4,
-    "final": 146894
+    "final": 143874
    },
-   "funding_per_year_pct": 4.21,
+   "funding_per_year_pct": 4.2,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории"
@@ -4633,7 +4633,7 @@
     "s": 200
    },
    "from": "2019-01-16",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.9,
    "trades": 9,
    "per_year": 1.1,
@@ -4652,7 +4652,7 @@
     "trades": 6,
     "profit": -281
    },
-   "split": "2023-01-03",
+   "split": "2023-01-04",
    "quarters": [
     2419,
     -159,
@@ -4677,16 +4677,16 @@
      },
      "cagr": 1.34,
      "max_dd": 27.2,
-     "profit": 1110
+     "profit": 1111
     }
    ],
    "last_year_pct": -1.9,
    "hold": {
-    "cagr": 40.32,
+    "cagr": 39.94,
     "max_dd": 90.2,
-    "final": 146894
+    "final": 143874
    },
-   "funding_per_year_pct": 4.21,
+   "funding_per_year_pct": 4.2,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории",
@@ -4704,7 +4704,7 @@
     "s": 200
    },
    "from": "2019-01-16",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.9,
    "trades": 46,
    "per_year": 5.8,
@@ -4723,7 +4723,7 @@
     "trades": 26,
     "profit": 174
    },
-   "split": "2023-01-03",
+   "split": "2023-01-04",
    "quarters": [
     1458,
     -415,
@@ -4751,11 +4751,11 @@
    ],
    "last_year_pct": 0.7,
    "hold": {
-    "cagr": 40.32,
+    "cagr": 39.94,
     "max_dd": 90.2,
-    "final": 146894
+    "final": 143874
    },
-   "funding_per_year_pct": 4.21,
+   "funding_per_year_pct": 4.2,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории"
@@ -4772,7 +4772,7 @@
     "k": 30
    },
    "from": "2019-01-16",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.9,
    "trades": 109,
    "per_year": 13.7,
@@ -4791,7 +4791,7 @@
     "trades": 62,
     "profit": 965
    },
-   "split": "2023-01-03",
+   "split": "2023-01-04",
    "quarters": [
     1899,
     -526,
@@ -4819,11 +4819,11 @@
    ],
    "last_year_pct": -0.2,
    "hold": {
-    "cagr": 40.32,
+    "cagr": 39.94,
     "max_dd": 90.2,
-    "final": 146894
+    "final": 143874
    },
-   "funding_per_year_pct": 4.21,
+   "funding_per_year_pct": 4.2,
    "passed": false,
    "why": [
     "в минусе 1 из 4 четвертей истории"
@@ -4840,7 +4840,7 @@
     "lo": 10
    },
    "from": "2019-01-16",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.9,
    "trades": 44,
    "per_year": 5.5,
@@ -4859,7 +4859,7 @@
     "trades": 21,
     "profit": -65
    },
-   "split": "2023-01-03",
+   "split": "2023-01-04",
    "quarters": [
     -44,
     -16,
@@ -4882,16 +4882,16 @@
      },
      "cagr": -0.2,
      "max_dd": 2.7,
-     "profit": -156
+     "profit": -155
     }
    ],
    "last_year_pct": 0.4,
    "hold": {
-    "cagr": 40.32,
+    "cagr": 39.94,
     "max_dd": 90.2,
-    "final": 146894
+    "final": 143874
    },
-   "funding_per_year_pct": 4.21,
+   "funding_per_year_pct": 4.2,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -4913,16 +4913,16 @@
     "atr": 20
    },
    "from": "2019-07-05",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.5,
    "trades": 383,
    "per_year": 51.3,
-   "final": 6624,
-   "profit": -3376,
-   "cagr": -5.37,
+   "final": 6589,
+   "profit": -3411,
+   "cagr": -5.43,
    "max_dd": 46.8,
    "win": 26,
-   "ret_dd": -0.72,
+   "ret_dd": -0.73,
    "costs": 866,
    "half1": {
     "trades": 185,
@@ -4930,25 +4930,25 @@
    },
    "half2": {
     "trades": 198,
-    "profit": -2579
+    "profit": -2614
    },
    "split": "2023-03-30",
    "quarters": [
     1832,
     -2629,
     -2060,
-    -519
+    -554
    ],
    "ohlc_path": {
     "years": 7.5,
     "trades": 316,
     "per_year": 42.3,
-    "final": 17719,
-    "profit": 7719,
-    "cagr": 7.96,
+    "final": 17626,
+    "profit": 7626,
+    "cagr": 7.88,
     "max_dd": 19.9,
     "win": 35,
-    "ret_dd": 3.87,
+    "ret_dd": 3.83,
     "costs": 1303
    },
    "neighbours": [
@@ -4956,26 +4956,26 @@
      "params": {
       "n": 150
      },
-     "cagr": -5.96,
+     "cagr": -6.02,
      "max_dd": 49.2,
-     "profit": -3678
+     "profit": -3711
     },
     {
      "params": {
       "n": 250
      },
-     "cagr": -3.13,
+     "cagr": -3.19,
      "max_dd": 35.5,
-     "profit": -2112
+     "profit": -2153
     }
    ],
-   "last_year_pct": -9.5,
+   "last_year_pct": -10,
    "hold": {
-    "cagr": 38.52,
+    "cagr": 37.98,
     "max_dd": 94.3,
-    "final": 113971
+    "final": 110747
    },
-   "funding_per_year_pct": 3.75,
+   "funding_per_year_pct": 3.74,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -4998,13 +4998,13 @@
     "atr": 20
    },
    "from": "2019-07-05",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.5,
    "trades": 765,
    "per_year": 102.4,
-   "final": 3572,
-   "profit": -6428,
-   "cagr": -12.88,
+   "final": 3553,
+   "profit": -6447,
+   "cagr": -12.94,
    "max_dd": 67.1,
    "win": 25,
    "ret_dd": -0.96,
@@ -5015,25 +5015,25 @@
    },
    "half2": {
     "trades": 387,
-    "profit": -3156
+    "profit": -3175
    },
    "split": "2023-03-30",
    "quarters": [
     145,
     -3417,
     -2016,
-    -1140
+    -1159
    ],
    "ohlc_path": {
     "years": 7.5,
     "trades": 637,
     "per_year": 85.3,
-    "final": 18528,
-    "profit": 8528,
-    "cagr": 8.61,
+    "final": 18430,
+    "profit": 8430,
+    "cagr": 8.53,
     "max_dd": 14.8,
     "win": 33,
-    "ret_dd": 5.78,
+    "ret_dd": 5.71,
     "costs": 2356
    },
    "neighbours": [
@@ -5041,26 +5041,26 @@
      "params": {
       "n": 150
      },
-     "cagr": -13.99,
+     "cagr": -14.05,
      "max_dd": 68.8,
-     "profit": -6756
+     "profit": -6773
     },
     {
      "params": {
       "n": 250
      },
-     "cagr": -9.79,
+     "cagr": -9.85,
      "max_dd": 57,
-     "profit": -5367
+     "profit": -5392
     }
    ],
-   "last_year_pct": -24.9,
+   "last_year_pct": -25.3,
    "hold": {
-    "cagr": 38.52,
+    "cagr": 37.98,
     "max_dd": 94.3,
-    "final": 113971
+    "final": 110747
    },
-   "funding_per_year_pct": 3.75,
+   "funding_per_year_pct": 3.74,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -5084,16 +5084,16 @@
     "hold": 500
    },
    "from": "2019-07-05",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.5,
    "trades": 232,
    "per_year": 31.1,
-   "final": 13126,
-   "profit": 3126,
-   "cagr": 3.71,
+   "final": 13069,
+   "profit": 3069,
+   "cagr": 3.65,
    "max_dd": 18.2,
    "win": 32,
-   "ret_dd": 1.72,
+   "ret_dd": 1.69,
    "costs": 646,
    "half1": {
     "trades": 108,
@@ -5101,14 +5101,14 @@
    },
    "half2": {
     "trades": 124,
-    "profit": 216
+    "profit": 159
    },
    "split": "2023-03-30",
    "quarters": [
     3987,
     -1077,
     -354,
-    570
+    513
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -5116,26 +5116,26 @@
      "params": {
       "n": 150
      },
-     "cagr": 4.54,
+     "cagr": 4.48,
      "max_dd": 19.6,
-     "profit": 3931
+     "profit": 3870
     },
     {
      "params": {
       "n": 250
      },
-     "cagr": 4.42,
+     "cagr": 4.35,
      "max_dd": 9.9,
-     "profit": 3808
+     "profit": 3748
     }
    ],
-   "last_year_pct": 0.3,
+   "last_year_pct": -0.2,
    "hold": {
-    "cagr": 38.52,
+    "cagr": 37.98,
     "max_dd": 94.3,
-    "final": 113971
+    "final": 110747
    },
-   "funding_per_year_pct": 3.75,
+   "funding_per_year_pct": 3.74,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории"
@@ -5155,31 +5155,31 @@
     "atr": 20
    },
    "from": "2019-07-05",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.5,
-   "trades": 224,
-   "per_year": 30,
-   "final": 15796,
-   "profit": 5796,
-   "cagr": 6.31,
+   "trades": 225,
+   "per_year": 30.1,
+   "final": 15715,
+   "profit": 5715,
+   "cagr": 6.24,
    "max_dd": 17.8,
    "win": 28,
-   "ret_dd": 3.25,
-   "costs": 401,
+   "ret_dd": 3.2,
+   "costs": 402,
    "half1": {
     "trades": 104,
     "profit": 5878
    },
    "half2": {
-    "trades": 120,
-    "profit": -82
+    "trades": 121,
+    "profit": -163
    },
    "split": "2023-03-30",
    "quarters": [
     4849,
     1029,
     267,
-    -349
+    -430
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -5188,27 +5188,27 @@
       "n": 40,
       "x": 15
      },
-     "cagr": 9.88,
+     "cagr": 9.8,
      "max_dd": 17.8,
-     "profit": 10215
+     "profit": 10111
     },
     {
      "params": {
       "n": 70,
       "x": 25
      },
-     "cagr": 6.34,
+     "cagr": 6.26,
      "max_dd": 17.8,
-     "profit": 5823
+     "profit": 5742
     }
    ],
-   "last_year_pct": 1.7,
+   "last_year_pct": 1.2,
    "hold": {
-    "cagr": 38.53,
+    "cagr": 37.98,
     "max_dd": 94.1,
-    "final": 113971
+    "final": 110747
    },
-   "funding_per_year_pct": 3.75,
+   "funding_per_year_pct": 3.74,
    "passed": false,
    "why": [
     "в минусе 1 из 4 четвертей истории"
@@ -5226,30 +5226,30 @@
     "s": 200
    },
    "from": "2019-07-05",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.5,
    "trades": 8,
    "per_year": 1.1,
-   "final": 30276,
-   "profit": 20276,
+   "final": 30277,
+   "profit": 20277,
    "cagr": 15.99,
    "max_dd": 65.3,
    "win": 38,
    "ret_dd": 3.1,
-   "costs": 608,
+   "costs": 607,
    "half1": {
     "trades": 4,
-    "profit": 20310
+    "profit": 20311
    },
    "half2": {
     "trades": 4,
     "profit": -34
    },
-   "split": "2023-03-29",
+   "split": "2023-03-30",
    "quarters": [
-    20365,
+    20366,
     -56,
-    461,
+    462,
     -495
    ],
    "ohlc_path": null,
@@ -5259,27 +5259,27 @@
       "f": 40,
       "s": 160
      },
-     "cagr": 14.57,
+     "cagr": 14.56,
      "max_dd": 66.1,
-     "profit": 17605
+     "profit": 17606
     },
     {
      "params": {
       "f": 60,
       "s": 240
      },
-     "cagr": 16.48,
+     "cagr": 16.47,
      "max_dd": 66.3,
-     "profit": 21228
+     "profit": 21229
     }
    ],
    "last_year_pct": -0.8,
    "hold": {
-    "cagr": 38.53,
+    "cagr": 37.98,
     "max_dd": 93.6,
-    "final": 113971
+    "final": 110747
    },
-   "funding_per_year_pct": 3.75,
+   "funding_per_year_pct": 3.74,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории",
@@ -5297,28 +5297,28 @@
     "s": 200
    },
    "from": "2019-07-05",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.5,
    "trades": 35,
    "per_year": 4.7,
-   "final": 41695,
-   "profit": 31695,
+   "final": 41697,
+   "profit": 31697,
    "cagr": 21.07,
    "max_dd": 71.4,
    "win": 17,
    "ret_dd": 4.44,
-   "costs": 982,
+   "costs": 980,
    "half1": {
     "trades": 16,
-    "profit": 31071
+    "profit": 31072
    },
    "half2": {
     "trades": 19,
     "profit": 625
    },
-   "split": "2023-03-29",
+   "split": "2023-03-30",
    "quarters": [
-    31507,
+    31508,
     -436,
     1759,
     -1134
@@ -5329,26 +5329,26 @@
      "params": {
       "s": 150
      },
-     "cagr": 22.06,
+     "cagr": 22.05,
      "max_dd": 70.7,
-     "profit": 34301
+     "profit": 34303
     },
     {
      "params": {
       "s": 250
      },
-     "cagr": 28.15,
+     "cagr": 28.14,
      "max_dd": 72.4,
-     "profit": 53730
+     "profit": 53734
     }
    ],
    "last_year_pct": -1.6,
    "hold": {
-    "cagr": 38.53,
+    "cagr": 37.98,
     "max_dd": 93.6,
-    "final": 113971
+    "final": 110747
    },
-   "funding_per_year_pct": 3.75,
+   "funding_per_year_pct": 3.74,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории",
@@ -5366,26 +5366,26 @@
     "k": 30
    },
    "from": "2019-07-05",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.5,
    "trades": 99,
    "per_year": 13.3,
    "final": 33020,
    "profit": 23020,
-   "cagr": 17.35,
+   "cagr": 17.34,
    "max_dd": 28.2,
    "win": 32,
    "ret_dd": 8.15,
-   "costs": 418,
+   "costs": 417,
    "half1": {
     "trades": 43,
-    "profit": 18177
+    "profit": 18178
    },
    "half2": {
     "trades": 56,
-    "profit": 4842
+    "profit": 4843
    },
-   "split": "2023-03-29",
+   "split": "2023-03-30",
    "quarters": [
     18063,
     114,
@@ -5406,18 +5406,18 @@
      "params": {
       "k": 60
      },
-     "cagr": 11.82,
+     "cagr": 11.81,
      "max_dd": 24.4,
-     "profit": 13021
+     "profit": 13022
     }
    ],
    "last_year_pct": -1.2,
    "hold": {
-    "cagr": 38.53,
+    "cagr": 37.98,
     "max_dd": 93.6,
-    "final": 113971
+    "final": 110747
    },
-   "funding_per_year_pct": 3.75,
+   "funding_per_year_pct": 3.74,
    "passed": false,
    "why": [
     "в минусе 1 из 4 четвертей истории"
@@ -5434,7 +5434,7 @@
     "lo": 10
    },
    "from": "2019-07-05",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 7.5,
    "trades": 52,
    "per_year": 7,
@@ -5453,7 +5453,7 @@
     "trades": 21,
     "profit": 23
    },
-   "split": "2023-03-29",
+   "split": "2023-03-30",
    "quarters": [
     848,
     -115,
@@ -5476,16 +5476,16 @@
      },
      "cagr": 1.05,
      "max_dd": 1.8,
-     "profit": 810
+     "profit": 811
     }
    ],
    "last_year_pct": 0,
    "hold": {
-    "cagr": 38.53,
+    "cagr": 37.98,
     "max_dd": 93.6,
-    "final": 113971
+    "final": 110747
    },
-   "funding_per_year_pct": 3.75,
+   "funding_per_year_pct": 3.74,
    "passed": false,
    "why": [
     "в минусе 2 из 4 четвертей истории"
@@ -5505,13 +5505,13 @@
     "atr": 20
    },
    "from": "2020-08-11",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.4,
    "trades": 379,
    "per_year": 59.5,
-   "final": 6673,
-   "profit": -3327,
-   "cagr": -6.16,
+   "final": 6667,
+   "profit": -3333,
+   "cagr": -6.17,
    "max_dd": 40.3,
    "win": 27,
    "ret_dd": -0.83,
@@ -5522,25 +5522,25 @@
    },
    "half2": {
     "trades": 170,
-    "profit": 79
+    "profit": 72
    },
-   "split": "2023-10-17",
+   "split": "2023-10-18",
    "quarters": [
     -1253,
     -2153,
     213,
-    -134
+    -141
    ],
    "ohlc_path": {
     "years": 6.4,
     "trades": 317,
     "per_year": 49.8,
-    "final": 13006,
-    "profit": 3006,
-    "cagr": 4.22,
+    "final": 12993,
+    "profit": 2993,
+    "cagr": 4.2,
     "max_dd": 11.2,
     "win": 34,
-    "ret_dd": 2.69,
+    "ret_dd": 2.68,
     "costs": 759
    },
    "neighbours": [
@@ -5548,24 +5548,24 @@
      "params": {
       "n": 150
      },
-     "cagr": -6.26,
+     "cagr": -6.27,
      "max_dd": 39.3,
-     "profit": -3374
+     "profit": -3380
     },
     {
      "params": {
       "n": 250
      },
-     "cagr": -4.87,
+     "cagr": -4.88,
      "max_dd": 37.1,
-     "profit": -2723
+     "profit": -2730
     }
    ],
-   "last_year_pct": 1.4,
+   "last_year_pct": 1.3,
    "hold": {
-    "cagr": 61.54,
+    "cagr": 61.01,
     "max_dd": 96.8,
-    "final": 211647
+    "final": 207548
    },
    "funding_per_year_pct": 1.2,
    "passed": false,
@@ -5590,13 +5590,13 @@
     "atr": 20
    },
    "from": "2020-08-11",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.4,
    "trades": 690,
    "per_year": 108.4,
-   "final": 4850,
-   "profit": -5150,
-   "cagr": -10.75,
+   "final": 4846,
+   "profit": -5154,
+   "cagr": -10.76,
    "max_dd": 54.6,
    "win": 27,
    "ret_dd": -0.94,
@@ -5607,25 +5607,25 @@
    },
    "half2": {
     "trades": 316,
-    "profit": -606
+    "profit": -611
    },
-   "split": "2023-10-17",
+   "split": "2023-10-18",
    "quarters": [
     -2666,
     -1878,
     -468,
-    -137
+    -142
    ],
    "ohlc_path": {
     "years": 6.4,
     "trades": 596,
     "per_year": 93.6,
-    "final": 12958,
-    "profit": 2958,
-    "cagr": 4.16,
+    "final": 12945,
+    "profit": 2945,
+    "cagr": 4.14,
     "max_dd": 11.9,
     "win": 33,
-    "ret_dd": 2.49,
+    "ret_dd": 2.48,
     "costs": 1361
    },
    "neighbours": [
@@ -5633,24 +5633,24 @@
      "params": {
       "n": 150
      },
-     "cagr": -11.52,
+     "cagr": -11.53,
      "max_dd": 55.7,
-     "profit": -5412
+     "profit": -5417
     },
     {
      "params": {
       "n": 250
      },
-     "cagr": -9.34,
+     "cagr": -9.35,
      "max_dd": 52.7,
-     "profit": -4641
+     "profit": -4646
     }
    ],
-   "last_year_pct": 0.6,
+   "last_year_pct": 0.5,
    "hold": {
-    "cagr": 61.54,
+    "cagr": 61.01,
     "max_dd": 96.8,
-    "final": 211647
+    "final": 207548
    },
    "funding_per_year_pct": 1.2,
    "passed": false,
@@ -5676,13 +5676,13 @@
     "hold": 500
    },
    "from": "2020-08-11",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.4,
    "trades": 251,
    "per_year": 39.4,
-   "final": 11310,
-   "profit": 1310,
-   "cagr": 1.95,
+   "final": 11300,
+   "profit": 1300,
+   "cagr": 1.94,
    "max_dd": 15.2,
    "win": 33,
    "ret_dd": 0.86,
@@ -5693,14 +5693,14 @@
    },
    "half2": {
     "trades": 122,
-    "profit": 1496
+    "profit": 1486
    },
-   "split": "2023-10-17",
+   "split": "2023-10-18",
    "quarters": [
     100,
     -287,
     1008,
-    488
+    478
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -5708,24 +5708,24 @@
      "params": {
       "n": 150
      },
-     "cagr": 2.97,
+     "cagr": 2.95,
      "max_dd": 14.2,
-     "profit": 2044
+     "profit": 2034
     },
     {
      "params": {
       "n": 250
      },
-     "cagr": 2.71,
+     "cagr": 2.69,
      "max_dd": 12.5,
-     "profit": 1855
+     "profit": 1845
     }
    ],
-   "last_year_pct": 7.1,
+   "last_year_pct": 7,
    "hold": {
-    "cagr": 61.54,
+    "cagr": 61.01,
     "max_dd": 96.8,
-    "final": 211647
+    "final": 207548
    },
    "funding_per_year_pct": 1.2,
    "passed": false,
@@ -5747,13 +5747,13 @@
     "atr": 20
    },
    "from": "2020-08-11",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.4,
    "trades": 206,
    "per_year": 32.4,
    "final": 15114,
    "profit": 5114,
-   "cagr": 6.71,
+   "cagr": 6.7,
    "max_dd": 8.2,
    "win": 32,
    "ret_dd": 6.23,
@@ -5766,7 +5766,7 @@
     "trades": 98,
     "profit": 3444
    },
-   "split": "2023-10-17",
+   "split": "2023-10-18",
    "quarters": [
     1509,
     161,
@@ -5796,9 +5796,9 @@
    ],
    "last_year_pct": 8.3,
    "hold": {
-    "cagr": 61.54,
+    "cagr": 61.01,
     "max_dd": 96.6,
-    "final": 211647
+    "final": 207548
    },
    "funding_per_year_pct": 1.2,
    "passed": true,
@@ -5816,7 +5816,7 @@
     "s": 200
    },
    "from": "2020-08-11",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.4,
    "trades": 7,
    "per_year": 1.1,
@@ -5849,9 +5849,9 @@
       "f": 40,
       "s": 160
      },
-     "cagr": 11.01,
+     "cagr": 11,
      "max_dd": 26.7,
-     "profit": 9434
+     "profit": 9435
     },
     {
      "params": {
@@ -5865,9 +5865,9 @@
    ],
    "last_year_pct": -1.5,
    "hold": {
-    "cagr": 61.56,
+    "cagr": 61.03,
     "max_dd": 96.3,
-    "final": 211647
+    "final": 207548
    },
    "funding_per_year_pct": 1.2,
    "passed": false,
@@ -5886,7 +5886,7 @@
     "s": 200
    },
    "from": "2020-08-11",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.4,
    "trades": 22,
    "per_year": 3.5,
@@ -5933,9 +5933,9 @@
    ],
    "last_year_pct": 0.1,
    "hold": {
-    "cagr": 61.56,
+    "cagr": 61.03,
     "max_dd": 96.3,
-    "final": 211647
+    "final": 207548
    },
    "funding_per_year_pct": 1.2,
    "passed": false,
@@ -5954,7 +5954,7 @@
     "k": 30
    },
    "from": "2020-08-11",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.4,
    "trades": 79,
    "per_year": 12.4,
@@ -5988,7 +5988,7 @@
      },
      "cagr": 6.49,
      "max_dd": 7.2,
-     "profit": 4923
+     "profit": 4924
     },
     {
      "params": {
@@ -6001,9 +6001,9 @@
    ],
    "last_year_pct": 0.9,
    "hold": {
-    "cagr": 61.56,
+    "cagr": 61.03,
     "max_dd": 96.3,
-    "final": 211647
+    "final": 207548
    },
    "funding_per_year_pct": 1.2,
    "passed": true,
@@ -6020,7 +6020,7 @@
     "lo": 10
    },
    "from": "2020-08-11",
-   "to": "2026-12-22",
+   "to": "2026-12-23",
    "years": 6.4,
    "trades": 47,
    "per_year": 7.4,
@@ -6067,9 +6067,9 @@
    ],
    "last_year_pct": -0.1,
    "hold": {
-    "cagr": 61.56,
+    "cagr": 61.03,
     "max_dd": 96.3,
-    "final": 211647
+    "final": 207548
    },
    "funding_per_year_pct": 1.2,
    "passed": false,
@@ -6092,8 +6092,8 @@
     "atr": 20
    },
    "from": "2020-09-22",
-   "to": "2026-12-22",
-   "years": 6.2,
+   "to": "2026-12-23",
+   "years": 6.3,
    "trades": 327,
    "per_year": 52.3,
    "final": 6997,
@@ -6111,7 +6111,7 @@
     "trades": 151,
     "profit": -316
    },
-   "split": "2023-11-07",
+   "split": "2023-11-08",
    "quarters": [
     -1667,
     -1020,
@@ -6119,7 +6119,7 @@
     -1118
    ],
    "ohlc_path": {
-    "years": 6.2,
+    "years": 6.3,
     "trades": 285,
     "per_year": 45.6,
     "final": 11799,
@@ -6150,9 +6150,9 @@
    ],
    "last_year_pct": -10,
    "hold": {
-    "cagr": 36.01,
+    "cagr": 36.11,
     "max_dd": 96.5,
-    "final": 68368
+    "final": 68744
    },
    "funding_per_year_pct": 1.84,
    "passed": false,
@@ -6177,13 +6177,13 @@
     "atr": 20
    },
    "from": "2020-09-22",
-   "to": "2026-12-22",
-   "years": 6.2,
+   "to": "2026-12-23",
+   "years": 6.3,
    "trades": 656,
-   "per_year": 105,
+   "per_year": 104.9,
    "final": 4931,
    "profit": -5069,
-   "cagr": -10.7,
+   "cagr": -10.69,
    "max_dd": 52.2,
    "win": 26,
    "ret_dd": -0.97,
@@ -6196,7 +6196,7 @@
     "trades": 333,
     "profit": -2231
    },
-   "split": "2023-11-07",
+   "split": "2023-11-08",
    "quarters": [
     -1529,
     -1308,
@@ -6204,9 +6204,9 @@
     -2069
    ],
    "ohlc_path": {
-    "years": 6.2,
+    "years": 6.3,
     "trades": 566,
-    "per_year": 90.6,
+    "per_year": 90.5,
     "final": 13086,
     "profit": 3086,
     "cagr": 4.4,
@@ -6235,9 +6235,9 @@
    ],
    "last_year_pct": -19.7,
    "hold": {
-    "cagr": 36.01,
+    "cagr": 36.11,
     "max_dd": 96.5,
-    "final": 68368
+    "final": 68744
    },
    "funding_per_year_pct": 1.84,
    "passed": false,
@@ -6263,8 +6263,8 @@
     "hold": 500
    },
    "from": "2020-09-22",
-   "to": "2026-12-22",
-   "years": 6.2,
+   "to": "2026-12-23",
+   "years": 6.3,
    "trades": 223,
    "per_year": 35.7,
    "final": 10581,
@@ -6282,7 +6282,7 @@
     "trades": 103,
     "profit": 1190
    },
-   "split": "2023-11-07",
+   "split": "2023-11-08",
    "quarters": [
     -395,
     -214,
@@ -6310,9 +6310,9 @@
    ],
    "last_year_pct": -2.6,
    "hold": {
-    "cagr": 36.01,
+    "cagr": 36.11,
     "max_dd": 96.5,
-    "final": 68368
+    "final": 68744
    },
    "funding_per_year_pct": 1.84,
    "passed": false,
@@ -6335,8 +6335,8 @@
     "atr": 20
    },
    "from": "2020-09-22",
-   "to": "2026-12-22",
-   "years": 6.2,
+   "to": "2026-12-23",
+   "years": 6.3,
    "trades": 205,
    "per_year": 32.8,
    "final": 16891,
@@ -6354,7 +6354,7 @@
     "trades": 107,
     "profit": 780
    },
-   "split": "2023-11-07",
+   "split": "2023-11-08",
    "quarters": [
     3050,
     3061,
@@ -6377,16 +6377,16 @@
       "n": 70,
       "x": 25
      },
-     "cagr": 8.38,
+     "cagr": 8.37,
      "max_dd": 9.7,
      "profit": 6531
     }
    ],
    "last_year_pct": -2.5,
    "hold": {
-    "cagr": 36.01,
+    "cagr": 36.12,
     "max_dd": 96.3,
-    "final": 68368
+    "final": 68744
    },
    "funding_per_year_pct": 1.84,
    "passed": true,
@@ -6404,8 +6404,8 @@
     "s": 200
    },
    "from": "2020-09-22",
-   "to": "2026-12-22",
-   "years": 6.2,
+   "to": "2026-12-23",
+   "years": 6.3,
    "trades": 7,
    "per_year": 1.1,
    "final": 9677,
@@ -6453,9 +6453,9 @@
    ],
    "last_year_pct": -1.7,
    "hold": {
-    "cagr": 36.03,
+    "cagr": 36.13,
     "max_dd": 96,
-    "final": 68368
+    "final": 68744
    },
    "funding_per_year_pct": 1.84,
    "passed": false,
@@ -6476,8 +6476,8 @@
     "s": 200
    },
    "from": "2020-09-22",
-   "to": "2026-12-22",
-   "years": 6.2,
+   "to": "2026-12-23",
+   "years": 6.3,
    "trades": 31,
    "per_year": 5,
    "final": 10570,
@@ -6488,18 +6488,18 @@
    "ret_dd": 0.5,
    "costs": 42,
    "half1": {
-    "trades": 17,
-    "profit": 177
+    "trades": 18,
+    "profit": 894
    },
    "half2": {
-    "trades": 14,
-    "profit": 393
+    "trades": 13,
+    "profit": -324
    },
    "split": "2023-11-07",
    "quarters": [
     301,
-    -124,
-    621,
+    593,
+    -96,
     -228
    ],
    "ohlc_path": null,
@@ -6516,16 +6516,16 @@
      "params": {
       "s": 250
      },
-     "cagr": 0.97,
+     "cagr": 0.96,
      "max_dd": 10.6,
      "profit": 618
     }
    ],
    "last_year_pct": -0.9,
    "hold": {
-    "cagr": 36.03,
+    "cagr": 36.13,
     "max_dd": 96,
-    "final": 68368
+    "final": 68744
    },
    "funding_per_year_pct": 1.84,
    "passed": false,
@@ -6544,8 +6544,8 @@
     "k": 30
    },
    "from": "2020-09-22",
-   "to": "2026-12-22",
-   "years": 6.2,
+   "to": "2026-12-23",
+   "years": 6.3,
    "trades": 92,
    "per_year": 14.7,
    "final": 13972,
@@ -6591,9 +6591,9 @@
    ],
    "last_year_pct": -0.6,
    "hold": {
-    "cagr": 36.03,
+    "cagr": 36.13,
     "max_dd": 96,
-    "final": 68368
+    "final": 68744
    },
    "funding_per_year_pct": 1.84,
    "passed": false,
@@ -6612,8 +6612,8 @@
     "lo": 10
    },
    "from": "2020-09-22",
-   "to": "2026-12-22",
-   "years": 6.2,
+   "to": "2026-12-23",
+   "years": 6.3,
    "trades": 31,
    "per_year": 5,
    "final": 9985,
@@ -6659,9 +6659,9 @@
    ],
    "last_year_pct": 0.2,
    "hold": {
-    "cagr": 36.03,
+    "cagr": 36.13,
     "max_dd": 96,
-    "final": 68368
+    "final": 68744
    },
    "funding_per_year_pct": 1.84,
    "passed": false,
@@ -6685,13 +6685,13 @@
     "atr": 20
    },
    "from": "2026-03-09",
-   "to": "2026-12-23",
+   "to": "2026-12-24",
    "years": 0.8,
    "trades": 35,
-   "per_year": 44.2,
+   "per_year": 44.1,
    "final": 8971,
    "profit": -1029,
-   "cagr": -12.82,
+   "cagr": -12.77,
    "max_dd": 11,
    "win": 20,
    "ret_dd": -0.93,
@@ -6704,20 +6704,20 @@
     "trades": 19,
     "profit": -351
    },
-   "split": "2026-07-31",
+   "split": "2026-08-01",
    "quarters": [
     -439,
     -240,
-    73,
-    -423
+    -12,
+    -339
    ],
    "ohlc_path": {
     "years": 0.8,
     "trades": 31,
-    "per_year": 39.2,
+    "per_year": 39,
     "final": 9344,
     "profit": -656,
-    "cagr": -8.22,
+    "cagr": -8.19,
     "max_dd": 7.4,
     "win": 23,
     "ret_dd": -0.89,
@@ -6728,7 +6728,7 @@
      "params": {
       "n": 150
      },
-     "cagr": -15.48,
+     "cagr": -15.43,
      "max_dd": 13.2,
      "profit": -1247
     },
@@ -6736,22 +6736,22 @@
      "params": {
       "n": 250
      },
-     "cagr": -8.65,
+     "cagr": -8.62,
      "max_dd": 7.5,
      "profit": -691
     }
    ],
    "last_year_pct": -10.3,
    "hold": {
-    "cagr": -34.85,
+    "cagr": -33.7,
     "max_dd": 33.9,
-    "final": 7123
+    "final": 7214
    },
-   "funding_per_year_pct": 4.91,
+   "funding_per_year_pct": 4.9,
    "passed": false,
    "why": [
     "в минусе после комиссий",
-    "в минусе 3 из 4 четвертей истории",
+    "в минусе 4 из 4 четвертей истории",
     "соседние параметры в минусе (2 из 2)"
    ]
   },
@@ -6769,13 +6769,13 @@
     "atr": 20
    },
    "from": "2026-03-09",
-   "to": "2026-12-23",
+   "to": "2026-12-24",
    "years": 0.8,
    "trades": 96,
-   "per_year": 121.3,
+   "per_year": 120.8,
    "final": 8109,
    "profit": -1891,
-   "cagr": -23.26,
+   "cagr": -23.19,
    "max_dd": 23.2,
    "win": 23,
    "ret_dd": -0.82,
@@ -6788,20 +6788,20 @@
     "trades": 49,
     "profit": -861
    },
-   "split": "2026-07-31",
+   "split": "2026-08-01",
    "quarters": [
     -400,
     -629,
-    -475,
-    -386
+    -552,
+    -310
    ],
    "ohlc_path": {
     "years": 0.8,
     "trades": 80,
-    "per_year": 101,
+    "per_year": 100.7,
     "final": 9674,
     "profit": -326,
-    "cagr": -4.09,
+    "cagr": -4.08,
     "max_dd": 9.8,
     "win": 29,
     "ret_dd": -0.33,
@@ -6812,7 +6812,7 @@
      "params": {
       "n": 150
      },
-     "cagr": -29.28,
+     "cagr": -29.2,
      "max_dd": 27.2,
      "profit": -2399
     },
@@ -6820,18 +6820,18 @@
      "params": {
       "n": 250
      },
-     "cagr": -23.74,
+     "cagr": -23.67,
      "max_dd": 19.4,
      "profit": -1931
     }
    ],
    "last_year_pct": -18.9,
    "hold": {
-    "cagr": -34.85,
+    "cagr": -33.7,
     "max_dd": 33.9,
-    "final": 7123
+    "final": 7214
    },
-   "funding_per_year_pct": 4.91,
+   "funding_per_year_pct": 4.9,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -6854,13 +6854,13 @@
     "hold": 500
    },
    "from": "2026-03-09",
-   "to": "2026-12-23",
+   "to": "2026-12-24",
    "years": 0.8,
    "trades": 24,
-   "per_year": 30.3,
+   "per_year": 30.2,
    "final": 9455,
    "profit": -545,
-   "cagr": -6.83,
+   "cagr": -6.81,
    "max_dd": 6,
    "win": 21,
    "ret_dd": -0.91,
@@ -6873,12 +6873,12 @@
     "trades": 14,
     "profit": -211
    },
-   "split": "2026-07-31",
+   "split": "2026-08-01",
    "quarters": [
     -302,
     -32,
-    66,
-    -277
+    26,
+    -237
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -6886,7 +6886,7 @@
      "params": {
       "n": 150
      },
-     "cagr": -4.73,
+     "cagr": -4.72,
      "max_dd": 4.5,
      "profit": -377
     },
@@ -6894,18 +6894,18 @@
      "params": {
       "n": 250
      },
-     "cagr": -4.94,
+     "cagr": -4.93,
      "max_dd": 5,
      "profit": -393
     }
    ],
-   "last_year_pct": -5.5,
+   "last_year_pct": -5.4,
    "hold": {
-    "cagr": -34.85,
+    "cagr": -33.7,
     "max_dd": 33.9,
-    "final": 7123
+    "final": 7214
    },
-   "funding_per_year_pct": 4.91,
+   "funding_per_year_pct": 4.9,
    "passed": false,
    "why": [
     "в минусе после комиссий",
@@ -6928,16 +6928,16 @@
     "atr": 20
    },
    "from": "2026-03-09",
-   "to": "2026-12-23",
+   "to": "2026-12-24",
    "years": 0.8,
    "trades": 28,
-   "per_year": 35.4,
-   "final": 9723,
-   "profit": -277,
-   "cagr": -3.49,
-   "max_dd": 7.5,
+   "per_year": 35.2,
+   "final": 9693,
+   "profit": -307,
+   "cagr": -3.85,
+   "max_dd": 7.9,
    "win": 25,
-   "ret_dd": -0.37,
+   "ret_dd": -0.39,
    "costs": 85,
    "half1": {
     "trades": 13,
@@ -6945,14 +6945,14 @@
    },
    "half2": {
     "trades": 15,
-    "profit": -71
+    "profit": -101
    },
-   "split": "2026-07-31",
+   "split": "2026-08-01",
    "quarters": [
     10,
     -216,
     178,
-    -249
+    -279
    ],
    "ohlc_path": null,
    "neighbours": [
@@ -6961,27 +6961,27 @@
       "n": 40,
       "x": 15
      },
-     "cagr": 2.27,
+     "cagr": 1.87,
      "max_dd": 5.6,
-     "profit": 179
+     "profit": 148
     },
     {
      "params": {
       "n": 70,
       "x": 25
      },
-     "cagr": -6.44,
-     "max_dd": 6.3,
-     "profit": -514
+     "cagr": -6.78,
+     "max_dd": 6.5,
+     "profit": -542
     }
    ],
-   "last_year_pct": -2.7,
+   "last_year_pct": -3.1,
    "hold": {
-    "cagr": -34.85,
+    "cagr": -33.7,
     "max_dd": 33.9,
-    "final": 7123
+    "final": 7214
    },
-   "funding_per_year_pct": 4.91,
+   "funding_per_year_pct": 4.9,
    "passed": false,
    "why": [
     "в минусе после комиссий",
