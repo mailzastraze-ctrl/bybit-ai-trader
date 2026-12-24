@@ -19,7 +19,6 @@
 - Codex, 2026-12-14 07:31 Oslo — аудит Bybit Demo и проверка новых лабораторных прогонов; исследование 15m/30m без торговых изменений.
 
 
-- Codex, 2026-12-24 17:24 Oslo — сетки NVDAUSDT и экзамен в research/nvda-grid-v1.
 
 ## Правила, чтобы не мешать друг другу
 1. **Чужие ветки и PR не трогать.** Claude не пушит в `codex/*` и не мёржит / не закрывает PR ChatGPT; ChatGPT не
@@ -69,6 +68,8 @@
    позицию» как страховка поверх стопа бота — следующий шаг (проверить на демо поведение Bybit и учёт таких выходов).
 
 ## Журнал
+
+- 2026-12-24 17:50 Oslo — Codex — [PR #222](https://github.com/mailzastraze-ctrl/bybit-ai-trader/pull/222), `21b1adc`, [CI 3/3](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51627729900). Проведён исторический экзамен сеток NVDAUSDT и ограниченного мартингейла на 107 сессиях Bybit. Сетка с ожиданием отскока получила +0,62% в стрессе V, одиночный вход +0,97%. В поправку включены 24 конфигурации. PBO 90,08%, допусков 0. Код, журнал и оба протокола сохранены в `research/nvda-grid-v1/`.
 
 - 2026-12-24 17:31 Oslo — Codex — [#219](https://github.com/mailzastraze-ctrl/bybit-ai-trader/pull/219) `30c4789`, [CI 3/3 на main](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51623910875). Изоляция окон Intraday, точный SPA выбранного рецепта, калибровка G1 и восстановление полной загрузки восьми шардов. 11 контрактов закрылись до анализируемого окна. [#220](https://github.com/mailzastraze-ctrl/bybit-ai-trader/pull/220) `91588fb`, [CI 3/3](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51622910654). OI и парная ротация после общего рыночного шока, восемь рецептов, 0 допусков. [#221](https://github.com/mailzastraze-ctrl/bybit-ai-trader/pull/221) `439f5d0`, [CI 3/3](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51624726053). Межконтрактный фандинг BTC и ETH, максимум V 5,99 б.п. за неделю при базовых расходах 15 б.п., 0 входов. Манифест Demo и протокол 84-дневной тени сверены, Railway online. Широкий пересчёт Intraday ожидает штатного задания. Отметка этой сессии снята.
 
