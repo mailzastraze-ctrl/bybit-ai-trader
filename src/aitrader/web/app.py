@@ -112,7 +112,13 @@ def demo_book(man: Manifest, positions: list[dict] | None, up: bool, equity: flo
 
 @app.get("/", dependencies=[Depends(auth)])
 def home() -> Response:
-    """Control room (primary screen); the 3D office lives at /hq."""
+    """The primary control room."""
+    return FileResponse(STATIC / "desk.html", headers={"Cache-Control": "no-store"})
+
+
+@app.get("/control-classic", dependencies=[Depends(auth)])
+def classic_control() -> Response:
+    """Detailed reports and operator diagnostics."""
     return FileResponse(STATIC / "control.html", headers={"Cache-Control": "no-store"})
 
 
@@ -125,7 +131,7 @@ def hq_page() -> FileResponse:
 def terminal() -> Response:
     """Old page – everything now lives in the one control room."""
     from fastapi.responses import RedirectResponse
-    return RedirectResponse("/#overview", status_code=307)
+    return RedirectResponse("/#demo", status_code=307)
 
 
 @app.get("/api/overview", dependencies=[Depends(auth)])
@@ -261,7 +267,15 @@ def explorer_detail(sid: str) -> dict:
 def strategy_names() -> dict:
     """Code (name) and method of every strategy id that can appear on a page."""
     from aitrader.web import names
-    return names.names(reg())
+    from aitrader.web.demo import describe_recipe
+
+    labels = names.names(reg())
+    approvals = demo_approvals.snapshot(S.config_dir)
+    for pair, records in (approvals or {}).get("coins", {}).items():
+        for record in records:
+            label = labels.setdefault(record["id"], {})
+            label.setdefault("by_pair", {})[pair] = {"recipe": describe_recipe(record), "tf": record.get("timeframe")}
+    return labels
 
 
 def _life():

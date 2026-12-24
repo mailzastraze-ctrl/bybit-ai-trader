@@ -2,6 +2,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json
 from datetime import datetime, timezone
+from check_desk import check as check_desk
 root=Path('src/aitrader/web/static')
 compact=json.loads(Path('research/shadow-book/compact.json').read_text())
 state=Path('research/shadow-book/state.json').read_text()
@@ -132,4 +133,5 @@ with sync_playwright() as p:
   print(width, 'PASS','page errors:',errs[:5])
   assert not errs, errs
   context.close()
+ check_desk(browser)
  browser.close()

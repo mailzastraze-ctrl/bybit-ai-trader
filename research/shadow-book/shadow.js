@@ -40,7 +40,8 @@ function retain(row, key) {
   const old = previous.get(key); if (!old) return;
   const r = old.row;
   if (r.last_good) row.last_good = r.last_good;
-  else if (r.fwd) row.last_good = {end:r.through || old.end, fwd:r.fwd, trades:r.trades || [], trade_history:r.trade_history || [], status:r.status, nominated:r.nominated};
+  else if (r.fwd) row.last_good = {end:r.through || old.end, fwd:r.fwd, trades:r.trades || [], trade_history:r.trade_history || [],
+    equity_curve:r.equity_curve, status:r.status, nominated:r.nominated};
 }
 const WALLET = new Set(['A', 'B', 'C']);   // groups that also trade as one wallet with equal shares
 // The nomination rule, fixed 15.12.2026 before any record of group D (docs/PIPELINE.md). A recipe with a history rule is
@@ -333,6 +334,8 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
       } else {
         const sim = simulate([{...x, first: Math.max(x.first, start)}], {start, end, capital: 1000});
         row.fwd = stats(sim);
+        row.equity_curve = sim.trades.length ? daily(sim) : [[sim.start, 0]];
+        if (row.equity_curve.at(-1)[0] !== sim.end) row.equity_curve.push([sim.end, row.fwd.ret]);
         row.trades = sim.trades.map((t) => [t.entry, t.exit, t.dir, r2(t.ret), t.reason]);
         row.trade_history = sim.trades.filter(t => t.reason !== 'end');
         row.open_position = sim.trades.find(t => t.reason === 'end') || null;
@@ -347,13 +350,14 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
         // The exchange settles open positions at its index-based price, not
         // this contract candle. Never count the mark as a closed trade.
         row.last_good = {end:row.through, fwd:row.fwd, trades:row.trades,
-          trade_history:row.trade_history, open_position:row.open_position || null,
+          trade_history:row.trade_history, equity_curve:row.equity_curve, open_position:row.open_position || null,
           status:'архив: делистинг'};
         row.terminal.complete = true;
         row.terminal.settlement_pending = Boolean(row.fwd.open);
         row.error = 'contract delisted; archived through final tradable interval';
         row.status = 'архив: делистинг';
         delete row.fwd; delete row.trades; delete row.trade_history;
+        delete row.equity_curve;
         delete row.open_position; delete row.execution; delete row.nominated; delete row.forward_only;
         delete row.rule; delete row.judgement;
         pooled.delete(key); series.delete(key);
@@ -380,6 +384,7 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
       if (terminal) row.error = 'terminal archive incomplete: ' + row.error;
       errors.push({pair, id: c.id, error:row.error});
       delete row.fwd; delete row.status; delete row.nominated;
+      delete row.equity_curve;
       retain(row, key);
       if (terminal) row.status = 'архив: делистинг';
     }
