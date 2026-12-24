@@ -22,6 +22,7 @@ function signalsOf(d, g) {
 
 function bt(d, sg, g, w, opt = {}) {
   const st = G.settings(g, d, opt.stress);
+  if (d._settlementExecution) return require('./native-execution.js').backtest(d, sg, st, w, !!opt.equity);
   const b = E.backtest(d, sg, st, { from: w[0], to: w[1], fundBar: d._fund, equity: !!opt.equity });
   const m = E.computeMetrics(b, d, st, String(D.TF_MIN[g.tf]));
   return { m, trades: b.trades, eq: opt.equity ? b.eq : null, from: w[0] };
@@ -92,6 +93,7 @@ function confirm(g, rec, ctx, trials) {
   for (const [key, c] of neighbors) {
     const m = bt(d, signalsOf(d, c), c, w.T).m;
     if (m.netPct > 0) positive.add(key);
+    if (ctx.neighborLog) ctx.neighborLog.push({ k: key, g: c, T: brief(m) });
   }
   rec.neighbors = { n: neighbors.size, positive: positive.size, proposed: raw.length };
   const legacyShare = raw.filter(c => positive.has(G.key(c)) || G.key(c) === G.key(g) && rec.r1.net > 0).length / raw.length;
