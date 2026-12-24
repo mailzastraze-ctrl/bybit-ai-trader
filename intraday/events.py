@@ -251,14 +251,15 @@ class Trades:
         return len(self.t)
 
 
-def simulate(cfg: Config, f: dict, p: Panel, rows: tuple[int, int], plant_bp: float = 0.0) -> Trades:
-    """The registered execution for one configuration on rows [a, b). `plant_bp` adds a known edge
-    to every trade (calibration only)."""
-    T = len(p.t)
+def simulate(cfg: Config, f: dict, p: Panel, rows: tuple[int, int]) -> Trades:
+    """Replay an independent window, using only trades due to close before its boundary."""
+    start, end = rows
+    if not 0 <= start <= end <= len(p.t):
+        raise ValueError("invalid execution window")
     hold = cfg.hold
-    tt, jj, side = lock(signal(cfg, f, p, rows), hold, rows[0])
-    ok = tt + 1 + hold < T
-    tt, jj, side = tt[ok], jj[ok], side[ok].astype(float)
+    signal_end = max(start, end - 1 - hold)
+    tt, jj, side = lock(signal(cfg, f, p, (start, signal_end)), hold, start)
+    side = side.astype(float)
     entry = p.o[tt + 1, jj]
     sig = f["sig"][tt, jj]
     stop = entry * np.exp(-side * STOP_K * sig * np.sqrt(hold))
@@ -274,7 +275,7 @@ def simulate(cfg: Config, f: dict, p: Panel, rows: tuple[int, int], plant_bp: fl
         done |= gap | hit
     good = np.isfinite(entry) & np.isfinite(exit_px) & np.isfinite(stop) & (entry > 0)
     tt, jj, side, entry, exit_px, exit_t, done = tt[good], jj[good], side[good], entry[good], exit_px[good], exit_t[good], done[good]
-    gross = side * (exit_px / entry - 1.0) * 1e4 + plant_bp
+    gross = side * (exit_px / entry - 1.0) * 1e4
     b = p.bucket[tt, jj].astype(int)
     cost = 2 * (FEE_BP + SLIP_BP[np.clip(b, 0, 3)])
     cf = f["cf"]

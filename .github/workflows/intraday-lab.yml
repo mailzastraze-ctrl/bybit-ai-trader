@@ -79,9 +79,11 @@ jobs:
         continue-on-error: true
         run: python -m intraday status --out work/intra --stage fetch --shard ${{ matrix.shard }}
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: intra-cache-${{ matrix.shard }}
           path: work/intra/cache
+          if-no-files-found: error
           retention-days: 1
       - name: Summary
         if: always()
@@ -98,7 +100,7 @@ jobs:
 
   lab:
     needs: [list, fetch]
-    if: always() && needs.list.result == 'success'
+    # All eight fetch jobs must finish successfully before publishing a market-wide result.
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

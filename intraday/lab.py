@@ -4,7 +4,7 @@
   null        the same whole search on null markets (signs of hourly returns flipped at random, one
               sign per hour for all coins): the distribution of the search's best t under "no edge"
   calibration null markets with a known edge planted after one pre-chosen signal: how often the
-              pipeline finds it (its power)
+              registered rule clears the search threshold (G1 power)
   gates       G1 search luck, G2 validation, G3 SPA, G4 DSR, G5 breadth – then the sealed period G6,
               opened only after the choices are written
 
@@ -26,7 +26,7 @@ import numpy as np
 
 from intraday import events as E
 from intraday import stats as S
-from intraday.panel import BUCKETS, Panel, flipped
+from intraday.panel import BUCKETS, H, Panel, flipped
 
 log = logging.getLogger("intraday.lab")
 
@@ -34,7 +34,7 @@ PERIOD_H = 120 * 24
 MIN_TRADES = 60
 GROUPS = ("all", "A", "B", "C")
 PLANT = E.Config("REV", (("hold_h", 2), ("regime", "none"), ("window_h", 720), ("z0", 3.0)))
-PLANT_BP = (10.0, 20.0, 30.0)
+PLANT_BP = (0.0, 10.0, 20.0, 30.0, 60.0, 100.0)
 PLANT_EACH = 10
 
 _P: Panel | None = None
@@ -64,28 +64,42 @@ def summary(tr: E.Trades, rows: tuple[int, int], stress: float = 1.0) -> dict:
             "per_day": round(len(tr) / days, 2), "coins": int(len(set(tr.j.tolist()))), "win": round(float((net > 0).mean()), 3) if len(tr) else 0.0}
 
 
-def search(p: Panel, f: dict, cfgs: list[E.Config], rows: tuple[int, int], plant: dict | None = None,
-           keep: bool = False) -> list[dict]:
-    """Every configuration × group on `rows` → tests (t of net bp per day, trades)."""
-    out = []
-    for cfg in cfgs:
-        tr = E.simulate(cfg, f, p, rows, plant_bp=(plant or {}).get(cfg.key, 0.0))
-        for g in GROUPS:
-            sub = group(tr, g)
-            net = sub.net
-            d = S.daily(net, sub.t, rows)
-            t = S.t_day(d) if len(sub) >= MIN_TRADES else 0.0
-            row = {"key": cfg.key, "hyp": cfg.hyp, "group": g, "n": int(len(sub)), "mean_bp": float(net.mean()) if len(sub) else 0.0,
-                   "t": float(t), "sr": S.sharpe(d)}
-            if keep:
-                row["daily"] = d
-            out.append(row)
-    return out
+def join_trades(*windows: E.Trades) -> E.Trades:
+    return E.Trades(*(np.concatenate([getattr(tr, name) for tr in windows]) for name in E.FIELDS))
 
 
-def best_t(tests: list[dict], exclude: str | None = None) -> float:
-    ts = [x["t"] for x in tests if x["n"] >= MIN_TRADES and x["mean_bp"] > 0 and x["key"] + "|" + x["group"] != exclude]
-    return max(ts) if ts else 0.0
+def score(cfg: E.Config, tr: E.Trades, rows: tuple[int, int], keep_daily: bool = False) -> list[dict]:
+    scores = []
+    for g in GROUPS:
+        sub = group(tr, g)
+        net = sub.net
+        d = S.daily(net, sub.t, rows)
+        row = {"key": cfg.key, "hyp": cfg.hyp, "group": g, "n": len(sub),
+               "mean_bp": float(net.mean()) if len(sub) else 0.0,
+               "t": S.t_day(d) if len(sub) >= MIN_TRADES else 0.0, "sr": S.sharpe(d)}
+        if keep_daily:
+            row["daily"] = d
+        scores.append(row)
+    return scores
+
+
+def best_t(tests: list[dict]) -> float:
+    return max((x["t"] for x in tests if x["n"] >= MIN_TRADES and x["mean_bp"] > 0), default=0.0)
+
+
+def planted_scores(tr: E.Trades, rows: tuple[int, int]) -> dict:
+    """Perturb the P&L of the frozen all-liquidity rule at the original event times."""
+    net = tr.net
+    daily_net = S.daily(net, tr.t, rows)
+    daily_trades = S.daily(np.ones(len(tr)), tr.t, rows)
+    mean = float(net.mean()) if len(tr) else None
+    return {
+        "trades": len(tr), "mean_without_plant_bp": mean,
+        "t_by_bp": {
+            str(bp): S.t_day(daily_net + bp * daily_trades)
+            if len(tr) >= MIN_TRADES and mean + bp > 0 else None for bp in PLANT_BP
+        },
+    }
 
 
 def _null(seed: int) -> dict:
@@ -93,20 +107,26 @@ def _null(seed: int) -> dict:
         warnings.simplefilter("ignore", RuntimeWarning)
         q = flipped(_P, seed)
         f = E.features(q, base=_F)
-        tests = search(q, f, _CFGS, _ROWS)
+        if seed > 10_000:
+            return {"seed": seed, "plant": planted_scores(E.simulate(PLANT, f, q, _ROWS), _ROWS)}
+
+        tests = [row for cfg in _CFGS for row in score(cfg, E.simulate(cfg, f, q, _ROWS), _ROWS)]
         srs = np.array([x["sr"] for x in tests if x["n"] >= MIN_TRADES])
-        out = {"seed": seed, "max": best_t(tests), "sr_max": float(srs.max()) if len(srs) else 0.0,
-               "sr_n": int(len(srs)), "sr_sum": float(srs.sum()), "sr_sq": float((srs ** 2).sum())}
-        if seed > 10_000:                              # calibration markets: plant a known edge
-            k = PLANT.key + "|all"
-            other = best_t(tests, exclude=k)
-            out["planted"] = {}
-            for bp in PLANT_BP:
-                tr = E.simulate(PLANT, f, q, _ROWS, plant_bp=bp)
-                d = S.daily(tr.net, tr.t, _ROWS)
-                tp = S.t_day(d) if len(tr) >= MIN_TRADES and tr.net.mean() > 0 else 0.0
-                out["planted"][str(bp)] = max(other, tp)
-        return out
+        return {"seed": seed, "max": best_t(tests), "sr_max": float(srs.max()) if len(srs) else 0.0,
+                "sr_n": int(len(srs)), "sr_sum": float(srs.sum()), "sr_sq": float((srs ** 2).sum())}
+
+
+def calibration(results: list[dict], threshold: float) -> dict:
+    samples = [{"seed": r["seed"], **r["plant"]} for r in results if "plant" in r]
+    hits = {
+        str(bp): sum(t is not None and t > threshold
+                     for t in (sample["t_by_bp"][str(bp)] for sample in samples)) for bp in PLANT_BP
+    }
+    return {
+        "gate": "G1", "planted": PLANT.key, "group": "all", "markets_each": len(samples),
+        "detected_by_bp": hits, "power_by_bp": {bp: n / len(samples) for bp, n in hits.items()},
+        "eligible_markets": sum(sample["trades"] >= MIN_TRADES for sample in samples), "samples": samples,
+    }
 
 
 def run(p: Panel, out: Path, nulls: int = 200, workers: int = 0, cfgs: list[E.Config] | None = None) -> dict:
@@ -118,19 +138,16 @@ def run(p: Panel, out: Path, nulls: int = 200, workers: int = 0, cfgs: list[E.Co
     per = periods(T)
     if per["search"][1] - per["search"][0] < 180 * 24:
         raise RuntimeError("history too short for the registered periods")
+    S_rows, V_rows, F_rows = per["search"], per["validation"], per["sealed"]
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", RuntimeWarning)
         f = E.features(p)
-        all_tr = {c.key: E.simulate(c, f, p, (0, T)) for c in cfgs}
-    S_rows, V_rows, F_rows = per["search"], per["validation"], per["sealed"]
-    tests = []
-    for c in cfgs:
-        tr = in_rows(all_tr[c.key], S_rows)
-        for g in GROUPS:
-            sub = group(tr, g)
-            d = S.daily(sub.net, sub.t, S_rows)
-            tests.append({"key": c.key, "hyp": c.hyp, "group": g, "n": len(sub), "mean_bp": float(sub.net.mean()) if len(sub) else 0.0,
-                          "t": S.t_day(d) if len(sub) >= MIN_TRADES else 0.0, "sr": S.sharpe(d), "daily": d})
+        all_tr, tests = {}, []
+        for cfg in cfgs:
+            training = E.simulate(cfg, f, p, S_rows)
+            tests.extend(score(cfg, training, S_rows, keep_daily=True))
+            validation = E.simulate(cfg, f, p, V_rows)
+            all_tr[cfg.key] = join_trades(training, validation)
     real_max = best_t(tests)
     log.info("real search: %d tests, best t %.2f (%.0f s)", len(tests), real_max, time.time() - t0)
 
@@ -146,8 +163,9 @@ def run(p: Panel, out: Path, nulls: int = 200, workers: int = 0, cfgs: list[E.Co
         res = [_null(s) for s in seeds]
     null_max = np.array([r["max"] for r in res if r["seed"] <= 10_000])
     q95 = float(np.quantile(null_max, 0.95)) if len(null_max) else float("inf")
-    power = {bp: float(np.mean([r["planted"][str(bp)] > q95 for r in res if "planted" in r])) for bp in PLANT_BP}
-    log.info("null: %d markets, 95th pct of best t %.2f; power %s (%.0f s)", len(null_max), q95, power, time.time() - t0)
+    cal = calibration(res, q95)
+    log.info("null: %d markets, 95th pct of best t %.2f; G1 power %s (%.0f s)",
+             len(null_max), q95, cal["power_by_bp"], time.time() - t0)
     nl = [r for r in res if r["seed"] <= 10_000]
     sn = sum(r["sr_n"] for r in nl)
     # Deflated Sharpe: the variance of unskilled trials' Sharpe and the expected best Sharpe of the
@@ -172,7 +190,8 @@ def run(p: Panel, out: Path, nulls: int = 200, workers: int = 0, cfgs: list[E.Co
         tr = group(all_tr[cfg.key], ch["group"])
         trS, trV = in_rows(tr, S_rows), in_rows(tr, V_rows)
         sv = in_rows(tr, (S_rows[0], V_rows[1]))
-        spa = S.spa(np.vstack([x["daily"] for x in mine]), B=2000)
+        selected = next(i for i, x in enumerate(mine) if x is ch)
+        spa = S.spa(np.vstack([x["daily"] for x in mine]), B=2000, selected=selected)
         dsv = S.daily(sv.net, sv.t, (S_rows[0], V_rows[1]))
         dsr = S.dsr(dsv, n_trials, null_sr_var, sr_mean=null_sr_mean)
         dsr_boot = S.dsr(dsv, n_trials, 0.0, sr0=null_sr_max)
@@ -186,7 +205,7 @@ def run(p: Panel, out: Path, nulls: int = 200, workers: int = 0, cfgs: list[E.Co
         g = {
             "G1": ch["t"] > q95,
             "G2": sV["n"] > 0 and sV["mean_bp"] > 0 and sV["t"] >= 2.0 and sVs["mean_bp"] > 0,
-            "G3": spa["p"] <= 0.05,
+            "G3": spa.get("p_selected", 1.0) <= 0.05,
             "G4": dsr >= 0.95 and dsr_boot >= 0.95,
             "G5": len(by_coin) >= 20 and top <= 0.25,
         }
@@ -194,40 +213,46 @@ def run(p: Panel, out: Path, nulls: int = 200, workers: int = 0, cfgs: list[E.Co
                   "search": summary(trS, S_rows), "search_stress": summary(trS, S_rows, 1.5),
                   "validation": sV, "validation_stress": sVs, "spa": spa, "dsr": round(dsr, 4), "dsr_boot": round(dsr_boot, 4),
                   "coins": len(by_coin), "top_coin_share": round(top, 3), "gates": g})
-        h["_tr"] = tr
         hyps[hyp] = h
 
     # the choices are frozen here; only now is the sealed period opened
     choices = {k: v.get("chosen") for k, v in hyps.items()}
     out.mkdir(parents=True, exist_ok=True)
     (out / "choices.json").write_text(json.dumps({"frozen": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "choices": choices}, indent=1))
-    confirmed = []
+    confirmed, sealed = [], {}
+    by_key = {cfg.key: cfg for cfg in cfgs}
     for hyp, h in hyps.items():
-        tr = h.pop("_tr", None)
-        if tr is None:
+        ch = h.get("chosen")
+        if ch is None:
             continue
-        sF = summary(in_rows(tr, F_rows), F_rows)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", RuntimeWarning)
+            trades = E.simulate(by_key[ch["key"]], f, p, F_rows)
+        tr = group(trades, ch["group"])
+        sealed[ch["key"], ch["group"]] = tr
+        sF = summary(tr, F_rows)
         h["sealed"] = sF
         h["gates"]["G6"] = sF["n"] > 0 and sF["mean_bp"] > 0
         h["confirmed"] = all(h["gates"].values())
         if h["confirmed"]:
             confirmed.append(hyp)
     rep = {
+        "execution_windows": "flat-purged-v1",
         "created": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "data": {"coins": len(p.pairs), "hours": T, "from": int(p.t[0]), "to": int(p.t[-1]),
-                 "periods": {k: [int(p.t[a]), int(p.t[min(b, T - 1)])] for k, (a, b) in per.items()},
+                 "periods": {k: [int(p.t[a]), int(p.t[b]) if b < T else int(p.t[-1]) + H] for k, (a, b) in per.items()},
                  "buckets_usd_day": {k: v for k, v in BUCKETS}},
         "search": {"tests": n_trials, "configs": len(cfgs), "best_t": round(real_max, 3)},
         "null": {"sr_mean": round(null_sr_mean, 4), "sr_var": round(null_sr_var, 6), "sr_max_mean": round(null_sr_max, 4), "markets": int(len(null_max)), "q95_best_t": round(q95, 3), "median_best_t": round(float(np.median(null_max)), 3) if len(null_max) else None,
                  "real_beats_share": round(float(np.mean(null_max < real_max)), 3) if len(null_max) else None},
-        "calibration": {"planted": PLANT.key, "power_by_bp": {str(k): round(v, 2) for k, v in power.items()}, "markets_each": PLANT_EACH},
+        "calibration": cal,
         "hypotheses": hyps, "confirmed": confirmed, "seconds": round(time.time() - t0),
     }
     rep["data"]["coverage"] = {"premium": int(np.isfinite(p.prem).any(axis=0).sum()), "oi": int(np.isfinite(p.oi).any(axis=0).sum()),
                                "funding": int((p.fund != 0).any(axis=0).sum())}
     (out / "report.json").write_text(json.dumps(rep, indent=1, default=float))
     (out / "REPORT.md").write_text(markdown(rep))
-    (out / "export.json").write_text(json.dumps(export(p, cfgs, all_tr, tests, per, rep), separators=(",", ":"), default=float))
+    (out / "export.json").write_text(json.dumps(export(p, cfgs, all_tr, sealed, tests, per, rep), separators=(",", ":"), default=float))
     return rep
 
 
@@ -261,7 +286,7 @@ def label(cfg: E.Config, g: str) -> str:
     return " · ".join(parts) + f" · {GROUP_RU.get(g, g)}"
 
 
-def export(p: Panel, cfgs: list[E.Config], all_tr: dict, tests: list[dict], per: dict, rep: dict) -> dict:
+def export(p: Panel, cfgs: list[E.Config], all_tr: dict, sealed: dict, tests: list[dict], per: dict, rep: dict) -> dict:
     """Everything the control room shows: every variant (search + validation figures) and the details
     (daily curve, per-coin figures, trades) of the chosen and the best variants of each hypothesis."""
     by_key = {c.key: c for c in cfgs}
@@ -289,18 +314,20 @@ def export(p: Panel, cfgs: list[E.Config], all_tr: dict, tests: list[dict], per:
             continue
         v["detail"] = True
         tr = group(all_tr[v["key"]], v["group"])
-        details[v["vid"]] = detail(p, tr, per)
-    hyps = {k: {kk: vv for kk, vv in h.items() if kk != "spa"} | {"spa_p": (h.get("spa") or {}).get("p"),
+        final = sealed.get((v["key"], v["group"]))
+        visible_periods = {key: rows for key, rows in per.items() if key != "sealed" or final is not None}
+        details[v["vid"]] = detail(p, join_trades(tr, final) if final is not None else tr, visible_periods)
+    hyps = {k: {kk: vv for kk, vv in h.items() if kk != "spa"} | {"spa_p": (h.get("spa") or {}).get("p_selected"),
             "title_ru": HYP_RU.get(k, k), "vid": vid_of(h["chosen"]["key"], h["chosen"]["group"]) if h.get("chosen") else None}
             for k, h in rep["hypotheses"].items()}
     return {"created": rep["created"], "run_id": os.environ.get("GITHUB_RUN_ID", ""), "data": rep["data"], "search": rep["search"],
-            "null": rep["null"], "calibration": rep["calibration"], "confirmed": rep["confirmed"], "hypotheses": hyps,
+            "execution_windows": rep["execution_windows"], "null": rep["null"], "calibration": rep["calibration"], "confirmed": rep["confirmed"], "hypotheses": hyps,
             "variants": variants, "details": details,
             "costs": {"fee_bp_side": E.FEE_BP, "slippage_bp_side": dict(zip("ABC", E.SLIP_BP[:3].tolist(), strict=True)), "stress": 1.5}}
 
 
 def detail(p: Panel, tr: E.Trades, per: dict) -> dict:
-    T = len(p.t)
+    T = max(end for _, end in per.values())
     d = S.daily(tr.net, tr.t, (0, T))
     cum = np.cumsum(d)
     day0 = int(p.t[0])
@@ -329,7 +356,7 @@ def detail(p: Panel, tr: E.Trades, per: dict) -> dict:
               for t, e, j, sd, a, b, g, c, fu, st in zip(sub.t, sub.exit_t, sub.j, sub.side, sub.p0, sub.p1, sub.gross, sub.cost, sub.fund,
                                                          sub.stopped, strict=True)]
     return {"curve": curve, "periods": periods, "coins": coins, "pairs": [p.pairs[j] for j in sorted(local, key=local.get)],
-            "trades": trades, "n_trades": int(len(tr)), "shown": len(trades), "from": int(p.t[0]), "to": int(p.t[-1])}
+            "trades": trades, "n_trades": int(len(tr)), "shown": len(trades), "from": int(p.t[0]), "to": int(p.t[T - 1])}
 
 
 def _fmt(s: dict | None) -> str:
@@ -345,10 +372,13 @@ def markdown(rep: dict) -> str:
         "# Market-wide event lab — report", "",
         f"Updated {rep['created']}. Data: {d['coins']} coins, {day(d['from'])} → {day(d['to'])} (1h). Research only: nothing here trades.",
         f"Periods: search {day(d['periods']['search'][0])} → {day(d['periods']['search'][1])}, validation → {day(d['periods']['validation'][1])}, "
-        f"sealed → {day(d['periods']['sealed'][1])} (opened after the choices, `choices.json`).", "",
+        f"sealed → {day(d['periods']['sealed'][1])} (chosen rules only, after writing `choices.json`).",
+        "Each window starts flat and excludes signals whose scheduled exit reaches its right boundary.", "",
         f"**Luck control:** the whole search ({rep['search']['tests']} tests) on {rep['null']['markets']} null markets: best t median "
         f"{rep['null']['median_best_t']}, 95th percentile **{rep['null']['q95_best_t']}**; the real search's best t {rep['search']['best_t']}.",
-        f"**Calibration** (edge planted after `{rep['calibration']['planted']}`): found in "
+        f"**G1 calibration**, fixed rule `{rep['calibration']['planted']}` (all liquidity groups combined): "
+        f"{rep['calibration']['eligible_markets']}/{rep['calibration']['markets_each']} markets had enough trades. "
+        "The planted rule itself cleared the search threshold in "
         + ", ".join(f"{int(float(k))} bp → {v:.0%}" for k, v in rep["calibration"]["power_by_bp"].items()) + " of markets.", "",
         "| Hypothesis | Chosen (search) | Search: trades / per day / net bp / t | Validation | Validation ×1.5 costs | Sealed | SPA p | DSR | Coins / top share | Gates | Confirmed |",
         "|---|---|---|---|---|---|---|---|---|---|---|",
@@ -359,7 +389,7 @@ def markdown(rep: dict) -> str:
         g = h.get("gates") or {}
         gates = " ".join(f"{k}{'✓' if v else '✗'}" for k, v in g.items())
         lines.append(f"| {hyp} — {h['title']} | {cfg or '–'} | {_fmt(h.get('search'))} | {_fmt(h.get('validation'))} | "
-                     f"{_fmt(h.get('validation_stress'))} | {_fmt(h.get('sealed'))} | {(h.get('spa') or {}).get('p', '–')} | {h.get('dsr', '–')} | "
+                     f"{_fmt(h.get('validation_stress'))} | {_fmt(h.get('sealed'))} | {(h.get('spa') or {}).get('p_selected', '–')} | {h.get('dsr', '–')} | "
                      f"{h.get('coins', '–')} / {h.get('top_coin_share', '–')} | {gates} | {'**yes**' if h.get('confirmed') else 'no'} |")
     lines += ["", f"Confirmed: {', '.join(rep['confirmed']) if rep['confirmed'] else '**none**'}.",
               "Net bp = per trade after taker fees 5.5 bp/side, slippage by liquidity bucket and funding. t = day-clustered.",
