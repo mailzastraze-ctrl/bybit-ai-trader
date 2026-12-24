@@ -178,17 +178,20 @@ def check_ui(port: int, out: Path) -> int:
     try:
         with sync_playwright() as pw:
             b = pw.chromium.launch(args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
-            for width, height, pages in ((1600, 900, [("/", "__ready"), ("/hq", "__hqReady")]), (420, 900, [("/", "__ready")])):
+            for width, height, pages in ((1600, 900, ("/", "/hq")), (420, 900, ("/",))):
                 pg = b.new_page(viewport={"width": width, "height": height}, http_credentials={"username": "admin", "password": "pw"})
                 pg.on("console", lambda m: errors.append(console_error(m)) if m.type == "error" else None)
                 pg.on("pageerror", lambda e: errors.append(str(e)))
                 watch_failures(pg, failed)
-                for route, flag in pages:
+                for route in pages:
                     print(f"Checking {route} at {width}×{height}", flush=True)
                     response = pg.goto(f"http://127.0.0.1:{port}{route}", wait_until="load")
                     if response is None or not response.ok:
                         raise RuntimeError(f"{route} did not load: {response.status if response else 'no response'}")
-                    pg.wait_for_function(f"window.{flag} === true", timeout=90_000)
+                    if route == "/":
+                        pg.locator("#desk-main:not([aria-busy]) h1").wait_for(timeout=90_000)
+                    else:
+                        pg.wait_for_function("window.__hqReady === true", timeout=90_000)
                 pg.close()
             b.close()
     finally:
