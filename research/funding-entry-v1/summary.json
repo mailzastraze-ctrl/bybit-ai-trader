@@ -1,0 +1,5739 @@
+{
+  "protocol_sha256": "95bddc898839c3db18443dfc490f279e1fafb96e12384888e460416c09adb09d",
+  "exam_protocol_sha256": "e9fefe0a3630484ae11707dd6d78173c4abe906c53a03ae70b2b75bbffb6b0e7",
+  "source_index_hashes": {
+    "early_spot": "c8515b7f7079ac335216347cb2c1cb92b51c4bedb35fc7af84e9159d16777667",
+    "native": "de005c691940c6ee00a7489eeed2a058a7c45698df4e029f96800c0b94a4b83b",
+    "monthly": "88aa8f2f8fb469313635dbdadcefab0cbd4ea49ea17c98c98841f43d3e131222"
+  },
+  "windows_ms": {
+    "T": [
+      1672531200000,
+      1748736000000
+    ],
+    "V": [
+      1748736000000,
+      1796083200000
+    ]
+  },
+  "coverage": {
+    "T": {
+      "BTCUSDT": {
+        "missing_ms": {
+          "spot": [],
+          "perp": [],
+          "mark": [],
+          "funding_grid": []
+        },
+        "settlements": 2646,
+        "off_grid_settlements": 0
+      },
+      "ETHUSDT": {
+        "missing_ms": {
+          "spot": [],
+          "perp": [],
+          "mark": [],
+          "funding_grid": []
+        },
+        "settlements": 2646,
+        "off_grid_settlements": 0
+      },
+      "SOLUSDT": {
+        "missing_ms": {
+          "spot": [],
+          "perp": [],
+          "mark": [],
+          "funding_grid": []
+        },
+        "settlements": 2646,
+        "off_grid_settlements": 0
+      }
+    },
+    "V": {
+      "BTCUSDT": {
+        "missing_ms": {
+          "spot": [],
+          "perp": [],
+          "mark": [],
+          "funding_grid": []
+        },
+        "settlements": 1644,
+        "off_grid_settlements": 0
+      },
+      "ETHUSDT": {
+        "missing_ms": {
+          "spot": [],
+          "perp": [],
+          "mark": [],
+          "funding_grid": []
+        },
+        "settlements": 1644,
+        "off_grid_settlements": 0
+      },
+      "SOLUSDT": {
+        "missing_ms": {
+          "spot": [],
+          "perp": [],
+          "mark": [],
+          "funding_grid": []
+        },
+        "settlements": 1644,
+        "off_grid_settlements": 0
+      }
+    }
+  },
+  "results": {
+    "T/conditional/base/BTCUSDT": {
+      "complete": true,
+      "scheduled_trades": 8,
+      "priced_trades": 8,
+      "trades": 8,
+      "net": 0.021599500828853868,
+      "pf": null,
+      "pf_infinite": true,
+      "drawdown": 0.002832941490411134,
+      "components": {
+        "funding": 0.040758339143598825,
+        "basis": 0.0018221927655733491,
+        "fees": 0.012752586744102894,
+        "slippage": 0.008228444336215213,
+        "net": 0.021599500828854066,
+        "funding_surplus": 0.019777308063280718
+      },
+      "without_best_trade": 0.012639260924675858,
+      "without_best_month": 0.011527593418637905,
+      "fully_cost_covered_trades": 8,
+      "min_short_buffer": 0.8141933878448405,
+      "best_trade": 0.00896023990417801,
+      "best_month": {
+        "start_ms": 1709251200000,
+        "log_return": 0.009907880163411615
+      },
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.0004757693260495625
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.0014761789532197905
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.002915437145511986
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": -0.0012569030347459548
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.009907880163411615
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.003005482465338596
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.0010137686080107819
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.003831923492258303
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 2.422850013498384e-05,
+      "daily_log_lower_95": null
+    },
+    "T/conditional/base/ETHUSDT": {
+      "complete": true,
+      "scheduled_trades": 7,
+      "priced_trades": 7,
+      "trades": 7,
+      "net": 0.021798831781804084,
+      "pf": null,
+      "pf_infinite": true,
+      "drawdown": 0.002864533025266125,
+      "components": {
+        "funding": 0.038473952392527114,
+        "basis": 0.0013242542327691125,
+        "fees": 0.010940370749784562,
+        "slippage": 0.007059004093707533,
+        "net": 0.021798831781804133,
+        "funding_surplus": 0.019997528657077313
+      },
+      "without_best_trade": 0.014946877844567585,
+      "without_best_month": 0.015005731540587276,
+      "fully_cost_covered_trades": 7,
+      "min_short_buffer": 0.7938430830472467,
+      "best_trade": 0.006851953937236499,
+      "best_month": {
+        "start_ms": 1709251200000,
+        "log_return": 0.006670375303704173
+      },
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.00044938657880516154
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.0013809438686622749
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.0021903552579238435
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.006670375303704173
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.0032674803382773342
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.0017995582966090612
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.005806534975546478
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 2.444969911511208e-05,
+      "daily_log_lower_95": null
+    },
+    "T/conditional/base/SOLUSDT": {
+      "complete": true,
+      "scheduled_trades": 8,
+      "priced_trades": 8,
+      "trades": 8,
+      "net": 0.03649996184786808,
+      "pf": null,
+      "pf_infinite": true,
+      "drawdown": 0.0034738024428728753,
+      "components": {
+        "funding": 0.056920171189399606,
+        "basis": 0.001236607906042073,
+        "fees": 0.013163301611103365,
+        "slippage": 0.00849351563647014,
+        "net": 0.03649996184786816,
+        "funding_surplus": 0.034624745432181414
+      },
+      "without_best_trade": 0.02312451218712404,
+      "without_best_month": 0.01964157901228077,
+      "fully_cost_covered_trades": 8,
+      "min_short_buffer": 0.5398716727878414,
+      "best_trade": 0.01337544966074404,
+      "best_month": {
+        "start_ms": 1709251200000,
+        "log_return": 0.01639844366714542
+      },
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.0008829802981206527
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.0032629610308667354
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.0030051970632444455
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": 0.001589439180390022
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.01639844366714542
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.0032016804193359667
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.0008105351792486105
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.006698379246726989
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 4.064582322571392e-05,
+      "daily_log_lower_95": null
+    },
+    "T/conditional/base/portfolio": {
+      "complete": true,
+      "scheduled_trades": 23,
+      "priced_trades": 23,
+      "trades": 23,
+      "net": 0.026632764819508603,
+      "pf": null,
+      "pf_infinite": true,
+      "drawdown": 0.0027164697847591457,
+      "components": {
+        "funding": 0.04538415424184185,
+        "basis": 0.0014610183014615117,
+        "fees": 0.012285419701663606,
+        "slippage": 0.007926988022130961,
+        "net": 0.026632764819508787,
+        "funding_surplus": 0.024799860717513146
+      },
+      "without_best_trade": 0.02217428159926059,
+      "without_best_month": 0.015392458592698974,
+      "fully_cost_covered_trades": 23,
+      "min_short_buffer": 0.5398716727878414,
+      "best_trade": 0.0044584832202480135,
+      "best_month": {
+        "start_ms": 1709251200000,
+        "log_return": 0.011009090019906432
+      },
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.0006027317641418957
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.002040574531073259
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.00270397107874553
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": 0.00011268171658189755
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.011009090019906432
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.003158286903417411
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.0012059713678499206
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.005450979110743277
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 2.980077833612233e-05,
+      "daily_log_lower_95": {
+        "5": 1.4584055746594855e-05,
+        "10": 1.189960296721614e-05,
+        "20": 1.0041942002357709e-05
+      }
+    },
+    "T/conditional/stress/BTCUSDT": {
+      "complete": true,
+      "scheduled_trades": 8,
+      "priced_trades": 8,
+      "trades": 8,
+      "net": -0.007527898907770059,
+      "pf": 0.3992800663924408,
+      "pf_infinite": false,
+      "drawdown": 0.012346550415498148,
+      "components": {
+        "funding": 0.04023222141444873,
+        "basis": 0.0017979936637610209,
+        "fees": 0.025183811610010733,
+        "slippage": 0.02437430237596903,
+        "net": -0.0075278989077700075,
+        "funding_surplus": -0.009325892571531028
+      },
+      "without_best_trade": -0.012531461812099439,
+      "without_best_month": -0.01126305405207985,
+      "fully_cost_covered_trades": 1,
+      "min_short_buffer": 0.8107840210392915,
+      "best_trade": 0.00500356290432938,
+      "best_month": {
+        "start_ms": 1733011200000,
+        "log_return": 0.0037705860219175375
+      },
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": -0.0031132186454650417
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": -0.005623014370382191
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.0027738799381712793
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": -0.004809868742715427
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.0024788462222163988
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.0031548415915824217
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": -0.006188428561952593
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.0037705860219175375
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": -8.567320347652513e-06
+    },
+    "T/conditional/stress/ETHUSDT": {
+      "complete": true,
+      "scheduled_trades": 7,
+      "priced_trades": 7,
+      "trades": 7,
+      "net": -0.0032480367872751437,
+      "pf": 0.5740473619455613,
+      "pf_infinite": false,
+      "drawdown": 0.010780717281298924,
+      "components": {
+        "funding": 0.038049543693975736,
+        "basis": 0.0013038396734784343,
+        "fees": 0.021648845198218615,
+        "slippage": 0.020952574956511056,
+        "net": -0.003248036787275501,
+        "funding_surplus": -0.005024865315598053
+      },
+      "without_best_trade": -0.006248080044671119,
+      "without_best_month": -0.008991553463477218,
+      "fully_cost_covered_trades": 2,
+      "min_short_buffer": 0.7904129206545143,
+      "best_trade": 0.0030000432573959756,
+      "best_month": {
+        "start_ms": 1733011200000,
+        "log_return": 0.005778898334095246
+      },
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": -0.0031330335207038072
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": -0.002162359634948203
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.002219674863719867
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": -0.004190163906489141
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.0036099975736299476
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": -0.005376336817945905
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.005778898334095246
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": -3.6885749531079876e-06
+    },
+    "T/conditional/stress/SOLUSDT": {
+      "complete": true,
+      "scheduled_trades": 8,
+      "priced_trades": 8,
+      "trades": 8,
+      "net": 0.006223435688601953,
+      "pf": 1.988080731877574,
+      "pf_infinite": false,
+      "drawdown": 0.011349347910513452,
+      "components": {
+        "funding": 0.05614670023870944,
+        "basis": 0.0012135199338568082,
+        "fees": 0.025985944796438246,
+        "slippage": 0.02515083968752607,
+        "net": 0.006223435688601936,
+        "funding_surplus": 0.004374515699820288
+      },
+      "without_best_trade": -0.002869335860438438,
+      "without_best_month": -0.0022555699130041153,
+      "fully_cost_covered_trades": 4,
+      "min_short_buffer": 0.5360329518037157,
+      "best_trade": 0.00909277154904039,
+      "best_month": {
+        "start_ms": 1709251200000,
+        "log_return": 0.008462267628938421
+      },
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": -0.0027212101426016405
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": -0.004141104468348774
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.003084883047801773
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": -0.0023424896035572377
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.008462267628938421
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.00351311172813711
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": -0.00646237800168804
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.006811069897811183
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 7.034183771533141e-06
+    },
+    "T/conditional/stress/portfolio": {
+      "complete": true,
+      "scheduled_trades": 23,
+      "priced_trades": 23,
+      "trades": 23,
+      "net": -0.001517500002147898,
+      "pf": 0.8279173987484558,
+      "pf_infinite": false,
+      "drawdown": 0.010276376159229939,
+      "components": {
+        "funding": 0.044809488449044636,
+        "basis": 0.0014384510903654212,
+        "fees": 0.024272867201555862,
+        "slippage": 0.02349257234000205,
+        "net": -0.0015175000021478574,
+        "funding_surplus": -0.0033254140624362637
+      },
+      "without_best_trade": -0.004548423851828028,
+      "without_best_month": -0.006953781062766956,
+      "fully_cost_covered_trades": 7,
+      "min_short_buffer": 0.5360329518037157,
+      "best_trade": 0.00303092384968013,
+      "best_month": {
+        "start_ms": 1733011200000,
+        "log_return": 0.005459418698211634
+      },
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": -0.0029891361209158913
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": -0.003974521624360814
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.002692578764481568
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": -0.0023798679218021528
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.0022567940634029963
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.003426374878156835
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": -0.006010293308613798
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.005459418698211634
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": -1.7218283122895775e-06
+    },
+    "T/monthly/base/BTCUSDT": {
+      "complete": true,
+      "scheduled_trades": 29,
+      "priced_trades": 29,
+      "trades": 29,
+      "net": 0.045981500093316585,
+      "pf": 6.533299469014028,
+      "pf_infinite": false,
+      "drawdown": 0.006166836398809994,
+      "components": {
+        "funding": 0.12467848722532249,
+        "basis": -0.00017115681323534834,
+        "fees": 0.04773164837795918,
+        "slippage": 0.03079418194081146,
+        "net": 0.04598150009331648,
+        "funding_surplus": 0.042249905987747194
+      },
+      "without_best_trade": 0.03132379838082966,
+      "without_best_month": 0.031190308436948602,
+      "fully_cost_covered_trades": 18,
+      "min_short_buffer": 0.49172966303969934,
+      "best_trade": 0.014657701712486922,
+      "best_month": {
+        "start_ms": 1709251200000,
+        "log_return": 0.014241904887388156
+      },
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": -0.0005796079464719628
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0017189340095643865
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0009340176625654346
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0002544979837485836
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.00027851436301843893
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0007238009693780145
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0002197866380771312
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.00040405686385374924
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": -0.0013331389972453278
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": -0.00034301112981725173
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.0042295821635761535
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.007709906470824694
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.00422175295282995
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": 0.003208748506978154
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.014241904887388156
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.0014741878885864653
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0004384699917192813
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": -0.00023965891513287195
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": -2.8680631817317936e-05
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": -0.000916062214979522
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": -0.0007389583211849124
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0006811773910464349
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.007940372975350829
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.003218841699376885
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0011041565378935752
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": -0.000344442902089614
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": -0.0014199313214211288
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": -0.0016252164304330283
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": -0.00047832199411812113
+        }
+      ],
+      "mean_daily_log": 5.097015776764824e-05
+    },
+    "T/monthly/base/ETHUSDT": {
+      "complete": true,
+      "scheduled_trades": 29,
+      "priced_trades": 29,
+      "trades": 29,
+      "net": 0.04957133051941498,
+      "pf": 5.906415680522096,
+      "pf_infinite": false,
+      "drawdown": 0.006500426920922009,
+      "components": {
+        "funding": 0.12712106651424468,
+        "basis": -0.00030348546941187844,
+        "fees": 0.04695399924739408,
+        "slippage": 0.03029225127802377,
+        "net": 0.04957133051941494,
+        "funding_surplus": 0.04577660623462864
+      },
+      "without_best_trade": 0.035728194972017596,
+      "without_best_month": 0.035520247639574155,
+      "fully_cost_covered_trades": 20,
+      "min_short_buffer": 0.4417723441184579,
+      "best_trade": 0.013843135547397386,
+      "best_month": {
+        "start_ms": 1709251200000,
+        "log_return": 0.01347786900883094
+      },
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 4.6543981554083805e-05
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.001415382167382572
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0008109568398676233
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0014645627127293683
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 7.155283825107261e-05
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.00035855250311188163
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0005035258439828052
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": -6.577027396749604e-05
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": -0.0023652992212014772
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": -0.0007583714593667694
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.00453300005359169
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.007398407437622862
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.003971019143364529
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": 0.0026099079002856298
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.01347786900883094
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.0014723057403083417
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0014827051530416611
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0007130786632812277
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.00020645542236092144
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": -0.0019813282415230096
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": -0.000976219474784705
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.00022537257599532473
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.009484911123809033
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.005662158398079442
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0011527628755930162
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": -0.000940598628865459
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": -0.0013464427104884677
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": -0.0013676306509729484
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0011224544399478897
+        }
+      ],
+      "mean_daily_log": 5.4854675920429416e-05
+    },
+    "T/monthly/base/SOLUSDT": {
+      "complete": false,
+      "scheduled_trades": 29,
+      "priced_trades": 27,
+      "trades": null,
+      "net": null,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": null,
+      "components": null,
+      "without_best_trade": null,
+      "without_best_month": null,
+      "fully_cost_covered_trades": 16,
+      "min_short_buffer": 0.17988950398435335
+    },
+    "T/monthly/base/portfolio": {
+      "complete": false,
+      "scheduled_trades": 87,
+      "priced_trades": 85,
+      "trades": null,
+      "net": null,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": null,
+      "components": null,
+      "without_best_trade": null,
+      "without_best_month": null,
+      "fully_cost_covered_trades": 54,
+      "min_short_buffer": 0.17988950398435335
+    },
+    "T/monthly/stress/BTCUSDT": {
+      "complete": true,
+      "scheduled_trades": 29,
+      "priced_trades": 29,
+      "trades": 29,
+      "net": -0.06005778575866849,
+      "pf": 0.2382284656617359,
+      "pf_infinite": false,
+      "drawdown": 0.06207054852591387,
+      "components": {
+        "funding": 0.11848409132123436,
+        "basis": -0.00015472417247996013,
+        "fees": 0.09065638345246664,
+        "slippage": 0.08773076945495635,
+        "net": -0.06005778575866858,
+        "funding_surplus": -0.06360738454498911
+      },
+      "without_best_trade": -0.07023813788420942,
+      "without_best_month": -0.0698233803022954,
+      "fully_cost_covered_trades": 4,
+      "min_short_buffer": 0.4878396659654831,
+      "best_trade": 0.010180352125540932,
+      "best_month": {
+        "start_ms": 1709251200000,
+        "log_return": 0.010443917393650913
+      },
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": -0.004847298908105499
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": -0.0018317768970235306
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": -0.0030287734600065127
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": -0.0033489509122021314
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": -0.003153849301142707
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": -0.0030437561680835886
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": -0.003263233360119802
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": -0.002950011456377322
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": -0.004965056802088448
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": -0.004409217637007526
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.0005311301905259859
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.003966558000542966
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.0006694266545790986
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": -0.0011118343360439667
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.010443917393650913
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": -0.0018108361450454415
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": -0.003318241316604053
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": -0.0036705732127722945
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": -0.003638038075455071
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": -0.004319426360933792
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": -0.00442908822227309
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": -0.0030703379710780698
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.0037554522013114717
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": -0.0002726141221564369
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": -0.0026167151201472263
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": -0.0035876167876213428
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": -0.004943249719732132
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": -0.0054386738336896084
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": -0.004234194133954611
+        }
+      ],
+      "mean_daily_log": -7.022321974949487e-05
+    },
+    "T/monthly/stress/ETHUSDT": {
+      "complete": true,
+      "scheduled_trades": 29,
+      "priced_trades": 29,
+      "trades": 29,
+      "net": -0.05518550379518772,
+      "pf": 0.27927116162569016,
+      "pf_infinite": false,
+      "drawdown": 0.05826544483908702,
+      "components": {
+        "funding": 0.12071978533880985,
+        "basis": -0.0002785791159714471,
+        "fees": 0.08925386511345064,
+        "slippage": 0.08637284490457557,
+        "net": -0.0551855037951878,
+        "funding_surplus": -0.058804804350085504
+      },
+      "without_best_trade": -0.06473353791643952,
+      "without_best_month": -0.06440753475832564,
+      "fully_cost_covered_trades": 5,
+      "min_short_buffer": 0.4378118814669415,
+      "best_trade": 0.0095480341212518,
+      "best_month": {
+        "start_ms": 1709251200000,
+        "log_return": 0.009808626631450323
+      },
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": -0.0040883219402160515
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": -0.00215784852983322
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": -0.0029827964001430127
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": -0.002133357525022881
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": -0.0034884391657185746
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": -0.003253924602202702
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": -0.0029794529261622555
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": -0.003420552490600876
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": -0.005957522698899796
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": -0.004471823678172141
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.0007612457775002335
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.003669889082351785
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.00042917021520537575
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": -0.0017615720036376478
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.009808626631450323
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": -0.0017698077614576389
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": -0.002511047157925842
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": -0.002686356897871347
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": -0.0032429668263778723
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": -0.005147435242616827
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": -0.004599248756763302
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": -0.0032735434484263666
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.005130916940922752
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.0023021295875501205
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": -0.0023802692493412247
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": -0.0039260114655248635
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": -0.0045769102799985435
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": -0.004900620711639053
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": -0.0031588195466189174
+        }
+      ],
+      "mean_daily_log": -6.436130506824007e-05
+    },
+    "T/monthly/stress/SOLUSDT": {
+      "complete": false,
+      "scheduled_trades": 29,
+      "priced_trades": 27,
+      "trades": null,
+      "net": null,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": null,
+      "components": null,
+      "without_best_trade": null,
+      "without_best_month": null,
+      "fully_cost_covered_trades": 6,
+      "min_short_buffer": 0.17553692738920673
+    },
+    "T/monthly/stress/portfolio": {
+      "complete": false,
+      "scheduled_trades": 87,
+      "priced_trades": 85,
+      "trades": null,
+      "net": null,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": null,
+      "components": null,
+      "without_best_trade": null,
+      "without_best_month": null,
+      "fully_cost_covered_trades": 15,
+      "min_short_buffer": 0.17553692738920673
+    },
+    "T/cash/base/BTCUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "T/cash/base/ETHUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "T/cash/base/SOLUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "T/cash/base/portfolio": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "T/cash/stress/BTCUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "T/cash/stress/ETHUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "T/cash/stress/SOLUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "T/cash/stress/portfolio": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1672531200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1675209600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1677628800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1680307200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1682899200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1685577600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1688169600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1690848000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1693526400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1696118400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1698796800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1701388800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1704067200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1706745600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1709251200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1711929600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1714521600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1717200000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1719792000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1722470400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1725148800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1727740800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1730419200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1733011200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1735689600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1738368000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1740787200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1743465600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1746057600000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "V/conditional/base/BTCUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0,
+      "daily_log_lower_95": null
+    },
+    "V/conditional/base/ETHUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0,
+      "daily_log_lower_95": null
+    },
+    "V/conditional/base/SOLUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0,
+      "daily_log_lower_95": null
+    },
+    "V/conditional/base/portfolio": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0,
+      "daily_log_lower_95": null
+    },
+    "V/conditional/stress/BTCUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "V/conditional/stress/ETHUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "V/conditional/stress/SOLUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "V/conditional/stress/portfolio": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "V/monthly/base/BTCUSDT": {
+      "complete": true,
+      "scheduled_trades": 18,
+      "priced_trades": 18,
+      "trades": 18,
+      "net": -0.016099725950009858,
+      "pf": 0.13245526358909587,
+      "pf_infinite": false,
+      "drawdown": 0.019529292908497364,
+      "components": {
+        "funding": 0.02904515390033788,
+        "basis": -5.648046416082139e-05,
+        "fees": 0.02740740709963261,
+        "slippage": 0.01768099228655422,
+        "net": -0.016099725950009774,
+        "funding_surplus": -0.016535625135538138
+      },
+      "without_best_trade": -0.017605744233285356,
+      "without_best_month": -0.017581197329973923,
+      "fully_cost_covered_trades": 3,
+      "min_short_buffer": 0.6995680909721692,
+      "best_trade": 0.0015060182832754986,
+      "best_month": {
+        "start_ms": 1751328000000,
+        "log_return": 0.001506847670677236
+      },
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": -0.0013040822155932724
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.001506847670677236
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0008407389931347807
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.00011067589751935049
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": -0.0001571168336033538
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": -0.0013746340713950516
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": -0.0011605675086341963
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": -0.0010990610432039432
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": -0.001857645304464213
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": -0.0026074630263799277
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": -0.003145047205512083
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": -0.0016317059077618906
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": -0.0018386424619481767
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": -0.0005295163178519468
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": -0.00028939441475741846
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": -0.0006350015045199174
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": -0.0006392076685421621
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": -0.0004199116532260153
+        }
+      ],
+      "mean_daily_log": -2.9618128788439996e-05
+    },
+    "V/monthly/base/ETHUSDT": {
+      "complete": true,
+      "scheduled_trades": 18,
+      "priced_trades": 18,
+      "trades": 18,
+      "net": -0.018786695892682892,
+      "pf": 0.11617359435365826,
+      "pf_infinite": false,
+      "drawdown": 0.021506692572587416,
+      "components": {
+        "funding": 0.026743908513086525,
+        "basis": -3.7372537749244745e-05,
+        "fees": 0.027653530718325818,
+        "slippage": 0.017839701149694236,
+        "net": -0.018786695892682777,
+        "funding_surplus": -0.01932735816036472
+      },
+      "without_best_trade": -0.020864461523580218,
+      "without_best_month": -0.02082357401738633,
+      "fully_cost_covered_trades": 2,
+      "min_short_buffer": 0.41091738885499185,
+      "best_trade": 0.0020777656308973258,
+      "best_month": {
+        "start_ms": 1751328000000,
+        "log_return": 0.002078034613643141
+      },
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": -0.0011686465473800633
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.002078034613643141
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.000391198533834342
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": -4.13712697075536e-05
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": -0.0009541216428749838
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": -0.0014870990044238896
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": -0.00195683733100795
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": -0.0007712177120685439
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": -0.002198347387784748
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": -0.0017754620601063717
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": -0.0030714346096772666
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": -0.0012796429884023629
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": -0.0021395063805222333
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": -0.0009057264242835594
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": -0.0003766414448334241
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": -0.0008741106392415217
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": -0.0011875545423879767
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": -0.0012469208356669726
+        }
+      ],
+      "mean_daily_log": -3.460840816221241e-05
+    },
+    "V/monthly/base/SOLUSDT": {
+      "complete": true,
+      "scheduled_trades": 18,
+      "priced_trades": 18,
+      "trades": 18,
+      "net": -0.03732103698310285,
+      "pf": 0.023530676310717463,
+      "pf_infinite": false,
+      "drawdown": 0.04401779918631632,
+      "components": {
+        "funding": 0.007389745104351895,
+        "basis": -0.00024026893907520938,
+        "fees": 0.027031946845103894,
+        "slippage": 0.017438566303275633,
+        "net": -0.037321036983102844,
+        "funding_surplus": -0.03823236586906141
+      },
+      "without_best_trade": -0.03822038857513418,
+      "without_best_month": -0.03818769864227988,
+      "fully_cost_covered_trades": 1,
+      "min_short_buffer": 0.4777555595444188,
+      "best_trade": 0.0008993515920313259,
+      "best_month": {
+        "start_ms": 1751328000000,
+        "log_return": 0.0009006657850898724
+      },
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": -0.0019105673646114749
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0009006657850898724
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": -2.0992835696969316e-05
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": -0.0008446786054756687
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": -0.0061773440822599805
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": -0.0025630212348350247
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": -0.002306523476575678
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": -0.0015378343146257097
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": -0.004521551362820451
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": -0.004462229752182353
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": -0.0017343882759100775
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": -0.0014141882368626777
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": -0.003463712670495501
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": -0.0022288711645341132
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": -0.0007329913528241099
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": -0.0018340180983967746
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": -0.0016507851407121749
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": -0.0015322623183795716
+        }
+      ],
+      "mean_daily_log": -6.940747171917697e-05
+    },
+    "V/monthly/base/portfolio": {
+      "complete": true,
+      "scheduled_trades": 54,
+      "priced_trades": 54,
+      "trades": 54,
+      "net": -0.024069152941931904,
+      "pf": 0.07467009057193497,
+      "pf_infinite": false,
+      "drawdown": 0.027781419378442473,
+      "components": {
+        "funding": 0.021059602505925434,
+        "basis": -0.00011137398032842516,
+        "fees": 0.027364294887687445,
+        "slippage": 0.017653086579841364,
+        "net": -0.0240691529419318,
+        "funding_surplus": -0.024698449721654754
+      },
+      "without_best_trade": -0.024761741485564346,
+      "without_best_month": -0.025527512853693767,
+      "fully_cost_covered_trades": 6,
+      "min_short_buffer": 0.41091738885499185,
+      "best_trade": 0.000692588543632442,
+      "best_month": {
+        "start_ms": 1751328000000,
+        "log_return": 0.0014954447195312608
+      },
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": -0.0014610466785491304
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0014954447195312608
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0004038787656804552
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": -0.0002579464303783753
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": -0.0024221340916697545
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": -0.001805908713469297
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": -0.001806122100345988
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": -0.001134661206407537
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": -0.0028522236391078553
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": -0.0029410941380201647
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": -0.0026549474387613536
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": -0.0014420109444375595
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": -0.0024756028776294907
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": -0.0012157032818970927
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": -0.0004647561821556335
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": -0.0011099122136066807
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": -0.0011558683995737179
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": -0.0010629336525796373
+        }
+      ],
+      "mean_daily_log": -4.44590301156547e-05
+    },
+    "V/monthly/stress/BTCUSDT": {
+      "complete": true,
+      "scheduled_trades": 18,
+      "priced_trades": 18,
+      "trades": 18,
+      "net": -0.07647050680729628,
+      "pf": 0.0,
+      "pf_infinite": false,
+      "drawdown": 0.07891661277021378,
+      "components": {
+        "funding": 0.028293106557183336,
+        "basis": -5.305136124991989e-05,
+        "fees": 0.053215350716766356,
+        "slippage": 0.051495211286463304,
+        "net": -0.07647050680729625,
+        "funding_surplus": -0.07689475377143747
+      },
+      "without_best_trade": -0.07647050680729628,
+      "without_best_month": -0.07647050680729628,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": 0.6960098262858455,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": -0.004908192783044721
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": -0.002187101354073924
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": -0.0025975595311165207
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": -0.003540889480208078
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": -0.0036444447757036404
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": -0.004622720617377351
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": -0.0046676071365688255
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": -0.004478316962844042
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": -0.0051539747433826
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": -0.006208083940594345
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": -0.006923632700331366
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": -0.005131923158124615
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": -0.005037097257943217
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": -0.004217195378198916
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": -0.004291615049326785
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": -0.004307912764825415
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": -0.0040683670615027515
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": -0.0035659088363467597
+        }
+      ],
+      "mean_daily_log": -0.0001451688750575119
+    },
+    "V/monthly/stress/ETHUSDT": {
+      "complete": true,
+      "scheduled_trades": 18,
+      "priced_trades": 18,
+      "trades": 18,
+      "net": -0.07956056163732095,
+      "pf": 0.0,
+      "pf_infinite": false,
+      "drawdown": 0.08126784641803031,
+      "components": {
+        "funding": 0.02609163078065755,
+        "basis": -2.9405089122676104e-05,
+        "fees": 0.05367905962224194,
+        "slippage": 0.051943727706614234,
+        "net": -0.07956056163732128,
+        "funding_surplus": -0.08008985319504884
+      },
+      "without_best_trade": -0.07956056163732095,
+      "without_best_month": -0.07956056163732095,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": 0.4069075376070047,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": -0.00469904536929951
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": -0.0023389470613347438
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": -0.0034979724119984096
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": -0.0034979674831281875
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": -0.004385980450852037
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": -0.0046517812606205675
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": -0.00550863887952096
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": -0.004018497315896201
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": -0.0054078030660995695
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": -0.005466542245701873
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": -0.006767861483930648
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": -0.00464270238649084
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": -0.005316635626268816
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": -0.004794816178465943
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": -0.004513712922365577
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": -0.0045911621901363825
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": -0.004462329109284519
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": -0.004341677142077264
+        }
+      ],
+      "mean_daily_log": -0.00015128480398444012
+    },
+    "V/monthly/stress/SOLUSDT": {
+      "complete": true,
+      "scheduled_trades": 18,
+      "priced_trades": 18,
+      "trades": 18,
+      "net": -0.09630742147973814,
+      "pf": 0.0,
+      "pf_infinite": false,
+      "drawdown": 0.09772181916020684,
+      "components": {
+        "funding": 0.007220425172991662,
+        "basis": -0.00023506265481932476,
+        "fees": 0.05249512929285763,
+        "slippage": 0.050797654705053034,
+        "net": -0.09630742147973832,
+        "funding_surplus": -0.09719104781163704
+      },
+      "without_best_trade": -0.09630742147973814,
+      "without_best_month": -0.09630742147973814,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": 0.47385470138157376,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": -0.005455517904950312
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": -0.0028527887053820017
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": -0.0038711177954960994
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": -0.004475992536006913
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": -0.009571171627170113
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": -0.005616150087782953
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": -0.005753668266939746
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": -0.004825817109805344
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": -0.007734754849012054
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": -0.008010301305121079
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": -0.005294879341195904
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": -0.00496181806254429
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": -0.006842203816670435
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": -0.005773731070384287
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": -0.005030763247949134
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": -0.005658269549952295
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": -0.004870553997485207
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": -0.004666545160910086
+        }
+      ],
+      "mean_daily_log": -0.00018479205188824135
+    },
+    "V/monthly/stress/portfolio": {
+      "complete": true,
+      "scheduled_trades": 54,
+      "priced_trades": 54,
+      "trades": 54,
+      "net": -0.0841128299747852,
+      "pf": 0.0,
+      "pf_infinite": false,
+      "drawdown": 0.085957379100013,
+      "components": {
+        "funding": 0.020535054170277515,
+        "basis": -0.00010583970173064026,
+        "fees": 0.053129846543955306,
+        "slippage": 0.05141219789937686,
+        "net": -0.08411282997478528,
+        "funding_surplus": -0.08472521825937444
+      },
+      "without_best_trade": -0.0841128299747852,
+      "without_best_month": -0.0841128299747852,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": 0.4069075376070047,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": -0.00502086782405331
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": -0.002459491682121436
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": -0.003321855154633006
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": -0.0038377486352228238
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": -0.005859900719708284
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": -0.004961573651332031
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": -0.005308231123967009
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": -0.004439698561451463
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": -0.006092210870793785
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": -0.006554962353268705
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": -0.006333864242212204
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": -0.004912005204046533
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": -0.005726476860977115
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": -0.004923881326592633
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": -0.004609570409938386
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": -0.004847499992048024
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": -0.004464375954298974
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": -0.004187884156597558
+        }
+      ],
+      "mean_daily_log": -0.00016033229694026273
+    },
+    "V/cash/base/BTCUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "V/cash/base/ETHUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "V/cash/base/SOLUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "V/cash/base/portfolio": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "V/cash/stress/BTCUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "V/cash/stress/ETHUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "V/cash/stress/SOLUSDT": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    },
+    "V/cash/stress/portfolio": {
+      "complete": true,
+      "scheduled_trades": 0,
+      "priced_trades": 0,
+      "trades": 0,
+      "net": 0.0,
+      "pf": null,
+      "pf_infinite": false,
+      "drawdown": 0.0,
+      "components": {
+        "funding": 0.0,
+        "basis": 0.0,
+        "fees": 0.0,
+        "slippage": 0.0,
+        "net": 0.0,
+        "funding_surplus": 0.0
+      },
+      "without_best_trade": 0.0,
+      "without_best_month": 0.0,
+      "fully_cost_covered_trades": 0,
+      "min_short_buffer": null,
+      "best_trade": 0.0,
+      "best_month": null,
+      "monthly": [
+        {
+          "start_ms": 1748736000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1751328000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1754006400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1756684800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1759276800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1761955200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1764547200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1767225600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1769904000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1772323200000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1775001600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1777593600000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1780272000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1782864000000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1785542400000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1788220800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1790812800000,
+          "log_return": 0.0
+        },
+        {
+          "start_ms": 1793491200000,
+          "log_return": 0.0
+        }
+      ],
+      "mean_daily_log": 0.0
+    }
+  },
+  "combined": {
+    "conditional/base/BTCUSDT": {
+      "net": 0.021599500828853868,
+      "drawdown": 0.002832941490411134
+    },
+    "conditional/base/ETHUSDT": {
+      "net": 0.021798831781804084,
+      "drawdown": 0.002864533025266125
+    },
+    "conditional/base/SOLUSDT": {
+      "net": 0.03649996184786808,
+      "drawdown": 0.0034738024428728753
+    },
+    "conditional/base/portfolio": {
+      "net": 0.026632764819508603,
+      "drawdown": 0.0027164697847591457
+    },
+    "conditional/stress/BTCUSDT": {
+      "net": -0.007527898907770059,
+      "drawdown": 0.012346550415498148
+    },
+    "conditional/stress/ETHUSDT": {
+      "net": -0.0032480367872751437,
+      "drawdown": 0.010780717281298924
+    },
+    "conditional/stress/SOLUSDT": {
+      "net": 0.006223435688601953,
+      "drawdown": 0.011349347910513452
+    },
+    "conditional/stress/portfolio": {
+      "net": -0.001517500002147898,
+      "drawdown": 0.010276376159229939
+    },
+    "monthly/base/BTCUSDT": {
+      "net": 0.029141484593034006,
+      "drawdown": 0.022131181969383462
+    },
+    "monthly/base/ETHUSDT": {
+      "net": 0.029853353115268266,
+      "drawdown": 0.022617032122748792
+    },
+    "monthly/base/SOLUSDT": {
+      "net": null,
+      "drawdown": null
+    },
+    "monthly/base/portfolio": {
+      "net": null,
+      "drawdown": null
+    },
+    "monthly/stress/BTCUSDT": {
+      "net": -0.13193564325127538,
+      "drawdown": 0.13423484150632892
+    },
+    "monthly/stress/ETHUSDT": {
+      "net": -0.130355475756325,
+      "drawdown": 0.13196854316628914
+    },
+    "monthly/stress/SOLUSDT": {
+      "net": null,
+      "drawdown": null
+    },
+    "monthly/stress/portfolio": {
+      "net": null,
+      "drawdown": null
+    },
+    "cash/base/BTCUSDT": {
+      "net": 0.0,
+      "drawdown": 0.0
+    },
+    "cash/base/ETHUSDT": {
+      "net": 0.0,
+      "drawdown": 0.0
+    },
+    "cash/base/SOLUSDT": {
+      "net": 0.0,
+      "drawdown": 0.0
+    },
+    "cash/base/portfolio": {
+      "net": 0.0,
+      "drawdown": 0.0
+    },
+    "cash/stress/BTCUSDT": {
+      "net": 0.0,
+      "drawdown": 0.0
+    },
+    "cash/stress/ETHUSDT": {
+      "net": 0.0,
+      "drawdown": 0.0
+    },
+    "cash/stress/SOLUSDT": {
+      "net": 0.0,
+      "drawdown": 0.0
+    },
+    "cash/stress/portfolio": {
+      "net": 0.0,
+      "drawdown": 0.0
+    }
+  },
+  "exam": {
+    "BTCUSDT": {
+      "r0": {
+        "complete": true,
+        "trades": false,
+        "net": true,
+        "pf": true
+      },
+      "r1": {
+        "complete": true,
+        "trades": false,
+        "net": true,
+        "pf": true,
+        "drawdown": true,
+        "positive_blocks": false
+      },
+      "r1_blocks": [
+        0.0,
+        0.01657189066246496,
+        0.004851569918336941
+      ],
+      "r2_numeric": {
+        "complete": true,
+        "trades": false,
+        "net": false,
+        "pf": false,
+        "stress": false
+      },
+      "r0_metrics": {
+        "complete": true,
+        "trades": 2,
+        "net": 0.004857451452628947,
+        "pf": null,
+        "pf_infinite": true
+      },
+      "status": "not_admitted",
+      "first_blocking_stage": "R0",
+      "unavailable": [
+        "same-asset candidate cohort for CPCV/PBO",
+        "complete trial history for DSR",
+        "preregistered parameter neighbors",
+        "paired null histories",
+        "independent holdout"
+      ]
+    },
+    "ETHUSDT": {
+      "r0": {
+        "complete": true,
+        "trades": false,
+        "net": true,
+        "pf": true
+      },
+      "r1": {
+        "complete": true,
+        "trades": false,
+        "net": true,
+        "pf": true,
+        "drawdown": true,
+        "positive_blocks": false
+      },
+      "r1_blocks": [
+        0.0,
+        0.013990669998150526,
+        0.0076218805948159935
+      ],
+      "r2_numeric": {
+        "complete": true,
+        "trades": false,
+        "net": false,
+        "pf": false,
+        "stress": false
+      },
+      "r0_metrics": {
+        "complete": true,
+        "trades": 2,
+        "net": 0.007635093078037558,
+        "pf": null,
+        "pf_infinite": true
+      },
+      "status": "not_admitted",
+      "first_blocking_stage": "R0",
+      "unavailable": [
+        "same-asset candidate cohort for CPCV/PBO",
+        "complete trial history for DSR",
+        "preregistered parameter neighbors",
+        "paired null histories",
+        "independent holdout"
+      ]
+    },
+    "SOLUSDT": {
+      "r0": {
+        "complete": true,
+        "trades": false,
+        "net": true,
+        "pf": true
+      },
+      "r1": {
+        "complete": true,
+        "trades": false,
+        "net": true,
+        "pf": true,
+        "drawdown": true,
+        "positive_blocks": false
+      },
+      "r1_blocks": [
+        0.0,
+        0.02845661271885589,
+        0.0075239147363630795
+      ],
+      "r2_numeric": {
+        "complete": true,
+        "trades": false,
+        "net": false,
+        "pf": false,
+        "stress": true
+      },
+      "r0_metrics": {
+        "complete": true,
+        "trades": 2,
+        "net": 0.007537177020083385,
+        "pf": null,
+        "pf_infinite": true
+      },
+      "status": "not_admitted",
+      "first_blocking_stage": "R0",
+      "unavailable": [
+        "same-asset candidate cohort for CPCV/PBO",
+        "complete trial history for DSR",
+        "preregistered parameter neighbors",
+        "paired null histories",
+        "independent holdout"
+      ]
+    },
+    "portfolio": {
+      "r0": {
+        "complete": true,
+        "trades": true,
+        "net": true,
+        "pf": true
+      },
+      "r1": {
+        "complete": true,
+        "trades": false,
+        "net": true,
+        "pf": true,
+        "drawdown": true,
+        "positive_blocks": false
+      },
+      "r1_blocks": [
+        0.0,
+        0.05901917337947138,
+        0.019997365249516015
+      ],
+      "r2_numeric": {
+        "complete": true,
+        "trades": false,
+        "net": false,
+        "pf": false,
+        "stress": false
+      },
+      "r0_metrics": {
+        "complete": true,
+        "trades": 6,
+        "net": 0.0066765738502498895,
+        "pf": null,
+        "pf_infinite": true
+      },
+      "status": "not_admitted",
+      "first_blocking_stage": "R1",
+      "unavailable": [
+        "same-asset candidate cohort for CPCV/PBO",
+        "complete trial history for DSR",
+        "preregistered parameter neighbors",
+        "paired null histories",
+        "independent holdout"
+      ]
+    }
+  },
+  "threshold": 0.00405,
+  "drawdown_limit": 0.05,
+  "monthly_reference_v_simple": {
+    "funding": 0.021207406825538386,
+    "basis": -0.00011267977531391247,
+    "fees": 0.027639845244113358,
+    "slippage": 0.017830848287848724,
+    "return": -0.02437596648173761,
+    "stress_return": -0.0698466600136997,
+    "months": 18,
+    "complete": 18,
+    "positive_months": 2,
+    "positive_stress_months": 0,
+    "worst_month": "2026-03",
+    "worst_return": -0.0029434140679532213,
+    "best_month": "2025-07",
+    "best_return": 0.0014964167554389314,
+    "without_best": -0.02587238323717654
+  },
+  "journal_sha256": "38c5d1e1d504a7744a1d4b13c841016fb39b1e7e125ba8e1e0091978143e888c"
+}
