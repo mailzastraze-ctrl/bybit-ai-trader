@@ -46,7 +46,9 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "lab":
         from intraday import lab, panel
         doc = json.loads(a.listing.read_text())
-        p = panel.load(a.cache, doc["coins"])
+        cutoff = int(doc.get("now", now_ms)) - data.HISTORY_DAYS * data.DAY_MS
+        relevant = [c for c in doc["coins"] if not data.outside_window(c, cutoff)]
+        p = panel.load(a.cache, relevant)
         rep = lab.run(p, a.out, nulls=a.nulls, workers=a.workers)
         log.info("event lab: best t %.2f vs null 95th %.2f; confirmed %s", rep["search"]["best_t"],
                  rep["null"]["q95_best_t"], rep["confirmed"] or "none")
@@ -89,10 +91,10 @@ def main(argv: list[str] | None = None) -> int:
                  sum(c["status"] != "Trading" for c in doc["coins"]), doc["fifteen"], doc["skipped"])
         return 0
     doc = json.loads((a.out / "listing.json").read_text())
-    done = data.refresh_shard(relay, doc, a.shard, a.out / "cache", now_ms)
+    done = data.refresh_shard(relay, doc, a.shard, a.out / "cache", int(doc.get("now", now_ms)))
     (a.out / f"fetch-{a.shard}.json").write_text(json.dumps(done))
-    log.info("intraday shard %d: %d coins, %d series, %d failed, %d empty", a.shard, done["coins"], done["series"],
-             len(done["failed"]), len(done["empty"]))
+    log.info("intraday shard %d: %d coins, %d series, %d failed, %d empty, %d outside the window",
+             a.shard, done["coins"], done["series"], len(done["failed"]), len(done["empty"]), len(done["outside_window"]))
     return 0 if len(done["failed"]) <= max(3, done["coins"] // 10) else 1
 
 

@@ -103,6 +103,37 @@ def test_trade_enters_next_open_stop_first_and_pays_costs_and_funding():
     assert tr.gross[0] == pytest.approx((stop / 100.0 - 1) * 1e4) and tr.exit_t[0] == 12
 
 
+    # The scheduled exit at 13 makes the trade ineligible for [0, 13), even
+    # if the stop happens to fire earlier. The boundary decision is causal.
+    assert len(E.simulate(cfg, f, p, (0, 13))) == 0
+    assert len(E.simulate(cfg, f, p, (0, 14))) == 1
+    f["zprem"][9, 1] = -5.0
+    f["zprem"][10, 1] = 0.0
+    f["zprem"][11, 1] = -5.0
+    # On a new window only its own signals can open or lock out a position.
+    later = E.simulate(cfg, f, p, (11, 20))
+    assert later.t.tolist() == [11]
+
+
+def test_calibration_counts_only_the_planted_rule():
+    rows = (0, 24 * 60)
+    days = np.arange(60)
+    gross = np.where(days % 2 == 0, -60.0, 10.0)
+    trades = E.Trades(
+        days * 24, days * 0, days * 0 + 1, gross, days * 0 + 15.0, days * 0,
+        days * 0, days * 24 + 1, days * 0 + 1.0, days * 0 + 1.0, days * 0 > 0,
+    )
+    planted = L.planted_scores(trades, rows)
+    too_few = L.planted_scores(trades.take(days < 10), rows)
+    results = [{"seed": 1, "max": 3.0}, {"seed": 10_001, "plant": planted},
+               {"seed": 10_002, "plant": too_few}]
+    report = L.calibration(results, 3.0)
+    assert report["eligible_markets"] == 1
+    assert report["detected_by_bp"]["30.0"] == 0
+    assert report["detected_by_bp"]["60.0"] == 1
+    assert report["power_by_bp"]["60.0"] == 0.5
+
+
 def test_null_market_keeps_volatility_and_comovement_but_not_direction():
     p = synth(T=24 * 60, N=6, seed=3)
     q = flipped(p, 7)
@@ -151,6 +182,12 @@ def test_pipeline_rejects_noise_and_confirms_a_real_edge(tmp_path, rev, expect):
     d = ex["details"][vid]
     assert {"curve", "coins", "trades", "pairs", "periods"} <= set(d) and len(d["trades"][0]) == 11
     assert next(v for v in ex["variants"] if v["vid"] == vid)["detail"] is True
+    assert rep["calibration"]["gate"] == "G1"
+    assert ex["execution_windows"] == "flat-purged-v1"
+    for variant in ex["variants"]:
+        if variant.get("detail"):
+            data = ex["details"][variant["vid"]]
+            assert ("sealed" in data["periods"]) == variant["chosen"]
     if not expect:
         assert rep["confirmed"] == []
 

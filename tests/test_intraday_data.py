@@ -111,3 +111,28 @@ def test_a_failing_coin_never_stops_the_shard_and_closed_contracts_are_fetched_o
     before = len(r.calls)
     data.refresh_shard(r, doc, 0, tmp_path, NOW + H)
     assert not any(c[1].get("symbol") == "GONEUSDT" for c in r.calls[before:])
+
+
+def test_closed_before_history_is_skipped_without_deleting_cache(tmp_path):
+    delivery = NOW - 731 * DAY
+    doc = data.classify([
+        inst("OLDUSDT", status="Closed", launch=NOW - 900 * DAY, extra={"deliveryTime": str(delivery)}),
+        inst("NEWUSDT", status="Closed", launch=NOW - 800 * DAY, extra={"deliveryTime": "0"}),
+    ], {}, NOW, shards=1)
+    archive = tmp_path / "OLD_USDT_USDT__1h.json"
+    archive.write_text('{"t":[1]}')
+    relay = FakeRelay(NOW - 10 * DAY, fail={"OLDUSDT"})
+    done = data.refresh_shard(relay, doc, 0, tmp_path, NOW)
+    assert done["outside_window"] == ["OLDUSDT"]
+    assert done["coins"] == 1 and not done["failed"]
+    assert archive.read_text() == '{"t":[1]}'
+    assert not any(params["symbol"] == "OLDUSDT" for _, params in relay.calls)
+
+
+def test_closed_inside_history_downloads_until_last_complete_bar(tmp_path):
+    delivery = NOW - 2 * H
+    coin = {"pair": "OLD/USDT:USDT", "symbol": "OLDUSDT", "launch": NOW - 10 * H,
+            "status": "Closed", "delivery": delivery}
+    relay = FakeRelay(coin["launch"])
+    assert data.download_kline(relay, coin, "1h", tmp_path, NOW) == 8
+    assert relay.calls[-1][1]["end"] + H <= delivery
