@@ -1,0 +1,39 @@
+{
+  "first_margin_tier": {
+    "id": 1,
+    "initialMargin": "0.01",
+    "isLowestRisk": 1,
+    "maintenanceMargin": "0.005",
+    "maxLeverage": "100.00",
+    "mmDeduction": "",
+    "riskLimitValue": "5000",
+    "symbol": "NVDAUSDT"
+  },
+  "funding_rows": 466,
+  "retrieved_utc": "2026-12-24T16:31:29.456239+00:00",
+  "rows": {
+    "mark": 42720,
+    "sector": 8544,
+    "trade": 42720
+  },
+  "sessions": 110,
+  "source": "https://api.bytick.com/v5/market",
+  "sources": {
+    "mark": [
+      "mark-price-kline",
+      "NVDAUSDT",
+      1
+    ],
+    "sector": [
+      "index-price-kline",
+      "SOXXUSDT",
+      5
+    ],
+    "trade": [
+      "kline",
+      "NVDAUSDT",
+      1
+    ]
+  },
+  "uncompressed_sha256": "6196c6d52d0d02f5c953d702614029599e95ce0a64bdff89b83d6572aac119ad"
+}
