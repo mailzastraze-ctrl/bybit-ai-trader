@@ -1,0 +1,85 @@
+{
+  "retrieved_at": "2026-12-24T06:11:21.471520+00:00",
+  "endpoint": "https://api.bytick.com/v5/market/kline",
+  "interval_minutes": 60,
+  "markets": {
+    "BTCUSDT": {
+      "spot": {
+        "file": "BTCUSDT-spot.json.gz",
+        "symbol": "BTCUSDT",
+        "category": "spot",
+        "expected": 13153,
+        "observed": 13153,
+        "start": "2025-06-01T00:00:00+00:00",
+        "until_exclusive": "2026-12-01T01:00:00+00:00",
+        "missing": [],
+        "sha256": "60ddc0b40e848d93d171f0324740d6c6c8b7ed7e30d970a136f5f97014d2daa6",
+        "json_sha256": "6f8ecbf6e6f9b2f8d325f005380d74bd2e43d1d7a31f5fe74eb3d98a118c960d"
+      },
+      "end_perp": {
+        "file": "BTCUSDT-linear.json.gz",
+        "symbol": "BTCUSDT",
+        "category": "linear",
+        "expected": 1,
+        "observed": 1,
+        "start": "2026-12-01T00:00:00+00:00",
+        "until_exclusive": "2026-12-01T01:00:00+00:00",
+        "missing": [],
+        "sha256": "f13f409a24be438297208af4016c80472d9e6f954573595e1655725f2a6f17fe",
+        "json_sha256": "dfaeb774ffcae569e89513326cf446c9a4e17dcea63fae911a47c205da9f104a"
+      }
+    },
+    "ETHUSDT": {
+      "spot": {
+        "file": "ETHUSDT-spot.json.gz",
+        "symbol": "ETHUSDT",
+        "category": "spot",
+        "expected": 13153,
+        "observed": 13153,
+        "start": "2025-06-01T00:00:00+00:00",
+        "until_exclusive": "2026-12-01T01:00:00+00:00",
+        "missing": [],
+        "sha256": "6cef2fd6850399ee6d177a61b37b5d8a3af7ece053b27da0d1364f5c646a2b11",
+        "json_sha256": "30cb4cace0d6aec52d578723fdfca4677f35e1de412dc72b4697d15b5fd4b08e"
+      },
+      "end_perp": {
+        "file": "ETHUSDT-linear.json.gz",
+        "symbol": "ETHUSDT",
+        "category": "linear",
+        "expected": 1,
+        "observed": 1,
+        "start": "2026-12-01T00:00:00+00:00",
+        "until_exclusive": "2026-12-01T01:00:00+00:00",
+        "missing": [],
+        "sha256": "e9aab3a356869894fb5cfe8c70bc5e7d892070f3de4e7f792e5e26d006b4ee5c",
+        "json_sha256": "fcaee6f733702c5a40e5d9d6475d1d1036f171bb5911588f6ca91870954ccba4"
+      }
+    },
+    "SOLUSDT": {
+      "spot": {
+        "file": "SOLUSDT-spot.json.gz",
+        "symbol": "SOLUSDT",
+        "category": "spot",
+        "expected": 13153,
+        "observed": 13153,
+        "start": "2025-06-01T00:00:00+00:00",
+        "until_exclusive": "2026-12-01T01:00:00+00:00",
+        "missing": [],
+        "sha256": "ee514e6d375e4e8f57441bd874657cb3391ed3fd8a02f60e577ceecda42fe899",
+        "json_sha256": "73c5fea0264c535825eec5d6a97d971422053e483d67498d7b84feae8c9e01fe"
+      },
+      "end_perp": {
+        "file": "SOLUSDT-linear.json.gz",
+        "symbol": "SOLUSDT",
+        "category": "linear",
+        "expected": 1,
+        "observed": 1,
+        "start": "2026-12-01T00:00:00+00:00",
+        "until_exclusive": "2026-12-01T01:00:00+00:00",
+        "missing": [],
+        "sha256": "3c02e685ddb1318fe9dbdd4af621d94665cf181637fa69cae42da6611efb157f",
+        "json_sha256": "0126f696e1086c2171b699d7da729fd91efe2a18de1e3de72ab0c4784a5a04d5"
+      }
+    }
+  }
+}

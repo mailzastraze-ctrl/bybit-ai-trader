@@ -15,6 +15,10 @@ rules keep them from breaking each other and the live demo bot. History of every
   the owner's Pattern Engine 6.0, `docs/PATTERNLAB.md`) – research only.
 - State: `PROJECT_STATUS.md` (one screen), forward-test rules `docs/DECISIONS.md`, joint work `docs/COLLAB.md`.
 
+## Economic case for new research
+
+For a change intended to earn a return, record the source of the gross P&L, who bears the offsetting payment or risk, and what observation would invalidate the hypothesis after costs. Report closed Demo P&L and PF with and without the largest winner. For a funding hedge, show funding receipts, the change in the spot/perpetual price difference, fees and slippage separately. The first dated analysis is in `research/funding-economics/`.
+
 ## Deploys and the owner's word
 - **A push to `main` that touches `src/**`, `ft/**`, `config/**`, `Dockerfile`, `pyproject.toml`, `.dockerignore` or
   `railway.json` redeploys Railway and restarts the trading bot** (`static/hq*` excepted, `railway.json` `watchPatterns`).
