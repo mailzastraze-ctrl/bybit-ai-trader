@@ -170,10 +170,12 @@ function processAsset(job, ctx) {
   res.neighbor_trials = 0;
   const reserve = r1.reduce((sum, r) => sum + 8 + (G.isStructural(r.g) ? 0 : 9 * G.ablations(r.g).length), 0);
   const trialCount = Math.max(tr.n, job.trialCount || 0) + (job.neighborTrials || 0) +
-    res.recs.filter(r => r.r0).length + reserve;
+    res.recs.filter(r => r.r0).length + reserve + (job.otherArmReserve || 0);
   const confirm = (r, c) => {
-    V.confirm(r.g, r, { ...c, pbo: res.pbo, pboUnavailable: p.k >= 4 && p.pbo == null, nullsTV },
+    const neighborLog = job.auditTrials ? (r.neighborLog = []) : undefined;
+    V.confirm(r.g, r, { ...c, pbo: res.pbo, pboUnavailable: p.k >= 4 && p.pbo == null, nullsTV, neighborLog },
       { n: Math.max(n, trialCount), srVar, legacyN: n });
+    if (job.auditTrials && r.stage >= 3) r.dsrInputs = { aligned: [...r._tv], legacy: [...r._tvLegacy], srVar };
     res.neighbor_trials += r.neighbors.n;
   };
   for (const rec of r1) { if (Date.now() > deadline) break; confirm(rec, ser(rec.g.tf)); }

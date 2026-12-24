@@ -208,7 +208,7 @@ function makePlan(o) {
   for (const [pair, a] of Object.entries(st.ledger.assets)) if (a.patterns && a.patterns.length) patterns[pair] = a.patterns;
   const proposals = {};
   const items = LR.plan(st.learner, proto, assets, +o.budget || 6000, seed, known, patterns, regions,
-    new Set(Object.keys(st.ledger.families)), replay, proposals);
+    new Set([...Object.keys(st.ledger.families), ...(o.examined || [])]), replay, proposals, o.proposalTrace);
   const rnd = L.mulberry32(seed ^ 0x5bd1e995);
   const shards = {};
   const job = (pair) => {

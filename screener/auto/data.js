@@ -93,16 +93,22 @@ function loadAsset(dir, pair, until = Infinity) {
     return t.length ? { t, [key]: t.map((k) => map.get(k)) } : null;
   };
   const f = events(fund, 'r'), oi = events(interest, 'v');
+  // The frozen native experiment supplies the observed settlement mark / trade-open ratio.
+  const basis = new Map();
+  for (const p of parts) addObservations(basis, p.settlement_basis, 'v', true);
+  const settlementBasis = events(basis, 'v');
   const digest = crypto.createHash('sha256').update(pair);
   for (const a of [...Object.values(d), f?.t, f?.r, oi?.t, oi?.v]) {
     digest.update(`|${a?.length || 0}|`);
     if (a) digest.update(Buffer.from(Float64Array.from(a).buffer));
   }
+  if (settlementBasis) for (const a of [settlementBasis.t, settlementBasis.v])
+    digest.update(Buffer.from(Float64Array.from(a).buffer));
   const version = digest.digest('hex').slice(0, 16);
   const q = quality(d);
   if (trimmed) q.trimmed = trimmed;
   q.qa = QA_VERSION;
-  return { pair, d, fund: f, oi, version, from: d.t[0], to: d.t[d.t.length - 1], cutoff: parts[0].cutoff || null, quality: q };
+  return { pair, d, fund: f, oi, settlementBasis, version, from: d.t[0], to: d.t[d.t.length - 1], cutoff: parts[0].cutoff || null, quality: q };
 }
 
 // Times are UTC milliseconds at which observations became available, including genuine zero funding.
@@ -134,6 +140,12 @@ function series(asset, tf, until) {
   d._fundEvents = before(asset.fund, 'r', end);
   d._oiEvents = before(asset.oi, 'v', end);
   if (d._fundEvents) d._fund = E.prepare(d, d._fundEvents.t, d._fundEvents.r, String(TF_MIN[tf])).fundBar;
+  if (asset.settlementBasis) {
+    const basis = before(asset.settlementBasis, 'v', end);
+    if (!d._fundEvents || !basis || basis.t.length !== d._fundEvents.t.length ||
+        basis.t.some((t, i) => t !== d._fundEvents.t[i])) throw new Error('Unmatched native settlement mark');
+    d._settlementExecution = { base, basis };
+  }
   return d;
 }
 function cut(d, until) {

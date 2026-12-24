@@ -171,7 +171,7 @@ function structuralSlots(proto, budget) {
   return Math.floor(budget * share);
 }
 
-function plan(state, proto, assets, budget, seed, known, patterns, regions = new Map(), examined = new Set(), replay = [], audit = {}) {
+function plan(state, proto, assets, budget, seed, known, patterns, regions = new Map(), examined = new Set(), replay = [], audit = {}, trace) {
   const rnd = L.mulberry32(seed);
   const S = proto.search;
   const pool = assets.filter((a) => a.discOk);
@@ -181,7 +181,11 @@ function plan(state, proto, assets, budget, seed, known, patterns, regions = new
   const familyBudget = Math.max(8, Math.ceil(budget * 0.02));
   const push = (g, op, grp, parent) => {
     const tally = audit[op === 'replay' ? 'replay' : grp] ||= {};
-    const count = outcome => { tally[outcome] = (tally[outcome] || 0) + 1; return outcome === 'accepted'; };
+    const count = outcome => {
+      tally[outcome] = (tally[outcome] || 0) + 1;
+      if (trace) trace.push({ g, grp, op, parent, outcome });
+      return outcome === 'accepted';
+    };
     if (!g || !G.validGenome(g)) return count('invalid');
     if (G.isStructural(g) && grp !== 'structural') return count('outside_structural_share');
     if (!G.supported(g, byPair.get(g.pair))) return count('unsupported');
