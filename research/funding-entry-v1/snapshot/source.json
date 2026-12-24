@@ -1,0 +1,43 @@
+{
+  "retrieved_at": "2026-12-24T07:03:37.377052+00:00",
+  "endpoint": "https://api.bytick.com/v5/market/kline",
+  "interval_minutes": 60,
+  "markets": {
+    "BTCUSDT": {
+      "file": "BTCUSDT-spot.json.gz",
+      "symbol": "BTCUSDT",
+      "category": "spot",
+      "expected": 21168,
+      "observed": 21168,
+      "start": "2023-01-01T00:00:00+00:00",
+      "until_exclusive": "2025-06-01T00:00:00+00:00",
+      "missing": [],
+      "sha256": "4e35f7d40df5e5bcb754be94c673a9873edec49207e70cf0edb0330bacba16a9",
+      "json_sha256": "77ae114efe7edf7e939c764db13ac05b8aac640254d082cc87a74a5f40238d79"
+    },
+    "ETHUSDT": {
+      "file": "ETHUSDT-spot.json.gz",
+      "symbol": "ETHUSDT",
+      "category": "spot",
+      "expected": 21168,
+      "observed": 21168,
+      "start": "2023-01-01T00:00:00+00:00",
+      "until_exclusive": "2025-06-01T00:00:00+00:00",
+      "missing": [],
+      "sha256": "cd68fbba56c888eff6e6f6e447d90f480492fb01d31ca32709b75da7eec17364",
+      "json_sha256": "aae555653f85c96e9a559c5819d84199166c36828fd1fc75e0c0e3640a8d2bfb"
+    },
+    "SOLUSDT": {
+      "file": "SOLUSDT-spot.json.gz",
+      "symbol": "SOLUSDT",
+      "category": "spot",
+      "expected": 21168,
+      "observed": 21168,
+      "start": "2023-01-01T00:00:00+00:00",
+      "until_exclusive": "2025-06-01T00:00:00+00:00",
+      "missing": [],
+      "sha256": "3a5f4885b033f03ff5656786627bcdd3c69501c5e4a29bbe43d7578e790e5998",
+      "json_sha256": "ef560f70cd54202b09d2e24a99d16662572e88f8a098ec69a8f5387de6de1354"
+    }
+  }
+}
