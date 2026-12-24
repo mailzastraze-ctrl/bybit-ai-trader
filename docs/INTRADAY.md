@@ -35,3 +35,7 @@ The goal changed from "a strategy on every coin" to **a few reliable trades a da
 - **Targets:** ≥ 300–500 unseen trades per group, ≥ 100 per coin for its own estimate, net ≥ 0.10R, PF ≥ 1.2. No R² / thirds gate in this lane (regime robustness instead); R² stays in the owner's ranking. The swing lane keeps its seven checks unchanged and stays the control.
 - **Owner's rules stay:** every coin gets its best profitable strategy; "confirmed" and "positive history without confirmation" are separate labels, never a filter; limits 8 % / 4 %, no cluster limit, no automatic switching (a new choice is the owner's `DESK_EPOCH`).
 - **Parity before demo:** entries, exits, size, stops and the order of events, engine = bot. One trade per coin in the bot, so an intraday and a swing strategy never trade the same coin at once; how intraday reaches demo is the owner's decision on the results.
+
+## Cross-market families
+
+The [cross-market replay](../research/cross-market-v1/RESULT.md) defines hourly spot lag and local perpetual pressure with a BTC/ETH hedge, uses native Bybit data, and compares joint signals against simpler controls. The report links the registered variants, full journals, turnover-matched comparisons, beta hedge diagnostic, and repeatable entry point.
