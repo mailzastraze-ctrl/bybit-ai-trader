@@ -45,20 +45,28 @@ def panel(payload, protocol):
     atr_history = deque(maxlen=14)
     sessions, excluded = [], {}
     funding_hours = {f"{hour:02d}:00" for hour in protocol["inputs"]["scheduled_funding_hours_utc"]}
+    sparse_sector = protocol["calendar"].get("allow_sparse_sector", False)
+    atr_resets = set(protocol["calendar"].get("atr_reset_dates", ()))
     for day, start, end in calendar(protocol):
+        if day in atr_resets:
+            atr_history.clear()
         row = supplied.get(day, {})
         problems = []
         if row.get("open_ms") != start or row.get("close_ms") != end:
             problems.append("session_bounds")
         for name, (_, _, interval) in SOURCES.items():
             stamps = [r[0] for r in row.get(name, [])]
-            if stamps != list(range(start, end, interval * MINUTE)):
+            expected = range(start, end, interval * MINUTE)
+            if name == "sector" and sparse_sector:
+                if stamps != sorted(set(stamps)) or any(t not in expected for t in stamps):
+                    problems.append(name)
+            elif stamps != list(expected):
                 problems.append(name)
         if problems:
             excluded[day] = problems
             continue
         expected_funding = {
-            stamp for stamp in range(start, end, MINUTE)
+            stamp for stamp in (range(start, end, MINUTE) if funding_hours else ())
             if datetime.fromtimestamp(stamp / 1000, UTC).strftime("%H:%M")
             in funding_hours
         }
@@ -67,8 +75,8 @@ def panel(payload, protocol):
             continue
 
         bars = tuple(Bar(r[0], *map(float, r[1:6])) for r in row["trade"])
-        marks = tuple(Bar(r[0], *map(float, r[1:5])) for r in row["mark"])
-        sector_prices = tuple(float(r[4]) for r in row["sector"])
+        marks = bars if row["trade"] is row["mark"] else tuple(Bar(r[0], *map(float, r[1:5])) for r in row["mark"])
+        sector_prices = {(r[0] - start) // (5 * MINUTE): float(r[4]) for r in row["sector"]}
         prior_high, prior_close = math.inf, None
         closes, features, sector = [], {}, {}
         for index in range(len(bars) // 5):
@@ -80,7 +88,7 @@ def panel(payload, protocol):
             move = close / closes[index - 6] - 1 if index >= 6 else None
             atr = sum(atr_history) / 14 if len(atr_history) == 14 else None
             features[t] = Feature(lo, close, close > prior_high, move, atr)
-            if index >= 6:
+            if index >= 6 and index in sector_prices and index - 6 in sector_prices:
                 sector[t - start] = sector_prices[index] / sector_prices[index - 6] - 1
             closes.append(close)
             prior_high, prior_close = hi, close
@@ -244,6 +252,8 @@ def strategy(session, equity, protocol, variant, multiplier, cost, maintenance_r
     pure_martingale = variant == "bounded_martingale"
     sectors = session.sector if sector_override is None else sector_override
     signals = entry_signals(session, rules, sectors)
+    if not signals:
+        return Result(start, equity, points, trades)
     basket = None
     stopped = False
     last_mark = None
