@@ -1,0 +1,1912 @@
+{
+  "source": "08e96aac370ee55cd04ccb3097e28b7c1da29626",
+  "historical_cutoff_utc": "2026-12-25T00:00:00Z",
+  "tested_recipes": 11,
+  "strict_exams_completed": 10,
+  "historical_survivors": 0,
+  "independent_qualified": 0,
+  "trialN": 18013792,
+  "market_multiplicity": 266,
+  "failed_gates_count": {
+    "cpcv": 1,
+    "delay": 4,
+    "dropStress": 1,
+    "dsr": 10,
+    "full": 3,
+    "halfYears": 4,
+    "history900": 5,
+    "historyFromLaunch": 1,
+    "holdout": 4,
+    "mc": 5,
+    "neighbors": 6,
+    "nulls": 10,
+    "old_company_gates": 6,
+    "oos": 10,
+    "pbo": 7,
+    "psr": 7,
+    "regimes": 5,
+    "spa": 6,
+    "stress2": 3,
+    "stress3": 3,
+    "strictV3Quality": 10,
+    "wf": 5
+  },
+  "shadow_baseline": {
+    "commit": "4ec6b45e20e9cd5dd275271a87dfb996f0d56a3d",
+    "end": "2026-12-25T14:00:00Z",
+    "current_recipes": 3689,
+    "current_closed": 2646,
+    "nominated": 0,
+    "closed_last_24h": 226,
+    "pf_last_24h": 0.571,
+    "D_candidate_last_24h": {
+      "closed": 65,
+      "pf": 0.64,
+      "pnl": -464.2
+    },
+    "D_control_last_24h": {
+      "closed": 148,
+      "pf": 0.614,
+      "pnl": -1336.84
+    }
+  },
+  "recipes": [
+    {
+      "recipe": {
+        "pair": "1000000MOG/USDT:USDT",
+        "id": "uni-772461050a",
+        "strategy": "ema_cross",
+        "timeframe": "6h",
+        "params": {
+          "fast": 5,
+          "slow": 56,
+          "trend": 150
+        },
+        "exits": {
+          "sl": 1.5,
+          "tp": 1.5,
+          "tr": 2
+        }
+      },
+      "qualified": false,
+      "status": "historical_rejection",
+      "history": {
+        "start": 1726704000000,
+        "end": 1798156800000,
+        "launch": 1715874213000,
+        "fullCandleStart": 1715860800000,
+        "coverage": {
+          "6h": {
+            "usable": true,
+            "first": 1715860800000,
+            "last": 1798135200000,
+            "fromLaunch": true
+          }
+        }
+      },
+      "full": {
+        "n": 58,
+        "pf": 2.888691549721032,
+        "net": 847.625176298617,
+        "dd": 18.425844893867982,
+        "cagr": 169.8005008362527,
+        "sharpe": 2.3685704699202907,
+        "sortino": 4.538237677282676,
+        "calmar": 9.215344089473007,
+        "tpm": 2.1348488512696493,
+        "liq": 0,
+        "fees": 2529.095018496503,
+        "funding": -362.1845151974333,
+        "days": 827
+      },
+      "holdout": {
+        "n": 12,
+        "pf": 3.0893758707926033,
+        "net": 26.525520665861624,
+        "dd": 10.385938601036784,
+        "cagr": 71.61682593831983,
+        "sharpe": 2.240932590078929,
+        "sortino": 4.342644889165257,
+        "calmar": 6.895556452757253,
+        "tpm": 2.2973584905660376,
+        "liq": 0,
+        "fees": 122.03136071602535,
+        "funding": 16.86951770154624,
+        "days": 159
+      },
+      "stress": [
+        {
+          "n": 12,
+          "pf": 2.826248138510057,
+          "net": 24.851279919872795,
+          "dd": 10.791704915747937,
+          "cagr": 66.44836204489522,
+          "sharpe": 2.1189994408502932,
+          "sortino": 4.029662513689907,
+          "calmar": 6.157355354289717,
+          "tpm": 2.2973584905660376,
+          "liq": 0,
+          "fees": 242.42564141965045,
+          "funding": 16.79697564869196,
+          "days": 159
+        },
+        {
+          "n": 12,
+          "pf": 2.599063688604706,
+          "net": 23.198854415877367,
+          "dd": 11.195745707323319,
+          "cagr": 61.434533310540516,
+          "sharpe": 1.9967318723733354,
+          "sortino": 3.727643569075616,
+          "calmar": 5.487310529959178,
+          "tpm": 2.2973584905660376,
+          "liq": 0,
+          "fees": 361.20456048413877,
+          "funding": 16.725159671839663,
+          "days": 159
+        }
+      ],
+      "dsr": 0.584355485641302,
+      "psr": 0.9424954176792075,
+      "pbo": 0.45,
+      "wf": 0.75,
+      "cpcv": 1,
+      "mc": [
+        {
+          "sims": 2000,
+          "block": 7,
+          "lo": 0.003415832206752846,
+          "pLoss": 0.0465,
+          "dd95": 13.236767696677054,
+          "pMean": 0.47276361819090457
+        },
+        {
+          "sims": 2000,
+          "block": 30,
+          "lo": 0.05295016803682058,
+          "pLoss": 0.0195,
+          "dd95": 13.376268618369417,
+          "pMean": 0.5087456271864068
+        }
+      ],
+      "spa": {
+        "p": 0.0,
+        "pvals": [
+          0.0,
+          0.0
+        ],
+        "superior": true,
+        "models": 17,
+        "reps": 10640
+      },
+      "oosP": 0.043792876609341225,
+      "nulls": [
+        {
+          "mode": "mirror",
+          "n": 34,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        },
+        {
+          "mode": "block",
+          "n": 18,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        }
+      ],
+      "neighborShare": 0.1875,
+      "gates": {
+        "historyFromLaunch": true,
+        "history900": false,
+        "full": true,
+        "holdout": false,
+        "stress2": false,
+        "stress3": false,
+        "delay": false,
+        "noise": true,
+        "neighbors": false,
+        "mc": true,
+        "dsr": false,
+        "psr": false,
+        "pbo": true,
+        "wf": false,
+        "cpcv": true,
+        "oos": false,
+        "nulls": false,
+        "regimes": false,
+        "strictV3Quality": false,
+        "halfYears": true,
+        "dropStress": true,
+        "old_company_gates": false,
+        "spa": true
+      },
+      "exact_recipe_hash": "23cadc5c4eab8cde9be6820f29d867796b28ef92",
+      "input_sha256": {
+        "1000000MOG_USDT_USDT__6h.json": "4f08067349706f74d476645265978b14a01cfe089abf1af0f6f02f1a5eb116fd",
+        "1000000MOG_USDT_USDT__funding.json": "9a3c6bd32ac8b2bd0a769d8ab8c94f76963f95031736f4f4e1f9bb11273b0026",
+        "1000000MOG_USDT_USDT__meta.json": "8f56a0010a3184905550974e90bc4cd6f3bef3ec5c15183f439c1164a25f06ae"
+      }
+    },
+    {
+      "recipe": {
+        "pair": "ARPA/USDT:USDT",
+        "id": "uni-0d81fda780",
+        "strategy": "zscore",
+        "timeframe": "1h",
+        "params": {
+          "len": 20,
+          "entry": 3.5,
+          "exit": 1.25
+        },
+        "exits": {
+          "sl": 2.5,
+          "tp": 0,
+          "tr": 0
+        }
+      },
+      "qualified": false,
+      "status": "historical_rejection",
+      "history": {
+        "start": 1652313600000,
+        "end": 1798156800000,
+        "launch": 1650369703000,
+        "fullCandleStart": 1650456000000,
+        "coverage": {
+          "1h": {
+            "usable": true,
+            "first": 1650456000000,
+            "last": 1798153200000,
+            "fromLaunch": false
+          }
+        }
+      },
+      "full": {
+        "n": 133,
+        "pf": 1.8507306098753074,
+        "net": 246.39010610095013,
+        "dd": 17.379729384620507,
+        "cagr": 30.81918686751448,
+        "sharpe": 1.3095975465109388,
+        "sortino": 2.141031683904268,
+        "calmar": 1.773283472111291,
+        "tpm": 2.3984123222748814,
+        "liq": 0,
+        "fees": 2758.4007436084003,
+        "funding": -237.83583051262394,
+        "days": 1688
+      },
+      "holdout": {
+        "n": 32,
+        "pf": 1.7174250377504257,
+        "net": 35.794859203587784,
+        "dd": 15.700013872965293,
+        "cagr": 40.1305982895364,
+        "sharpe": 1.5556674729443152,
+        "sortino": 2.684613052975818,
+        "calmar": 2.5560868043969984,
+        "tpm": 2.9428398791540786,
+        "liq": 0,
+        "fees": 457.65301770487383,
+        "funding": 2.362020781580349,
+        "days": 331
+      },
+      "stress": [
+        {
+          "n": 32,
+          "pf": 1.5923312368957907,
+          "net": 29.7125844917733,
+          "dd": 16.230271403776094,
+          "cagr": 33.2255512831584,
+          "sharpe": 1.340218681172453,
+          "sortino": 2.258100186977392,
+          "calmar": 2.0471346693209473,
+          "tpm": 2.9428398791540786,
+          "liq": 0,
+          "fees": 893.0076646083634,
+          "funding": 2.318026946561231,
+          "days": 331
+        },
+        {
+          "n": 32,
+          "pf": 1.3069590515673366,
+          "net": 15.613330898588607,
+          "dd": 16.75733628798141,
+          "cagr": 17.349170930966352,
+          "sharpe": 0.7950887705068813,
+          "sortino": 1.2719172125539613,
+          "calmar": 1.0353179427096306,
+          "tpm": 2.9428398791540786,
+          "liq": 0,
+          "fees": 1229.2719829403989,
+          "funding": 1.916247587010528,
+          "days": 331
+        }
+      ],
+      "dsr": 0.08326168811328905,
+      "psr": 0.9224571137876892,
+      "pbo": 0.9,
+      "wf": 0.75,
+      "cpcv": 0.95,
+      "mc": [
+        {
+          "sims": 2000,
+          "block": 7,
+          "lo": -0.12153251777705552,
+          "pLoss": 0.1215,
+          "dd95": 31.60808846749399,
+          "pMean": 0.511744127936032
+        },
+        {
+          "sims": 2000,
+          "block": 30,
+          "lo": -0.13668747718772045,
+          "pLoss": 0.1425,
+          "dd95": 33.08509994956661,
+          "pMean": 0.4777611194402799
+        }
+      ],
+      "spa": {
+        "p": 0.002819548872180451,
+        "pvals": [
+          0.0020676691729323306,
+          0.002819548872180451
+        ],
+        "superior": false,
+        "models": 14,
+        "reps": 10640
+      },
+      "oosP": 0.10515928954045672,
+      "nulls": [
+        {
+          "mode": "mirror",
+          "n": 7,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        },
+        {
+          "mode": "block",
+          "n": 5,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        }
+      ],
+      "neighborShare": 0.6428571428571429,
+      "gates": {
+        "historyFromLaunch": false,
+        "history900": true,
+        "full": true,
+        "holdout": true,
+        "stress2": true,
+        "stress3": true,
+        "delay": false,
+        "noise": true,
+        "neighbors": false,
+        "mc": false,
+        "dsr": false,
+        "psr": false,
+        "pbo": false,
+        "wf": false,
+        "cpcv": true,
+        "oos": false,
+        "nulls": false,
+        "regimes": true,
+        "strictV3Quality": false,
+        "halfYears": false,
+        "dropStress": true,
+        "old_company_gates": false,
+        "spa": false
+      },
+      "exact_recipe_hash": "cd29e9d9100e9708801434ea06ede07b609efbd4",
+      "input_sha256": {
+        "ARPA_USDT_USDT__1h.json": "ae6c368dd58d4d8455115e69b4ef01102f2e5d87408f7604a7d33aab999d908e",
+        "ARPA_USDT_USDT__funding.json": "c9239875222e021d61b9c8dc39e33c67cc695994570114582e1268d707abf2d7",
+        "ARPA_USDT_USDT__meta.json": "c7287e0aa61a145fa9a0efb44fd48deb90f56cd6541c0773ffdc3a504cb71140"
+      }
+    },
+    {
+      "recipe": {
+        "pair": "BNB/USDT:USDT",
+        "id": "uni-9a82e0b46f",
+        "strategy": "macd",
+        "timeframe": "12h",
+        "params": {
+          "fast": 6,
+          "slow": 60,
+          "signal": 10,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 2.5,
+          "tp": 4,
+          "tr": 0
+        }
+      },
+      "qualified": false,
+      "status": "historical_rejection",
+      "history": {
+        "start": 1646524800000,
+        "end": 1798156800000,
+        "launch": 1624951080000,
+        "fullCandleStart": 1624924800000,
+        "coverage": {
+          "12h": {
+            "usable": true,
+            "first": 1624924800000,
+            "last": 1798113600000,
+            "fromLaunch": true
+          }
+        }
+      },
+      "full": {
+        "n": 109,
+        "pf": 1.9619626716676326,
+        "net": 438.0780106859608,
+        "dd": 26.078648806559457,
+        "cagr": 41.90547553745301,
+        "sharpe": 1.3171190401881543,
+        "sortino": 2.283939233226913,
+        "calmar": 1.6068882957967014,
+        "tpm": 1.8905754985754986,
+        "liq": 0,
+        "fees": 2753.2123709521534,
+        "funding": -866.3752771925758,
+        "days": 1755
+      },
+      "holdout": {
+        "n": 18,
+        "pf": 3.550812737848602,
+        "net": 68.82789152552822,
+        "dd": 14.765948225352044,
+        "cagr": 74.31263639692973,
+        "sharpe": 2.195075734898484,
+        "sortino": 4.751011112617213,
+        "calmar": 5.032703302409013,
+        "tpm": 1.5927906976744188,
+        "liq": 0,
+        "fees": 220.68913543649717,
+        "funding": 25.220708101848793,
+        "days": 344
+      },
+      "stress": [
+        {
+          "n": 18,
+          "pf": 3.260781938847446,
+          "net": 64.73743742862949,
+          "dd": 15.854053230297211,
+          "cagr": 69.83481405100707,
+          "sharpe": 2.1001622685895636,
+          "sortino": 4.523095838717003,
+          "calmar": 4.404855530417435,
+          "tpm": 1.5927906976744188,
+          "liq": 0,
+          "fees": 435.9371163527327,
+          "funding": 25.127192368399864,
+          "days": 344
+        },
+        {
+          "n": 18,
+          "pf": 3.0082335916729646,
+          "net": 60.744298204861735,
+          "dd": 16.92900059189689,
+          "cagr": 65.47006397534838,
+          "sharpe": 2.0045650372843697,
+          "sortino": 4.2930768932085615,
+          "calmar": 3.8673318971165838,
+          "tpm": 1.5927906976744188,
+          "liq": 0,
+          "fees": 645.8761209000145,
+          "funding": 25.034034538005074,
+          "days": 344
+        }
+      ],
+      "dsr": 0.8653074439499635,
+      "psr": 0.9788197845134958,
+      "pbo": 0.95,
+      "wf": 0.75,
+      "cpcv": 1,
+      "mc": [
+        {
+          "sims": 2000,
+          "block": 7,
+          "lo": 0.049319288878218036,
+          "pLoss": 0.035,
+          "dd95": 23.857259161092156,
+          "pMean": 0.48575712143928035
+        },
+        {
+          "sims": 2000,
+          "block": 30,
+          "lo": 0.022728211253928488,
+          "pLoss": 0.042,
+          "dd95": 21.617209915396252,
+          "pMean": 0.47476261869065467
+        }
+      ],
+      "spa": {
+        "p": 0.010338345864661654,
+        "pvals": [
+          0.010338345864661654,
+          0.008928571428571428
+        ],
+        "superior": false,
+        "models": 15,
+        "reps": 10640
+      },
+      "oosP": 0.06315195940231182,
+      "nulls": [
+        {
+          "mode": "mirror",
+          "n": 64,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        },
+        {
+          "mode": "block",
+          "n": 105,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        }
+      ],
+      "neighborShare": 1,
+      "gates": {
+        "historyFromLaunch": true,
+        "history900": true,
+        "full": false,
+        "holdout": false,
+        "stress2": true,
+        "stress3": true,
+        "delay": true,
+        "noise": true,
+        "neighbors": true,
+        "mc": true,
+        "dsr": false,
+        "psr": true,
+        "pbo": false,
+        "wf": false,
+        "cpcv": true,
+        "oos": false,
+        "nulls": false,
+        "regimes": false,
+        "strictV3Quality": false,
+        "halfYears": false,
+        "dropStress": true,
+        "old_company_gates": true,
+        "spa": false
+      },
+      "exact_recipe_hash": "1bcb7b933ead27ab5bdda31c0a87c4ec6d43e499",
+      "input_sha256": {
+        "BNB_USDT_USDT__12h.json": "8f0668771678a4a66a58d867b231b81734d668a9aa27308a0f01f03cd941e7bc",
+        "BNB_USDT_USDT__funding.json": "1d018421e62a5c3ce42391c93126a571cf394ff3f38bb4fb46008127c54472d2",
+        "BNB_USDT_USDT__meta.json": "05da7a99b85eeafd2a4c7c39ebe552fa3d8a46d477a4e94115cc96ed7ba2273f"
+      }
+    },
+    {
+      "recipe": {
+        "pair": "CORE/USDT:USDT",
+        "id": "demo-year-core-v1",
+        "strategy": "external_frozen",
+        "timeframe": "4h",
+        "params": {
+          "model": "macd_adx",
+          "fast": 6,
+          "slow": 34,
+          "signal": 8,
+          "zero": 1,
+          "adx": 18
+        },
+        "exits": {
+          "sl": 4,
+          "tp": 3,
+          "tr": 1.8,
+          "hold": 48
+        }
+      },
+      "qualified": false,
+      "status": "historical_rejection",
+      "history": {
+        "start": 1683158400000,
+        "end": 1798156800000,
+        "launch": 1675927514000,
+        "fullCandleStart": 1675929600000,
+        "coverage": {
+          "4h": {
+            "usable": true,
+            "first": 1675929600000,
+            "last": 1798142400000,
+            "fromLaunch": true
+          }
+        }
+      },
+      "full": {
+        "n": 167,
+        "pf": 2.649548042235384,
+        "net": 2205.514334091028,
+        "dd": 21.492603644310464,
+        "cagr": 136.43495724548833,
+        "sharpe": 2.1617662406136704,
+        "sortino": 4.798920408485302,
+        "calmar": 6.347995780474251,
+        "tpm": 3.8192937640871523,
+        "liq": 0,
+        "fees": 12086.122322820309,
+        "funding": -817.8324640771363,
+        "days": 1331
+      },
+      "holdout": {
+        "n": 28,
+        "pf": 2.659118454371171,
+        "net": 82.68326184238389,
+        "dd": 19.065716753966935,
+        "cagr": 133.01549096288875,
+        "sharpe": 2.2033173736284497,
+        "sortino": 4.453695385192862,
+        "calmar": 6.976684521194972,
+        "tpm": 3.2781538461538466,
+        "liq": 0,
+        "fees": 438.38072530319573,
+        "funding": 50.426681567592766,
+        "days": 260
+      },
+      "stress": [
+        {
+          "n": 28,
+          "pf": 2.4608115364487597,
+          "net": 75.3114174472987,
+          "dd": 19.74073570729005,
+          "cagr": 119.92368971956813,
+          "sharpe": 2.061679466124578,
+          "sortino": 4.112787308171768,
+          "calmar": 6.074935174542738,
+          "tpm": 3.2781538461538466,
+          "liq": 0,
+          "fees": 858.2163182043555,
+          "funding": 48.98133739066723,
+          "days": 260
+        },
+        {
+          "n": 28,
+          "pf": 2.281399625552849,
+          "net": 68.23305045605113,
+          "dd": 20.46422470785454,
+          "cagr": 107.560513932127,
+          "sharpe": 1.9205102293607266,
+          "sortino": 3.7810384373741512,
+          "calmar": 5.2560268208374055,
+          "tpm": 3.2781538461538466,
+          "liq": 0,
+          "fees": 1260.2539859441054,
+          "funding": 47.58182511786829,
+          "days": 260
+        }
+      ],
+      "dsr": 0.9430666702587962,
+      "psr": 0.9871147543114804,
+      "pbo": 0.9,
+      "wf": 1,
+      "cpcv": 1,
+      "mc": [
+        {
+          "sims": 2000,
+          "block": 7,
+          "lo": 0.023286775415466504,
+          "pLoss": 0.043,
+          "dd95": 28.363223939563163,
+          "pMean": 0.49325337331334335
+        },
+        {
+          "sims": 2000,
+          "block": 30,
+          "lo": 0.12707735384685565,
+          "pLoss": 0.0195,
+          "dd95": 23.565799943070846,
+          "pMean": 0.49225387306346824
+        }
+      ],
+      "spa": {
+        "p": 0.0,
+        "pvals": [
+          0.0,
+          0.0
+        ],
+        "superior": true,
+        "models": 21,
+        "reps": 10640
+      },
+      "oosP": 0.03618081007424114,
+      "nulls": [
+        {
+          "mode": "mirror",
+          "n": 199,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        },
+        {
+          "mode": "block",
+          "n": 31,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        }
+      ],
+      "neighborShare": 1,
+      "gates": {
+        "historyFromLaunch": true,
+        "history900": true,
+        "full": true,
+        "holdout": true,
+        "stress2": true,
+        "stress3": true,
+        "delay": true,
+        "noise": true,
+        "neighbors": true,
+        "mc": true,
+        "dsr": false,
+        "psr": true,
+        "pbo": false,
+        "wf": true,
+        "cpcv": true,
+        "oos": false,
+        "nulls": false,
+        "regimes": true,
+        "strictV3Quality": false,
+        "halfYears": true,
+        "dropStress": true,
+        "old_company_gates": true,
+        "spa": true
+      },
+      "exact_recipe_hash": "dbe4143c9281656e7dd84629519b160d129aff76",
+      "input_sha256": {
+        "CORE_USDT_USDT__4h.json": "3097b2f8af45c7861962e34861b14610d0e73da068ecb923a43adf3393f4c54b",
+        "CORE_USDT_USDT__funding.json": "599749e456df8bf96783b1327aa25055c508125d063ca60c82a04d6676f29307",
+        "CORE_USDT_USDT__meta.json": "3920ebd4f18e2fe514a9215831f6c4ba5d0b694f2cb24a829a81c7165a817e13"
+      }
+    },
+    {
+      "recipe": {
+        "pair": "DEXE/USDT:USDT",
+        "id": "demo-year-dexe-v1",
+        "strategy": "macd",
+        "timeframe": "4h",
+        "params": {
+          "fast": 10,
+          "slow": 56,
+          "signal": 8,
+          "zero": 1
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 1.5,
+          "tr": 1.5,
+          "hold": 12
+        }
+      },
+      "qualified": false,
+      "status": "historical_rejection",
+      "history": {
+        "start": 1729123200000,
+        "end": 1798156800000,
+        "launch": 1721898539000,
+        "fullCandleStart": 1721894400000,
+        "coverage": {
+          "4h": {
+            "usable": true,
+            "first": 1721894400000,
+            "last": 1798142400000,
+            "fromLaunch": true
+          }
+        }
+      },
+      "full": {
+        "n": 141,
+        "pf": 1.6382127284222812,
+        "net": 154.34526880293836,
+        "dd": 54.77378283053211,
+        "cagr": 53.181406918206854,
+        "sharpe": 1.2631904068383355,
+        "sortino": 2.159754623578895,
+        "calmar": 0.9709281369655989,
+        "tpm": 5.371764705882353,
+        "liq": 0,
+        "fees": 1696.647313533814,
+        "funding": -3430.850757211291,
+        "days": 799
+      },
+      "holdout": {
+        "n": 25,
+        "pf": 1.5292709666005393,
+        "net": 15.03407077594694,
+        "dd": 8.276510388890566,
+        "cagr": 39.67186866747403,
+        "sharpe": 1.4615151644788096,
+        "sortino": 2.3413878040392797,
+        "calmar": 4.793308629289583,
+        "tpm": 4.973856209150327,
+        "liq": 0,
+        "fees": 279.85798860974455,
+        "funding": -23.38566713062005,
+        "days": 153
+      },
+      "stress": [
+        {
+          "n": 25,
+          "pf": 1.3702720942859206,
+          "net": 11.226360196506825,
+          "dd": 8.634076010947767,
+          "cagr": 28.894419917208047,
+          "sharpe": 1.1332139232246332,
+          "sortino": 1.7761035732461612,
+          "calmar": 3.34655612025777,
+          "tpm": 4.973856209150327,
+          "liq": 0,
+          "fees": 550.2448691375848,
+          "funding": -23.638885949054657,
+          "days": 153
+        },
+        {
+          "n": 25,
+          "pf": 1.2341152551893295,
+          "net": 7.5426369249451675,
+          "dd": 8.99062927887336,
+          "cagr": 18.943176696829212,
+          "sharpe": 0.8094125368328242,
+          "sortino": 1.2420378062687976,
+          "calmar": 2.1069911915223614,
+          "tpm": 4.973856209150327,
+          "liq": 0,
+          "fees": 811.470196406799,
+          "funding": -23.88113981226364,
+          "days": 153
+        }
+      ],
+      "dsr": 0.39040631675689935,
+      "psr": 0.8217064035130752,
+      "pbo": 0.3,
+      "wf": 1,
+      "cpcv": 0.8,
+      "mc": [
+        {
+          "sims": 2000,
+          "block": 7,
+          "lo": -0.10397829406436056,
+          "pLoss": 0.1845,
+          "dd95": 20.008376397595917,
+          "pMean": 0.47276361819090457
+        },
+        {
+          "sims": 2000,
+          "block": 30,
+          "lo": 0.020434895987458537,
+          "pLoss": 0.022,
+          "dd95": 11.272476906726395,
+          "pMean": 0.49525237381309345
+        }
+      ],
+      "spa": {
+        "p": 0.03430451127819549,
+        "pvals": [
+          0.009962406015037594,
+          0.03430451127819549
+        ],
+        "superior": false,
+        "models": 19,
+        "reps": 10640
+      },
+      "oosP": 0.1516774739216239,
+      "nulls": [
+        {
+          "mode": "mirror",
+          "n": 10,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        },
+        {
+          "mode": "block",
+          "n": 7,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        }
+      ],
+      "neighborShare": 0.6111111111111112,
+      "gates": {
+        "historyFromLaunch": true,
+        "history900": false,
+        "full": false,
+        "holdout": true,
+        "stress2": true,
+        "stress3": true,
+        "delay": true,
+        "noise": true,
+        "neighbors": false,
+        "mc": false,
+        "dsr": false,
+        "psr": false,
+        "pbo": true,
+        "wf": true,
+        "cpcv": true,
+        "oos": false,
+        "nulls": false,
+        "regimes": false,
+        "strictV3Quality": false,
+        "halfYears": false,
+        "dropStress": false,
+        "old_company_gates": false,
+        "spa": false
+      },
+      "exact_recipe_hash": "e0d7466d17dbcf9e4353d80ef766f1d65a630279",
+      "input_sha256": {
+        "DEXE_USDT_USDT__4h.json": "aacc3a36f1065a713105f0cbdc7223d7b36c154d3aa06de86e8f54da3880732c",
+        "DEXE_USDT_USDT__funding.json": "6ae320a7ab0adbb05f190472397676077c88f4ccb0622729d66267dc0c8d97dc",
+        "DEXE_USDT_USDT__meta.json": "e7164679ab69a1ed590a3d1472ebeecb9c9b562d484582d4b0f066f43fbd3aff"
+      }
+    },
+    {
+      "recipe": {
+        "pair": "MNT/USDT:USDT",
+        "id": "uni-eb93b51347",
+        "strategy": "external_frozen",
+        "timeframe": "2h",
+        "params": {
+          "model": "macd_adx",
+          "fast": 14,
+          "slow": 34,
+          "signal": 9,
+          "zero": 1,
+          "adx": 20
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 2,
+          "tr": 3,
+          "hold": 500
+        }
+      },
+      "qualified": false,
+      "status": "historical_rejection",
+      "history": {
+        "start": 1699833600000,
+        "end": 1798156800000,
+        "launch": 1696225255000,
+        "fullCandleStart": 1696226400000,
+        "coverage": {
+          "2h": {
+            "usable": true,
+            "first": 1696226400000,
+            "last": 1798149600000,
+            "fromLaunch": true
+          }
+        }
+      },
+      "full": {
+        "n": 180,
+        "pf": 1.8740340539030185,
+        "net": 680.4172008717973,
+        "dd": 22.574483659692895,
+        "cagr": 93.28726731045766,
+        "sharpe": 2.3384029511777946,
+        "sortino": 4.091851353574676,
+        "calmar": 4.1324208658213335,
+        "tpm": 4.814762741652022,
+        "liq": 0,
+        "fees": 7570.579882922694,
+        "funding": -226.07225424690316,
+        "days": 1138
+      },
+      "holdout": {
+        "n": 42,
+        "pf": 1.1341687532979365,
+        "net": 7.888119395235771,
+        "dd": 22.57448365969279,
+        "cagr": 13.359702774422043,
+        "sharpe": 0.5927487340827927,
+        "sortino": 0.8366141079972078,
+        "calmar": 0.5918054638953303,
+        "tpm": 5.784977375565611,
+        "liq": 0,
+        "fees": 502.8792390101599,
+        "funding": -29.782165808904775,
+        "days": 221
+      },
+      "stress": [
+        {
+          "n": 42,
+          "pf": 1.0344365244612836,
+          "net": 2.09228048182013,
+          "dd": 23.86228078015309,
+          "cagr": 3.4790743891199627,
+          "sharpe": 0.262582792341,
+          "sortino": 0.36654813504719524,
+          "calmar": 0.14579806604294104,
+          "tpm": 5.784977375565611,
+          "liq": 0,
+          "fees": 978.1767167430926,
+          "funding": -28.785242548468545,
+          "days": 221
+        },
+        {
+          "n": 42,
+          "pf": 0.9450215175110828,
+          "net": -3.4569489712801493,
+          "dd": 25.129684308245174,
+          "cagr": -5.644877049476193,
+          "sharpe": -0.06753476742316877,
+          "sortino": -0.09321382535269472,
+          "calmar": -0.2246298433452298,
+          "tpm": 5.784977375565611,
+          "liq": 0,
+          "fees": 1426.736850602576,
+          "funding": -27.804560030168,
+          "days": 221
+        }
+      ],
+      "dsr": 0.31060745297523185,
+      "psr": 0.6531328911787948,
+      "pbo": 0.7,
+      "wf": 1,
+      "cpcv": 1,
+      "mc": [
+        {
+          "sims": 2000,
+          "block": 7,
+          "lo": -0.24723476425431332,
+          "pLoss": 0.358,
+          "dd95": 34.93837096191375,
+          "pMean": 0.5082458770614693
+        },
+        {
+          "sims": 2000,
+          "block": 30,
+          "lo": -0.26411178323260653,
+          "pLoss": 0.3275,
+          "dd95": 37.89697408078702,
+          "pMean": 0.5232383808095952
+        }
+      ],
+      "spa": {
+        "p": 0.0,
+        "pvals": [
+          0.0,
+          0.0
+        ],
+        "superior": true,
+        "models": 23,
+        "reps": 10640
+      },
+      "oosP": 0.3670707640259374,
+      "nulls": [
+        {
+          "mode": "mirror",
+          "n": 9,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        },
+        {
+          "mode": "block",
+          "n": 2,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        }
+      ],
+      "neighborShare": 0.045454545454545456,
+      "gates": {
+        "historyFromLaunch": true,
+        "history900": true,
+        "full": true,
+        "holdout": false,
+        "stress2": false,
+        "stress3": false,
+        "delay": false,
+        "noise": true,
+        "neighbors": false,
+        "mc": false,
+        "dsr": false,
+        "psr": false,
+        "pbo": false,
+        "wf": true,
+        "cpcv": true,
+        "oos": false,
+        "nulls": false,
+        "regimes": true,
+        "strictV3Quality": false,
+        "halfYears": true,
+        "dropStress": true,
+        "old_company_gates": false,
+        "spa": true
+      },
+      "exact_recipe_hash": "9cdbbc830458e6d062fa6dcc70294ccef8ed485b",
+      "input_sha256": {
+        "MNT_USDT_USDT__2h.json": "a7f97be93db50d96c2fb9c1f2f0b2551b9b070c260fe59ef17388dff99454d38",
+        "MNT_USDT_USDT__funding.json": "2ffc66d203493a7e036b8b598d7fdab389c4319c4c740a23556fcaa5e160669d",
+        "MNT_USDT_USDT__meta.json": "5be361e1207f46226778bb95e53ddefd170585a2647253c6dd19ca585cddde55"
+      }
+    },
+    {
+      "recipe": {
+        "pair": "RAYDIUM/USDT:USDT",
+        "id": "demo-year-raydium-v1",
+        "strategy": "rsi_revert",
+        "timeframe": "6h",
+        "params": {
+          "len": 3,
+          "lower": 30,
+          "upper": 70,
+          "exitL": 60,
+          "exitS": 40,
+          "trend": 200
+        },
+        "exits": {
+          "sl": 2.4,
+          "tp": 2,
+          "tr": 0,
+          "hold": 12
+        }
+      },
+      "qualified": false,
+      "status": "historical_rejection",
+      "history": {
+        "start": 1728345600000,
+        "end": 1798156800000,
+        "launch": 1717492319000,
+        "fullCandleStart": 1717480800000,
+        "coverage": {
+          "6h": {
+            "usable": true,
+            "first": 1717480800000,
+            "last": 1798135200000,
+            "fromLaunch": true
+          }
+        }
+      },
+      "full": {
+        "n": 192,
+        "pf": 2.1729648785322,
+        "net": 997.7321591245717,
+        "dd": 17.152303727306965,
+        "cagr": 195.13873712554565,
+        "sharpe": 2.6756943156469584,
+        "sortino": 4.6256449046163794,
+        "calmar": 11.376823791598277,
+        "tpm": 7.2332673267326735,
+        "liq": 0,
+        "fees": 10261.71307672852,
+        "funding": 152.04668561076855,
+        "days": 808
+      },
+      "holdout": {
+        "n": 34,
+        "pf": 2.1327813797782404,
+        "net": 47.469214863777665,
+        "dd": 14.239687396645342,
+        "cagr": 149.61145501360517,
+        "sharpe": 2.366668586499822,
+        "sortino": 3.745362285757585,
+        "calmar": 10.506653049760867,
+        "tpm": 6.677161290322581,
+        "liq": 0,
+        "fees": 478.66993067606256,
+        "funding": 62.29625636462359,
+        "days": 155
+      },
+      "stress": [
+        {
+          "n": 34,
+          "pf": 1.9504227012007092,
+          "net": 40.23221975678499,
+          "dd": 14.3682379377702,
+          "cagr": 121.71899640730088,
+          "sharpe": 2.0885697415739246,
+          "sortino": 3.2769096267621247,
+          "calmar": 8.471393425865719,
+          "tpm": 6.677161290322581,
+          "liq": 0,
+          "fees": 931.5705408304957,
+          "funding": 60.8917519276842,
+          "days": 155
+        },
+        {
+          "n": 34,
+          "pf": 1.7745874553015901,
+          "net": 33.333046869815334,
+          "dd": 14.496595914924045,
+          "cagr": 96.88307152406684,
+          "sharpe": 1.807617506820289,
+          "sortino": 2.8072861912009874,
+          "calmar": 6.683160108251831,
+          "tpm": 6.677161290322581,
+          "liq": 0,
+          "fees": 1359.8796898039095,
+          "funding": 58.461351521127746,
+          "days": 155
+        }
+      ],
+      "dsr": 0.39017864540006764,
+      "psr": 0.9335886441471986,
+      "pbo": 0.25,
+      "wf": 1,
+      "cpcv": 1,
+      "mc": [
+        {
+          "sims": 2000,
+          "block": 7,
+          "lo": 0.02920847933103088,
+          "pLoss": 0.039,
+          "dd95": 25.463222317434266,
+          "pMean": 0.5037481259370314
+        },
+        {
+          "sims": 2000,
+          "block": 30,
+          "lo": 0.030920118455311285,
+          "pLoss": 0.035,
+          "dd95": 21.297595989889057,
+          "pMean": 0.5032483758120939
+        }
+      ],
+      "spa": {
+        "p": 0.0,
+        "pvals": [
+          0.0,
+          0.0
+        ],
+        "superior": true,
+        "models": 19,
+        "reps": 10640
+      },
+      "oosP": 0.039751903016633776,
+      "nulls": [
+        {
+          "mode": "mirror",
+          "n": 76,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        },
+        {
+          "mode": "block",
+          "n": 99,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        }
+      ],
+      "neighborShare": 0.8888888888888888,
+      "gates": {
+        "historyFromLaunch": true,
+        "history900": false,
+        "full": true,
+        "holdout": true,
+        "stress2": true,
+        "stress3": true,
+        "delay": true,
+        "noise": true,
+        "neighbors": true,
+        "mc": true,
+        "dsr": false,
+        "psr": false,
+        "pbo": true,
+        "wf": true,
+        "cpcv": true,
+        "oos": false,
+        "nulls": false,
+        "regimes": true,
+        "strictV3Quality": false,
+        "halfYears": true,
+        "dropStress": true,
+        "old_company_gates": true,
+        "spa": true
+      },
+      "exact_recipe_hash": "397885e9d6c72bdc58fc0ad35e34e88b9b6381cc",
+      "input_sha256": {
+        "RAYDIUM_USDT_USDT__6h.json": "7098a0d068112459db2c772b99b33f56ff73271103c124dbb938293fcd0b516b",
+        "RAYDIUM_USDT_USDT__funding.json": "660a27a12ebdb1f863e87377bfcd3b74ec37fc73cba904b9186922a59832a0e6",
+        "RAYDIUM_USDT_USDT__meta.json": "0ee31f3cda581f9deba037fa90654f2b2ae00808b633f3e004d3ec2d1d615460"
+      }
+    },
+    {
+      "recipe": {
+        "pair": "SIGN/USDT:USDT",
+        "id": "demo-year-sign-v1",
+        "strategy": "rsi_revert",
+        "timeframe": "1h",
+        "params": {
+          "len": 5,
+          "lower": 20,
+          "upper": 80,
+          "exitL": 55,
+          "exitS": 45,
+          "trend": 480
+        },
+        "exits": {
+          "sl": 2,
+          "tp": 1.5,
+          "tr": 3,
+          "hold": 0
+        }
+      },
+      "qualified": false,
+      "status": "historical_rejection",
+      "history": {
+        "start": 1747699200000,
+        "end": 1798156800000,
+        "launch": 1745838563000,
+        "fullCandleStart": 1745838000000,
+        "coverage": {
+          "1h": {
+            "usable": true,
+            "first": 1745838000000,
+            "last": 1798153200000,
+            "fromLaunch": true
+          }
+        }
+      },
+      "full": {
+        "n": 224,
+        "pf": 1.6442812398270679,
+        "net": 115.7245703618929,
+        "dd": 18.578715943598638,
+        "cagr": 61.69152530794722,
+        "sharpe": 1.9949017735797083,
+        "sortino": 3.3362534603881295,
+        "calmar": 3.3205483896320214,
+        "tpm": 11.675616438356164,
+        "liq": 0,
+        "fees": 3072.610620179288,
+        "funding": -332.4664542390409,
+        "days": 584
+      },
+      "holdout": {
+        "n": 47,
+        "pf": 1.5277689368767209,
+        "net": 18.969578037354886,
+        "dd": 9.97190713031675,
+        "cagr": 77.95496204687929,
+        "sharpe": 2.5849346945413663,
+        "sortino": 3.975904577901147,
+        "calmar": 7.8174576866925864,
+        "tpm": 13.006181818181817,
+        "liq": 0,
+        "fees": 559.8208725554834,
+        "funding": -0.5180786019966083,
+        "days": 110
+      },
+      "stress": [
+        {
+          "n": 47,
+          "pf": 1.3078510015827272,
+          "net": 11.255924003697682,
+          "dd": 10.73177076689881,
+          "cagr": 42.465142709797576,
+          "sharpe": 1.6262704602477431,
+          "sortino": 2.4382574672531083,
+          "calmar": 3.9569558120620245,
+          "tpm": 13.006181818181817,
+          "liq": 0,
+          "fees": 1081.7441376368492,
+          "funding": -0.6152682175144749,
+          "days": 110
+        },
+        {
+          "n": 47,
+          "pf": 1.1084168517259119,
+          "net": 4.039451309337205,
+          "dd": 12.072457990971925,
+          "cagr": 14.042378673312928,
+          "sharpe": 0.6743158689558789,
+          "sortino": 0.9857869645632138,
+          "calmar": 1.1631747804642731,
+          "tpm": 13.006181818181817,
+          "liq": 0,
+          "fees": 1568.2645183907196,
+          "funding": -0.7091993047590855,
+          "days": 110
+        }
+      ],
+      "dsr": 0.40549593240160237,
+      "psr": 0.8935415067220993,
+      "pbo": 0.75,
+      "wf": 1,
+      "cpcv": 0.95,
+      "mc": [
+        {
+          "sims": 2000,
+          "block": 7,
+          "lo": -0.01169158368273468,
+          "pLoss": 0.0635,
+          "dd95": 15.685528667335257,
+          "pMean": 0.4912543728135932
+        },
+        {
+          "sims": 2000,
+          "block": 30,
+          "lo": -0.030382285217189164,
+          "pLoss": 0.086,
+          "dd95": 13.699468865494534,
+          "pMean": 0.47176411794102946
+        }
+      ],
+      "spa": {
+        "p": 0.06597744360902255,
+        "pvals": [
+          0.018703007518796992,
+          0.06597744360902255
+        ],
+        "superior": false,
+        "models": 21,
+        "reps": 10640
+      },
+      "oosP": 0.06954233624659337,
+      "nulls": [
+        {
+          "mode": "mirror",
+          "n": 55,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        },
+        {
+          "mode": "block",
+          "n": 45,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        }
+      ],
+      "neighborShare": 0.85,
+      "gates": {
+        "historyFromLaunch": true,
+        "history900": false,
+        "full": true,
+        "holdout": true,
+        "stress2": true,
+        "stress3": true,
+        "delay": true,
+        "noise": true,
+        "neighbors": true,
+        "mc": false,
+        "dsr": false,
+        "psr": false,
+        "pbo": false,
+        "wf": true,
+        "cpcv": true,
+        "oos": false,
+        "nulls": false,
+        "regimes": false,
+        "strictV3Quality": false,
+        "halfYears": false,
+        "dropStress": true,
+        "old_company_gates": true,
+        "spa": false
+      },
+      "exact_recipe_hash": "7fca31aa90be32ea7452bbf120d24f9c10ab5855",
+      "input_sha256": {
+        "SIGN_USDT_USDT__1h.json": "ab4bab5047cab76309097cf6d5109cc606d7cfe34d9f29229995dc755cafa51b",
+        "SIGN_USDT_USDT__funding.json": "2c8327cae5a26f7da160a753e27b70555e9255f96097c92f27135eb17712c38c",
+        "SIGN_USDT_USDT__meta.json": "9dce2225869444106643a3f337820bce50eae2447284207ca8db40b6d035254c"
+      }
+    },
+    {
+      "recipe": {
+        "pair": "SOL/USDT:USDT",
+        "id": "atlas-sol-eff8-v1",
+        "strategy": "efficiency",
+        "timeframe": "15m",
+        "params": {
+          "frame": 45,
+          "period": 8,
+          "level": 0.46,
+          "side": "short",
+          "filters": [
+            [
+              "flow_low",
+              64,
+              0.65
+            ]
+          ]
+        },
+        "exits": {
+          "sl": 5.7,
+          "tp_atr": 5.4,
+          "tr": 0,
+          "hold": 75
+        }
+      },
+      "qualified": false,
+      "status": "no_unified_exact_adapter",
+      "reason": "Atlas 45m has no exact adapter in the strict historical examiner",
+      "atlas_id": "173183c8917dcd",
+      "atlas_full_pf": 1.25,
+      "atlas_full_drawdown_pct": 72.4,
+      "atlas_verdict": "red"
+    },
+    {
+      "recipe": {
+        "pair": "UMA/USDT:USDT",
+        "id": "uni-5f012907f0",
+        "strategy": "zscore",
+        "timeframe": "4h",
+        "params": {
+          "len": 10,
+          "entry": 2.75,
+          "exit": 1.25
+        },
+        "exits": {
+          "sl": 2.5,
+          "tp": 3,
+          "tr": 3
+        }
+      },
+      "qualified": false,
+      "status": "historical_rejection",
+      "history": {
+        "start": 1693440000000,
+        "end": 1798156800000,
+        "launch": 1686210562000,
+        "fullCandleStart": 1686211200000,
+        "coverage": {
+          "4h": {
+            "usable": true,
+            "first": 1686211200000,
+            "last": 1798142400000,
+            "fromLaunch": true
+          }
+        }
+      },
+      "full": {
+        "n": 31,
+        "pf": 4.41353908278651,
+        "net": 178.92434592242634,
+        "dd": 10.213811622480529,
+        "cagr": 36.19479655365294,
+        "sharpe": 1.7752284059118728,
+        "sortino": 3.9021895622542186,
+        "calmar": 3.5437109956079906,
+        "tpm": 0.7785808580858087,
+        "liq": 0,
+        "fees": 599.7900594447385,
+        "funding": -238.7332016164799,
+        "days": 1212
+      },
+      "holdout": {
+        "n": 4,
+        "pf": 1.9475945040446727,
+        "net": 6.406393558699941,
+        "dd": 6.760690919328008,
+        "cagr": 10.0800342380722,
+        "sharpe": 0.5960805248576133,
+        "sortino": 2.1269779033948213,
+        "calmar": 1.4909769368770558,
+        "tpm": 0.5159322033898305,
+        "liq": 0,
+        "fees": 41.970351870963995,
+        "funding": -30.472439205077933,
+        "days": 236
+      },
+      "stress": [
+        {
+          "n": 4,
+          "pf": 1.8091086021259841,
+          "net": 5.803148502940236,
+          "dd": 7.172273892147604,
+          "cagr": 9.116335140046639,
+          "sharpe": 0.5503344224910274,
+          "sortino": 1.888980728166571,
+          "calmar": 1.2710522878981858,
+          "tpm": 0.5159322033898305,
+          "liq": 0,
+          "fees": 83.7350269143854,
+          "funding": -30.31845544603149,
+          "days": 236
+        },
+        {
+          "n": 4,
+          "pf": 1.686189878215437,
+          "net": 5.2029204623699865,
+          "dd": 7.582333443770894,
+          "cagr": 8.160432072155576,
+          "sharpe": 0.5043016925804198,
+          "sortino": 1.6661878267526211,
+          "calmar": 1.0762428390510321,
+          "tpm": 0.5159322033898305,
+          "liq": 0,
+          "fees": 125.29498022301479,
+          "funding": -30.165131720407608,
+          "days": 236
+        }
+      ],
+      "dsr": 8.274027500265735e-05,
+      "psr": 0.7283859711244258,
+      "pbo": 0.6,
+      "wf": 0.75,
+      "cpcv": 1,
+      "mc": [
+        {
+          "sims": 2000,
+          "block": 7,
+          "lo": -0.11607504848580397,
+          "pLoss": 0.4155,
+          "dd95": 13.418710778176212,
+          "pMean": 0.45027486256871563
+        },
+        {
+          "sims": 2000,
+          "block": 30,
+          "lo": -0.11866390568877216,
+          "pLoss": 0.36,
+          "dd95": 13.064312421589175,
+          "pMean": 0.487256371814093
+        }
+      ],
+      "spa": {
+        "p": 0.0012218045112781955,
+        "pvals": [
+          0.0007518796992481203,
+          0.0012218045112781955
+        ],
+        "superior": false,
+        "models": 15,
+        "reps": 10640
+      },
+      "oosP": 0.25956207123390657,
+      "nulls": [
+        {
+          "mode": "mirror",
+          "n": 9,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        },
+        {
+          "mode": "block",
+          "n": 3,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        }
+      ],
+      "neighborShare": 0,
+      "gates": {
+        "historyFromLaunch": true,
+        "history900": true,
+        "full": true,
+        "holdout": false,
+        "stress2": false,
+        "stress3": false,
+        "delay": false,
+        "noise": true,
+        "neighbors": false,
+        "mc": false,
+        "dsr": false,
+        "psr": false,
+        "pbo": false,
+        "wf": false,
+        "cpcv": true,
+        "oos": false,
+        "nulls": false,
+        "regimes": true,
+        "strictV3Quality": false,
+        "halfYears": true,
+        "dropStress": true,
+        "old_company_gates": false,
+        "spa": false
+      },
+      "exact_recipe_hash": "6c8d902b8e95e44d40f8a07b1ab356a4b5278e1c",
+      "input_sha256": {
+        "UMA_USDT_USDT__4h.json": "10b623d3c1232160d8f35723002e58e82fbccbcb25eb0cf98f5a739e1dc511ce",
+        "UMA_USDT_USDT__funding.json": "cf9b16800e0111ff953903d88eb5737d85d76cc2af0f92e36e0732b2358063da",
+        "UMA_USDT_USDT__meta.json": "9f896feeba11cd90481f087174ce375e2d052b805c8dda2332a0a6c3f99521cb"
+      }
+    },
+    {
+      "recipe": {
+        "pair": "WAL/USDT:USDT",
+        "id": "demo-year-wal-v1",
+        "strategy": "rsi_revert",
+        "timeframe": "4h",
+        "params": {
+          "len": 5,
+          "lower": 45,
+          "upper": 55,
+          "exitL": 55,
+          "exitS": 45,
+          "trend": 300
+        },
+        "exits": {
+          "sl": 2.5,
+          "tp": 1,
+          "tr": 0,
+          "hold": 24
+        }
+      },
+      "qualified": false,
+      "status": "historical_rejection",
+      "history": {
+        "start": 1750291200000,
+        "end": 1798156800000,
+        "launch": 1743069956000,
+        "fullCandleStart": 1743062400000,
+        "coverage": {
+          "4h": {
+            "usable": true,
+            "first": 1743062400000,
+            "last": 1798142400000,
+            "fromLaunch": true
+          }
+        }
+      },
+      "full": {
+        "n": 226,
+        "pf": 1.7112498518393566,
+        "net": 135.8335379831025,
+        "dd": 26.225578706497387,
+        "cagr": 75.99050071912605,
+        "sharpe": 1.7277881525218703,
+        "sortino": 2.7624206713041226,
+        "calmar": 2.897571930426054,
+        "tpm": 12.417761732851988,
+        "liq": 0,
+        "fees": 3527.905555379969,
+        "funding": -989.7647213399918,
+        "days": 554
+      },
+      "holdout": {
+        "n": 39,
+        "pf": 2.726519987340898,
+        "net": 32.19268367282031,
+        "dd": 7.349004082478442,
+        "cagr": 166.3124216620967,
+        "sharpe": 3.0405264737447646,
+        "sortino": 5.452078456807726,
+        "calmar": 22.63060678638351,
+        "tpm": 11.415000000000001,
+        "liq": 0,
+        "fees": 495.1327979419619,
+        "funding": 22.76945747551253,
+        "days": 104
+      },
+      "stress": [
+        {
+          "n": 39,
+          "pf": 2.229448031255789,
+          "net": 24.810999224561247,
+          "dd": 7.766510083687563,
+          "cagr": 117.67598517436176,
+          "sharpe": 2.4444591574950127,
+          "sortino": 4.283707436938523,
+          "calmar": 15.151719872420333,
+          "tpm": 11.415000000000001,
+          "liq": 0,
+          "fees": 960.9655642600881,
+          "funding": 22.119679920599797,
+          "days": 104
+        },
+        {
+          "n": 39,
+          "pf": 1.8207711496967973,
+          "net": 17.838493074940875,
+          "dd": 8.182150994199223,
+          "cagr": 77.90599539530622,
+          "sharpe": 1.84899928251733,
+          "sortino": 3.165054971751546,
+          "calmar": 9.52145657670435,
+          "tpm": 11.415000000000001,
+          "liq": 0,
+          "fees": 1399.1616533761771,
+          "funding": 21.491416629455674,
+          "days": 104
+        }
+      ],
+      "dsr": 0.8191115955387863,
+      "psr": 0.9768326025462093,
+      "pbo": 1,
+      "wf": 0.5,
+      "cpcv": 0.7,
+      "mc": [
+        {
+          "sims": 2000,
+          "block": 7,
+          "lo": 0.11600356091314715,
+          "pLoss": 0.003,
+          "dd95": 9.734773149697237,
+          "pMean": 0.47426286856571714
+        },
+        {
+          "sims": 2000,
+          "block": 30,
+          "lo": 0.1621754702811002,
+          "pLoss": 0,
+          "dd95": 8.192278360702165,
+          "pMean": 0.48575712143928035
+        }
+      ],
+      "spa": {
+        "p": 0.061466165413533835,
+        "pvals": [
+          0.061466165413533835,
+          0.05018796992481203
+        ],
+        "superior": false,
+        "models": 17,
+        "reps": 10640
+      },
+      "oosP": 0.004792782633211165,
+      "nulls": [
+        {
+          "mode": "mirror",
+          "n": 55,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        },
+        {
+          "mode": "block",
+          "n": 19,
+          "ge": 2,
+          "p": null,
+          "pLower": 0.000281928390188892,
+          "pass": false
+        }
+      ],
+      "neighborShare": 0.7777777777777778,
+      "gates": {
+        "historyFromLaunch": true,
+        "history900": false,
+        "full": false,
+        "holdout": true,
+        "stress2": true,
+        "stress3": true,
+        "delay": true,
+        "noise": true,
+        "neighbors": false,
+        "mc": true,
+        "dsr": false,
+        "psr": true,
+        "pbo": false,
+        "wf": false,
+        "cpcv": false,
+        "oos": false,
+        "nulls": false,
+        "regimes": false,
+        "strictV3Quality": false,
+        "halfYears": true,
+        "dropStress": true,
+        "old_company_gates": false,
+        "spa": false
+      },
+      "exact_recipe_hash": "72c3a6c572e5ca03e3e4e89c9f9a3c31082c4a13",
+      "input_sha256": {
+        "WAL_USDT_USDT__4h.json": "832b8befe8e8f2fc46297851427bd0ddb9c5801775ba9f228a9b12f7ef013e92",
+        "WAL_USDT_USDT__funding.json": "df571d0fe85fac70616df8d2809caf1533ffe62174b7142562a064c5377e2bbe",
+        "WAL_USDT_USDT__meta.json": "95e9a035d1baa7d78575679aa40f199f9d123afe74f268f71fe45f9cd4abb391"
+      }
+    }
+  ]
+}
