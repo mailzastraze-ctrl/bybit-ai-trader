@@ -1,21 +1,17 @@
-/* Usage: node research/exit-quality/run.js WORK REPORT_ROOT [BUDGET]
+/* Usage: node research/exit-quality/run.js WORK REPORT_ROOT
    WORK contains the shadow inventory and native-input files. */
 const fs = require('node:fs');
 const path = require('node:path');
 const {inv, prep, simulate, btcRegime, retirement, entryKey, releasePair} = require('../shadow-book/shadow');
-const {variants} = require('../local-mutate/variants');
+const {live} = require('../shadow-book/quality/screen');
 const {select, hourlyReturns} = require('../portfolio-shadow/portfolio');
 
 const H = 3600000;
 const D = 24 * H;
 const out = process.argv[3];
-const budget = Number(process.argv[4] ?? 500);
-if (!out || !Number.isInteger(budget) || budget < 500 || budget > 2000) {
-  throw Error('Usage: node run.js WORK REPORT_ROOT [500..2000]');
-}
+if (!out) throw Error('Usage: node run.js WORK REPORT_ROOT');
 const modes = [1, 1.5, 2, 'signal/time'];
 const end = inv.end;
-const split = end - 4 * D;
 const from45 = end - 45 * D;
 const state = require('../shadow-book/state.json');
 if (Date.parse(state.end) !== end) throw Error('inventory and published shadow endpoints must match');
@@ -90,7 +86,7 @@ for (const [pair, recipes] of Object.entries(inv.pairs)) {
       }
       const calibrationStart = end - 45 * D;
       const calibrationEnd = end - 15 * D;
-      if (x.step === H && x.first <= calibrationStart) {
+      if (reference && live(ledger.get(entryKey(recipe))).status === 'live' && x.step === H && x.first <= calibrationStart) {
         const evaluated = modes.map(mode => {
           const sim = simulate([x], {start: calibrationStart, end: calibrationEnd, exitMode: mode});
           return {mode, ...metrics(sim), returns: hourlyReturns(sim)};
@@ -105,47 +101,6 @@ for (const [pair, recipes] of Object.entries(inv.pairs)) {
   releasePair(pair);
 }
 results.sort((a, b) => (b.exitAdjustedPf ?? -1) - (a.exitAdjustedPf ?? -1));
-
-const parents = state.strategies.filter(row => !row.error && row.trade_history?.length)
-  .map(row => {
-    const closed = row.trade_history.filter(t => t.exit <= split);
-    return {row, closed: closed.length, pnl: closed.reduce((sum, t) => sum + t.pnl, 0)};
-  })
-  .filter(row => row.pnl > 0 && row.closed > 0)
-  .sort((a, b) => b.pnl - a.pnl || b.closed - a.closed)
-  .filter(({row}, index, all) => all.findIndex(other => other.row.id === row.id && other.row.pair === row.pair) === index)
-  .slice(0, 30);
-const pending = new Map();
-const neighborhoods = parents.map(({row}) => variants(row));
-const depth = Math.max(0, ...neighborhoods.map(rows => rows.length));
-for (let index = 0; index < depth; index++) {
-  for (const rows of neighborhoods) {
-    const mutant = rows[index];
-    if (mutant && !pending.has(mutant.id)) pending.set(mutant.id, mutant);
-  }
-}
-const mutations = [], mutationErrors = [];
-for (const mutant of [...pending.values()].slice(0, budget)) {
-  try {
-    const x = prep(mutant.pair, mutant);
-    if (x.first > split) throw Error('missing warm-up before validation');
-    const m = metrics(simulate([x], {start: split, end}));
-    const stressed = metrics(simulate([x], {start: split, end, cm: 2}));
-    // This screen admits research-only controls. Existing nomination and demo gates then apply independently.
-    const pass = m.n >= 10 && m.ret > 0 && m.pf >= 1.2 && m.t >= 1.5 &&
-      m.dd <= .10 && !m.liquidations && stressed.ret > 0;
-    mutations.push({recipe: {id: mutant.id, pair: mutant.pair, strategy: mutant.strategy, timeframe: mutant.timeframe,
-      params: mutant.params, exits: mutant.exits, parent: mutant.parent, change: mutant.change}, normal: m, doubledCosts: stressed, pass});
-  } catch (error) {
-    mutationErrors.push({id: mutant.id, pair: mutant.pair, error: errorText(error)});
-  }
-  releasePair(mutant.pair);
-}
-mutations.sort((a, b) => compare(a.normal, b.normal));
-const accepted = mutations.filter(r => r.pass).map(({recipe}) => ({
-  id: recipe.id, pair: recipe.pair, strategy: recipe.strategy, timeframe: recipe.timeframe,
-  params: recipe.params, exits: recipe.exits, parent: recipe.parent,
-}));
 
 const selected = select(calibration.sort(compare));
 const portfolioStart = end - 15 * D;
@@ -203,13 +158,6 @@ ${iso(from45)} — ${iso(end)}, ${regimes.length} сопоставимых ре�
 
 ${table(regimeSummary, 'name')}`);
 
-write('local-mutate', {end: iso(end), split: iso(split), budget, planned: pending.size, parents: parents.map(({row, closed, pnl}) => ({id: row.id, pair: row.pair, closed, pnl})),
-  mutations, errors: mutationErrors, accepted},
-`# Локальные мутации
-
-${headline} Родителей ${parents.length}, уникальных мутаций ${pending.size}, бюджет ${budget}, рассчитано ${mutations.length}, ошибок данных ${mutationErrors.length}, прошло ${accepted.length}.
-Родители ранжируются по закрытому P&L до ${iso(split)} среди рецептов с положительной суммой закрытых сделок на этом срезе. Проверка вариантов начинается с пустой позиции после границы и содержит четыре дня. Порог допуска в исследовательскую тень описан в протоколе. Выдвижение на демо остаётся отдельным этапом.`);
-
 write('portfolio-shadow', {end: iso(end), start: iso(portfolioStart), selected: ranked, portfolio, portfolioBaseline},
 `# Портфель из теневых рецептов
 
@@ -221,5 +169,4 @@ ${portfolio ? `Сделок ${portfolio.n}, PF ${fmt(portfolio.pf)}, доход�
 
 ${ranked.map(r => `- ${r.pair} · ${r.id} · выход ${r.mode} · PF отбора ${fmt(r.calibrationPf)}`).join('\n')}`);
 console.log(JSON.stringify({recipes: results.length, exclusions: exclusions.length, parity, checked,
-  armSummary, regimeSummary, parents: parents.length, planned: pending.size, mutations: mutations.length,
-  mutationErrors: mutationErrors.length, accepted: accepted.length, selected: ranked.length, portfolio, portfolioBaseline}, null, 2));
+  armSummary, regimeSummary, selected: ranked.length, portfolio, portfolioBaseline}, null, 2));

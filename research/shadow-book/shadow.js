@@ -15,6 +15,8 @@
 // group. The self-check compares the classes month by month and the nominees with the control group after nomination.
 const fs = require('fs'), path = require('path');
 const E = require('../../screener/engine.js'), X = require('../../screener/external-models.js');
+const {live} = require('./quality/screen');
+const {ablate} = require('./quality/ablation');
 const H = 3600000, D = 24 * H;
 const interval = tf => /^\d+m$/.test(tf) ? parseInt(tf)*60000 : /^\d+h$/.test(tf) ? parseInt(tf)*H : /^\d+d$/.test(tf) ? parseInt(tf)*D : NaN;
 const argv = process.argv.slice(2);
@@ -375,9 +377,19 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
         delete row.open_position; delete row.execution; delete row.nominated; delete row.forward_only;
         delete row.rule; delete row.judgement;
         pooled.delete(key); series.delete(key);
+        row.quality = live(row);
         row.trade_analysis = tradeAnalysis(row.last_good.trade_history);
         strategies.push(row);
         continue;
+      }
+      row.quality = live(row);
+      if (row.quality.status === 'live') {
+        try {
+          const tests = ablate(row, x, start, end, prep, simulate);
+          row.ablation = {tests, retained:tests.filter(test=>test.confirmed).map(test=>test.condition)};
+        } catch (error) {
+          row.ablation = {error:error.message, retained:[]};
+        }
       }
       usable++;
       const prospectiveStart = Math.max(start, REGIME_START);
@@ -411,6 +423,7 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
       retain(row, key);
       if (terminal) row.status = 'архив: делистинг';
     }
+    row.quality ??= live(row);
     row.trade_analysis = tradeAnalysis(row.trade_history || row.last_good?.trade_history || []);
     strategies.push(row);
   }

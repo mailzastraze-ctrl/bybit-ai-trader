@@ -141,10 +141,25 @@ def main(src, dst):
           f"отклонено входов {exp.get('blocked', 0)}; средняя разница доходности в п.п. "
           f"{num(exp.get('mean_return_delta'))}. Не считать копии независимыми наблюдениями.")
         w("")
-    w("## Лучшие в тени")
+    quality_present = any("quality" in r for r in rows)
+    feature_path = Path(__file__).with_name("new-feature") / "shadow.json"
+    if feature_path.exists():
+        feature = json.loads(feature_path.read_text())
+        w(f"Отдельная теневая книга [new-feature](new-feature/RESULT.md), "
+          f"заморозка {feature['freeze']}, рецептов {len(feature['recipes'])}, "
+          f"закрытых форвардных сделок {len(feature['closed'])}.")
+        w("")
+    w("## Рецепты с подтверждёнными сделками" if quality_present else "## Лучшие в тени")
     w("")
     best = sorted((r for r in rows if r.get("group") != "D" or r.get("rule")), key=lambda r: -(r["fwd"]["ret"]))
-    best = [r for r in best if r.get("group") == "C"] + [r for r in best if r.get("group") != "C"][:40]
+    if quality_present:
+        live = [r for r in rows if (r.get("quality") or {}).get("status") == "live"]
+        w(f"Живых {len(live)}, noise {len(s['strategies']) - len(live)}. "
+          "Требуются ≥15 закрытых сделок, PF ≥1,30 и положительная нижняя граница среднего P/L.")
+        w("")
+        best = sorted(live, key=lambda r: -(r["fwd"]["ret"]))[:40]
+    else:
+        best = [r for r in best if r.get("group") == "C"] + [r for r in best if r.get("group") != "C"][:40]
     w("| # | Группа | Монета | ТФ | Стратегия | Статус | Вперёд | Сделок | PF | История: в год / год |")
     w("|---|---|---|---|---|---|---|---|---|---|")
     for i, r in enumerate(best, 1):
