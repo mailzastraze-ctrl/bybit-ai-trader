@@ -1,4 +1,5 @@
 name: autolab
+# Archived on 25.12.2026. Manual reproduction of the historical search.
 # Autolab – the autonomous research and self-learning lab (owner, 07.12.2026, global patch «AUTONOMOUS RESEARCH &
 # SELF-LEARNING ENGINE»; docs/AUTOLAB.md, protocol research/auto/protocol.json registered before the first run).
 # One run = one cycle: plan (the learner) → 12 shards (data, rungs, error analysis, holdout, forward) → learn.
@@ -8,16 +9,11 @@ name: autolab
 # Restarts: a shard resumes from its checkpoint (re-run of a failed job), and the next run ingests any cycle whose
 # learn step did not finish (idempotent), so nothing is lost or counted twice.
 on:
-  schedule:
-    - cron: "41 */2 * * *"
   workflow_dispatch:
     inputs:
       budget:
         description: "New genomes per cycle (all shards together)"
         default: "20000"
-  push:
-    branches: ["main", "claude/autolab-*"]
-    paths: ["research/auto/run.trigger", "screener/auto/replay-nominations.json"]
 
 permissions:
   contents: write

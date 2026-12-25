@@ -1,10 +1,13 @@
-# Atlas 2.2 — the owner's main engine (13.12.2026)
+# Atlas 2.2 — research archive
+
+25.12.2026. The Railway Atlas service opens the saved reports and exams in read-only mode. The `/data` volume holds the
+original results. The standalone CLI and the fixed-recipe exam are available for reproducibility.
 
 Owner, 13.12.2026 ≈ 14:00 Oslo: «Продолжай работу, я передумал, основной движок будет вот этот. Пусть он считает у меня
 на сервере огромное количество вариантов и очищает всё лишнее (и заново не считает) постепенно в процессе работы. Он уже
 нашёл 2 очень перспективные стратегии … протестируй их и сравни новую mnt с той что сейчас торгует, sol добавь в торговлю.»
 
-## What runs where
+## Original search setup
 - `atlas/` — the owner's Bybit Atlas 2.2 (Go 1.24) unchanged, plus: `server.go` (headless mode), `exam.go` (whole-history
   exam), `data.go` reads `ATLAS_BYBIT_BASE` / `ATLAS_BYBIT_TOKEN` (the lab relay for GitHub runners that Bybit blocks).
 - **Railway service «atlas»** (project bybit-ai-trader, EU West like the bot): root directory `/atlas`, `atlas/Dockerfile`,
@@ -34,7 +37,8 @@ Owner, 13.12.2026 ≈ 14:00 Oslo: «Продолжай работу, я пере
 - The bot's family (`aitrader.families.atlas`) reproduces the engine's signals exactly: 955 SOL and 799 MNT signals of the
   whole history, the bot's 720/1000-candle window included (`research/atlas/parity.json`).
 
-## Pause (13.12.2026)
-Owner: «40-50 долларов в месяц только на сервер ради эксперимента — много». `ATLAS_PAUSED=1` on the service: it stays up
-with its state, interface and archive, searches nothing, costs next to nothing; «Старт» in `/atlas/` resumes it (until
-the next restart; remove the variable to resume for good). The search itself can run in GitHub Actions for free.
+## Archive mode
+
+The server displays the saved report, exams and exports. Its background runner is dormant and the old run controls are
+disabled. A deliberate server deployment with `ATLAS_ENABLE_SERVER_SEARCH=1` restores the former behavior. The Atlas
+strategy family used by the frozen SOL recipe lives in the trading service independently of the Atlas worker.

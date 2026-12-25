@@ -10,8 +10,8 @@ before today's slot) has passed and no run of that lab started since, and the la
 have finished their own latest slot. A weekly lab has a slot with its weekday ("Mon 04:41").
 Idempotent: running it twice dispatches nothing new.
 
-14.12.2026: the shadow book (00:23), the pattern lab (02:17) and the weekly stability scorecard
-(Mon 04:41) had only their own cron – that night none of the three started. They are here now.
+The shadow book (00:23) and weekly stability scorecard (Mon 04:41) have local
+slots so a missed GitHub schedule does not leave a gap in the record.
 
     GH_TOKEN=… GITHUB_REPOSITORY=owner/repo python scripts/daily_labs.py [--dry-run]
 """
@@ -26,17 +26,12 @@ from datetime import UTC, datetime, timedelta
 
 # workflow file → (slot UTC "HH:MM", labs whose output it reads)
 LABS: dict[str, tuple[str, tuple[str, ...]]] = {
-    "search3.yml": ("00:37", ()),
     "universe-screen.yml": ("03:23", ()),
     "portfolio-lab.yml": ("05:17", ("universe-screen.yml",)),
-    "intraday-lab.yml": ("06:41", ("universe-screen.yml", "portfolio-lab.yml")),
-    "flow-lab.yml": ("09:17", ()),
     "classic-lab.yml": ("07:53", ()),
     "shadow.yml": ("05:41", ("universe-screen.yml",)),   # MACD 12h shadow (owner, 06.12.2026), reads the screen's candles
     "shadow-stocks.yml": ("06:11", ("universe-screen.yml",)),   # stock shadow (owner, 06.12.2026), after the day's screen
-    "autolab.yml": ("01:41", ()),   # Autolab (owner, 07.12.2026): lab-clock.yml starts it every 2 h; this is the daily safety net
     "shadow-book.yml": ("00:23", ()),   # Тень (owner, 13.12.2026): the best configurations trade virtually, recorded daily
-    "pattern-lab.yml": ("02:17", ()),   # the owner's Pattern Engine 6.0 (13.12.2026), resumes its search daily
     "stability-scorecard.yml": ("Mon 04:41", ()),   # stability by the owner's criteria (13.12.2026), weekly
     "stability-pool.yml": ("Sun 21:11", ()),   # the pool → the shadow book's queue (owner, 15.12.2026 «Конвейер»), weekly
     "orders.yml": ("05:03", ("shadow-book.yml", "stability-scorecard.yml")),   # «Порядки преимущества» (owner, 15.12.2026)

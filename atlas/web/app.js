@@ -494,8 +494,14 @@ function draw() {
 
 function renderState(state) {
   const busy = state.running;
-  el("start").disabled = busy || closed;
-  el("symbols").disabled = busy || closed;
+  const archived = !!state.archiveOnly;
+  if (archived) {
+    el("title").textContent = "Архив стратегий Atlas";
+    el("overview").textContent = "Сохранённые результаты и экзамены Bybit.";
+  }
+  el("search").hidden = archived;
+  el("start").disabled = archived || busy || closed;
+  el("symbols").disabled = archived || busy || closed;
   const p = state.progress;
   const data = state.report;
   const covered = data?.covered ?? 0;
@@ -515,6 +521,7 @@ function renderState(state) {
   listText(el("logs"), state.logs ?? []);
   renderKpis(state);
   renderQ4(state);
+  el("audit").hidden = archived;
   if (firstState && state.report && !el("symbols").value) el("symbols").value = state.report.symbols.join(" ");
   firstState = false;
   const key = data ? [data.started,data.finished,data.covered,data.passed,

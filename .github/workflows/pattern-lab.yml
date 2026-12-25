@@ -1,4 +1,5 @@
 name: pattern-lab
+# Archived on 25.12.2026. Report and engine remain available for reproduction.
 # Research only (owner, 13.12.2026): the owner's Pattern Engine 6.0 as a lab (`patternlab/`, `docs/PATTERNLAB.md`).
 # 1. history: every asset's candles, funding and open interest kept in a per-asset cache and only extended (new
 #    candles), full downloads in parallel windows through the lab relay; older cache entries are deleted.
@@ -7,11 +8,6 @@ name: pattern-lab
 #    `pl-state-v1-…`, older entries deleted).
 # 3. publish: research/patternlab/{leaders.json,REPORT.md}; the control room reads them. Nothing here trades.
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/pattern-lab.yml', 'patternlab/jobs.json', 'patternlab/lean.py', 'patternlab/fastsim.py', 'patternlab/history.py', 'patternlab/owner.py']
-  schedule:
-    - cron: "17 2 * * *"
   workflow_dispatch:
     inputs:
       minutes: {description: "search minutes per coin × timeframe", default: ""}

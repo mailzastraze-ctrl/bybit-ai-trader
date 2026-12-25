@@ -1,13 +1,11 @@
 name: lab-clock
-# The labs' clock (07.12.2026). GitHub's cron for this repository runs hours late or not at all, and since #140 research-lab
-# chains itself only for a run with search=true – its quick runs (forward test → server import, daily labs, registry backup)
-# and Autolab's 2-hour cycle were left to that cron. Every tick (~30 min) scripts/lab_clock.py dispatches research-lab when
-# its last run on main is 3 h old and Autolab when its last one is 2 h old (nothing queued or running); then the tick waits
-# and dispatches the next tick. The concurrency group keeps one chain (a newer waiting tick replaces an older one).
+# The clock dispatches the frozen-book research run every 3 h and the shadow book every hour.
+# Every tick checks for queued or active runs, waits, and starts the next tick.
+# The concurrency group keeps one chain (a newer waiting tick replaces an older one).
 # The hourly cron does not tick: it only starts a new tick when none is running or just dispatched – a dispatched tick can
 # stay queued for ever without starting (07.12, 19:12 UTC: the chain stopped for 48 min). Its own group per run, so it
 # never waits behind a tick and is never cancelled by one.
-# Only starts workflows with their defaults: research-lab without the search, Autolab with its budget. No trading, no deploy.
+# Dispatches workflows with their defaults. The research-lab default is the frozen-book run.
 on:
   schedule:
     - cron: "7 * * * *"

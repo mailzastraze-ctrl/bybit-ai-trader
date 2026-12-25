@@ -316,7 +316,7 @@ type summaryFinding struct {
 
 func (s *atlasServer) summary() map[string]any {
 	state := s.ctrl.snapshot()
-	out := map[string]any{"version": buildVersion, "running": state.Running, "progress": state.Progress,
+	out := map[string]any{"version": buildVersion, "running": state.Running, "archiveOnly": state.ArchiveOnly, "progress": state.Progress,
 		"error": state.Error, "workers": runtime.GOMAXPROCS(0), "startedServer": s.started.UTC().Format(time.RFC3339),
 		"rollDays": int(s.roll.Hours() / 24)}
 	s.mu.Lock()
@@ -364,7 +364,11 @@ func serverMain(root string) error {
 	if len(token) < 16 {
 		return errors.New("ATLAS_TOKEN (не короче 16 символов) обязателен в режиме сервера")
 	}
+	archiveOnly := os.Getenv("ATLAS_ENABLE_SERVER_SEARCH") != "1"
 	workers := envInt("ATLAS_WORKERS", 2)
+	if archiveOnly {
+		workers = 1
+	}
 	runtime.GOMAXPROCS(workers)
 	symbols, err := parseSymbols(os.Getenv("ATLAS_SYMBOLS"))
 	if err != nil {
@@ -384,10 +388,13 @@ func serverMain(root string) error {
 			ctrl.state.Progress = finishedProgress(&report)
 		}
 	}
-	// ATLAS_PAUSED=1 (owner, 13.12.2026: the paid server only on demand): the service stays up with its state and
-	// interface but searches nothing until «Старт» in /atlas/ – an idle container costs next to nothing.
+	if archiveOnly {
+		ctrl.state.ArchiveOnly = true
+		ctrl.state.Progress.Phase = "paused"
+		ctrl.state.Progress.Detail = "Архив Atlas"
+	}
 	s := &atlasServer{ctrl: ctrl, root: root, symbols: symbols, roll: time.Duration(envInt("ATLAS_ROLL_DAYS", 30)) * 24 * time.Hour,
-		started: time.Now(), paused: os.Getenv("ATLAS_PAUSED") == "1"}
+		started: time.Now(), paused: archiveOnly || os.Getenv("ATLAS_PAUSED") == "1"}
 	s.loadExams()
 	prefix := "/" + token + "/"
 	inner := ctrl.handler(serverHost, prefix, func() {})
@@ -404,6 +411,11 @@ func serverMain(root string) error {
 		jsonReply(w, rows)
 	})
 	mux.Handle(prefix, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if archiveOnly && r.Method != http.MethodGet && r.Method != http.MethodHead {
+			w.Header().Set("Allow", "GET, HEAD")
+			http.Error(w, "Архив Atlas доступен для чтения", http.StatusMethodNotAllowed)
+			return
+		}
 		rest := strings.TrimPrefix(r.URL.Path, prefix)
 		if r.Method == http.MethodPost {
 			switch rest {
@@ -430,7 +442,9 @@ func serverMain(root string) error {
 		WriteTimeout: 60 * time.Second, IdleTimeout: 60 * time.Second}
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	go s.supervise(ctx)
+	if !archiveOnly {
+		go s.supervise(ctx)
+	}
 	stopSignals := make(chan os.Signal, 1)
 	ossignal.Notify(stopSignals, syscall.SIGTERM, os.Interrupt)
 	go func() {
@@ -445,8 +459,11 @@ func serverMain(root string) error {
 		}
 		_ = srv.Close()
 	}()
-	s.logf("Atlas %s на сервере: %d потоков, %d контрактов, новый снимок каждые %d дней%s", buildVersion, workers, len(symbols),
-		int(s.roll.Hours()/24), map[bool]string{true: " · пауза (ATLAS_PAUSED=1)", false: ""}[s.paused])
+	if archiveOnly {
+		s.logf("Atlas %s: архив результатов", buildVersion)
+	} else {
+		s.logf("Atlas %s на сервере: %d потоков, %d контрактов, новый снимок каждые %d дней", buildVersion, workers, len(symbols), int(s.roll.Hours()/24))
+	}
 	if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}

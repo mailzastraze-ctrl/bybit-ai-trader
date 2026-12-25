@@ -4,9 +4,7 @@ name: atlas-timemachine
 # handed over is traded forward on what followed, next to random configurations of the same catalogue
 # (atlas/timemachine.go). Writes research/atlas/{timemachine.json,TIMEMACHINE.md}. Nothing trades.
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/atlas-timemachine.yml', 'atlas/timemachine.go', 'research/atlas/timemachine.py']
+  # Archived on 25.12.2026. Manual reproduction of the study.
   workflow_dispatch:
 concurrency:
   group: atlas-timemachine

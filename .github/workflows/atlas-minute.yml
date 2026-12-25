@@ -5,9 +5,7 @@ name: atlas-minute
 # the year before each, its choices traded forward against random configurations – the time machine of
 # atlas-timemachine.yml at one minute. Writes research/atlas/{MINUTE.md,MINUTE.json}. Nothing trades.
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/atlas-minute.yml']
+  # Archived on 25.12.2026. Manual reproduction of the minute study.
   workflow_dispatch:
 concurrency:
   group: atlas-minute

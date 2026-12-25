@@ -1,17 +1,16 @@
-"""The labs' clock: start research-lab and Autolab when their time has come (called by lab-clock.yml).
+"""Start the frozen-book research and shadow workflows from lab-clock.yml.
 
 GitHub's cron for this repository runs hours late or not at all (see scripts/daily_labs.py). research-lab
 chained itself every ~3 h with `workflow_dispatch`, which is reliable, until 07.12.2026: since #140 it
 chains only a run with `search=true` (the search is started by hand), so its quick runs – the forward
 test of the frozen book → server import, the daily labs (scripts/daily_labs.py), the registry backup –
-were left to that cron. Autolab (its own cron every 2 h) did not start once on it in its first 3 hours
-on main. lab-clock.yml ticks every ~30 min by chaining itself; this script dispatches each lab whose
+were left to that cron. lab-clock.yml ticks every ~30 min by chaining itself; this script dispatches each lab whose
 last run on main is older than its cadence and which has no run queued or running.
 
 Idempotent: a lab just dispatched shows as queued, so a second tick dispatches nothing new.
 
 A dispatched run can stay "queued" for ever without a single job (07.12.2026: the tick dispatched at
-19:12 UTC never started, the chain stopped, Autolab and research-lab with it). Such a run did no work:
+19:12 UTC never started and the chain stopped). Such a run did no work:
 after STUCK_MIN it no longer counts as a lab's run in progress, and the hourly `--revive` run of
 lab-clock.yml starts a new tick when no tick is running or just dispatched.
 
@@ -29,7 +28,6 @@ from datetime import UTC, datetime, timedelta
 # workflow file → (minutes between runs, inputs for the dispatch: the workflow's defaults)
 CLOCK: dict[str, tuple[int, dict]] = {
     "research.yml": (180, {}),   # 8 runs a day (PROJECT_STATUS.md); search stays off: started only by hand
-    "autolab.yml": (120, {}),    # every 2 h (docs/AUTOLAB.md)
     "shadow-book.yml": (60, {}),  # hourly target; never overlap an active full replay
 }
 ACTIVE = {"queued", "in_progress", "waiting", "pending", "requested"}

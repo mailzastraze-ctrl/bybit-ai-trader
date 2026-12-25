@@ -1,15 +1,14 @@
 # PROJECT_STATUS
 
-_Last updated: 2026-12-13 (Atlas 2.2 is the main engine; SOL from Atlas on the demo). One screen of current state; history in `CHANGELOG.md`, forward-test rules `docs/DECISIONS.md`,
+_Last updated: 2026-12-25._ One screen of current state. History in `CHANGELOG.md`, forward-test rules `docs/DECISIONS.md`,
 rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
 
 ## What runs
 - **Railway** (one container, volume `/data`, EU West, Hobby plan): Freqtrade on **Bybit Demo only** (`demo_trading` is
   hard-required), the manager (lifecycle, learning, manifest) and the web control room. No research on the server.
-- **GitHub Actions** (public repo): `research-lab` (8 runs a day: forward test of the frozen book → server, daily labs
-  via `scripts/daily_labs.py`, registry backup; its walk-forward search only by hand, `search=true`, since 07.12),
-  `autolab` (the search, every 2 h, `docs/AUTOLAB.md`), daily labs
-  (`universe-screen`, `search3`, `flow-lab`, `classic-lab`, `intraday-lab`, `portfolio-lab`, `shadow`, `shadow-stocks`).
+- **GitHub Actions** (public repo) runs the frozen-book forward checks, registry backup, shadow books,
+  stability reports and registered portfolio benchmarks. The daily universe workflow feeds them Bybit candles.
+  The bulk research workflows are available for manual reproduction.
 - Web: https://aitrader-production-cf456409.up.railway.app (basic auth `WEB_USER` / `WEB_PASSWORD` in Railway): `/` control
   room (15.12: views Обзор · Торговля · Стратегии · Лаборатория · Эксперименты · Архив; `home.js`, `layout.js`), `/explorer` the strategy base, `/hq` 3D office.
 - No profitability is claimed. **The system's result** = its own trades since 23.11 15:57 UTC (`aitrader.perf`,
@@ -46,13 +45,8 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
 - **Порядки преимущества** (15.12, `research/orders/`, protocol before the run): fate of an edge by quarters, neighbours, the
   pipeline rule under repeated looks (+ a parallel strict list), the roster as a portfolio; a frozen forecast judged by the
   shadow after 30 / 90 days. Control room «Демо» → «Порядки преимущества». Nothing adopted without proof and the owner.
-- **Atlas 2.2 — the main engine** (13.12, `docs/ATLAS.md`): Railway service «atlas» (2 vCPU, own volume) searches 24 contracts
-  without stopping, keeps its cursor and never recomputes; every finding that reaches its Q4 exam is replayed on its whole
-  history in 3-month blocks. Control room «Автолаб» → «Atlas»; the program's own interface at `/atlas/`.
-- **Pattern lab** (13.12, `docs/PATTERNLAB.md`): the owner's Pattern Engine 6.0 on 17 coins × 30/60/120 min, incremental
-  parallel history, exact fast kernel (~3 500 rules/s per pair), 8 bytes per tested rule; control room «Автолаб» → «Лаборатория паттернов».
-- **Autolab** (07.12, `docs/AUTOLAB.md`): continuous self-learning search; report `research/auto/REPORT.md`, control room
-  «Лаборатория» → «Автолаб». First cycles: no strategy passed the sealed holdout.
+- **Saved research** includes Atlas results in the read-only Railway service and the reports of Autolab, Pattern Lab,
+  Search3, Intraday and Flow. Exact recipe checks and the prospective nomination criteria are documented in `docs/PIPELINE.md`.
 - **Labs** (owner's exceptions, see `CLAUDE.md`): «Классика» `classic/`, intraday «Отбор v2», «Поиск v3», flow «Поток и
   стакан», portfolio H1p/H4/H5/H8, Cameron H9–H11, TradFi lane – each with its doc in `docs/`; summary of all finds:
   project doc `claude/reports/2026-12-07-top-all.md`.
@@ -72,7 +66,7 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
 ## Runs by itself
 - Janitor (`storage.py`): hourly logs / temp / WAL, daily old events and VACUUM, harder on a low disk; `DISK` line hourly.
 - `research-lab` keeps 3 days of batch files in the repo (older: git history and the live registry).
-- `desk-history.yml` after every universe screen: backtest charts. 3D office files (`static/hq*`) do not redeploy the bot.
+- `desk-history.yml` refreshes the charts from existing recipes after the Bybit candle refresh.
 
 ## Needs the owner
 - A Railway usage limit.

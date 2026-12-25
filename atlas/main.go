@@ -27,11 +27,12 @@ import (
 var assets embed.FS
 
 type uiState struct {
-	Running  bool       `json:"running"`
-	Progress update     `json:"progress"`
-	Logs     []string   `json:"logs"`
-	Error    string     `json:"error,omitempty"`
-	Report   *runReport `json:"report,omitempty"`
+	Running     bool       `json:"running"`
+	ArchiveOnly bool       `json:"archiveOnly,omitempty"`
+	Progress    update     `json:"progress"`
+	Logs        []string   `json:"logs"`
+	Error       string     `json:"error,omitempty"`
+	Report      *runReport `json:"report,omitempty"`
 }
 
 type controller struct {
@@ -395,7 +396,7 @@ func appMain() error {
 	budget := flag.Int("budget", budgetPerSymbol, "Конфигураций на контракт для CLI")
 	workers := flag.Int("workers", runtime.GOMAXPROCS(0), "Число вычислительных потоков для CLI")
 	serveOnly := flag.Bool("serve-only", false, "Запустить локальный интерфейс без открытия окна")
-	server := flag.Bool("server", false, "Режим сервера: непрерывный поиск без окна (ATLAS_TOKEN, ATLAS_SYMBOLS)")
+	server := flag.Bool("server", false, "Сервер архива Atlas (ATLAS_TOKEN)")
 	examSpecs := flag.String("exam", "", "Экзамен на всей истории: JSON со списком конфигураций (exam.go)")
 	dataDir := flag.String("data", "", "Каталог для свечей экзамена (CLI)")
 	tmDates := flag.String("timemachine", "", "Машина времени: даты ГГГГ-ММ-ДД через запятую (timemachine.go)")
