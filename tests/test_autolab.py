@@ -177,7 +177,7 @@ def test_lab_never_touches_trading():
         assert "src/" not in txt and "'ft'" not in txt, f
         if "'config'" in txt or "config/" in txt:   # only the champions are read, for the comparison in the evidence packages
             assert f.name == "cycle.js" and "demo-approvals.json" in txt and "writeFileSync(path.join(ROOT, 'config'" not in txt
-    lines = (ROOT / ".github" / "workflows" / "autolab.yml").read_text().splitlines()
+    lines = (ROOT / "research" / "archive" / "workflows" / "autolab.yml").read_text().splitlines()
     for i, line in enumerate(lines):   # the main repository gets research/auto only; `git add -A` is the state's own repo
         if "git add" in line:
             assert "research/auto" in line or (line.strip() == "git add -A" and any("cd work/state" in x for x in lines[max(0, i - 6):i])), line
