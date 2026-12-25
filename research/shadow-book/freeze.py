@@ -105,26 +105,6 @@ def group_d(frozen, taken, start_rank):
     return out
 
 
-def local_controls(frozen, taken, start_rank):
-    result = Path("research/local-mutate/result.json")
-    if not result.is_file():
-        return []
-    doc = json.loads(result.read_text())
-    through = datetime.fromisoformat(doc["end"])
-    if through >= datetime.fromisoformat(frozen):
-        raise ValueError("local mutations must be frozen after evaluation")
-    out = []
-    for row in doc["accepted"]:
-        key = row["id"] + "|" + row["pair"]
-        if key in taken or row["timeframe"] not in REPLAYABLE or delisted(row["pair"], frozen):
-            continue
-        taken.add(key)
-        out.append(recipe(row, "D", start_rank + len(out) + 1, frozen, {
-            "source": "local-mutate", "parent": row["parent"], "evaluated_through": doc["end"],
-        }))
-    return out
-
-
 def group_c(frozen):
     doc = json.loads(Path("config/demo-approvals.json").read_text())
     out = []
@@ -155,9 +135,6 @@ if __name__ == "__main__":
         if g == "D":
             add = group_d(frozen, {e["id"] + "|" + e["pair"] for e in book["entries"]},
                           sum(e["group"] == "D" for e in book["entries"]))
-            taken = {e["id"] + "|" + e["pair"] for e in book["entries"] + add}
-            last_rank = max((e["rank"] for e in book["entries"] + add if e["group"] == "D"), default=0)
-            add += local_controls(frozen, taken, last_rank)
             book["entries"] += add
             print("group D (queue):", len(add), "new entries frozen at", frozen)
             continue

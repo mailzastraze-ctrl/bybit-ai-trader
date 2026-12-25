@@ -1,0 +1,409 @@
+{
+  "tag": "new-feature",
+  "freeze": "2026-12-26T00:00:00+00:00",
+  "recipes": [
+    {
+      "family": "funding",
+      "coin": "BTC",
+      "usdc": "BTCPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "ETH",
+      "usdc": "ETHPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "SOL",
+      "usdc": "SOLPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "XRP",
+      "usdc": "XRPPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "STRK",
+      "usdc": "STRKPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "DOGE",
+      "usdc": "DOGEPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "1000PEPE",
+      "usdc": "1000PEPEPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "ENA",
+      "usdc": "ENAPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "WLD",
+      "usdc": "WLDPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "SUI",
+      "usdc": "SUIPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "BNB",
+      "usdc": "BNBPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "ONDO",
+      "usdc": "ONDOPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "AAVE",
+      "usdc": "AAVEPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "UNI",
+      "usdc": "UNIPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "TAO",
+      "usdc": "TAOPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "ARB",
+      "usdc": "ARBPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "INJ",
+      "usdc": "INJPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "HBAR",
+      "usdc": "HBARPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "DOT",
+      "usdc": "DOTPERP"
+    },
+    {
+      "family": "funding",
+      "coin": "OP",
+      "usdc": "OPPERP"
+    },
+    {
+      "family": "oi",
+      "coin": "SOL",
+      "lookback": 4
+    },
+    {
+      "family": "oi",
+      "coin": "SOL",
+      "lookback": 8
+    },
+    {
+      "family": "oi",
+      "coin": "SOL",
+      "lookback": 12
+    },
+    {
+      "family": "lead_lag",
+      "coin": "SOL",
+      "lookback": 15
+    },
+    {
+      "family": "lead_lag",
+      "coin": "SOL",
+      "lookback": 30
+    },
+    {
+      "family": "lead_lag",
+      "coin": "SOL",
+      "lookback": 60
+    },
+    {
+      "family": "oi",
+      "coin": "XRP",
+      "lookback": 4
+    },
+    {
+      "family": "oi",
+      "coin": "XRP",
+      "lookback": 8
+    },
+    {
+      "family": "oi",
+      "coin": "XRP",
+      "lookback": 12
+    },
+    {
+      "family": "lead_lag",
+      "coin": "XRP",
+      "lookback": 15
+    },
+    {
+      "family": "lead_lag",
+      "coin": "XRP",
+      "lookback": 30
+    },
+    {
+      "family": "lead_lag",
+      "coin": "XRP",
+      "lookback": 60
+    },
+    {
+      "family": "oi",
+      "coin": "LINK",
+      "lookback": 4
+    },
+    {
+      "family": "oi",
+      "coin": "LINK",
+      "lookback": 8
+    },
+    {
+      "family": "oi",
+      "coin": "LINK",
+      "lookback": 12
+    },
+    {
+      "family": "lead_lag",
+      "coin": "LINK",
+      "lookback": 15
+    },
+    {
+      "family": "lead_lag",
+      "coin": "LINK",
+      "lookback": 30
+    },
+    {
+      "family": "lead_lag",
+      "coin": "LINK",
+      "lookback": 60
+    },
+    {
+      "family": "oi",
+      "coin": "SUI",
+      "lookback": 4
+    },
+    {
+      "family": "oi",
+      "coin": "SUI",
+      "lookback": 8
+    },
+    {
+      "family": "oi",
+      "coin": "SUI",
+      "lookback": 12
+    },
+    {
+      "family": "lead_lag",
+      "coin": "SUI",
+      "lookback": 15
+    },
+    {
+      "family": "lead_lag",
+      "coin": "SUI",
+      "lookback": 30
+    },
+    {
+      "family": "lead_lag",
+      "coin": "SUI",
+      "lookback": 60
+    },
+    {
+      "family": "oi",
+      "coin": "DOGE",
+      "lookback": 4
+    },
+    {
+      "family": "oi",
+      "coin": "DOGE",
+      "lookback": 8
+    },
+    {
+      "family": "oi",
+      "coin": "DOGE",
+      "lookback": 12
+    },
+    {
+      "family": "lead_lag",
+      "coin": "DOGE",
+      "lookback": 15
+    },
+    {
+      "family": "lead_lag",
+      "coin": "DOGE",
+      "lookback": 30
+    },
+    {
+      "family": "lead_lag",
+      "coin": "DOGE",
+      "lookback": 60
+    },
+    {
+      "family": "oi",
+      "coin": "ADA",
+      "lookback": 4
+    },
+    {
+      "family": "oi",
+      "coin": "ADA",
+      "lookback": 8
+    },
+    {
+      "family": "oi",
+      "coin": "ADA",
+      "lookback": 12
+    },
+    {
+      "family": "lead_lag",
+      "coin": "ADA",
+      "lookback": 15
+    },
+    {
+      "family": "lead_lag",
+      "coin": "ADA",
+      "lookback": 30
+    },
+    {
+      "family": "lead_lag",
+      "coin": "ADA",
+      "lookback": 60
+    },
+    {
+      "family": "oi",
+      "coin": "HYPE",
+      "lookback": 4
+    },
+    {
+      "family": "oi",
+      "coin": "HYPE",
+      "lookback": 8
+    },
+    {
+      "family": "oi",
+      "coin": "HYPE",
+      "lookback": 12
+    },
+    {
+      "family": "lead_lag",
+      "coin": "HYPE",
+      "lookback": 15
+    },
+    {
+      "family": "lead_lag",
+      "coin": "HYPE",
+      "lookback": 30
+    },
+    {
+      "family": "lead_lag",
+      "coin": "HYPE",
+      "lookback": 60
+    },
+    {
+      "family": "oi",
+      "coin": "AVAX",
+      "lookback": 4
+    },
+    {
+      "family": "oi",
+      "coin": "AVAX",
+      "lookback": 8
+    },
+    {
+      "family": "oi",
+      "coin": "AVAX",
+      "lookback": 12
+    },
+    {
+      "family": "lead_lag",
+      "coin": "AVAX",
+      "lookback": 15
+    },
+    {
+      "family": "lead_lag",
+      "coin": "AVAX",
+      "lookback": 30
+    },
+    {
+      "family": "lead_lag",
+      "coin": "AVAX",
+      "lookback": 60
+    },
+    {
+      "family": "oi",
+      "coin": "BNB",
+      "lookback": 4
+    },
+    {
+      "family": "oi",
+      "coin": "BNB",
+      "lookback": 8
+    },
+    {
+      "family": "oi",
+      "coin": "BNB",
+      "lookback": 12
+    },
+    {
+      "family": "lead_lag",
+      "coin": "BNB",
+      "lookback": 15
+    },
+    {
+      "family": "lead_lag",
+      "coin": "BNB",
+      "lookback": 30
+    },
+    {
+      "family": "lead_lag",
+      "coin": "BNB",
+      "lookback": 60
+    },
+    {
+      "family": "oi",
+      "coin": "AAVE",
+      "lookback": 4
+    },
+    {
+      "family": "oi",
+      "coin": "AAVE",
+      "lookback": 8
+    },
+    {
+      "family": "oi",
+      "coin": "AAVE",
+      "lookback": 12
+    },
+    {
+      "family": "lead_lag",
+      "coin": "AAVE",
+      "lookback": 15
+    },
+    {
+      "family": "lead_lag",
+      "coin": "AAVE",
+      "lookback": 30
+    },
+    {
+      "family": "lead_lag",
+      "coin": "AAVE",
+      "lookback": 60
+    }
+  ],
+  "closed": [],
+  "source": "independent manual shadow ledger",
+  "note": "Only observations after freeze can enter this ledger."
+}
