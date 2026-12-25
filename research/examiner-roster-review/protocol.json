@@ -1,0 +1,38 @@
+{
+  "name": "Autolab and Atlas evidence audit with three frozen Demo recipes",
+  "source_revision": "88211c6e879d6dd11a727833a6c514b04906f4a6",
+  "scope": "Retrospective research. All deployed recipes, status and admission thresholds are read-only.",
+  "autolab": {
+    "published_cycle": 237,
+    "root": "research/auto",
+    "memory_cycles": [
+      232,
+      233,
+      234,
+      235,
+      236,
+      237
+    ],
+    "memory_source_ref": "c17f31a8cc9e133eacedb227d49a71d663075eca",
+    "methods": [
+      "Reconcile every compact archive row to the six published cycle counts",
+      "Count first R2 rejection plus marginal DSR failure and observed numeric V qualification",
+      "Contrast nominal transfer share with actual unique accepted attempts, conditioning on the same dates",
+      "Read both existing historical H candidate dossiers; read stored Atlas timed replay and its controls"
+    ]
+  },
+  "roster": {
+    "ids": [
+      "demo-year-wal-v1",
+      "demo-year-dexe-v1",
+      "uni-9a82e0b46f"
+    ],
+    "source": "research/stability/trades.json, scorecard.json, and recorded Demo and shadow snapshots on the pinned main",
+    "historical_cut_utc": "2026-12-21T00:00:00Z",
+    "last_year_from_utc": "2025-12-21T00:00:00Z",
+    "regime": "Bybit BTCUSDT perpetual, daily UTC trade candle closes. At entry use last completely closed daily candle and the close 30 calendar days earlier. Equal to ±10% is neutral. Replicate the scorecard's ±10% band; the historical quarter BTC change is descriptive.",
+    "fixed_counterfactual": "Exclude longs when BTC trailing return is below −10%, shorts when BTC trailing return exceeds +10%, retain neutral and aligned trades. Fixed for all three before the diagnostic. The original trade ledger remains fixed. Excluded positions are not recreated and entry opportunities unlocked by their absence cannot be measured.",
+    "statistics": "Chronological per-trade compounding, trade PF, only complete-stamped observations, lost quarter attribution, exit/side mix, sensitivity to omitting the largest winner. No optimization. Evaluate both pre-last-year and last-year and report last three months separately. A positive last year alone does not qualify the filter. Stress metrics separately from the published exact replay; no invented reconstruction of fills.",
+    "unknown_freshness": "Report Shadow and actual Demo dates and counts explicitly. Nomination is determined by the fixed pipeline rule. A paper variant does not change an active recipe."
+  }
+}
