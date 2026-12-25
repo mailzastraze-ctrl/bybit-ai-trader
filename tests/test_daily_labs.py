@@ -55,17 +55,22 @@ def test_plan_dispatches_missing_labs_once_and_respects_their_inputs():
 
 
 def test_archived_workflows_have_no_automatic_entry_point():
-    wfdir = SCRIPT.parents[1] / ".github" / "workflows"
+    root = SCRIPT.parents[1]
+    wfdir = root / ".github" / "workflows"
+    archive = root / "research" / "archive" / "workflows"
+    moved = {"autolab.yml", "flow-lab.yml", "intraday-lab.yml", "pattern-lab.yml", "search3.yml"}
     retired = {
-        "atlas-minute.yml", "atlas-timemachine.yml", "autolab.yml", "autolab-bench.yml",
+        "atlas-minute.yml", "atlas-timemachine.yml", "autolab-bench.yml",
         "champion-enhancement-v1.yml", "champion-family-market.yml", "champion-regime-search.yml",
         "champion-structural-v2.yml", "champion-survival-v3.yml", "champion-transfer-frequency.yml",
-        "classic-lab.yml", "context.yml", "deep-native-search.yml", "flow-lab.yml", "frequent-mechanisms.yml",
-        "intraday-lab.yml", "new-edge-search.yml", "pattern-lab.yml", "search3.yml", "single-cv.yml",
+        "classic-lab.yml", "context.yml", "deep-native-search.yml", "frequent-mechanisms.yml",
+        "new-edge-search.yml", "single-cv.yml",
         "single-refine.yml", "stability-pool.yml", "top25-exam.yml", "top9-strict-book.yml", "tradfi-gold-screen.yml",
     }
-    assert retired.isdisjoint(dl.LABS)
-    for name in retired:
-        workflow = (wfdir / name).read_text()
+    assert (retired | moved).isdisjoint(dl.LABS)
+    assert moved.isdisjoint(path.name for path in wfdir.iterdir())
+    for name in retired | moved:
+        folder = archive if name in moved else wfdir
+        workflow = (folder / name).read_text()
         triggers = re.split(r"(?m)^[^#\s]", workflow.split("\non:\n", 1)[1], maxsplit=1)[0]
         assert re.findall(r"(?m)^  ([a-z_]+):", triggers) == ["workflow_dispatch"], name
