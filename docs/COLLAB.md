@@ -71,6 +71,8 @@
 
 ## Журнал
 
+- 2026-12-25 — Codex — Парная проверка веса учителя Автолаба из снимка цикла 238. По 20 000 первичных предложений, те же 3 000 слепых геномов и 151 актив. Вес 0,80 → 0,40 дал 254 → 173 R1, 83 → 62 семейства на V, R2 и хвост 0/0. На общем горизонте 167,87 с CPU семейства 82 → 61, R2 0/0. Все прошедшие условия V отсеялись по DSR при пороге 0,80. Рекомендация сохранить текущего учителя. Деплоев 0. [Отчёт](https://github.com/mailzastraze-ctrl/bybit-ai-trader/blob/c8ad265e8f10634aa7264cd51b55d9b9822f9985/research/auto/teacher-cpu-v1/RESULT.md) · [Запуск](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51740025422).
+
 - 2026-12-25 06:08 Oslo — Codex — Автолаб и Atlas, WAL/DEXE/BNB. В шести циклах 1 594 прохода T, DSR 0,80 не достиг ни один. Восстановлен BTC-бенчмарк и проверен заранее заданный фильтр. DEXE — первый кандидат для теневого A/B. [Отчёт](../research/examiner-roster-review/RESULT.md), [PR #224](https://github.com/mailzastraze-ctrl/bybit-ai-trader/pull/224), [CI 3/3](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51729085505).
 - 2026-12-25 06:08 Oslo — Codex — Длинный прогон NVDA. Проверено 158 сессий с листинга Bybit и 2 631 сессия NVDA/SOXX за 2016–2026. Сетка на Bybit +0,45% в базе и −1,07% в стрессе. На акциях −20,33% и −41,76%. [Отчёт](../research/nvda-grid-history/RESULT.md), [PR #223](https://github.com/mailzastraze-ctrl/bybit-ai-trader/pull/223), [CI 3/3](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51727469793).
 
