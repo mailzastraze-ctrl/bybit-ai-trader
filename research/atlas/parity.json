@@ -5,26 +5,26 @@
    "symbol": "MNTUSDT",
    "id": "atlas-mnt-sqz23-v1",
    "atlas_id": "f31fe013050a83",
-   "go": 804,
-   "exact": 804,
+   "go": 807,
+   "exact": 807,
    "exact_only_go": [],
    "exact_only_bot": [],
    "exact_equal": true,
-   "approx": 804,
+   "approx": 807,
    "approx_changed": 0,
    "approx_changed_pct": 0.0,
    "approx_examples": [],
    "live720": {
-    "checked": 3247,
+    "checked": 3248,
     "differ": 0,
     "examples": []
    },
    "live1000": {
-    "checked": 3247,
+    "checked": 3248,
     "differ": 0,
     "examples": []
    },
-   "seconds": 58.5
+   "seconds": 51.2
   },
   {
    "symbol": "SOLUSDT",
@@ -40,16 +40,16 @@
    "approx_changed_pct": 0.0,
    "approx_examples": [],
    "live720": {
-    "checked": 3186,
+    "checked": 3189,
     "differ": 0,
     "examples": []
    },
    "live1000": {
-    "checked": 3186,
+    "checked": 3189,
     "differ": 0,
     "examples": []
    },
-   "seconds": 54.9
+   "seconds": 48.5
   }
  ]
 }
