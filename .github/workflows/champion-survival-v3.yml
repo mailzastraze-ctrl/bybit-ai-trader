@@ -1,8 +1,5 @@
 name: champion-survival-v3
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/champion-survival-v3.yml']
   workflow_dispatch:
 concurrency:
   group: champion-survival-v3

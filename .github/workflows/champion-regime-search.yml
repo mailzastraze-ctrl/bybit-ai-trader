@@ -1,8 +1,5 @@
 name: champion-regime-search
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/champion-regime-search.yml']
   workflow_dispatch:
 permissions:
   contents: read

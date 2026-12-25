@@ -3,9 +3,6 @@ name: tradfi-gold-screen
 # exits on 2h–12h, seven checks + target–decoy control) on ~3.3 years of gold (PAXG proxy – Bybit's
 # XAUUSDT has too little history). Runs on the tradfi branch only; results are committed back.
 on:
-  push:
-    branches: [tradfi-gold-spy]
-    paths: [".github/workflows/tradfi-gold-screen.yml", ".github/tradfi/**"]
   workflow_dispatch:
 permissions:
   contents: write

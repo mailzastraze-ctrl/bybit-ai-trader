@@ -41,16 +41,14 @@ def test_every_lab_with_only_its_own_cron_has_a_slot():
 def test_plan_dispatches_missing_labs_once_and_respects_their_inputs():
     now = datetime(2026, 12, 1, 10, 0, tzinfo=UTC)
     due, why = dl.plan({}, now)
-    assert set(due) == {"universe-screen.yml", "classic-lab.yml", "shadow-book.yml", "stability-scorecard.yml",
-                        "stability-pool.yml"}
+    assert set(due) == {"universe-screen.yml", "shadow-book.yml", "stability-scorecard.yml"}
     assert "universe-screen.yml" in why["portfolio-lab.yml"]
     assert "shadow-book.yml" in why["orders.yml"]   # «Порядки» read the shadow's record (15.12.2026)
-    running = {"universe-screen.yml": [{"status": "in_progress"}], "classic-lab.yml": [{"status": "completed"}],
+    running = {"universe-screen.yml": [{"status": "in_progress"}],
                "shadow-book.yml": [{"status": "completed"}], "stability-scorecard.yml": [{"status": "completed"}],
-               "stability-pool.yml": [{"status": "completed"}], "orders.yml": [{"status": "completed"}],
-               "context.yml": [{"status": "completed"}]}
+               "orders.yml": [{"status": "completed"}]}
     due, why = dl.plan(running, now)
-    assert due == [] and why["classic-lab.yml"] == "ran since its slot"
+    assert due == [] and why["orders.yml"] == "ran since its slot"
     done = {**running, "universe-screen.yml": [{"status": "completed", "conclusion": "failure"}]}
     due, _ = dl.plan(done, now)
     assert due == ["portfolio-lab.yml", "shadow.yml", "shadow-stocks.yml"]  # a failed refresh leaves the last good input
@@ -58,8 +56,14 @@ def test_plan_dispatches_missing_labs_once_and_respects_their_inputs():
 
 def test_archived_workflows_have_no_automatic_entry_point():
     wfdir = SCRIPT.parents[1] / ".github" / "workflows"
-    retired = {"autolab.yml", "pattern-lab.yml", "search3.yml", "intraday-lab.yml", "flow-lab.yml",
-               "atlas-minute.yml", "atlas-timemachine.yml"}
+    retired = {
+        "atlas-minute.yml", "atlas-timemachine.yml", "autolab.yml", "autolab-bench.yml",
+        "champion-enhancement-v1.yml", "champion-family-market.yml", "champion-regime-search.yml",
+        "champion-structural-v2.yml", "champion-survival-v3.yml", "champion-transfer-frequency.yml",
+        "classic-lab.yml", "context.yml", "deep-native-search.yml", "flow-lab.yml", "frequent-mechanisms.yml",
+        "intraday-lab.yml", "new-edge-search.yml", "pattern-lab.yml", "search3.yml", "single-cv.yml",
+        "single-refine.yml", "stability-pool.yml", "top25-exam.yml", "top9-strict-book.yml", "tradfi-gold-screen.yml",
+    }
     assert retired.isdisjoint(dl.LABS)
     for name in retired:
         workflow = (wfdir / name).read_text()

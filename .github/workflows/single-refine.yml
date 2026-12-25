@@ -4,9 +4,6 @@ name: single-refine
 # the run's verdicts are recomputed. Research only: nothing trades, no redeploy.
 on:
   workflow_dispatch:
-  push:   # the branch run: touch research/single-cv/refine.trigger
-    branches: [claude/single-cv-20261207]
-    paths: [research/single-cv/refine.trigger]
 
 permissions:
   contents: write

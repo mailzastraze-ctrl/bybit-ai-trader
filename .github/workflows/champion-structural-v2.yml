@@ -1,8 +1,5 @@
 name: champion-structural-v2
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/champion-structural-v2.yml']
   workflow_dispatch:
 concurrency:
   group: champion-structural-v2

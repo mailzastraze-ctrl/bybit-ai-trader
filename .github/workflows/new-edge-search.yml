@@ -1,8 +1,5 @@
 name: new-edge-search
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/new-edge-search.yml']
   workflow_dispatch:
 permissions:
   contents: read

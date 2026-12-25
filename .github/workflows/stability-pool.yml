@@ -6,12 +6,8 @@ name: stability-pool
 # A ranking on the same history, not a proof; nothing here trades and nothing is admitted automatically.
 # 15.12.2026 «Конвейер» (owner: «Сделай все эти доработки»; docs/PIPELINE.md): weekly, so the labs' new recipes reach the
 # pool and, through shadow-book.yml (started at the end), the shadow book's queue (group D) with their own freeze hour.
+# Observation pause since 25.12.2026: preserve the published pool for shadow-book.
 on:
-  schedule:
-    - cron: "11 21 * * 0"
-  push:
-    branches: [main]
-    paths: ['.github/workflows/stability-pool.yml', 'research/stability/pool.py', 'research/selection/test.py']
   workflow_dispatch:
 concurrency:
   group: stability-pool
