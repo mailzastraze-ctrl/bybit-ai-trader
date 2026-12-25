@@ -57,6 +57,8 @@ const fmt = (n, digits = 2) => Number.isFinite(n) ? n.toFixed(digits) : '—';
 const pct = n => Number.isFinite(n) ? fmt(n * 100) + '%' : '—';
 const atHour = date => Math.ceil(Date.parse(date) / H) * H;
 const results = [], exclusions = [], regimes = [], calibration = [];
+const errorText = error => error.code === 'ENOENT' && error.path
+  ? 'missing archive input: ' + path.basename(error.path) : error.message;
 const regimeGate = (t, dir) => dir > 0 || btcRegime(t) !== 'bull';
 let parity = 0, checked = 0;
 for (const [pair, recipes] of Object.entries(inv.pairs)) {
@@ -97,7 +99,7 @@ for (const [pair, recipes] of Object.entries(inv.pairs)) {
         if (best) calibration.push({...best, recipe});
       }
     } catch (error) {
-      exclusions.push({id: recipe.id, pair, group: recipe.group, rank: recipe.rank, error: error.message});
+      exclusions.push({id: recipe.id, pair, group: recipe.group, rank: recipe.rank, error: errorText(error)});
     }
   }
   releasePair(pair);
@@ -114,7 +116,14 @@ const parents = state.strategies.filter(row => !row.error && row.trade_history?.
   .filter(({row}, index, all) => all.findIndex(other => other.row.id === row.id && other.row.pair === row.pair) === index)
   .slice(0, 30);
 const pending = new Map();
-for (const {row} of parents) for (const mutant of variants(row)) pending.set(mutant.id, mutant);
+const neighborhoods = parents.map(({row}) => variants(row));
+const depth = Math.max(0, ...neighborhoods.map(rows => rows.length));
+for (let index = 0; index < depth; index++) {
+  for (const rows of neighborhoods) {
+    const mutant = rows[index];
+    if (mutant && !pending.has(mutant.id)) pending.set(mutant.id, mutant);
+  }
+}
 const mutations = [], mutationErrors = [];
 for (const mutant of [...pending.values()].slice(0, budget)) {
   try {
@@ -128,7 +137,7 @@ for (const mutant of [...pending.values()].slice(0, budget)) {
     mutations.push({recipe: {id: mutant.id, pair: mutant.pair, strategy: mutant.strategy, timeframe: mutant.timeframe,
       params: mutant.params, exits: mutant.exits, parent: mutant.parent, change: mutant.change}, normal: m, doubledCosts: stressed, pass});
   } catch (error) {
-    mutationErrors.push({id: mutant.id, pair: mutant.pair, error: error.message});
+    mutationErrors.push({id: mutant.id, pair: mutant.pair, error: errorText(error)});
   }
   releasePair(mutant.pair);
 }
@@ -175,12 +184,12 @@ write('exit-quality', {end: iso(end), source: inv.source, parity, checked, armSu
 `# Проверка выходов в тени
 
 ${headline} Пересчитано ${results.length} рецептов, исключено ${exclusions.length}.
-Текущий выход совпал с опубликованным числом закрытых и открытых сделок и итоговой доходностью у ${parity} из ${checked} рецептов с эталоном.
+Текущий выход совпал с опубликованным числом закрытых и открытых сделок и итоговой доходностью у ${parity} из ${checked} рецептов с эталоном. Закрытые сделки суммируются по отдельным виртуальным счетам.
 Первоначальные цели и трейлинг сохранены в вариантах расширения стопа. В signal/time тейк и трейлинг сняты, ликвидация сохраняется. PF исключает условное закрытие открытых позиций; просадка включает их рыночную оценку.
 
 ${table(armSummary, 'mode')}
 
-Лучший PF по рецепту определяется среди вариантов с ≥10 закрытыми сделками и ненулевой суммой убытков. Рейтинг описательный, выбран по тому же отрезку.
+Лучший PF по рецепту определяется среди вариантов с ≥10 закрытыми сделками и ненулевой суммой убытков. Критерий числа сделок и конечного PF выполнен у ${results.filter(r => r.exitAdjustedPf !== null).length} рецептов. Рейтинг описательный, выбран по тому же отрезку.
 
 | Рецепт | Рынок | Лучший вариант | PF |
 |---|---|---|---:|

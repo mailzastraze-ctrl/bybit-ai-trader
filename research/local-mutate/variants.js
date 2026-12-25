@@ -18,7 +18,7 @@ function variants(recipe) {
       if (!model.valid || model.valid(params)) add(params, recipe.exits, 'condition:' + key);
       continue;
     }
-    for (const factor of [.8, 1.2]) {
+    for (const factor of [.8, 1.2, .9, 1.1, .85, 1.15]) {
       const scaled = value * factor;
       const next = type === 'int' ? Math.round(scaled) : Number(scaled.toFixed(6));
       if (next === value || next < min || next > max || Math.abs(next - value) > Math.abs(value) * .200001) continue;
