@@ -1,0 +1,95 @@
+{
+  "source": "d9ccdd097f2c1dc9c5252f05dcb3ee231e233450",
+  "previousStudy": "c8ad265e8f10634aa7264cd51b55d9b9822f9985",
+  "previousTrialArchiveSha256": "1d7f3418a86872ff6c443213f8fb9892483d0bbbb667657db851884b8152eb36",
+  "state": "d74cb9f39e51b96fd5929802c5df60084b6eae5b",
+  "cycle": 238,
+  "seed": 426860229,
+  "asOf": "2026-12-25T05:36:52.462Z",
+  "weight": 0.8,
+  "priorLooks": 34,
+  "memoryFiles": 238,
+  "budget": 20000,
+  "blind": 3000,
+  "shards": 12,
+  "sha256": {
+    "protocol": "e9fefe0a3630484ae11707dd6d78173c4abe906c53a03ae70b2b75bbffb6b0e7",
+    "approvals": "904596e971e53335af9b896281c22137dbffeebe35353703e6cdd122c1e5f99a",
+    "learner": "c3e8b4a78fa2f527a56fbb2e2a8982df6c20d6c7ff66aa894bf1c253209c0fea",
+    "ledger": "52d3f1aaa43ff9722c9a70798ba81bebb59059b01bbd18fa93f85b49caef3a52",
+    "memory": "f78ed3fac99bd315e2cad7dcd3c5ec34e65cf4262e7b991f9308bdcc2c83bc5a",
+    "wideMarkets": "d5054b8461c25278d123757ab6fbe26bd14888df620a3ae760cc3b8571635ab5"
+  },
+  "wideMarkets": 151,
+  "rankCycles": [
+    233,
+    238
+  ],
+  "markets": [
+    {
+      "pair": "LUNA2/USDT:USDT",
+      "trials": 1218,
+      "r1": 43,
+      "v": 28
+    },
+    {
+      "pair": "ILV/USDT:USDT",
+      "trials": 1309,
+      "r1": 46,
+      "v": 20
+    },
+    {
+      "pair": "ARB/USDT:USDT",
+      "trials": 1209,
+      "r1": 29,
+      "v": 17
+    },
+    {
+      "pair": "GALA/USDT:USDT",
+      "trials": 1297,
+      "r1": 44,
+      "v": 18
+    },
+    {
+      "pair": "SEI/USDT:USDT",
+      "trials": 1610,
+      "r1": 35,
+      "v": 22
+    },
+    {
+      "pair": "GMT/USDT:USDT",
+      "trials": 893,
+      "r1": 21,
+      "v": 11
+    },
+    {
+      "pair": "GMX/USDT:USDT",
+      "trials": 1794,
+      "r1": 88,
+      "v": 22
+    },
+    {
+      "pair": "RPL/USDT:USDT",
+      "trials": 2050,
+      "r1": 57,
+      "v": 24
+    },
+    {
+      "pair": "AVAX/USDT:USDT",
+      "trials": 1038,
+      "r1": 27,
+      "v": 12
+    },
+    {
+      "pair": "MNT/USDT:USDT",
+      "trials": 1989,
+      "r1": 110,
+      "v": 22
+    }
+  ],
+  "criteria": {
+    "r2_dsr": 0.8,
+    "partial_dsr": 0.4,
+    "stop_dsr": 0.3
+  }
+}
