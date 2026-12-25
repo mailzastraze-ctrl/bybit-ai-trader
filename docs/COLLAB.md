@@ -71,6 +71,8 @@
 
 ## Журнал
 
+- 2026-12-25 — Codex — Концентрация Автолаба на десяти рынках по циклам 233–238. На вариант 20 000 первичных, из них 3 000 слепых. R1 254 → 553, базовый V со стрессом 92 → 213, максимум полного DSR 0,1591 → 0,2619, R2 и хвост 0/0. Полный N вырос у всех десяти активов. Выполнено правило остановки. Выбран отдельный опыт с тремя компактными семействами и диагностикой доступности семи зелёных рецептов. Деплоев 0. [Результат](../research/auto/concentration-v1/RESULT.md) · [Промпт и варианты](../research/auto/concentration-v1/NEXT_EXPERIMENT.md) · [Журнал попыток](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51743180069/artifacts/17832053196).
+
 - 2026-12-25 — Codex — Парная проверка веса учителя Автолаба из снимка цикла 238. По 20 000 первичных предложений, те же 3 000 слепых геномов и 151 актив. Вес 0,80 → 0,40 дал 254 → 173 R1, 83 → 62 семейства на V, R2 и хвост 0/0. На общем горизонте 167,87 с CPU семейства 82 → 61, R2 0/0. Все прошедшие условия V отсеялись по DSR при пороге 0,80. Рекомендация сохранить текущего учителя. Деплоев 0. [Отчёт](https://github.com/mailzastraze-ctrl/bybit-ai-trader/blob/c8ad265e8f10634aa7264cd51b55d9b9822f9985/research/auto/teacher-cpu-v1/RESULT.md) · [Запуск](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51740025422).
 
 - 2026-12-25 06:08 Oslo — Codex — Автолаб и Atlas, WAL/DEXE/BNB. В шести циклах 1 594 прохода T, DSR 0,80 не достиг ни один. Восстановлен BTC-бенчмарк и проверен заранее заданный фильтр. DEXE — первый кандидат для теневого A/B. [Отчёт](../research/examiner-roster-review/RESULT.md), [PR #224](https://github.com/mailzastraze-ctrl/bybit-ai-trader/pull/224), [CI 3/3](https://github.com/mailzastraze-ctrl/bybit-ai-trader/actions/runs/51729085505).
