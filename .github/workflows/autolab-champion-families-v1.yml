@@ -1,0 +1,112 @@
+name: Autolab champion families v1
+on:
+  push:
+    branches: [codex/champion-families-v1]
+    paths: ['.github/workflows/autolab-champion-families-v1.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: autolab-champion-families-v1
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: d74cb9f39e51b96fd5929802c5df60084b6eae5b
+          path: work/baseline
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: 06eb15d9011240b99b58fb586cb62114db153b26
+          path: work/subsequent
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/auto-state/ledger.json
+            /research/auto-state/memory/c000239.jsonl.gz
+            /research/auto-state/memory/c000240.jsonl.gz
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-0-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-1-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-2-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-3-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-5-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-7-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-9-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-10-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/native
+          key: autolab-native-v1-5-2026-12-25
+          fail-on-cache-miss: true
+      - name: Retrieve the registered attempts from both earlier studies
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51740025422 -R "$GITHUB_REPOSITORY" -n autolab-teacher-cpu-v1 -D work/teacher
+          gh run download 51743180069 -R "$GITHUB_REPOSITORY" -n autolab-concentration-v1 -D work/concentration
+      - name: Run the registered paired trial on the discovery data
+        run: |
+          node research/auto/champion-families-v1/run.cjs \
+            --state work/baseline/research/auto-state \
+            --later-state work/subsequent/research/auto-state \
+            --teacher-archive work/teacher/trials.json.gz \
+            --concentration-archive work/concentration/trials.json.gz \
+            --data work/h1 --native-data work/native --out work/champion-families-v1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: autolab-champion-families-v1
+          path: |
+            work/champion-families-v1/plan-lock.json
+            work/champion-families-v1/stock-plan.json
+            work/champion-families-v1/compact-plan.json
+            work/champion-families-v1/result.json
+            work/champion-families-v1/trials.json.gz
+          if-no-files-found: warn
+          retention-days: 14

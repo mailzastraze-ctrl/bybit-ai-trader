@@ -33,7 +33,7 @@ const cpu = start => {
 const passesV = v => v && v.trades >= protocol.rungs.R2.trades && v.net > protocol.rungs.R2.net_gt && v.pf >= protocol.rungs.R2.pf;
 const passesFull = r => r.stage >= 3 && r.dsrAudit.full >= protocol.rungs.R2.dsr_tv;
 
-function snapshot(dir) {
+function snapshot(dir, keyMarkets = new Set()) {
   assert(!fs.existsSync(path.join(dir, '.commit')), 'The frozen snapshot must not require recovery');
   for (const [key, file] of [
     ['protocol', path.resolve(__dirname, '../protocol.json')],
@@ -56,12 +56,14 @@ function snapshot(dir) {
   const hash = createHash('sha256');
   const histories = new Map();
   const recent = new Map();
+  const keys = new Map(Array.from(keyMarkets, pair => [pair, new Set()]));
   for (const file of files) {
     const bytes = fs.readFileSync(path.join(memory, file));
     hash.update(file + '\0').update(bytes);
     for (const line of gunzipSync(bytes).toString().split('\n')) {
       if (!line) continue;
       const row = JSON.parse(line);
+      keys.get(row.p)?.add(row.k);
       const h = histories.get(row.p) || { trials: 0, r0: 0 };
       h.trials++;
       if (row.r0) h.r0++;
@@ -83,7 +85,7 @@ function snapshot(dir) {
     cycles: ledger.cycles.map(({ cycle, groups, r2 }) => ({ cycle, groups, r2 })),
     champions: Object.fromEntries(Object.entries(ledger.champions).map(([id, { H, ...discovery }]) => [id, discovery])),
   };
-  return { learner, ledger: discoveryLedger, memory, histories, recent };
+  return { learner, ledger: discoveryLedger, memory, histories, recent, keys };
 }
 
 function createState(dir, base) {
@@ -100,9 +102,10 @@ function clip(obs, fields) {
     .map(key => [key, indexes.map(i => obs[key][i])]));
 }
 
-function discoveryData(source, target) {
+function discoveryData(source, target, pairs) {
   fs.mkdirSync(target);
-  for (const name of fs.readdirSync(source).filter(file => /__(pre|recent|oi)\.json$/.test(file))) {
+  const selected = pairs && new Set(pairs.flatMap(pair => ['pre', 'recent', 'oi'].map(key => D.seriesFile(pair, key))));
+  for (const name of fs.readdirSync(source).filter(file => /__(pre|recent|oi)\.json$/.test(file) && (!selected || selected.has(file)))) {
     const raw = read(path.join(source, name));
     const bars = { pair: raw.pair, cutoff: raw.cutoff, ...clip(raw, ['t', 'o', 'h', 'l', 'c', 'v']) };
     for (const [key, field] of [['fund', 'r'], ['oi', 'v'], ['settlement_basis', 'v']]) {
@@ -431,3 +434,5 @@ function main() {
 }
 
 if (require.main === module) main();
+
+module.exports = { snapshot, createState, discoveryData, evaluate, totals, sha256 };

@@ -1,0 +1,35 @@
+{
+  "name": "champion-families-v1",
+  "baselineProtocol": "../protocol.json",
+  "baselineProtocolSha256": "e9fefe0a3630484ae11707dd6d78173c4abe906c53a03ae70b2b75bbffb6b0e7",
+  "sources": {
+    "plannerState": "d74cb9f39e51b96fd5929802c5df60084b6eae5b",
+    "subsequentState": "06eb15d9011240b99b58fb586cb62114db153b26",
+    "subsequentCycles": [239, 240],
+    "teacherArchive": {"id": 17830604594, "run": 51740025422, "sha256": "1d7f3418a86872ff6c443213f8fb9892483d0bbbb667657db851884b8152eb36"},
+    "concentrationArchive": {"id": 17832053196, "run": 51743180069, "sha256": "85e3820acb010a1468ba8f45893f6c90e1f4fddb97798f083ab80076f53237f6"},
+    "history": "The 12 December 2026 Autolab 1h caches and native MNT cache from the concentration replay. The ten T/V hashes must match the cycle-238 ledger. Only the original discovery dates are passed to the engine."
+  },
+  "plan": {
+    "seed": 426860229,
+    "plannerSeedLabel": "champion-families-v1: fresh proposals",
+    "weight": 0.8,
+    "primaryPerArm": 2400,
+    "sharedBlind": 360,
+    "familyCap": 32,
+    "timeframes": ["1h", "2h", "4h", "6h"],
+    "families": {
+      "zscore": {"len": [20, 30, 50, 80, 120], "entry": [1.5, 2, 2.5, 3], "exit": [0, 0.5]},
+      "rsi_revert": {"len": [3, 5, 7, 10, 14], "lower": [20, 25, 30], "exitL": [50, 55], "trend": 0},
+      "macd": {"fast": [8, 12, 14], "slow": [22, 26, 34], "signal": [5, 9], "zero": 0, "adx": 1}
+    },
+    "risk": {"sl": [2, 3, 4], "tp": [0, 2], "tr": 0, "hold": 0},
+    "replaceGroups": ["guided", "transfer", "structural"],
+    "draw": "Derive one common planner seed from seed and plannerSeedLabel. The original seed's blind prefix was exhausted by the registered earlier comparisons in the planning-only check. For the compact slots, round-robin across canonical families in a seeded order. Rank each family's parameter choices by a deterministic hash of seed and key. Skip old keys, opened families and the keys in the stock plan. Preserve all remaining stock proposals and each market's total.",
+    "holdout": "Closed throughout this experiment"
+  },
+  "coverage": ["MNT", "ARPA", "UMA", "CORE", "RAYDIUM", "1000000MOG", "SIGN"],
+  "accounting": "Count every historical record in the original archive. Supplement with the distinct keys of regular cycles 239 and 240 and the two registered paired studies, with the observed neighbor counts. Freeze the cycle-238 learner and its region statistics. In each comparison use the smaller of the official and full per-asset DSR, alongside the unchanged R0–R2. The full audit includes archived no-R0 trials, new proposals and the normal downstream reserve.",
+  "criterion": "In the compact arm, at least two different stock family keys with full R2, positive stress and defined PBO, and at least one more such family than the stock arm. Report R2 with undefined PBO separately. Stop after the planned 2400 primary proposals per arm. At 0/0 R2 do not enlarge the study.",
+  "scope": "Historical research using the same T/V windows as the earlier replay. Nothing writes live state or deployment paths."
+}

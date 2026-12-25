@@ -1,0 +1,55 @@
+{
+  "protocolSha256": "1d3eab733ca33524cfee25edb3678918b3e78ae2a083c80f628b011661d78ea8",
+  "plans": {
+    "stock": "5494a7f7b006a3f273162599c4e198846e37a709b4a18da72204c7b7b6b63f3f",
+    "compact": "16e877044e55260a53e3b40d3984f5c976211f669a83d89209eda5732c4f1dc7"
+  },
+  "supplemental": {
+    "cycle-239": 2321,
+    "cycle-240": 2330,
+    "concentration": 20307,
+    "teacher": 312
+  },
+  "prior": {
+    "LUNA2/USDT:USDT": {
+      "trials": 57096,
+      "r0": 57096
+    },
+    "ILV/USDT:USDT": {
+      "trials": 46750,
+      "r0": 46750
+    },
+    "ARB/USDT:USDT": {
+      "trials": 45783,
+      "r0": 45783
+    },
+    "GALA/USDT:USDT": {
+      "trials": 43828,
+      "r0": 43828
+    },
+    "SEI/USDT:USDT": {
+      "trials": 75947,
+      "r0": 67950
+    },
+    "GMT/USDT:USDT": {
+      "trials": 32705,
+      "r0": 32705
+    },
+    "GMX/USDT:USDT": {
+      "trials": 71489,
+      "r0": 71489
+    },
+    "RPL/USDT:USDT": {
+      "trials": 365695,
+      "r0": 365695
+    },
+    "AVAX/USDT:USDT": {
+      "trials": 37214,
+      "r0": 37214
+    },
+    "MNT/USDT:USDT": {
+      "trials": 104972,
+      "r0": 73526
+    }
+  }
+}
