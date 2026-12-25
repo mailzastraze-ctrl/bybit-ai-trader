@@ -70,7 +70,7 @@
 
 ## Воспроизведение
 
-Нужны Python 3.10+, дерево проекта на `source_revision` из [протокола](protocol.json) и семь файлов со [снимка состояния Автолаба](https://github.com/mailzastraze-ctrl/bybit-ai-trader/tree/c17f31a8cc9e133eacedb227d49a71d663075eca/research/auto-state). Сохранить `holdout.json` и `memory/c000232.jsonl.gz` — `c000237.jsonl.gz` без изменения байтов внутри одного каталога. Исходный BTC — ответ Bybit `GET /v5/market/kline?category=linear&symbol=BTCUSDT&interval=D`, поля начала и закрытия свечи, отсортированные в UTC. Контрольные суммы всех входов сохранены в `results.json`.
+Нужны Python 3.11+, дерево проекта на `source_revision` из [протокола](protocol.json) и семь файлов со [снимка состояния Автолаба](https://github.com/mailzastraze-ctrl/bybit-ai-trader/tree/c17f31a8cc9e133eacedb227d49a71d663075eca/research/auto-state). Сохранить `holdout.json` и `memory/c000232.jsonl.gz` — `c000237.jsonl.gz` без изменения байтов внутри одного каталога. Исходный BTC — ответ Bybit `GET /v5/market/kline?category=linear&symbol=BTCUSDT&interval=D`, поля начала и закрытия свечи, отсортированные в UTC. Контрольные суммы всех входов сохранены в `results.json`.
 
 ```sh
 python research/examiner-roster-review/audit.py --repo /path/to/pinned-main \
