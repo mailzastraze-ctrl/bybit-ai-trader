@@ -1,0 +1,89 @@
+{
+  "name": "NVDA grid full native and long underlying history",
+  "registered_utc": "2026-12-24",
+  "base_recipes": [
+    "research/nvda-grid-v1/protocol.json",
+    "research/nvda-grid-v1/protocol-staged.json"
+  ],
+  "selection": "Frozen replays of both existing entry rules, four existing variants and step multipliers 0.8, 1, 1.2. No recalibration on the long market history. 24 counted trials for each venue. Cash and daily NVDA 3x are benchmarks. Requiring agreement across venues is descriptive because their dates and underlying risk overlap.",
+  "equity": {
+    "venue": "US equity market proxy from Syncster historical-market-data",
+    "source": "https://huggingface.co/datasets/syncster-data/historical-market-data",
+    "revision": "eff0dac55d843b3b83caec819efa213021a3e3e5",
+    "files": [
+      "data/stocks/1m/N/NVDA.parquet",
+      "data/stocks/1m/S/SOXX.parquet"
+    ],
+    "windows": {
+      "T": [
+        "2016-01-04",
+        "2020-01-01"
+      ],
+      "V": [
+        "2020-01-01",
+        "2023-01-01"
+      ],
+      "historical_2023_plus": [
+        "2023-01-01",
+        "2026-10-24"
+      ]
+    },
+    "funding": "zero in stock proxy",
+    "mark": "trade OHLC used as a mark-price proxy",
+    "costs": "same two Bybit-style cost scenarios as v1 to compare price mechanisms. Model results are not indicative of historical exchange fills or usable historical stock leverage.",
+    "walk_forward": {
+      "train_sessions": 252,
+      "test_sessions": 63,
+      "embargo_sessions": 1
+    }
+  },
+  "native": {
+    "venue": "Bybit NVDAUSDT linear perpetual",
+    "launch_utc": "2026-05-06T08:31:09Z",
+    "data_end_exclusive": "2026-12-24",
+    "sector_perp_launch_utc": "2026-07-21T09:31:26Z",
+    "sector_before_native_listing": "actual SOXX USD minute bars aggregated to five minutes from the same frozen parquet",
+    "sector_from_native_listing": "native SOXXUSDT index, five-minute candles on the same grid",
+    "windows": {
+      "T": [
+        "2026-05-06",
+        "2026-10-01"
+      ],
+      "V": [
+        "2026-10-01",
+        "2026-12-01"
+      ],
+      "historical_december": [
+        "2026-12-01",
+        "2026-12-24"
+      ]
+    },
+    "walk_forward": {
+      "train_sessions": 60,
+      "test_sessions": 20,
+      "embargo_sessions": 1
+    }
+  },
+  "replay": {
+    "calendar": "XNAS regular open and close, including early closes and holidays, from exchange_calendars 4.13.4",
+    "releases": "first calendar session after the New York acceptance date for NVIDIA SEC Form 8-K Item 2.02. Include only filings available by the examined cutoff. No data after the chosen native cut.",
+    "equity_sector": "For each five-minute bucket use the last actual observation only if its minute starts in the final two minutes. A missing value stays unavailable. The two required sector endpoints must both be fresh. No synthetic trades or prices.",
+    "missing": "An incomplete minute grid for NVDA execution or mark excludes the entire session. An absent or stale sector close prevents a decision at that timestamp. Use identical calendars across all strategy variants for each venue and expose known gaps. Retain first available full eligible session.",
+    "corporate_actions": "Check vendor stock-price convention against known splits. Use as-traded price scale for tick and quantity rounding. Clear cross-session ATR memory on NVDA splits.",
+    "acceptance": "At least 90% of scheduled non-event sessions with complete NVDA inputs in each registered multi-year window. At least 90% of eligible sector comparison pairs during entry hours. Otherwise report coverage failure."
+  },
+  "exam": {
+    "series": "Session log returns include sessions with no positions. Each fixed analysis window is reset to 1,000. Full and annual performance use the same continuous 1,000-unit account. Windows are historical, not new post-freeze forward data.",
+    "cpcv": {
+      "groups": 6,
+      "test_groups": 2,
+      "embargo_sessions": 1
+    },
+    "pbo": "252 aligned CSCV splits across all 24 observations configurations per venue, common contiguous sessions with venue gaps visible",
+    "spa": "Existing Hansen SPA on each chronological V and latest historical block, jointly across all 24 trials, lengths 5, 10 and 20 sessions, 2000 draws.",
+    "monte_carlo": "Existing Autolab 2000 stationary-length block draws for each family, with no-trade sessions retained. 12% and 50% drawdown thresholds.",
+    "randomness": "Existing Intraday blocked joint sign-flip with 10 blocks and a 2-session gap on the stress V and latest historical sample. Use 24 trials. Small or nonvarying samples are reported cautiously.",
+    "sector_sensitivity": "Measure valid SOXX endpoint coverage and early Bybit performance with the equity SOXX observation feed. The June–July extension is attributed to its actual feed.",
+    "gate": "Apply the existing R0/R1 numeric thresholds, the registered research gate of 100 trades, PF 1.2, maximum 12% drawdown and positive stress, and the original statistical thresholds. Independent prospective H is required for admission."
+  }
+}
