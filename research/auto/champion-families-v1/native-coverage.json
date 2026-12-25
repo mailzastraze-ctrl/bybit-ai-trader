@@ -1,0 +1,410 @@
+{
+  "source": "Bybit V5 linear traded candles and funding via screener/auto/bench-bybit.py",
+  "cutoff": "2025-05-25",
+  "scope": "native coverage and exact recipe R0/R1/V only; no ranking, no H",
+  "rows": [
+    {
+      "id": "uni-0d81fda780",
+      "pair": "ARPA/USDT:USDT",
+      "version": "5401fb57efcaa14d",
+      "first": "2022-04-20T12:00:00.000Z",
+      "last": "2025-05-24T23:00:00.000Z",
+      "rawHourlyBars": 27132,
+      "fundingEvents": 3391,
+      "quality": {
+        "bars": 27132,
+        "gaps_h": 0,
+        "max_gap_h": 0,
+        "jumps": 0,
+        "bad_ohlc": 0,
+        "zero_vol": 0,
+        "ok": true,
+        "why": [],
+        "gap_share": 0,
+        "zero_vol_share": 0,
+        "qa": 2
+      },
+      "days": 1118,
+      "windows": {
+        "T": [
+          "2022-05-03T00:00:00.000Z",
+          "2024-06-16T14:00:00.000Z"
+        ],
+        "T3": [
+          "2023-10-02T02:00:00.000Z",
+          "2024-06-16T14:00:00.000Z"
+        ],
+        "V": [
+          "2024-06-23T15:00:00.000Z",
+          "2025-05-24T23:00:00.000Z"
+        ]
+      },
+      "discovery": {
+        "stage": 1,
+        "reason": "R1 unstable",
+        "r0": {
+          "trades": 23,
+          "net": 12.64,
+          "pf": 1.403,
+          "dd": 11.35,
+          "sharpe": 0.845,
+          "tpm": 2.71,
+          "win": 52.17,
+          "cagr": 18.3
+        },
+        "r1": {
+          "trades": 58,
+          "net": 36.65,
+          "pf": 1.412,
+          "dd": 19.16,
+          "sharpe": 0.751,
+          "tpm": 2.28,
+          "win": 56.9,
+          "cagr": 15.83,
+          "blocks": [
+            -4.84,
+            28.74,
+            13.87
+          ]
+        }
+      },
+      "snapshot_sha256": "b40fcfb605d7c4398c567fe8dedeb399adc8bdff904bf9055ee03dfae9f4c1a1"
+    },
+    {
+      "id": "demo-year-core-v1",
+      "pair": "CORE/USDT:USDT",
+      "version": "7a6348ea2dee8298",
+      "first": "2023-02-09T11:00:00.000Z",
+      "last": "2025-05-24T23:00:00.000Z",
+      "rawHourlyBars": 20053,
+      "fundingEvents": 2506,
+      "quality": {
+        "bars": 20053,
+        "gaps_h": 0,
+        "max_gap_h": 0,
+        "jumps": 0,
+        "bad_ohlc": 0,
+        "zero_vol": 0,
+        "ok": true,
+        "why": [],
+        "gap_share": 0,
+        "zero_vol_share": 0,
+        "qa": 2
+      },
+      "days": 786,
+      "windows": {
+        "T": [
+          "2023-03-31T12:00:00.000Z",
+          "2024-09-24T08:00:00.000Z"
+        ],
+        "T3": [
+          "2024-03-27T12:00:00.000Z",
+          "2024-09-24T08:00:00.000Z"
+        ],
+        "V": [
+          "2024-10-01T12:00:00.000Z",
+          "2025-05-24T20:00:00.000Z"
+        ]
+      },
+      "discovery": {
+        "stage": 2,
+        "reason": "",
+        "r0": {
+          "trades": 23,
+          "net": 124.49,
+          "pf": 3.018,
+          "dd": 19.64,
+          "sharpe": 2.809,
+          "tpm": 3.87,
+          "win": 39.13,
+          "cagr": 410.77
+        },
+        "r1": {
+          "trades": 82,
+          "net": 253.05,
+          "pf": 2.322,
+          "dd": 21.49,
+          "sharpe": 1.985,
+          "tpm": 4.6,
+          "win": 35.37,
+          "cagr": 133.48,
+          "blocks": [
+            38.65,
+            15.09,
+            107.58
+          ]
+        },
+        "v": {
+          "trades": 23,
+          "net": 77.15,
+          "pf": 3.495,
+          "dd": 13.22,
+          "sharpe": 2.261,
+          "tpm": 2.97,
+          "win": 52.17,
+          "cagr": 142.61
+        }
+      },
+      "snapshot_sha256": "3ae0096b60200180a3700039748ce9b7df658c46d7006b7e2f301aaa35d88789",
+      "stress": {
+        "TV": {
+          "trades": 107,
+          "net": 404.24,
+          "pf": 2.376,
+          "dd": 24.55,
+          "sharpe": 1.832,
+          "tpm": 4.15,
+          "win": 37.38,
+          "cagr": 112.08
+        },
+        "V": {
+          "trades": 23,
+          "net": 69.83,
+          "pf": 3.121,
+          "dd": 13.64,
+          "sharpe": 2.109,
+          "tpm": 2.97,
+          "win": 52.17,
+          "cagr": 127.24
+        }
+      }
+    },
+    {
+      "id": "uni-5f012907f0",
+      "pair": "UMA/USDT:USDT",
+      "version": "0abe95fdcc1899db",
+      "first": "2023-06-08T09:00:00.000Z",
+      "last": "2025-05-24T23:00:00.000Z",
+      "rawHourlyBars": 17199,
+      "fundingEvents": 3291,
+      "quality": {
+        "bars": 17199,
+        "gaps_h": 0,
+        "max_gap_h": 0,
+        "jumps": 0,
+        "bad_ohlc": 0,
+        "zero_vol": 0,
+        "ok": true,
+        "why": [],
+        "gap_share": 0,
+        "zero_vol_share": 0,
+        "qa": 2
+      },
+      "days": 667,
+      "windows": {
+        "T": [
+          "2023-07-28T12:00:00.000Z",
+          "2024-10-30T00:00:00.000Z"
+        ],
+        "T3": [
+          "2024-05-29T20:00:00.000Z",
+          "2024-10-30T00:00:00.000Z"
+        ],
+        "V": [
+          "2024-11-06T04:00:00.000Z",
+          "2025-05-24T20:00:00.000Z"
+        ]
+      },
+      "discovery": {
+        "stage": 0,
+        "reason": "R0 trades",
+        "r0": {
+          "trades": 3,
+          "net": 19.31,
+          "pf": 99,
+          "dd": 0.08,
+          "sharpe": 2.602,
+          "tpm": 0.6,
+          "win": 100,
+          "cagr": 52.25
+        }
+      },
+      "snapshot_sha256": "dc8dae620cdc3b3c288b83b635f66c885f3b43005687adf0e6087384c3d35eef"
+    }
+  ],
+  "costs": "Existing engine at 1x; observed funding; stress fee ×2 and slippage ×3. Native price and funding audit, excludes mark-price settlement basis and DSR/PBO.",
+  "matched": [
+    {
+      "pair": "ARPA/USDT:USDT",
+      "hours": 27132,
+      "first": "2022-04-20T12:00:00.000Z",
+      "until": "2025-05-25T00:00:00.000Z",
+      "intervals": {
+        "T": [
+          "2022-05-03T00:00:00.000Z",
+          "2024-06-16T14:00:00.000Z"
+        ],
+        "T3": [
+          "2023-10-02T02:00:00.000Z",
+          "2024-06-16T14:00:00.000Z"
+        ],
+        "V": [
+          "2024-06-23T15:00:00.000Z",
+          "2025-05-24T23:00:00.000Z"
+        ]
+      },
+      "sources": {
+        "binance": {
+          "base_version": "763db47c6cfa3967",
+          "eligibility": {
+            "stage": 1,
+            "reason": "R1 unstable",
+            "r0": {
+              "trades": 23,
+              "net": 12.1,
+              "pf": 1.376,
+              "dd": 11.49,
+              "sharpe": 0.81,
+              "tpm": 2.71,
+              "win": 52.17,
+              "cagr": 17.5
+            },
+            "r1": {
+              "trades": 57,
+              "net": 36.77,
+              "pf": 1.404,
+              "dd": 19.77,
+              "sharpe": 0.75,
+              "tpm": 2.24,
+              "win": 57.89,
+              "cagr": 15.88,
+              "blocks": [
+                -5.15,
+                29.76,
+                13.46
+              ]
+            }
+          },
+          "fixed_V": {
+            "trades": 20,
+            "net": 13.43,
+            "pf": 1.407,
+            "dd": 13.23,
+            "sharpe": 0.762,
+            "tpm": 1.82,
+            "win": 55,
+            "cagr": 14.7
+          }
+        },
+        "native": {
+          "base_version": "5401fb57efcaa14d",
+          "eligibility": {
+            "stage": 1,
+            "reason": "R1 unstable",
+            "r0": {
+              "trades": 23,
+              "net": 12.64,
+              "pf": 1.403,
+              "dd": 11.35,
+              "sharpe": 0.845,
+              "tpm": 2.71,
+              "win": 52.17,
+              "cagr": 18.3
+            },
+            "r1": {
+              "trades": 58,
+              "net": 36.65,
+              "pf": 1.412,
+              "dd": 19.16,
+              "sharpe": 0.751,
+              "tpm": 2.28,
+              "win": 56.9,
+              "cagr": 15.83,
+              "blocks": [
+                -4.84,
+                28.74,
+                13.87
+              ]
+            }
+          },
+          "fixed_V": {
+            "trades": 23,
+            "net": 9.13,
+            "pf": 1.241,
+            "dd": 12.97,
+            "sharpe": 0.559,
+            "tpm": 2.09,
+            "win": 52.17,
+            "cagr": 9.98
+          }
+        }
+      }
+    },
+    {
+      "pair": "UMA/USDT:USDT",
+      "hours": 17199,
+      "first": "2023-06-08T09:00:00.000Z",
+      "until": "2025-05-25T00:00:00.000Z",
+      "intervals": {
+        "T": [
+          "2023-07-28T12:00:00.000Z",
+          "2024-10-30T00:00:00.000Z"
+        ],
+        "T3": [
+          "2024-05-29T20:00:00.000Z",
+          "2024-10-30T00:00:00.000Z"
+        ],
+        "V": [
+          "2024-11-06T04:00:00.000Z",
+          "2025-05-24T20:00:00.000Z"
+        ]
+      },
+      "sources": {
+        "binance": {
+          "base_version": "6028817ff7591f07",
+          "eligibility": {
+            "stage": 0,
+            "reason": "R0 trades",
+            "r0": {
+              "trades": 3,
+              "net": 30.14,
+              "pf": 99,
+              "dd": 0.12,
+              "sharpe": 2.199,
+              "tpm": 0.6,
+              "win": 100,
+              "cagr": 87.21
+            }
+          },
+          "fixed_V": {
+            "trades": 4,
+            "net": 16.92,
+            "pf": 99,
+            "dd": 0.18,
+            "sharpe": 2.979,
+            "tpm": 0.61,
+            "win": 100,
+            "cagr": 33.04
+          }
+        },
+        "native": {
+          "base_version": "0abe95fdcc1899db",
+          "eligibility": {
+            "stage": 0,
+            "reason": "R0 trades",
+            "r0": {
+              "trades": 3,
+              "net": 19.31,
+              "pf": 99,
+              "dd": 0.08,
+              "sharpe": 2.602,
+              "tpm": 0.6,
+              "win": 100,
+              "cagr": 52.25
+            }
+          },
+          "fixed_V": {
+            "trades": 4,
+            "net": 17.17,
+            "pf": 99,
+            "dd": 0.17,
+            "sharpe": 3.033,
+            "tpm": 0.61,
+            "win": 100,
+            "cagr": 33.57
+          }
+        }
+      }
+    }
+  ]
+}

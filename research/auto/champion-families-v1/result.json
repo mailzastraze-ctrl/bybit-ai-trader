@@ -1,0 +1,1717 @@
+{
+  "protocolSha256": "1d3eab733ca33524cfee25edb3678918b3e78ae2a083c80f628b011661d78ea8",
+  "plans": {
+    "stock": "5494a7f7b006a3f273162599c4e198846e37a709b4a18da72204c7b7b6b63f3f",
+    "compact": "16e877044e55260a53e3b40d3984f5c976211f669a83d89209eda5732c4f1dc7"
+  },
+  "supplemental": {
+    "cycle-239": 2321,
+    "cycle-240": 2330,
+    "concentration": 20307,
+    "teacher": 312
+  },
+  "prior": {
+    "LUNA2/USDT:USDT": {
+      "trials": 57096,
+      "r0": 57096
+    },
+    "ILV/USDT:USDT": {
+      "trials": 46750,
+      "r0": 46750
+    },
+    "ARB/USDT:USDT": {
+      "trials": 45783,
+      "r0": 45783
+    },
+    "GALA/USDT:USDT": {
+      "trials": 43828,
+      "r0": 43828
+    },
+    "SEI/USDT:USDT": {
+      "trials": 75947,
+      "r0": 67950
+    },
+    "GMT/USDT:USDT": {
+      "trials": 32705,
+      "r0": 32705
+    },
+    "GMX/USDT:USDT": {
+      "trials": 71489,
+      "r0": 71489
+    },
+    "RPL/USDT:USDT": {
+      "trials": 365695,
+      "r0": 365695
+    },
+    "AVAX/USDT:USDT": {
+      "trials": 37214,
+      "r0": 37214
+    },
+    "MNT/USDT:USDT": {
+      "trials": 104972,
+      "r0": 73526
+    }
+  },
+  "node": "v22.24.0",
+  "preparation_cpu_s": 16.284463,
+  "coverage": [
+    {
+      "pair": "1000000MOG/USDT:USDT",
+      "id": "uni-772461050a",
+      "genome": {
+        "v": 1,
+        "kind": "rule",
+        "pair": "1000000MOG/USDT:USDT",
+        "tf": "6h",
+        "rule": "ema_cross",
+        "params": {
+          "fast": 5,
+          "slow": 56,
+          "trend": 150
+        },
+        "filters": {
+          "htf": 0,
+          "vol": 0,
+          "session": 0,
+          "weekend": 0,
+          "event": 0,
+          "side": 0,
+          "adx": 0,
+          "btc": 0
+        },
+        "risk": {
+          "sl": 1.5,
+          "tp": 1.5,
+          "tr": 2,
+          "hold": 0
+        }
+      },
+      "representableByStockGenerator": true,
+      "ledger": {
+        "missing": true
+      },
+      "sources": {
+        "binance": {
+          "status": "missing candles"
+        },
+        "native": {
+          "status": "missing candles"
+        }
+      }
+    },
+    {
+      "pair": "ARPA/USDT:USDT",
+      "id": "uni-0d81fda780",
+      "genome": {
+        "v": 1,
+        "kind": "rule",
+        "pair": "ARPA/USDT:USDT",
+        "tf": "1h",
+        "rule": "zscore",
+        "params": {
+          "len": 20,
+          "entry": 3.5,
+          "exit": 1.25
+        },
+        "filters": {
+          "htf": 0,
+          "vol": 0,
+          "session": 0,
+          "weekend": 0,
+          "event": 0,
+          "side": 0,
+          "adx": 0,
+          "btc": 0
+        },
+        "risk": {
+          "sl": 2.5,
+          "tp": 0,
+          "tr": 0,
+          "hold": 0
+        }
+      },
+      "representableByStockGenerator": true,
+      "ledger": {
+        "missing": false,
+        "quality": true,
+        "discovery": true
+      },
+      "sources": {
+        "binance": {
+          "version": "763db47c6cfa3967",
+          "days": 1301,
+          "from": "2021-10-19",
+          "to": "2025-05-24",
+          "status": "evaluated",
+          "stage": 2,
+          "reason": "",
+          "r0": {
+            "trades": 21,
+            "net": 15.41,
+            "pf": 1.652,
+            "dd": 11.49,
+            "sharpe": 0.952,
+            "tpm": 2.12,
+            "win": 61.9,
+            "cagr": 18.95
+          },
+          "r1": {
+            "trades": 69,
+            "net": 58.15,
+            "pf": 1.45,
+            "dd": 20.49,
+            "sharpe": 0.88,
+            "tpm": 2.32,
+            "win": 62.32,
+            "cagr": 20.33,
+            "blocks": [
+              5.33,
+              33.52,
+              16.08
+            ]
+          },
+          "v": {
+            "trades": 27,
+            "net": 14.31,
+            "pf": 1.344,
+            "dd": 13.23,
+            "sharpe": 0.706,
+            "tpm": 2.11,
+            "win": 51.85,
+            "cagr": 13.32
+          }
+        },
+        "native": {
+          "status": "missing candles"
+        }
+      }
+    },
+    {
+      "pair": "CORE/USDT:USDT",
+      "id": "demo-year-core-v1",
+      "genome": {
+        "v": 1,
+        "kind": "rule",
+        "pair": "CORE/USDT:USDT",
+        "tf": "4h",
+        "rule": "external_frozen",
+        "params": {
+          "model": "macd_adx",
+          "fast": 6,
+          "slow": 34,
+          "signal": 8,
+          "zero": 1,
+          "adx": 18
+        },
+        "filters": {
+          "htf": 0,
+          "vol": 0,
+          "session": 0,
+          "weekend": 0,
+          "event": 0,
+          "side": 0,
+          "adx": 0,
+          "btc": 0
+        },
+        "risk": {
+          "sl": 4,
+          "tp": 3,
+          "tr": 1.8,
+          "hold": 48
+        }
+      },
+      "representableByStockGenerator": false,
+      "ledger": {
+        "missing": true
+      },
+      "sources": {
+        "binance": {
+          "status": "missing candles"
+        },
+        "native": {
+          "status": "missing candles"
+        }
+      }
+    },
+    {
+      "pair": "MNT/USDT:USDT",
+      "id": "uni-eb93b51347",
+      "genome": {
+        "v": 1,
+        "kind": "rule",
+        "pair": "MNT/USDT:USDT",
+        "tf": "2h",
+        "rule": "external_frozen",
+        "params": {
+          "model": "macd_adx",
+          "fast": 14,
+          "slow": 34,
+          "signal": 9,
+          "zero": 1,
+          "adx": 20
+        },
+        "filters": {
+          "htf": 0,
+          "vol": 0,
+          "session": 0,
+          "weekend": 0,
+          "event": 0,
+          "side": 0,
+          "adx": 0,
+          "btc": 0
+        },
+        "risk": {
+          "sl": 2,
+          "tp": 2,
+          "tr": 3,
+          "hold": 500
+        }
+      },
+      "representableByStockGenerator": false,
+      "ledger": {
+        "missing": false,
+        "quality": true,
+        "discovery": true
+      },
+      "sources": {
+        "binance": {
+          "status": "missing candles"
+        },
+        "native": {
+          "version": "1376b8c752918b1a",
+          "days": 576,
+          "from": "2023-10-02",
+          "to": "2025-05-24",
+          "status": "evaluated",
+          "stage": 2,
+          "reason": "",
+          "r0": {
+            "trades": 22,
+            "net": 27.73,
+            "pf": 2.188,
+            "dd": 12.4,
+            "sharpe": 2.625,
+            "tpm": 5.07,
+            "win": 36.36,
+            "cagr": 96.68
+          },
+          "r1": {
+            "trades": 63,
+            "net": 88.44,
+            "pf": 2.053,
+            "dd": 12.4,
+            "sharpe": 2.345,
+            "tpm": 4.84,
+            "win": 39.68,
+            "cagr": 79.3,
+            "blocks": [
+              28.77,
+              12.86,
+              26.31
+            ]
+          },
+          "v": {
+            "trades": 30,
+            "net": 41.08,
+            "pf": 1.967,
+            "dd": 11.83,
+            "sharpe": 2.103,
+            "tpm": 5.29,
+            "win": 46.67,
+            "cagr": 107
+          }
+        }
+      }
+    },
+    {
+      "pair": "RAYDIUM/USDT:USDT",
+      "id": "demo-year-raydium-v1",
+      "genome": {
+        "v": 1,
+        "kind": "rule",
+        "pair": "RAYDIUM/USDT:USDT",
+        "tf": "6h",
+        "rule": "rsi_revert",
+        "params": {
+          "len": 3,
+          "lower": 30,
+          "upper": 70,
+          "exitL": 60,
+          "exitS": 40,
+          "trend": 200
+        },
+        "filters": {
+          "htf": 0,
+          "vol": 0,
+          "session": 0,
+          "weekend": 0,
+          "event": 0,
+          "side": 0,
+          "adx": 0,
+          "btc": 0
+        },
+        "risk": {
+          "sl": 2.4,
+          "tp": 2,
+          "tr": 0,
+          "hold": 12
+        }
+      },
+      "representableByStockGenerator": true,
+      "ledger": {
+        "missing": true
+      },
+      "sources": {
+        "binance": {
+          "status": "missing candles"
+        },
+        "native": {
+          "status": "missing candles"
+        }
+      }
+    },
+    {
+      "pair": "SIGN/USDT:USDT",
+      "id": "demo-year-sign-v1",
+      "genome": {
+        "v": 1,
+        "kind": "rule",
+        "pair": "SIGN/USDT:USDT",
+        "tf": "1h",
+        "rule": "rsi_revert",
+        "params": {
+          "len": 5,
+          "lower": 20,
+          "upper": 80,
+          "exitL": 55,
+          "exitS": 45,
+          "trend": 480
+        },
+        "filters": {
+          "htf": 0,
+          "vol": 0,
+          "session": 0,
+          "weekend": 0,
+          "event": 0,
+          "side": 0,
+          "adx": 0,
+          "btc": 0
+        },
+        "risk": {
+          "sl": 2,
+          "tp": 1.5,
+          "tr": 3,
+          "hold": 0
+        }
+      },
+      "representableByStockGenerator": true,
+      "ledger": {
+        "missing": false,
+        "quality": false
+      },
+      "sources": {
+        "binance": {
+          "version": "67f67bc321aa807a",
+          "days": 14,
+          "from": "2025-04-28",
+          "to": "2025-05-24",
+          "status": "ineligible",
+          "reasons": [
+            "shorter than 400 days"
+          ]
+        },
+        "native": {
+          "status": "missing candles"
+        }
+      }
+    },
+    {
+      "pair": "UMA/USDT:USDT",
+      "id": "uni-5f012907f0",
+      "genome": {
+        "v": 1,
+        "kind": "rule",
+        "pair": "UMA/USDT:USDT",
+        "tf": "4h",
+        "rule": "zscore",
+        "params": {
+          "len": 10,
+          "entry": 2.75,
+          "exit": 1.25
+        },
+        "filters": {
+          "htf": 0,
+          "vol": 0,
+          "session": 0,
+          "weekend": 0,
+          "event": 0,
+          "side": 0,
+          "adx": 0,
+          "btc": 0
+        },
+        "risk": {
+          "sl": 2.5,
+          "tp": 3,
+          "tr": 3,
+          "hold": 0
+        }
+      },
+      "representableByStockGenerator": true,
+      "ledger": {
+        "missing": false,
+        "quality": true,
+        "discovery": true
+      },
+      "sources": {
+        "binance": {
+          "version": "6028817ff7591f07",
+          "days": 696,
+          "from": "2023-05-10",
+          "to": "2025-05-24",
+          "status": "evaluated",
+          "stage": 0,
+          "reason": "R0 trades",
+          "r0": {
+            "trades": 3,
+            "net": 30.8,
+            "pf": 99,
+            "dd": 0.07,
+            "sharpe": 2.187,
+            "tpm": 0.57,
+            "win": 100,
+            "cagr": 84.52
+          }
+        },
+        "native": {
+          "status": "missing candles"
+        }
+      }
+    }
+  ],
+  "arms": {
+    "stock": {
+      "primary": 2400,
+      "blind": 360,
+      "trials": 2448,
+      "r0": 2303,
+      "r1": 93,
+      "v": 54,
+      "v_stress": 54,
+      "r1_stress": 85,
+      "r2": 0,
+      "r2_full": 0,
+      "dsr_only_before_nulls": 28,
+      "dsr_only_nulls_tested": 0,
+      "dsr_only_all_other_gates": 0,
+      "max_dsr": 0.1342007672073945,
+      "max_dsr_after_v": 0.1342007672073945,
+      "max_full_dsr": 0.1342007672073945,
+      "max_full_dsr_after_v": 0.1342007672073945,
+      "best_v": {
+        "k": "a3ca7abd8d92d2",
+        "pair": "RPL/USDT:USDT",
+        "tf": "2h",
+        "dsr": 0.1342007672073945,
+        "full": 0.1342007672073945,
+        "v": {
+          "trades": 43,
+          "net": 74.78,
+          "pf": 2.317,
+          "dd": 12.8,
+          "sharpe": 2.77,
+          "tpm": 5.24,
+          "win": 53.49,
+          "cagr": 126.15
+        },
+        "tv": {
+          "trades": 149,
+          "net": 307.07,
+          "pf": 2.147,
+          "dd": 14.57,
+          "sharpe": 2.483,
+          "tpm": 5.45,
+          "win": 49.66,
+          "cagr": 85.03
+        },
+        "fails": [
+          "deflated Sharpe"
+        ]
+      },
+      "v_failures": {
+        "deflated Sharpe": 54,
+        "PBO of this asset's selection": 26
+      },
+      "markets": 10,
+      "search_cpu_s": 13.518742000000001,
+      "plan_cpu_s": 7.332594,
+      "audit_cpu_s": 0.686784,
+      "neighbors": 502,
+      "planned_groups": {
+        "control": 360,
+        "explore": 408,
+        "guided": 1231,
+        "structural": 360,
+        "transfer": 41
+      },
+      "proposal_outcomes": {
+        "control": {
+          "accepted": 360
+        },
+        "explore": {
+          "accepted": 408
+        },
+        "transfer": {
+          "known": 44,
+          "accepted": 41,
+          "examined": 8
+        },
+        "replay": {
+          "known": 1
+        },
+        "guided": {
+          "known": 625,
+          "examined": 242,
+          "accepted": 1231,
+          "cold": 16,
+          "invalid": 2
+        },
+        "structural": {
+          "accepted": 360
+        }
+      },
+      "per_asset": {
+        "ARB/USDT:USDT": {
+          "primary": 261,
+          "blind": 35,
+          "trials": 266,
+          "r0": 266,
+          "r1": 7,
+          "v": 4,
+          "v_stress": 4,
+          "r1_stress": 4,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 0,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.00700210174680449,
+          "max_dsr_after_v": 0.00700210174680449,
+          "max_full_dsr": 0.00700210174680449,
+          "max_full_dsr_after_v": 0.00700210174680449,
+          "best_v": {
+            "k": "d55faa084e8c16",
+            "pair": "ARB/USDT:USDT",
+            "tf": "6h",
+            "dsr": 0.00700210174680449,
+            "full": 0.00700210174680449,
+            "v": {
+              "trades": 13,
+              "net": 52.9,
+              "pf": 3.059,
+              "dd": 16.53,
+              "sharpe": 2.018,
+              "tpm": 1.84,
+              "win": 53.85,
+              "cagr": 105.45
+            },
+            "tv": {
+              "trades": 60,
+              "net": 222.89,
+              "pf": 2.216,
+              "dd": 31.46,
+              "sharpe": 1.676,
+              "tpm": 2.54,
+              "win": 46.67,
+              "cagr": 81.42
+            },
+            "fails": [
+              "deflated Sharpe",
+              "PBO of this asset's selection"
+            ]
+          },
+          "v_failures": {
+            "deflated Sharpe": 4,
+            "PBO of this asset's selection": 4
+          },
+          "version": "e34d9443210dc333",
+          "stock_trials": 47270,
+          "full_trials": 47270,
+          "archived_trials": 45783,
+          "sr_var": 0.001619830584916138,
+          "pbo": 0.8134920634920635,
+          "pbo_k": 7,
+          "search_cpu_s": 0.379207
+        },
+        "AVAX/USDT:USDT": {
+          "primary": 212,
+          "blind": 36,
+          "trials": 217,
+          "r0": 217,
+          "r1": 13,
+          "v": 11,
+          "v_stress": 11,
+          "r1_stress": 13,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 11,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.04329891818174997,
+          "max_dsr_after_v": 0.04329891818174997,
+          "max_full_dsr": 0.04329891818174997,
+          "max_full_dsr_after_v": 0.04329891818174997,
+          "best_v": {
+            "k": "bc9eb650d0fcc0",
+            "pair": "AVAX/USDT:USDT",
+            "tf": "2h",
+            "dsr": 0.04329891818174997,
+            "full": 0.04329891818174997,
+            "v": {
+              "trades": 51,
+              "net": 29.29,
+              "pf": 1.416,
+              "dd": 9.7,
+              "sharpe": 0.966,
+              "tpm": 3.08,
+              "win": 43.14,
+              "cagr": 20.45
+            },
+            "tv": {
+              "trades": 140,
+              "net": 618.81,
+              "pf": 1.922,
+              "dd": 16.25,
+              "sharpe": 1.83,
+              "tpm": 2.54,
+              "win": 50.71,
+              "cagr": 53.51
+            },
+            "fails": [
+              "deflated Sharpe"
+            ]
+          },
+          "v_failures": {
+            "deflated Sharpe": 11
+          },
+          "version": "e0d02016c5e88237",
+          "stock_trials": 38757,
+          "full_trials": 38757,
+          "archived_trials": 37214,
+          "sr_var": 0.0008744470198754339,
+          "pbo": 0.46825396825396826,
+          "pbo_k": 13,
+          "search_cpu_s": 0.928886
+        },
+        "GALA/USDT:USDT": {
+          "primary": 230,
+          "blind": 37,
+          "trials": 234,
+          "r0": 234,
+          "r1": 7,
+          "v": 4,
+          "v_stress": 4,
+          "r1_stress": 7,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 0,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.030650751516660746,
+          "max_dsr_after_v": 0.030650751516660746,
+          "max_full_dsr": 0.030650751516660746,
+          "max_full_dsr_after_v": 0.030650751516660746,
+          "best_v": {
+            "k": "3eef18bca83879",
+            "pair": "GALA/USDT:USDT",
+            "tf": "6h",
+            "dsr": 0.030650751516660746,
+            "full": 0.030650751516660746,
+            "v": {
+              "trades": 36,
+              "net": 156.18,
+              "pf": 2.181,
+              "dd": 31.92,
+              "sharpe": 1.892,
+              "tpm": 2.88,
+              "win": 50,
+              "cagr": 146.4
+            },
+            "tv": {
+              "trades": 127,
+              "net": 1260.47,
+              "pf": 1.997,
+              "dd": 32.18,
+              "sharpe": 1.635,
+              "tpm": 3.04,
+              "win": 49.61,
+              "cagr": 111.78
+            },
+            "fails": [
+              "deflated Sharpe",
+              "PBO of this asset's selection"
+            ]
+          },
+          "v_failures": {
+            "deflated Sharpe": 4,
+            "PBO of this asset's selection": 4
+          },
+          "version": "2a24f4a4b989cbfc",
+          "stock_trials": 45901,
+          "full_trials": 45901,
+          "archived_trials": 43828,
+          "sr_var": 0.0009540486591316912,
+          "pbo": 0.6865079365079365,
+          "pbo_k": 7,
+          "search_cpu_s": 0.723686
+        },
+        "GMT/USDT:USDT": {
+          "primary": 199,
+          "blind": 37,
+          "trials": 199,
+          "r0": 199,
+          "r1": 1,
+          "v": 0,
+          "v_stress": 0,
+          "r1_stress": 1,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 0,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.0001688343567998185,
+          "max_dsr_after_v": null,
+          "max_full_dsr": 0.0001688343567998185,
+          "max_full_dsr_after_v": null,
+          "best_v": null,
+          "v_failures": {},
+          "version": "7e22f966ac03125b",
+          "stock_trials": 33651,
+          "full_trials": 33651,
+          "archived_trials": 32705,
+          "sr_var": 0.001140240348730262,
+          "pbo": null,
+          "pbo_k": 1,
+          "search_cpu_s": 0.695152
+        },
+        "GMX/USDT:USDT": {
+          "primary": 263,
+          "blind": 33,
+          "trials": 272,
+          "r0": 272,
+          "r1": 11,
+          "v": 3,
+          "v_stress": 3,
+          "r1_stress": 11,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 0,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.022708766893177523,
+          "max_dsr_after_v": 0.022708766893177523,
+          "max_full_dsr": 0.022708766893177523,
+          "max_full_dsr_after_v": 0.022708766893177523,
+          "best_v": {
+            "k": "e6bc9008b459e0",
+            "pair": "GMX/USDT:USDT",
+            "tf": "6h",
+            "dsr": 0.022708766893177523,
+            "full": 0.022708766893177523,
+            "v": {
+              "trades": 18,
+              "net": 94.22,
+              "pf": 2.736,
+              "dd": 20.97,
+              "sharpe": 2.345,
+              "tpm": 2.43,
+              "win": 66.67,
+              "cagr": 192.84
+            },
+            "tv": {
+              "trades": 65,
+              "net": 231.18,
+              "pf": 2.033,
+              "dd": 25.97,
+              "sharpe": 1.651,
+              "tpm": 2.63,
+              "win": 55.38,
+              "cagr": 78.79
+            },
+            "fails": [
+              "deflated Sharpe",
+              "PBO of this asset's selection"
+            ]
+          },
+          "v_failures": {
+            "deflated Sharpe": 3,
+            "PBO of this asset's selection": 3
+          },
+          "version": "d43f3941af9f19d3",
+          "stock_trials": 74502,
+          "full_trials": 74502,
+          "archived_trials": 71489,
+          "sr_var": 0.0014039858088674797,
+          "pbo": 0.7103174603174603,
+          "pbo_k": 11,
+          "search_cpu_s": 1.081377
+        },
+        "ILV/USDT:USDT": {
+          "primary": 245,
+          "blind": 41,
+          "trials": 253,
+          "r0": 253,
+          "r1": 11,
+          "v": 8,
+          "v_stress": 8,
+          "r1_stress": 11,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 0,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.09916975535300143,
+          "max_dsr_after_v": 0.09916975535300143,
+          "max_full_dsr": 0.09916975535300143,
+          "max_full_dsr_after_v": 0.09916975535300143,
+          "best_v": {
+            "k": "b1a3054af0d435",
+            "pair": "ILV/USDT:USDT",
+            "tf": "6h",
+            "dsr": 0.09916975535300143,
+            "full": 0.09916975535300143,
+            "v": {
+              "trades": 37,
+              "net": 39.6,
+              "pf": 1.355,
+              "dd": 37.47,
+              "sharpe": 0.934,
+              "tpm": 2.97,
+              "win": 43.24,
+              "cagr": 37.83
+            },
+            "tv": {
+              "trades": 125,
+              "net": 1101.29,
+              "pf": 1.793,
+              "dd": 37.47,
+              "sharpe": 1.788,
+              "tpm": 3.01,
+              "win": 46.4,
+              "cagr": 104.83
+            },
+            "fails": [
+              "deflated Sharpe",
+              "PBO of this asset's selection"
+            ]
+          },
+          "v_failures": {
+            "deflated Sharpe": 8,
+            "PBO of this asset's selection": 8
+          },
+          "version": "43af366b92f288e4",
+          "stock_trials": 49141,
+          "full_trials": 49141,
+          "archived_trials": 46750,
+          "sr_var": 0.000880778900024591,
+          "pbo": 0.7777777777777778,
+          "pbo_k": 11,
+          "search_cpu_s": 0.66795
+        },
+        "LUNA2/USDT:USDT": {
+          "primary": 257,
+          "blind": 41,
+          "trials": 261,
+          "r0": 261,
+          "r1": 12,
+          "v": 9,
+          "v_stress": 9,
+          "r1_stress": 11,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 9,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.014723203445152655,
+          "max_dsr_after_v": 0.014723203445152655,
+          "max_full_dsr": 0.014723203445152655,
+          "max_full_dsr_after_v": 0.014723203445152655,
+          "best_v": {
+            "k": "4ed66e4cde2824",
+            "pair": "LUNA2/USDT:USDT",
+            "tf": "6h",
+            "dsr": 0.014723203445152655,
+            "full": 0.014723203445152655,
+            "v": {
+              "trades": 20,
+              "net": 54.35,
+              "pf": 1.721,
+              "dd": 28.26,
+              "sharpe": 1.279,
+              "tpm": 2.22,
+              "win": 50,
+              "cagr": 78.38
+            },
+            "tv": {
+              "trades": 70,
+              "net": 590.94,
+              "pf": 2.004,
+              "dd": 30.29,
+              "sharpe": 1.701,
+              "tpm": 2.33,
+              "win": 45.71,
+              "cagr": 116.61
+            },
+            "fails": [
+              "deflated Sharpe"
+            ]
+          },
+          "v_failures": {
+            "deflated Sharpe": 9
+          },
+          "version": "660ca3a06aac3f7c",
+          "stock_trials": 59137,
+          "full_trials": 59137,
+          "archived_trials": 57096,
+          "sr_var": 0.0013479115001112207,
+          "pbo": 0.4801587301587302,
+          "pbo_k": 12,
+          "search_cpu_s": 0.497936
+        },
+        "MNT/USDT:USDT": {
+          "primary": 278,
+          "blind": 28,
+          "trials": 280,
+          "r0": 176,
+          "r1": 15,
+          "v": 7,
+          "v_stress": 7,
+          "r1_stress": 13,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 0,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.029972596485510816,
+          "max_dsr_after_v": 0.029972596485510816,
+          "max_full_dsr": 0.025149552141204568,
+          "max_full_dsr_after_v": 0.025149552141204568,
+          "best_v": {
+            "k": "f6fcde58a65dc8",
+            "pair": "MNT/USDT:USDT",
+            "tf": "4h",
+            "dsr": 0.029972596485510816,
+            "full": 0.025149552141204568,
+            "v": {
+              "trades": 22,
+              "net": 12.23,
+              "pf": 1.352,
+              "dd": 24.84,
+              "sharpe": 0.811,
+              "tpm": 4.05,
+              "win": 50,
+              "cagr": 29.05
+            },
+            "tv": {
+              "trades": 77,
+              "net": 170.2,
+              "pf": 1.923,
+              "dd": 24.84,
+              "sharpe": 1.92,
+              "tpm": 4.26,
+              "win": 51.95,
+              "cagr": 93.26
+            },
+            "fails": [
+              "deflated Sharpe",
+              "PBO of this asset's selection"
+            ]
+          },
+          "v_failures": {
+            "deflated Sharpe": 7,
+            "PBO of this asset's selection": 7
+          },
+          "version": "1376b8c752918b1a",
+          "stock_trials": 76965,
+          "full_trials": 108515,
+          "archived_trials": 104972,
+          "sr_var": 0.0016384683575325469,
+          "pbo": 0.7896825396825397,
+          "pbo_k": 15,
+          "search_cpu_s": 0.421392
+        },
+        "RPL/USDT:USDT": {
+          "primary": 228,
+          "blind": 46,
+          "trials": 232,
+          "r0": 232,
+          "r1": 12,
+          "v": 6,
+          "v_stress": 6,
+          "r1_stress": 11,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 6,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.1342007672073945,
+          "max_dsr_after_v": 0.1342007672073945,
+          "max_full_dsr": 0.1342007672073945,
+          "max_full_dsr_after_v": 0.1342007672073945,
+          "best_v": {
+            "k": "a3ca7abd8d92d2",
+            "pair": "RPL/USDT:USDT",
+            "tf": "2h",
+            "dsr": 0.1342007672073945,
+            "full": 0.1342007672073945,
+            "v": {
+              "trades": 43,
+              "net": 74.78,
+              "pf": 2.317,
+              "dd": 12.8,
+              "sharpe": 2.77,
+              "tpm": 5.24,
+              "win": 53.49,
+              "cagr": 126.15
+            },
+            "tv": {
+              "trades": 149,
+              "net": 307.07,
+              "pf": 2.147,
+              "dd": 14.57,
+              "sharpe": 2.483,
+              "tpm": 5.45,
+              "win": 49.66,
+              "cagr": 85.03
+            },
+            "fails": [
+              "deflated Sharpe"
+            ]
+          },
+          "v_failures": {
+            "deflated Sharpe": 6
+          },
+          "version": "534e75718eb7c8aa",
+          "stock_trials": 368103,
+          "full_trials": 368103,
+          "archived_trials": 365695,
+          "sr_var": 0.0010720883776291113,
+          "pbo": 0.5,
+          "pbo_k": 12,
+          "search_cpu_s": 0.455059
+        },
+        "SEI/USDT:USDT": {
+          "primary": 227,
+          "blind": 26,
+          "trials": 234,
+          "r0": 193,
+          "r1": 4,
+          "v": 2,
+          "v_stress": 2,
+          "r1_stress": 3,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 2,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.027270014852613933,
+          "max_dsr_after_v": 0.027270014852613933,
+          "max_full_dsr": 0.025413294064409175,
+          "max_full_dsr_after_v": 0.025413294064409175,
+          "best_v": {
+            "k": "527a3e2884ffb0",
+            "pair": "SEI/USDT:USDT",
+            "tf": "2h",
+            "dsr": 0.027270014852613933,
+            "full": 0.025413294064409175,
+            "v": {
+              "trades": 32,
+              "net": 77.62,
+              "pf": 2.582,
+              "dd": 13.02,
+              "sharpe": 3.623,
+              "tpm": 5.22,
+              "win": 56.25,
+              "cagr": 207.8
+            },
+            "tv": {
+              "trades": 113,
+              "net": 291.78,
+              "pf": 2.166,
+              "dd": 18.51,
+              "sharpe": 2.479,
+              "tpm": 5.53,
+              "win": 47.79,
+              "cagr": 122.87
+            },
+            "fails": [
+              "deflated Sharpe"
+            ]
+          },
+          "v_failures": {
+            "deflated Sharpe": 2
+          },
+          "version": "d4262d4c74d53d69",
+          "stock_trials": 69374,
+          "full_trials": 77412,
+          "archived_trials": 75947,
+          "sr_var": 0.001982334708555529,
+          "pbo": 0.14285714285714285,
+          "pbo_k": 4,
+          "search_cpu_s": 0.335503
+        }
+      },
+      "qualified_families": [],
+      "new_catalog": {}
+    },
+    "compact": {
+      "primary": 2400,
+      "blind": 360,
+      "trials": 2427,
+      "r0": 2322,
+      "r1": 22,
+      "v": 10,
+      "v_stress": 10,
+      "r1_stress": 18,
+      "r2": 0,
+      "r2_full": 0,
+      "dsr_only_before_nulls": 10,
+      "dsr_only_nulls_tested": 0,
+      "dsr_only_all_other_gates": 0,
+      "max_dsr": 0.13449861395387863,
+      "max_dsr_after_v": 0.13449861395387863,
+      "max_full_dsr": 0.13449861395387863,
+      "max_full_dsr_after_v": 0.13449861395387863,
+      "best_v": {
+        "k": "a3ca7abd8d92d2",
+        "pair": "RPL/USDT:USDT",
+        "tf": "2h",
+        "dsr": 0.13449861395387863,
+        "full": 0.13449861395387863,
+        "v": {
+          "trades": 43,
+          "net": 74.78,
+          "pf": 2.317,
+          "dd": 12.8,
+          "sharpe": 2.77,
+          "tpm": 5.24,
+          "win": 53.49,
+          "cagr": 126.15
+        },
+        "tv": {
+          "trades": 149,
+          "net": 307.07,
+          "pf": 2.147,
+          "dd": 14.57,
+          "sharpe": 2.483,
+          "tpm": 5.45,
+          "win": 49.66,
+          "cagr": 85.03
+        },
+        "fails": [
+          "deflated Sharpe"
+        ]
+      },
+      "v_failures": {
+        "deflated Sharpe": 10
+      },
+      "markets": 10,
+      "search_cpu_s": 11.113414,
+      "plan_cpu_s": 7.904653000000001,
+      "audit_cpu_s": 0.244007,
+      "neighbors": 119,
+      "planned_groups": {
+        "control": 360,
+        "explore": 408,
+        "guided": 1632
+      },
+      "proposal_outcomes": {
+        "compact": {
+          "GMX/USDT:USDT": 202,
+          "GMT/USDT:USDT": 110,
+          "RPL/USDT:USDT": 163,
+          "GALA/USDT:USDT": 138,
+          "LUNA2/USDT:USDT": 172,
+          "MNT/USDT:USDT": 216,
+          "AVAX/USDT:USDT": 129,
+          "ARB/USDT:USDT": 171,
+          "ILV/USDT:USDT": 161,
+          "SEI/USDT:USDT": 170
+        }
+      },
+      "per_asset": {
+        "ARB/USDT:USDT": {
+          "primary": 261,
+          "blind": 35,
+          "trials": 265,
+          "r0": 265,
+          "r1": 0,
+          "v": 0,
+          "v_stress": 0,
+          "r1_stress": 0,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 0,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": null,
+          "max_dsr_after_v": null,
+          "max_full_dsr": null,
+          "max_full_dsr_after_v": null,
+          "best_v": null,
+          "v_failures": {},
+          "version": "e34d9443210dc333",
+          "stock_trials": 47006,
+          "full_trials": 47006,
+          "archived_trials": 45783,
+          "sr_var": 0.0016235788028290188,
+          "pbo": null,
+          "pbo_k": 0,
+          "search_cpu_s": 0.205037
+        },
+        "AVAX/USDT:USDT": {
+          "primary": 212,
+          "blind": 36,
+          "trials": 212,
+          "r0": 212,
+          "r1": 1,
+          "v": 0,
+          "v_stress": 0,
+          "r1_stress": 1,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 0,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.00012162989401981461,
+          "max_dsr_after_v": null,
+          "max_full_dsr": 0.00012162989401981461,
+          "max_full_dsr_after_v": null,
+          "best_v": null,
+          "v_failures": {},
+          "version": "e0d02016c5e88237",
+          "stock_trials": 38269,
+          "full_trials": 38269,
+          "archived_trials": 37214,
+          "sr_var": 0.0008739422646055298,
+          "pbo": null,
+          "pbo_k": 1,
+          "search_cpu_s": 0.478983
+        },
+        "GALA/USDT:USDT": {
+          "primary": 230,
+          "blind": 37,
+          "trials": 232,
+          "r0": 232,
+          "r1": 0,
+          "v": 0,
+          "v_stress": 0,
+          "r1_stress": 0,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 0,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": null,
+          "max_dsr_after_v": null,
+          "max_full_dsr": null,
+          "max_full_dsr_after_v": null,
+          "best_v": null,
+          "v_failures": {},
+          "version": "2a24f4a4b989cbfc",
+          "stock_trials": 45654,
+          "full_trials": 45654,
+          "archived_trials": 43828,
+          "sr_var": 0.0009553999054663827,
+          "pbo": null,
+          "pbo_k": 0,
+          "search_cpu_s": 0.466819
+        },
+        "GMT/USDT:USDT": {
+          "primary": 199,
+          "blind": 37,
+          "trials": 200,
+          "r0": 200,
+          "r1": 1,
+          "v": 0,
+          "v_stress": 0,
+          "r1_stress": 1,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 0,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.00006829618642378854,
+          "max_dsr_after_v": null,
+          "max_full_dsr": 0.00006829618642378854,
+          "max_full_dsr_after_v": null,
+          "best_v": null,
+          "v_failures": {},
+          "version": "7e22f966ac03125b",
+          "stock_trials": 33643,
+          "full_trials": 33643,
+          "archived_trials": 32705,
+          "sr_var": 0.0011410307172723788,
+          "pbo": null,
+          "pbo_k": 1,
+          "search_cpu_s": 0.382711
+        },
+        "GMX/USDT:USDT": {
+          "primary": 263,
+          "blind": 33,
+          "trials": 268,
+          "r0": 268,
+          "r1": 2,
+          "v": 0,
+          "v_stress": 0,
+          "r1_stress": 0,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 0,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.00007014507451802432,
+          "max_dsr_after_v": null,
+          "max_full_dsr": 0.00007014507451802432,
+          "max_full_dsr_after_v": null,
+          "best_v": null,
+          "v_failures": {},
+          "version": "d43f3941af9f19d3",
+          "stock_trials": 74138,
+          "full_trials": 74138,
+          "archived_trials": 71489,
+          "sr_var": 0.0014040233578798006,
+          "pbo": null,
+          "pbo_k": 2,
+          "search_cpu_s": 0.36261
+        },
+        "ILV/USDT:USDT": {
+          "primary": 245,
+          "blind": 41,
+          "trials": 252,
+          "r0": 252,
+          "r1": 3,
+          "v": 1,
+          "v_stress": 1,
+          "r1_stress": 3,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 1,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.011074642770530607,
+          "max_dsr_after_v": 0.007831498931865133,
+          "max_full_dsr": 0.011074642770530607,
+          "max_full_dsr_after_v": 0.007831498931865133,
+          "best_v": {
+            "k": "0025b2caf0cc41",
+            "pair": "ILV/USDT:USDT",
+            "tf": "6h",
+            "dsr": 0.007831498931865133,
+            "full": 0.007831498931865133,
+            "v": {
+              "trades": 20,
+              "net": 31.57,
+              "pf": 1.671,
+              "dd": 16.49,
+              "sharpe": 1.014,
+              "tpm": 1.6,
+              "win": 40,
+              "cagr": 30.2
+            },
+            "tv": {
+              "trades": 60,
+              "net": 211.32,
+              "pf": 1.904,
+              "dd": 22.74,
+              "sharpe": 1.189,
+              "tpm": 1.44,
+              "win": 43.33,
+              "cagr": 38.76
+            },
+            "fails": [
+              "deflated Sharpe"
+            ]
+          },
+          "v_failures": {
+            "deflated Sharpe": 1
+          },
+          "version": "43af366b92f288e4",
+          "stock_trials": 48815,
+          "full_trials": 48815,
+          "archived_trials": 46750,
+          "sr_var": 0.0008824198643538086,
+          "pbo": null,
+          "pbo_k": 3,
+          "search_cpu_s": 0.36861
+        },
+        "LUNA2/USDT:USDT": {
+          "primary": 257,
+          "blind": 41,
+          "trials": 260,
+          "r0": 260,
+          "r1": 4,
+          "v": 2,
+          "v_stress": 2,
+          "r1_stress": 4,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 2,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.014843509821633794,
+          "max_dsr_after_v": 0.014843509821633794,
+          "max_full_dsr": 0.014843509821633794,
+          "max_full_dsr_after_v": 0.014843509821633794,
+          "best_v": {
+            "k": "4ed66e4cde2824",
+            "pair": "LUNA2/USDT:USDT",
+            "tf": "6h",
+            "dsr": 0.014843509821633794,
+            "full": 0.014843509821633794,
+            "v": {
+              "trades": 20,
+              "net": 54.35,
+              "pf": 1.721,
+              "dd": 28.26,
+              "sharpe": 1.279,
+              "tpm": 2.22,
+              "win": 50,
+              "cagr": 78.38
+            },
+            "tv": {
+              "trades": 70,
+              "net": 590.94,
+              "pf": 2.004,
+              "dd": 30.29,
+              "sharpe": 1.701,
+              "tpm": 2.33,
+              "win": 45.71,
+              "cagr": 116.61
+            },
+            "fails": [
+              "deflated Sharpe"
+            ]
+          },
+          "v_failures": {
+            "deflated Sharpe": 2
+          },
+          "version": "660ca3a06aac3f7c",
+          "stock_trials": 58766,
+          "full_trials": 58766,
+          "archived_trials": 57096,
+          "sr_var": 0.0013470729279271927,
+          "pbo": 0.4365079365079365,
+          "pbo_k": 4,
+          "search_cpu_s": 0.341413
+        },
+        "MNT/USDT:USDT": {
+          "primary": 278,
+          "blind": 28,
+          "trials": 279,
+          "r0": 188,
+          "r1": 3,
+          "v": 3,
+          "v_stress": 3,
+          "r1_stress": 3,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 3,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.006642006233170239,
+          "max_dsr_after_v": 0.006642006233170239,
+          "max_full_dsr": 0.005326937033981183,
+          "max_full_dsr_after_v": 0.005326937033981183,
+          "best_v": {
+            "k": "5e318c34583e83",
+            "pair": "MNT/USDT:USDT",
+            "tf": "4h",
+            "dsr": 0.006642006233170239,
+            "full": 0.005326937033981183,
+            "v": {
+              "trades": 17,
+              "net": 19.87,
+              "pf": 1.492,
+              "dd": 32.43,
+              "sharpe": 1.087,
+              "tpm": 3.13,
+              "win": 58.82,
+              "cagr": 49.26
+            },
+            "tv": {
+              "trades": 55,
+              "net": 141.75,
+              "pf": 1.853,
+              "dd": 32.43,
+              "sharpe": 1.644,
+              "tpm": 3.04,
+              "win": 50.91,
+              "cagr": 79.52
+            },
+            "fails": [
+              "deflated Sharpe"
+            ]
+          },
+          "v_failures": {
+            "deflated Sharpe": 3
+          },
+          "version": "1376b8c752918b1a",
+          "stock_trials": 76440,
+          "full_trials": 107977,
+          "archived_trials": 104972,
+          "sr_var": 0.0016403024295888365,
+          "pbo": null,
+          "pbo_k": 3,
+          "search_cpu_s": 0.150111
+        },
+        "RPL/USDT:USDT": {
+          "primary": 228,
+          "blind": 46,
+          "trials": 230,
+          "r0": 230,
+          "r1": 6,
+          "v": 3,
+          "v_stress": 3,
+          "r1_stress": 5,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 3,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.13449861395387863,
+          "max_dsr_after_v": 0.13449861395387863,
+          "max_full_dsr": 0.13449861395387863,
+          "max_full_dsr_after_v": 0.13449861395387863,
+          "best_v": {
+            "k": "a3ca7abd8d92d2",
+            "pair": "RPL/USDT:USDT",
+            "tf": "2h",
+            "dsr": 0.13449861395387863,
+            "full": 0.13449861395387863,
+            "v": {
+              "trades": 43,
+              "net": 74.78,
+              "pf": 2.317,
+              "dd": 12.8,
+              "sharpe": 2.77,
+              "tpm": 5.24,
+              "win": 53.49,
+              "cagr": 126.15
+            },
+            "tv": {
+              "trades": 149,
+              "net": 307.07,
+              "pf": 2.147,
+              "dd": 14.57,
+              "sharpe": 2.483,
+              "tpm": 5.45,
+              "win": 49.66,
+              "cagr": 85.03
+            },
+            "fails": [
+              "deflated Sharpe"
+            ]
+          },
+          "v_failures": {
+            "deflated Sharpe": 3
+          },
+          "version": "534e75718eb7c8aa",
+          "stock_trials": 367801,
+          "full_trials": 367801,
+          "archived_trials": 365695,
+          "sr_var": 0.001071572809062254,
+          "pbo": 0.32142857142857145,
+          "pbo_k": 6,
+          "search_cpu_s": 0.245845
+        },
+        "SEI/USDT:USDT": {
+          "primary": 227,
+          "blind": 26,
+          "trials": 229,
+          "r0": 215,
+          "r1": 2,
+          "v": 1,
+          "v_stress": 1,
+          "r1_stress": 1,
+          "r2": 0,
+          "r2_full": 0,
+          "dsr_only_before_nulls": 1,
+          "dsr_only_nulls_tested": 0,
+          "dsr_only_all_other_gates": 0,
+          "max_dsr": 0.027267452376384338,
+          "max_dsr_after_v": 0.027267452376384338,
+          "max_full_dsr": 0.02541480092241566,
+          "max_full_dsr_after_v": 0.02541480092241566,
+          "best_v": {
+            "k": "527a3e2884ffb0",
+            "pair": "SEI/USDT:USDT",
+            "tf": "2h",
+            "dsr": 0.027267452376384338,
+            "full": 0.02541480092241566,
+            "v": {
+              "trades": 32,
+              "net": 77.62,
+              "pf": 2.582,
+              "dd": 13.02,
+              "sharpe": 3.623,
+              "tpm": 5.22,
+              "win": 56.25,
+              "cagr": 207.8
+            },
+            "tv": {
+              "trades": 113,
+              "net": 291.78,
+              "pf": 2.166,
+              "dd": 18.51,
+              "sharpe": 2.479,
+              "tpm": 5.53,
+              "win": 47.79,
+              "cagr": 122.87
+            },
+            "fails": [
+              "deflated Sharpe"
+            ]
+          },
+          "v_failures": {
+            "deflated Sharpe": 1
+          },
+          "version": "d4262d4c74d53d69",
+          "stock_trials": 69308,
+          "full_trials": 77319,
+          "archived_trials": 75947,
+          "sr_var": 0.0019825582247907265,
+          "pbo": null,
+          "pbo_k": 2,
+          "search_cpu_s": 0.206622
+        }
+      },
+      "qualified_families": [],
+      "new_catalog": {
+        "rsi_revert": {
+          "primary": 573,
+          "r1": 1,
+          "v": 0,
+          "r2": 0,
+          "max_full_dsr": 0.00017738946622625207
+        },
+        "zscore": {
+          "primary": 573,
+          "r1": 2,
+          "v": 0,
+          "r2": 0,
+          "max_full_dsr": 0.00036460319540232433
+        },
+        "macd": {
+          "primary": 486,
+          "r1": 1,
+          "v": 1,
+          "r2": 0,
+          "max_full_dsr": 0.0038179560569588933
+        }
+      }
+    }
+  },
+  "decision": "stop",
+  "trialsSha256": "5553ab205c89bff330209b363f30fc1c0bab957395a6e46d41610fb67ff515e7",
+  "holdout_opened": 0
+}
