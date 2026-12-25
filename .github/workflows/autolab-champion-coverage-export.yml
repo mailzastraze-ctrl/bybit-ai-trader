@@ -1,0 +1,40 @@
+name: Autolab coverage comparison inputs
+on:
+  push:
+    branches: [codex/champion-families-v1]
+    paths: ['.github/workflows/autolab-champion-coverage-export.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  inputs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-0-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-7-202612
+          fail-on-cache-miss: true
+      - name: Clip archived ARPA and UMA candles at the original discovery cutoff
+        run: |
+          node -e "require('./research/auto/concentration-v1/run.cjs').discoveryData('work/h1','work/coverage',['ARPA/USDT:USDT','UMA/USDT:USDT'])"
+          ls work/coverage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: autolab-coverage-sources
+          path: work/coverage/*.json
+          if-no-files-found: error
+          retention-days: 2
