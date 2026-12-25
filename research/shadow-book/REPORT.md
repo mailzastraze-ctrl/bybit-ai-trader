@@ -1,8 +1,8 @@
-# Тень: виртуальная торговля и конвейер кандидатов — данные по 2026-12-24 23:00 UTC
+# Тень: виртуальная торговля и конвейер кандидатов — данные по 2026-12-25 00:00 UTC
 
 Каждая стратегия торгует виртуально с часа своей заморозки (без отбора задним числом): 1x, весь кошелёк; группы A–C — один кошелёк, равные доли; группа D (весь пул) — средняя по её рецептам. Открытые позиции оценены по последнему закрытому часу. PF и доля выигрышей — только по закрытым сделкам; «BTC» — изменение цены BTC за те же часы, для сравнения.
 
-Покрытие: 3689/3722 актуальных, 22 с сохранённой записью, 0 без записи; закрытых сделок 2544 актуальных + 3 сохранённых (не участвуют в текущем отборе).
+Покрытие: 3689/3722 актуальных, 22 с сохранённой записью, 0 без записи; закрытых сделок 2546 актуальных + 3 сохранённых (не участвуют в текущем отборе).
 Делистинг: 11 замороженных рецептов архивированы отдельно (0 подтверждены до окончания торгов, 5 сохранённых закрытых сделок; 11 архивов неполны; расчёт неизвестен. Из подтверждённых 0 открытых позиций требуют фактической расчётной цены контракта). Они не участвуют в отборе; прибыль по незавершённому расчёту не считается.
 
 Atlas SOL: самостоятельная запись на native 15m и сигналах 45m; общий кошелёк C остаётся сопоставимым часовым портфелем и явно не включает эту 15m стратегию.
@@ -11,11 +11,11 @@ Atlas SOL: самостоятельная запись на native 15m и сиг
 
 | Группа | С | Стратегий | Доходность | BTC за то же время | Просадка | Сделок (откр.) | PF |
 |---|---|---|---|---|---|---|---|
-| 50 лучших по всей истории (критерии владельца) | 2026-12-13 16:00 | 50/50 | -1,3 % | +2,5 % | 2,5 % | 72 (7) | 0.64 |
-| 25 лучших по последнему году | 2026-12-13 18:00 | 24/25 | -1,5 % | +2,2 % | 1,6 % | 24 (2) | 0.29 |
-| текущий состав демо (виртуально) | 2026-12-13 16:00 | 11/11 | -2,5 % | +2,5 % | 4,4 % | 23 (1) | 0.46 |
-| D: весь пул — кандидаты по истории | 2026-12-15 00:00 | 1026/1036 | -0,6 % в среднем | +7,2 % | — | 685 (74) | 0,56 |
-| D: весь пул — контроль | 2026-12-15 00:00 | 2578/2600 | -0,6 % в среднем | +7,2 % | — | 1740 (212) | 0,56 |
+| 50 лучших по всей истории (критерии владельца) | 2026-12-13 16:00 | 50/50 | -1,3 % | +2,8 % | 2,5 % | 72 (7) | 0.64 |
+| 25 лучших по последнему году | 2026-12-13 18:00 | 24/25 | -1,5 % | +2,5 % | 1,6 % | 25 (2) | 0.28 |
+| текущий состав демо (виртуально) | 2026-12-13 16:00 | 11/11 | -2,5 % | +2,8 % | 4,4 % | 23 (1) | 0.46 |
+| D: весь пул — кандидаты по истории | 2026-12-15 00:00 | 1026/1036 | -0,6 % в среднем | +7,6 % | — | 685 (74) | 0,56 |
+| D: весь пул — контроль | 2026-12-15 00:00 | 2578/2600 | -0,6 % в среднем | +7,6 % | — | 1741 (211) | 0,56 |
 
 ## Конвейер кандидатов
 
@@ -29,7 +29,7 @@ Atlas SOL: самостоятельная запись на native 15m и сиг
 
 | Месяц | A: вся история | B: последний год | C: состав демо | D: кандидаты по истории | D: контроль |
 |---|---|---|---|---|---|
-| 2026-12 (14–24) | -0,8 % (30 %, 50) | -1,3 % (22 %, 24) | -0,7 % (50 %, 10) | -0,5 % (40 %, 1018) | -0,6 % (35 %, 2558) |
+| 2026-12 (14–25) | -1,3 % (28 %, 50) | -1,5 % (11 %, 24) | -2,4 % (43 %, 10) | -0,6 % (39 %, 1018) | -0,6 % (36 %, 2558) |
 
 - Выдвинутых с 30 днями после выдвижения ещё нет.
 
@@ -39,23 +39,23 @@ Atlas SOL: самостоятельная запись на native 15m и сиг
 
 | Сегмент | Закрыто | Прибыльных | Убыточных | PF | Чистый P/L USDT | Комиссии | Funding |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| all | 2544 | 856 | 1688 | 0,56 | -24422.90 | 2723.93 | 89.86 |
-| exit:signal/time | 1149 | 525 | 624 | 0,96 | -605.48 | 1253.31 | 51.07 |
-| exit:stop | 1221 | 157 | 1064 | 0,11 | -36491.79 | 1341.35 | 0.80 |
+| all | 2546 | 856 | 1690 | 0,56 | -24434.56 | 2726.09 | 89.86 |
+| exit:signal/time | 1150 | 525 | 625 | 0,96 | -613.53 | 1254.37 | 51.07 |
+| exit:stop | 1222 | 157 | 1065 | 0,11 | -36495.40 | 1342.45 | 0.80 |
 | exit:tp | 174 | 174 | 0 | — | 12674.37 | 129.27 | 37.99 |
 | regime:bear | 1162 | 366 | 796 | 0,47 | -13202.78 | 1248.77 | 73.63 |
-| regime:bull | 311 | 85 | 226 | 0,43 | -3668.10 | 331.90 | 2.63 |
+| regime:bull | 313 | 85 | 228 | 0,43 | -3679.76 | 334.06 | 2.63 |
 | regime:mixed | 1071 | 405 | 666 | 0,69 | -7552.02 | 1143.26 | 13.60 |
 | side:long | 766 | 281 | 485 | 0,92 | -1227.71 | 806.10 | 271.88 |
-| side:short | 1778 | 575 | 1203 | 0,43 | -23195.20 | 1917.83 | -182.02 |
+| side:short | 1780 | 575 | 1205 | 0,43 | -23206.85 | 1919.99 | -182.02 |
 | side_regime:long:bear | 245 | 97 | 148 | 0,97 | -139.79 | 262.44 | 207.36 |
 | side_regime:long:bull | 131 | 30 | 101 | 0,47 | -1347.43 | 137.51 | -9.78 |
 | side_regime:long:mixed | 390 | 154 | 236 | 1,03 | 259.52 | 406.15 | 74.29 |
 | side_regime:short:bear | 917 | 269 | 648 | 0,36 | -13062.99 | 986.33 | -133.73 |
-| side_regime:short:bull | 180 | 55 | 125 | 0,41 | -2320.67 | 194.39 | 12.41 |
+| side_regime:short:bull | 182 | 55 | 127 | 0,4 | -2332.32 | 196.56 | 12.41 |
 | side_regime:short:mixed | 681 | 251 | 430 | 0,52 | -7811.54 | 737.11 | -60.70 |
 
-Проспективная проверка режима: 3689 рецептов; закрытых сделок контроль 593, фильтр 415; отклонено входов 293; средняя разница доходности в п.п. 0,09. Не считать копии независимыми наблюдениями.
+Проспективная проверка режима: 3689 рецептов; закрытых сделок контроль 595, фильтр 415; отклонено входов 293; средняя разница доходности в п.п. 0,1. Не считать копии независимыми наблюдениями.
 
 ## Лучшие в тени
 
@@ -72,7 +72,7 @@ Atlas SOL: самостоятельная запись на native 15m и сиг
 | 9 | C | RAYDIUM | 6h | rsi_revert {"len": 3, "lower": 30, "upper": 70, "exitL": 60, "exitS": 40, "trend": 200} | в составе | -8,4 % | 2 (0) | 0 | — / — |
 | 10 | C | ARPA | 1h | zscore {"len": 20, "entry": 3.5, "exit": 1.25} | в составе | -9,6 % | 2 (0) | 0 | — / — |
 | 11 | C | MNT | 2h | external_frozen {"model": "macd_adx", "fast": 14, "slow": 34, "signal": 9, "zero": 1, "adx": 20} | в составе | -11,7 % | 6 (0) | 0,23 | — / — |
-| 12 | D | NOT | 1h | supertrend {"len": 27, "mult": 5.25} | в тени | +33,9 % | 2 (1) | 99 | +70,4 % / +36,5 % |
+| 12 | D | NOT | 1h | supertrend {"len": 27, "mult": 5.25} | в тени | +34,1 % | 2 (1) | 99 | +70,4 % / +36,5 % |
 | 13 | D | MEME | 12h | stoch {"k": 5, "smooth": 3, "dl": 2, "lo": 10, "hi": 90} | в тени | +32,8 % | 2 (0) | 99 | +148,1 % / +183,0 % |
 | 14 | A | ENA | 4h | ema_cross {"fast": 29, "slow": 152, "trend": 150} | в тени | +21,6 % | 1 (0) | 99 | +92,3 % / +66,7 % |
 | 15 | D | EGLD | 6h | supertrend {"len": 11, "mult": 4} | в тени | +19,4 % | 1 (0) | 99 | +47,6 % / +34,8 % |
@@ -108,7 +108,7 @@ Atlas SOL: самостоятельная запись на native 15m и сиг
 | 45 | D | UNI | 4h | supertrend {"len": 5, "mult": 6} | в тени | +6,0 % | 1 (0) | 99 | +23,0 % / +35,4 % |
 | 46 | D | MNT | 2h | macd {"fast": 23, "slow": 46, "signal": 13, "zero": 1} | в тени | +6,0 % | 3 (0) | 2,49 | +102,7 % / +48,8 % |
 | 47 | D | RPL | 4h | ema_cross {"fast": 30, "slow": 46, "trend": 250} | в тени | +6,0 % | 1 (0) | 99 | +52,2 % / +59,8 % |
-| 48 | D | ILV | 4h | rsi_revert {"len": 38, "lower": 45, "upper": 55, "exitL": 80, "exitS": 20, "trend": 200} | в тени | +5,7 % | 1 (1) | 99 | +32,3 % / +12,3 % |
+| 48 | D | ILV | 4h | rsi_revert {"len": 38, "lower": 45, "upper": 55, "exitL": 80, "exitS": 20, "trend": 200} | в тени | +5,9 % | 1 (1) | 99 | +32,3 % / +12,3 % |
 | 49 | D | MOCA | 4h | zscore {"len": 30, "entry": 2.75, "exit": 1.25} | в тени | +5,5 % | 1 (0) | 99 | +96,9 % / +37,9 % |
 | 50 | D | RENDER | 1h | ema_cross {"fast": 11, "slow": 142, "trend": 400} | в тени | +5,4 % | 1 (0) | 99 | +43,6 % / +59,8 % |
 | 51 | D | ONT | 4h | zscore {"len": 60, "entry": 3.25, "exit": 1} | в тени | +5,3 % | 1 (0) | 99 | +42,8 % / +75,2 % |
@@ -118,4 +118,4 @@ Atlas SOL: самостоятельная запись на native 15m и сиг
 - AIOZ: 5 рецептов, завершение торгов 2026-12-19T09:00:00Z, 0 проверены до окончания торгов; 4 закрытых сделок. [Объявление Bybit](https://announcements.bybit.com/en/article/delisting-of-aiozusdt-perpetual-contract--artad578c8a2a09/).
 - PNUT: 6 рецептов, завершение торгов 2026-12-17T09:00:00Z, 0 проверены до окончания торгов; 1 закрытых сделок. [Объявление Bybit](https://announcements.bybit.com/en/article/delisting-of-pnutusdt-perpetual-contract--arteeba965f7836/).
 
-Не посчитано (33): AIOZ singlerev-mw-macd-6h-813@AIOZ: terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; AIOZ singlerev-mw-macd-12h-472@AIOZ: terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; AIOZ singlerev-mw-rsi_revert-4h-924@AIOZ: terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; AIOZ mw-macd-4h-277: terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; AIOZ mw-macd-6h-170: terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; BOBA singlerev-mw-rsi_revert-2h-221@BOBA: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; BOBA uni-fe7197f512: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; BOBA uni-3e19bde047: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; BOBA mw-bb_revert-4h-65: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; BOBA singlerev-mw-bb_revert-6h-53@BOBA: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; BOBA mw-zscore-4h-926: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; BOBA uni-a675331423: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid
+Не посчитано (33): AIOZ singlerev-mw-macd-6h-813@AIOZ: terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; AIOZ singlerev-mw-macd-12h-472@AIOZ: terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; AIOZ singlerev-mw-rsi_revert-4h-924@AIOZ: terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; AIOZ mw-macd-4h-277: terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; AIOZ mw-macd-6h-170: terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; BOBA singlerev-mw-rsi_revert-2h-221@BOBA: no continuous usable timeframe; BOBA uni-fe7197f512: no continuous usable timeframe; BOBA uni-3e19bde047: no continuous usable timeframe; BOBA mw-bb_revert-4h-65: no continuous usable timeframe; BOBA singlerev-mw-bb_revert-6h-53@BOBA: no continuous usable timeframe; BOBA mw-zscore-4h-926: no continuous usable timeframe; BOBA uni-a675331423: no continuous usable timeframe
