@@ -117,7 +117,7 @@ try {
 // ---------- one wallet, hourly execution (same rules as research/top25-exam/top9-pooled-replay.js) ----------
 // safe: the same position size as the live sizing (1/shares of the wallet × lev), but each entry's leverage lowered
 // (margin raised) so the liquidation price lies beyond the stop: 1/lev ≥ 1.25 × stop distance + 1 % maintenance.
-function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = false, capital = 1000, gate = null}) {
+function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = false, capital = 1000, gate = null, exitMode = null}) {
   const step = list[0]?.step || H;
   if (list.some(x => (x.step || H) !== step)) throw Error("mixed execution intervals");
   const fee = .00055 * cm, maker = .0002 * cm, slip = .0002 * cm;
@@ -175,9 +175,12 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
       if (!(qty > 0) || qty < x.minQty || notional < x.minNotional) { skip++; audit.sizeRejected++; continue; }
       m = notional / lv; const tier = tiers.find((z) => z[0] >= notional) || tiers.at(-1), mmr = tier[1] / 100, ef = notional * fee;
       wallet -= ef; audit.entries++;
-      const sl = ep - dir * x.c.exits.sl * a, tp = x.c.exits.tp > 0 ? ep + dir * x.c.exits.tp * x.c.exits.sl * a : null;
+      const mode = exitMode ?? x.c.research_exit_mode ?? 1;
+      const signalOnly = mode === 'signal/time';
+      const sl = signalOnly ? (dir > 0 ? -Infinity : Infinity) : ep - dir * mode * x.c.exits.sl * a;
+      const tp = !signalOnly && x.c.exits.tp > 0 ? ep + dir * x.c.exits.tp * x.c.exits.sl * a : null;
       pos.set(x, {dir, ep, qty, margin: m, base: baseWallet, lev: lv, mmr, entryFee: ef, fund: 0, et: t, sl, tp, dist: x.c.exits.sl * a / ep,
-        trail: x.c.exits.tr > 0 ? ep - dir * x.c.exits.tr * a : null, hi: ep, lo: ep});
+        trail: !signalOnly && x.c.exits.tr > 0 ? ep - dir * x.c.exits.tr * a : null, hi: ep, lo: ep});
     }
     for (const [x, p] of [...pos]) {
       const i = (t - x.h.t[0]) / step, o = x.h.o[i], h = x.h.h[i], l = x.h.l[i];
@@ -287,6 +290,7 @@ const CLASS = {A: 'A: вся история', B: 'B: последний год',
 
 // ---------- forward record, coin by coin ----------
 // Registered before evaluation: baseline vs identical recipe with a simple BTC direction gate.
+const SHORT_GATE_START = Date.parse('2026-12-26T00:00:00Z');
 const REGIME_START = Date.parse('2026-12-22T00:00:00Z');
 function btcRegime(t) {
   if (!bench) return 'unknown';
@@ -310,6 +314,16 @@ function tradeAnalysis(history) {
   for (const b of Object.values(buckets)) b.pf=b.gl>0?r2(b.gp/b.gl):null;
   return buckets;
 }
+module.exports = {inv, prep, simulate, btcRegime, retirement, interval, entryKey, releasePair};
+
+function releasePair(pair) {
+  for (const key of CACHE.keys()) if (key.startsWith(pair + '|')) {
+    CACHE.delete(key);
+    VALID.delete(key);
+  }
+}
+
+if (require.main !== module) return;
 const strategies = [], wallet = new Map(), series = new Map(), pooled = new Map();
 let usable = 0;
 for (const [pair, cs] of Object.entries(inv.pairs)) {
@@ -376,6 +390,15 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
           baseline:stats(baseline),filtered:stats(filtered),blocked:filtered.audit.regimeBlocked||0,
           mode:'prospective_research_only'};
       }
+      const sideStart = Math.max(start, SHORT_GATE_START);
+      if (end > sideStart && btcRegime(sideStart) !== 'unknown') {
+        const run = gate => {
+          const sim = simulate([x], {start:sideStart,end,gate});
+          return {...stats(sim), blocked:sim.audit.regimeBlocked || 0};
+        };
+        row.side_test = {from:new Date(sideStart).toISOString(), baseline:run(null),
+          long_only:run((_, dir)=>dir>0), no_short_bull:run((t, dir)=>dir>0 || btcRegime(t)!=='bull')};
+      }
       if (WALLET.has(c.group) && x.step === H) wallet.set(key, x);
     } catch (e) {
       let failure = null;
@@ -392,7 +415,7 @@ for (const [pair, cs] of Object.entries(inv.pairs)) {
     strategies.push(row);
   }
   // free this coin's candles: only the wallet groups' recipes keep references to theirs
-  for (const k of [...CACHE.keys()]) if (k.startsWith(pair + '|')) CACHE.delete(k);
+  releasePair(pair);
 }
 if (!usable) throw Error('no usable strategy ' + JSON.stringify(errors.slice(0, 20)));
 
