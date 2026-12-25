@@ -17,9 +17,6 @@ on:
       group:
         description: "Hypothesis grid: tf (asset × rule × timeframe) or family (asset × rule)"
         default: "tf"
-  push:   # the branch run (results stay on the branch until the owner merges): touch research/single-cv/run.trigger
-    branches: [claude/single-cv-20261207]
-    paths: [research/single-cv/run.trigger, research/single-cv/run-tf.trigger]
 
 permissions:
   contents: write

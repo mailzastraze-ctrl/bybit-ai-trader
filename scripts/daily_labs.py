@@ -28,14 +28,11 @@ from datetime import UTC, datetime, timedelta
 LABS: dict[str, tuple[str, tuple[str, ...]]] = {
     "universe-screen.yml": ("03:23", ()),
     "portfolio-lab.yml": ("05:17", ("universe-screen.yml",)),
-    "classic-lab.yml": ("07:53", ()),
     "shadow.yml": ("05:41", ("universe-screen.yml",)),   # MACD 12h shadow (owner, 06.12.2026), reads the screen's candles
     "shadow-stocks.yml": ("06:11", ("universe-screen.yml",)),   # stock shadow (owner, 06.12.2026), after the day's screen
     "shadow-book.yml": ("00:23", ()),   # Тень (owner, 13.12.2026): the best configurations trade virtually, recorded daily
     "stability-scorecard.yml": ("Mon 04:41", ()),   # stability by the owner's criteria (13.12.2026), weekly
-    "stability-pool.yml": ("Sun 21:11", ()),   # the pool → the shadow book's queue (owner, 15.12.2026 «Конвейер»), weekly
     "orders.yml": ("05:03", ("shadow-book.yml", "stability-scorecard.yml")),   # «Порядки преимущества» (owner, 15.12.2026)
-    "context.yml": ("05:37", ("stability-scorecard.yml",)),   # «Контекст рынка и мета-фильтр» (owner, 15.12.2026)
 }
 WEEKDAYS = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 API = "https://api.github.com"

@@ -1,8 +1,5 @@
 name: frequent-mechanisms
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/frequent-mechanisms.yml']
   workflow_dispatch:
 permissions:
   contents: read

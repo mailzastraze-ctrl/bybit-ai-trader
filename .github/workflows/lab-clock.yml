@@ -38,7 +38,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
-      - name: Start research-lab and Autolab when their time has come
+      - name: Start the frozen-book and shadow workflows when due
         shell: bash   # pipefail: a refused dispatch shows red
         env:
           GH_TOKEN: ${{ github.token }}

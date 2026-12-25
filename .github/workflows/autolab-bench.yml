@@ -10,9 +10,6 @@ on:
       per:
         description: "Genomes per asset for each lab"
         default: "600"
-  push:
-    branches: ["claude/autolab-*"]
-    paths: ["research/auto/bench.trigger"]
 
 permissions:
   contents: write

@@ -7,12 +7,27 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
 - **Railway** (one container, volume `/data`, EU West, Hobby plan): Freqtrade on **Bybit Demo only** (`demo_trading` is
   hard-required), the manager (lifecycle, learning, manifest) and the web control room. No research on the server.
 - **GitHub Actions** (public repo) runs the frozen-book forward checks, registry backup, shadow books,
-  stability reports and registered portfolio benchmarks. The daily universe workflow feeds them Bybit candles.
-  The bulk research workflows are available for manual reproduction.
+  the fixed-roster stability scorecard and registered portfolio benchmarks. The daily universe workflow feeds them Bybit candles.
+- **Массовый автопоиск остановлен 25.12.2026.** Autolab, Pattern Lab, Search3, Intraday и Flow сняты с расписаний.
+  Atlas на Railway показывает архив в режиме чтения. Основание — 0 сильных и 0 очень сильных стратегий за
+  4,44 млн попыток Автолаба. Архив и ручное воспроизведение сохранены. `universe-screen` обновляет список рынков
+  и свечи по всем рынкам.
 - Web: https://aitrader-production-cf456409.up.railway.app (basic auth `WEB_USER` / `WEB_PASSWORD` in Railway): `/` control
   room (15.12: views Обзор · Торговля · Стратегии · Лаборатория · Эксперименты · Архив; `home.js`, `layout.js`), `/explorer` the strategy base, `/hq` 3D office.
 - No profitability is claimed. **The system's result** = its own trades since 23.11 15:57 UTC (`aitrader.perf`,
   `SYSTEM_SINCE`), never the account balance (other projects use the same demo key); the owner's manual closes are kept out.
+
+## Режим наблюдения с 25.12.2026
+
+- На ближайшие 2–4 недели — только фиксированные рецепты с протоколом до прогона, действующий экзамен 5/5,
+  новые сделки `shadow-book` и обновление рыночных данных. Пороги действующего экзаменатора обязательны.
+  Широкий пересчёт пула, «Классика» и историческая проверка контекстных фильтров переведены на ручной запуск.
+- Ежедневно сверять `HEALTH` и `SIGCHECK`, новые закрытые сделки, PF и чистый P/L тени с контролем на тех же датах,
+  а также количество проходов экзамена и причины отказов. Срезы на 7-й и 14-й день — 01.01 и 08.01.2027.
+  Демо продолжает наблюдение на действующей ревизии.
+- Возврат поиска возможен только по решению владельца при выполнении всех условий: 2–3 фиксированных рецепта прошли
+  полный 5/5 и опередили контроль в тени на новых данных, вклад конкретного правила или фильтра подтверждён,
+  согласован бюджет на целевое расширение вокруг этого элемента. До такого решения массовый поиск выключен.
 
 ## What trades on demo
 - **Roster** (owner 12.12: 5+5, «убери vet»; 13.12: UMA back, SOL from Atlas): eleven strategies take new entries – MNT
@@ -36,7 +51,7 @@ rules for sessions `CLAUDE.md`, joint work `docs/COLLAB.md`._
 
 ## Research (nothing of it trades without the owner)
 - **Тень и конвейер кандидатов** (13.12 / 15.12, `research/shadow-book/`, `docs/PIPELINE.md`): A (50 best by the whole history),
-  B (25 best of the last year), C (demo roster) and D – the whole pool (3 323 more, a weekly queue from `stability-pool.yml`)
+  B (25 best of the last year), C (demo roster) and D – the last published pool from `stability-pool.yml`
   trade virtually from their freeze hour, recorded daily; a fixed rule nominates history candidates by their forward record,
   the rest is the control group, a monthly self-check compares them; control room «Демо» → «Тень и конвейер кандидатов».
 - **Контекст рынка и мета-фильтр** (15.12, `research/context/`, protocol before the run): Bybit funding, OI, long share,

@@ -1,8 +1,5 @@
 name: top9-strict-book
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/top9-strict-book.yml']
   workflow_dispatch:
 permissions:
   contents: read

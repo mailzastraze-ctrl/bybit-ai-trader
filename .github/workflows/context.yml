@@ -5,15 +5,8 @@ name: context
 # runs, fetched incrementally – then the walk-forward meta-filter test on the stability scorecard's trades
 # (research/stability/trades.json) and «context now» for the roster. Writes research/context/{result.json,REPORT.md}; the
 # control room reads them from the repository. Nothing here trades.
+# Archived analysis during the observation period starting 25.12.2026.
 on:
-  schedule:
-    - cron: "37 5 * * *"
-  workflow_run:
-    workflows: [stability-scorecard]
-    types: [completed]
-  push:
-    branches: [main]
-    paths: ['.github/workflows/context.yml', 'research/context/context.py']
   workflow_dispatch:
 concurrency:
   group: context

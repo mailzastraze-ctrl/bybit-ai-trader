@@ -1,8 +1,5 @@
 name: deep-native-archive
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/deep-native-search.yml']
   workflow_dispatch:
 permissions:
   contents: read

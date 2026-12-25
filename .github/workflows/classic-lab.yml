@@ -7,7 +7,7 @@ name: classic-lab
 #   long  – Binance archive candles (cached, the new months only)
 #   bybit – Bybit candles and funding through the live server's EU relay (OIDC, main only)
 #   run   – the simulator (classic/sim.js), REPORT.md, control room import, commit
-# Daily, started by research-lab (scripts/daily_labs.py).
+# Manual reproduction during the observation period starting 25.12.2026.
 on:
   workflow_dispatch:
 

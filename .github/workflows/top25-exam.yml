@@ -1,8 +1,5 @@
 name: top25-unified-native-exam
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/top25-exam.yml']
   workflow_dispatch:
 permissions:
   contents: read
