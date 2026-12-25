@@ -1,0 +1,19 @@
+{
+  "source": "b50e06b282836326721b7626992c8d05c38778d4",
+  "state": "d74cb9f39e51b96fd5929802c5df60084b6eae5b",
+  "cycle": 238,
+  "asOf": "2026-12-25T05:36:52.462Z",
+  "priorLooks": 34,
+  "memoryFiles": 238,
+  "sha256": {
+    "protocol": "e9fefe0a3630484ae11707dd6d78173c4abe906c53a03ae70b2b75bbffb6b0e7",
+    "approvals": "904596e971e53335af9b896281c22137dbffeebe35353703e6cdd122c1e5f99a",
+    "learner": "c3e8b4a78fa2f527a56fbb2e2a8982df6c20d6c7ff66aa894bf1c253209c0fea",
+    "ledger": "52d3f1aaa43ff9722c9a70798ba81bebb59059b01bbd18fa93f85b49caef3a52",
+    "memory": "f78ed3fac99bd315e2cad7dcd3c5ec34e65cf4262e7b991f9308bdcc2c83bc5a"
+  },
+  "budget": 20000,
+  "shards": 12,
+  "zeroCycles": 6,
+  "weightCap": 0.4
+}

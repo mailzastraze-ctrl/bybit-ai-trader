@@ -1,0 +1,110 @@
+name: Autolab teacher CPU comparison
+on:
+  push:
+    branches: [codex/autolab-teacher-cpu-v1]
+    paths: ['.github/workflows/autolab-teacher-cpu-v1.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: autolab-teacher-cpu-v1
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v5
+        with:
+          ref: d74cb9f39e51b96fd5929802c5df60084b6eae5b
+          path: work/baseline
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-0-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-1-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-2-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-3-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-4-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-5-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-6-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-7-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-8-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-9-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-10-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/h1
+          key: autolab-h1-11-202612
+          fail-on-cache-miss: true
+      - uses: actions/cache/restore@v4
+        with:
+          path: work/native
+          key: autolab-native-v1-5-2026-12-25
+          fail-on-cache-miss: true
+      - name: Run the paired search and the frozen historical exams
+        run: |
+          node research/auto/teacher-cpu-v1/run.cjs \
+            --state work/baseline/research/auto-state --data work/h1 \
+            --native-data work/native --out work/teacher-cpu-v1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: autolab-teacher-cpu-v1
+          path: |
+            work/teacher-cpu-v1/frozen-before-H.json
+            work/teacher-cpu-v1/result.json
+            work/teacher-cpu-v1/trials.json.gz
+          if-no-files-found: warn
+          retention-days: 30
