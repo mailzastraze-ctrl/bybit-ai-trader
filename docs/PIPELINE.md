@@ -55,4 +55,4 @@
 ## Где смотреть
 
 Пульт → «Демо» → «Тень и конвейер кандидатов»: плитки групп, «Выдвинуты», самопроверка, все стратегии с фильтром по статусу
-и поиском по монете. Файлы: `research/shadow-book/{book.json,state.json,REPORT.md}`.
+и поиском по монете. Рецепты для пульта — в `research/shadow-book/state.json`. Полный журнал с noise — в `research/shadow-book/archive.json`. Отчёт — в `research/shadow-book/REPORT.md`.

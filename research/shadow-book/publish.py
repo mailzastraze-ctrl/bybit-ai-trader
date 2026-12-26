@@ -5,7 +5,6 @@ import subprocess
 import time
 from datetime import datetime
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 ROOT = Path("research/shadow-book")
 FORWARD = Path("research/stage4/forward-v1.json")
@@ -14,6 +13,10 @@ FIELDS = ("id", "pair", "group", "rank", "strategy", "timeframe", "params", "exi
 
 def load(p):
     return json.loads(p.read_text())
+
+
+def json_bytes(value):
+    return (json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n").encode()
 
 
 def stamp(s):
@@ -83,7 +86,11 @@ def validate(book, old, new):
         if z is None or stamp(z["end"]) < stamp(a["end"]):
             raise ValueError(f"lost last valid record: {k}")
         h = a.get("trade_history", [])
-        if z.get("trade_history", [])[:len(h)] != h:
+        prefix = z.get("trade_history", [])[:len(h)]
+        if len(prefix) != len(h) or any(
+            ({f: v for f, v in current.items() if f != "exit_details" or f in prior}) != prior
+            for prior, current in zip(h, prefix, strict=True)
+        ):
             raise ValueError(f"closed trade history changed: {k}")
 
 
@@ -115,8 +122,9 @@ def publish(candidate, message):
     state = (candidate / "state.json").read_bytes()
     report = (candidate / "REPORT.md").read_bytes()
     new = json.loads(state)
-    from compact import build
-    compact = (json.dumps(build(new), ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
+    from compact import build, public_view
+    compact = json_bytes(build(new))
+    public = json_bytes(public_view(new))
     if not report.strip():
         raise ValueError("empty report")
     git("config", "user.name", "shadow-book")
@@ -124,12 +132,15 @@ def publish(candidate, message):
     for attempt in range(5):
         git("fetch", "--no-tags", "origin", "main")
         git("reset", "--hard", "FETCH_HEAD")
-        old = load(ROOT / "state.json") if (ROOT / "state.json").exists() else None
+        archive = ROOT / "archive.json"
+        previous = archive if archive.exists() else ROOT / "state.json"
+        old = load(previous) if previous.exists() else None
         validate(load(ROOT / "book.json"), old, new)
-        (ROOT / "state.json").write_bytes(state)
+        archive.write_bytes(state)
+        (ROOT / "state.json").write_bytes(public)
         (ROOT / "REPORT.md").write_bytes(report)
         (ROOT / "compact.json").write_bytes(compact)
-        git("add", str(ROOT / "state.json"), str(ROOT / "REPORT.md"), str(ROOT / "compact.json"))
+        git("add", str(archive), str(ROOT / "state.json"), str(ROOT / "REPORT.md"), str(ROOT / "compact.json"))
         update_forward(new, candidate.parent / "native")
         if git("diff", "--cached", "--quiet", check=False).returncode == 0:
             print("Already published")
@@ -154,6 +165,15 @@ def self_test():
     a, z = doc("17", [{"exit": 1}]), doc("18", [{"exit": 1}, {"exit": 2}])
     validate(b, a, z)
     validate(b, z, z)
+    richer = deepcopy(z)
+    richer["strategies"][0]["trade_history"][0]["exit_details"] = {"reference": 8}
+    validate(b, a, richer)
+    try:
+        validate(b, richer, z)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("accepted removal of published execution details")
     stale = deepcopy(z)
     stale["strategies"][0] = {**entry, "error": "missing data", "last_good":
         {"end": a["end"], "fwd": {"n": 1}, "trade_history": [{"exit": 1}]}}

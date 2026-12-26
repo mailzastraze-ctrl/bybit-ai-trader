@@ -3,7 +3,7 @@ name: shadow-book
 # на одной и той же монете) … должны постоянно делаться виртуально»). Every frozen recipe of research/shadow-book/book.json
 # trades virtually from its own freeze hour (research/shadow-book/shadow.js: the hourly execution of the stability
 # scorecard, native Bybit candles and funding through the lab relay). Hourly target via lab-clock, four-hour cron as fallback; writes
-# research/shadow-book/{state.json,REPORT.md}; the control room reads them from the repository. Nothing here trades.
+# research/shadow-book/{archive.json,state.json,REPORT.md}; state.json is the filtered control-room view. Nothing here trades.
 # 15.12.2026 «Конвейер» (owner: «Сделай все эти доработки»; docs/PIPELINE.md): every run first freezes the pool's recipes not
 # yet in the book into group D (the queue: the weekly stability-pool brings new ones); coins that only group D trades are
 # downloaded from 01.01.2025 (≥ 500 candles of warm-up for every 1h–12h recipe, a fixed start so the record never shifts),
@@ -204,7 +204,9 @@ jobs:
       - name: Load the latest published state before replay
         run: |
           git fetch --no-tags origin main
-          if git cat-file -e FETCH_HEAD:research/shadow-book/state.json; then
+          if git cat-file -e FETCH_HEAD:research/shadow-book/archive.json; then
+            git show FETCH_HEAD:research/shadow-book/archive.json > research/shadow-book/archive.json
+          elif git cat-file -e FETCH_HEAD:research/shadow-book/state.json; then
             git show FETCH_HEAD:research/shadow-book/state.json > research/shadow-book/state.json
           fi
       - run: node --max-old-space-size=12000 research/shadow-book/shadow.js work work/final

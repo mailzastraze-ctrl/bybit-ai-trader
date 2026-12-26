@@ -193,7 +193,8 @@ def audit_roster(research, closes, cfg):
     score = read_json(research / "stability/scorecard.json")
     journal = read_json(research / "stability/trades.json")
     demo = read_json(research / "stage5/summary.json")["execution"]["trades"]
-    shadow = read_json(research / "shadow-book/state.json")
+    archive = research / "shadow-book/archive.json"
+    shadow = read_json(archive if archive.exists() else research / "shadow-book/state.json")
     end = utc_ms(cfg["historical_cut_utc"])
     year = utc_ms(cfg["last_year_from_utc"])
     if score["end"] != cfg["historical_cut_utc"][:10] or journal["end"] != score["end"]:
@@ -260,7 +261,8 @@ def main():
         "main/research/" + path: research / path
         for path in (
             "auto/summary.json", "stability/scorecard.json", "stability/trades.json",
-            "shadow-book/state.json", "stage5/summary.json", "atlas/TIMEMACHINE.json",
+            "shadow-book/archive.json" if (research / "shadow-book/archive.json").exists() else "shadow-book/state.json",
+            "stage5/summary.json", "atlas/TIMEMACHINE.json",
             "atlas/MINUTE.json", "stage4/forward-v1.json",
         )
     }

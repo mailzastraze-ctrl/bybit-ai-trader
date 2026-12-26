@@ -2,7 +2,7 @@
 import argparse
 import json
 import math
-from collections import defaultdict, Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
@@ -172,19 +172,48 @@ def wallet_accounting(state):
     }
 
 
+def visible_rows(state):
+    return [r for r in state["strategies"] if r.get("fwd") and not r.get("error") and not r.get("terminal")
+            and (r.get("quality") or {}).get("status") == "live"]
+
+
+def public_view(state):
+    rows = visible_rows(state)
+    coverage = {**state.get("coverage", {}), "current": len(rows),
+                "current_closed": sum(r["fwd"]["n"] for r in rows)}
+    pipeline = state.get("pipeline", {})
+    selected = {r["id"] + "|" + r["pair"] for r in rows}
+    return {"schema": 2, "end": state["end"], "generated": state["generated"],
+            "archive": "archive.json", "quality": {"live": len(rows), "noise": len(state["strategies"]) - len(rows)},
+            "coverage": coverage, "groups": state.get("groups", {}),
+            "pipeline": {**pipeline, "nominated": [key for key in pipeline.get("nominated", []) if key in selected]},
+            "strategies": rows}
+
+
 def build(state):
-    rows = [r for r in state["strategies"] if r.get("fwd") and not r.get("error") and not r.get("terminal")]
-    attribution = state.get("attribution", {}).get("current", {})
+    view = public_view(state)
+    rows = view["strategies"]
     keys = ["all", "side:long", "side:short"]
+    attribution = {}
+    for row in rows:
+        for key in keys:
+            source = row.get("trade_analysis", {}).get(key)
+            if not source:
+                continue
+            bucket = attribution.setdefault(key, {name: 0 for name in source if name != "pf"})
+            for name in bucket:
+                bucket[name] += source[name]
+    for bucket in attribution.values():
+        bucket["pf"] = bucket["gp"] / bucket["gl"] if bucket["gl"] > 0 else None
     return {
-        "schema": 1,
-        "end": state["end"], "generated": state["generated"],
-        "coverage": state.get("coverage", {}),
+        "schema": 1, "end": state["end"], "generated": state["generated"],
+        "archive": view["archive"], "quality": view["quality"],
+        "coverage": view["coverage"],
         "groups": {g: {k: v for k, v in x.items() if k not in ("daily", "candidates", "control")}
                    for g, x in state.get("groups", {}).items()},
         "counts": state.get("pipeline", {}).get("counts", {}),
-        "attribution": {k: attribution[k] for k in keys if k in attribution},
-        "wallets": wallet_accounting(state),
+        "attribution": attribution,
+        "wallets": wallet_accounting({**state, "strategies": rows}),
         "dependence": {"method": "recipe-event/pair-entry-day-side-v1",
                        "all": dependence(rows), "long": dependence(rows, 1), "short": dependence(rows, -1)},
     }
@@ -233,7 +262,7 @@ def wallet_self_test():
 
 def self_test():
     wallet_self_test()
-    r = dict(pair="X", strategy="a", timeframe="1h", params={"a": 1}, exits={}, fwd={"n": 2},
+    r = dict(id="x", pair="X", strategy="a", timeframe="1h", params={"a": 1}, exits={}, fwd={"n": 2}, quality={"status": "live"},
              trade_history=[dict(dir=1, entry=1, exit=2, ret=2, reason="tp"),
                             dict(dir=-1, entry=DAY, exit=DAY+1, ret=-1, reason="stop")])
     a = dependence([r, r])
@@ -242,7 +271,10 @@ def self_test():
     assert dependence([r], 1)["raw_trades"] == 1
     assert dependence([])["day_mean_ret_pct"] is None
     st = dict(end="now", generated="now", strategies=[r, {**r, "error": "stale"}, {**r, "terminal": {"complete": True}}])
+    st["strategies"].append({**r, "quality": {"status": "noise"}})
     assert build(st)["dependence"]["all"]["raw_trades"] == 2
+    assert public_view(st)["strategies"] == [r]
+    assert public_view(st)["quality"] == {"live": 1, "noise": 3}
     invalid = {**r, "trade_history": [dict(dir=1, entry=2, exit=1, ret=2)]}
     assert dependence([invalid])["invalid"] == 1
     print("compact: 7 assertions passed")

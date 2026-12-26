@@ -34,6 +34,12 @@ function equal(a,b,label) {
   }
   throw Error(label+' mismatch: '+JSON.stringify(a)+' vs '+JSON.stringify(b));
 }
+function equalClosed(referenceRows, recorded, label, published = false) {
+  // Published archives from before execution attribution have no optional exit details.
+  const expected = published ? referenceRows.map(({exit_details, ...trade}, i) =>
+    recorded[i]?.exit_details === undefined ? trade : {...trade, exit_details}) : referenceRows;
+  equal(expected, recorded, label);
+}
 function reference(pair, recipe, get) {
   const atlas=recipe.strategy==='atlas_frozen', execution=atlas?900000:H, tf=atlas?'15m':'1h';
   const meta=get('meta'), fund=get('funding'), d=get(recipe.timeframe), h=get(tf);
@@ -66,14 +72,15 @@ function reference(pair, recipe, get) {
   const exits=recipe.exits, leverage=Math.min(1,Math.max(...meta.tiers.map(t=>t[2])));
   const tiers=meta.tiers.filter(t=>t[2]>=leverage), maxNotional=Math.max(...tiers.map(t=>t[0]));
   const qty=meta.qty||{}, step=+qty.qtyStep||0, minQty=+qty.minOrderQty||0, minNotional=+qty.minNotionalValue||0;
-  function settle(raw,reason,at,maker=false) {
+  function settle(raw,reason,at,maker=false,details=null) {
     const p=position, px=reason==='liq'?raw:raw*(1-(maker?0:p.dir*SLIP));
     const fee=reason==='liq'?0:p.qty*px*(maker?MAKER:FEE);
     const gross=reason==='liq'?-p.margin:p.dir*p.qty*(px-p.ep);
     wallet+=gross-fee;
     const pnl=gross-fee-p.entryFee+p.fund;
     ledger.push({coin:pair,entry:p.et,exit:at,dir:p.dir,pnl,ret:100*pnl/p.base,reason,lev:leverage,dist:p.dist,
-      entryPrice:p.ep,exitPrice:px,qty:p.qty,gross,entryFee:p.entryFee,exitFee:fee,funding:p.fund});
+      entryPrice:p.ep,exitPrice:px,qty:p.qty,gross,entryFee:p.entryFee,exitFee:fee,funding:p.fund,
+      ...(details ? {exit_details:details} : {})});
     if(reason==='liq')liquidations++;
     position=null;
   }
@@ -83,8 +90,11 @@ function reference(pair, recipe, get) {
     const t=h.t[i], k=(t-d.t[0])/iv-1, boundary=Number.isInteger(k)&&k>=500&&k<d.t.length;
     if(position) {
       const cost=-position.dir*position.qty*h.o[i]*funding[i];wallet+=cost;position.fund+=cost;
-      if(Number.isInteger(k)&&k>=0&&((position.dir>0?signals.longExit[k]:signals.shortExit[k])||
-        (exits.hold>0&&t-position.et>=exits.hold*iv)))settle(h.o[i],'signal/time',t);
+      if(Number.isInteger(k)&&k>=0) {
+        const crossed = position.dir>0?signals.longExit[k]:signals.shortExit[k];
+        if(crossed || (exits.hold>0&&t-position.et>=exits.hold*iv))
+          settle(h.o[i],'signal/time',t,false,{trigger:crossed?'signal':'time'});
+      }
     }
     if(boundary&&(signals.longEntry[k]||signals.shortEntry[k])) {
       counts.signalBars++;
@@ -118,12 +128,12 @@ function reference(pair, recipe, get) {
     const adverse=(a,b)=>p.dir>0?a<=b:a>=b, favorable=(a,b)=>p.dir>0?a>=b:a<=b;
     // Open first; then conservative adverse-first intrabar event priority.
     if(adverse(h.o[i],liq))settle(h.o[i],'liq',t);
-    else if(adverse(h.o[i],stop))settle(h.o[i],'stop',t);
-    else if(p.tp!==null&&favorable(h.o[i],p.tp))settle(h.o[i],'tp',t,true);
+    else if(adverse(h.o[i],stop))settle(h.o[i],'stop',t,false,{reference:stop});
+    else if(p.tp!==null&&favorable(h.o[i],p.tp))settle(h.o[i],'tp',t,true,{reference:p.tp});
     else if((p.dir>0?liq>=stop:liq<=stop)&&adverse(bad,liq))settle(liq,'liq',t+execution);
-    else if(adverse(bad,stop))settle(stop,'stop',t+execution);
+    else if(adverse(bad,stop))settle(stop,'stop',t+execution,false,{reference:stop});
     else if(adverse(bad,liq))settle(liq,'liq',t+execution);
-    else if(p.tp!==null&&favorable(good,p.tp))settle(p.tp,'tp',t+execution,true);
+    else if(p.tp!==null&&favorable(good,p.tp))settle(p.tp,'tp',t+execution,true,{reference:p.tp});
     else {
       p.hi=Math.max(p.hi,h.h[i]);p.lo=Math.min(p.lo,h.l[i]);
       const j=(t+execution-d.t[0])/iv-1;
@@ -159,8 +169,8 @@ for(const [pair, recipes] of Object.entries(inv.pairs)) {
       if(o.terminal?.complete) {
         if(!n.terminal?.complete)throw Error('terminal archive replay unavailable');
         const a=reference(pair,c,get);
-        equal(a.closed,o.last_good.trade_history,'archived published closed');
-        equal(a.closed,n.last_good.trade_history,'archived replay closed');
+        equalClosed(a.closed,o.last_good.trade_history,'archived published closed',true);
+        equalClosed(a.closed,n.last_good.trade_history,'archived replay closed');
         equal(a.open,o.last_good.open_position||null,'archived published mark');
         equal(a.open,n.last_good.open_position||null,'archived replay mark');
         equal(o.last_good.fwd,n.last_good.fwd,'archived forward stats');
@@ -177,8 +187,8 @@ for(const [pair, recipes] of Object.entries(inv.pairs)) {
       }
       if(n.error)throw Error('previously valid recipe failed replay');
       const a=reference(pair,c,get);
-      equal(a.closed,o.trade_history,'published closed');equal(a.open,o.open_position||null,'published open');
-      equal(a.closed,n.trade_history,'candidate closed');equal(a.open,n.open_position||null,'candidate open');
+      equalClosed(a.closed,o.trade_history,'published closed',true);equal(a.open,o.open_position||null,'published open');
+      equalClosed(a.closed,n.trade_history,'candidate closed');equal(a.open,n.open_position||null,'candidate open');
       equal(o.fwd,n.fwd,'forward stats');
       equal(n.fwd.n,a.closed.length,'closed count');equal(n.fwd.open,Number(Boolean(a.open)),'open count');
       for(const [field,v] of Object.entries(a.counts))equal(n.execution?.[field]??0,v,'execution '+field);

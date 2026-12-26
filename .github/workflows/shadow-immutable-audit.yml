@@ -15,7 +15,7 @@ on:
         required: true
         type: string
       snapshot_commit:
-        description: 'Commit containing state.json published by this run'
+        description: 'Commit containing the full archive published by this run'
         required: true
         type: string
 permissions:
@@ -68,8 +68,12 @@ jobs:
           fi
           echo "Pinned shadow run $SOURCE_RUN; snapshot $SNAPSHOT_COMMIT"
           git fetch --no-tags --depth=1 origin "$SNAPSHOT_COMMIT"
-          git show FETCH_HEAD:research/shadow-book/state.json > work/published.json
-          rm -f research/shadow-book/state.json
+          if git cat-file -e FETCH_HEAD:research/shadow-book/archive.json; then
+            git show FETCH_HEAD:research/shadow-book/archive.json > work/published.json
+          else
+            git show FETCH_HEAD:research/shadow-book/state.json > work/published.json
+          fi
+          rm -f research/shadow-book/archive.json research/shadow-book/state.json
       - name: Replay every frozen configuration from scratch, then independently replay each wallet
         run: |
           node --max-old-space-size=12000 research/shadow-book/shadow.js work work/replay

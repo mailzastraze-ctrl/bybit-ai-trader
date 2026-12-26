@@ -1,7 +1,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const {live,edge} = require('./screen');
-const file = process.argv[2] ?? path.join(__dirname,'../state.json');
+const archive = path.join(__dirname,'../archive.json');
+const file = process.argv[2] ?? (fs.existsSync(archive) ? archive : path.join(__dirname,'../state.json'));
 const out = process.argv[3] ?? __dirname;
 const state = JSON.parse(fs.readFileSync(file));
 const buckets = new Map();

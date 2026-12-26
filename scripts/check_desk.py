@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import runpy
 from pathlib import Path
 
 ROOT = Path("src/aitrader/web/static")
@@ -14,7 +15,10 @@ HOUR = 3_600_000
 
 
 def check(browser):
-    shadow = json.loads((HERE / "shadow-book/state.json").read_text())
+    shadow_dir = HERE / "shadow-book"
+    archive = shadow_dir / "archive.json"
+    full = json.loads((archive if archive.exists() else shadow_dir / "state.json").read_text())
+    project = runpy.run_path(str(shadow_dir / "compact.py"))["public_view"]
     compact = json.loads((HERE / "shadow-book/compact.json").read_text())
     autolab = json.loads((HERE / "auto/summary.json").read_text())
     context = {"generated": "2026-12-24 08:12 UTC", "now": {"coins": [
@@ -43,10 +47,13 @@ def check(browser):
           "trades": [{"t0": START, "t1": START + HOUR, "short": True, "p0": .78, "p1": .8, "ret": -.021, "why": "sl"},
                      {"t0": START + 2 * HOUR, "t1": START + 4 * HOUR, "short": False, "p0": .78, "p1": .81,
                       "ret": .06129, "why": "tp"}]}
-    for r in shadow["strategies"]:
+    for r in full["strategies"]:
         if r.get("trade_history") and r.get("fwd") and not r.get("error"):
-            row = r
+            row = {**r, "quality": {"status": "live"}}
             break
+    shadow = project({**full, "strategies": [row, {**row, "quality": {"status": "noise"}}]})
+    assert shadow["quality"] == {"live": 1, "noise": 1}
+    assert shadow["strategies"] == [row]
     row["equity_curve"] = [[START, 0], [START + HOUR, row["fwd"]["ret"]]]
     native_path = HERE / "structural-v1/bybit/summary.json"
     native = json.loads(native_path.read_text()) if native_path.exists() else {"markets": {}}

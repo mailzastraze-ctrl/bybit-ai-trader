@@ -141,7 +141,8 @@ def main(src, dst):
           f"отклонено входов {exp.get('blocked', 0)}; средняя разница доходности в п.п. "
           f"{num(exp.get('mean_return_delta'))}. Не считать копии независимыми наблюдениями.")
         w("")
-    quality_present = any("quality" in r for r in rows)
+    w("[Полный архив рецептов и закрытий](archive.json). В таблице ниже только рецепты, прошедшие фильтр.")
+    w("")
     feature_path = Path(__file__).with_name("new-feature") / "shadow.json"
     if feature_path.exists():
         feature = json.loads(feature_path.read_text())
@@ -149,17 +150,13 @@ def main(src, dst):
           f"заморозка {feature['freeze']}, рецептов {len(feature['recipes'])}, "
           f"закрытых форвардных сделок {len(feature['closed'])}.")
         w("")
-    w("## Рецепты с подтверждёнными сделками" if quality_present else "## Лучшие в тени")
+    w("## Рецепты с подтверждёнными сделками")
     w("")
-    best = sorted((r for r in rows if r.get("group") != "D" or r.get("rule")), key=lambda r: -(r["fwd"]["ret"]))
-    if quality_present:
-        live = [r for r in rows if (r.get("quality") or {}).get("status") == "live"]
-        w(f"Живых {len(live)}, noise {len(s['strategies']) - len(live)}. "
-          "Требуются ≥15 закрытых сделок, PF ≥1,30 и положительная нижняя граница среднего P/L.")
-        w("")
-        best = sorted(live, key=lambda r: -(r["fwd"]["ret"]))[:40]
-    else:
-        best = [r for r in best if r.get("group") == "C"] + [r for r in best if r.get("group") != "C"][:40]
+    live = [r for r in rows if (r.get("quality") or {}).get("status") == "live"]
+    w(f"Живых {len(live)}, noise {len(s['strategies']) - len(live)}. "
+      "Требуются ≥15 закрытых сделок, PF ≥1,30 и положительная нижняя граница среднего P/L.")
+    w("")
+    best = sorted(live, key=lambda r: -(r["fwd"]["ret"]))
     w("| # | Группа | Монета | ТФ | Стратегия | Статус | Вперёд | Сделок | PF | История: в год / год |")
     w("|---|---|---|---|---|---|---|---|---|---|")
     for i, r in enumerate(best, 1):
@@ -181,7 +178,7 @@ def main(src, dst):
     bad = [r for r in s["strategies"] if r.get("error") and not (r.get("terminal") or {}).get("complete")]
     if bad:
         w("")
-        w(f"Не посчитано ({len(bad)}): " + "; ".join(f"{r['coin']} {r['id']}: {r['error']}" for r in bad[:12]))
+        w(f"Не посчитано {len(bad)}. Строки и причины доступны в [архиве](archive.json).")
     other = [e for e in s.get("errors") or [] if not e.get("id")]
     if other:
         w("")

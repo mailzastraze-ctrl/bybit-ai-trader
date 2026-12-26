@@ -13,7 +13,8 @@ if (!out) throw Error('Usage: node run.js WORK REPORT_ROOT');
 const modes = [1, 1.5, 2, 'signal/time'];
 const end = inv.end;
 const from45 = end - 45 * D;
-const state = require('../shadow-book/state.json');
+const archivePath = path.join(__dirname, '../shadow-book/archive.json');
+const state = fs.existsSync(archivePath) ? require(archivePath) : require('../shadow-book/state.json');
 if (Date.parse(state.end) !== end) throw Error('inventory and published shadow endpoints must match');
 const ledger = new Map(state.strategies.map(row => [entryKey(row), row]));
 
