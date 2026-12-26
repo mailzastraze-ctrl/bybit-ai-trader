@@ -1,6 +1,7 @@
 """Research-only, fail-closed shadow publication. Never force-push."""
 import argparse
 import json
+import runpy
 import subprocess
 import time
 from datetime import datetime
@@ -122,9 +123,6 @@ def publish(candidate, message):
     state = (candidate / "state.json").read_bytes()
     report = (candidate / "REPORT.md").read_bytes()
     new = json.loads(state)
-    from compact import build, public_view
-    compact = json_bytes(build(new))
-    public = json_bytes(public_view(new))
     if not report.strip():
         raise ValueError("empty report")
     git("config", "user.name", "shadow-book")
@@ -136,6 +134,11 @@ def publish(candidate, message):
         previous = archive if archive.exists() else ROOT / "state.json"
         old = load(previous) if previous.exists() else None
         validate(load(ROOT / "book.json"), old, new)
+        # Publication must use the projection on the branch being updated.
+        # A computation started before a UI fix can finish after that fix lands.
+        projection = runpy.run_path(str(ROOT / "compact.py"))
+        compact = json_bytes(projection["build"](new))
+        public = json_bytes(projection["public_view"](new))
         archive.write_bytes(state)
         (ROOT / "state.json").write_bytes(public)
         (ROOT / "REPORT.md").write_bytes(report)
