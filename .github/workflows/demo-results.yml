@@ -43,7 +43,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git fetch --no-tags origin main
+          git fetch --no-tags --depth=40 origin main
           SHADOW=research/shadow-book/archive.json
           if ! git cat-file -e "FETCH_HEAD:$SHADOW"; then SHADOW=research/shadow-book/state.json; fi
           git show "FETCH_HEAD:$SHADOW" > backup/shadow.json
