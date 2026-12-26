@@ -1,0 +1,3440 @@
+{
+  "mode": "virtual_public_bybit_quotes",
+  "seeded_at_ms": 1798288332957,
+  "observed_at_ms": 1798288332957,
+  "through_bar_ms": 1798286400000,
+  "accounts": {
+    "sleeve/dynamic_funding_carry": {
+      "next_bar": 1798300800000,
+      "equity": 10000.0,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {},
+      "marks": {},
+      "series": {},
+      "adverse": {},
+      "targets": {
+        "dynamic_funding_carry": {
+          "linear:BTCUSDT": 0.0,
+          "linear:ETHUSDT": 0.0,
+          "linear:SOLUSDT": 0.0,
+          "linear:XRPUSDT": 0.0,
+          "linear:BNBUSDT": 0.0,
+          "linear:DOGEUSDT": 0.0,
+          "linear:ADAUSDT": 0.0,
+          "linear:AVAXUSDT": 0.0,
+          "linear:LINKUSDT": 0.0,
+          "linear:LTCUSDT": 0.0,
+          "linear:DOTUSDT": 0.0,
+          "linear:NEARUSDT": 0.0,
+          "linear:AAVEUSDT": 0.0,
+          "linear:UNIUSDT": 0.0,
+          "linear:ATOMUSDT": 0.0,
+          "linear:BCHUSDT": 0.0,
+          "linear:FILUSDT": 0.0,
+          "linear:SUIUSDT": 0.0,
+          "linear:APTUSDT": 0.0,
+          "linear:XAUTUSDT": 0.0,
+          "linear:NVDAUSDT": 0.0,
+          "linear:MSFTUSDT": 0.0,
+          "linear:METAUSDT": 0.0,
+          "linear:XAUUSDT": 0.0,
+          "spot:BTCUSDT": 0.0,
+          "spot:ETHUSDT": 0.0,
+          "spot:SOLUSDT": 0.0,
+          "spot:XRPUSDT": 0.0,
+          "spot:BNBUSDT": 0.0,
+          "spot:DOGEUSDT": 0.0,
+          "spot:ADAUSDT": 0.0,
+          "spot:AVAXUSDT": 0.0,
+          "spot:LINKUSDT": 0.0,
+          "spot:LTCUSDT": 0.0,
+          "spot:DOTUSDT": 0.0,
+          "spot:NEARUSDT": 0.0,
+          "spot:AAVEUSDT": 0.0,
+          "spot:UNIUSDT": 0.0,
+          "spot:ATOMUSDT": 0.0,
+          "spot:BCHUSDT": 0.0,
+          "spot:FILUSDT": 0.0,
+          "spot:SUIUSDT": 0.0,
+          "spot:APTUSDT": 0.0,
+          "spot:XAUTUSDT": 0.0
+        }
+      },
+      "executions": [],
+      "trades": [],
+      "fees": 0.0,
+      "funding": 0.0,
+      "slippage": 0.0,
+      "brakes": 0
+    },
+    "sleeve/tsmom_vol_scaled": {
+      "next_bar": 1798300800000,
+      "equity": 9999.747875827348,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {
+        "tsmom_vol_scaled/linear:ETHUSDT": {
+          "qty": -0.01,
+          "price": 1572.205496,
+          "fees": 0.008647130228000002,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:LINKUSDT": {
+          "qty": -3.4,
+          "price": 7.8024392,
+          "fees": 0.014590561304,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:LTCUSDT": {
+          "qty": -0.2,
+          "price": 41.851628,
+          "fees": 0.00460367908,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:DOGEUSDT": {
+          "qty": -618.0,
+          "price": 0.049110176,
+          "fees": 0.0166925488224,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:XRPUSDT": {
+          "qty": -36.0,
+          "price": 0.80213954,
+          "fees": 0.015882362892,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:ADAUSDT": {
+          "qty": -273.0,
+          "price": 0.12667466000000002,
+          "fees": 0.019020200199,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:XAUTUSDT": {
+          "qty": -0.011,
+          "price": 3623.165222,
+          "fees": 0.0219201495931,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:NVDAUSDT": {
+          "qty": -0.15,
+          "price": 140.951804,
+          "fees": 0.011628523830000003,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:MSFTUSDT": {
+          "qty": -0.02,
+          "price": 463.86720800000006,
+          "fees": 0.005102539288000001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:METAUSDT": {
+          "qty": 0.07,
+          "price": 731.606292,
+          "fees": 0.02816684224200001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:XAUUSDT": {
+          "qty": -0.011,
+          "price": 3645.8206900000005,
+          "fees": 0.022057215174500003,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        }
+      },
+      "marks": {
+        "tsmom_vol_scaled/linear:ETHUSDT": 1572.525,
+        "tsmom_vol_scaled/linear:LINKUSDT": 7.8045,
+        "tsmom_vol_scaled/linear:LTCUSDT": 41.864999999999995,
+        "tsmom_vol_scaled/linear:DOGEUSDT": 0.049125,
+        "tsmom_vol_scaled/linear:XRPUSDT": 0.80235,
+        "tsmom_vol_scaled/linear:ADAUSDT": 0.12675,
+        "tsmom_vol_scaled/linear:XAUTUSDT": 3623.895,
+        "tsmom_vol_scaled/linear:NVDAUSDT": 140.985,
+        "tsmom_vol_scaled/linear:MSFTUSDT": 463.96500000000003,
+        "tsmom_vol_scaled/linear:METAUSDT": 731.455,
+        "tsmom_vol_scaled/linear:XAUUSDT": 3646.5550000000003
+      },
+      "series": {},
+      "adverse": {},
+      "targets": {
+        "tsmom_vol_scaled": {
+          "linear:BTCUSDT": -0.0027350343945526895,
+          "linear:ETHUSDT": -0.0027028054174772376,
+          "linear:LINKUSDT": -0.0026704552028916397,
+          "linear:LTCUSDT": -0.0011419633218819802,
+          "linear:DOGEUSDT": -0.0030363007202387914,
+          "linear:XRPUSDT": -0.0028896950355382553,
+          "linear:ADAUSDT": -0.0034670027281042217,
+          "linear:XAUTUSDT": -0.00431637549785346,
+          "linear:NVDAUSDT": -0.0021797085681047883,
+          "linear:MSFTUSDT": -0.0013241045088608402,
+          "linear:METAUSDT": 0.00534136221781568,
+          "linear:XAUUSDT": -0.004260643538854806
+        }
+      },
+      "executions": [
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:ETHUSDT",
+          "qty": -0.01,
+          "fill": 1572.205496,
+          "reference": 1572.525,
+          "fee": 0.008647130228000002,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:LINKUSDT",
+          "qty": -3.4,
+          "fill": 7.8024392,
+          "reference": 7.8045,
+          "fee": 0.014590561304,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:LTCUSDT",
+          "qty": -0.2,
+          "fill": 41.851628,
+          "reference": 41.864999999999995,
+          "fee": 0.00460367908,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:DOGEUSDT",
+          "qty": -618.0,
+          "fill": 0.049110176,
+          "reference": 0.049125,
+          "fee": 0.0166925488224,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:XRPUSDT",
+          "qty": -36.0,
+          "fill": 0.80213954,
+          "reference": 0.80235,
+          "fee": 0.015882362892,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:ADAUSDT",
+          "qty": -273.0,
+          "fill": 0.12667466000000002,
+          "reference": 0.12675,
+          "fee": 0.019020200199,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:XAUTUSDT",
+          "qty": -0.011,
+          "fill": 3623.165222,
+          "reference": 3623.895,
+          "fee": 0.0219201495931,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:NVDAUSDT",
+          "qty": -0.15,
+          "fill": 140.951804,
+          "reference": 140.985,
+          "fee": 0.011628523830000003,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:MSFTUSDT",
+          "qty": -0.02,
+          "fill": 463.86720800000006,
+          "reference": 463.96500000000003,
+          "fee": 0.005102539288000001,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:METAUSDT",
+          "qty": 0.07,
+          "fill": 731.606292,
+          "reference": 731.455,
+          "fee": 0.028166842242000008,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:XAUUSDT",
+          "qty": -0.011,
+          "fill": 3645.8206900000005,
+          "reference": 3646.5550000000003,
+          "fee": 0.022057215174500003,
+          "reason": "rebalance"
+        }
+      ],
+      "trades": [],
+      "fees": 0.16831175265300002,
+      "funding": 0.0,
+      "slippage": 0.08381241999999417,
+      "brakes": 0
+    },
+    "sleeve/sticky_carry": {
+      "next_bar": 1798300800000,
+      "equity": 9983.66188352063,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {
+        "sticky_carry/linear:BNBUSDT": {
+          "qty": -7.13,
+          "price": 465.4069,
+          "fees": 1.82509315835,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "sticky_carry/linear:LTCUSDT": {
+          "qty": -79.2,
+          "price": 41.851628,
+          "fees": 1.82305691568,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "sticky_carry/linear:XAUTUSDT": {
+          "qty": -0.916,
+          "price": 3623.165222,
+          "fees": 1.8253506388436,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "sticky_carry/spot:BNBUSDT": {
+          "qty": 7.1319,
+          "price": 466.0031820000001,
+          "fees": 1.8279184515381905,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "sticky_carry/spot:LTCUSDT": {
+          "qty": 79.29878,
+          "price": 41.928384,
+          "fees": 1.828678334214336,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "sticky_carry/spot:XAUTUSDT": {
+          "qty": 0.91667,
+          "price": 3625.304916,
+          "fees": 1.8277645415423462,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        }
+      },
+      "marks": {
+        "sticky_carry/linear:BNBUSDT": 465.505,
+        "sticky_carry/linear:LTCUSDT": 41.864999999999995,
+        "sticky_carry/linear:XAUTUSDT": 3623.895,
+        "sticky_carry/spot:BNBUSDT": 465.845,
+        "sticky_carry/spot:LTCUSDT": 41.915,
+        "sticky_carry/spot:XAUTUSDT": 3624.575
+      },
+      "series": {},
+      "adverse": {},
+      "targets": {
+        "sticky_carry": {
+          "linear:BTCUSDT": 0.0,
+          "linear:ETHUSDT": 0.0,
+          "linear:SOLUSDT": 0.0,
+          "linear:XRPUSDT": 0.0,
+          "linear:BNBUSDT": -0.3333333333333333,
+          "linear:DOGEUSDT": 0.0,
+          "linear:ADAUSDT": 0.0,
+          "linear:AVAXUSDT": 0.0,
+          "linear:LINKUSDT": 0.0,
+          "linear:LTCUSDT": -0.3333333333333333,
+          "linear:DOTUSDT": 0.0,
+          "linear:NEARUSDT": 0.0,
+          "linear:AAVEUSDT": 0.0,
+          "linear:UNIUSDT": 0.0,
+          "linear:ATOMUSDT": 0.0,
+          "linear:BCHUSDT": 0.0,
+          "linear:FILUSDT": 0.0,
+          "linear:SUIUSDT": 0.0,
+          "linear:APTUSDT": 0.0,
+          "linear:XAUTUSDT": -0.3333333333333333,
+          "linear:NVDAUSDT": 0.0,
+          "linear:MSFTUSDT": 0.0,
+          "linear:METAUSDT": 0.0,
+          "linear:XAUUSDT": 0.0,
+          "spot:BTCUSDT": 0.0,
+          "spot:ETHUSDT": 0.0,
+          "spot:SOLUSDT": 0.0,
+          "spot:XRPUSDT": 0.0,
+          "spot:BNBUSDT": 0.3333333333333333,
+          "spot:DOGEUSDT": 0.0,
+          "spot:ADAUSDT": 0.0,
+          "spot:AVAXUSDT": 0.0,
+          "spot:LINKUSDT": 0.0,
+          "spot:LTCUSDT": 0.3333333333333333,
+          "spot:DOTUSDT": 0.0,
+          "spot:NEARUSDT": 0.0,
+          "spot:AAVEUSDT": 0.0,
+          "spot:UNIUSDT": 0.0,
+          "spot:ATOMUSDT": 0.0,
+          "spot:BCHUSDT": 0.0,
+          "spot:FILUSDT": 0.0,
+          "spot:SUIUSDT": 0.0,
+          "spot:APTUSDT": 0.0,
+          "spot:XAUTUSDT": 0.3333333333333333
+        }
+      },
+      "executions": [
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "linear:BNBUSDT",
+          "qty": -7.15,
+          "fill": 465.4069,
+          "reference": 465.505,
+          "fee": 1.8302126342500002,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "linear:LTCUSDT",
+          "qty": -79.5,
+          "fill": 41.851628,
+          "reference": 41.864999999999995,
+          "fee": 1.8299624343,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "linear:XAUTUSDT",
+          "qty": -0.919,
+          "fill": 3623.165222,
+          "reference": 3623.895,
+          "fee": 1.8313288614599001,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "spot:BNBUSDT",
+          "qty": 7.15,
+          "fill": 466.0031820000001,
+          "reference": 465.845,
+          "fee": 1.8325575132150007,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "spot:LTCUSDT",
+          "qty": 79.5,
+          "fill": 41.928384,
+          "reference": 41.915,
+          "fee": 1.8333185904000002,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "spot:XAUTUSDT",
+          "qty": 0.919,
+          "fill": 3625.304916,
+          "reference": 3624.575,
+          "fee": 1.8324103697922003,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "linear:BNBUSDT",
+          "qty": 0.020000000000000462,
+          "fill": 465.603102,
+          "reference": 465.505,
+          "fee": 0.005121634122000118,
+          "reason": "risk_trim"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "linear:LTCUSDT",
+          "qty": 0.29999999999999716,
+          "fill": 41.87837399999999,
+          "reference": 41.864999999999995,
+          "fee": 0.006909931709999933,
+          "reason": "risk_trim"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "linear:XAUTUSDT",
+          "qty": 0.0030000000000000027,
+          "fill": 3624.62478,
+          "reference": 3623.895,
+          "fee": 0.005980630887000005,
+          "reason": "risk_trim"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "spot:BNBUSDT",
+          "qty": -0.01810000000000045,
+          "fill": 465.686844,
+          "reference": 465.845,
+          "fee": 0.004635912532020115,
+          "reason": "risk_trim"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "spot:LTCUSDT",
+          "qty": -0.2012200000000064,
+          "fill": 41.901618,
+          "reference": 41.915,
+          "fee": 0.0046372939656781475,
+          "reason": "risk_trim"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "spot:XAUTUSDT",
+          "qty": -0.0023300000000000542,
+          "fill": 3623.845086,
+          "reference": 3624.575,
+          "fee": 0.004643957477709108,
+          "reason": "risk_trim"
+        }
+      ],
+      "trades": [
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "linear:BNBUSDT",
+          "qty": 0.020000000000000462,
+          "direction": -1,
+          "entry": 465.4069,
+          "exit": 465.603102,
+          "funding": 0.0,
+          "fees": 0.010241110022000236,
+          "pnl": -0.01416515002199975,
+          "reason": "risk_trim",
+          "opened": "2026-12-26T12:32:12.957000+00:00",
+          "flat": false
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "linear:LTCUSDT",
+          "qty": 0.29999999999999716,
+          "direction": -1,
+          "entry": 41.851628,
+          "exit": 41.87837399999999,
+          "funding": 0.0,
+          "fees": 0.013815450329999868,
+          "pnl": -0.021839250329996375,
+          "reason": "risk_trim",
+          "opened": "2026-12-26T12:32:12.957000+00:00",
+          "flat": false
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "linear:XAUTUSDT",
+          "qty": 0.0030000000000000027,
+          "direction": -1,
+          "entry": 3623.165222,
+          "exit": 3624.62478,
+          "funding": 0.0,
+          "fees": 0.011958853503300011,
+          "pnl": -0.01633752750330006,
+          "reason": "risk_trim",
+          "opened": "2026-12-26T12:32:12.957000+00:00",
+          "flat": false
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "spot:BNBUSDT",
+          "qty": 0.01810000000000045,
+          "direction": 1,
+          "entry": 466.0031820000001,
+          "exit": 465.686844,
+          "funding": 0.0,
+          "fees": 0.009274974208830233,
+          "pnl": -0.015000692008831949,
+          "reason": "risk_trim",
+          "opened": "2026-12-26T12:32:12.957000+00:00",
+          "flat": false
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "spot:LTCUSDT",
+          "qty": 0.2012200000000064,
+          "direction": 1,
+          "entry": 41.928384,
+          "exit": 41.901618,
+          "funding": 0.0,
+          "fees": 0.009277550151342295,
+          "pnl": -0.014663404671342882,
+          "reason": "risk_trim",
+          "opened": "2026-12-26T12:32:12.957000+00:00",
+          "flat": false
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "sticky_carry",
+          "instrument": "spot:XAUTUSDT",
+          "qty": 0.0023300000000000542,
+          "direction": 1,
+          "entry": 3625.304916,
+          "exit": 3623.845086,
+          "funding": 0.0,
+          "fees": 0.009289785727563216,
+          "pnl": -0.01269118962756385,
+          "reason": "risk_trim",
+          "opened": "2026-12-26T12:32:12.957000+00:00",
+          "flat": false
+        }
+      ],
+      "fees": 11.021719764111507,
+      "funding": 0.0,
+      "slippage": 5.316396715260424,
+      "brakes": 0
+    },
+    "sleeve/regime_trend": {
+      "next_bar": 1798300800000,
+      "equity": 9977.114084654551,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {
+        "regime_trend/linear:NEARUSDT": {
+          "qty": -4111.6,
+          "price": 2.2185562,
+          "fees": 5.016998619556001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "regime_trend/linear:ATOMUSDT": {
+          "qty": -11445.2,
+          "price": 0.9428114000000001,
+          "fees": 5.934865769404,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        }
+      },
+      "marks": {
+        "regime_trend/linear:NEARUSDT": 2.2195,
+        "regime_trend/linear:ATOMUSDT": 0.9435
+      },
+      "series": {},
+      "adverse": {},
+      "targets": {
+        "regime_trend": {
+          "linear:BTCUSDT": 0.0,
+          "linear:ETHUSDT": 0.0,
+          "linear:SOLUSDT": 0.0,
+          "linear:XRPUSDT": 0.0,
+          "linear:BNBUSDT": 0.0,
+          "linear:DOGEUSDT": 0.0,
+          "linear:ADAUSDT": 0.0,
+          "linear:AVAXUSDT": 0.0,
+          "linear:LINKUSDT": 0.0,
+          "linear:LTCUSDT": 0.0,
+          "linear:DOTUSDT": 0.0,
+          "linear:NEARUSDT": -0.9160470694714176,
+          "linear:AAVEUSDT": 0.0,
+          "linear:UNIUSDT": 0.0,
+          "linear:ATOMUSDT": -1.0839529305285822,
+          "linear:BCHUSDT": 0.0,
+          "linear:FILUSDT": 0.0,
+          "linear:SUIUSDT": 0.0,
+          "linear:APTUSDT": 0.0,
+          "linear:XAUTUSDT": 0.0
+        }
+      },
+      "executions": [
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "regime_trend",
+          "instrument": "linear:NEARUSDT",
+          "qty": -4127.2,
+          "fill": 2.2185562,
+          "reference": 2.2195,
+          "fee": 5.036033831752,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "regime_trend",
+          "instrument": "linear:ATOMUSDT",
+          "qty": -11488.6,
+          "fill": 0.9428114000000001,
+          "reference": 0.9435,
+          "fee": 5.957370677522,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "regime_trend",
+          "instrument": "linear:NEARUSDT",
+          "qty": 15.599999999999454,
+          "fill": 2.220444,
+          "reference": 2.2195,
+          "fee": 0.019051409519999334,
+          "reason": "risk_trim"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "regime_trend",
+          "instrument": "linear:ATOMUSDT",
+          "qty": 43.399999999999636,
+          "fill": 0.9441887999999999,
+          "reference": 0.9435,
+          "fee": 0.02253778665599981,
+          "reason": "risk_trim"
+        }
+      ],
+      "trades": [
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "regime_trend",
+          "instrument": "linear:NEARUSDT",
+          "qty": 15.599999999999454,
+          "direction": -1,
+          "entry": 2.2185562,
+          "exit": 2.220444,
+          "funding": 0.0,
+          "fees": 0.03808662171599867,
+          "pnl": -0.06753630171599756,
+          "reason": "risk_trim",
+          "opened": "2026-12-26T12:32:12.957000+00:00",
+          "flat": false
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "regime_trend",
+          "instrument": "linear:ATOMUSDT",
+          "qty": 43.399999999999636,
+          "direction": -1,
+          "entry": 0.9428114000000001,
+          "exit": 0.9441887999999999,
+          "funding": 0.0,
+          "fees": 0.04504269477399962,
+          "pnl": -0.10482185477399314,
+          "reason": "risk_trim",
+          "opened": "2026-12-26T12:32:12.957000+00:00",
+          "flat": false
+        }
+      ],
+      "fees": 11.03499370545,
+      "funding": 0.0,
+      "slippage": 11.850921639998921,
+      "brakes": 0
+    },
+    "sleeve/lead_lag": {
+      "next_bar": 1798300800000,
+      "equity": 10000.0,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {},
+      "marks": {},
+      "series": {},
+      "adverse": {},
+      "targets": {
+        "lead_lag": {
+          "linear:SOLUSDT": 0.0,
+          "linear:XRPUSDT": 0.0,
+          "linear:BNBUSDT": 0.0,
+          "linear:DOGEUSDT": 0.0,
+          "linear:ADAUSDT": 0.0,
+          "linear:AVAXUSDT": 0.0,
+          "linear:LINKUSDT": 0.0,
+          "linear:LTCUSDT": 0.0,
+          "linear:DOTUSDT": 0.0,
+          "linear:NEARUSDT": 0.0,
+          "linear:AAVEUSDT": 0.0,
+          "linear:UNIUSDT": 0.0,
+          "linear:ATOMUSDT": 0.0,
+          "linear:BCHUSDT": 0.0,
+          "linear:FILUSDT": 0.0,
+          "linear:SUIUSDT": 0.0,
+          "linear:APTUSDT": 0.0
+        }
+      },
+      "executions": [],
+      "trades": [],
+      "fees": 0.0,
+      "funding": 0.0,
+      "slippage": 0.0,
+      "brakes": 0
+    },
+    "sleeve/crisis_rotation": {
+      "next_bar": 1798300800000,
+      "equity": 9992.475460032101,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {
+        "crisis_rotation/linear:XAUTUSDT": {
+          "qty": 2.755,
+          "price": 3624.62478,
+          "fees": 5.492212697895,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        }
+      },
+      "marks": {
+        "crisis_rotation/linear:XAUTUSDT": 3623.895
+      },
+      "series": {},
+      "adverse": {},
+      "targets": {
+        "crisis_rotation": {
+          "linear:BTCUSDT": 0.0,
+          "linear:ETHUSDT": 0.0,
+          "linear:SOLUSDT": 0.0,
+          "linear:BNBUSDT": 0.0,
+          "linear:XAUTUSDT": 1.0
+        }
+      },
+      "executions": [
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "crisis_rotation",
+          "instrument": "linear:XAUTUSDT",
+          "qty": 2.759,
+          "fill": 3624.62478,
+          "reference": 3623.895,
+          "fee": 5.500186872411,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "crisis_rotation",
+          "instrument": "linear:XAUTUSDT",
+          "qty": -0.0040000000000000036,
+          "fill": 3623.165222,
+          "reference": 3623.895,
+          "fee": 0.007970963488400007,
+          "reason": "risk_trim"
+        }
+      ],
+      "trades": [
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "crisis_rotation",
+          "instrument": "linear:XAUTUSDT",
+          "qty": 0.0040000000000000036,
+          "direction": 1,
+          "entry": 3624.62478,
+          "exit": 3623.165222,
+          "funding": 0.0,
+          "fees": 0.015945138004400013,
+          "pnl": -0.02178337000440008,
+          "reason": "risk_trim",
+          "opened": "2026-12-26T12:32:12.957000+00:00",
+          "flat": false
+        }
+      ],
+      "fees": 5.5081578358994,
+      "funding": 0.0,
+      "slippage": 2.0163821320003272,
+      "brakes": 0
+    },
+    "sleeve/funding_ls": {
+      "next_bar": 1798300800000,
+      "equity": 10000.0,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {},
+      "marks": {},
+      "series": {},
+      "adverse": {},
+      "targets": {
+        "funding_ls": {
+          "linear:BTCUSDT": -0.0,
+          "linear:ETHUSDT": -0.0,
+          "linear:SOLUSDT": -0.0,
+          "linear:XRPUSDT": -0.0,
+          "linear:BNBUSDT": -0.0,
+          "linear:DOGEUSDT": -0.0,
+          "linear:ADAUSDT": -0.0,
+          "linear:AVAXUSDT": -0.0,
+          "linear:LINKUSDT": -0.0,
+          "linear:LTCUSDT": -0.0,
+          "linear:DOTUSDT": -0.0,
+          "linear:NEARUSDT": -0.0,
+          "linear:AAVEUSDT": -0.0,
+          "linear:UNIUSDT": -0.0,
+          "linear:ATOMUSDT": -0.0,
+          "linear:BCHUSDT": -0.0,
+          "linear:FILUSDT": -0.0,
+          "linear:SUIUSDT": -0.0,
+          "linear:APTUSDT": -0.0,
+          "linear:XAUTUSDT": -0.0
+        }
+      },
+      "executions": [],
+      "trades": [],
+      "fees": 0.0,
+      "funding": 0.0,
+      "slippage": 0.0,
+      "brakes": 0
+    },
+    "sleeve/carry_20": {
+      "next_bar": 1798300800000,
+      "equity": 10000.0,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {},
+      "marks": {},
+      "series": {},
+      "adverse": {},
+      "targets": {
+        "carry_20": {
+          "linear:BTCUSDT": 0.0,
+          "linear:ETHUSDT": 0.0,
+          "linear:SOLUSDT": 0.0,
+          "linear:XRPUSDT": 0.0,
+          "linear:BNBUSDT": 0.0,
+          "linear:DOGEUSDT": 0.0,
+          "linear:ADAUSDT": 0.0,
+          "linear:AVAXUSDT": 0.0,
+          "linear:LINKUSDT": 0.0,
+          "linear:LTCUSDT": 0.0,
+          "linear:DOTUSDT": 0.0,
+          "linear:NEARUSDT": 0.0,
+          "linear:AAVEUSDT": 0.0,
+          "linear:UNIUSDT": 0.0,
+          "linear:ATOMUSDT": 0.0,
+          "linear:BCHUSDT": 0.0,
+          "linear:FILUSDT": 0.0,
+          "linear:SUIUSDT": 0.0,
+          "linear:APTUSDT": 0.0,
+          "linear:XAUTUSDT": 0.0,
+          "linear:NVDAUSDT": 0.0,
+          "linear:MSFTUSDT": 0.0,
+          "linear:METAUSDT": 0.0,
+          "linear:XAUUSDT": 0.0,
+          "spot:BTCUSDT": 0.0,
+          "spot:ETHUSDT": 0.0,
+          "spot:SOLUSDT": 0.0,
+          "spot:XRPUSDT": 0.0,
+          "spot:BNBUSDT": 0.0,
+          "spot:DOGEUSDT": 0.0,
+          "spot:ADAUSDT": 0.0,
+          "spot:AVAXUSDT": 0.0,
+          "spot:LINKUSDT": 0.0,
+          "spot:LTCUSDT": 0.0,
+          "spot:DOTUSDT": 0.0,
+          "spot:NEARUSDT": 0.0,
+          "spot:AAVEUSDT": 0.0,
+          "spot:UNIUSDT": 0.0,
+          "spot:ATOMUSDT": 0.0,
+          "spot:BCHUSDT": 0.0,
+          "spot:FILUSDT": 0.0,
+          "spot:SUIUSDT": 0.0,
+          "spot:APTUSDT": 0.0,
+          "spot:XAUTUSDT": 0.0
+        }
+      },
+      "executions": [],
+      "trades": [],
+      "fees": 0.0,
+      "funding": 0.0,
+      "slippage": 0.0,
+      "brakes": 0
+    },
+    "sleeve/brk_4h": {
+      "next_bar": 1798300800000,
+      "equity": 9999.762786489227,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {
+        "brk_4h/linear:BTCUSDT": {
+          "qty": 0.002,
+          "price": 49244.14686,
+          "fees": 0.054168561546000006,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "brk_4h/linear:ETHUSDT": {
+          "qty": 0.06,
+          "price": 1572.8445060000001,
+          "fees": 0.051903868698000004,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "brk_4h/linear:XRPUSDT": {
+          "qty": 141.4,
+          "price": 0.80256048,
+          "fees": 0.06241512852960001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        }
+      },
+      "marks": {
+        "brk_4h/linear:BTCUSDT": 49234.25,
+        "brk_4h/linear:ETHUSDT": 1572.525,
+        "brk_4h/linear:XRPUSDT": 0.80235
+      },
+      "series": {},
+      "adverse": {},
+      "targets": {
+        "brk_4h": {
+          "linear:BTCUSDT": 0.010724702575674983,
+          "linear:ETHUSDT": 0.0096611412736339,
+          "linear:SOLUSDT": 0.0,
+          "linear:XRPUSDT": 0.011348052402593217,
+          "linear:BNBUSDT": 0.0,
+          "linear:DOGEUSDT": 0.0,
+          "linear:ADAUSDT": 0.0,
+          "linear:AVAXUSDT": 0.0,
+          "linear:LINKUSDT": 0.0,
+          "linear:LTCUSDT": 0.0,
+          "linear:DOTUSDT": 0.0,
+          "linear:NEARUSDT": 0.0,
+          "linear:AAVEUSDT": 0.0,
+          "linear:UNIUSDT": 0.0,
+          "linear:ATOMUSDT": 0.0,
+          "linear:BCHUSDT": 0.0,
+          "linear:FILUSDT": 0.0,
+          "linear:SUIUSDT": 0.0,
+          "linear:APTUSDT": 0.0
+        }
+      },
+      "executions": [
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "brk_4h",
+          "instrument": "linear:BTCUSDT",
+          "qty": 0.002,
+          "fill": 49244.14686,
+          "reference": 49234.25,
+          "fee": 0.054168561546000006,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "brk_4h",
+          "instrument": "linear:ETHUSDT",
+          "qty": 0.06,
+          "fill": 1572.8445060000001,
+          "reference": 1572.525,
+          "fee": 0.051903868698000004,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "brk_4h",
+          "instrument": "linear:XRPUSDT",
+          "qty": 141.4,
+          "fill": 0.80256048,
+          "reference": 0.80235,
+          "fee": 0.06241512852960001,
+          "reason": "rebalance"
+        }
+      ],
+      "trades": [],
+      "fees": 0.16848755877360003,
+      "funding": 0.0,
+      "slippage": 0.06872595200000611,
+      "brakes": 0
+    },
+    "sleeve/gold_rot": {
+      "next_bar": 1798300800000,
+      "equity": 9992.643817329757,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {
+        "gold_rot/linear:ETHUSDT": {
+          "qty": 6.21,
+          "price": 1572.8445060000001,
+          "fees": 5.372050410243001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        }
+      },
+      "marks": {
+        "gold_rot/linear:ETHUSDT": 1572.525
+      },
+      "series": {},
+      "adverse": {},
+      "targets": {
+        "gold_rot": {
+          "linear:BTCUSDT": 2.9747038982534156e-17,
+          "linear:ETHUSDT": 0.9778304832755496,
+          "linear:SOLUSDT": 1.1981900792225853e-23,
+          "linear:XAUTUSDT": 1.4920509097079846e-05
+        }
+      },
+      "executions": [
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "gold_rot",
+          "instrument": "linear:ETHUSDT",
+          "qty": 6.21,
+          "fill": 1572.8445060000001,
+          "reference": 1572.525,
+          "fee": 5.372050410243001,
+          "reason": "rebalance"
+        }
+      ],
+      "trades": [],
+      "fees": 5.372050410243001,
+      "funding": 0.0,
+      "slippage": 1.98413226000029,
+      "brakes": 0
+    },
+    "sleeve/fund_ls": {
+      "next_bar": 1798300800000,
+      "equity": 9978.888495937512,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {
+        "fund_ls/linear:BTCUSDT": {
+          "qty": -0.02,
+          "price": 49224.35316,
+          "fees": 0.54146788476,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:ETHUSDT": {
+          "qty": 0.53,
+          "price": 1572.8445060000001,
+          "fees": 0.4584841734990001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:SOLUSDT": {
+          "qty": -14.7,
+          "price": 59.888020000000004,
+          "fees": 0.4841946417000001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:XRPUSDT": {
+          "qty": 1824.6,
+          "price": 0.80256048,
+          "fees": 0.8053935184944,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:BNBUSDT": {
+          "qty": -4.09,
+          "price": 465.4069,
+          "fees": 1.04693282155,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:DOGEUSDT": {
+          "qty": -4640.0,
+          "price": 0.049110176,
+          "fees": 0.12532916915200001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:ADAUSDT": {
+          "qty": -4263.0,
+          "price": 0.12667466000000002,
+          "fees": 0.29700774156900006,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:AVAXUSDT": {
+          "qty": 188.0,
+          "price": 5.720143800000001,
+          "fees": 0.5914628689200001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:LINKUSDT": {
+          "qty": -32.2,
+          "price": 7.8024392,
+          "fees": 0.13818119823200004,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:LTCUSDT": {
+          "qty": -32.3,
+          "price": 41.851628,
+          "fees": 0.74349417142,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:DOTUSDT": {
+          "qty": 1674.6,
+          "price": 0.53770752,
+          "fees": 0.4952447571456,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:NEARUSDT": {
+          "qty": -958.8,
+          "price": 2.2185562,
+          "fees": 1.169933426508,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:AAVEUSDT": {
+          "qty": 24.85,
+          "price": 93.488694,
+          "fees": 1.2777567252450002,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:UNIUSDT": {
+          "qty": -93.8,
+          "price": 4.4011196,
+          "fees": 0.227053760164,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:ATOMUSDT": {
+          "qty": 2615.8,
+          "price": 0.9441887999999999,
+          "fees": 1.3583949846720003,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:BCHUSDT": {
+          "qty": 12.27,
+          "price": 184.63692,
+          "fees": 1.2460222546200002,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:FILUSDT": {
+          "qty": 1323.4,
+          "price": 0.4405881,
+          "fees": 0.320690860347,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:SUIUSDT": {
+          "qty": -2610.0,
+          "price": 0.56948608,
+          "fees": 0.8174972678400001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:APTUSDT": {
+          "qty": -5055.45,
+          "price": 0.34313136,
+          "fees": 0.9540758886515999,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        }
+      },
+      "marks": {
+        "fund_ls/linear:BTCUSDT": 49234.25,
+        "fund_ls/linear:ETHUSDT": 1572.525,
+        "fund_ls/linear:SOLUSDT": 59.905,
+        "fund_ls/linear:XRPUSDT": 0.80235,
+        "fund_ls/linear:BNBUSDT": 465.505,
+        "fund_ls/linear:DOGEUSDT": 0.049125,
+        "fund_ls/linear:ADAUSDT": 0.12675,
+        "fund_ls/linear:AVAXUSDT": 5.718500000000001,
+        "fund_ls/linear:LINKUSDT": 7.8045,
+        "fund_ls/linear:LTCUSDT": 41.864999999999995,
+        "fund_ls/linear:DOTUSDT": 0.53755,
+        "fund_ls/linear:NEARUSDT": 2.2195,
+        "fund_ls/linear:AAVEUSDT": 93.465,
+        "fund_ls/linear:UNIUSDT": 4.4025,
+        "fund_ls/linear:ATOMUSDT": 0.9435,
+        "fund_ls/linear:BCHUSDT": 184.595,
+        "fund_ls/linear:FILUSDT": 0.44045,
+        "fund_ls/linear:SUIUSDT": 0.56965,
+        "fund_ls/linear:APTUSDT": 0.34325
+      },
+      "series": {},
+      "adverse": {},
+      "targets": {
+        "fund_ls": {
+          "linear:BTCUSDT": -0.0998799942901936,
+          "linear:ETHUSDT": 0.08467144951086787,
+          "linear:SOLUSDT": -0.08807150269781613,
+          "linear:XRPUSDT": 0.14639847139670906,
+          "linear:BNBUSDT": -0.1904545225893003,
+          "linear:DOGEUSDT": -0.022795264312494568,
+          "linear:ADAUSDT": -0.05403857716230196,
+          "linear:AVAXUSDT": 0.10753233049555701,
+          "linear:LINKUSDT": -0.025196743296430842,
+          "linear:LTCUSDT": -0.13523526082073045,
+          "linear:DOTUSDT": 0.0900225158739385,
+          "linear:NEARUSDT": -0.2128203864755023,
+          "linear:AAVEUSDT": 0.2323450922920292,
+          "linear:UNIUSDT": -0.04131229134620568,
+          "linear:ATOMUSDT": 0.2468091263615282,
+          "linear:BCHUSDT": 0.22650501012141097,
+          "linear:FILUSDT": 0.058291737510843565,
+          "linear:SUIUSDT": -0.14924253953876748,
+          "linear:APTUSDT": -0.17352865103314094
+        }
+      },
+      "executions": [
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:BTCUSDT",
+          "qty": -0.02,
+          "fill": 49224.35316,
+          "reference": 49234.25,
+          "fee": 0.54146788476,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:ETHUSDT",
+          "qty": 0.53,
+          "fill": 1572.8445060000001,
+          "reference": 1572.525,
+          "fee": 0.4584841734990001,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:SOLUSDT",
+          "qty": -14.7,
+          "fill": 59.888020000000004,
+          "reference": 59.905,
+          "fee": 0.48419464170000004,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:XRPUSDT",
+          "qty": 1824.6,
+          "fill": 0.80256048,
+          "reference": 0.80235,
+          "fee": 0.8053935184944,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:BNBUSDT",
+          "qty": -4.09,
+          "fill": 465.4069,
+          "reference": 465.505,
+          "fee": 1.04693282155,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:DOGEUSDT",
+          "qty": -4640.0,
+          "fill": 0.049110176,
+          "reference": 0.049125,
+          "fee": 0.12532916915200001,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:ADAUSDT",
+          "qty": -4263.0,
+          "fill": 0.12667466000000002,
+          "reference": 0.12675,
+          "fee": 0.29700774156900006,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:AVAXUSDT",
+          "qty": 188.0,
+          "fill": 5.720143800000001,
+          "reference": 5.718500000000001,
+          "fee": 0.5914628689200001,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:LINKUSDT",
+          "qty": -32.2,
+          "fill": 7.8024392,
+          "reference": 7.8045,
+          "fee": 0.13818119823200004,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:LTCUSDT",
+          "qty": -32.3,
+          "fill": 41.851628,
+          "reference": 41.864999999999995,
+          "fee": 0.74349417142,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:DOTUSDT",
+          "qty": 1674.6,
+          "fill": 0.53770752,
+          "reference": 0.53755,
+          "fee": 0.4952447571456,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:NEARUSDT",
+          "qty": -958.8,
+          "fill": 2.2185562,
+          "reference": 2.2195,
+          "fee": 1.169933426508,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:AAVEUSDT",
+          "qty": 24.85,
+          "fill": 93.488694,
+          "reference": 93.465,
+          "fee": 1.2777567252450002,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:UNIUSDT",
+          "qty": -93.8,
+          "fill": 4.4011196,
+          "reference": 4.4025,
+          "fee": 0.22705376016400003,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:ATOMUSDT",
+          "qty": 2615.8,
+          "fill": 0.9441887999999999,
+          "reference": 0.9435,
+          "fee": 1.3583949846720003,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:BCHUSDT",
+          "qty": 12.27,
+          "fill": 184.63692,
+          "reference": 184.595,
+          "fee": 1.2460222546200002,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:FILUSDT",
+          "qty": 1323.4,
+          "fill": 0.4405881,
+          "reference": 0.44045,
+          "fee": 0.320690860347,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:SUIUSDT",
+          "qty": -2610.0,
+          "fill": 0.56948608,
+          "reference": 0.56965,
+          "fee": 0.8174972678400001,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:APTUSDT",
+          "qty": -5055.45,
+          "fill": 0.34313136,
+          "reference": 0.34325,
+          "fee": 0.9540758886516,
+          "reason": "rebalance"
+        }
+      ],
+      "trades": [],
+      "fees": 13.0986181144896,
+      "funding": 0.0,
+      "slippage": 8.012885947999363,
+      "brakes": 0
+    },
+    "sleeve/martingale_grok": {
+      "next_bar": 1798300800000,
+      "equity": 9991.323598449791,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {
+        "martingale_grok/linear:BTCUSDT": {
+          "qty": -0.01,
+          "price": 49224.35316,
+          "fees": 0.27073394238,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:ETHUSDT": {
+          "qty": -0.33,
+          "price": 1572.205496,
+          "fees": 0.2853552975240001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:SOLUSDT": {
+          "qty": -8.7,
+          "price": 59.888020000000004,
+          "fees": 0.2865641757,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:XRPUSDT": {
+          "qty": -655.9,
+          "price": 0.80213954,
+          "fees": 0.2893678283573,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:BNBUSDT": {
+          "qty": -1.13,
+          "price": 465.4069,
+          "fees": 0.28925038834999994,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:DOGEUSDT": {
+          "qty": -10713.0,
+          "price": 0.049110176,
+          "fees": 0.28936452351840003,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:ADAUSDT": {
+          "qty": -4152.0,
+          "price": 0.12667466000000002,
+          "fees": 0.28927425357600006,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:AVAXUSDT": {
+          "qty": -92.0,
+          "price": 5.7168564,
+          "fees": 0.28927293384,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:LINKUSDT": {
+          "qty": -67.4,
+          "price": 7.8024392,
+          "fees": 0.28923642114400006,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:LTCUSDT": {
+          "qty": -12.5,
+          "price": 41.851628,
+          "fees": 0.2877299425,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:DOTUSDT": {
+          "qty": -979.1,
+          "price": 0.5373924999999999,
+          "fees": 0.2893885482125,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:NEARUSDT": {
+          "qty": -237.1,
+          "price": 2.2185562,
+          "fees": 0.28931082126100005,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:AAVEUSDT": {
+          "qty": -5.63,
+          "price": 93.441308,
+          "fees": 0.28934101022200004,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:UNIUSDT": {
+          "qty": -119.5,
+          "price": 4.4011196,
+          "fees": 0.28926358571000005,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:ATOMUSDT": {
+          "qty": -557.8,
+          "price": 0.9428114000000001,
+          "fees": 0.289245109406,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:BCHUSDT": {
+          "qty": -2.85,
+          "price": 184.55308200000002,
+          "fees": 0.28928695603500004,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:FILUSDT": {
+          "qty": -1194.9,
+          "price": 0.44031192,
+          "fees": 0.28937079226440005,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:SUIUSDT": {
+          "qty": -920.0,
+          "price": 0.56948608,
+          "fees": 0.28815995648000003,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:APTUSDT": {
+          "qty": -1533.33,
+          "price": 0.34313136,
+          "fees": 0.28937348452584,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        }
+      },
+      "marks": {
+        "martingale_grok/linear:BTCUSDT": 49234.25,
+        "martingale_grok/linear:ETHUSDT": 1572.525,
+        "martingale_grok/linear:SOLUSDT": 59.905,
+        "martingale_grok/linear:XRPUSDT": 0.80235,
+        "martingale_grok/linear:BNBUSDT": 465.505,
+        "martingale_grok/linear:DOGEUSDT": 0.049125,
+        "martingale_grok/linear:ADAUSDT": 0.12675,
+        "martingale_grok/linear:AVAXUSDT": 5.718500000000001,
+        "martingale_grok/linear:LINKUSDT": 7.8045,
+        "martingale_grok/linear:LTCUSDT": 41.864999999999995,
+        "martingale_grok/linear:DOTUSDT": 0.53755,
+        "martingale_grok/linear:NEARUSDT": 2.2195,
+        "martingale_grok/linear:AAVEUSDT": 93.465,
+        "martingale_grok/linear:UNIUSDT": 4.4025,
+        "martingale_grok/linear:ATOMUSDT": 0.9435,
+        "martingale_grok/linear:BCHUSDT": 184.595,
+        "martingale_grok/linear:FILUSDT": 0.44045,
+        "martingale_grok/linear:SUIUSDT": 0.56965,
+        "martingale_grok/linear:APTUSDT": 0.34325
+      },
+      "series": {
+        "martingale_grok/linear:BTCUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:ETHUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:SOLUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:XRPUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:BNBUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:DOGEUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:ADAUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:AVAXUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:LINKUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:LTCUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:DOTUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:NEARUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:AAVEUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:UNIUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:ATOMUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:BCHUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:FILUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:SUIUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:APTUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        }
+      },
+      "adverse": {},
+      "targets": {
+        "martingale_grok": {
+          "linear:BTCUSDT": -1.0,
+          "linear:ETHUSDT": -1.0,
+          "linear:SOLUSDT": -1.0,
+          "linear:XRPUSDT": -1.0,
+          "linear:BNBUSDT": -1.0,
+          "linear:DOGEUSDT": -1.0,
+          "linear:ADAUSDT": -1.0,
+          "linear:AVAXUSDT": -1.0,
+          "linear:LINKUSDT": -1.0,
+          "linear:LTCUSDT": -1.0,
+          "linear:DOTUSDT": -1.0,
+          "linear:NEARUSDT": -1.0,
+          "linear:AAVEUSDT": -1.0,
+          "linear:UNIUSDT": -1.0,
+          "linear:ATOMUSDT": -1.0,
+          "linear:BCHUSDT": -1.0,
+          "linear:FILUSDT": -1.0,
+          "linear:SUIUSDT": -1.0,
+          "linear:APTUSDT": -1.0
+        }
+      },
+      "executions": [
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:BTCUSDT",
+          "qty": -0.01,
+          "fill": 49224.35316,
+          "reference": 49234.25,
+          "fee": 0.27073394238,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:ETHUSDT",
+          "qty": -0.33,
+          "fill": 1572.205496,
+          "reference": 1572.525,
+          "fee": 0.2853552975240001,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:SOLUSDT",
+          "qty": -8.7,
+          "fill": 59.888020000000004,
+          "reference": 59.905,
+          "fee": 0.2865641757,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:XRPUSDT",
+          "qty": -655.9,
+          "fill": 0.80213954,
+          "reference": 0.80235,
+          "fee": 0.2893678283573,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:BNBUSDT",
+          "qty": -1.13,
+          "fill": 465.4069,
+          "reference": 465.505,
+          "fee": 0.28925038834999994,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:DOGEUSDT",
+          "qty": -10713.0,
+          "fill": 0.049110176,
+          "reference": 0.049125,
+          "fee": 0.28936452351840003,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:ADAUSDT",
+          "qty": -4152.0,
+          "fill": 0.12667466000000002,
+          "reference": 0.12675,
+          "fee": 0.28927425357600006,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:AVAXUSDT",
+          "qty": -92.0,
+          "fill": 5.7168564,
+          "reference": 5.718500000000001,
+          "fee": 0.28927293384,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:LINKUSDT",
+          "qty": -67.4,
+          "fill": 7.8024392,
+          "reference": 7.8045,
+          "fee": 0.28923642114400006,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:LTCUSDT",
+          "qty": -12.5,
+          "fill": 41.851628,
+          "reference": 41.864999999999995,
+          "fee": 0.2877299425,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:DOTUSDT",
+          "qty": -979.1,
+          "fill": 0.5373924999999999,
+          "reference": 0.53755,
+          "fee": 0.2893885482125,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:NEARUSDT",
+          "qty": -237.1,
+          "fill": 2.2185562,
+          "reference": 2.2195,
+          "fee": 0.28931082126100005,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:AAVEUSDT",
+          "qty": -5.63,
+          "fill": 93.441308,
+          "reference": 93.465,
+          "fee": 0.28934101022200004,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:UNIUSDT",
+          "qty": -119.5,
+          "fill": 4.4011196,
+          "reference": 4.4025,
+          "fee": 0.28926358571000005,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:ATOMUSDT",
+          "qty": -557.8,
+          "fill": 0.9428114000000001,
+          "reference": 0.9435,
+          "fee": 0.289245109406,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:BCHUSDT",
+          "qty": -2.85,
+          "fill": 184.55308200000002,
+          "reference": 184.595,
+          "fee": 0.28928695603500004,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:FILUSDT",
+          "qty": -1194.9,
+          "fill": 0.44031192,
+          "reference": 0.44045,
+          "fee": 0.28937079226440005,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:SUIUSDT",
+          "qty": -920.0,
+          "fill": 0.56948608,
+          "reference": 0.56965,
+          "fee": 0.28815995648000003,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:APTUSDT",
+          "qty": -1533.33,
+          "fill": 0.34313136,
+          "reference": 0.34325,
+          "fee": 0.28937348452584,
+          "reason": "ema_cross"
+        }
+      ],
+      "trades": [],
+      "fees": 5.4688899710064405,
+      "funding": 0.0,
+      "slippage": 3.2075115791997564,
+      "brakes": 0
+    },
+    "clean_core": {
+      "next_bar": 1798300800000,
+      "equity": 9999.899885309092,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {
+        "tsmom_vol_scaled/linear:LINKUSDT": {
+          "qty": -1.5,
+          "price": 7.8024392,
+          "fees": 0.00643701234,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:DOGEUSDT": {
+          "qty": -278.0,
+          "price": 0.049110176,
+          "fees": 0.007508945910400001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:XRPUSDT": {
+          "qty": -16.2,
+          "price": 0.80213954,
+          "fees": 0.0071470633014,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:ADAUSDT": {
+          "qty": -123.0,
+          "price": 0.12667466000000002,
+          "fees": 0.008569540749000001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:XAUTUSDT": {
+          "qty": -0.005,
+          "price": 3623.165222,
+          "fees": 0.009963704360500002,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:NVDAUSDT": {
+          "qty": -0.06,
+          "price": 140.951804,
+          "fees": 0.004651409532,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:METAUSDT": {
+          "qty": 0.03,
+          "price": 731.606292,
+          "fees": 0.012071503818000002,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "tsmom_vol_scaled/linear:XAUUSDT": {
+          "qty": -0.005,
+          "price": 3645.8206900000005,
+          "fees": 0.010026006897500002,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        }
+      },
+      "marks": {
+        "tsmom_vol_scaled/linear:LINKUSDT": 7.8045,
+        "tsmom_vol_scaled/linear:DOGEUSDT": 0.049125,
+        "tsmom_vol_scaled/linear:XRPUSDT": 0.80235,
+        "tsmom_vol_scaled/linear:ADAUSDT": 0.12675,
+        "tsmom_vol_scaled/linear:XAUTUSDT": 3623.895,
+        "tsmom_vol_scaled/linear:NVDAUSDT": 140.985,
+        "tsmom_vol_scaled/linear:METAUSDT": 731.455,
+        "tsmom_vol_scaled/linear:XAUUSDT": 3646.5550000000003
+      },
+      "series": {},
+      "adverse": {},
+      "targets": {
+        "dynamic_funding_carry": {
+          "linear:BTCUSDT": 0.0,
+          "linear:ETHUSDT": 0.0,
+          "linear:SOLUSDT": 0.0,
+          "linear:XRPUSDT": 0.0,
+          "linear:BNBUSDT": 0.0,
+          "linear:DOGEUSDT": 0.0,
+          "linear:ADAUSDT": 0.0,
+          "linear:AVAXUSDT": 0.0,
+          "linear:LINKUSDT": 0.0,
+          "linear:LTCUSDT": 0.0,
+          "linear:DOTUSDT": 0.0,
+          "linear:NEARUSDT": 0.0,
+          "linear:AAVEUSDT": 0.0,
+          "linear:UNIUSDT": 0.0,
+          "linear:ATOMUSDT": 0.0,
+          "linear:BCHUSDT": 0.0,
+          "linear:FILUSDT": 0.0,
+          "linear:SUIUSDT": 0.0,
+          "linear:APTUSDT": 0.0,
+          "linear:XAUTUSDT": 0.0,
+          "linear:NVDAUSDT": 0.0,
+          "linear:MSFTUSDT": 0.0,
+          "linear:METAUSDT": 0.0,
+          "linear:XAUUSDT": 0.0,
+          "spot:BTCUSDT": 0.0,
+          "spot:ETHUSDT": 0.0,
+          "spot:SOLUSDT": 0.0,
+          "spot:XRPUSDT": 0.0,
+          "spot:BNBUSDT": 0.0,
+          "spot:DOGEUSDT": 0.0,
+          "spot:ADAUSDT": 0.0,
+          "spot:AVAXUSDT": 0.0,
+          "spot:LINKUSDT": 0.0,
+          "spot:LTCUSDT": 0.0,
+          "spot:DOTUSDT": 0.0,
+          "spot:NEARUSDT": 0.0,
+          "spot:AAVEUSDT": 0.0,
+          "spot:UNIUSDT": 0.0,
+          "spot:ATOMUSDT": 0.0,
+          "spot:BCHUSDT": 0.0,
+          "spot:FILUSDT": 0.0,
+          "spot:SUIUSDT": 0.0,
+          "spot:APTUSDT": 0.0,
+          "spot:XAUTUSDT": 0.0
+        },
+        "tsmom_vol_scaled": {
+          "linear:BTCUSDT": -0.0027350343945526895,
+          "linear:ETHUSDT": -0.0027028054174772376,
+          "linear:LINKUSDT": -0.0026704552028916397,
+          "linear:LTCUSDT": -0.0011419633218819802,
+          "linear:DOGEUSDT": -0.0030363007202387914,
+          "linear:XRPUSDT": -0.0028896950355382553,
+          "linear:ADAUSDT": -0.0034670027281042217,
+          "linear:XAUTUSDT": -0.00431637549785346,
+          "linear:NVDAUSDT": -0.0021797085681047883,
+          "linear:MSFTUSDT": -0.0013241045088608402,
+          "linear:METAUSDT": 0.00534136221781568,
+          "linear:XAUUSDT": -0.004260643538854806
+        }
+      },
+      "executions": [
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:LINKUSDT",
+          "qty": -1.5,
+          "fill": 7.8024392,
+          "reference": 7.8045,
+          "fee": 0.00643701234,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:DOGEUSDT",
+          "qty": -278.0,
+          "fill": 0.049110176,
+          "reference": 0.049125,
+          "fee": 0.0075089459104000006,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:XRPUSDT",
+          "qty": -16.2,
+          "fill": 0.80213954,
+          "reference": 0.80235,
+          "fee": 0.0071470633014,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:ADAUSDT",
+          "qty": -123.0,
+          "fill": 0.12667466000000002,
+          "reference": 0.12675,
+          "fee": 0.008569540749000001,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:XAUTUSDT",
+          "qty": -0.005,
+          "fill": 3623.165222,
+          "reference": 3623.895,
+          "fee": 0.009963704360500002,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:NVDAUSDT",
+          "qty": -0.06,
+          "fill": 140.951804,
+          "reference": 140.985,
+          "fee": 0.004651409532,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:METAUSDT",
+          "qty": 0.03,
+          "fill": 731.606292,
+          "reference": 731.455,
+          "fee": 0.012071503818000002,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "tsmom_vol_scaled",
+          "instrument": "linear:XAUUSDT",
+          "qty": -0.005,
+          "fill": 3645.8206900000005,
+          "reference": 3646.5550000000003,
+          "fee": 0.010026006897500002,
+          "reason": "rebalance"
+        }
+      ],
+      "trades": [],
+      "fees": 0.06637518690880001,
+      "funding": 0.0,
+      "slippage": 0.03373950399999764,
+      "brakes": 0
+    },
+    "idealalpha": {
+      "next_bar": 1798300800000,
+      "equity": 9996.537743513698,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {
+        "regime_trend/linear:NEARUSDT": {
+          "qty": -151.0,
+          "price": 2.2185562,
+          "fees": 0.18425109241000004,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "regime_trend/linear:ATOMUSDT": {
+          "qty": -420.4,
+          "price": 0.9428114000000001,
+          "fees": 0.217996851908,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "crisis_rotation/linear:XAUTUSDT": {
+          "qty": 0.965,
+          "price": 3624.62478,
+          "fees": 1.9237696019850001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        }
+      },
+      "marks": {
+        "regime_trend/linear:NEARUSDT": 2.2195,
+        "regime_trend/linear:ATOMUSDT": 0.9435,
+        "crisis_rotation/linear:XAUTUSDT": 3623.895
+      },
+      "series": {},
+      "adverse": {},
+      "targets": {
+        "sticky_carry": {
+          "linear:BTCUSDT": 0.0,
+          "linear:ETHUSDT": 0.0,
+          "linear:SOLUSDT": 0.0,
+          "linear:XRPUSDT": 0.0,
+          "linear:BNBUSDT": -0.3333333333333333,
+          "linear:DOGEUSDT": 0.0,
+          "linear:ADAUSDT": 0.0,
+          "linear:AVAXUSDT": 0.0,
+          "linear:LINKUSDT": 0.0,
+          "linear:LTCUSDT": -0.3333333333333333,
+          "linear:DOTUSDT": 0.0,
+          "linear:NEARUSDT": 0.0,
+          "linear:AAVEUSDT": 0.0,
+          "linear:UNIUSDT": 0.0,
+          "linear:ATOMUSDT": 0.0,
+          "linear:BCHUSDT": 0.0,
+          "linear:FILUSDT": 0.0,
+          "linear:SUIUSDT": 0.0,
+          "linear:APTUSDT": 0.0,
+          "linear:XAUTUSDT": -0.3333333333333333,
+          "linear:NVDAUSDT": 0.0,
+          "linear:MSFTUSDT": 0.0,
+          "linear:METAUSDT": 0.0,
+          "linear:XAUUSDT": 0.0,
+          "spot:BTCUSDT": 0.0,
+          "spot:ETHUSDT": 0.0,
+          "spot:SOLUSDT": 0.0,
+          "spot:XRPUSDT": 0.0,
+          "spot:BNBUSDT": 0.3333333333333333,
+          "spot:DOGEUSDT": 0.0,
+          "spot:ADAUSDT": 0.0,
+          "spot:AVAXUSDT": 0.0,
+          "spot:LINKUSDT": 0.0,
+          "spot:LTCUSDT": 0.3333333333333333,
+          "spot:DOTUSDT": 0.0,
+          "spot:NEARUSDT": 0.0,
+          "spot:AAVEUSDT": 0.0,
+          "spot:UNIUSDT": 0.0,
+          "spot:ATOMUSDT": 0.0,
+          "spot:BCHUSDT": 0.0,
+          "spot:FILUSDT": 0.0,
+          "spot:SUIUSDT": 0.0,
+          "spot:APTUSDT": 0.0,
+          "spot:XAUTUSDT": 0.3333333333333333
+        },
+        "regime_trend": {
+          "linear:BTCUSDT": 0.0,
+          "linear:ETHUSDT": 0.0,
+          "linear:SOLUSDT": 0.0,
+          "linear:XRPUSDT": 0.0,
+          "linear:BNBUSDT": 0.0,
+          "linear:DOGEUSDT": 0.0,
+          "linear:ADAUSDT": 0.0,
+          "linear:AVAXUSDT": 0.0,
+          "linear:LINKUSDT": 0.0,
+          "linear:LTCUSDT": 0.0,
+          "linear:DOTUSDT": 0.0,
+          "linear:NEARUSDT": -0.9160470694714176,
+          "linear:AAVEUSDT": 0.0,
+          "linear:UNIUSDT": 0.0,
+          "linear:ATOMUSDT": -1.0839529305285822,
+          "linear:BCHUSDT": 0.0,
+          "linear:FILUSDT": 0.0,
+          "linear:SUIUSDT": 0.0,
+          "linear:APTUSDT": 0.0,
+          "linear:XAUTUSDT": 0.0
+        },
+        "lead_lag": {
+          "linear:SOLUSDT": 0.0,
+          "linear:XRPUSDT": 0.0,
+          "linear:BNBUSDT": 0.0,
+          "linear:DOGEUSDT": 0.0,
+          "linear:ADAUSDT": 0.0,
+          "linear:AVAXUSDT": 0.0,
+          "linear:LINKUSDT": 0.0,
+          "linear:LTCUSDT": 0.0,
+          "linear:DOTUSDT": 0.0,
+          "linear:NEARUSDT": 0.0,
+          "linear:AAVEUSDT": 0.0,
+          "linear:UNIUSDT": 0.0,
+          "linear:ATOMUSDT": 0.0,
+          "linear:BCHUSDT": 0.0,
+          "linear:FILUSDT": 0.0,
+          "linear:SUIUSDT": 0.0,
+          "linear:APTUSDT": 0.0
+        },
+        "crisis_rotation": {
+          "linear:BTCUSDT": 0.0,
+          "linear:ETHUSDT": 0.0,
+          "linear:SOLUSDT": 0.0,
+          "linear:BNBUSDT": 0.0,
+          "linear:XAUTUSDT": 1.0
+        },
+        "funding_ls": {
+          "linear:BTCUSDT": -0.0,
+          "linear:ETHUSDT": -0.0,
+          "linear:SOLUSDT": -0.0,
+          "linear:XRPUSDT": -0.0,
+          "linear:BNBUSDT": -0.0,
+          "linear:DOGEUSDT": -0.0,
+          "linear:ADAUSDT": -0.0,
+          "linear:AVAXUSDT": -0.0,
+          "linear:LINKUSDT": -0.0,
+          "linear:LTCUSDT": -0.0,
+          "linear:DOTUSDT": -0.0,
+          "linear:NEARUSDT": -0.0,
+          "linear:AAVEUSDT": -0.0,
+          "linear:UNIUSDT": -0.0,
+          "linear:ATOMUSDT": -0.0,
+          "linear:BCHUSDT": -0.0,
+          "linear:FILUSDT": -0.0,
+          "linear:SUIUSDT": -0.0,
+          "linear:APTUSDT": -0.0,
+          "linear:XAUTUSDT": -0.0
+        }
+      },
+      "executions": [
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "regime_trend",
+          "instrument": "linear:NEARUSDT",
+          "qty": -151.0,
+          "fill": 2.2185562,
+          "reference": 2.2195,
+          "fee": 0.18425109241000004,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "regime_trend",
+          "instrument": "linear:ATOMUSDT",
+          "qty": -420.4,
+          "fill": 0.9428114000000001,
+          "reference": 0.9435,
+          "fee": 0.217996851908,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "crisis_rotation",
+          "instrument": "linear:XAUTUSDT",
+          "qty": 0.965,
+          "fill": 3624.62478,
+          "reference": 3623.895,
+          "fee": 1.9237696019850001,
+          "reason": "rebalance"
+        }
+      ],
+      "trades": [],
+      "fees": 2.3260175463030004,
+      "funding": 0.0,
+      "slippage": 1.1362389400000752,
+      "brakes": 0
+    },
+    "flagship_2_5x": {
+      "next_bar": 1798300800000,
+      "equity": 9995.193821371218,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {
+        "brk_4h/linear:ETHUSDT": {
+          "qty": 0.01,
+          "price": 1572.8445060000001,
+          "fees": 0.008650644783000002,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "brk_4h/linear:XRPUSDT": {
+          "qty": 32.5,
+          "price": 0.80256048,
+          "fees": 0.01434576858,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "gold_rot/linear:ETHUSDT": {
+          "qty": 1.36,
+          "price": 1572.8445060000001,
+          "fees": 1.1764876904880002,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:BTCUSDT": {
+          "qty": -0.003,
+          "price": 49224.35316,
+          "fees": 0.08122018271400001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:ETHUSDT": {
+          "qty": 0.08,
+          "price": 1572.8445060000001,
+          "fees": 0.06920515826400002,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:SOLUSDT": {
+          "qty": -2.2,
+          "price": 59.888020000000004,
+          "fees": 0.07246450420000002,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:XRPUSDT": {
+          "qty": 273.6,
+          "price": 0.80256048,
+          "fees": 0.12076930103040004,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:BNBUSDT": {
+          "qty": -0.61,
+          "price": 465.4069,
+          "fees": 0.15614401495000002,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:DOGEUSDT": {
+          "qty": -696.0,
+          "price": 0.049110176,
+          "fees": 0.0187993753728,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:ADAUSDT": {
+          "qty": -639.0,
+          "price": 0.12667466000000002,
+          "fees": 0.04451980925700001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:AVAXUSDT": {
+          "qty": 28.2,
+          "price": 5.720143800000001,
+          "fees": 0.088719430338,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:LINKUSDT": {
+          "qty": -4.8,
+          "price": 7.8024392,
+          "fees": 0.020598439488,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:LTCUSDT": {
+          "qty": -4.8,
+          "price": 41.851628,
+          "fees": 0.11048829792000002,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:DOTUSDT": {
+          "qty": 251.2,
+          "price": 0.53770752,
+          "fees": 0.0742896709632,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:NEARUSDT": {
+          "qty": -143.8,
+          "price": 2.2185562,
+          "fees": 0.17546560985800003,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:AAVEUSDT": {
+          "qty": 3.72,
+          "price": 93.488694,
+          "fees": 0.19127786792400003,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:UNIUSDT": {
+          "qty": -14.0,
+          "price": 4.4011196,
+          "fees": 0.03388862092,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:ATOMUSDT": {
+          "qty": 392.3,
+          "price": 0.9441887999999999,
+          "fees": 0.20372289643199998,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:BCHUSDT": {
+          "qty": 1.84,
+          "price": 184.63692,
+          "fees": 0.18685256304000003,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:FILUSDT": {
+          "qty": 198.5,
+          "price": 0.4405881,
+          "fees": 0.04810120581749999,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:SUIUSDT": {
+          "qty": -390.0,
+          "price": 0.56948608,
+          "fees": 0.12215476416000003,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "fund_ls/linear:APTUSDT": {
+          "qty": -758.31,
+          "price": 0.34313136,
+          "fees": 0.14310996788087998,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        }
+      },
+      "marks": {
+        "brk_4h/linear:ETHUSDT": 1572.525,
+        "brk_4h/linear:XRPUSDT": 0.80235,
+        "gold_rot/linear:ETHUSDT": 1572.525,
+        "fund_ls/linear:BTCUSDT": 49234.25,
+        "fund_ls/linear:ETHUSDT": 1572.525,
+        "fund_ls/linear:SOLUSDT": 59.905,
+        "fund_ls/linear:XRPUSDT": 0.80235,
+        "fund_ls/linear:BNBUSDT": 465.505,
+        "fund_ls/linear:DOGEUSDT": 0.049125,
+        "fund_ls/linear:ADAUSDT": 0.12675,
+        "fund_ls/linear:AVAXUSDT": 5.718500000000001,
+        "fund_ls/linear:LINKUSDT": 7.8045,
+        "fund_ls/linear:LTCUSDT": 41.864999999999995,
+        "fund_ls/linear:DOTUSDT": 0.53755,
+        "fund_ls/linear:NEARUSDT": 2.2195,
+        "fund_ls/linear:AAVEUSDT": 93.465,
+        "fund_ls/linear:UNIUSDT": 4.4025,
+        "fund_ls/linear:ATOMUSDT": 0.9435,
+        "fund_ls/linear:BCHUSDT": 184.595,
+        "fund_ls/linear:FILUSDT": 0.44045,
+        "fund_ls/linear:SUIUSDT": 0.56965,
+        "fund_ls/linear:APTUSDT": 0.34325
+      },
+      "series": {},
+      "adverse": {},
+      "targets": {
+        "carry_20": {
+          "linear:BTCUSDT": 0.0,
+          "linear:ETHUSDT": 0.0,
+          "linear:SOLUSDT": 0.0,
+          "linear:XRPUSDT": 0.0,
+          "linear:BNBUSDT": 0.0,
+          "linear:DOGEUSDT": 0.0,
+          "linear:ADAUSDT": 0.0,
+          "linear:AVAXUSDT": 0.0,
+          "linear:LINKUSDT": 0.0,
+          "linear:LTCUSDT": 0.0,
+          "linear:DOTUSDT": 0.0,
+          "linear:NEARUSDT": 0.0,
+          "linear:AAVEUSDT": 0.0,
+          "linear:UNIUSDT": 0.0,
+          "linear:ATOMUSDT": 0.0,
+          "linear:BCHUSDT": 0.0,
+          "linear:FILUSDT": 0.0,
+          "linear:SUIUSDT": 0.0,
+          "linear:APTUSDT": 0.0,
+          "linear:XAUTUSDT": 0.0,
+          "linear:NVDAUSDT": 0.0,
+          "linear:MSFTUSDT": 0.0,
+          "linear:METAUSDT": 0.0,
+          "linear:XAUUSDT": 0.0,
+          "spot:BTCUSDT": 0.0,
+          "spot:ETHUSDT": 0.0,
+          "spot:SOLUSDT": 0.0,
+          "spot:XRPUSDT": 0.0,
+          "spot:BNBUSDT": 0.0,
+          "spot:DOGEUSDT": 0.0,
+          "spot:ADAUSDT": 0.0,
+          "spot:AVAXUSDT": 0.0,
+          "spot:LINKUSDT": 0.0,
+          "spot:LTCUSDT": 0.0,
+          "spot:DOTUSDT": 0.0,
+          "spot:NEARUSDT": 0.0,
+          "spot:AAVEUSDT": 0.0,
+          "spot:UNIUSDT": 0.0,
+          "spot:ATOMUSDT": 0.0,
+          "spot:BCHUSDT": 0.0,
+          "spot:FILUSDT": 0.0,
+          "spot:SUIUSDT": 0.0,
+          "spot:APTUSDT": 0.0,
+          "spot:XAUTUSDT": 0.0
+        },
+        "brk_4h": {
+          "linear:BTCUSDT": 0.010724702575674983,
+          "linear:ETHUSDT": 0.0096611412736339,
+          "linear:SOLUSDT": 0.0,
+          "linear:XRPUSDT": 0.011348052402593217,
+          "linear:BNBUSDT": 0.0,
+          "linear:DOGEUSDT": 0.0,
+          "linear:ADAUSDT": 0.0,
+          "linear:AVAXUSDT": 0.0,
+          "linear:LINKUSDT": 0.0,
+          "linear:LTCUSDT": 0.0,
+          "linear:DOTUSDT": 0.0,
+          "linear:NEARUSDT": 0.0,
+          "linear:AAVEUSDT": 0.0,
+          "linear:UNIUSDT": 0.0,
+          "linear:ATOMUSDT": 0.0,
+          "linear:BCHUSDT": 0.0,
+          "linear:FILUSDT": 0.0,
+          "linear:SUIUSDT": 0.0,
+          "linear:APTUSDT": 0.0
+        },
+        "gold_rot": {
+          "linear:BTCUSDT": 2.9747038982534156e-17,
+          "linear:ETHUSDT": 0.9778304832755496,
+          "linear:SOLUSDT": 1.1981900792225853e-23,
+          "linear:XAUTUSDT": 1.4920509097079846e-05
+        },
+        "fund_ls": {
+          "linear:BTCUSDT": -0.0998799942901936,
+          "linear:ETHUSDT": 0.08467144951086787,
+          "linear:SOLUSDT": -0.08807150269781613,
+          "linear:XRPUSDT": 0.14639847139670906,
+          "linear:BNBUSDT": -0.1904545225893003,
+          "linear:DOGEUSDT": -0.022795264312494568,
+          "linear:ADAUSDT": -0.05403857716230196,
+          "linear:AVAXUSDT": 0.10753233049555701,
+          "linear:LINKUSDT": -0.025196743296430842,
+          "linear:LTCUSDT": -0.13523526082073045,
+          "linear:DOTUSDT": 0.0900225158739385,
+          "linear:NEARUSDT": -0.2128203864755023,
+          "linear:AAVEUSDT": 0.2323450922920292,
+          "linear:UNIUSDT": -0.04131229134620568,
+          "linear:ATOMUSDT": 0.2468091263615282,
+          "linear:BCHUSDT": 0.22650501012141097,
+          "linear:FILUSDT": 0.058291737510843565,
+          "linear:SUIUSDT": -0.14924253953876748,
+          "linear:APTUSDT": -0.17352865103314094
+        }
+      },
+      "executions": [
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "brk_4h",
+          "instrument": "linear:ETHUSDT",
+          "qty": 0.01,
+          "fill": 1572.8445060000001,
+          "reference": 1572.525,
+          "fee": 0.008650644783000002,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "brk_4h",
+          "instrument": "linear:XRPUSDT",
+          "qty": 32.5,
+          "fill": 0.80256048,
+          "reference": 0.80235,
+          "fee": 0.01434576858,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "gold_rot",
+          "instrument": "linear:ETHUSDT",
+          "qty": 1.36,
+          "fill": 1572.8445060000001,
+          "reference": 1572.525,
+          "fee": 1.1764876904880002,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:BTCUSDT",
+          "qty": -0.003,
+          "fill": 49224.35316,
+          "reference": 49234.25,
+          "fee": 0.08122018271400001,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:ETHUSDT",
+          "qty": 0.08,
+          "fill": 1572.8445060000001,
+          "reference": 1572.525,
+          "fee": 0.06920515826400002,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:SOLUSDT",
+          "qty": -2.2,
+          "fill": 59.888020000000004,
+          "reference": 59.905,
+          "fee": 0.07246450420000002,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:XRPUSDT",
+          "qty": 273.6,
+          "fill": 0.80256048,
+          "reference": 0.80235,
+          "fee": 0.12076930103040003,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:BNBUSDT",
+          "qty": -0.61,
+          "fill": 465.4069,
+          "reference": 465.505,
+          "fee": 0.15614401495000002,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:DOGEUSDT",
+          "qty": -696.0,
+          "fill": 0.049110176,
+          "reference": 0.049125,
+          "fee": 0.0187993753728,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:ADAUSDT",
+          "qty": -639.0,
+          "fill": 0.12667466000000002,
+          "reference": 0.12675,
+          "fee": 0.04451980925700001,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:AVAXUSDT",
+          "qty": 28.2,
+          "fill": 5.720143800000001,
+          "reference": 5.718500000000001,
+          "fee": 0.088719430338,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:LINKUSDT",
+          "qty": -4.8,
+          "fill": 7.8024392,
+          "reference": 7.8045,
+          "fee": 0.020598439488,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:LTCUSDT",
+          "qty": -4.8,
+          "fill": 41.851628,
+          "reference": 41.864999999999995,
+          "fee": 0.11048829792,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:DOTUSDT",
+          "qty": 251.2,
+          "fill": 0.53770752,
+          "reference": 0.53755,
+          "fee": 0.0742896709632,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:NEARUSDT",
+          "qty": -143.8,
+          "fill": 2.2185562,
+          "reference": 2.2195,
+          "fee": 0.17546560985800003,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:AAVEUSDT",
+          "qty": 3.72,
+          "fill": 93.488694,
+          "reference": 93.465,
+          "fee": 0.19127786792400003,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:UNIUSDT",
+          "qty": -14.0,
+          "fill": 4.4011196,
+          "reference": 4.4025,
+          "fee": 0.03388862092,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:ATOMUSDT",
+          "qty": 392.3,
+          "fill": 0.9441887999999999,
+          "reference": 0.9435,
+          "fee": 0.203722896432,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:BCHUSDT",
+          "qty": 1.84,
+          "fill": 184.63692,
+          "reference": 184.595,
+          "fee": 0.18685256304000003,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:FILUSDT",
+          "qty": 198.5,
+          "fill": 0.4405881,
+          "reference": 0.44045,
+          "fee": 0.0481012058175,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:SUIUSDT",
+          "qty": -390.0,
+          "fill": 0.56948608,
+          "reference": 0.56965,
+          "fee": 0.12215476416000001,
+          "reason": "rebalance"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "fund_ls",
+          "instrument": "linear:APTUSDT",
+          "qty": -758.31,
+          "fill": 0.34313136,
+          "reference": 0.34325,
+          "fee": 0.14310996788087998,
+          "reason": "rebalance"
+        }
+      ],
+      "trades": [],
+      "fees": 3.1612757843807806,
+      "funding": 0.0,
+      "slippage": 1.6449028443999694,
+      "brakes": 0
+    },
+    "martingale_grok": {
+      "next_bar": 1798300800000,
+      "equity": 9991.323598449791,
+      "peak": 10000.0,
+      "paused": false,
+      "prior_scale": 1.0,
+      "positions": {
+        "martingale_grok/linear:BTCUSDT": {
+          "qty": -0.01,
+          "price": 49224.35316,
+          "fees": 0.27073394238,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:ETHUSDT": {
+          "qty": -0.33,
+          "price": 1572.205496,
+          "fees": 0.2853552975240001,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:SOLUSDT": {
+          "qty": -8.7,
+          "price": 59.888020000000004,
+          "fees": 0.2865641757,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:XRPUSDT": {
+          "qty": -655.9,
+          "price": 0.80213954,
+          "fees": 0.2893678283573,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:BNBUSDT": {
+          "qty": -1.13,
+          "price": 465.4069,
+          "fees": 0.28925038834999994,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:DOGEUSDT": {
+          "qty": -10713.0,
+          "price": 0.049110176,
+          "fees": 0.28936452351840003,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:ADAUSDT": {
+          "qty": -4152.0,
+          "price": 0.12667466000000002,
+          "fees": 0.28927425357600006,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:AVAXUSDT": {
+          "qty": -92.0,
+          "price": 5.7168564,
+          "fees": 0.28927293384,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:LINKUSDT": {
+          "qty": -67.4,
+          "price": 7.8024392,
+          "fees": 0.28923642114400006,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:LTCUSDT": {
+          "qty": -12.5,
+          "price": 41.851628,
+          "fees": 0.2877299425,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:DOTUSDT": {
+          "qty": -979.1,
+          "price": 0.5373924999999999,
+          "fees": 0.2893885482125,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:NEARUSDT": {
+          "qty": -237.1,
+          "price": 2.2185562,
+          "fees": 0.28931082126100005,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:AAVEUSDT": {
+          "qty": -5.63,
+          "price": 93.441308,
+          "fees": 0.28934101022200004,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:UNIUSDT": {
+          "qty": -119.5,
+          "price": 4.4011196,
+          "fees": 0.28926358571000005,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:ATOMUSDT": {
+          "qty": -557.8,
+          "price": 0.9428114000000001,
+          "fees": 0.289245109406,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:BCHUSDT": {
+          "qty": -2.85,
+          "price": 184.55308200000002,
+          "fees": 0.28928695603500004,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:FILUSDT": {
+          "qty": -1194.9,
+          "price": 0.44031192,
+          "fees": 0.28937079226440005,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:SUIUSDT": {
+          "qty": -920.0,
+          "price": 0.56948608,
+          "fees": 0.28815995648000003,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        },
+        "martingale_grok/linear:APTUSDT": {
+          "qty": -1533.33,
+          "price": 0.34313136,
+          "fees": 0.28937348452584,
+          "funding": 0.0,
+          "opened": "2026-12-26T12:32:12.957000+00:00"
+        }
+      },
+      "marks": {
+        "martingale_grok/linear:BTCUSDT": 49234.25,
+        "martingale_grok/linear:ETHUSDT": 1572.525,
+        "martingale_grok/linear:SOLUSDT": 59.905,
+        "martingale_grok/linear:XRPUSDT": 0.80235,
+        "martingale_grok/linear:BNBUSDT": 465.505,
+        "martingale_grok/linear:DOGEUSDT": 0.049125,
+        "martingale_grok/linear:ADAUSDT": 0.12675,
+        "martingale_grok/linear:AVAXUSDT": 5.718500000000001,
+        "martingale_grok/linear:LINKUSDT": 7.8045,
+        "martingale_grok/linear:LTCUSDT": 41.864999999999995,
+        "martingale_grok/linear:DOTUSDT": 0.53755,
+        "martingale_grok/linear:NEARUSDT": 2.2195,
+        "martingale_grok/linear:AAVEUSDT": 93.465,
+        "martingale_grok/linear:UNIUSDT": 4.4025,
+        "martingale_grok/linear:ATOMUSDT": 0.9435,
+        "martingale_grok/linear:BCHUSDT": 184.595,
+        "martingale_grok/linear:FILUSDT": 0.44045,
+        "martingale_grok/linear:SUIUSDT": 0.56965,
+        "martingale_grok/linear:APTUSDT": 0.34325
+      },
+      "series": {
+        "martingale_grok/linear:BTCUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:ETHUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:SOLUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:XRPUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:BNBUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:DOGEUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:ADAUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:AVAXUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:LINKUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:LTCUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:DOTUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:NEARUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:AAVEUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:UNIUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:ATOMUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:BCHUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:FILUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:SUIUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        },
+        "martingale_grok/linear:APTUSDT": {
+          "level": 0,
+          "realized": 0.0,
+          "start": 526.3157894736842,
+          "paused": 0
+        }
+      },
+      "adverse": {},
+      "targets": {
+        "martingale_grok": {
+          "linear:BTCUSDT": -1.0,
+          "linear:ETHUSDT": -1.0,
+          "linear:SOLUSDT": -1.0,
+          "linear:XRPUSDT": -1.0,
+          "linear:BNBUSDT": -1.0,
+          "linear:DOGEUSDT": -1.0,
+          "linear:ADAUSDT": -1.0,
+          "linear:AVAXUSDT": -1.0,
+          "linear:LINKUSDT": -1.0,
+          "linear:LTCUSDT": -1.0,
+          "linear:DOTUSDT": -1.0,
+          "linear:NEARUSDT": -1.0,
+          "linear:AAVEUSDT": -1.0,
+          "linear:UNIUSDT": -1.0,
+          "linear:ATOMUSDT": -1.0,
+          "linear:BCHUSDT": -1.0,
+          "linear:FILUSDT": -1.0,
+          "linear:SUIUSDT": -1.0,
+          "linear:APTUSDT": -1.0
+        }
+      },
+      "executions": [
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:BTCUSDT",
+          "qty": -0.01,
+          "fill": 49224.35316,
+          "reference": 49234.25,
+          "fee": 0.27073394238,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:ETHUSDT",
+          "qty": -0.33,
+          "fill": 1572.205496,
+          "reference": 1572.525,
+          "fee": 0.2853552975240001,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:SOLUSDT",
+          "qty": -8.7,
+          "fill": 59.888020000000004,
+          "reference": 59.905,
+          "fee": 0.2865641757,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:XRPUSDT",
+          "qty": -655.9,
+          "fill": 0.80213954,
+          "reference": 0.80235,
+          "fee": 0.2893678283573,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:BNBUSDT",
+          "qty": -1.13,
+          "fill": 465.4069,
+          "reference": 465.505,
+          "fee": 0.28925038834999994,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:DOGEUSDT",
+          "qty": -10713.0,
+          "fill": 0.049110176,
+          "reference": 0.049125,
+          "fee": 0.28936452351840003,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:ADAUSDT",
+          "qty": -4152.0,
+          "fill": 0.12667466000000002,
+          "reference": 0.12675,
+          "fee": 0.28927425357600006,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:AVAXUSDT",
+          "qty": -92.0,
+          "fill": 5.7168564,
+          "reference": 5.718500000000001,
+          "fee": 0.28927293384,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:LINKUSDT",
+          "qty": -67.4,
+          "fill": 7.8024392,
+          "reference": 7.8045,
+          "fee": 0.28923642114400006,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:LTCUSDT",
+          "qty": -12.5,
+          "fill": 41.851628,
+          "reference": 41.864999999999995,
+          "fee": 0.2877299425,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:DOTUSDT",
+          "qty": -979.1,
+          "fill": 0.5373924999999999,
+          "reference": 0.53755,
+          "fee": 0.2893885482125,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:NEARUSDT",
+          "qty": -237.1,
+          "fill": 2.2185562,
+          "reference": 2.2195,
+          "fee": 0.28931082126100005,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:AAVEUSDT",
+          "qty": -5.63,
+          "fill": 93.441308,
+          "reference": 93.465,
+          "fee": 0.28934101022200004,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:UNIUSDT",
+          "qty": -119.5,
+          "fill": 4.4011196,
+          "reference": 4.4025,
+          "fee": 0.28926358571000005,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:ATOMUSDT",
+          "qty": -557.8,
+          "fill": 0.9428114000000001,
+          "reference": 0.9435,
+          "fee": 0.289245109406,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:BCHUSDT",
+          "qty": -2.85,
+          "fill": 184.55308200000002,
+          "reference": 184.595,
+          "fee": 0.28928695603500004,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:FILUSDT",
+          "qty": -1194.9,
+          "fill": 0.44031192,
+          "reference": 0.44045,
+          "fee": 0.28937079226440005,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:SUIUSDT",
+          "qty": -920.0,
+          "fill": 0.56948608,
+          "reference": 0.56965,
+          "fee": 0.28815995648000003,
+          "reason": "ema_cross"
+        },
+        {
+          "at": "2026-12-26T12:32:12.957000+00:00",
+          "sleeve": "martingale_grok",
+          "instrument": "linear:APTUSDT",
+          "qty": -1533.33,
+          "fill": 0.34313136,
+          "reference": 0.34325,
+          "fee": 0.28937348452584,
+          "reason": "ema_cross"
+        }
+      ],
+      "trades": [],
+      "fees": 5.4688899710064405,
+      "funding": 0.0,
+      "slippage": 3.2075115791997564,
+      "brakes": 0
+    }
+  }
+}
