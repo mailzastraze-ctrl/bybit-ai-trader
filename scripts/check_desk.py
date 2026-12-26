@@ -49,10 +49,10 @@ def check(browser):
                       "ret": .06129, "why": "tp"}]}
     for r in full["strategies"]:
         if r.get("trade_history") and r.get("fwd") and not r.get("error"):
-            row = {**r, "quality": {"status": "live"}}
+            row = {**r, "quality": {"status": "noise"}}
             break
-    shadow = project({**full, "strategies": [row, {**row, "quality": {"status": "noise"}}]})
-    assert shadow["quality"] == {"live": 1, "noise": 1}
+    shadow = project({**full, "strategies": [row]})
+    assert shadow["quality"] == {"live": 0, "noise": 1}
     assert shadow["strategies"] == [row]
     row["equity_curve"] = [[START, 0], [START + HOUR, row["fwd"]["ret"]]]
     native_path = HERE / "structural-v1/bybit/summary.json"
@@ -147,6 +147,10 @@ def check(browser):
         no_overflow()
 
         navigate("shadow")
+        tiles = page.locator("#desk-main .value-tile").all_text_contents()
+        for label, field in (("Стратегий с данными", "current"), ("Закрытых сделок", "current_closed")):
+            assert any(label in value and str(compact["coverage"][field]) in "".join(value.split())
+                       for value in tiles), (label, tiles)
         page.locator("#desk-query").fill(row["coin"])
         card = page.locator(f'[data-candidate*="|{row["id"]}|{row["group"]}|{row["rank"]}|"]')
         card.first.click()
