@@ -1,0 +1,61 @@
+name: Bybit paper forward
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bybit-paper.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: bybit-paper-forward
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  forward:
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      LAB_SERVER: https://aitrader-production-cf456409.up.railway.app
+      PYTHONPATH: src:.
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -q numpy pandas requests
+      - uses: actions/cache@v4
+        with:
+          path: .paper-data
+          key: bybit-paper-native-20261226-v1
+      - name: Restore or acquire the pinned native history
+        run: |
+          if [ ! -s .paper-data/coverage.json ]; then
+            python -u research/bot-replica-v1/fetch.py .paper-data
+          fi
+      - name: Advance the virtual accounts
+        run: |
+          dir=research/bot-replica-v1
+          python -m unittest discover -s "$dir" -q
+          python "$dir/paper.py" .paper-data "$dir/results.json" "$dir/paper.json" --report "$dir/PAPER.md"
+      - name: Publish the virtual journal
+        run: |
+          dir=research/bot-replica-v1
+          git add "$dir/paper.json" "$dir/PAPER.md"
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name=bybit-paper -c user.email=actions@users.noreply.github.com \
+            commit -m "bybit-paper: run $GITHUB_RUN_ID [skip ci]"
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin main
+            git rebase FETCH_HEAD
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1
