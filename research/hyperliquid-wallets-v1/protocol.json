@@ -1,0 +1,25 @@
+{
+  "historical_source": "Gate Research, 2025 Hyperliquid KOL Influence Report",
+  "historical_source_url": "https://gimg.gateimg.com/learn/Gate%20Research_%202025%20Hyperliquid%20KOL%20Influence%20Report.pdf#page=3",
+  "source_as_of": "2025-08-10T04:00:00Z",
+  "start": "2025-09-01T00:00:00Z",
+  "model_train_end": "2026-06-30T00:00:00Z",
+  "end": "2026-12-26T00:00:00Z",
+  "min_history_days": 90,
+  "full_exam_days": 360,
+  "train_days": 180,
+  "min_training_actions": 24,
+  "model_cell_min_actions": 12,
+  "execution_nominal_divisor": 3,
+  "capital_usdt": 1000,
+  "latencies_hours": [1, 2, 4, 8],
+  "model_confidences": [0.65, 0.7, 0.75, 0.8],
+  "markets": ["BTC", "ETH", "SOL"],
+  "historical_wallets": [
+    {"id": "g1", "address": "0xb8b9e3097c8b1dddf9c5ea9d48a7ebeaf09d67d2"},
+    {"id": "g2", "address": "0x020ca66c30bec2c4fe3861a94e4db4a498a35872"},
+    {"id": "g3", "address": "0x49c3feafddaefc3bed06f4ff87ce86610c2c1076"},
+    {"id": "g4", "address": "0x44a8d1f9a16ce315f6ee224887b0ac79a60fc770"},
+    {"id": "g5", "address": "0x4ee79e19c9c398e364d135f01b25dccc0473047c"}
+  ]
+}

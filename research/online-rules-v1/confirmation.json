@@ -1,0 +1,58 @@
+{
+  "native_workflow_run": null,
+  "replay_end": "2025-12-31T00:00:00Z",
+  "exam_end": "2025-12-31T00:00:00Z",
+  "train_days": 180,
+  "test_days": 360,
+  "folds": 4,
+  "wallet_usdt": 1000,
+  "shares": 2,
+  "cost_multiplier": 2,
+  "monte_carlo_samples": 2000,
+  "monte_carlo_seed": 20261226,
+  "pbo_blocks": 10,
+  "pbo_max_combinations": 252,
+  "shadow_admission": {
+    "max_pbo": 0.5,
+    "max_abs_roster_corr": 0.35,
+    "min_roster_days": 90,
+    "near_gap_fraction": 0.1
+  },
+  "timeframe": "1h",
+  "exits": {
+    "sl": 2.5,
+    "tp": 3,
+    "tr": 0,
+    "hold": 12
+  },
+  "recipes": [
+    {
+      "id": "eth-funding-release",
+      "pair": "ETH/USDT:USDT",
+      "anchor": 6,
+      "variants": [
+        4,
+        6,
+        8,
+        10
+      ]
+    }
+  ],
+  "ridge": {
+    "train_days": 90,
+    "decision_hours": 4,
+    "gross_threshold": 0.003
+  },
+  "funding_release": {
+    "prior_settlements": 24,
+    "confirmation_hours": 3
+  },
+  "turnover_absorption": {
+    "block_hours": 6,
+    "prior_blocks": 20,
+    "volume_multiplier": 1.25
+  },
+  "source": "research/structural-v1/bybit/snapshot.json",
+  "dsr_trial_floor": 12,
+  "dsr_variance_floor": 0.0020252764306060607
+}
