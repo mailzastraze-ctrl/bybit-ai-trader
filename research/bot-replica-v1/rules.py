@@ -118,14 +118,17 @@ def day_schedule(index, step):
     return ((index - index[0]).days % step) == 0
 
 
-def make_rules(panel: Panel):
+def make_rules(panel: Panel, period_scale=1.0):
+    def period(days):
+        return max(2, int(days * period_scale + 0.5))
+
     crypto = list(map(perp, CRYPTO))
     all_perps = list(map(perp, PERPS))
     close = panel.d_close
     ret = panel.d_returns
     mom7 = scores(close[all_perps].pct_change(7, fill_method=None))
-    rate3, rate7 = panel.annual_funding(3), panel.annual_funding(7)
-    fade3, fade7 = panel.annual_funding(3, True), panel.annual_funding(7, True)
+    rate3, rate7 = panel.annual_funding(period(3)), panel.annual_funding(period(7))
+    fade3, fade7 = panel.annual_funding(3, True), panel.annual_funding(period(7), True)
     rules = {}
 
     clean = list(map(perp, CLEAN_CARRY))
@@ -140,7 +143,7 @@ def make_rules(panel: Panel):
 
     trend = list(map(perp, CLEAN_TREND))
     daily_std = volatility(ret[trend], 30) / np.sqrt(365)
-    horizons = {5: 0.12, 15: 0.23, 45: 0.35, 120: 0.30}
+    horizons = {5: 0.12, 15: 0.23, period(45): 0.35, 120: 0.30}
     oscillators = [
         (np.log(close[trend]).diff(n) / (daily_std * np.sqrt(n))).clip(-1, 1) * weight
         for n, weight in horizons.items()
@@ -155,8 +158,8 @@ def make_rules(panel: Panel):
     ideal = close[all_perps]
     er = ideal.diff(14).abs() / ideal.diff().abs().rolling(14).sum().replace(0, np.nan)
     ma20, ma50 = ewma(ideal, 20), ewma(ideal, 50)
-    hi = panel.d_high[all_perps].shift(1).rolling(25).max()
-    lo = panel.d_low[all_perps].shift(1).rolling(25).min()
+    hi = panel.d_high[all_perps].shift(1).rolling(period(25)).max()
+    lo = panel.d_low[all_perps].shift(1).rolling(period(25)).min()
     breadth = (ideal > ma50).where(ma50.notna()).mean(axis=1)
     vol = volatility(ret[all_perps], 20)
     relative_vol = vol / vol.rolling(90, min_periods=60).median()
@@ -175,7 +178,7 @@ def make_rules(panel: Panel):
     for k in alts:
         contributions = []
         for name in leaders:
-            correlation = ret[name].rolling(45).corr(ret[k])
+            correlation = ret[name].rolling(period(45)).corr(ret[k])
             contributions.append(
                 (correlation * z[name]).where((correlation >= 0.40) & (z[name].abs() >= 1.6))
             )
@@ -186,7 +189,7 @@ def make_rules(panel: Panel):
     selected = list(map(perp, ("BTCUSDT", "ETHUSDT", "SOLUSDT", "BNBUSDT", "XAUTUSDT")))
     btc, gold = selected[0], selected[-1]
     bitcoin = close[btc]
-    b20, b60 = ewma(bitcoin, 20), ewma(bitcoin, 60)
+    b20, b60 = ewma(bitcoin, 20), ewma(bitcoin, period(60))
     off = (
         (bitcoin < b60)
         | (bitcoin.pct_change(5, fill_method=None) <= -0.05)
@@ -215,7 +218,7 @@ def make_rules(panel: Panel):
     price4 = panel.hourly_close[crypto]
     prev_hi = panel.high[crypto].shift(2).loc[price4.index]
     prev_lo = panel.low[crypto].shift(2).loc[price4.index]
-    up48, down48 = prev_hi.rolling(48).max(), prev_lo.rolling(48).min()
+    up48, down48 = prev_hi.rolling(period(48)).max(), prev_lo.rolling(period(48)).min()
     mid = (prev_hi.rolling(24).max() + prev_lo.rolling(24).min()) / 2
     active = persistent(price4 > up48, price4 < down48, price4 < mid, price4 > mid)
     scale = volatility(panel.h_returns[crypto], 180, 365 * 6)
@@ -223,8 +226,8 @@ def make_rules(panel: Panel):
 
     gold_assets = list(map(perp, ("BTCUSDT", "ETHUSDT", "SOLUSDT", "XAUTUSDT")))
     g = close[gold_assets]
-    g_hi = panel.d_high[gold_assets].shift(1).rolling(20).max()
-    g_lo = panel.d_low[gold_assets].shift(1).rolling(20).min()
+    g_hi = panel.d_high[gold_assets].shift(1).rolling(period(20)).max()
+    g_lo = panel.d_low[gold_assets].shift(1).rolling(period(20)).min()
     channel = (2 * (g - g_lo) / (g_hi - g_lo).replace(0, np.nan) - 1).clip(-1, 1)
     trend_score = (
         (ewma(g, 20) / ewma(g, 60) - 1) / (volatility(ret[gold_assets], 30) * np.sqrt(20 / 365))
@@ -247,7 +250,7 @@ def make_rules(panel: Panel):
     rules["fund_ls"] = Rule(neutral, 2.5)
 
     m = close[crypto]
-    diff = ewma(m, 15) - ewma(m, 45)
+    diff = ewma(m, 15) - ewma(m, period(45))
     rules["martingale_grok"] = Rule(np.sign(diff).fillna(0), 1.6, martingale=True)
     return rules
 

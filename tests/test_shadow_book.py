@@ -1,11 +1,13 @@
 """The shadow book (research/shadow-book): BTC over the same hours per group, PF from closed trades only (14.12.2026)."""
 import json
 import math
+import runpy
 import shutil
 import subprocess
 import sys
 from datetime import UTC, datetime
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -13,6 +15,35 @@ ROOT = Path(__file__).resolve().parents[1]
 H = 3_600_000
 D = 24 * H
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
+
+
+def test_publication_uses_the_projection_checked_out_from_main(tmp_path, monkeypatch):
+    publish = runpy.run_path(str(ROOT / "research/shadow-book/publish.py"))["publish"]
+    output = tmp_path / "book"
+    candidate = tmp_path / "candidate"
+    output.mkdir()
+    candidate.mkdir()
+    end = "2026-12-26T16:00:00Z"
+    (output / "book.json").write_text(json.dumps({"created": end, "entries": []}))
+    (candidate / "state.json").write_text(json.dumps({"created": end, "end": end, "strategies": []}))
+    (candidate / "REPORT.md").write_text("Shadow report\n")
+    projection = output / "compact.py"
+
+    def projector(version):
+        projection.write_text(f"def build(state): return {{'version': {version!r}}}\n"
+                              f"def public_view(state): return {{'version': {version!r}}}\n")
+
+    def git(*args, check=True):
+        if args[0] == "reset":
+            projector("current")
+        return SimpleNamespace(returncode=0)
+
+    projector("old")
+    monkeypatch.setitem(publish.__globals__, "ROOT", output)
+    monkeypatch.setitem(publish.__globals__, "git", git)
+    publish(candidate, "test shadow publication")
+    assert json.loads((output / "compact.json").read_text()) == {"version": "current"}
+    assert json.loads((output / "state.json").read_text()) == {"version": "current"}
 
 
 def _series(start, hours, base, amp, period):
