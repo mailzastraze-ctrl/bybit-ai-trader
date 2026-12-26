@@ -1,4 +1,4 @@
-"""Start the frozen-book research and shadow workflows from lab-clock.yml.
+"""Start the frozen-book research, shadow and Bybit paper workflows from lab-clock.yml.
 
 GitHub's cron for this repository runs hours late or not at all (see scripts/daily_labs.py). research-lab
 chained itself every ~3 h with `workflow_dispatch`, which is reliable, until 07.12.2026: since #140 it
@@ -29,6 +29,7 @@ from datetime import UTC, datetime, timedelta
 CLOCK: dict[str, tuple[int, dict]] = {
     "research.yml": (180, {}),   # 8 runs a day (PROJECT_STATUS.md); search stays off: started only by hand
     "shadow-book.yml": (60, {}),  # hourly target; never overlap an active full replay
+    "bybit-paper.yml": (240, {}),  # advance isolated paper accounts on closed 4h input
 }
 ACTIVE = {"queued", "in_progress", "waiting", "pending", "requested"}
 WAITING = ACTIVE - {"in_progress"}

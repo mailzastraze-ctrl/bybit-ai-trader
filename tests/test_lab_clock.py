@@ -21,21 +21,24 @@ def run(created, status="completed", conclusion="success"):
 
 def test_a_lab_without_runs_is_due():
     due, why = lc.plan({}, NOW)
-    assert due == ["research.yml", "shadow-book.yml"] and why == {}
+    assert due == ["research.yml", "shadow-book.yml", "bybit-paper.yml"] and why == {}
 
 
 def test_each_lab_waits_for_its_own_cadence():
-    runs = {"research.yml": [run("2026-12-07T13:04:26Z")], "shadow-book.yml": [run("2026-12-07T13:55:47Z")]}
+    runs = {"research.yml": [run("2026-12-07T13:04:26Z")], "shadow-book.yml": [run("2026-12-07T13:55:47Z")],
+            "bybit-paper.yml": [run("2026-12-07T12:58:00Z")]}
     due, why = lc.plan(runs, NOW)
     assert due == ["shadow-book.yml"]
     assert "16:04" in why["research.yml"]             # research-lab: 1 h 56 min since, cadence 3 h
+    assert "16:58" in why["bybit-paper.yml"]
 
 
 def test_a_queued_or_running_lab_is_never_dispatched_again():
     runs = {"research.yml": [run("2026-12-07T09:00:00Z", status="in_progress", conclusion=None)],
-            "shadow-book.yml": [run("2026-12-07T14:59:00Z", status="queued", conclusion=None)]}
+            "shadow-book.yml": [run("2026-12-07T14:59:00Z", status="queued", conclusion=None)],
+            "bybit-paper.yml": [run("2026-12-07T09:00:00Z", status="in_progress", conclusion=None)]}
     due, why = lc.plan(runs, NOW)
-    assert due == [] and why["research.yml"] == why["shadow-book.yml"] == "a run is queued or running"
+    assert due == [] and set(why.values()) == {"a run is queued or running"}
 
 
 def test_cancelled_runs_did_no_work_and_do_not_count():
@@ -43,12 +46,13 @@ def test_cancelled_runs_did_no_work_and_do_not_count():
             "shadow-book.yml": [run("2026-12-07T14:41:00Z", conclusion="cancelled"),
                                 run("2026-12-07T14:30:00Z", status="pending", conclusion="cancelled")]}
     due, _ = lc.plan(runs, NOW)
-    assert due == ["research.yml", "shadow-book.yml"]
+    assert due == ["research.yml", "shadow-book.yml", "bybit-paper.yml"]
 
 
 def test_failed_runs_count_as_runs():  # a failing lab is not hammered every tick: the next try waits its cadence
     due, _ = lc.plan({"shadow-book.yml": [run("2026-12-07T14:10:00Z", conclusion="failure")],
-                      "research.yml": [run("2026-12-07T13:00:00Z", conclusion="failure")]}, NOW)
+                      "research.yml": [run("2026-12-07T13:00:00Z", conclusion="failure")],
+                      "bybit-paper.yml": [run("2026-12-07T12:00:00Z", conclusion="failure")]}, NOW)
     assert due == []
 
 
@@ -56,7 +60,8 @@ def test_a_lab_run_github_never_started_does_not_block_the_lab():
     # 07.12: a dispatched run can stay "queued" for ever without a job – after an hour it no longer counts
     runs = {"shadow-book.yml": [run("2026-12-07T13:50:00Z", status="queued", conclusion=None),
                                 run("2026-12-07T11:00:00Z")],
-            "research.yml": [run("2026-12-07T14:20:00Z", status="queued", conclusion=None)]}
+            "research.yml": [run("2026-12-07T14:20:00Z", status="queued", conclusion=None)],
+            "bybit-paper.yml": [run("2026-12-07T12:00:00Z")]}
     due, why = lc.plan(runs, NOW)
     assert due == ["shadow-book.yml"]                               # queued 70 min, nothing running → stuck
     assert why["research.yml"] == "a run is queued or running"     # queued 40 min → still on its way
