@@ -1,0 +1,40 @@
+{
+  "native_workflow_run": 51906934209,
+  "reference_commit": "0508980",
+  "replay_end": "2026-12-26T06:00:00Z",
+  "exam_end": "2026-12-26T00:00:00Z",
+  "train_days": 180,
+  "test_days": 360,
+  "folds": 4,
+  "wallet_usdt": 1000,
+  "cost_multiplier": 2,
+  "monte_carlo_samples": 2000,
+  "monte_carlo_seed": 20261226,
+  "pbo_blocks": 10,
+  "pbo_max_combinations": 252,
+  "shadow_admission": {
+    "max_pbo": 0.5,
+    "max_abs_roster_corr": 0.35,
+    "min_roster_days": 90,
+    "near_gap_fraction": 0.1
+  },
+  "timeframe": "4h",
+  "exits": {"sl": 2, "tp": 2.5, "tr": 0, "hold": 18},
+  "entry_lookback": 20,
+  "diagnostic_lookbacks": [16, 20, 24, 28],
+  "retest_bars": 6,
+  "btc_short_24h": -0.01,
+  "btc_short_7d": -0.02,
+  "exit_arms": {
+    "baseline": {},
+    "close_confirmed": {"emergency_r": 2},
+    "earned_trail": {"arm_r": 1},
+    "profit_guard": {"arm_r": 1, "lock_r": 0.25}
+  },
+  "recipes": [
+    {"id": "sol-sweep-reclaim", "pair": "SOL/USDT:USDT", "side": "long"},
+    {"id": "eth-breakout-retest", "pair": "ETH/USDT:USDT", "side": "long"},
+    {"id": "aave-relative-resumption", "pair": "AAVE/USDT:USDT", "side": "long"},
+    {"id": "avax-failed-rally", "pair": "AVAX/USDT:USDT", "side": "short"}
+  ]
+}
