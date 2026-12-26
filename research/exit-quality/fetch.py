@@ -103,7 +103,8 @@ def acquire(folder, pair, recipes, end):
 def main():
     work = Path(sys.argv[1])
     selected = set(sys.argv[2:])
-    state = json.loads((ROOT / "state.json").read_text())
+    archive = ROOT / "archive.json"
+    state = json.loads((archive if archive.exists() else ROOT / "state.json").read_text())
     book = json.loads((ROOT / "book.json").read_text())
     end = int(datetime.datetime.fromisoformat(state["end"]).timestamp() * 1000)
     folder = work / "native"

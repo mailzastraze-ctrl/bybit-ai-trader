@@ -33,7 +33,8 @@ const retirement = pair => {
 // Frozen-entry identity must match publish.py (IDs may be shared across A/C).
 const entryKey = (r, pair = r.pair) => JSON.stringify([r.id, pair, r.group, r.rank]);
 const previous = new Map();
-const priorPath = path.join(__dirname, 'state.json');
+const archivePath = path.join(__dirname, 'archive.json');
+const priorPath = fs.existsSync(archivePath) ? archivePath : path.join(__dirname, 'state.json');
 if (fs.existsSync(priorPath)) {
   const prior = JSON.parse(fs.readFileSync(priorPath));
   for (const r of prior.strategies || []) previous.set(entryKey(r), {row:r, end:prior.end});
@@ -128,14 +129,15 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
   const pos = new Map(), trades = [], hours = Math.round((end - start) / step);
   const eq = new Float64Array(hours + 1), worst = new Float64Array(hours + 1);
   eq[0] = worst[0] = wallet;
-  const close = (x, p, raw, why, ts, isMaker = false) => {
+  const close = (x, p, raw, why, ts, isMaker = false, exitDetails = null) => {
     const px = why === 'liq' ? raw : raw * (1 - (isMaker ? 0 : p.dir * slip)), fx = why === 'liq' ? 0 : p.qty * px * (isMaker ? maker : fee);
     const gross = why === 'liq' ? -p.margin : p.dir * p.qty * (px - p.ep);
     wallet += gross - fx;
     const pnl = gross - fx - p.entryFee + p.fund;
     if (why === 'liq') liqs++;
     trades.push({coin: x.pair, entry: p.et, exit: ts, dir: p.dir, pnl, ret: 100 * pnl / p.base, reason: why, lev: p.lev, dist: p.dist,
-      entryPrice:p.ep, exitPrice:px, qty:p.qty, gross, entryFee:p.entryFee, exitFee:fx, funding:p.fund});
+      entryPrice:p.ep, exitPrice:px, qty:p.qty, gross, entryFee:p.entryFee, exitFee:fx, funding:p.fund,
+      ...(exitDetails ? {exit_details:exitDetails} : {})});
     pos.delete(x);
   };
   for (let t = start, j = 0; t < end; t += step, j++) {
@@ -143,8 +145,11 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
       const i = (t - x.h.t[0]) / step; if (i < 0 || i >= x.h.t.length) throw Error('missing active hour ' + x.pair);
       const cost = -p.dir * p.qty * x.h.o[i] * x.f[i]; wallet += cost; p.fund += cost;
       const k = (t - x.d.t[0]) / x.iv - 1;
-      if (Number.isInteger(k) && k >= 0 && ((p.dir > 0 ? x.sg.longExit[k] : x.sg.shortExit[k]) ||
-        (x.c.exits.hold > 0 && (t - p.et) >= x.c.exits.hold * x.iv))) close(x, p, x.h.o[i], 'signal/time', t, false);
+      if (Number.isInteger(k) && k >= 0) {
+        const signal = p.dir > 0 ? x.sg.longExit[k] : x.sg.shortExit[k];
+        const time = x.c.exits.hold > 0 && (t - p.et) >= x.c.exits.hold * x.iv;
+        if (signal || time) close(x, p, x.h.o[i], 'signal/time', t, false, {trigger:signal?'signal':'time'});
+      }
     }
     const baseWallet = Math.max(0, wallet);
     for (const x of list) {
@@ -192,12 +197,12 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
       const favorable = (price, level) => p.dir > 0 ? price >= level : price <= level;
       const bad = p.dir > 0 ? l : h, good = p.dir > 0 ? h : l;
       if (adverse(o, liq)) { close(x, p, o, 'liq', t); continue; }
-      if (adverse(o, stop)) { close(x, p, o, 'stop', t); continue; }
-      if (p.tp !== null && favorable(o, p.tp)) { close(x, p, o, 'tp', t, true); continue; }
+      if (adverse(o, stop)) { close(x, p, o, 'stop', t, false, {reference:stop}); continue; }
+      if (p.tp !== null && favorable(o, p.tp)) { close(x, p, o, 'tp', t, true, {reference:p.tp}); continue; }
       if ((p.dir > 0 ? liq >= stop : liq <= stop) && adverse(bad, liq)) { close(x, p, liq, 'liq', t + step); continue; }
-      if (adverse(bad, stop)) { close(x, p, stop, 'stop', t + step); continue; }
+      if (adverse(bad, stop)) { close(x, p, stop, 'stop', t + step, false, {reference:stop}); continue; }
       if (adverse(bad, liq)) { close(x, p, liq, 'liq', t + step); continue; }
-      if (p.tp !== null && favorable(good, p.tp)) { close(x, p, p.tp, 'tp', t + step, true); continue; }
+      if (p.tp !== null && favorable(good, p.tp)) { close(x, p, p.tp, 'tp', t + step, true, {reference:p.tp}); continue; }
       p.hi = Math.max(p.hi, h); p.lo = Math.min(p.lo, l);
       const k = (t + step - x.d.t[0]) / x.iv - 1;
       if (p.trail !== null && Number.isInteger(k) && k >= 0 && Number.isFinite(x.atr[k])) {

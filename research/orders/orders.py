@@ -696,7 +696,9 @@ def report_md(res) -> str:
 def main(argv):
     pool = Path(argv[0]) if len(argv) > 0 else ROOT / "research/stability/pool-all.json"
     card = Path(argv[1]) if len(argv) > 1 else ROOT / "research/stability/scorecard.json"
-    shp = Path(argv[2]) if len(argv) > 2 else ROOT / "research/shadow-book/state.json"
+    shadow_dir = ROOT / "research/shadow-book"
+    archive = shadow_dir / "archive.json"
+    shp = Path(argv[2]) if len(argv) > 2 else archive if archive.exists() else shadow_dir / "state.json"
     out = Path(argv[3]) if len(argv) > 3 else HERE
     out.mkdir(parents=True, exist_ok=True)
     end, Q, meta, months = load_pool(pool)

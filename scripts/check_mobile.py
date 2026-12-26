@@ -1,11 +1,18 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import json
+import runpy
 from datetime import datetime, timezone
 from check_desk import check as check_desk
 root=Path('src/aitrader/web/static')
 compact=json.loads(Path('research/shadow-book/compact.json').read_text())
-state=Path('research/shadow-book/state.json').read_text()
+archive=Path('research/shadow-book/archive.json')
+full=json.loads((archive if archive.exists() else archive.with_name('state.json')).read_text())
+project=runpy.run_path('research/shadow-book/compact.py')['public_view']
+visible=project(full)
+assert all(row.get("quality", {}).get("status") == "live" for row in visible["strategies"])
+assert any(row.get("terminal") for row in full["strategies"])
+state=json.dumps(visible)
 validation=json.loads(Path('src/aitrader/data/stage2-validation.json').read_text())
 exam_validation=json.loads(Path('src/aitrader/data/stage3-validation.json').read_text())
 shadow_pilot=json.loads(Path('src/aitrader/data/stage4-pilot.json').read_text())
@@ -95,17 +102,12 @@ with sync_playwright() as p:
   if width==390:
    page.locator('#auditCard').scroll_into_view_if_needed()
    page.screenshot(path='mobile-audit.png')
-  # open shadow section, search archived records, ensure visible card & details
+  # The default shadow payload only lists qualified recipes; delistings stay in the archive.
   section=page.locator('section:has(> #sbook)')
   if 'folded' in section.get_attribute('class'):section.locator('h2').click()
-  page.locator('.sb-st[data-st=archive]').click()
   page.locator('.sb-q').fill('AIOZ')
-  if width<700:
-   assert page.locator('.sb-mobile-row').count()>0
-   page.locator('.sb-mobile-row').first.click()
-   assert 'Архив неполон' in page.locator('.sb-mobile-detail').first.inner_text()
-   page.locator('.sb-mobile-sort').select_option('2:1')
-  else:assert page.locator('#shadowGlobalTable').is_visible()
+  assert page.locator('.sb-mobile-row').count()==0
+  page.locator('#shadowGlobalTable').wait_for(state='attached')
   page.goto('http://demo.test/control-lab#search-validation',wait_until='domcontentloaded')
   reports=page.locator('#search-validation .search-result')
   reports.last.wait_for()

@@ -87,6 +87,8 @@ def collect(state, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--shadow", type=Path, default=ROOT / "research" / "shadow-book" / "state.json")
+    shadow_dir = ROOT / "research" / "shadow-book"
+    archive = shadow_dir / "archive.json"
+    parser.add_argument("--shadow", type=Path, default=archive if archive.exists() else shadow_dir / "state.json")
     args = parser.parse_args()
     collect(args.shadow, args.output)
