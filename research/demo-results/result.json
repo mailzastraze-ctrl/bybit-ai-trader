@@ -1,27 +1,27 @@
 {
  "since": "2026-12-04T18:00:00Z",
- "until": "2026-12-15T20:18:53Z",
- "days": 11.1,
+ "until": "2026-12-26T06:48:51Z",
+ "days": 21.5,
  "base": 53950.48,
- "closed": 17,
- "wins": 8,
- "win_rate": 0.471,
- "pnl": 5694.72,
- "pct": 10.56,
- "pf": 1.73,
- "avg_win": 1692.84,
- "avg_loss": -872.0,
+ "closed": 40,
+ "wins": 18,
+ "win_rate": 0.45,
+ "pnl": 5131.65,
+ "pct": 9.51,
+ "pf": 1.38,
+ "avg_win": 1035.55,
+ "avg_loss": -614.01,
  "max_dd": 3766.11,
  "max_dd_pct_of_base": 6.98,
- "trades_per_week": 10.7,
+ "trades_per_week": 13.0,
  "by_side": {
   "long": {
    "n": 5,
    "pnl": 2648.62
   },
   "short": {
-   "n": 12,
-   "pnl": 3046.11
+   "n": 35,
+   "pnl": 2483.03
   }
  },
  "by_reason": {
@@ -34,12 +34,16 @@
    "pnl": -1311.64
   },
   "exit_signal": {
-   "n": 8,
-   "pnl": 4022.26
+   "n": 21,
+   "pnl": 2280.63
   },
   "stoploss_on_exchange": {
-   "n": 5,
-   "pnl": -1804.8
+   "n": 13,
+   "pnl": -1029.34
+  },
+  "time_exit": {
+   "n": 2,
+   "pnl": 403.09
   }
  },
  "curve": [
@@ -114,6 +118,98 @@
   [
    "2026-12-15T17:31:12Z",
    5694.72
+  ],
+  [
+   "2026-12-15T22:30:15Z",
+   5317.34
+  ],
+  [
+   "2026-12-16T12:00:07Z",
+   5106.58
+  ],
+  [
+   "2026-12-16T12:00:07Z",
+   5360.06
+  ],
+  [
+   "2026-12-16T20:15:07Z",
+   6140.53
+  ],
+  [
+   "2026-12-17T10:00:04Z",
+   4768.33
+  ],
+  [
+   "2026-12-17T19:18:38Z",
+   7651.13
+  ],
+  [
+   "2026-12-18T00:01:37Z",
+   8191.64
+  ],
+  [
+   "2026-12-18T18:00:02Z",
+   6801.55
+  ],
+  [
+   "2026-12-20T16:00:04Z",
+   7069.14
+  ],
+  [
+   "2026-12-20T16:00:33Z",
+   7251.47
+  ],
+  [
+   "2026-12-20T18:00:10Z",
+   7238.89
+  ],
+  [
+   "2026-12-22T07:00:05Z",
+   7266.6
+  ],
+  [
+   "2026-12-22T21:45:14Z",
+   7056.64
+  ],
+  [
+   "2026-12-22T21:55:08Z",
+   6644.14
+  ],
+  [
+   "2026-12-23T02:00:03Z",
+   6768.56
+  ],
+  [
+   "2026-12-23T16:00:05Z",
+   6806.35
+  ],
+  [
+   "2026-12-23T22:00:25Z",
+   6616.43
+  ],
+  [
+   "2026-12-23T22:24:21Z",
+   6585.14
+  ],
+  [
+   "2026-12-24T09:13:25Z",
+   6189.8
+  ],
+  [
+   "2026-12-24T10:07:11Z",
+   5955.02
+  ],
+  [
+   "2026-12-24T13:15:02Z",
+   5527.16
+  ],
+  [
+   "2026-12-25T07:56:05Z",
+   5131.56
+  ],
+  [
+   "2026-12-25T16:00:08Z",
+   5131.65
   ]
  ],
  "strategies": [
@@ -173,6 +269,37 @@
    "exam": {}
   },
   {
+   "id": "uni-2aa1811082",
+   "coin": "ZEC",
+   "name": "MACD",
+   "timeframe": "6h",
+   "group": "архивный чемпион",
+   "active": false,
+   "trades": 1,
+   "wins": 1,
+   "win_rate": 1.0,
+   "pnl": 2882.8,
+   "pf": null,
+   "best": 2882.8,
+   "worst": 2882.8,
+   "avg_on_margin_pct": 55.46,
+   "long": 0,
+   "short": 1,
+   "reasons": {
+    "stoploss_on_exchange": 1
+   },
+   "first_open": "2026-12-07 18:00:03",
+   "last_close": "2026-12-17 19:18:38",
+   "exam": {
+    "pf": 1.995,
+    "win": 44.12,
+    "tpm": 1.84,
+    "dd": 31.55,
+    "trades": 68,
+    "years": 3.08
+   }
+  },
+  {
    "id": "uni-24e16294f2",
    "coin": "CAKE",
    "name": null,
@@ -228,34 +355,34 @@
    }
   },
   {
-   "id": "demo-year-dexe-v1",
-   "coin": "DEXE",
-   "name": "MACD",
-   "timeframe": "4h",
-   "group": "эксперимент 12.12",
+   "id": "atlas-sol-eff8-v1",
+   "coin": "SOL",
+   "name": "Atlas: Импульс эффективности Кауфмана 45m, шорт",
+   "timeframe": "15m",
+   "group": "Atlas",
    "active": true,
-   "trades": 1,
+   "trades": 2,
    "wins": 1,
-   "win_rate": 1.0,
-   "pnl": 127.51,
-   "pf": null,
-   "best": 127.51,
-   "worst": 127.51,
-   "avg_on_margin_pct": 44.09,
+   "win_rate": 0.5,
+   "pnl": 403.08,
+   "pf": 2.07,
+   "best": 780.47,
+   "worst": -377.38,
+   "avg_on_margin_pct": 3.7,
    "long": 0,
-   "short": 1,
+   "short": 2,
    "reasons": {
-    "take_profit": 1
+    "time_exit": 2
    },
-   "first_open": "2026-12-14 16:00:11",
-   "last_close": "2026-12-15 06:41:26",
+   "first_open": "2026-12-15 03:45:05",
+   "last_close": "2026-12-16 20:15:07",
    "exam": {
-    "pf": 2.225236480568789,
-    "win": 42.10526315789473,
-    "tpm": 6.338191780821918,
-    "dd": 18.233578520296692,
-    "trades": 76,
-    "years": 0.999315537303217
+    "pf": 1.25,
+    "win": 52.79,
+    "tpm": 10.98,
+    "dd": 72.42,
+    "trades": 680,
+    "years": 5.16
    }
   },
   {
@@ -265,21 +392,21 @@
    "timeframe": "4h",
    "group": "эксперимент 12.12",
    "active": true,
-   "trades": 1,
-   "wins": 0,
-   "win_rate": 0.0,
-   "pnl": -196.46,
-   "pf": 0.0,
-   "best": -196.46,
+   "trades": 5,
+   "wins": 4,
+   "win_rate": 0.8,
+   "pnl": 277.24,
+   "pf": 2.41,
+   "best": 253.48,
    "worst": -196.46,
-   "avg_on_margin_pct": -6.96,
+   "avg_on_margin_pct": 2.75,
    "long": 0,
-   "short": 1,
+   "short": 5,
    "reasons": {
-    "exit_signal": 1
+    "exit_signal": 5
    },
    "first_open": "2026-12-13 00:00:03",
-   "last_close": "2026-12-14 16:00:15",
+   "last_close": "2026-12-25 16:00:08",
    "exam": {
     "pf": 1.920916929723642,
     "win": 67.78523489932886,
@@ -296,22 +423,22 @@
    "timeframe": "1h",
    "group": "эксперимент 12.12",
    "active": true,
-   "trades": 2,
-   "wins": 1,
-   "win_rate": 0.5,
-   "pnl": -630.41,
-   "pf": 0.28,
-   "best": 248.61,
+   "trades": 7,
+   "wins": 5,
+   "win_rate": 0.714,
+   "pnl": 119.87,
+   "pf": 1.11,
+   "best": 540.51,
    "worst": -879.02,
-   "avg_on_margin_pct": -6.49,
+   "avg_on_margin_pct": -0.21,
    "long": 2,
-   "short": 0,
+   "short": 5,
    "reasons": {
-    "exit_signal": 1,
-    "stoploss_on_exchange": 1
+    "exit_signal": 5,
+    "stoploss_on_exchange": 2
    },
    "first_open": "2026-12-13 10:00:04",
-   "last_close": "2026-12-15 08:05:14",
+   "last_close": "2026-12-23 02:00:03",
    "exam": {
     "pf": 2.4437627098745383,
     "win": 77.86259541984732,
@@ -319,6 +446,69 @@
     "dd": 9.971907130316765,
     "trades": 131,
     "years": 0.9363449691991786
+   }
+  },
+  {
+   "id": "demo-year-dexe-v1",
+   "coin": "DEXE",
+   "name": "MACD",
+   "timeframe": "4h",
+   "group": "эксперимент 12.12",
+   "active": true,
+   "trades": 2,
+   "wins": 1,
+   "win_rate": 0.5,
+   "pnl": 96.22,
+   "pf": 4.08,
+   "best": 127.51,
+   "worst": -31.29,
+   "avg_on_margin_pct": 11.08,
+   "long": 0,
+   "short": 2,
+   "reasons": {
+    "take_profit": 1,
+    "stoploss_on_exchange": 1
+   },
+   "first_open": "2026-12-14 16:00:11",
+   "last_close": "2026-12-23 22:24:21",
+   "exam": {
+    "pf": 2.225236480568789,
+    "win": 42.10526315789473,
+    "tpm": 6.338191780821918,
+    "dd": 18.233578520296692,
+    "trades": 76,
+    "years": 0.999315537303217
+   }
+  },
+  {
+   "id": "uni-0d81fda780",
+   "coin": "ARPA",
+   "name": "Z-score: возврат к среднему",
+   "timeframe": "1h",
+   "group": "архивный чемпион",
+   "active": true,
+   "trades": 2,
+   "wins": 0,
+   "win_rate": 0.0,
+   "pnl": -662.64,
+   "pf": 0.0,
+   "best": -234.78,
+   "worst": -427.86,
+   "avg_on_margin_pct": -30.91,
+   "long": 0,
+   "short": 2,
+   "reasons": {
+    "stoploss_on_exchange": 2
+   },
+   "first_open": "2026-12-24 10:00:03",
+   "last_close": "2026-12-24 13:15:02",
+   "exam": {
+    "pf": 1.96,
+    "win": 62.37,
+    "tpm": 2.37,
+    "dd": 13.23,
+    "trades": 93,
+    "years": 3.28
    }
   },
   {
@@ -353,6 +543,38 @@
    }
   },
   {
+   "id": "demo-year-raydium-v1",
+   "coin": "RAYDIUM",
+   "name": "RSI",
+   "timeframe": "6h",
+   "group": "эксперимент 12.12",
+   "active": true,
+   "trades": 3,
+   "wins": 0,
+   "win_rate": 0.0,
+   "pnl": -803.53,
+   "pf": 0.0,
+   "best": -12.59,
+   "worst": -395.6,
+   "avg_on_margin_pct": -37.34,
+   "long": 0,
+   "short": 3,
+   "reasons": {
+    "exit_signal": 1,
+    "stoploss_on_exchange": 2
+   },
+   "first_open": "2026-12-19 18:00:03",
+   "last_close": "2026-12-25 07:56:05",
+   "exam": {
+    "pf": 2.4523681709563387,
+    "win": 78.57142857142857,
+    "tpm": 7.005369863013699,
+    "dd": 17.152303727306908,
+    "trades": 84,
+    "years": 0.999315537303217
+   }
+  },
+  {
    "id": "owner-uma-2h-bb20-275",
    "coin": "UMA",
    "name": null,
@@ -383,23 +605,23 @@
    "timeframe": "2h",
    "group": "архивный чемпион",
    "active": true,
-   "trades": 7,
+   "trades": 12,
    "wins": 2,
-   "win_rate": 0.286,
-   "pnl": -2038.64,
-   "pf": 0.57,
+   "win_rate": 0.167,
+   "pnl": -5614.1,
+   "pf": 0.33,
    "best": 1426.48,
    "worst": -2179.99,
-   "avg_on_margin_pct": -6.24,
+   "avg_on_margin_pct": -12.29,
    "long": 0,
-   "short": 7,
+   "short": 12,
    "reasons": {
     "take_profit": 1,
-    "exit_signal": 5,
-    "stoploss_on_exchange": 1
+    "exit_signal": 9,
+    "stoploss_on_exchange": 2
    },
    "first_open": "2026-12-04 18:00:02",
-   "last_close": "2026-12-15 10:00:14",
+   "last_close": "2026-12-23 22:00:25",
    "exam": {
     "pf": 2.66124700771819,
     "win": 47.74193548387097,
@@ -421,19 +643,27 @@
   },
   {
    "group": "архивный чемпион",
-   "strategies": 3,
-   "trades": 9,
-   "pnl": 2504.26,
-   "pf": 1.46,
-   "win_rate": 0.333
+   "strategies": 5,
+   "trades": 17,
+   "pnl": 1148.96,
+   "pf": 1.12,
+   "win_rate": 0.235
+  },
+  {
+   "group": "Atlas",
+   "strategies": 1,
+   "trades": 2,
+   "pnl": 403.08,
+   "pf": 2.07,
+   "win_rate": 0.5
   },
   {
    "group": "эксперимент 12.12",
-   "strategies": 4,
-   "trades": 5,
-   "pnl": -88.56,
-   "pf": 0.92,
-   "win_rate": 0.6
+   "strategies": 5,
+   "trades": 18,
+   "pnl": 300.6,
+   "pf": 1.14,
+   "win_rate": 0.611
   }
  ],
  "weeks": [
@@ -454,8 +684,15 @@
   {
    "week": "2026-W51",
    "from": "14.12",
-   "trades": 6,
-   "pnl": 2302.01,
+   "trades": 17,
+   "pnl": 3846.17,
+   "wins": 10
+  },
+  {
+   "week": "2026-W52",
+   "from": "21.12",
+   "trades": 12,
+   "pnl": -2107.24,
    "wins": 4
   }
  ],
@@ -463,10 +700,10 @@
   "n": 0,
   "pnl": 0
  },
- "registry_trades_total": 95,
+ "registry_trades_total": 118,
  "account_equity_last": {
-  "ts": "2026-12-15T20:10",
-  "equity": 65274.94962566
+  "ts": "2026-12-26T06:40",
+  "equity": 59205.820912589996
  },
  "execution": {
   "trades": [
@@ -758,10 +995,401 @@
     "stop_source": "first_piece",
     "beyond_stop_pct": 0.0,
     "beyond_stop_usd": 0.0
+   },
+   {
+    "trade_id": 102,
+    "coin": "SOL",
+    "side": "шорт",
+    "closed": "2026-12-15 22:30:15",
+    "reason": "time_exit",
+    "pnl": -377.38,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 671.6,
+    "avg_exit": 55.76,
+    "stop": null,
+    "stop_source": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 104,
+    "coin": "MNT",
+    "side": "шорт",
+    "closed": "2026-12-16 12:00:07",
+    "reason": "exit_signal",
+    "pnl": -210.76,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 184624.5,
+    "avg_exit": 0.2062,
+    "stop": null,
+    "stop_source": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 106,
+    "coin": "WAL",
+    "side": "шорт",
+    "closed": "2026-12-16 12:00:07",
+    "reason": "exit_signal",
+    "pnl": 253.48,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 1040000.0,
+    "avg_exit": 0.01777,
+    "stop": null,
+    "stop_source": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 105,
+    "coin": "SOL",
+    "side": "шорт",
+    "closed": "2026-12-16 20:15:07",
+    "reason": "time_exit",
+    "pnl": 780.47,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 683.2,
+    "avg_exit": 53.89,
+    "stop": null,
+    "stop_source": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 107,
+    "coin": "MNT",
+    "side": "шорт",
+    "closed": "2026-12-17 10:00:04",
+    "reason": "exit_signal",
+    "pnl": -1372.2,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 193036.7,
+    "avg_exit": 0.2021,
+    "stop": null,
+    "stop_source": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 89,
+    "coin": "ZEC",
+    "side": "шорт",
+    "closed": "2026-12-17 19:18:38",
+    "reason": "stoploss_on_exchange",
+    "pnl": 2882.8,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 48.67,
+    "avg_exit": 689.13,
+    "stop": 689.13,
+    "stop_source": "stop_loss_abs",
+    "beyond_stop_pct": 0.0,
+    "beyond_stop_usd": 0.0
+   },
+   {
+    "trade_id": 108,
+    "coin": "SIGN",
+    "side": "шорт",
+    "closed": "2026-12-18 00:01:37",
+    "reason": "exit_signal",
+    "pnl": 540.51,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 4055820.0,
+    "avg_exit": 0.008241,
+    "stop": null,
+    "stop_source": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 109,
+    "coin": "MNT",
+    "side": "шорт",
+    "closed": "2026-12-18 18:00:02",
+    "reason": "exit_signal",
+    "pnl": -1390.09,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 207685.9,
+    "avg_exit": 0.1966,
+    "stop": null,
+    "stop_source": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 112,
+    "coin": "SIGN",
+    "side": "шорт",
+    "closed": "2026-12-20 16:00:04",
+    "reason": "exit_signal",
+    "pnl": 267.59,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 4220980.0,
+    "avg_exit": 0.007986,
+    "stop": null,
+    "stop_source": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 111,
+    "coin": "WAL",
+    "side": "шорт",
+    "closed": "2026-12-20 16:00:33",
+    "reason": "exit_signal",
+    "pnl": 182.33,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 1039999.0,
+    "avg_exit": 0.0204,
+    "stop": null,
+    "stop_source": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 110,
+    "coin": "RAYDIUM",
+    "side": "шорт",
+    "closed": "2026-12-20 18:00:10",
+    "reason": "exit_signal",
+    "pnl": -12.59,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 24000.0,
+    "avg_exit": 1.2763,
+    "stop": null,
+    "stop_source": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 113,
+    "coin": "SIGN",
+    "side": "шорт",
+    "closed": "2026-12-22 07:00:05",
+    "reason": "exit_signal",
+    "pnl": 27.71,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 980000.0,
+    "avg_exit": 0.007911,
+    "stop": null,
+    "stop_source": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 115,
+    "coin": "SIGN",
+    "side": "шорт",
+    "closed": "2026-12-22 21:45:14",
+    "reason": "stoploss_on_exchange",
+    "pnl": -209.96,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 980000.0,
+    "avg_exit": 0.00838,
+    "stop": 0.008377,
+    "stop_source": "stop_loss_abs",
+    "beyond_stop_pct": 0.036,
+    "beyond_stop_usd": 2.94
+   },
+   {
+    "trade_id": 114,
+    "coin": "MNT",
+    "side": "шорт",
+    "closed": "2026-12-22 21:55:08",
+    "reason": "stoploss_on_exchange",
+    "pnl": -412.5,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 48264.3,
+    "avg_exit": 0.1978,
+    "stop": 0.1977,
+    "stop_source": "stop_loss_abs",
+    "beyond_stop_pct": 0.051,
+    "beyond_stop_usd": 4.83
+   },
+   {
+    "trade_id": 116,
+    "coin": "SIGN",
+    "side": "шорт",
+    "closed": "2026-12-23 02:00:03",
+    "reason": "exit_signal",
+    "pnl": 124.42,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 980000.0,
+    "avg_exit": 0.00815,
+    "stop": null,
+    "stop_source": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 117,
+    "coin": "WAL",
+    "side": "шорт",
+    "closed": "2026-12-23 16:00:05",
+    "reason": "exit_signal",
+    "pnl": 37.79,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 254800.0,
+    "avg_exit": 0.01951,
+    "stop": null,
+    "stop_source": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 119,
+    "coin": "MNT",
+    "side": "шорт",
+    "closed": "2026-12-23 22:00:25",
+    "reason": "exit_signal",
+    "pnl": -189.92,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 36127.9,
+    "avg_exit": 0.1915,
+    "stop": null,
+    "stop_source": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
+   },
+   {
+    "trade_id": 120,
+    "coin": "DEXE",
+    "side": "шорт",
+    "closed": "2026-12-23 22:24:21",
+    "reason": "stoploss_on_exchange",
+    "pnl": -31.29,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 1176.0,
+    "avg_exit": 0.874,
+    "stop": 0.874,
+    "stop_source": "stop_loss_abs",
+    "beyond_stop_pct": 0.0,
+    "beyond_stop_usd": 0.0
+   },
+   {
+    "trade_id": 118,
+    "coin": "RAYDIUM",
+    "side": "шорт",
+    "closed": "2026-12-24 09:13:25",
+    "reason": "stoploss_on_exchange",
+    "pnl": -395.35,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 4039.9,
+    "avg_exit": 1.2922,
+    "stop": 1.292,
+    "stop_source": "stop_loss_abs",
+    "beyond_stop_pct": 0.015,
+    "beyond_stop_usd": 0.81
+   },
+   {
+    "trade_id": 121,
+    "coin": "ARPA",
+    "side": "шорт",
+    "closed": "2026-12-24 10:07:11",
+    "reason": "stoploss_on_exchange",
+    "pnl": -234.78,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 940800.0,
+    "avg_exit": 0.007465,
+    "stop": 0.00747,
+    "stop_source": "stop_loss_abs",
+    "beyond_stop_pct": -0.067,
+    "beyond_stop_usd": -4.7
+   },
+   {
+    "trade_id": 122,
+    "coin": "ARPA",
+    "side": "шорт",
+    "closed": "2026-12-24 13:15:02",
+    "reason": "stoploss_on_exchange",
+    "pnl": -427.86,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 920330.0,
+    "avg_exit": 0.007989,
+    "stop": 0.007986,
+    "stop_source": "stop_loss_abs",
+    "beyond_stop_pct": 0.038,
+    "beyond_stop_usd": 2.76
+   },
+   {
+    "trade_id": 124,
+    "coin": "RAYDIUM",
+    "side": "шорт",
+    "closed": "2026-12-25 07:56:05",
+    "reason": "stoploss_on_exchange",
+    "pnl": -395.6,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 3964.8,
+    "avg_exit": 1.3831,
+    "stop": 1.3828,
+    "stop_source": "stop_loss_abs",
+    "beyond_stop_pct": 0.022,
+    "beyond_stop_usd": 1.19
+   },
+   {
+    "trade_id": 123,
+    "coin": "WAL",
+    "side": "шорт",
+    "closed": "2026-12-25 16:00:08",
+    "reason": "exit_signal",
+    "pnl": 0.1,
+    "pieces": 1,
+    "bybit_pieces": 0,
+    "seconds": 0.0,
+    "amount": 254800.0,
+    "avg_exit": 0.01941,
+    "stop": null,
+    "stop_source": null,
+    "beyond_stop_pct": null,
+    "beyond_stop_usd": null
    }
   ],
-  "stop_exits": 6,
-  "beyond_stop_usd": 170.11,
+  "stop_exits": 14,
+  "beyond_stop_usd": 177.94,
   "worst": {
    "trade_id": 96,
    "coin": "MNT",
@@ -1088,5 +1716,5 @@
    ]
   }
  ],
- "run_id": "49637886596"
+ "run_id": "51911403210"
 }
