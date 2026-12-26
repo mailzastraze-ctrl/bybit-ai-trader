@@ -22,9 +22,9 @@ def daily_series(book):
     values = pd.DataFrame({"equity": equity, "turnover": turnover}, index=pd.DatetimeIndex(date))
     dates = values.resample("D", label="right", closed="right")
     daily = dates["equity"].last()
-    if pd.Timestamp(book["start"]) not in daily:
-        daily.loc[pd.Timestamp(book["start"])] = CAPITAL
-        daily = daily.sort_index()
+    # Some pandas versions emit an empty endpoint bin at the start of the replay.
+    daily.loc[pd.Timestamp(book["start"])] = CAPITAL
+    daily = daily.sort_index()
     return daily.pct_change(fill_method=None).dropna(), dates["turnover"].sum()
 
 
@@ -64,7 +64,7 @@ def adaptive_weights(panel, standalone):
             previous[:] = 0.0
             output.at[t, "guard"] = 1.0
             continue
-        corr = recent.corr().fillna(0).to_numpy()
+        corr = recent.corr().fillna(0).to_numpy(copy=True)
         np.fill_diagonal(corr, 1.0)
         diversity = np.zeros(len(names))
         selection = np.flatnonzero(live)
@@ -100,11 +100,10 @@ def adaptive_weights(panel, standalone):
     return output.reindex(panel.decisions).ffill().fillna(0.0)
 
 
-def summarize(book, rules, fee):
-    returns, _ = daily_series(book)
+def closed_episodes(trades, rules):
     pnl = defaultdict(float)
     completed = defaultdict(set)
-    for t in book["trades"]:
+    for t in trades:
         sid = t["sleeve"]
         instrument = t["instrument"]
         token = instrument.split(":")[1] if rules[sid].hedge else instrument
@@ -112,10 +111,15 @@ def summarize(book, rules, fee):
         pnl[group] += t["pnl"]
         if t["flat"]:
             completed[group].add(instrument)
-    values = np.asarray(
+    return np.asarray(
         [v for key, v in pnl.items() if len(completed[key]) == (2 if rules[key[0]].hedge else 1)],
         dtype=float,
     )
+
+
+def summarize(book, rules, fee):
+    returns, _ = daily_series(book)
+    values = closed_episodes(book["trades"], rules)
     won, lost = values[values > 0].sum(), -values[values < 0].sum()
     equity = np.asarray([CAPITAL, *(x[1] for x in book["history"])])
     dd = 1 - equity / np.maximum.accumulate(equity)

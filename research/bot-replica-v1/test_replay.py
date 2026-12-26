@@ -1,7 +1,9 @@
 import unittest
+from copy import deepcopy
 
 import pandas as pd
 from engine import Replay
+from paper import verify_extension
 from rules import Rule, ranked_portfolio
 
 
@@ -49,3 +51,15 @@ class ReplayTest(unittest.TestCase):
         self.assertEqual(weights.sum(), 0.0)
         self.assertEqual(weights.abs().sum(), 1.0)
         self.assertListEqual(weights.to_list(), [-0.25, -0.25, 0.25, 0.25])
+
+    def test_paper_update_retains_seed_and_execution_history(self):
+        old = {"seeded_at_ms": 1, "observed_at_ms": 2, "through_bar_ms": 2, "accounts": {
+            "one": {"next_bar": 3, "executions": [{"fill": 100}], "trades": []},
+        }}
+        new = deepcopy(old)
+        new.update(observed_at_ms=3, through_bar_ms=3)
+        new["accounts"]["one"]["executions"].append({"fill": 110})
+        verify_extension(old, new)
+        new["accounts"]["one"]["executions"][0]["fill"] = 99
+        with self.assertRaisesRegex(ValueError, "history changed"):
+            verify_extension(old, new)

@@ -1,8 +1,8 @@
 {
   "mode": "virtual_public_bybit_quotes",
   "seeded_at_ms": 1798288332957,
-  "observed_at_ms": 1798288332957,
-  "through_bar_ms": 1798286400000,
+  "observed_at_ms": 1798304947390,
+  "through_bar_ms": 1798300800000,
   "accounts": {
     "sleeve/dynamic_funding_carry": {
       "next_bar": 1798300800000,
@@ -71,7 +71,7 @@
     },
     "sleeve/tsmom_vol_scaled": {
       "next_bar": 1798300800000,
-      "equity": 9999.747875827348,
+      "equity": 9999.29876582735,
       "peak": 10000.0,
       "paused": false,
       "prior_scale": 1.0,
@@ -155,17 +155,17 @@
         }
       },
       "marks": {
-        "tsmom_vol_scaled/linear:ETHUSDT": 1572.525,
-        "tsmom_vol_scaled/linear:LINKUSDT": 7.8045,
-        "tsmom_vol_scaled/linear:LTCUSDT": 41.864999999999995,
-        "tsmom_vol_scaled/linear:DOGEUSDT": 0.049125,
-        "tsmom_vol_scaled/linear:XRPUSDT": 0.80235,
-        "tsmom_vol_scaled/linear:ADAUSDT": 0.12675,
-        "tsmom_vol_scaled/linear:XAUTUSDT": 3623.895,
-        "tsmom_vol_scaled/linear:NVDAUSDT": 140.985,
-        "tsmom_vol_scaled/linear:MSFTUSDT": 463.96500000000003,
-        "tsmom_vol_scaled/linear:METAUSDT": 731.455,
-        "tsmom_vol_scaled/linear:XAUUSDT": 3646.5550000000003
+        "tsmom_vol_scaled/linear:ETHUSDT": 1574.76,
+        "tsmom_vol_scaled/linear:LINKUSDT": 7.82,
+        "tsmom_vol_scaled/linear:LTCUSDT": 41.9,
+        "tsmom_vol_scaled/linear:DOGEUSDT": 0.04931,
+        "tsmom_vol_scaled/linear:XRPUSDT": 0.8052,
+        "tsmom_vol_scaled/linear:ADAUSDT": 0.1272,
+        "tsmom_vol_scaled/linear:XAUTUSDT": 3624.76,
+        "tsmom_vol_scaled/linear:NVDAUSDT": 141.12,
+        "tsmom_vol_scaled/linear:MSFTUSDT": 464.12,
+        "tsmom_vol_scaled/linear:METAUSDT": 731.6,
+        "tsmom_vol_scaled/linear:XAUUSDT": 3646.97
       },
       "series": {},
       "adverse": {},
@@ -305,7 +305,7 @@
     },
     "sleeve/sticky_carry": {
       "next_bar": 1798300800000,
-      "equity": 9983.66188352063,
+      "equity": 9980.769564770628,
       "peak": 10000.0,
       "paused": false,
       "prior_scale": 1.0,
@@ -354,12 +354,12 @@
         }
       },
       "marks": {
-        "sticky_carry/linear:BNBUSDT": 465.505,
-        "sticky_carry/linear:LTCUSDT": 41.864999999999995,
-        "sticky_carry/linear:XAUTUSDT": 3623.895,
-        "sticky_carry/spot:BNBUSDT": 465.845,
-        "sticky_carry/spot:LTCUSDT": 41.915,
-        "sticky_carry/spot:XAUTUSDT": 3624.575
+        "sticky_carry/linear:BNBUSDT": 466.18,
+        "sticky_carry/linear:LTCUSDT": 41.9,
+        "sticky_carry/linear:XAUTUSDT": 3624.76,
+        "sticky_carry/spot:BNBUSDT": 466.41,
+        "sticky_carry/spot:LTCUSDT": 41.92,
+        "sticky_carry/spot:XAUTUSDT": 3625.73
       },
       "series": {},
       "adverse": {},
@@ -632,7 +632,7 @@
     },
     "sleeve/regime_trend": {
       "next_bar": 1798300800000,
-      "equity": 9977.114084654551,
+      "equity": 9981.670484654553,
       "peak": 10000.0,
       "paused": false,
       "prior_scale": 1.0,
@@ -653,8 +653,8 @@
         }
       },
       "marks": {
-        "regime_trend/linear:NEARUSDT": 2.2195,
-        "regime_trend/linear:ATOMUSDT": 0.9435
+        "regime_trend/linear:NEARUSDT": 2.217,
+        "regime_trend/linear:ATOMUSDT": 0.944
       },
       "series": {},
       "adverse": {},
@@ -801,7 +801,7 @@
     },
     "sleeve/crisis_rotation": {
       "next_bar": 1798300800000,
-      "equity": 9992.475460032101,
+      "equity": 9994.858535032103,
       "peak": 10000.0,
       "paused": false,
       "prior_scale": 1.0,
@@ -815,7 +815,7 @@
         }
       },
       "marks": {
-        "crisis_rotation/linear:XAUTUSDT": 3623.895
+        "crisis_rotation/linear:XAUTUSDT": 3624.76
       },
       "series": {},
       "adverse": {},
@@ -980,8 +980,8 @@
     },
     "sleeve/brk_4h": {
       "next_bar": 1798300800000,
-      "equity": 9999.762786489227,
-      "peak": 10000.0,
+      "equity": 10000.539376489227,
+      "peak": 10000.539376489227,
       "paused": false,
       "prior_scale": 1.0,
       "positions": {
@@ -1008,9 +1008,9 @@
         }
       },
       "marks": {
-        "brk_4h/linear:BTCUSDT": 49234.25,
-        "brk_4h/linear:ETHUSDT": 1572.525,
-        "brk_4h/linear:XRPUSDT": 0.80235
+        "brk_4h/linear:BTCUSDT": 49354.0,
+        "brk_4h/linear:ETHUSDT": 1574.76,
+        "brk_4h/linear:XRPUSDT": 0.8052
       },
       "series": {},
       "adverse": {},
@@ -1077,8 +1077,8 @@
     },
     "sleeve/gold_rot": {
       "next_bar": 1798300800000,
-      "equity": 9992.643817329757,
-      "peak": 10000.0,
+      "equity": 10006.523167329757,
+      "peak": 10006.523167329757,
       "paused": false,
       "prior_scale": 1.0,
       "positions": {
@@ -1091,7 +1091,7 @@
         }
       },
       "marks": {
-        "gold_rot/linear:ETHUSDT": 1572.525
+        "gold_rot/linear:ETHUSDT": 1574.76
       },
       "series": {},
       "adverse": {},
@@ -1123,8 +1123,8 @@
     },
     "sleeve/fund_ls": {
       "next_bar": 1798300800000,
-      "equity": 9978.888495937512,
-      "peak": 10000.0,
+      "equity": 10008.18653343751,
+      "peak": 10008.18653343751,
       "paused": false,
       "prior_scale": 1.0,
       "positions": {
@@ -1263,25 +1263,25 @@
         }
       },
       "marks": {
-        "fund_ls/linear:BTCUSDT": 49234.25,
-        "fund_ls/linear:ETHUSDT": 1572.525,
-        "fund_ls/linear:SOLUSDT": 59.905,
-        "fund_ls/linear:XRPUSDT": 0.80235,
-        "fund_ls/linear:BNBUSDT": 465.505,
-        "fund_ls/linear:DOGEUSDT": 0.049125,
-        "fund_ls/linear:ADAUSDT": 0.12675,
-        "fund_ls/linear:AVAXUSDT": 5.718500000000001,
-        "fund_ls/linear:LINKUSDT": 7.8045,
-        "fund_ls/linear:LTCUSDT": 41.864999999999995,
-        "fund_ls/linear:DOTUSDT": 0.53755,
-        "fund_ls/linear:NEARUSDT": 2.2195,
-        "fund_ls/linear:AAVEUSDT": 93.465,
-        "fund_ls/linear:UNIUSDT": 4.4025,
-        "fund_ls/linear:ATOMUSDT": 0.9435,
-        "fund_ls/linear:BCHUSDT": 184.595,
-        "fund_ls/linear:FILUSDT": 0.44045,
-        "fund_ls/linear:SUIUSDT": 0.56965,
-        "fund_ls/linear:APTUSDT": 0.34325
+        "fund_ls/linear:BTCUSDT": 49354.0,
+        "fund_ls/linear:ETHUSDT": 1574.76,
+        "fund_ls/linear:SOLUSDT": 60.0,
+        "fund_ls/linear:XRPUSDT": 0.8052,
+        "fund_ls/linear:BNBUSDT": 466.18,
+        "fund_ls/linear:DOGEUSDT": 0.04931,
+        "fund_ls/linear:ADAUSDT": 0.1272,
+        "fund_ls/linear:AVAXUSDT": 5.719,
+        "fund_ls/linear:LINKUSDT": 7.82,
+        "fund_ls/linear:LTCUSDT": 41.9,
+        "fund_ls/linear:DOTUSDT": 0.5419,
+        "fund_ls/linear:NEARUSDT": 2.217,
+        "fund_ls/linear:AAVEUSDT": 94.3,
+        "fund_ls/linear:UNIUSDT": 4.449,
+        "fund_ls/linear:ATOMUSDT": 0.944,
+        "fund_ls/linear:BCHUSDT": 185.63,
+        "fund_ls/linear:FILUSDT": 0.4398,
+        "fund_ls/linear:SUIUSDT": 0.5697,
+        "fund_ls/linear:APTUSDT": 0.3443
       },
       "series": {},
       "adverse": {},
@@ -1508,7 +1508,7 @@
     },
     "sleeve/martingale_grok": {
       "next_bar": 1798300800000,
-      "equity": 9991.323598449791,
+      "equity": 9962.519381949794,
       "peak": 10000.0,
       "paused": false,
       "prior_scale": 1.0,
@@ -1648,25 +1648,25 @@
         }
       },
       "marks": {
-        "martingale_grok/linear:BTCUSDT": 49234.25,
-        "martingale_grok/linear:ETHUSDT": 1572.525,
-        "martingale_grok/linear:SOLUSDT": 59.905,
-        "martingale_grok/linear:XRPUSDT": 0.80235,
-        "martingale_grok/linear:BNBUSDT": 465.505,
-        "martingale_grok/linear:DOGEUSDT": 0.049125,
-        "martingale_grok/linear:ADAUSDT": 0.12675,
-        "martingale_grok/linear:AVAXUSDT": 5.718500000000001,
-        "martingale_grok/linear:LINKUSDT": 7.8045,
-        "martingale_grok/linear:LTCUSDT": 41.864999999999995,
-        "martingale_grok/linear:DOTUSDT": 0.53755,
-        "martingale_grok/linear:NEARUSDT": 2.2195,
-        "martingale_grok/linear:AAVEUSDT": 93.465,
-        "martingale_grok/linear:UNIUSDT": 4.4025,
-        "martingale_grok/linear:ATOMUSDT": 0.9435,
-        "martingale_grok/linear:BCHUSDT": 184.595,
-        "martingale_grok/linear:FILUSDT": 0.44045,
-        "martingale_grok/linear:SUIUSDT": 0.56965,
-        "martingale_grok/linear:APTUSDT": 0.34325
+        "martingale_grok/linear:BTCUSDT": 49354.0,
+        "martingale_grok/linear:ETHUSDT": 1574.76,
+        "martingale_grok/linear:SOLUSDT": 60.0,
+        "martingale_grok/linear:XRPUSDT": 0.8052,
+        "martingale_grok/linear:BNBUSDT": 466.18,
+        "martingale_grok/linear:DOGEUSDT": 0.04931,
+        "martingale_grok/linear:ADAUSDT": 0.1272,
+        "martingale_grok/linear:AVAXUSDT": 5.719,
+        "martingale_grok/linear:LINKUSDT": 7.82,
+        "martingale_grok/linear:LTCUSDT": 41.9,
+        "martingale_grok/linear:DOTUSDT": 0.5419,
+        "martingale_grok/linear:NEARUSDT": 2.217,
+        "martingale_grok/linear:AAVEUSDT": 94.3,
+        "martingale_grok/linear:UNIUSDT": 4.449,
+        "martingale_grok/linear:ATOMUSDT": 0.944,
+        "martingale_grok/linear:BCHUSDT": 185.63,
+        "martingale_grok/linear:FILUSDT": 0.4398,
+        "martingale_grok/linear:SUIUSDT": 0.5697,
+        "martingale_grok/linear:APTUSDT": 0.3443
       },
       "series": {
         "martingale_grok/linear:BTCUSDT": {
@@ -2008,7 +2008,7 @@
     },
     "clean_core": {
       "next_bar": 1798300800000,
-      "equity": 9999.899885309092,
+      "equity": 9999.713535309093,
       "peak": 10000.0,
       "paused": false,
       "prior_scale": 1.0,
@@ -2071,14 +2071,14 @@
         }
       },
       "marks": {
-        "tsmom_vol_scaled/linear:LINKUSDT": 7.8045,
-        "tsmom_vol_scaled/linear:DOGEUSDT": 0.049125,
-        "tsmom_vol_scaled/linear:XRPUSDT": 0.80235,
-        "tsmom_vol_scaled/linear:ADAUSDT": 0.12675,
-        "tsmom_vol_scaled/linear:XAUTUSDT": 3623.895,
-        "tsmom_vol_scaled/linear:NVDAUSDT": 140.985,
-        "tsmom_vol_scaled/linear:METAUSDT": 731.455,
-        "tsmom_vol_scaled/linear:XAUUSDT": 3646.5550000000003
+        "tsmom_vol_scaled/linear:LINKUSDT": 7.82,
+        "tsmom_vol_scaled/linear:DOGEUSDT": 0.04931,
+        "tsmom_vol_scaled/linear:XRPUSDT": 0.8052,
+        "tsmom_vol_scaled/linear:ADAUSDT": 0.1272,
+        "tsmom_vol_scaled/linear:XAUTUSDT": 3624.76,
+        "tsmom_vol_scaled/linear:NVDAUSDT": 141.12,
+        "tsmom_vol_scaled/linear:METAUSDT": 731.6,
+        "tsmom_vol_scaled/linear:XAUUSDT": 3646.97
       },
       "series": {},
       "adverse": {},
@@ -2234,7 +2234,7 @@
     },
     "idealalpha": {
       "next_bar": 1798300800000,
-      "equity": 9996.537743513698,
+      "equity": 9997.5397685137,
       "peak": 10000.0,
       "paused": false,
       "prior_scale": 1.0,
@@ -2262,9 +2262,9 @@
         }
       },
       "marks": {
-        "regime_trend/linear:NEARUSDT": 2.2195,
-        "regime_trend/linear:ATOMUSDT": 0.9435,
-        "crisis_rotation/linear:XAUTUSDT": 3623.895
+        "regime_trend/linear:NEARUSDT": 2.217,
+        "regime_trend/linear:ATOMUSDT": 0.944,
+        "crisis_rotation/linear:XAUTUSDT": 3624.76
       },
       "series": {},
       "adverse": {},
@@ -2426,8 +2426,8 @@
     },
     "flagship_2_5x": {
       "next_bar": 1798300800000,
-      "equity": 9995.193821371218,
-      "peak": 10000.0,
+      "equity": 10002.745565871219,
+      "peak": 10002.745565871219,
       "paused": false,
       "prior_scale": 1.0,
       "positions": {
@@ -2587,28 +2587,28 @@
         }
       },
       "marks": {
-        "brk_4h/linear:ETHUSDT": 1572.525,
-        "brk_4h/linear:XRPUSDT": 0.80235,
-        "gold_rot/linear:ETHUSDT": 1572.525,
-        "fund_ls/linear:BTCUSDT": 49234.25,
-        "fund_ls/linear:ETHUSDT": 1572.525,
-        "fund_ls/linear:SOLUSDT": 59.905,
-        "fund_ls/linear:XRPUSDT": 0.80235,
-        "fund_ls/linear:BNBUSDT": 465.505,
-        "fund_ls/linear:DOGEUSDT": 0.049125,
-        "fund_ls/linear:ADAUSDT": 0.12675,
-        "fund_ls/linear:AVAXUSDT": 5.718500000000001,
-        "fund_ls/linear:LINKUSDT": 7.8045,
-        "fund_ls/linear:LTCUSDT": 41.864999999999995,
-        "fund_ls/linear:DOTUSDT": 0.53755,
-        "fund_ls/linear:NEARUSDT": 2.2195,
-        "fund_ls/linear:AAVEUSDT": 93.465,
-        "fund_ls/linear:UNIUSDT": 4.4025,
-        "fund_ls/linear:ATOMUSDT": 0.9435,
-        "fund_ls/linear:BCHUSDT": 184.595,
-        "fund_ls/linear:FILUSDT": 0.44045,
-        "fund_ls/linear:SUIUSDT": 0.56965,
-        "fund_ls/linear:APTUSDT": 0.34325
+        "brk_4h/linear:ETHUSDT": 1574.76,
+        "brk_4h/linear:XRPUSDT": 0.8052,
+        "gold_rot/linear:ETHUSDT": 1574.76,
+        "fund_ls/linear:BTCUSDT": 49354.0,
+        "fund_ls/linear:ETHUSDT": 1574.76,
+        "fund_ls/linear:SOLUSDT": 60.0,
+        "fund_ls/linear:XRPUSDT": 0.8052,
+        "fund_ls/linear:BNBUSDT": 466.18,
+        "fund_ls/linear:DOGEUSDT": 0.04931,
+        "fund_ls/linear:ADAUSDT": 0.1272,
+        "fund_ls/linear:AVAXUSDT": 5.719,
+        "fund_ls/linear:LINKUSDT": 7.82,
+        "fund_ls/linear:LTCUSDT": 41.9,
+        "fund_ls/linear:DOTUSDT": 0.5419,
+        "fund_ls/linear:NEARUSDT": 2.217,
+        "fund_ls/linear:AAVEUSDT": 94.3,
+        "fund_ls/linear:UNIUSDT": 4.449,
+        "fund_ls/linear:ATOMUSDT": 0.944,
+        "fund_ls/linear:BCHUSDT": 185.63,
+        "fund_ls/linear:FILUSDT": 0.4398,
+        "fund_ls/linear:SUIUSDT": 0.5697,
+        "fund_ls/linear:APTUSDT": 0.3443
       },
       "series": {},
       "adverse": {},
@@ -2938,7 +2938,7 @@
     },
     "martingale_grok": {
       "next_bar": 1798300800000,
-      "equity": 9991.323598449791,
+      "equity": 9962.519381949794,
       "peak": 10000.0,
       "paused": false,
       "prior_scale": 1.0,
@@ -3078,25 +3078,25 @@
         }
       },
       "marks": {
-        "martingale_grok/linear:BTCUSDT": 49234.25,
-        "martingale_grok/linear:ETHUSDT": 1572.525,
-        "martingale_grok/linear:SOLUSDT": 59.905,
-        "martingale_grok/linear:XRPUSDT": 0.80235,
-        "martingale_grok/linear:BNBUSDT": 465.505,
-        "martingale_grok/linear:DOGEUSDT": 0.049125,
-        "martingale_grok/linear:ADAUSDT": 0.12675,
-        "martingale_grok/linear:AVAXUSDT": 5.718500000000001,
-        "martingale_grok/linear:LINKUSDT": 7.8045,
-        "martingale_grok/linear:LTCUSDT": 41.864999999999995,
-        "martingale_grok/linear:DOTUSDT": 0.53755,
-        "martingale_grok/linear:NEARUSDT": 2.2195,
-        "martingale_grok/linear:AAVEUSDT": 93.465,
-        "martingale_grok/linear:UNIUSDT": 4.4025,
-        "martingale_grok/linear:ATOMUSDT": 0.9435,
-        "martingale_grok/linear:BCHUSDT": 184.595,
-        "martingale_grok/linear:FILUSDT": 0.44045,
-        "martingale_grok/linear:SUIUSDT": 0.56965,
-        "martingale_grok/linear:APTUSDT": 0.34325
+        "martingale_grok/linear:BTCUSDT": 49354.0,
+        "martingale_grok/linear:ETHUSDT": 1574.76,
+        "martingale_grok/linear:SOLUSDT": 60.0,
+        "martingale_grok/linear:XRPUSDT": 0.8052,
+        "martingale_grok/linear:BNBUSDT": 466.18,
+        "martingale_grok/linear:DOGEUSDT": 0.04931,
+        "martingale_grok/linear:ADAUSDT": 0.1272,
+        "martingale_grok/linear:AVAXUSDT": 5.719,
+        "martingale_grok/linear:LINKUSDT": 7.82,
+        "martingale_grok/linear:LTCUSDT": 41.9,
+        "martingale_grok/linear:DOTUSDT": 0.5419,
+        "martingale_grok/linear:NEARUSDT": 2.217,
+        "martingale_grok/linear:AAVEUSDT": 94.3,
+        "martingale_grok/linear:UNIUSDT": 4.449,
+        "martingale_grok/linear:ATOMUSDT": 0.944,
+        "martingale_grok/linear:BCHUSDT": 185.63,
+        "martingale_grok/linear:FILUSDT": 0.4398,
+        "martingale_grok/linear:SUIUSDT": 0.5697,
+        "martingale_grok/linear:APTUSDT": 0.3443
       },
       "series": {
         "martingale_grok/linear:BTCUSDT": {

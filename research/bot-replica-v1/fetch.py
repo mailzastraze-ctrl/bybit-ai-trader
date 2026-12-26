@@ -6,14 +6,16 @@ import argparse
 import gzip
 import hashlib
 import json
+import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
+from functools import lru_cache
 from itertools import pairwise
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import urlencode
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from spec import END, FOUR_HOURS, LINEAR, SPOT, WARMUP
 
@@ -21,13 +23,27 @@ API = "https://api.bytick.com/v5/market/"
 HOST = "https://api.bybit.com/v5/market/"
 
 
+@lru_cache(maxsize=1)
+def relay():
+    if not os.environ.get("LAB_SERVER") or not os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL"):
+        return None
+    from aitrader.research.labclient import LabClient
+
+    return LabClient(os.environ["LAB_SERVER"]).relay()
+
+
 def get(method, **params):
     query = method + "?" + urlencode(params)
+    proxy = relay()
+    sources = [(API, {}), (HOST, {})]
+    if proxy:
+        root, token = proxy
+        sources.insert(0, (root.rstrip('/') + '/' + API, {"x-lab-token": token}))
     last = None
     for attempt in range(4):
-        for base in (API, HOST):
+        for base, headers in sources:
             try:
-                with urlopen(base + query, timeout=14) as response:
+                with urlopen(Request(base + query, headers=headers), timeout=14) as response:
                     payload = json.load(response)
                 if payload["retCode"] == 0:
                     return payload
@@ -173,7 +189,8 @@ def main():
         for category, symbol in zip(("linear", "spot"), block, strict=True)
         if symbol
     ]
-    with ThreadPoolExecutor(max_workers=12) as pool:
+    using_relay = relay() is not None
+    with ThreadPoolExecutor(max_workers=6 if using_relay else 12) as pool:
         records = []
         for row in pool.map(acquire, jobs):
             records.append(row)
@@ -186,6 +203,8 @@ def main():
                 flush=True,
             )
     source = {"api": API, "warmup": WARMUP, "end": END, "instruments": records}
+    if any(row["error"] or row["missing_internal_bars"] for row in records):
+        raise SystemExit("Incomplete native history, refusing to certify the snapshot")
     (folder / "coverage.json").write_text(json.dumps(source, indent=2) + "\n")
 
 
