@@ -10,7 +10,8 @@ archive=Path('research/shadow-book/archive.json')
 full=json.loads((archive if archive.exists() else archive.with_name('state.json')).read_text())
 project=runpy.run_path('research/shadow-book/compact.py')['public_view']
 visible=project(full)
-assert all(row.get("quality", {}).get("status") == "live" for row in visible["strategies"])
+assert visible["strategies"] == full["strategies"]
+assert compact["coverage"] == full["coverage"]
 assert any(row.get("terminal") for row in full["strategies"])
 state=json.dumps(visible)
 validation=json.loads(Path('src/aitrader/data/stage2-validation.json').read_text())
@@ -102,9 +103,11 @@ with sync_playwright() as p:
   if width==390:
    page.locator('#auditCard').scroll_into_view_if_needed()
    page.screenshot(path='mobile-audit.png')
-  # The default shadow payload only lists qualified recipes; delistings stay in the archive.
+  # Current recipes stay visible regardless of promotion eligibility.
   section=page.locator('section:has(> #sbook)')
   if 'folded' in section.get_attribute('class'):section.locator('h2').click()
+  page.locator('.sb-q').fill('MNT')
+  assert page.locator('.sb-mobile-row').count()>0
   page.locator('.sb-q').fill('AIOZ')
   assert page.locator('.sb-mobile-row').count()==0
   page.locator('#shadowGlobalTable').wait_for(state='attached')

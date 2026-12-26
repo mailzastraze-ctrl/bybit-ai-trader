@@ -172,27 +172,26 @@ def wallet_accounting(state):
     }
 
 
-def visible_rows(state):
+def qualified_rows(state):
     return [r for r in state["strategies"] if r.get("fwd") and not r.get("error") and not r.get("terminal")
             and (r.get("quality") or {}).get("status") == "live"]
 
 
 def public_view(state):
-    rows = visible_rows(state)
-    coverage = {**state.get("coverage", {}), "current": len(rows),
-                "current_closed": sum(r["fwd"]["n"] for r in rows)}
+    rows = state["strategies"]
+    qualified = qualified_rows(state)
     pipeline = state.get("pipeline", {})
-    selected = {r["id"] + "|" + r["pair"] for r in rows}
+    selected = {r["id"] + "|" + r["pair"] for r in qualified}
     return {"schema": 2, "end": state["end"], "generated": state["generated"],
-            "archive": "archive.json", "quality": {"live": len(rows), "noise": len(state["strategies"]) - len(rows)},
-            "coverage": coverage, "groups": state.get("groups", {}),
+            "archive": "archive.json", "quality": {"live": len(qualified), "noise": len(rows) - len(qualified)},
+            "coverage": state.get("coverage", {}), "groups": state.get("groups", {}),
             "pipeline": {**pipeline, "nominated": [key for key in pipeline.get("nominated", []) if key in selected]},
             "strategies": rows}
 
 
 def build(state):
     view = public_view(state)
-    rows = view["strategies"]
+    rows = [r for r in view["strategies"] if r.get("fwd") and not r.get("error") and not r.get("terminal")]
     keys = ["all", "side:long", "side:short"]
     attribution = {}
     for row in rows:
@@ -213,7 +212,7 @@ def build(state):
                    for g, x in state.get("groups", {}).items()},
         "counts": state.get("pipeline", {}).get("counts", {}),
         "attribution": attribution,
-        "wallets": wallet_accounting({**state, "strategies": rows}),
+        "wallets": wallet_accounting(state),
         "dependence": {"method": "recipe-event/pair-entry-day-side-v1",
                        "all": dependence(rows), "long": dependence(rows, 1), "short": dependence(rows, -1)},
     }
@@ -270,14 +269,22 @@ def self_test():
     assert a["day_mean_ret_pct"] == .5 and a["largest_cluster_share_pct"] == 50
     assert dependence([r], 1)["raw_trades"] == 1
     assert dependence([])["day_mean_ret_pct"] is None
-    st = dict(end="now", generated="now", strategies=[r, {**r, "error": "stale"}, {**r, "terminal": {"complete": True}}])
-    st["strategies"].append({**r, "quality": {"status": "noise"}})
-    assert build(st)["dependence"]["all"]["raw_trades"] == 2
-    assert public_view(st)["strategies"] == [r]
-    assert public_view(st)["quality"] == {"live": 1, "noise": 3}
+    noise = {**r, "id": "noise", "quality": {"status": "noise"}}
+    st = dict(end="now", generated="now", coverage={"current": 2, "current_closed": 4},
+              pipeline={"nominated": ["x|X", "noise|X"]},
+              strategies=[r, {**r, "error": "stale"}, {**r, "terminal": {"complete": True}}, noise])
+    view = public_view(st)
+    assert view["strategies"] == st["strategies"]
+    assert view["quality"] == {"live": 1, "noise": 3}
+    assert view["pipeline"]["nominated"] == ["x|X"]
+    st["strategies"][0] = {**r, "quality": {"status": "noise"}}
+    data = build(st)
+    assert data["quality"]["live"] == 0 and data["coverage"] == st["coverage"]
+    assert public_view(st)["pipeline"]["nominated"] == []
+    assert data["dependence"]["all"]["raw_trades"] == 4
     invalid = {**r, "trade_history": [dict(dir=1, entry=2, exit=1, ret=2)]}
     assert dependence([invalid])["invalid"] == 1
-    print("compact: 7 assertions passed")
+    print("compact: coverage, candidate filtering and trade dependence checked")
 
 
 if __name__ == "__main__":
