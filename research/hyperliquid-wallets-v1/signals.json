@@ -1,0 +1,494 @@
+{
+  "start": 1756684800000,
+  "end": 1798243200000,
+  "cohorts": {
+    "g1": {
+      "id": "g1",
+      "address": "0xb8b9e3097c8b1dddf9c5ea9d48a7ebeaf09d67d2",
+      "pages": 5,
+      "fills": 9317,
+      "query_start": 1756684800000,
+      "tracked_fills": 9115,
+      "first_fill": 1756692582860,
+      "last_fill": 1761921828267,
+      "transitions": [
+        [
+          1756692582860,
+          "BTC",
+          1,
+          false
+        ],
+        [
+          1756759693941,
+          "ETH",
+          1,
+          false
+        ],
+        [
+          1757511928050,
+          "BTC",
+          0,
+          true
+        ],
+        [
+          1760131048541,
+          "ETH",
+          0,
+          true
+        ],
+        [
+          1760155977398,
+          "ETH",
+          1,
+          true
+        ],
+        [
+          1760209376496,
+          "ETH",
+          0,
+          true
+        ],
+        [
+          1760230958503,
+          "ETH",
+          -1,
+          true
+        ],
+        [
+          1760239792263,
+          "ETH",
+          0,
+          true
+        ],
+        [
+          1760278970555,
+          "ETH",
+          1,
+          true
+        ],
+        [
+          1760283410884,
+          "ETH",
+          0,
+          true
+        ],
+        [
+          1761045730816,
+          "SOL",
+          1,
+          true
+        ],
+        [
+          1761048038000,
+          "SOL",
+          0,
+          true
+        ],
+        [
+          1761151872237,
+          "SOL",
+          1,
+          true
+        ],
+        [
+          1761191633455,
+          "SOL",
+          0,
+          true
+        ],
+        [
+          1761306986471,
+          "SOL",
+          1,
+          true
+        ],
+        [
+          1761312899016,
+          "SOL",
+          0,
+          true
+        ],
+        [
+          1761316734666,
+          "SOL",
+          1,
+          true
+        ],
+        [
+          1761327336331,
+          "SOL",
+          0,
+          true
+        ],
+        [
+          1761399787245,
+          "SOL",
+          1,
+          true
+        ],
+        [
+          1761481798395,
+          "SOL",
+          0,
+          true
+        ],
+        [
+          1761567279777,
+          "SOL",
+          1,
+          true
+        ],
+        [
+          1761585657076,
+          "SOL",
+          0,
+          true
+        ],
+        [
+          1761585724188,
+          "SOL",
+          1,
+          true
+        ],
+        [
+          1761587486411,
+          "BTC",
+          1,
+          true
+        ],
+        [
+          1761587496484,
+          "BTC",
+          0,
+          true
+        ],
+        [
+          1761587510152,
+          "BTC",
+          1,
+          true
+        ],
+        [
+          1761587654252,
+          "BTC",
+          0,
+          true
+        ],
+        [
+          1761675086096,
+          "SOL",
+          0,
+          true
+        ],
+        [
+          1761679803912,
+          "SOL",
+          1,
+          true
+        ],
+        [
+          1761921828267,
+          "SOL",
+          0,
+          true
+        ]
+      ],
+      "gaps": {},
+      "fills_digest": "c39f0c5e0e720ac4e7ebb81f9309020124c7bb8bfe5951906e396d0b2e8e3eb5",
+      "calibration": {
+        "start": 1746057600000,
+        "end": 1756684800000,
+        "error": "Page budget reached before the requested end",
+        "transitions": []
+      }
+    },
+    "g2": {
+      "id": "g2",
+      "address": "0x020ca66c30bec2c4fe3861a94e4db4a498a35872",
+      "pages": 1,
+      "fills": 0,
+      "query_start": 1797638400000,
+      "tracked_fills": 0,
+      "first_fill": null,
+      "last_fill": null,
+      "transitions": [],
+      "gaps": {},
+      "fills_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "g3": {
+      "id": "g3",
+      "address": "0x49c3feafddaefc3bed06f4ff87ce86610c2c1076",
+      "pages": 1,
+      "fills": 588,
+      "query_start": 1756684800000,
+      "tracked_fills": 588,
+      "first_fill": 1785226032641,
+      "last_fill": 1785510040564,
+      "transitions": [
+        [
+          1785226032641,
+          "ETH",
+          1,
+          true
+        ],
+        [
+          1785287234442,
+          "ETH",
+          0,
+          true
+        ],
+        [
+          1785418982387,
+          "ETH",
+          1,
+          true
+        ],
+        [
+          1785510040564,
+          "ETH",
+          0,
+          true
+        ]
+      ],
+      "gaps": {},
+      "fills_digest": "a06cd6daaba1c178eee41ad8a178a6d65a9f519391aa38d5b7f1951e960b0431"
+    },
+    "g4": {
+      "id": "g4",
+      "address": "0x44a8d1f9a16ce315f6ee224887b0ac79a60fc770",
+      "pages": 3,
+      "fills": 4149,
+      "query_start": 1756684800000,
+      "tracked_fills": 1660,
+      "first_fill": 1756848951962,
+      "last_fill": 1773792000028,
+      "transitions": [
+        [
+          1761244997806,
+          "BTC",
+          1,
+          true
+        ],
+        [
+          1761245643923,
+          "BTC",
+          0,
+          true
+        ],
+        [
+          1761309363240,
+          "ETH",
+          1,
+          true
+        ],
+        [
+          1761321361820,
+          "ETH",
+          0,
+          true
+        ],
+        [
+          1762184549091,
+          "ETH",
+          -1,
+          true
+        ],
+        [
+          1762186402712,
+          "ETH",
+          0,
+          true
+        ],
+        [
+          1762186503174,
+          "ETH",
+          1,
+          true
+        ],
+        [
+          1762187107126,
+          "ETH",
+          0,
+          true
+        ],
+        [
+          1763478363839,
+          "ETH",
+          -1,
+          true
+        ],
+        [
+          1763478433721,
+          "ETH",
+          0,
+          true
+        ],
+        [
+          1763478713722,
+          "ETH",
+          -1,
+          true
+        ],
+        [
+          1763483316769,
+          "ETH",
+          0,
+          true
+        ]
+      ],
+      "gaps": {},
+      "fills_digest": "9e948f425e9e5ff1d7eb694f6c9a3368a469406b770820bd043ec944b9e0be07"
+    },
+    "g5": {
+      "id": "g5",
+      "address": "0x4ee79e19c9c398e364d135f01b25dccc0473047c",
+      "pages": 1,
+      "fills": 0,
+      "query_start": 1756684800000,
+      "tracked_fills": 0,
+      "first_fill": null,
+      "last_fill": null,
+      "transitions": [],
+      "gaps": {},
+      "fills_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "l1": {
+      "id": "l1",
+      "address": "0x87f9cd15f5050a9283b8896300f7c8cf69ece2cf",
+      "pnl_month_usdc": "22775562.7464319989",
+      "as_of": "Sat, 26 Dec 2026 11:01:16 GMT",
+      "leaderboard_rows": 48862,
+      "pages": 1,
+      "fills": 623,
+      "query_start": 1756684800000,
+      "tracked_fills": 623,
+      "first_fill": 1795781546030,
+      "last_fill": 1795790960218,
+      "transitions": [
+        [
+          1795781546030,
+          "BTC",
+          -1,
+          true
+        ],
+        [
+          1795781946797,
+          "BTC",
+          1,
+          true
+        ],
+        [
+          1795784303806,
+          "BTC",
+          -1,
+          true
+        ],
+        [
+          1795790062824,
+          "BTC",
+          1,
+          true
+        ],
+        [
+          1795790084356,
+          "BTC",
+          -1,
+          true
+        ],
+        [
+          1795790084962,
+          "BTC",
+          1,
+          true
+        ],
+        [
+          1795790085241,
+          "BTC",
+          -1,
+          true
+        ],
+        [
+          1795790086197,
+          "BTC",
+          1,
+          true
+        ],
+        [
+          1795790095518,
+          "BTC",
+          -1,
+          true
+        ],
+        [
+          1795790342806,
+          "BTC",
+          1,
+          true
+        ],
+        [
+          1795790345357,
+          "BTC",
+          -1,
+          true
+        ],
+        [
+          1795790347975,
+          "BTC",
+          1,
+          true
+        ],
+        [
+          1795790432682,
+          "BTC",
+          -1,
+          true
+        ],
+        [
+          1795790455832,
+          "BTC",
+          1,
+          true
+        ],
+        [
+          1795790618607,
+          "BTC",
+          -1,
+          true
+        ],
+        [
+          1795790814100,
+          "BTC",
+          1,
+          true
+        ],
+        [
+          1795790826266,
+          "BTC",
+          -1,
+          true
+        ],
+        [
+          1795790861621,
+          "BTC",
+          1,
+          true
+        ],
+        [
+          1795790949572,
+          "BTC",
+          -1,
+          true
+        ],
+        [
+          1795790960218,
+          "BTC",
+          0,
+          true
+        ]
+      ],
+      "gaps": {},
+      "fills_digest": "00abf6358281708435c7651b6dce4fcd45d42bbfdb89f4ccb0206aaa4d652a6b"
+    }
+  },
+  "errors": []
+}

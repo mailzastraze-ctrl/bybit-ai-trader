@@ -1,15 +1,16 @@
 'use strict';
 
 const fs = require('node:fs');
+const path = require('node:path');
 const {inv, prep, simulate, benchmark} = require('../shadow-book/shadow');
 const {pbo} = require('../../screener/auto/stats');
 const {entries, btcCloseAt} = require('./rules');
-const protocol = require('./protocol.json');
-
 const H = 3600000;
 const D = 24 * H;
-const [, , , windowsPath, metricsPath] = process.argv;
-if (!windowsPath || !metricsPath) throw Error('Usage: node evaluate.js WORK WINDOWS_JSON OUTPUT_JSON');
+const [, , work, windowsPath, metricsPath, ruleModule, protocolFile] = process.argv;
+if (!windowsPath || !metricsPath) throw Error('Usage: node evaluate.js WORK WINDOWS_JSON OUTPUT_JSON [RULES_JS [PROTOCOL_JSON]]');
+const experiment = ruleModule ? require(path.resolve(ruleModule)) : null;
+const protocol = protocolFile ? require(path.resolve(protocolFile)) : experiment?.protocol ?? require('./protocol.json');
 const folds = JSON.parse(fs.readFileSync(windowsPath));
 const first = folds[0].test_start;
 const end = folds.at(-1).test_end;
@@ -30,7 +31,7 @@ function dailyReturns(equity) {
 
 function run(item, start, stop, cost = 1) {
   if (item.first > start || item.meta.end < stop) throw Error('Insufficient historical coverage: ' + item.c.id);
-  const sim = simulate([item], {start, end:stop, capital, cm:cost});
+  const sim = simulate([item], {start, end:stop, capital, cm:cost, shares:protocol.shares ?? 1});
   const trades = sim.trades.filter(t => t.reason !== 'end');
   let peak = sim.eq[0];
   let drawdown = 0;
@@ -39,28 +40,29 @@ function run(item, start, stop, cost = 1) {
     peak = Math.max(peak, sim.eq[i]);
   }
   const seconds = t => new Date(t).toISOString();
-  return {start, end:stop, final_value:sim.eq.at(-1), drawdown, entries:sim.audit.entries,
+  return {start, end:stop, final_value:sim.eq.at(-1), drawdown, entries:sim.audit.entries, audit:sim.audit,
     unclosed:sim.trades.length - trades.length, liquidations:sim.liqs, returns:dailyReturns(sampleEquity(sim)),
     trades:trades.map(t => ({
       pair:t.coin, open_date:seconds(t.entry), close_date:seconds(Math.min(t.exit, stop - 1)),
       profit_abs:t.pnl, profit_ratio:t.ret / 100, exit_reason:t.reason, is_short:t.dir === -1,
-      risk:t.qty * t.entryPrice * t.dist,
+      risk:t.qty * t.entryPrice * t.dist, nominal:t.qty * t.entryPrice,
     }))};
 }
 
 function candidate(recipe, lookback) {
+  if (experiment) return experiment.prepare({prep, recipe, lookback, benchmark, work});
   return prep(recipe.pair, {...recipe, strategy:'structural_shadow_v1', timeframe:protocol.timeframe,
     exits:protocol.exits, params:{lookback}}, (data, interval) => entries(data, interval, benchmark, recipe.id, lookback));
 }
 
 const tests = [];
 for (const recipe of protocol.recipes) {
-  const variants = protocol.diagnostic_lookbacks.map(lookback => {
+  const variants = (recipe.variants ?? protocol.diagnostic_lookbacks).map(lookback => {
     const item = candidate(recipe, lookback);
     return {lookback, item, train:run(item, folds[0].train_start, folds[0].train_end),
       test:run(item, first, end), final_fold:run(item, last.test_start, last.test_end)};
   });
-  const base = variants.find(row => row.lookback === protocol.entry_lookback);
+  const base = variants.find(row => row.lookback === (recipe.anchor ?? protocol.entry_lookback));
   const slices = folds.map((fold, i) => ({
     train:i === 0 ? base.train : run(base.item, fold.train_start, fold.train_end),
     test:fold === last ? base.final_fold : run(base.item, fold.test_start, fold.test_end),
