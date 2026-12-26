@@ -57,6 +57,8 @@ Atlas SOL: самостоятельная запись на native 15m и сиг
 
 Проспективная проверка режима: 3689 рецептов; закрытых сделок контроль 814, фильтр 529; отклонено входов 395; средняя разница доходности в п.п. 0,1. Не считать копии независимыми наблюдениями.
 
+[Полный архив рецептов и закрытий](archive.json). В таблице ниже только рецепты, прошедшие фильтр.
+
 Отдельная теневая книга [new-feature](new-feature/RESULT.md), заморозка 2026-12-26T00:00:00+00:00, рецептов 80, закрытых форвардных сделок 0.
 
 ## Рецепты с подтверждёнными сделками
@@ -71,4 +73,4 @@ Atlas SOL: самостоятельная запись на native 15m и сиг
 - AIOZ: 5 рецептов, завершение торгов 2026-12-19T09:00:00Z, 0 проверены до окончания торгов; 4 закрытых сделок. [Объявление Bybit](https://announcements.bybit.com/en/article/delisting-of-aiozusdt-perpetual-contract--artad578c8a2a09/).
 - PNUT: 6 рецептов, завершение торгов 2026-12-17T09:00:00Z, 0 проверены до окончания торгов; 1 закрытых сделок. [Объявление Bybit](https://announcements.bybit.com/en/article/delisting-of-pnutusdt-perpetual-contract--arteeba965f7836/).
 
-Не посчитано (33): AIOZ singlerev-mw-macd-6h-813@AIOZ: terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; AIOZ singlerev-mw-macd-12h-472@AIOZ: terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; AIOZ singlerev-mw-rsi_revert-4h-924@AIOZ: terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; AIOZ mw-macd-4h-277: terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; AIOZ mw-macd-6h-170: terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid; BOBA singlerev-mw-rsi_revert-2h-221@BOBA: no continuous usable timeframe; BOBA uni-fe7197f512: no continuous usable timeframe; BOBA uni-3e19bde047: no continuous usable timeframe; BOBA mw-bb_revert-4h-65: no continuous usable timeframe; BOBA singlerev-mw-bb_revert-6h-53@BOBA: no continuous usable timeframe; BOBA mw-zscore-4h-926: no continuous usable timeframe; BOBA uni-a675331423: no continuous usable timeframe
+Не посчитано 33. Строки и причины доступны в [архиве](archive.json).
