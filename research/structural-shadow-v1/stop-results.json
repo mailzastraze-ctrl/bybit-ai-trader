@@ -1,0 +1,2659 @@
+{
+  "run": 51906934209,
+  "end": "2026-12-26T06:00:00Z",
+  "parity": {
+    "recipes": 3689,
+    "trades": 2776
+  },
+  "excluded": [
+    {
+      "id": "singlerev-mw-macd-6h-813@AIOZ",
+      "pair": "AIOZ/USDT:USDT",
+      "group": "D",
+      "error": "terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid"
+    },
+    {
+      "id": "singlerev-mw-macd-12h-472@AIOZ",
+      "pair": "AIOZ/USDT:USDT",
+      "group": "D",
+      "error": "terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid"
+    },
+    {
+      "id": "singlerev-mw-rsi_revert-4h-924@AIOZ",
+      "pair": "AIOZ/USDT:USDT",
+      "group": "D",
+      "error": "terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid"
+    },
+    {
+      "id": "mw-macd-4h-277",
+      "pair": "AIOZ/USDT:USDT",
+      "group": "D",
+      "error": "terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid"
+    },
+    {
+      "id": "mw-macd-6h-170",
+      "pair": "AIOZ/USDT:USDT",
+      "group": "D",
+      "error": "terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid"
+    },
+    {
+      "id": "singlerev-mw-rsi_revert-2h-221@BOBA",
+      "pair": "BOBA/USDT:USDT",
+      "group": "B",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "uni-fe7197f512",
+      "pair": "BOBA/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "uni-3e19bde047",
+      "pair": "BOBA/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "mw-bb_revert-4h-65",
+      "pair": "BOBA/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "singlerev-mw-bb_revert-6h-53@BOBA",
+      "pair": "BOBA/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "mw-zscore-4h-926",
+      "pair": "BOBA/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "uni-a675331423",
+      "pair": "BOBA/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "singlerev-mw-zscore-6h-674@BOBA",
+      "pair": "BOBA/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "uni-96c116f532",
+      "pair": "BOBA/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "uni-eb499f059e",
+      "pair": "BOBA/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "uni-a34e94dd73",
+      "pair": "BOBA/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "uni-76faef610f",
+      "pair": "BOBA/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "uni-9de8cd1006",
+      "pair": "BOBA/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "uni-ab86fd223f",
+      "pair": "MOVR/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "singlerev-mw-zscore-4h-124@MOVR",
+      "pair": "MOVR/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "uni-e4f743b744",
+      "pair": "MOVR/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "singlerev-mw-macd-12h-324@MOVR",
+      "pair": "MOVR/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "singlerev-mw-rsi_revert-2h-276@MOVR",
+      "pair": "MOVR/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "mw-zscore-4h-456",
+      "pair": "MOVR/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "uni-c43c6229bb",
+      "pair": "MOVR/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "mw-macd-6h-233",
+      "pair": "MOVR/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "mw-zscore-6h-656",
+      "pair": "MOVR/USDT:USDT",
+      "group": "D",
+      "error": "no continuous usable timeframe"
+    },
+    {
+      "id": "single1h-reverse-mw-rsi_revert-1h-879@PNUT",
+      "pair": "PNUT/USDT:USDT",
+      "group": "D",
+      "error": "terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid"
+    },
+    {
+      "id": "singlerev-mw-rsi_revert-2h-4@PNUT",
+      "pair": "PNUT/USDT:USDT",
+      "group": "D",
+      "error": "terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid"
+    },
+    {
+      "id": "single1h-reverse-mw-zscore-1h-1448@PNUT",
+      "pair": "PNUT/USDT:USDT",
+      "group": "D",
+      "error": "terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid"
+    },
+    {
+      "id": "singlerev-mw-supertrend-2h-250@PNUT",
+      "pair": "PNUT/USDT:USDT",
+      "group": "D",
+      "error": "terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid"
+    },
+    {
+      "id": "single1h-reverse-mw-ema_cross-1h-344@PNUT",
+      "pair": "PNUT/USDT:USDT",
+      "group": "D",
+      "error": "terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid"
+    },
+    {
+      "id": "singlerev-mw-ema_cross-2h-406@PNUT",
+      "pair": "PNUT/USDT:USDT",
+      "group": "D",
+      "error": "terminal archive incomplete: bybit /v5/market/risk-limit: 10001 params error: symbol is closed or invalid"
+    }
+  ],
+  "all": {
+    "baseline": {
+      "recipes": 3689,
+      "all": {
+        "n": 2776,
+        "wins": 923,
+        "grossProfit": 33584.93323946822,
+        "grossLoss": 60509.602369672844,
+        "net": -26924.669130204624,
+        "pf": 0.5550347700896617
+      },
+      "stops": {
+        "n": 1307,
+        "wins": 165,
+        "grossProfit": 4497.598483353414,
+        "grossLoss": 44085.02239033813,
+        "net": -39587.42390698471,
+        "pf": 0.10202100939250353
+      },
+      "long": {
+        "n": 853,
+        "wins": 318,
+        "grossProfit": 15341.815612222466,
+        "grossLoss": 16251.155769794368,
+        "net": -909.3401575719017,
+        "pf": 0.9440445854772944
+      },
+      "short": {
+        "n": 1923,
+        "wins": 605,
+        "grossProfit": 18243.117627245836,
+        "grossLoss": 44258.4465998785,
+        "net": -26015.328972632666,
+        "pf": 0.4121951633814441
+      },
+      "exits": {
+        "signal/time": {
+          "n": 1285,
+          "wins": 574,
+          "grossProfit": 15769.781206025866,
+          "grossLoss": 16424.579979334747,
+          "net": -654.7987733088812,
+          "pf": 0.9601329973653668
+        },
+        "stop": {
+          "n": 1307,
+          "wins": 165,
+          "grossProfit": 4497.598483353414,
+          "grossLoss": 44085.02239033813,
+          "net": -39587.42390698471,
+          "pf": 0.10202100939250353
+        },
+        "tp": {
+          "n": 184,
+          "wins": 184,
+          "grossProfit": 13317.55355008903,
+          "grossLoss": 0,
+          "net": 13317.55355008903,
+          "pf": null
+        }
+      },
+      "stopTriggers": {
+        "stop_level": {
+          "n": 1307,
+          "wins": 165,
+          "grossProfit": 4497.598483353414,
+          "grossLoss": 44085.02239033813,
+          "net": -39587.42390698471,
+          "pf": 0.10202100939250353
+        }
+      },
+      "open": 331,
+      "liqs": 0,
+      "markedNet": -26094.56709568899,
+      "meanDd": 0.030033154557406922,
+      "p95Dd": 0.11614139638180314,
+      "ddOver10": 277,
+      "tradeP05Pct": -6.796231712124029
+    },
+    "close_confirmed": {
+      "recipes": 3689,
+      "all": {
+        "n": 2699,
+        "wins": 933,
+        "grossProfit": 35349.532036016724,
+        "grossLoss": 61305.20578270783,
+        "net": -25955.673746691107,
+        "pf": 0.5766155024633758
+      },
+      "stops": {
+        "n": 1090,
+        "wins": 125,
+        "grossProfit": 3343.9595577101586,
+        "grossLoss": 41940.67168750446,
+        "net": -38596.7121297943,
+        "pf": 0.07973071062441847
+      },
+      "long": {
+        "n": 819,
+        "wins": 326,
+        "grossProfit": 15980.16474787133,
+        "grossLoss": 16052.291121671507,
+        "net": -72.12637380017804,
+        "pf": 0.9955067863363877
+      },
+      "short": {
+        "n": 1880,
+        "wins": 607,
+        "grossProfit": 19369.36728814541,
+        "grossLoss": 45252.914661036295,
+        "net": -25883.547372890884,
+        "pf": 0.42802474565959486
+      },
+      "exits": {
+        "signal/time": {
+          "n": 1406,
+          "wins": 605,
+          "grossProfit": 16923.8255117464,
+          "grossLoss": 19364.534095203355,
+          "net": -2440.7085834569552,
+          "pf": 0.8739598602549635
+        },
+        "stop": {
+          "n": 1090,
+          "wins": 125,
+          "grossProfit": 3343.9595577101586,
+          "grossLoss": 41940.67168750446,
+          "net": -38596.7121297943,
+          "pf": 0.07973071062441847
+        },
+        "tp": {
+          "n": 203,
+          "wins": 203,
+          "grossProfit": 15081.746966560182,
+          "grossLoss": 0,
+          "net": 15081.746966560182,
+          "pf": null
+        }
+      },
+      "stopTriggers": {
+        "confirmed_close": {
+          "n": 1047,
+          "wins": 125,
+          "grossProfit": 3343.9595577101586,
+          "grossLoss": 38844.11824353718,
+          "net": -35500.158685827024,
+          "pf": 0.0860866383102034
+        },
+        "emergency": {
+          "n": 43,
+          "wins": 0,
+          "grossProfit": 0,
+          "grossLoss": 3096.5534439673183,
+          "net": -3096.5534439673183,
+          "pf": 0
+        }
+      },
+      "open": 385,
+      "liqs": 0,
+      "markedNet": -25423.1992871231,
+      "meanDd": 0.03313046696977333,
+      "p95Dd": 0.13018399096512107,
+      "ddOver10": 367,
+      "tradeP05Pct": -7.1962098072955465
+    },
+    "earned_trail": {
+      "recipes": 3689,
+      "all": {
+        "n": 2642,
+        "wins": 922,
+        "grossProfit": 35794.085231478515,
+        "grossLoss": 62799.44682358958,
+        "net": -27005.36159211106,
+        "pf": 0.5699745306997364
+      },
+      "stops": {
+        "n": 981,
+        "wins": 109,
+        "grossProfit": 4080.528576400349,
+        "grossLoss": 41437.01475551381,
+        "net": -37356.48617911346,
+        "pf": 0.0984754476275918
+      },
+      "long": {
+        "n": 779,
+        "wins": 324,
+        "grossProfit": 17062.343273308965,
+        "grossLoss": 15103.882137358065,
+        "net": 1958.4611359509,
+        "pf": 1.1296660764524127
+      },
+      "short": {
+        "n": 1863,
+        "wins": 598,
+        "grossProfit": 18731.741958169623,
+        "grossLoss": 47695.5646862315,
+        "net": -28963.822728061874,
+        "pf": 0.39273551076284885
+      },
+      "exits": {
+        "signal/time": {
+          "n": 1467,
+          "wins": 619,
+          "grossProfit": 17328.62540643693,
+          "grossLoss": 21362.432068075697,
+          "net": -4033.806661638766,
+          "pf": 0.8111728735387325
+        },
+        "stop": {
+          "n": 981,
+          "wins": 109,
+          "grossProfit": 4080.528576400349,
+          "grossLoss": 41437.01475551381,
+          "net": -37356.48617911346,
+          "pf": 0.0984754476275918
+        },
+        "tp": {
+          "n": 194,
+          "wins": 194,
+          "grossProfit": 14384.931248641315,
+          "grossLoss": 0,
+          "net": 14384.931248641315,
+          "pf": null
+        }
+      },
+      "stopTriggers": {
+        "stop_level": {
+          "n": 981,
+          "wins": 109,
+          "grossProfit": 4080.528576400349,
+          "grossLoss": 41437.01475551381,
+          "net": -37356.48617911346,
+          "pf": 0.0984754476275918
+        }
+      },
+      "open": 420,
+      "liqs": 0,
+      "markedNet": -26660.722254057288,
+      "meanDd": 0.03291022057422263,
+      "p95Dd": 0.12763834162032964,
+      "ddOver10": 367,
+      "tradeP05Pct": -7.519181387404297
+    },
+    "profit_guard": {
+      "recipes": 3689,
+      "all": {
+        "n": 2792,
+        "wins": 1016,
+        "grossProfit": 32882.96936814482,
+        "grossLoss": 59070.73421065285,
+        "net": -26187.764842508033,
+        "pf": 0.5566710793009694
+      },
+      "stops": {
+        "n": 1384,
+        "wins": 303,
+        "grossProfit": 5779.588351600556,
+        "grossLoss": 42929.965053540494,
+        "net": -37150.37670193994,
+        "pf": 0.13462830320016544
+      },
+      "long": {
+        "n": 863,
+        "wins": 342,
+        "grossProfit": 15033.302179774613,
+        "grossLoss": 16015.528223575167,
+        "net": -982.2260438005542,
+        "pf": 0.9386703935025572
+      },
+      "short": {
+        "n": 1929,
+        "wins": 674,
+        "grossProfit": 17849.667188370313,
+        "grossLoss": 43055.2059870777,
+        "net": -25205.53879870739,
+        "pf": 0.41457628129168844
+      },
+      "exits": {
+        "signal/time": {
+          "n": 1244,
+          "wins": 549,
+          "grossProfit": 15244.688409944278,
+          "grossLoss": 16140.76915711237,
+          "net": -896.0807471680928,
+          "pf": 0.9444833924303268
+        },
+        "stop": {
+          "n": 1384,
+          "wins": 303,
+          "grossProfit": 5779.588351600556,
+          "grossLoss": 42929.965053540494,
+          "net": -37150.37670193994,
+          "pf": 0.13462830320016544
+        },
+        "tp": {
+          "n": 164,
+          "wins": 164,
+          "grossProfit": 11858.692606600089,
+          "grossLoss": 0,
+          "net": 11858.692606600089,
+          "pf": null
+        }
+      },
+      "stopTriggers": {
+        "stop_level": {
+          "n": 1384,
+          "wins": 303,
+          "grossProfit": 5779.588351600556,
+          "grossLoss": 42929.965053540494,
+          "net": -37150.37670193994,
+          "pf": 0.13462830320016544
+        }
+      },
+      "open": 318,
+      "liqs": 0,
+      "markedNet": -25726.784973283102,
+      "meanDd": 0.02937052528715197,
+      "p95Dd": 0.11284739264510069,
+      "ddOver10": 258,
+      "tradeP05Pct": -6.770699005165532
+    }
+  },
+  "trailSubset": {
+    "baseline": {
+      "recipes": 2387,
+      "all": {
+        "n": 1792,
+        "wins": 609,
+        "grossProfit": 22134.740197960888,
+        "grossLoss": 38025.40684829181,
+        "net": -15890.66665033092,
+        "pf": 0.5821039676517027
+      },
+      "stops": {
+        "n": 960,
+        "wins": 164,
+        "grossProfit": 4438.997584451448,
+        "grossLoss": 29121.65367964397,
+        "net": -24682.65609519252,
+        "pf": 0.15242944762969649
+      },
+      "long": {
+        "n": 556,
+        "wins": 216,
+        "grossProfit": 10215.945446431466,
+        "grossLoss": 10071.072035772098,
+        "net": 144.87341065936744,
+        "pf": 1.0143851032089515
+      },
+      "short": {
+        "n": 1236,
+        "wins": 393,
+        "grossProfit": 11918.79475152943,
+        "grossLoss": 27954.334812519715,
+        "net": -16035.540060990284,
+        "pf": 0.42636660222698064
+      },
+      "exits": {
+        "signal/time": {
+          "n": 725,
+          "wins": 338,
+          "grossProfit": 9835.721248887912,
+          "grossLoss": 8903.753168647856,
+          "net": 931.9680802400562,
+          "pf": 1.1046713742606578
+        },
+        "stop": {
+          "n": 960,
+          "wins": 164,
+          "grossProfit": 4438.997584451448,
+          "grossLoss": 29121.65367964397,
+          "net": -24682.65609519252,
+          "pf": 0.15242944762969649
+        },
+        "tp": {
+          "n": 107,
+          "wins": 107,
+          "grossProfit": 7860.021364621539,
+          "grossLoss": 0,
+          "net": 7860.021364621539,
+          "pf": null
+        }
+      },
+      "stopTriggers": {
+        "stop_level": {
+          "n": 960,
+          "wins": 164,
+          "grossProfit": 4438.997584451448,
+          "grossLoss": 29121.65367964397,
+          "net": -24682.65609519252,
+          "pf": 0.15242944762969649
+        }
+      },
+      "open": 183,
+      "liqs": 0,
+      "markedNet": -15143.890476977538,
+      "meanDd": 0.028644454295968066,
+      "p95Dd": 0.11220689611338715,
+      "ddOver10": 165,
+      "tradeP05Pct": -6.7977783726752925
+    },
+    "close_confirmed": {
+      "recipes": 2387,
+      "all": {
+        "n": 1740,
+        "wins": 604,
+        "grossProfit": 22985.20543309953,
+        "grossLoss": 39608.23527979586,
+        "net": -16623.02984669633,
+        "pf": 0.5803137976415796
+      },
+      "stops": {
+        "n": 817,
+        "wins": 124,
+        "grossProfit": 3291.241383341903,
+        "grossLoss": 28845.6383265002,
+        "net": -25554.396943158295,
+        "pf": 0.11409840704819045
+      },
+      "long": {
+        "n": 533,
+        "wins": 223,
+        "grossProfit": 10811.350235616037,
+        "grossLoss": 9881.48208766983,
+        "net": 929.8681479462066,
+        "pf": 1.094102093157311
+      },
+      "short": {
+        "n": 1207,
+        "wins": 381,
+        "grossProfit": 12173.855197483492,
+        "grossLoss": 29726.75319212604,
+        "net": -17552.89799464255,
+        "pf": 0.40952522190375223
+      },
+      "exits": {
+        "signal/time": {
+          "n": 804,
+          "wins": 361,
+          "grossProfit": 10846.86617889852,
+          "grossLoss": 10762.596953295688,
+          "net": 84.26922560283128,
+          "pf": 1.0078298226690563
+        },
+        "stop": {
+          "n": 817,
+          "wins": 124,
+          "grossProfit": 3291.241383341903,
+          "grossLoss": 28845.6383265002,
+          "net": -25554.396943158295,
+          "pf": 0.11409840704819045
+        },
+        "tp": {
+          "n": 119,
+          "wins": 119,
+          "grossProfit": 8847.097870859112,
+          "grossLoss": 0,
+          "net": 8847.097870859112,
+          "pf": null
+        }
+      },
+      "stopTriggers": {
+        "confirmed_close": {
+          "n": 790,
+          "wins": 124,
+          "grossProfit": 3291.241383341903,
+          "grossLoss": 26786.48201650515,
+          "net": -23495.240633163245,
+          "pf": 0.12286948996564476
+        },
+        "emergency": {
+          "n": 27,
+          "wins": 0,
+          "grossProfit": 0,
+          "grossLoss": 2059.1563099950463,
+          "net": -2059.1563099950463,
+          "pf": 0
+        }
+      },
+      "open": 220,
+      "liqs": 0,
+      "markedNet": -15916.404712276055,
+      "meanDd": 0.03243640935369149,
+      "p95Dd": 0.12959127953053642,
+      "ddOver10": 233,
+      "tradeP05Pct": -7.336239920907155
+    },
+    "earned_trail": {
+      "recipes": 2387,
+      "all": {
+        "n": 1658,
+        "wins": 608,
+        "grossProfit": 24343.892189971168,
+        "grossLoss": 40315.25130220844,
+        "net": -15971.35911223727,
+        "pf": 0.6038382846106091
+      },
+      "stops": {
+        "n": 634,
+        "wins": 108,
+        "grossProfit": 4021.927677498384,
+        "grossLoss": 26473.64604481965,
+        "net": -22451.718367321264,
+        "pf": 0.15192194043424528
+      },
+      "long": {
+        "n": 482,
+        "wins": 222,
+        "grossProfit": 11936.473107517968,
+        "grossLoss": 8923.798403335793,
+        "net": 3012.6747041821745,
+        "pf": 1.3376000407019515
+      },
+      "short": {
+        "n": 1176,
+        "wins": 386,
+        "grossProfit": 12407.419082453225,
+        "grossLoss": 31391.452898872667,
+        "net": -18984.03381641944,
+        "pf": 0.3952483219691562
+      },
+      "exits": {
+        "signal/time": {
+          "n": 907,
+          "wins": 383,
+          "grossProfit": 11394.56544929897,
+          "grossLoss": 13841.605257388803,
+          "net": -2447.039808089832,
+          "pf": 0.8232112704714235
+        },
+        "stop": {
+          "n": 634,
+          "wins": 108,
+          "grossProfit": 4021.927677498384,
+          "grossLoss": 26473.64604481965,
+          "net": -22451.718367321264,
+          "pf": 0.15192194043424528
+        },
+        "tp": {
+          "n": 117,
+          "wins": 117,
+          "grossProfit": 8927.399063173827,
+          "grossLoss": 0,
+          "net": 8927.399063173827,
+          "pf": null
+        }
+      },
+      "stopTriggers": {
+        "stop_level": {
+          "n": 634,
+          "wins": 108,
+          "grossProfit": 4021.927677498384,
+          "grossLoss": 26473.64604481965,
+          "net": -22451.718367321264,
+          "pf": 0.15192194043424528
+        }
+      },
+      "open": 272,
+      "liqs": 0,
+      "markedNet": -15710.045635345847,
+      "meanDd": 0.033090829049228686,
+      "p95Dd": 0.13269422908582332,
+      "ddOver10": 255,
+      "tradeP05Pct": -8.057763884742648
+    },
+    "profit_guard": {
+      "recipes": 2387,
+      "all": {
+        "n": 1794,
+        "wins": 646,
+        "grossProfit": 21934.64218105189,
+        "grossLoss": 37703.59362465577,
+        "net": -15768.951443603877,
+        "pf": 0.5817652927043013
+      },
+      "stops": {
+        "n": 984,
+        "wins": 219,
+        "grossProfit": 5028.530811682602,
+        "grossLoss": 28828.552650288075,
+        "net": -23800.021838605473,
+        "pf": 0.1744288335485463
+      },
+      "long": {
+        "n": 557,
+        "wins": 224,
+        "grossProfit": 10005.613703295568,
+        "grossLoss": 10002.829596512685,
+        "net": 2.7841067828831,
+        "pf": 1.0002783319215849
+      },
+      "short": {
+        "n": 1237,
+        "wins": 422,
+        "grossProfit": 11929.028477756334,
+        "grossLoss": 27700.76402814311,
+        "net": -15771.735550386775,
+        "pf": 0.4306389695835398
+      },
+      "exits": {
+        "signal/time": {
+          "n": 711,
+          "wins": 328,
+          "grossProfit": 9585.308935120005,
+          "grossLoss": 8875.040974367734,
+          "net": 710.2679607522714,
+          "pf": 1.080029823276717
+        },
+        "stop": {
+          "n": 984,
+          "wins": 219,
+          "grossProfit": 5028.530811682602,
+          "grossLoss": 28828.552650288075,
+          "net": -23800.021838605473,
+          "pf": 0.1744288335485463
+        },
+        "tp": {
+          "n": 99,
+          "wins": 99,
+          "grossProfit": 7320.802434249306,
+          "grossLoss": 0,
+          "net": 7320.802434249306,
+          "pf": null
+        }
+      },
+      "stopTriggers": {
+        "stop_level": {
+          "n": 984,
+          "wins": 219,
+          "grossProfit": 5028.530811682602,
+          "grossLoss": 28828.552650288075,
+          "net": -23800.021838605473,
+          "pf": 0.1744288335485463
+        }
+      },
+      "open": 182,
+      "liqs": 0,
+      "markedNet": -15033.110235326805,
+      "meanDd": 0.02831840729086436,
+      "p95Dd": 0.11131777758099248,
+      "ddOver10": 157,
+      "tradeP05Pct": -6.795398029859749
+    }
+  },
+  "stopAttribution": {
+    "stopBeforeEntry": 1133,
+    "gross_price": {
+      "n": 1307,
+      "wins": 173,
+      "grossProfit": 4635.8021815225375,
+      "grossLoss": 43043.989566156226,
+      "net": -38408.18738463369,
+      "pf": 0.1076991753842326
+    },
+    "at_reference": {
+      "n": 1307,
+      "wins": 174,
+      "grossProfit": 4748.001886573169,
+      "grossLoss": 42808.63433588237,
+      "net": -38060.6324493092,
+      "pf": 0.11091224843380193
+    },
+    "adverse_fill": 347.55493532449583,
+    "average_adverse_bps": 2.6394777142072012,
+    "funding": 256.77822848920357,
+    "fees": 1436.014750840227,
+    "by_side": {
+      "long": {
+        "n": 421,
+        "wins": 66,
+        "grossProfit": 2051.4489406028442,
+        "grossLoss": 12299.176139420433,
+        "net": -10247.727198817589,
+        "pf": 0.1667956387767867
+      },
+      "short": {
+        "n": 886,
+        "wins": 99,
+        "grossProfit": 2446.149542750565,
+        "grossLoss": 31785.84625091772,
+        "net": -29339.696708167154,
+        "pf": 0.07695719420023119
+      }
+    },
+    "by_market": {
+      "1000000BABYDOGE/USDT:USDT": {
+        "n": 5,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 136.32668779604725,
+        "net": -136.32668779604725,
+        "pf": 0
+      },
+      "1000000MOG/USDT:USDT": {
+        "n": 2,
+        "wins": 2,
+        "grossProfit": 157.75272640844156,
+        "grossLoss": 0,
+        "net": 157.75272640844156,
+        "pf": null
+      },
+      "10000SATS/USDT:USDT": {
+        "n": 5,
+        "wins": 2,
+        "grossProfit": 28.46811530244731,
+        "grossLoss": 55.01234225229489,
+        "net": -26.544226949847584,
+        "pf": 0.5174859701826227
+      },
+      "1000BONK/USDT:USDT": {
+        "n": 15,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 439.79458450148786,
+        "net": -439.79458450148786,
+        "pf": 0
+      },
+      "1000BTT/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 25.097425988468597,
+        "net": -25.097425988468597,
+        "pf": 0
+      },
+      "1000CAT/USDT:USDT": {
+        "n": 13,
+        "wins": 4,
+        "grossProfit": 58.62193054103717,
+        "grossLoss": 190.2602063927224,
+        "net": -131.63827585168525,
+        "pf": 0.3081145114498283
+      },
+      "1000FLOKI/USDT:USDT": {
+        "n": 4,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 228.98883808212884,
+        "net": -228.98883808212884,
+        "pf": 0
+      },
+      "1000LUNC/USDT:USDT": {
+        "n": 5,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 132.99857159091334,
+        "net": -132.99857159091334,
+        "pf": 0
+      },
+      "1000NEIROCTO/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 30.58660499428575,
+        "net": -30.58660499428575,
+        "pf": 0
+      },
+      "1000PEPE/USDT:USDT": {
+        "n": 11,
+        "wins": 2,
+        "grossProfit": 52.249538695516705,
+        "grossLoss": 416.2333127765243,
+        "net": -363.9837740810076,
+        "pf": 0.1255294496900816
+      },
+      "1000RATS/USDT:USDT": {
+        "n": 4,
+        "wins": 1,
+        "grossProfit": 16.03193479807274,
+        "grossLoss": 62.69977342451757,
+        "net": -46.66783862644483,
+        "pf": 0.2556936639870496
+      },
+      "1000TURBO/USDT:USDT": {
+        "n": 3,
+        "wins": 1,
+        "grossProfit": 22.930174153533095,
+        "grossLoss": 21.234872255920326,
+        "net": 1.6953018976127687,
+        "pf": 1.0798357474055496
+      },
+      "AAVE/USDT:USDT": {
+        "n": 6,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 128.34969655003604,
+        "net": -128.34969655003604,
+        "pf": 0
+      },
+      "ACH/USDT:USDT": {
+        "n": 4,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 84.54533862495234,
+        "net": -84.54533862495234,
+        "pf": 0
+      },
+      "ACT/USDT:USDT": {
+        "n": 1,
+        "wins": 1,
+        "grossProfit": 47.01229005494808,
+        "grossLoss": 0,
+        "net": 47.01229005494808,
+        "pf": null
+      },
+      "AERO/USDT:USDT": {
+        "n": 6,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 225.31087447124912,
+        "net": -225.31087447124912,
+        "pf": 0
+      },
+      "AEVO/USDT:USDT": {
+        "n": 10,
+        "wins": 1,
+        "grossProfit": 11.118160646605078,
+        "grossLoss": 291.7489214596556,
+        "net": -280.63076081305053,
+        "pf": 0.03810866066266692
+      },
+      "AKT/USDT:USDT": {
+        "n": 5,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 172.98214014379496,
+        "net": -172.98214014379496,
+        "pf": 0
+      },
+      "ALGO/USDT:USDT": {
+        "n": 14,
+        "wins": 3,
+        "grossProfit": 195.721792523361,
+        "grossLoss": 538.4055438734997,
+        "net": -342.6837513501387,
+        "pf": 0.363521131515961
+      },
+      "ALICE/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 55.8274754663171,
+        "net": -55.8274754663171,
+        "pf": 0
+      },
+      "ALPINE/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 29.89650333765658,
+        "net": -29.89650333765658,
+        "pf": 0
+      },
+      "ALT/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 59.36059196129286,
+        "net": -59.36059196129286,
+        "pf": 0
+      },
+      "ANKR/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 48.54359807476289,
+        "net": -48.54359807476289,
+        "pf": 0
+      },
+      "APE/USDT:USDT": {
+        "n": 5,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 256.686725832052,
+        "net": -256.686725832052,
+        "pf": 0
+      },
+      "API3/USDT:USDT": {
+        "n": 5,
+        "wins": 1,
+        "grossProfit": 0.36124438260669045,
+        "grossLoss": 133.2244242708959,
+        "net": -132.8631798882892,
+        "pf": 0.002711547710441918
+      },
+      "APT/USDT:USDT": {
+        "n": 8,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 205.5163225886823,
+        "net": -205.5163225886823,
+        "pf": 0
+      },
+      "AR/USDT:USDT": {
+        "n": 4,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 244.02954170006336,
+        "net": -244.02954170006336,
+        "pf": 0
+      },
+      "ARB/USDT:USDT": {
+        "n": 28,
+        "wins": 1,
+        "grossProfit": 10.872177653608217,
+        "grossLoss": 1028.4095669304409,
+        "net": -1017.5373892768326,
+        "pf": 0.010571836360934578
+      },
+      "ARK/USDT:USDT": {
+        "n": 1,
+        "wins": 1,
+        "grossProfit": 46.54773557918557,
+        "grossLoss": 0,
+        "net": 46.54773557918557,
+        "pf": null
+      },
+      "ARKM/USDT:USDT": {
+        "n": 13,
+        "wins": 1,
+        "grossProfit": 66.77108849070727,
+        "grossLoss": 230.32685261918735,
+        "net": -163.55576412848006,
+        "pf": 0.2898971080940517
+      },
+      "ARPA/USDT:USDT": {
+        "n": 7,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 488.65085312827404,
+        "net": -488.65085312827404,
+        "pf": 0
+      },
+      "ASTR/USDT:USDT": {
+        "n": 9,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 338.2911879017256,
+        "net": -338.2911879017256,
+        "pf": 0
+      },
+      "ATH/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 59.83849414391446,
+        "net": -59.83849414391446,
+        "pf": 0
+      },
+      "ATOM/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 186.86421349238452,
+        "net": -186.86421349238452,
+        "pf": 0
+      },
+      "AUCTION/USDT:USDT": {
+        "n": 8,
+        "wins": 1,
+        "grossProfit": 1.2545980562174561,
+        "grossLoss": 187.07506625530044,
+        "net": -185.820468199083,
+        "pf": 0.006706388410443282
+      },
+      "AVA/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 38.575768528797255,
+        "net": -38.575768528797255,
+        "pf": 0
+      },
+      "AVAX/USDT:USDT": {
+        "n": 6,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 183.36994803020627,
+        "net": -183.36994803020627,
+        "pf": 0
+      },
+      "AXL/USDT:USDT": {
+        "n": 3,
+        "wins": 2,
+        "grossProfit": 71.08062900387725,
+        "grossLoss": 24.74366467600773,
+        "net": 46.336964327869524,
+        "pf": 2.8726799338175386
+      },
+      "BAN/USDT:USDT": {
+        "n": 5,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 161.95529907646971,
+        "net": -161.95529907646971,
+        "pf": 0
+      },
+      "BANANA/USDT:USDT": {
+        "n": 12,
+        "wins": 1,
+        "grossProfit": 2.25476063475837,
+        "grossLoss": 454.748530162232,
+        "net": -452.4937695274736,
+        "pf": 0.004958258213509743
+      },
+      "BAT/USDT:USDT": {
+        "n": 5,
+        "wins": 1,
+        "grossProfit": 61.24753954726598,
+        "grossLoss": 245.2979342672166,
+        "net": -184.05039471995062,
+        "pf": 0.2496863242254036
+      },
+      "BB/USDT:USDT": {
+        "n": 6,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 157.02950825018152,
+        "net": -157.02950825018152,
+        "pf": 0
+      },
+      "BEAM/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 243.66697582074534,
+        "net": -243.66697582074534,
+        "pf": 0
+      },
+      "BEL/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 115.68637005424253,
+        "net": -115.68637005424253,
+        "pf": 0
+      },
+      "BICO/USDT:USDT": {
+        "n": 2,
+        "wins": 1,
+        "grossProfit": 42.84454831091247,
+        "grossLoss": 22.56503479874871,
+        "net": 20.279513512163764,
+        "pf": 1.8987140366957607
+      },
+      "BIGTIME/USDT:USDT": {
+        "n": 12,
+        "wins": 2,
+        "grossProfit": 21.080498181058765,
+        "grossLoss": 242.04962673667154,
+        "net": -220.96912855561277,
+        "pf": 0.08709163680715967
+      },
+      "BLUR/USDT:USDT": {
+        "n": 4,
+        "wins": 2,
+        "grossProfit": 12.515874555230006,
+        "grossLoss": 32.744056024143596,
+        "net": -20.22818146891359,
+        "pf": 0.38223348219296704
+      },
+      "BNB/USDT:USDT": {
+        "n": 5,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 200.8571984050301,
+        "net": -200.8571984050301,
+        "pf": 0
+      },
+      "BNT/USDT:USDT": {
+        "n": 5,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 208.17823389172688,
+        "net": -208.17823389172688,
+        "pf": 0
+      },
+      "BOME/USDT:USDT": {
+        "n": 11,
+        "wins": 1,
+        "grossProfit": 32.70033623462426,
+        "grossLoss": 427.23365013372484,
+        "net": -394.53331389910056,
+        "pf": 0.07653970192747926
+      },
+      "BRETT/USDT:USDT": {
+        "n": 5,
+        "wins": 1,
+        "grossProfit": 24.90908514333311,
+        "grossLoss": 96.66634337874756,
+        "net": -71.75725823541444,
+        "pf": 0.2576810529155638
+      },
+      "BSV/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 26.874498612531145,
+        "net": -26.874498612531145,
+        "pf": 0
+      },
+      "C98/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 95.1345924139676,
+        "net": -95.1345924139676,
+        "pf": 0
+      },
+      "CAKE/USDT:USDT": {
+        "n": 4,
+        "wins": 1,
+        "grossProfit": 8.222342005608672,
+        "grossLoss": 89.79059420166861,
+        "net": -81.56825219605994,
+        "pf": 0.09157242001474442
+      },
+      "CARV/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 4.129868095052098,
+        "net": -4.129868095052098,
+        "pf": 0
+      },
+      "CATI/USDT:USDT": {
+        "n": 20,
+        "wins": 1,
+        "grossProfit": 23.45650902537491,
+        "grossLoss": 927.6201061724536,
+        "net": -904.1635971470787,
+        "pf": 0.025286762187767972
+      },
+      "CELO/USDT:USDT": {
+        "n": 4,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 113.73244893356129,
+        "net": -113.73244893356129,
+        "pf": 0
+      },
+      "CETUS/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 104.91532341375422,
+        "net": -104.91532341375422,
+        "pf": 0
+      },
+      "CFX/USDT:USDT": {
+        "n": 8,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 406.3585669155179,
+        "net": -406.3585669155179,
+        "pf": 0
+      },
+      "CHR/USDT:USDT": {
+        "n": 3,
+        "wins": 1,
+        "grossProfit": 29.997115340237865,
+        "grossLoss": 90.37625551342109,
+        "net": -60.37914017318322,
+        "pf": 0.33191367765599916
+      },
+      "CKB/USDT:USDT": {
+        "n": 8,
+        "wins": 2,
+        "grossProfit": 25.136272505270988,
+        "grossLoss": 252.40965794776196,
+        "net": -227.27338544249096,
+        "pf": 0.09958522470829197
+      },
+      "CORE/USDT:USDT": {
+        "n": 5,
+        "wins": 2,
+        "grossProfit": 34.25020909051091,
+        "grossLoss": 97.32054517193737,
+        "net": -63.07033608142646,
+        "pf": 0.3519319484904308
+      },
+      "COTI/USDT:USDT": {
+        "n": 5,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 157.12578390809188,
+        "net": -157.12578390809188,
+        "pf": 0
+      },
+      "COW/USDT:USDT": {
+        "n": 6,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 189.15348977066964,
+        "net": -189.15348977066964,
+        "pf": 0
+      },
+      "CRO/USDT:USDT": {
+        "n": 8,
+        "wins": 2,
+        "grossProfit": 15.487438302155457,
+        "grossLoss": 261.33514460726826,
+        "net": -245.8477063051128,
+        "pf": 0.05926274602457247
+      },
+      "CRV/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 140.3326477265939,
+        "net": -140.3326477265939,
+        "pf": 0
+      },
+      "CVX/USDT:USDT": {
+        "n": 5,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 140.35714658108097,
+        "net": -140.35714658108097,
+        "pf": 0
+      },
+      "DASH/USDT:USDT": {
+        "n": 7,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 264.79006579744856,
+        "net": -264.79006579744856,
+        "pf": 0
+      },
+      "DBR/USDT:USDT": {
+        "n": 8,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 177.4633961421618,
+        "net": -177.4633961421618,
+        "pf": 0
+      },
+      "DEEP/USDT:USDT": {
+        "n": 6,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 155.23326276334333,
+        "net": -155.23326276334333,
+        "pf": 0
+      },
+      "DEXE/USDT:USDT": {
+        "n": 3,
+        "wins": 1,
+        "grossProfit": 16.06162325963512,
+        "grossLoss": 68.76138766531653,
+        "net": -52.699764405681414,
+        "pf": 0.23358492033075495
+      },
+      "DIA/USDT:USDT": {
+        "n": 2,
+        "wins": 1,
+        "grossProfit": 58.600898901965024,
+        "grossLoss": 69.06559033111664,
+        "net": -10.464691429151614,
+        "pf": 0.8484818361939509
+      },
+      "DOGE/USDT:USDT": {
+        "n": 30,
+        "wins": 8,
+        "grossProfit": 59.23450043803709,
+        "grossLoss": 605.326360178121,
+        "net": -546.0918597400839,
+        "pf": 0.09785547819296514
+      },
+      "DOT/USDT:USDT": {
+        "n": 8,
+        "wins": 2,
+        "grossProfit": 110.69221206128096,
+        "grossLoss": 280.5786888792854,
+        "net": -169.88647681800444,
+        "pf": 0.3945139686246968
+      },
+      "DUSK/USDT:USDT": {
+        "n": 9,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 363.76267499545486,
+        "net": -363.76267499545486,
+        "pf": 0
+      },
+      "DYDX/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 53.06480213550142,
+        "net": -53.06480213550142,
+        "pf": 0
+      },
+      "EGLD/USDT:USDT": {
+        "n": 13,
+        "wins": 1,
+        "grossProfit": 52.75280222543063,
+        "grossLoss": 771.9938573004594,
+        "net": -719.2410550750287,
+        "pf": 0.0683331890876682
+      },
+      "EIGEN/USDT:USDT": {
+        "n": 4,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 188.2842992570347,
+        "net": -188.2842992570347,
+        "pf": 0
+      },
+      "ENA/USDT:USDT": {
+        "n": 5,
+        "wins": 2,
+        "grossProfit": 183.97833719723707,
+        "grossLoss": 162.87306287158538,
+        "net": 21.105274325651692,
+        "pf": 1.1295811225843515
+      },
+      "ENJ/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 9.58294868010116,
+        "net": -9.58294868010116,
+        "pf": 0
+      },
+      "ENS/USDT:USDT": {
+        "n": 1,
+        "wins": 1,
+        "grossProfit": 42.27525529008827,
+        "grossLoss": 0,
+        "net": 42.27525529008827,
+        "pf": null
+      },
+      "ETC/USDT:USDT": {
+        "n": 7,
+        "wins": 2,
+        "grossProfit": 30.465259994837265,
+        "grossLoss": 175.63394214528842,
+        "net": -145.16868215045116,
+        "pf": 0.1734588407156272
+      },
+      "ETH/USDT:USDT": {
+        "n": 17,
+        "wins": 1,
+        "grossProfit": 1.163266524685942,
+        "grossLoss": 632.2584986339094,
+        "net": -631.0952321092235,
+        "pf": 0.0018398590563817744
+      },
+      "ETHBTC/USDT:USDT": {
+        "n": 4,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 110.51545694740108,
+        "net": -110.51545694740108,
+        "pf": 0
+      },
+      "ETHFI/USDT:USDT": {
+        "n": 3,
+        "wins": 1,
+        "grossProfit": 16.0220008162864,
+        "grossLoss": 88.71093369685246,
+        "net": -72.68893288056606,
+        "pf": 0.18060908783845744
+      },
+      "FIDA/USDT:USDT": {
+        "n": 5,
+        "wins": 1,
+        "grossProfit": 0.3175278731968221,
+        "grossLoss": 104.49213859178872,
+        "net": -104.1746107185919,
+        "pf": 0.003038772844312082
+      },
+      "FIL/USDT:USDT": {
+        "n": 8,
+        "wins": 1,
+        "grossProfit": 35.28488423918599,
+        "grossLoss": 357.90763261205234,
+        "net": -322.62274837286634,
+        "pf": 0.09858656542659547
+      },
+      "FLOW/USDT:USDT": {
+        "n": 2,
+        "wins": 2,
+        "grossProfit": 57.094181201649924,
+        "grossLoss": 0,
+        "net": 57.094181201649924,
+        "pf": null
+      },
+      "FLR/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 30.605597457502583,
+        "net": -30.605597457502583,
+        "pf": 0
+      },
+      "FLUX/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 58.30853676729377,
+        "net": -58.30853676729377,
+        "pf": 0
+      },
+      "GALA/USDT:USDT": {
+        "n": 4,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 120.07495487428777,
+        "net": -120.07495487428777,
+        "pf": 0
+      },
+      "GAS/USDT:USDT": {
+        "n": 8,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 316.13715404223217,
+        "net": -316.13715404223217,
+        "pf": 0
+      },
+      "GLM/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 106.08045496079245,
+        "net": -106.08045496079245,
+        "pf": 0
+      },
+      "GMT/USDT:USDT": {
+        "n": 5,
+        "wins": 3,
+        "grossProfit": 49.197296968521954,
+        "grossLoss": 62.83121558103245,
+        "net": -13.633918612510499,
+        "pf": 0.7830072443063425
+      },
+      "GMX/USDT:USDT": {
+        "n": 2,
+        "wins": 1,
+        "grossProfit": 3.6738093189416343,
+        "grossLoss": 21.054568349862567,
+        "net": -17.380759030920935,
+        "pf": 0.17448989016987446
+      },
+      "GOAT/USDT:USDT": {
+        "n": 8,
+        "wins": 3,
+        "grossProfit": 36.053906866942626,
+        "grossLoss": 114.88863268373325,
+        "net": -78.83472581679062,
+        "pf": 0.31381613676430664
+      },
+      "GRASS/USDT:USDT": {
+        "n": 7,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 225.48630563940944,
+        "net": -225.48630563940944,
+        "pf": 0
+      },
+      "GRT/USDT:USDT": {
+        "n": 5,
+        "wins": 2,
+        "grossProfit": 5.921200363037027,
+        "grossLoss": 187.80470656180452,
+        "net": -181.8835061987675,
+        "pf": 0.03152849825458673
+      },
+      "HBAR/USDT:USDT": {
+        "n": 10,
+        "wins": 4,
+        "grossProfit": 108.0758790786577,
+        "grossLoss": 182.74389846490155,
+        "net": -74.66801938624384,
+        "pf": 0.59140622470312
+      },
+      "ICP/USDT:USDT": {
+        "n": 6,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 264.9570308679502,
+        "net": -264.9570308679502,
+        "pf": 0
+      },
+      "ID/USDT:USDT": {
+        "n": 6,
+        "wins": 1,
+        "grossProfit": 11.646114378493465,
+        "grossLoss": 86.31294117474775,
+        "net": -74.66682679625428,
+        "pf": 0.13492894831280208
+      },
+      "ILV/USDT:USDT": {
+        "n": 8,
+        "wins": 3,
+        "grossProfit": 166.07574392409674,
+        "grossLoss": 124.17906358789969,
+        "net": 41.89668033619705,
+        "pf": 1.337389243610624
+      },
+      "IMX/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 62.572535741350165,
+        "net": -62.572535741350165,
+        "pf": 0
+      },
+      "INJ/USDT:USDT": {
+        "n": 4,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 122.9531105223288,
+        "net": -122.9531105223288,
+        "pf": 0
+      },
+      "IO/USDT:USDT": {
+        "n": 7,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 325.50677745042736,
+        "net": -325.50677745042736,
+        "pf": 0
+      },
+      "IOST/USDT:USDT": {
+        "n": 16,
+        "wins": 1,
+        "grossProfit": 4.174356563527996,
+        "grossLoss": 382.56552980178935,
+        "net": -378.39117323826133,
+        "pf": 0.01091148114073625
+      },
+      "IOTA/USDT:USDT": {
+        "n": 4,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 181.86117400674613,
+        "net": -181.86117400674613,
+        "pf": 0
+      },
+      "IOTX/USDT:USDT": {
+        "n": 12,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 316.5310845438772,
+        "net": -316.5310845438772,
+        "pf": 0
+      },
+      "JASMY/USDT:USDT": {
+        "n": 9,
+        "wins": 1,
+        "grossProfit": 5.496524173104129,
+        "grossLoss": 262.1721975385612,
+        "net": -256.67567336545704,
+        "pf": 0.020965320597336343
+      },
+      "JTO/USDT:USDT": {
+        "n": 5,
+        "wins": 2,
+        "grossProfit": 215.43842218640884,
+        "grossLoss": 116.51371005546832,
+        "net": 98.92471213094052,
+        "pf": 1.8490392425393178
+      },
+      "JUP/USDT:USDT": {
+        "n": 5,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 102.22676630515207,
+        "net": -102.22676630515207,
+        "pf": 0
+      },
+      "KAIA/USDT:USDT": {
+        "n": 5,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 157.83015756258445,
+        "net": -157.83015756258445,
+        "pf": 0
+      },
+      "KAS/USDT:USDT": {
+        "n": 8,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 358.5184063888672,
+        "net": -358.5184063888672,
+        "pf": 0
+      },
+      "KAVA/USDT:USDT": {
+        "n": 4,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 172.69988950936124,
+        "net": -172.69988950936124,
+        "pf": 0
+      },
+      "KMNO/USDT:USDT": {
+        "n": 4,
+        "wins": 1,
+        "grossProfit": 41.27245893259923,
+        "grossLoss": 124.5240761552339,
+        "net": -83.25161722263468,
+        "pf": 0.33144159914222737
+      },
+      "KNC/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 17.70936919138932,
+        "net": -17.70936919138932,
+        "pf": 0
+      },
+      "KSM/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 95.49146536113884,
+        "net": -95.49146536113884,
+        "pf": 0
+      },
+      "LDO/USDT:USDT": {
+        "n": 6,
+        "wins": 1,
+        "grossProfit": 4.432905298059973,
+        "grossLoss": 254.1211943216363,
+        "net": -249.68828902357632,
+        "pf": 0.01744405975225085
+      },
+      "LPT/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 40.48680683107044,
+        "net": -40.48680683107044,
+        "pf": 0
+      },
+      "LQTY/USDT:USDT": {
+        "n": 2,
+        "wins": 1,
+        "grossProfit": 13.420677036011828,
+        "grossLoss": 20.839094158944025,
+        "net": -7.418417122932198,
+        "pf": 0.6440144151012316
+      },
+      "LRC/USDT:USDT": {
+        "n": 7,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 234.13528911379962,
+        "net": -234.13528911379962,
+        "pf": 0
+      },
+      "LUMIA/USDT:USDT": {
+        "n": 5,
+        "wins": 3,
+        "grossProfit": 106.77070404487316,
+        "grossLoss": 78.9728478143109,
+        "net": 27.79785623056226,
+        "pf": 1.3519925771946764
+      },
+      "LUNA2/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 144.8062360314747,
+        "net": -144.8062360314747,
+        "pf": 0
+      },
+      "MAGIC/USDT:USDT": {
+        "n": 10,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 368.6641032463626,
+        "net": -368.6641032463626,
+        "pf": 0
+      },
+      "MANA/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 96.75861435207877,
+        "net": -96.75861435207877,
+        "pf": 0
+      },
+      "MANTA/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 46.3825189875967,
+        "net": -46.3825189875967,
+        "pf": 0
+      },
+      "MASK/USDT:USDT": {
+        "n": 7,
+        "wins": 1,
+        "grossProfit": 51.19050818988711,
+        "grossLoss": 127.96899695996031,
+        "net": -76.7784887700732,
+        "pf": 0.4000227352403481
+      },
+      "MAV/USDT:USDT": {
+        "n": 4,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 272.2962200561009,
+        "net": -272.2962200561009,
+        "pf": 0
+      },
+      "MEME/USDT:USDT": {
+        "n": 6,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 179.77298520301363,
+        "net": -179.77298520301363,
+        "pf": 0
+      },
+      "METIS/USDT:USDT": {
+        "n": 16,
+        "wins": 4,
+        "grossProfit": 26.03271539496176,
+        "grossLoss": 405.5787245361581,
+        "net": -379.54600914119635,
+        "pf": 0.06418659022298122
+      },
+      "MEW/USDT:USDT": {
+        "n": 8,
+        "wins": 1,
+        "grossProfit": 21.409269708915378,
+        "grossLoss": 246.88186449893027,
+        "net": -225.47259479001488,
+        "pf": 0.08671868122985657
+      },
+      "MINA/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 151.5348142643673,
+        "net": -151.5348142643673,
+        "pf": 0
+      },
+      "MNT/USDT:USDT": {
+        "n": 28,
+        "wins": 4,
+        "grossProfit": 12.267923468660607,
+        "grossLoss": 837.5642811633114,
+        "net": -825.2963576946509,
+        "pf": 0.01464714260691898
+      },
+      "MOCA/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 74.68477575229284,
+        "net": -74.68477575229284,
+        "pf": 0
+      },
+      "MOODENG/USDT:USDT": {
+        "n": 10,
+        "wins": 5,
+        "grossProfit": 123.12862398807574,
+        "grossLoss": 138.40619402104025,
+        "net": -15.277570032964505,
+        "pf": 0.8896178733833109
+      },
+      "MTL/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 59.80277206391531,
+        "net": -59.80277206391531,
+        "pf": 0
+      },
+      "NEAR/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 322.0069578473259,
+        "net": -322.0069578473259,
+        "pf": 0
+      },
+      "NEO/USDT:USDT": {
+        "n": 4,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 94.40079672820188,
+        "net": -94.40079672820188,
+        "pf": 0
+      },
+      "NMR/USDT:USDT": {
+        "n": 9,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 505.5515029945799,
+        "net": -505.5515029945799,
+        "pf": 0
+      },
+      "NOT/USDT:USDT": {
+        "n": 7,
+        "wins": 2,
+        "grossProfit": 271.0407978574061,
+        "grossLoss": 376.78762659768427,
+        "net": -105.74682874027815,
+        "pf": 0.7193463339145435
+      },
+      "OGN/USDT:USDT": {
+        "n": 8,
+        "wins": 1,
+        "grossProfit": 20.464961520812587,
+        "grossLoss": 221.2972807024885,
+        "net": -200.83231918167593,
+        "pf": 0.09247723901463402
+      },
+      "ONDO/USDT:USDT": {
+        "n": 6,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 538.4129390886416,
+        "net": -538.4129390886416,
+        "pf": 0
+      },
+      "ONT/USDT:USDT": {
+        "n": 4,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 96.61925091784116,
+        "net": -96.61925091784116,
+        "pf": 0
+      },
+      "OP/USDT:USDT": {
+        "n": 4,
+        "wins": 1,
+        "grossProfit": 8.230728012635552,
+        "grossLoss": 252.85896512894897,
+        "net": -244.62823711631341,
+        "pf": 0.03255066716119073
+      },
+      "ORDER/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 86.67465719294276,
+        "net": -86.67465719294276,
+        "pf": 0
+      },
+      "ORDI/USDT:USDT": {
+        "n": 7,
+        "wins": 2,
+        "grossProfit": 80.1619873487819,
+        "grossLoss": 209.13579027756163,
+        "net": -128.97380292877972,
+        "pf": 0.3833011424892517
+      },
+      "PAXG/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 6.899597945004858,
+        "net": -6.899597945004858,
+        "pf": 0
+      },
+      "PENDLE/USDT:USDT": {
+        "n": 3,
+        "wins": 2,
+        "grossProfit": 12.50268192513139,
+        "grossLoss": 24.54140217424758,
+        "net": -12.03872024911619,
+        "pf": 0.5094526317754993
+      },
+      "PEOPLE/USDT:USDT": {
+        "n": 10,
+        "wins": 3,
+        "grossProfit": 41.599887098566256,
+        "grossLoss": 154.4591993083471,
+        "net": -112.85931220978085,
+        "pf": 0.269326056880046
+      },
+      "PHA/USDT:USDT": {
+        "n": 4,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 235.13492795128852,
+        "net": -235.13492795128852,
+        "pf": 0
+      },
+      "PIXEL/USDT:USDT": {
+        "n": 19,
+        "wins": 3,
+        "grossProfit": 24.836785475676372,
+        "grossLoss": 309.11563139886925,
+        "net": -284.2788459231929,
+        "pf": 0.08034787941095115
+      },
+      "POL/USDT:USDT": {
+        "n": 5,
+        "wins": 1,
+        "grossProfit": 24.288654750101948,
+        "grossLoss": 75.18957807556515,
+        "net": -50.900923325463204,
+        "pf": 0.32303219903284963
+      },
+      "POLYX/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 21.226160072252775,
+        "net": -21.226160072252775,
+        "pf": 0
+      },
+      "PORTAL/USDT:USDT": {
+        "n": 11,
+        "wins": 1,
+        "grossProfit": 43.09434864963562,
+        "grossLoss": 441.4054471676125,
+        "net": -398.3110985179769,
+        "pf": 0.09762985238664632
+      },
+      "POWR/USDT:USDT": {
+        "n": 8,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 418.81586720010773,
+        "net": -418.81586720010773,
+        "pf": 0
+      },
+      "PUNDIX/USDT:USDT": {
+        "n": 2,
+        "wins": 1,
+        "grossProfit": 5.516649118381296,
+        "grossLoss": 6.847483699497738,
+        "net": -1.3308345811164424,
+        "pf": 0.8056461848585257
+      },
+      "PYTH/USDT:USDT": {
+        "n": 5,
+        "wins": 1,
+        "grossProfit": 27.232305508204064,
+        "grossLoss": 149.3471696188554,
+        "net": -122.11486411065133,
+        "pf": 0.1823422939832261
+      },
+      "QNT/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 29.094690125428944,
+        "net": -29.094690125428944,
+        "pf": 0
+      },
+      "RARE/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 59.7040277142688,
+        "net": -59.7040277142688,
+        "pf": 0
+      },
+      "RAYDIUM/USDT:USDT": {
+        "n": 10,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 496.56454740867036,
+        "net": -496.56454740867036,
+        "pf": 0
+      },
+      "RENDER/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 131.41034233811334,
+        "net": -131.41034233811334,
+        "pf": 0
+      },
+      "REZ/USDT:USDT": {
+        "n": 4,
+        "wins": 2,
+        "grossProfit": 27.943415409823952,
+        "grossLoss": 97.19045307035992,
+        "net": -69.24703766053597,
+        "pf": 0.2875119368935819
+      },
+      "RLC/USDT:USDT": {
+        "n": 5,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 185.678734283001,
+        "net": -185.678734283001,
+        "pf": 0
+      },
+      "RONIN/USDT:USDT": {
+        "n": 10,
+        "wins": 3,
+        "grossProfit": 21.462250083259647,
+        "grossLoss": 101.03604665040909,
+        "net": -79.57379656714944,
+        "pf": 0.2124217127924685
+      },
+      "ROSE/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 47.379610919070736,
+        "net": -47.379610919070736,
+        "pf": 0
+      },
+      "RPL/USDT:USDT": {
+        "n": 19,
+        "wins": 7,
+        "grossProfit": 208.16068100257837,
+        "grossLoss": 261.0529799325115,
+        "net": -52.89229892993313,
+        "pf": 0.7973886414029555
+      },
+      "RSR/USDT:USDT": {
+        "n": 14,
+        "wins": 1,
+        "grossProfit": 8.97117816252048,
+        "grossLoss": 395.91441249225977,
+        "net": -386.9432343297393,
+        "pf": 0.022659387684442707
+      },
+      "RUNE/USDT:USDT": {
+        "n": 13,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 506.8686754594735,
+        "net": -506.8686754594735,
+        "pf": 0
+      },
+      "RVN/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 54.650873096170116,
+        "net": -54.650873096170116,
+        "pf": 0
+      },
+      "SAFE/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 169.15050277716114,
+        "net": -169.15050277716114,
+        "pf": 0
+      },
+      "SAGA/USDT:USDT": {
+        "n": 15,
+        "wins": 3,
+        "grossProfit": 24.590435042733336,
+        "grossLoss": 352.39498500996564,
+        "net": -327.8045499672323,
+        "pf": 0.0697808881759141
+      },
+      "SAND/USDT:USDT": {
+        "n": 10,
+        "wins": 1,
+        "grossProfit": 52.31326212252708,
+        "grossLoss": 319.3460718093047,
+        "net": -267.0328096867776,
+        "pf": 0.16381370162513093
+      },
+      "SEI/USDT:USDT": {
+        "n": 8,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 250.18779861687568,
+        "net": -250.18779861687568,
+        "pf": 0
+      },
+      "SHIB1000/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 36.09785780412049,
+        "net": -36.09785780412049,
+        "pf": 0
+      },
+      "SIGN/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 50.59008734968155,
+        "net": -50.59008734968155,
+        "pf": 0
+      },
+      "SKL/USDT:USDT": {
+        "n": 5,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 101.90346865802779,
+        "net": -101.90346865802779,
+        "pf": 0
+      },
+      "SLP/USDT:USDT": {
+        "n": 8,
+        "wins": 1,
+        "grossProfit": 83.04921276979996,
+        "grossLoss": 204.55161392902403,
+        "net": -121.50240115922406,
+        "pf": 0.406006147664113
+      },
+      "SOL/USDT:USDT": {
+        "n": 10,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 270.30239903418885,
+        "net": -270.30239903418885,
+        "pf": 0
+      },
+      "SPX/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 54.21543222010409,
+        "net": -54.21543222010409,
+        "pf": 0
+      },
+      "SSV/USDT:USDT": {
+        "n": 2,
+        "wins": 1,
+        "grossProfit": 14.995014363622749,
+        "grossLoss": 38.97430231872446,
+        "net": -23.97928795510171,
+        "pf": 0.38474105940361325
+      },
+      "STEEM/USDT:USDT": {
+        "n": 1,
+        "wins": 1,
+        "grossProfit": 25.290478472363898,
+        "grossLoss": 0,
+        "net": 25.290478472363898,
+        "pf": null
+      },
+      "STRK/USDT:USDT": {
+        "n": 5,
+        "wins": 2,
+        "grossProfit": 63.2497999298529,
+        "grossLoss": 296.62271857830774,
+        "net": -233.37291864845486,
+        "pf": 0.21323316107749546
+      },
+      "SUI/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 19.28955123851166,
+        "net": -19.28955123851166,
+        "pf": 0
+      },
+      "SUPER/USDT:USDT": {
+        "n": 9,
+        "wins": 2,
+        "grossProfit": 26.42630158162353,
+        "grossLoss": 269.534113476663,
+        "net": -243.10781189503945,
+        "pf": 0.09804436715173567
+      },
+      "SUSHI/USDT:USDT": {
+        "n": 3,
+        "wins": 1,
+        "grossProfit": 22.676936907279472,
+        "grossLoss": 15.88298321372457,
+        "net": 6.7939536935549025,
+        "pf": 1.4277504800032912
+      },
+      "T/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 118.19301722989884,
+        "net": -118.19301722989884,
+        "pf": 0
+      },
+      "TAIKO/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 292.8401124885941,
+        "net": -292.8401124885941,
+        "pf": 0
+      },
+      "TAO/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 46.24870727092055,
+        "net": -46.24870727092055,
+        "pf": 0
+      },
+      "TLM/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 70.55799198542915,
+        "net": -70.55799198542915,
+        "pf": 0
+      },
+      "TNSR/USDT:USDT": {
+        "n": 1,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 31.14948696684514,
+        "net": -31.14948696684514,
+        "pf": 0
+      },
+      "TRB/USDT:USDT": {
+        "n": 2,
+        "wins": 1,
+        "grossProfit": 27.418116688086666,
+        "grossLoss": 17.097057777186098,
+        "net": 10.321058910900568,
+        "pf": 1.6036745646770136
+      },
+      "TWT/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 75.95748830112252,
+        "net": -75.95748830112252,
+        "pf": 0
+      },
+      "UMA/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 64.92800143454048,
+        "net": -64.92800143454048,
+        "pf": 0
+      },
+      "UNI/USDT:USDT": {
+        "n": 10,
+        "wins": 3,
+        "grossProfit": 76.5389988293751,
+        "grossLoss": 436.73494043416775,
+        "net": -360.19594160479267,
+        "pf": 0.17525274884873193
+      },
+      "USTC/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 116.56935149288915,
+        "net": -116.56935149288915,
+        "pf": 0
+      },
+      "VELO/USDT:USDT": {
+        "n": 1,
+        "wins": 1,
+        "grossProfit": 15.072516094433801,
+        "grossLoss": 0,
+        "net": 15.072516094433801,
+        "pf": null
+      },
+      "VET/USDT:USDT": {
+        "n": 25,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 1164.0280440095396,
+        "net": -1164.0280440095396,
+        "pf": 0
+      },
+      "VIRTUAL/USDT:USDT": {
+        "n": 7,
+        "wins": 3,
+        "grossProfit": 41.708496619477465,
+        "grossLoss": 124.55389755150615,
+        "net": -82.8454009320287,
+        "pf": 0.3348630387277119
+      },
+      "W/USDT:USDT": {
+        "n": 8,
+        "wins": 1,
+        "grossProfit": 80.59960693900253,
+        "grossLoss": 221.5634639168539,
+        "net": -140.96385697785138,
+        "pf": 0.3637766151248165
+      },
+      "WAXP/USDT:USDT": {
+        "n": 20,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 628.3539567708648,
+        "net": -628.3539567708648,
+        "pf": 0
+      },
+      "WIF/USDT:USDT": {
+        "n": 3,
+        "wins": 1,
+        "grossProfit": 23.37152714290612,
+        "grossLoss": 62.47925382797092,
+        "net": -39.107726685064804,
+        "pf": 0.37406860215163257
+      },
+      "WLD/USDT:USDT": {
+        "n": 7,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 378.57391881252084,
+        "net": -378.57391881252084,
+        "pf": 0
+      },
+      "WOO/USDT:USDT": {
+        "n": 10,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 890.150068896603,
+        "net": -890.150068896603,
+        "pf": 0
+      },
+      "XAI/USDT:USDT": {
+        "n": 5,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 110.01049330365643,
+        "net": -110.01049330365643,
+        "pf": 0
+      },
+      "XAU/USDT:USDT": {
+        "n": 10,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 160.73905296652416,
+        "net": -160.73905296652416,
+        "pf": 0
+      },
+      "XCN/USDT:USDT": {
+        "n": 3,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 111.26436071644562,
+        "net": -111.26436071644562,
+        "pf": 0
+      },
+      "XRP/USDT:USDT": {
+        "n": 5,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 158.9342896977684,
+        "net": -158.9342896977684,
+        "pf": 0
+      },
+      "XVG/USDT:USDT": {
+        "n": 6,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 379.2357439814606,
+        "net": -379.2357439814606,
+        "pf": 0
+      },
+      "XVS/USDT:USDT": {
+        "n": 6,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 160.9912294174494,
+        "net": -160.9912294174494,
+        "pf": 0
+      },
+      "ZBCN/USDT:USDT": {
+        "n": 2,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 115.57827131961204,
+        "net": -115.57827131961204,
+        "pf": 0
+      },
+      "ZEC/USDT:USDT": {
+        "n": 14,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 1328.905820742983,
+        "net": -1328.905820742983,
+        "pf": 0
+      },
+      "ZEN/USDT:USDT": {
+        "n": 4,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 198.49557253881073,
+        "net": -198.49557253881073,
+        "pf": 0
+      },
+      "ZIL/USDT:USDT": {
+        "n": 19,
+        "wins": 3,
+        "grossProfit": 284.14265605464976,
+        "grossLoss": 1175.4280594378704,
+        "net": -891.2854033832207,
+        "pf": 0.2417354714082089
+      },
+      "ZK/USDT:USDT": {
+        "n": 6,
+        "wins": 0,
+        "grossProfit": 0,
+        "grossLoss": 276.59261618612317,
+        "net": -276.59261618612317,
+        "pf": 0
+      },
+      "ZRO/USDT:USDT": {
+        "n": 1,
+        "wins": 1,
+        "grossProfit": 20.129356798359844,
+        "grossLoss": 0,
+        "net": 20.129356798359844,
+        "pf": null
+      }
+    }
+  },
+  "matchedOriginalStops": {
+    "close_confirmed": {
+      "outcomes": {
+        "missing_entry": 13,
+        "open": 60,
+        "stop": 1089,
+        "tp": 20,
+        "signal/time": 125,
+        "liq": 0
+      },
+      "closedMatches": 1234,
+      "improved": 209,
+      "baselineNet": -36607.7358836731,
+      "newNet": -38464.3197346349
+    },
+    "earned_trail": {
+      "outcomes": {
+        "missing_entry": 28,
+        "open": 97,
+        "stop": 981,
+        "tp": 12,
+        "signal/time": 189,
+        "liq": 0
+      },
+      "closedMatches": 1182,
+      "improved": 161,
+      "baselineNet": -36335.975364217324,
+      "newNet": -39042.81241548804
+    },
+    "profit_guard": {
+      "outcomes": {
+        "missing_entry": 0,
+        "open": 0,
+        "stop": 1307,
+        "tp": 0,
+        "signal/time": 0,
+        "liq": 0
+      },
+      "closedMatches": 1307,
+      "improved": 88,
+      "baselineNet": -39587.423906984775,
+      "newNet": -37629.83576338449
+    }
+  }
+}
