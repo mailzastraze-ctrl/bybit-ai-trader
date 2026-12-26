@@ -68,7 +68,7 @@ function checked(p, k) {
   if (!VALID.get(key)) throw Error('invalid price');
   return cached(p, k);
 }
-function prep(pair, c) {
+function prep(pair, c, nativeSignals = null) {
   const meta = cached(pair, 'meta'), fund = cached(pair, 'funding'), iv = interval(c.timeframe);
   const atlas = c.strategy === 'atlas_frozen', step = atlas ? 900000 : H, executionTf = atlas ? '15m' : '1h';
   if (!Number.isFinite(iv) || !Number.isSafeInteger(meta.end) || meta.end % H !== 0) throw Error('invalid timeframe/end');
@@ -90,6 +90,9 @@ function prep(pair, c) {
     sg = {longEntry:a.sig.map(v=>v && a.side===1),shortEntry:a.sig.map(v=>v && a.side===-1),
       longExit:new Uint8Array(d.t.length),shortExit:new Uint8Array(d.t.length)};
     atr = a.atr.map(v => v === null ? NaN : v);
+  } else if (nativeSignals) {
+    sg = E.normalizeSignals(nativeSignals(d, iv), d.c.length);
+    atr = E.ta.atr(d.h, d.l, d.c, 14);
   } else {
     const base = c.strategy === 'external_frozen' ? X.native : E.getBuiltin(c.strategy);
     if (!base) throw Error('unknown strategy ' + c.strategy);
@@ -120,10 +123,14 @@ try {
 // ---------- one wallet, hourly execution (same rules as research/top25-exam/top9-pooled-replay.js) ----------
 // safe: the same position size as the live sizing (1/shares of the wallet × lev), but each entry's leverage lowered
 // (margin raised) so the liquidation price lies beyond the stop: 1/lev ≥ 1.25 × stop distance + 1 % maintenance.
-function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = false, capital = 1000, gate = null, exitMode = null}) {
+function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = false, capital = 1000, gate = null, exitMode = null, stopPolicy = {}}) {
   const step = list[0]?.step || H;
   if (list.some(x => (x.step || H) !== step)) throw Error("mixed execution intervals");
   const fee = .00055 * cm, maker = .0002 * cm, slip = .0002 * cm;
+  const {emergency_r: emergencyR, arm_r: armR, lock_r: lockR} = stopPolicy;
+  const waitForProfit = armR !== undefined && lockR === undefined;
+  const breached = (p, price, level) => p.dir > 0 ? price <= level : price >= level;
+  const liquidation = p => p.ep - p.dir * (p.margin - p.mmr * p.qty * p.ep) / p.qty;
   let wallet = capital, liqs = 0, cap = 0, skip = 0;
   const audit = {signalBars:0, ambiguous:0, blockedPosition:0, insufficientWallet:0, invalidAtr:0, sizeRejected:0, entries:0};
   const pos = new Map(), trades = [], hours = Math.round((end - start) / step);
@@ -144,6 +151,14 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
     for (const [x, p] of [...pos]) {
       const i = (t - x.h.t[0]) / step; if (i < 0 || i >= x.h.t.length) throw Error('missing active hour ' + x.pair);
       const cost = -p.dir * p.qty * x.h.o[i] * x.f[i]; wallet += cost; p.fund += cost;
+      if (p.pendingStop !== undefined) {
+        const open = x.h.o[i];
+        const emergency = p.ep - p.dir * emergencyR * p.dist * p.ep;
+        if (breached(p, open, liquidation(p))) close(x, p, open, 'liq', t);
+        else if (breached(p, open, emergency)) close(x, p, open, 'stop', t, false, {reference:emergency, trigger:'emergency'});
+        else close(x, p, open, 'stop', t, false, {reference:p.pendingStop, trigger:'confirmed_close'});
+        continue;
+      }
       const k = (t - x.d.t[0]) / x.iv - 1;
       if (Number.isInteger(k) && k >= 0) {
         const signal = p.dir > 0 ? x.sg.longExit[k] : x.sg.shortExit[k];
@@ -191,19 +206,35 @@ function simulate(list, {lev = 1, shares = 1, cm = 1, start, end = END, safe = f
     }
     for (const [x, p] of [...pos]) {
       const i = (t - x.h.t[0]) / step, o = x.h.o[i], h = x.h.h[i], l = x.h.l[i];
-      const stop = p.trail === null ? p.sl : (p.dir > 0 ? Math.max(p.sl, p.trail) : Math.min(p.sl, p.trail));
-      const liq = p.ep - p.dir * (p.margin - p.mmr * p.qty * p.ep) / p.qty;
-      const adverse = (price, level) => p.dir > 0 ? price <= level : price >= level;
+      const tighter = (a, b) => p.dir > 0 ? Math.max(a, b) : Math.min(a, b);
+      const activeTrail = p.trail !== null && (!waitForProfit || p.trailArmed);
+      let protective = activeTrail ? tighter(p.sl, p.trail) : p.sl;
+      if (p.profitGuard !== undefined) protective = tighter(protective, p.profitGuard);
+      const useEmergency = emergencyR !== undefined && Number.isFinite(p.sl);
+      const stop = useEmergency ? p.ep - p.dir * emergencyR * p.dist * p.ep : protective;
+      const stopDetails = useEmergency ? {reference:stop, trigger:'emergency'} : {reference:stop};
+      const liq = liquidation(p);
+      const adverse = (price, level) => breached(p, price, level);
       const favorable = (price, level) => p.dir > 0 ? price >= level : price <= level;
       const bad = p.dir > 0 ? l : h, good = p.dir > 0 ? h : l;
       if (adverse(o, liq)) { close(x, p, o, 'liq', t); continue; }
-      if (adverse(o, stop)) { close(x, p, o, 'stop', t, false, {reference:stop}); continue; }
+      if (adverse(o, stop)) { close(x, p, o, 'stop', t, false, stopDetails); continue; }
       if (p.tp !== null && favorable(o, p.tp)) { close(x, p, o, 'tp', t, true, {reference:p.tp}); continue; }
       if ((p.dir > 0 ? liq >= stop : liq <= stop) && adverse(bad, liq)) { close(x, p, liq, 'liq', t + step); continue; }
-      if (adverse(bad, stop)) { close(x, p, stop, 'stop', t + step, false, {reference:stop}); continue; }
+      if (adverse(bad, stop)) { close(x, p, stop, 'stop', t + step, false, stopDetails); continue; }
       if (adverse(bad, liq)) { close(x, p, liq, 'liq', t + step); continue; }
       if (p.tp !== null && favorable(good, p.tp)) { close(x, p, p.tp, 'tp', t + step, true, {reference:p.tp}); continue; }
-      p.hi = Math.max(p.hi, h); p.lo = Math.min(p.lo, l);
+      const candleClose = x.h.c[i];
+      if (useEmergency && adverse(candleClose, protective)) p.pendingStop = protective;
+      const earned = armR !== undefined && p.dir * (candleClose - p.ep) >= armR * p.dist * p.ep;
+      if (earned && lockR !== undefined) p.profitGuard = p.ep + p.dir * lockR * p.dist * p.ep;
+      if (waitForProfit && p.trail !== null && !p.trailArmed) {
+        if (!earned) continue;
+        p.trailArmed = true;
+        p.hi = p.lo = candleClose;
+      } else {
+        p.hi = Math.max(p.hi, h); p.lo = Math.min(p.lo, l);
+      }
       const k = (t + step - x.d.t[0]) / x.iv - 1;
       if (p.trail !== null && Number.isInteger(k) && k >= 0 && Number.isFinite(x.atr[k])) {
         const next = p.dir > 0 ? p.hi - x.c.exits.tr * x.atr[k] : p.lo + x.c.exits.tr * x.atr[k];
@@ -321,7 +352,7 @@ function tradeAnalysis(history) {
   for (const b of Object.values(buckets)) b.pf=b.gl>0?r2(b.gp/b.gl):null;
   return buckets;
 }
-module.exports = {inv, prep, simulate, btcRegime, retirement, interval, entryKey, releasePair};
+module.exports = {inv, prep, simulate, btcRegime, retirement, interval, entryKey, releasePair, benchmark:bench};
 
 function releasePair(pair) {
   for (const key of CACHE.keys()) if (key.startsWith(pair + '|')) {
